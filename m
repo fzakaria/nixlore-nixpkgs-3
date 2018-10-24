@@ -1,19 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gsignond: init at 1.0.7
-Date: Wed, 24 Oct 2018 18:21:28 +0000
-Message-ID: <43133.c432772811@nixpkgs.nixlore.dev>
-In-Reply-To: <43133@nixpkgs.nixlore.dev>
-References: <43133@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 18:41:35 +0000
+Message-ID: <43133.rc227913695@nixpkgs.nixlore.dev>
+In-Reply-To: <43133.patch.923e2af1d497@nixpkgs.nixlore.dev>
+References: <43133@nixpkgs.nixlore.dev> <43133.patch.923e2af1d497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#issuecomment-432772811
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43133#discussion_r227913695
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar 
+> diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
+> @@ -0,0 +1,57 @@
+> +{ stdenv, fetchgit, fetchpatch, pkgconfig, meson, ninja, vala, python3, gtk-doc, docbook_xsl, docbook_xml_dtd_43, docbook_xml_dtd_412, glib, check, gobjectIntrospection }:
 
-I think this is ready enough I guess :smile: 
-
-All patches that I could upstream have been merged.
+fetchpatch no longer used
