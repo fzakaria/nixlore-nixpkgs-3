@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mytetra: support opening urls under wayland
-Date: Wed, 24 Oct 2018 09:23:06 +0000
-Message-ID: <48641.c432582053@nixpkgs.nixlore.dev>
-In-Reply-To: <48641@nixpkgs.nixlore.dev>
-References: <48641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.nbxmpp: 0.6.6 -> 0.6.8
+Date: Wed, 24 Oct 2018 09:24:29 +0000
+Message-ID: <48977.c432582525@nixpkgs.nixlore.dev>
+In-Reply-To: <48977@nixpkgs.nixlore.dev>
+References: <48977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48641#issuecomment-432582053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48977#issuecomment-432582525
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48641&attempt_id=bbd284fb-811b-4214-8105-8d938795535a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48977&attempt_id=25f09ed8-b1f9-4bb0-a192-67d464120245)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mytetra
+Attempted: python36Packages.nbxmpp
 
 Partial log (click to expand)
 ```
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+OK
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-
+OK
+/nix/store/bkpa91d07fpbnqf7xnzcnldawcg0p7sq-python3.6-nbxmpp-0.6.8
 ```
