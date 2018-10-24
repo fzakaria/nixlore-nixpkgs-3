@@ -1,33 +1,50 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libmikmod: remove duplicate libpulseaudio dep
-Date: Wed, 24 Oct 2018 22:33:15 +0000
-Message-ID: <49079.patch.4807e0428301@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bb: add Darwin compatibility
+Date: Wed, 24 Oct 2018 22:33:16 +0000
+Message-ID: <49079.patch.c49aa0d0dfb2@nixpkgs.nixlore.dev>
 In-Reply-To: <49079@nixpkgs.nixlore.dev>
 References: <49079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079/commits/4807e0428301d6e9a73feb3b3caccce8d896da93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079/commits/c49aa0d0dfb223675ca956f01747d97bdfb37005
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is already included as a propagatedBuildInput, so no need to have
-it also be a buildInput.
+It even has working sound, unlike on Linux!
 ---
- pkgs/development/libraries/libmikmod/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/bb/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmikmod/default.nix b/pkgs/development/libraries/libmikmod/default.nix
-index c509fcd2b4f8..c83d2610dbfa 100644
---- a/pkgs/development/libraries/libmikmod/default.nix
-+++ b/pkgs/development/libraries/libmikmod/default.nix
-@@ -11,7 +11,7 @@ in stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/misc/bb/default.nix b/pkgs/applications/misc/bb/default.nix
+index 0689843af612..f085e4bd7dd5 100644
+--- a/pkgs/applications/misc/bb/default.nix
++++ b/pkgs/applications/misc/bb/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, aalib, ncurses, xorg, libmikmod }:
++{ stdenv, lib, fetchurl, darwin, aalib, ncurses, xorg, libmikmod }:
  
-   buildInputs = [ texinfo ]
--    ++ optionals stdenv.isLinux [ alsaLib libpulseaudio ]
-+    ++ optional stdenv.isLinux alsaLib
-     ++ optional stdenv.isDarwin CoreAudio;
-   propagatedBuildInputs =
-     optional stdenv.isLinux libpulseaudio;
+ stdenv.mkDerivation rec {
+   name    = "bb-${version}";
+@@ -12,13 +12,17 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     aalib ncurses libmikmod
+     xorg.libXau xorg.libXdmcp xorg.libX11
+-  ];
++  ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.CoreAudio;
+ 
+-  meta = with stdenv.lib; {
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    sed -i -e '/^#include <malloc.h>$/d' *.c
++  '';
++
++  meta = with lib; {
+     homepage    = http://aa-project.sourceforge.net/bb;
+     description = "AA-lib demo";
+     license     = licenses.gpl2;
+     maintainers = [ maintainers.rnhmjoj ];
+-    platforms   = platforms.linux;
++    platforms   = platforms.unix;
+   };
+ }
