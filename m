@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.zope_deprecation: 4.1.2 -> 4.2.0
-Date: Wed, 24 Oct 2018 03:17:04 +0000
-Message-ID: <48930.c432497787@nixpkgs.nixlore.dev>
-In-Reply-To: <48930@nixpkgs.nixlore.dev>
-References: <48930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] misc pkgs: Darwin -> Linux cross compilation for 18.09
+Date: Wed, 24 Oct 2018 03:30:02 +0000
+Message-ID: <48931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48930#issuecomment-432497787
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48930&attempt_id=40547259-a51c-4e38-803f-9bc49720370c)
+###### Motivation for this change
 
-Attempted: python36Packages.zope_deprecation
+Backport of #46534. (Like original) musl alone works for now, and carefully tweaked to avoid mass rebuild.
 
-Partial log (click to expand)
-```
-test_string_specifier (zope.deprecation.tests.Test_deprecated) ... ok
-test_string_specifier_sys_modules_already_mutated (zope.deprecation.tests.Test_deprecated) ... ok
-test_it (zope.deprecation.tests.Test_import_aliases) ... ok
-test_unsupported_None (zope.deprecation.tests.Test_moved) ... ok
-test_unsupported_not_None (zope.deprecation.tests.Test_moved) ... ok
+###### Things done
 
-----------------------------------------------------------------------
-Ran 53 tests in 0.005s
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48931
+base-commit: df29219f5118dd1ae1d02108aeea4484e20d67e8
