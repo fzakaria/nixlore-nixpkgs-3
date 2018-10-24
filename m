@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.ipaddr: 2.1.11 -> 2.2.0
-Date: Wed, 24 Oct 2018 18:06:19 +0000
-Message-ID: <49061.c432767623@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 18:06:23 +0000
+Message-ID: <49061.c432767641@nixpkgs.nixlore.dev>
 In-Reply-To: <49061@nixpkgs.nixlore.dev>
 References: <49061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49061#issuecomment-432767623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49061#issuecomment-432767641
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49061&attempt_id=138fd327-a4ab-46bf-946d-9849cb16d523)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49061&attempt_id=911b2db3-4144-4bc1-887d-75d16fd1961e)
 
 Attempted: python27Packages.ipaddr
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/xcvk98jnzfzp2hwr7jb6rigy26wf8frr-python2.7-ipaddr-2.2.0
+/nix/store/vqlsygpvmz7mcalxix664qdfwm3il6rk-python2.7-ipaddr-2.2.0
 ```
