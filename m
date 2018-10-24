@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.twilio: 6.8.0 -> 6.19.1
-Date: Wed, 24 Oct 2018 04:30:11 +0000
-Message-ID: <48940.c432509035@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 04:30:28 +0000
+Message-ID: <48940.c432509084@nixpkgs.nixlore.dev>
 In-Reply-To: <48940@nixpkgs.nixlore.dev>
 References: <48940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48940#issuecomment-432509035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48940#issuecomment-432509084
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48940&attempt_id=26c547e7-3642-4d39-a323-a1ef8dc5eefe)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48940&attempt_id=e52b9805-5499-4681-b84b-951a05970ed2)
 
 Attempted: python36Packages.twilio
 
 Partial log (click to expand)
 ```
-test_list_request (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
-test_read_empty_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
-test_read_full_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
-test_update_request (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
-test_update_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+test_lower_camel_empty_string (tests.unit.twiml.TwilioTest) ... ok
+test_lower_camel_multi_word (tests.unit.twiml.TwilioTest) ... ok
+test_lower_camel_multi_word_mixed_case (tests.unit.twiml.TwilioTest) ... ok
+test_lower_camel_none (tests.unit.twiml.TwilioTest) ... ok
+test_lower_camel_single_word (tests.unit.twiml.TwilioTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 2505 tests in 9.322s
+Ran 2505 tests in 14.266s
 
 OK
 ```
