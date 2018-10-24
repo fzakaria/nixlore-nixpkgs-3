@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python36Packages.django_classytags: 0.6.1 -> 0.8.0
-Date: Wed, 24 Oct 2018 12:51:26 +0000
-Message-ID: <49003.c432641936@nixpkgs.nixlore.dev>
-In-Reply-To: <49003@nixpkgs.nixlore.dev>
-References: <49003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package modem-manager-gui
+Date: Wed, 24 Oct 2018 12:53:26 +0000
+Message-ID: <48959.rc227773941@nixpkgs.nixlore.dev>
+In-Reply-To: <48959.patch.6d34e36ed7a9@nixpkgs.nixlore.dev>
+References: <48959@nixpkgs.nixlore.dev> <48959.patch.6d34e36ed7a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49003#issuecomment-432641936
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r227773941
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49003&attempt_id=b6ea6ea1-3439-4db0-920f-9d579b4c16f9)
+> diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  src = fetchhg {
+> +    url = https://linuxonly@bitbucket.org/linuxonly/modem-manager-gui;
+> +    rev = "8bcf842";
+> +    sha256 = "04p08gzvi068bd3slbnaghajwzp4h5jacib640k5shngqimkl84p";
+> +  };
+> +
+> +  buildInputs = [
 
-Attempted: python36Packages.django_classytags
-
-Partial log (click to expand)
-```
-Processing ./django_classy_tags-0.8.0-py2.py3-none-any.whl
-Requirement already satisfied: Django>1.3 in /nix/store/b6g5wsgqigbv2gcnir4x2g3i9pv343m4-python3.6-Django-1.11.16/lib/python3.6/site-packages (from django-classy-tags==0.8.0) (1.11.16)
-Requirement already satisfied: pytz in /nix/store/9hns3297dvdf7yxg5fp7xk8pyyk4fxbc-python3.6-pytz-2018.5/lib/python3.6/site-packages (from Django>1.3->django-classy-tags==0.8.0) (2018.5)
-Installing collected packages: django-classy-tags
-Successfully installed django-classy-tags-0.8.0
-/private/tmp/nix-build-python3.6-django-classy-tags-0.8.0.drv-0/django-classy-tags-0.8.0
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7hj39hihm52awvypzhni3fi82q7wn2q2-python3.6-django-classy-tags-0.8.0/lib
-patching script interpreter paths in /nix/store/7hj39hihm52awvypzhni3fi82q7wn2q2-python3.6-django-classy-tags-0.8.0
-```
+It seems you forgot to add meson to nativeBuildInputs.
