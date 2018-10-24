@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.pycountry: 1.17 -> 18.5.26
-Date: Wed, 24 Oct 2018 11:48:01 +0000
-Message-ID: <48997.c432623602@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 11:48:09 +0000
+Message-ID: <48997.c432623625@nixpkgs.nixlore.dev>
 In-Reply-To: <48997@nixpkgs.nixlore.dev>
 References: <48997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48997#issuecomment-432623602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48997#issuecomment-432623625
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48997&attempt_id=a64d2c72-cfcb-4e09-aecb-33ff176d9c64)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48997&attempt_id=d5756673-a865-468d-9621-2069eecd545e)
 
 Attempted: python36Packages.pycountry
 
