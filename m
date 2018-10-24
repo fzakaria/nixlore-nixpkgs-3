@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 20:22:44 +0000
-Message-ID: <49055.c432814199@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: wrap with openmp in LD_LIBRARY_PATH
+Date: Wed, 24 Oct 2018 20:32:17 +0000
+Message-ID: <48926.rc227949155@nixpkgs.nixlore.dev>
+In-Reply-To: <48926.rc227587833@nixpkgs.nixlore.dev>
+References: <48926@nixpkgs.nixlore.dev> <48926.rc227587833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432814199
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#discussion_r227949155
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=d527aad2-f619-4015-b410-ded43f8b6a2a)
+> diff --git a/pkgs/development/libraries/science/math/mkl/default.nix b/pkgs/development/libraries/science/math/mkl/default.nix
+> @@ -82,4 +26,77 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +      then "1224dln7n8px1rk8biiggf77wjhxh8mzw0hd8zlyjm8i6j8w7i12"
+> +      else "0d8ai0wi8drp071acqkm1wv6vyg12010y843y56zzi1pql81xqvx";
+> +
+> +    inherit meta;
+> +  };
+> +
+> +  libvar = if stdenvNoCC.isDarwin then "DYLD_LIBRARY_PATH" else "LD_LIBRARY_PATH";
+> +in
 
-Attempted: python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-++ '[' -z '' ']'
-++ return 0
-+ set -u
-+ eval 'set +o nounset'
-++ set +o nounset
-+ return 0
-+ '[' -n '' ']'
-+ exit 1
-builder for '/nix/store/j1gdfyd0g9lydx7nyk8brkvlnfqfiv7i-python3.6-pyarrow-0.9.0.drv' failed with exit code 1
-error: build of '/nix/store/j1gdfyd0g9lydx7nyk8brkvlnfqfiv7i-python3.6-pyarrow-0.9.0.drv' failed
-```
+Makes sense; updated accordingly!
