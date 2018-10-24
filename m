@@ -1,15 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_Merge_remote-tracking_branch_'upstream/release-18.0?= =?utf-8?q?9'_into_darwin-to-=E2=80=A6?=
-Date: Wed, 24 Oct 2018 03:30:06 +0000
-Message-ID: <48931.patch.0afc9ca7a8a7@nixpkgs.nixlore.dev>
-In-Reply-To: <48931@nixpkgs.nixlore.dev>
-References: <48931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/xrdp: allow extra keymap files to be installed
+Date: Wed, 24 Oct 2018 03:36:54 +0000
+Message-ID: <48932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931/commits/0afc9ca7a8a7ced7e80f5c4943700395b72542ce
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48932
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0afc9ca7a8a7ced7e80f5c4943700395b72542ce is a merge and has no patch of its own.]
+###### Motivation for this change
+
+Allow one to use non us keyboards inside xrdp session.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Tested in separatly using `nixos-rebuild build-vm`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48932
+base-commit: 79c2ed6b603550501bc684aa768616a5bf3341a2
