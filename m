@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.mail-parser: 3.3.1 -> 3.4.1
-Date: Wed, 24 Oct 2018 09:08:44 +0000
-Message-ID: <48974.c432577199@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 09:09:13 +0000
+Message-ID: <48974.c432577349@nixpkgs.nixlore.dev>
 In-Reply-To: <48974@nixpkgs.nixlore.dev>
 References: <48974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48974#issuecomment-432577199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48974#issuecomment-432577349
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48974&attempt_id=38d402a2-83fc-445f-85bc-af5436dc8513)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48974&attempt_id=175a45ac-9eb3-4115-847a-fb44dcbb882d)
 
 Attempted: python36Packages.mail-parser
 
