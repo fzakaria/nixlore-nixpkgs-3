@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.pycares: 1.0.0 -> 2.3.0
-Date: Wed, 24 Oct 2018 09:57:15 +0000
-Message-ID: <48983.c432593278@nixpkgs.nixlore.dev>
-In-Reply-To: <48983@nixpkgs.nixlore.dev>
-References: <48983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-remote: 2.0.5 -> 2.1.0
+Date: Wed, 24 Oct 2018 09:57:22 +0000
+Message-ID: <48982.c432593315@nixpkgs.nixlore.dev>
+In-Reply-To: <48982@nixpkgs.nixlore.dev>
+References: <48982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48983#issuecomment-432593278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48982#issuecomment-432593315
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48983&attempt_id=6b0b07ef-6b28-4673-933d-dfa17f8c3a55)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48982&attempt_id=b46bc987-d7fd-4fa0-bc94-db6c184848c6)
 
-Attempted: python36Packages.pycares
+Attempted: neovim-remote
 
 Partial log (click to expand)
 ```
-Successfully installed pycares-2.3.0
-/build/pycares-2.3.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0
-shrinking /nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0/lib/python3.6/site-packages/pycares/_core.cpython-36m-aarch64-linux-gnu.so
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0/lib
-patching script interpreter paths in /nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0
-checking for references to /build in /nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0...
-/nix/store/laphy9y6wgq6zgkg8bry3fgwanq3wkgc-python3.6-pycares-2.3.0
+writing top-level names to neovim_remote.egg-info/top_level.txt
+reading manifest file 'neovim_remote.egg-info/SOURCES.txt'
+writing manifest file 'neovim_remote.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/j42yvrm137q5gfrk3ssc49vjrbsi72qg-python3.6-neovim-remote-2.1.0
 ```
