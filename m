@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 21:51:21 +0000
-Message-ID: <49055.c432840960@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.sway-beta: module init (temporary until sway-beta becomes sway-1.0)
+Date: Wed, 24 Oct 2018 21:52:35 +0000
+Message-ID: <48916.r168131656@nixpkgs.nixlore.dev>
+In-Reply-To: <48916@nixpkgs.nixlore.dev>
+References: <48916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432840960
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48916#pullrequestreview-168131656
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=1b1409c7-9585-4651-b62a-d9e0b8a1a818)
+Approved.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: python3Packages.pyarrow
+LGTM
+@xeji @matthewbauer If you don't have any complaints I'd merge it tomorrow (or feel free to merge it yourself if you want).
 
-Partial log (click to expand)
-```
+> At this point can’t we just ask users to put sway in systemPackages? That seems like an easier thing here.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+@matthewbauer Good point, the module was pretty minimal at the time of your comment. But IMO the current version is already helpful and makes it easier to try out Sway and it's also possible that the module will grow until the final release of Sway 1.0 (the documentation isn't completely up-to-date yet).
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Reviewed-by: primeos <primeos@users.noreply.github.com>
