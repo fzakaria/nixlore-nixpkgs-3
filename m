@@ -1,40 +1,31 @@
-From: "albertov" <albertov@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ld.gold crashes or produces invalid executables when Musl is used as a libc
-Date: Wed, 24 Oct 2018 18:43:29 +0000
-Message-ID: <49071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antibody: 3.7.0 -> 4.0.0
+Date: Wed, 24 Oct 2018 18:44:05 +0000
+Message-ID: <49068.c432780767@nixpkgs.nixlore.dev>
+In-Reply-To: <49068@nixpkgs.nixlore.dev>
+References: <49068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071
-X-GitHub-Login: albertov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49068#issuecomment-432780767
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49068&attempt_id=15ffb9ff-c6ae-4437-83b8-58e8c526d5f6)
 
-`ld.gold` crashes or produces invalid executables when using the musl libc. This prevents the use of musl and GHC on `armv7l` (where it also manifests itself) since GHC requires `ld.gold` on that platform to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
+Attempted: antibody
 
-This also affects `lld` from LLVM 4 apparently
-
-### Steps to reproduce
-```sh
-nix-build -E 'let pkgs = (import <nixpkgs> {}).pkgsMusl; in pkgs.hello.overrideDerivation(_: {CFLAGS="-fuse-ld=gold";})'
+Partial log (click to expand)
 ```
-The above command either fails (on a bare-metal x86_64 system) or produces an executable which segfaults at start (on a x86_64 system running on VM in a laptop). Interestingly, if one passes `-static_libgcc` the produced executable is apparently correct inside the VM but also fails to be created on the bare-metal machine.
-
-## Technical details
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin
+shrinking /nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin/bin/antibody
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin/bin
+patching script interpreter paths in /nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin
+checking for references to /build in /nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin...
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+/nix/store/q18na4a21fp5ncv8qq7w5qg9jgw4c7cg-antibody-4.0.0-bin
 ```
-$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.78, NixOS, 18.09.1007.f8d156f44fb (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
- - channels(root): `"nixos-18.09.1007.f8d156f44fb"`
- - channels(alberto): `"nixos-18.03pre120031.7ebacd1a43, nixpkgs-18.03pre119383.eafd703a63"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-The above system is the desktop bare-metal one
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49071
