@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.smart_open: 1.6.0 -> 1.7.1
-Date: Wed, 24 Oct 2018 04:27:14 +0000
-Message-ID: <48939.c432508558@nixpkgs.nixlore.dev>
-In-Reply-To: <48939@nixpkgs.nixlore.dev>
-References: <48939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.twilio: 6.8.0 -> 6.19.1
+Date: Wed, 24 Oct 2018 04:30:11 +0000
+Message-ID: <48940.c432509035@nixpkgs.nixlore.dev>
+In-Reply-To: <48940@nixpkgs.nixlore.dev>
+References: <48940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48939#issuecomment-432508558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48940#issuecomment-432509035
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48939&attempt_id=1e5a7944-93e5-490a-8fd3-66b186cc6db4)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48940&attempt_id=26c547e7-3642-4d39-a323-a1ef8dc5eefe)
 
-Attempted: python36Packages.smart_open
+Attempted: python36Packages.twilio
 
 Partial log (click to expand)
 ```
-Installing collected packages: smart-open
-Successfully installed smart-open-1.7.1
-/build/smart_open-1.7.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7c7jcsl6ghb9y3lghw78z1yla8hww8bz-python3.6-smart_open-1.7.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7c7jcsl6ghb9y3lghw78z1yla8hww8bz-python3.6-smart_open-1.7.1/lib
-patching script interpreter paths in /nix/store/7c7jcsl6ghb9y3lghw78z1yla8hww8bz-python3.6-smart_open-1.7.1
-checking for references to /build in /nix/store/7c7jcsl6ghb9y3lghw78z1yla8hww8bz-python3.6-smart_open-1.7.1...
-/nix/store/7c7jcsl6ghb9y3lghw78z1yla8hww8bz-python3.6-smart_open-1.7.1
+test_list_request (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+test_read_empty_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+test_read_full_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+test_update_request (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+test_update_response (tests.integration.accounts.v1.credential.test_aws.AwsTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 2505 tests in 9.322s
+
+OK
 ```
