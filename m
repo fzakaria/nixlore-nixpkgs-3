@@ -1,31 +1,42 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.flask_migrate: 2.2.1 -> 2.3.0
-Date: Wed, 24 Oct 2018 15:13:11 +0000
-Message-ID: <49020.c432700518@nixpkgs.nixlore.dev>
-In-Reply-To: <49020@nixpkgs.nixlore.dev>
-References: <49020@nixpkgs.nixlore.dev>
+Subject: nix-shell -p broke in latest NixOS release
+Date: Wed, 24 Oct 2018 15:15:06 +0000
+Message-ID: <49029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49020#issuecomment-432700518
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49029
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49020&attempt_id=420688a3-dff8-44e5-980b-c6397accb5d8)
+## Issue description
 
-Attempted: python36Packages.flask_migrate
-
-Partial log (click to expand)
 ```
-test_custom_directory (tests.test_migrate_flaskcli.TestMigrate) ... ok
-test_migrate_upgrade (tests.test_migrate_flaskcli.TestMigrate) ... ok
-test_multidb_migrate_upgrade (tests.test_multidb_migrate.TestMigrate) ... ok
-test_multidb_migrate_upgrade (tests.test_multidb_migrate_flaskcli.TestMigrate) ... ok
+$ nix-shell -p 'nixos.python3'
+error: value is a function while a set was expected, at (string):1:94
+(use '--show-trace' to show detailed location information)
 
-----------------------------------------------------------------------
-Ran 10 tests in 29.856s
-
-OK
-/nix/store/yvvzz8z53nzfbdxz0ajng157rrbxk3bk-python3.6-Flask-Migrate-2.3.0
 ```
+
+
+
+### Steps to reproduce
+update, and try to use `nix-shell -p`
+
+
+## Technical details
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.892.c06f5302f63 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09.892.c06f5302f63"`
+ - channels(arian): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49029
