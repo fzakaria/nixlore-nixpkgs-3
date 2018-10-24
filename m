@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.mail-parser: 3.3.1 -> 3.4.1
-Date: Wed, 24 Oct 2018 09:26:55 +0000
-Message-ID: <48974.c432583332@nixpkgs.nixlore.dev>
-In-Reply-To: <48974@nixpkgs.nixlore.dev>
-References: <48974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
+Date: Wed, 24 Oct 2018 09:28:53 +0000
+Message-ID: <48768.c432583968@nixpkgs.nixlore.dev>
+In-Reply-To: <48768@nixpkgs.nixlore.dev>
+References: <48768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48974#issuecomment-432583332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-432583968
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48974&attempt_id=7f428ace-19ec-4350-8c94-704e0a09d354)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=039c6d88-09f7-4790-992f-e6cffa70b155)
 
-Attempted: python36Packages.mail-parser
+Attempted: python
 
 Partial log (click to expand)
 ```
-        "MultipartInvariantViolationDefect: A message claimed to be a multipart but no subparts were found."
-      ]
-    }
-  ],
-  "defects_categories": [
-    "MultipartInvariantViolationDefect",
-    "StartBoundaryNotFoundDefect"
-  ]
-}
-/nix/store/0wb8mmv71pflpdr9xi8649zf2z450pl7-python3.6-mail-parser-3.4.1
+cannot build derivation '/nix/store/l5yxf7p7lvh2hxcjmngzjrimc84ixahm-python-2.7.15.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/34y018y4wj5xch6bfvl2jn72cxwb68w1-libtool-2.4.6.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/hw3m804zwzgfq3jz8qv26axb3xiv32f7-hook.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/bjcd7039djchlff287nm00z7fcc5in3l-flex-2.6.4.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/9fc9pvfqnffg6fyl5yrhm179d4w6sqxx-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/34famp2vk784czlsfzj139y94ii8hqp6-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/05jxpplgs9r2cgf09gs5f1h3flaqhxrn-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/na5vdr8837h0ms2gjjm9xkl5kklp8wl7-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv': 14 dependencies couldn't be built
+error: build of '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv' failed
 ```
