@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: enable parallel building
-Date: Wed, 24 Oct 2018 12:05:58 +0000
-Message-ID: <46406.c432628473@nixpkgs.nixlore.dev>
-In-Reply-To: <46406@nixpkgs.nixlore.dev>
-References: <46406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] misc pkgs: Darwin -> Linux cross compilation
+Date: Wed, 24 Oct 2018 14:35:53 +0000
+Message-ID: <46534.merged.1540391753@nixpkgs.nixlore.dev>
+In-Reply-To: <46534@nixpkgs.nixlore.dev>
+References: <46534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46406#issuecomment-432628473
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46534
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Anyone knows who to poke to put this PR in its Hydra jobset so that we can give log files to upstream and they can fix the issue?
+Merged into master as 7d96d1502015877d12a816658f0bf3bfc7540129.
