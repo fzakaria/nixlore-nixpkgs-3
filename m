@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.python-jsonrpc-server: 0.0.1 -> 0.0.2
-Date: Wed, 24 Oct 2018 08:05:40 +0000
-Message-ID: <48941.merged.1540368340@nixpkgs.nixlore.dev>
-In-Reply-To: <48941@nixpkgs.nixlore.dev>
-References: <48941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fmtlib: add pkgconfig
+Date: Wed, 24 Oct 2018 08:06:56 +0000
+Message-ID: <48960.rc227681338@nixpkgs.nixlore.dev>
+In-Reply-To: <48960.patch.65e103c48213@nixpkgs.nixlore.dev>
+References: <48960@nixpkgs.nixlore.dev> <48960.patch.65e103c48213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48960#discussion_r227681338
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fdc49328ef7f4800ec06ce389ba1507857839c8.
+> diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+> @@ -17,6 +18,15 @@ stdenv.mkDerivation rec {
+> [...]
+>                   "-DBUILD_SHARED_LIBS=${if enableShared then "ON" else "OFF"}" ];
+> +  postInstall = ''
+> +    mkdir -pv $out/lib/pkgconfig
+> +    cd $src
+> +    cd /build/source
+> +    pc="fmt.pc"
+> +    substituteInPlace "$pc" --replace "@out@" "$out"
+> +    substituteInPlace "$pc" --replace "@version@" "${version}"
+
+You can use `substituteAll` here which does the '@variable@' substitution out of the box.
