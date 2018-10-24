@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.filebytes: 0.9.12 -> 0.9.17
-Date: Wed, 24 Oct 2018 12:26:43 +0000
-Message-ID: <49001.c432634362@nixpkgs.nixlore.dev>
-In-Reply-To: <49001@nixpkgs.nixlore.dev>
-References: <49001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.12.1 -> 1.12.2
+Date: Wed, 24 Oct 2018 12:29:27 +0000
+Message-ID: <49002.c432635231@nixpkgs.nixlore.dev>
+In-Reply-To: <49002@nixpkgs.nixlore.dev>
+References: <49002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49001#issuecomment-432634362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49002#issuecomment-432635231
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49001&attempt_id=f2998edd-d6ea-459c-8bdf-86543df9132c)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49002&attempt_id=1d478183-1329-4113-8370-c224327afa13)
 
-Attempted: python36Packages.filebytes
+The following builds were skipped because they don't evaluate on x86_64-darwin: libinput
 
 Partial log (click to expand)
 ```
-writing top-level names to filebytes.egg-info/top_level.txt
-reading manifest file 'filebytes.egg-info/SOURCES.txt'
-writing manifest file 'filebytes.egg-info/SOURCES.txt'
-running build_ext
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-OK
-/nix/store/2by6zwd3qxdn0wilgy9d91sxws3ph83g-python3.6-filebytes-0.9.17
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
