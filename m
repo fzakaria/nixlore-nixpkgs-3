@@ -1,98 +1,86 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] darwin.cf-private: include headers from osx_private_sdk
-Date: Wed, 24 Oct 2018 23:28:02 +0000
-Message-ID: <49081.patch.0fcd2ca7b2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wxmac: include cf-private
+Date: Wed, 24 Oct 2018 23:28:03 +0000
+Message-ID: <49081.patch.0df3d8d6c40f@nixpkgs.nixlore.dev>
 In-Reply-To: <49081@nixpkgs.nixlore.dev>
 References: <49081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49081/commits/0fcd2ca7b2e313f88687037a835555b31a0892b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49081/commits/0df3d8d6c40f3c323fece42b283f45227f5ea88e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes things like CFURLGetFSRef which are not part of the
-swift-corelibs CoreFoundation.
----
- pkgs/os-specific/darwin/cf-private/default.nix | 16 +++++++++-------
- pkgs/top-level/darwin-packages.nix             |  6 ++++--
- 2 files changed, 13 insertions(+), 9 deletions(-)
+Fixes build failure because CoreFoundation doesn't include
+CFURLGetFSRef anymore.
 
-diff --git a/pkgs/os-specific/darwin/cf-private/default.nix b/pkgs/os-specific/darwin/cf-private/default.nix
-index 3fac20d23c78..dc1b0112a219 100644
---- a/pkgs/os-specific/darwin/cf-private/default.nix
-+++ b/pkgs/os-specific/darwin/cf-private/default.nix
-@@ -1,4 +1,4 @@
--{ CF, apple_sdk }:
-+{ CF, apple_sdk, osx_private_sdk }:
+    clang++ -mmacosx-version-min=10.7 -c -o basedll_filefn.o  -D__WXOSX_COCOA__      -DWXBUILDING      -I./src/regex  -DwxUSE_GUI=0 -DWXMAKINGDLL_BASE -DwxUSE_BASE=1 -dynamic -fPIC -DPIC -Wall -Wundef -Wunused-parameter -Wno-ctor-dtor-privacy -Woverloaded-virtual -Wno-deprecated-declarations -D_FILE_OFFSET_BITS=64 -I/private/tmp/nix-build-wxmac-3.0.2.drv-0/wxWidgets-3.0.2/lib/wx/include/osx_cocoa-unicode-3.0 -I./include -O2 -fno-strict-aliasing -fno-common  ./src/common/filefn.cpp
+    ./src/common/filefn.cpp:849:18: error: use of undeclared identifier 'CFURLCreateFromFSRef'
+        fullURLRef = CFURLCreateFromFSRef(NULL, fsRef);
+                     ^
+    ./src/common/filefn.cpp:875:14: error: use of undeclared identifier 'CFURLGetFSRef'
+            if ( CFURLGetFSRef(url, fsRef) == false )
+---
+ pkgs/development/libraries/wxwidgets/3.0/mac.nix | 10 ++++++----
+ pkgs/top-level/all-packages.nix                  |  3 ++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/wxwidgets/3.0/mac.nix b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
+index 9c307b2d15ae..a13ade3bb740 100644
+--- a/pkgs/development/libraries/wxwidgets/3.0/mac.nix
++++ b/pkgs/development/libraries/wxwidgets/3.0/mac.nix
+@@ -1,11 +1,9 @@
+ { stdenv, fetchurl, fetchpatch, expat, libiconv, libjpeg, libpng, libtiff, zlib
+ # darwin only attributes
+-, derez, rez, setfile
++, cf-private, derez, rez, setfile
+ , AGL, Cocoa, Kernel
+ }:
  
- # cf-private is a bit weird, but boils down to CF with a weird setup-hook that
- # makes a build link against the system CoreFoundation rather than our pure one.
-@@ -13,10 +13,10 @@
- # because of their magic "toll-free bridging" support, the symbols for those types
- # live in CoreFoundation with an ObjC runtime. And because that isn't public, we have
- # this hack in place to let people link properly anyway. Phew!
--# 
-+#
- # This can be revisited if Apple ever decide to release the ObjC backend in a publicly
- # buildable form.
--# 
-+#
- # This doesn't really need to rebuild CF, but it's cheap, and adding a setup hook to
- # an existing package was annoying. We need a buildEnv that knows how to add those
- CF.overrideAttrs (orig: {
-@@ -38,22 +38,24 @@ CF.overrideAttrs (orig: {
-   # this is watchman, who can almost certainly switch to the pure CF once the header
-   # and functionality is merged in.
-   installPhase = orig.installPhase + ''
-+    # Copy or overwrite private headers, some of these might already
-+    # exist in CF but the private versions have more information.
-     basepath="Library/Frameworks/CoreFoundation.framework/Headers"
--    path="$basepath/CFFileDescriptor.h"
-+    cp -Lfv --no-preserve mode ${osx_private_sdk}/include/CoreFoundationPrivateHeaders/* "$out/$basepath"
+-with stdenv.lib;
+-
+ stdenv.mkDerivation rec {
+   version = "3.0.2";
+   name = "wxmac-${version}";
+@@ -55,6 +53,10 @@ stdenv.mkDerivation rec {
+     expat libiconv libjpeg libpng libtiff zlib
+     derez rez setfile
+     Cocoa Kernel
++
++    # Needed for CFURLGetFSRef, etc. which have deen deprecated
++    # since 10.9 and are not part of swift-corelibs CoreFoundation.
++    cf-private
+   ];
  
-     # Append the include at top level or nobody will notice the header we're about to add
-     sed -i '/CFNotificationCenter.h/a #include <CoreFoundation/CFFileDescriptor.h>' \
-       "$out/$basepath/CoreFoundation.h"
+   propagatedBuildInputs = [ AGL ];
+@@ -98,7 +100,7 @@ stdenv.mkDerivation rec {
  
--    cp ${apple_sdk.frameworks.CoreFoundation}/$path $out/$path
-+    cp ${apple_sdk.frameworks.CoreFoundation}/$basepath/CFFileDescriptor.h $out/$basepath/CFFileDescriptor.h
-   '' +
-   # This one is less likely to go away, but I'll mention it anyway. The issue is at
-   # https://bugs.swift.org/browse/SR-8744, and the main user I know of is qtbase
-   ''
--    path="$basepath/CFURLEnumerator.h"    
-+    path="$basepath/CFURLEnumerator.h"
-     sed -i '/CFNotificationCenter.h/a #include <CoreFoundation/CFURLEnumerator.h>' \
-       "$out/$basepath/CoreFoundation.h"
+   enableParallelBuilding = true;
  
-     cp ${apple_sdk.frameworks.CoreFoundation}/$path $out/$path
-   '';
--})
-\ No newline at end of file
-+})
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 3bf7c31b7008..78ca0d20908d 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -31,7 +31,9 @@ in
-     libcxxabi = pkgs.libcxxabi;
+-  meta = {
++  meta = with stdenv.lib; {
+     platforms = platforms.darwin;
+     license = licenses.wxWindows;
+     maintainers = [ maintainers.lnl7 ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 41383f055567..bb2e40952b4a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12692,6 +12692,7 @@ with pkgs;
+   wxmac = callPackage ../development/libraries/wxwidgets/3.0/mac.nix {
+     inherit (darwin.apple_sdk.frameworks) AGL Cocoa Kernel;
+     inherit (darwin.stubs) setfile rez derez;
++    inherit (darwin) cf-private;
    };
  
--  cf-private = callPackage ../os-specific/darwin/cf-private { inherit (darwin) CF apple_sdk; };
-+  cf-private = callPackage ../os-specific/darwin/cf-private {
-+    inherit (darwin) CF apple_sdk osx_private_sdk;
-+  };
+   wxSVG = callPackage ../development/libraries/wxSVG {
+@@ -21133,7 +21134,7 @@ with pkgs;
+   liblapackWithAtlas = liblapack;
  
-   DarwinTools = callPackage ../os-specific/darwin/DarwinTools { };
- 
-@@ -74,7 +76,7 @@ in
-   CoreSymbolication = callPackage ../os-specific/darwin/CoreSymbolication { };
- 
-   CF = callPackage ../os-specific/darwin/swift-corelibs/corefoundation.nix { inherit (darwin) objc4 ICU; };
+   liblbfgs = callPackage ../development/libraries/science/math/liblbfgs { };
 -  
 +
-   # As the name says, this is broken, but I don't want to lose it since it's a direction we want to go in
-   # libdispatch-broken = callPackage ../os-specific/darwin/swift-corelibs/libdispatch.nix { inherit (darwin) apple_sdk_sierra xnu; };
+   lrs = callPackage ../development/libraries/science/math/lrs { };
  
+   m4ri = callPackage ../development/libraries/science/math/m4ri { };
