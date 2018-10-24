@@ -2,17 +2,17 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.pyramid_multiauth: 0.8.0 -> 0.9.0
 Date: Wed, 24 Oct 2018 10:51:36 +0000
-Message-ID: <48989.c432608953@nixpkgs.nixlore.dev>
+Message-ID: <48989.c432608955@nixpkgs.nixlore.dev>
 In-Reply-To: <48989@nixpkgs.nixlore.dev>
 References: <48989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48989#issuecomment-432608953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48989#issuecomment-432608955
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48989&attempt_id=0d557018-8ceb-4598-a1a8-ef2a6ee41c61)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48989&attempt_id=01198c40-996c-4c69-af14-ca3d73906022)
 
 Attempted: python36Packages.pyramid_multiauth
 
@@ -23,9 +23,9 @@ test_stacking_of_remember_and_forget (pyramid_multiauth.tests.MultiAuthPolicyTes
 test_stacking_of_unauthenticated_userid (pyramid_multiauth.tests.MultiAuthPolicyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 17 tests in 0.176s
+Ran 17 tests in 0.339s
 
 OK
 pytestcachePhase
-/nix/store/ygiw0wzhzmzgnydynyif4509sp290wis-python3.6-pyramid_multiauth-0.9.0
+/nix/store/xsdigp01gnvqzdb0iniga42ii9wpvywj-python3.6-pyramid_multiauth-0.9.0
 ```
