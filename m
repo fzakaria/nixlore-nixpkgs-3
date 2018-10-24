@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.prawcore: 0.15.0 -> 1.0.0
-Date: Wed, 24 Oct 2018 07:40:47 +0000
-Message-ID: <48967.c432547585@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 07:42:24 +0000
+Message-ID: <48967.c432548049@nixpkgs.nixlore.dev>
 In-Reply-To: <48967@nixpkgs.nixlore.dev>
 References: <48967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48967#issuecomment-432547585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48967#issuecomment-432548049
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48967&attempt_id=78614bb0-0cb3-493e-9db1-6d1101646ba7)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48967&attempt_id=d83919b6-2110-4bfe-9520-81c49c9e3fb9)
 
 Attempted: python36Packages.prawcore
 
 Partial log (click to expand)
 ```
-test_update__delay_full_time_with_negative_remaining (tests.test_rate_limit.RateLimiterTest) ... ok
-test_update__delay_full_time_with_zero_remaining (tests.test_rate_limit.RateLimiterTest) ... ok
-test_update__no_change_without_headers (tests.test_rate_limit.RateLimiterTest) ... ok
-test_update__values_change_without_headers (tests.test_rate_limit.RateLimiterTest) ... ok
+test_request__with_insufficent_scope (tests.test_sessions.SessionTest) ... ok
+test_request__with_invalid_access_token (tests.test_sessions.SessionTest) ... ok
+test_request__with_invalid_access_token__retry (tests.test_sessions.SessionTest) ... ok
+test_request__with_invalid_authorizer (tests.test_sessions.SessionTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 90 tests in 1.429s
+Ran 90 tests in 0.449s
 
 OK
-/nix/store/pv5q7q9i63hkyh1sdhkik5i41zm06y4r-python3.6-prawcore-1.0.0
+/nix/store/9rcn9493x91zm81xzdqq5y5382ac689c-python3.6-prawcore-1.0.0
 ```
