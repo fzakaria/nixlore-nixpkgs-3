@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "XA21X" <XA21X@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
-Date: Wed, 24 Oct 2018 13:57:52 +0000
-Message-ID: <48768.c432668031@nixpkgs.nixlore.dev>
-In-Reply-To: <48768@nixpkgs.nixlore.dev>
-References: <48768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networking: add ipvlan option
+Date: Wed, 24 Oct 2018 13:58:18 +0000
+Message-ID: <48753.c432668260@nixpkgs.nixlore.dev>
+In-Reply-To: <48753@nixpkgs.nixlore.dev>
+References: <48753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-432668031
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48753#issuecomment-432668260
+X-GitHub-Login: XA21X
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=b2e3c548-f6af-4fdd-8948-ac5507266b58)
+> You have a sandbox if you are using 18.09 or newer btw.
 
-Attempted: python
+Missed that from the release notes, although I was using 18.03 for the tests instead of the 18.09 server where I'm using these changes. Thanks for reminding me to upgrade! :)
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/l5yxf7p7lvh2hxcjmngzjrimc84ixahm-python-2.7.15.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/34y018y4wj5xch6bfvl2jn72cxwb68w1-libtool-2.4.6.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/hw3m804zwzgfq3jz8qv26axb3xiv32f7-hook.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/bjcd7039djchlff287nm00z7fcc5in3l-flex-2.6.4.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/9fc9pvfqnffg6fyl5yrhm179d4w6sqxx-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/34famp2vk784czlsfzj139y94ii8hqp6-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/05jxpplgs9r2cgf09gs5f1h3flaqhxrn-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/na5vdr8837h0ms2gjjm9xkl5kklp8wl7-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv': 14 dependencies couldn't be built
-error: build of '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv' failed
-```
+> I think dhcpcd does use mac addresses while networkd uses duid by default for dhcp.
+
+I've looked through the documentation for dhcpcd and networkd which confirms that only the latter defaults to DUID, but I'm still not sure how networkd's implementation works. If I assume it's similar to dhcpcd, the DUID is generated from some machine UUID which should remain constant for a given VM, and the IAID should also be the same because the ipvlan has the same MAC as *eth1*, which *should* result in a conflict, but it doesn't.
