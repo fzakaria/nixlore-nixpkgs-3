@@ -1,50 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bb: add Darwin compatibility
-Date: Wed, 24 Oct 2018 22:33:16 +0000
-Message-ID: <49079.patch.c49aa0d0dfb2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
+Date: Wed, 24 Oct 2018 22:49:13 +0000
+Message-ID: <49079.c432854550@nixpkgs.nixlore.dev>
 In-Reply-To: <49079@nixpkgs.nixlore.dev>
 References: <49079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079/commits/c49aa0d0dfb223675ca956f01747d97bdfb37005
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#issuecomment-432854550
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It even has working sound, unlike on Linux!
----
- pkgs/applications/misc/bb/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49079&attempt_id=1c0edc0e-001a-4c8a-8091-d9d91765bc06)
 
-diff --git a/pkgs/applications/misc/bb/default.nix b/pkgs/applications/misc/bb/default.nix
-index 0689843af612..f085e4bd7dd5 100644
---- a/pkgs/applications/misc/bb/default.nix
-+++ b/pkgs/applications/misc/bb/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, aalib, ncurses, xorg, libmikmod }:
-+{ stdenv, lib, fetchurl, darwin, aalib, ncurses, xorg, libmikmod }:
- 
- stdenv.mkDerivation rec {
-   name    = "bb-${version}";
-@@ -12,13 +12,17 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     aalib ncurses libmikmod
-     xorg.libXau xorg.libXdmcp xorg.libX11
--  ];
-+  ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.CoreAudio;
- 
--  meta = with stdenv.lib; {
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    sed -i -e '/^#include <malloc.h>$/d' *.c
-+  '';
-+
-+  meta = with lib; {
-     homepage    = http://aa-project.sourceforge.net/bb;
-     description = "AA-lib demo";
-     license     = licenses.gpl2;
-     maintainers = [ maintainers.rnhmjoj ];
--    platforms   = platforms.linux;
-+    platforms   = platforms.unix;
-   };
- }
+Attempted: bb, libmikmod
+
+Partial log (click to expand)
+```
+moving /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1/man to /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1
+shrinking /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1/bin/bb
+gzipping man pages under /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1/bin
+patching script interpreter paths in /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1
+checking for references to /build in /nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1...
+/nix/store/m6f9l3r27q2g14rcynlawdyradlyd08f-bb-1.3rc1
+/nix/store/vixh3283zjr4c0zsm68zrda31z4fyhg5-libmikmod-3.3.11.1
+```
