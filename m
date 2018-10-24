@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 23:11:30 +0000
-Message-ID: <49055.c432858910@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signify: init at v24
+Date: Wed, 24 Oct 2018 23:13:39 +0000
+Message-ID: <48927.rc227990381@nixpkgs.nixlore.dev>
+In-Reply-To: <48927.rc227869335@nixpkgs.nixlore.dev>
+References: <48927@nixpkgs.nixlore.dev> <48927.rc227869335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432858910
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227990381
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=d18dcfb7-31b6-4049-bf30-485351dc2c70)
+> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchurl, libbsd, pkgconfig }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "signify-${version}";
+> +  version = "v24";
 
-The following builds were skipped because they don't evaluate on x86_64-linux: python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Ah yes, the v...
