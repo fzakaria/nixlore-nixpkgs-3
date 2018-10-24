@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 20:08:55 +0000
-Message-ID: <49055.c432809802@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 20:09:23 +0000
+Message-ID: <49055.c432809944@nixpkgs.nixlore.dev>
 In-Reply-To: <49055@nixpkgs.nixlore.dev>
 References: <49055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432809802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432809944
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=7628a04b-e1cc-4a55-94f0-c451df6512ba)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=48b49538-0805-4105-a8e5-4217d24a3c63)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: python3Packages.pyarrow
+The following builds were skipped because they don't evaluate on x86_64-linux: python3Packages.pyarrow
 
 Partial log (click to expand)
 ```
