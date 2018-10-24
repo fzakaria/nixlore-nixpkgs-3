@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensc: 0.18.0 -> 0.19.0
-Date: Wed, 24 Oct 2018 12:31:41 +0000
-Message-ID: <48813.merged.1540384301@nixpkgs.nixlore.dev>
-In-Reply-To: <48813@nixpkgs.nixlore.dev>
-References: <48813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Refactor another ~100 package from python-packages.nix -> python-modules
+Date: Wed, 24 Oct 2018 12:33:00 +0000
+Message-ID: <48633.c432636306@nixpkgs.nixlore.dev>
+In-Reply-To: <48633@nixpkgs.nixlore.dev>
+References: <48633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48813
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48633#issuecomment-432636306
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f43a5bb8a17e543d6dac2aaa595e62d102d641.
+You are welcome! I was aware of your bot and someone told me that it could only work with `fetchPypi` and being in `python-modules`. To me it seems like automation is an important step in the growth of `nix`. Otherwise small package updates will consume too much of our time. I have a bit more free time for the next month and my goal is to really cleanup the python packages in `nix`.
