@@ -1,38 +1,15 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] linux-headers: Temporarily avoid mass rebuild
-Date: Wed, 24 Oct 2018 03:30:05 +0000
-Message-ID: <48931.patch.87dc3df4337a@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/4]_Merge_remote-tracking_branch_'upstream/release-18.0?= =?utf-8?q?9'_into_darwin-to-=E2=80=A6?=
+Date: Wed, 24 Oct 2018 03:30:06 +0000
+Message-ID: <48931.patch.0afc9ca7a8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <48931@nixpkgs.nixlore.dev>
 References: <48931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931/commits/87dc3df4337a69ba640548f47e8e30a6b80bd551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931/commits/0afc9ca7a8a7ced7e80f5c4943700395b72542ce
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is only needed for 18.09, not master
----
- pkgs/os-specific/linux/kernel-headers/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 3f0b8e9b3593..55a6f7e28cd1 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -24,9 +24,11 @@ let
- 
-     extraIncludeDirs = lib.optional stdenvNoCC.hostPlatform.isPowerPC ["ppc"];
- 
--    # "patches" array defaults to 'null' to avoid changing hash
--    # and causing mass rebuild
--    inherit patches;
-+    # TODO no null hack next mass rebuild
-+    patches =
-+      if patches == [] && stdenvNoCC.hostPlatform == stdenvNoCC.buildPlatform
-+      then null
-+      else patches;
- 
-     # TODO avoid native hack next rebuild
-     makeFlags = if stdenvNoCC.hostPlatform == stdenvNoCC.buildPlatform then null else [
+[nixlore: commit 0afc9ca7a8a7ced7e80f5c4943700395b72542ce is a merge and has no patch of its own.]
