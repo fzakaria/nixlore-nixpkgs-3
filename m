@@ -1,33 +1,35 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fmtlib: add pkgconfig
-Date: Wed, 24 Oct 2018 06:25:53 +0000
-Message-ID: <48960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fmtlib: add pkgconfig
+Date: Wed, 24 Oct 2018 06:25:54 +0000
+Message-ID: <48960.patch.a24417219e77@nixpkgs.nixlore.dev>
+In-Reply-To: <48960@nixpkgs.nixlore.dev>
+References: <48960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48960/commits/a24417219e77e54b69fea8c87076068b6e687894
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This enables `fmt` to be usable with meson/pkgconfig.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`) (Indirectly, via a package in an overlay that uses it.)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/fmt/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/48960
-base-commit: f5464f9544cc2cd6b65449bb5f898e02a0a53073
+diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
+index c120f7c9b43f..0b6f27bbbbba 100644
+--- a/pkgs/development/libraries/fmt/default.nix
++++ b/pkgs/development/libraries/fmt/default.nix
+@@ -9,6 +9,12 @@ stdenv.mkDerivation rec {
+     rev = "${version}";
+     sha256 = "1cd8yq8va457iir1hlf17ksx11fx2hlb8i4jml8gj1875pizm0pk";
+   };
++  patches = [
++    pkgs.fetchpatch {
++      url = "https://github.com/fmtlib/fmt/pull/916/commits/57ae5189351665715c98b3b6ca8595b30d83033f.patch";
++      sha256 = "1gy93mb1s1mq746kxj4c564k2mppqp5khqdfa6im88rv29cvrl4y";
++    }
++  ];
+   nativeBuildInputs = [ cmake ];
+   doCheck = true;
+   # preCheckHook ensures the test binaries can find libfmt.so.5
