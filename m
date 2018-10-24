@@ -1,40 +1,38 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] release-cross: Cross compile from all 3 supported platforms
-Date: Wed, 24 Oct 2018 03:30:04 +0000
-Message-ID: <48931.patch.22df9423cd1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] linux-headers: Temporarily avoid mass rebuild
+Date: Wed, 24 Oct 2018 03:30:05 +0000
+Message-ID: <48931.patch.87dc3df4337a@nixpkgs.nixlore.dev>
 In-Reply-To: <48931@nixpkgs.nixlore.dev>
 References: <48931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931/commits/22df9423cd1f87b4390e9f7879636ecd0c508d96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48931/commits/87dc3df4337a69ba640548f47e8e30a6b80bd551
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is only needed for 18.09, not master
 ---
- pkgs/top-level/release-cross.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel-headers/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 0d15d817a66c..89a8af6794f6 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -2,7 +2,7 @@
- */
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index 3f0b8e9b3593..55a6f7e28cd1 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -24,9 +24,11 @@ let
  
- { # The platforms *from* which we cross compile.
--  supportedSystems ? [ "x86_64-linux" "x86_64-darwin" ]
-+  supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]
- , # Strip most of attributes when evaluating to spare memory usage
-   scrubJobs ? true
- }:
-@@ -10,7 +10,7 @@
- with import ./release-lib.nix { inherit supportedSystems scrubJobs; };
+     extraIncludeDirs = lib.optional stdenvNoCC.hostPlatform.isPowerPC ["ppc"];
  
- let
--  nativePlatforms = linux;
-+  nativePlatforms = all;
+-    # "patches" array defaults to 'null' to avoid changing hash
+-    # and causing mass rebuild
+-    inherit patches;
++    # TODO no null hack next mass rebuild
++    patches =
++      if patches == [] && stdenvNoCC.hostPlatform == stdenvNoCC.buildPlatform
++      then null
++      else patches;
  
-   common = {
-     buildPackages.binutils = nativePlatforms;
+     # TODO avoid native hack next rebuild
+     makeFlags = if stdenvNoCC.hostPlatform == stdenvNoCC.buildPlatform then null else [
