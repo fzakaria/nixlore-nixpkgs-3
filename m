@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.mahotas: 1.4.2 -> 1.4.5
-Date: Wed, 24 Oct 2018 08:24:04 +0000
-Message-ID: <48972.c432560711@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 08:24:09 +0000
+Message-ID: <48972.merged.1540369449@nixpkgs.nixlore.dev>
 In-Reply-To: <48972@nixpkgs.nixlore.dev>
 References: <48972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48972#issuecomment-432560711
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48972
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48972&attempt_id=b73ed692-d38b-4048-8492-6817254e6983)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: python36Packages.mahotas
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as c2c1fe1354a18b86800eff0ec92c058fe6477590.
