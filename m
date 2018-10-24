@@ -1,41 +1,28 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.17.4 -> 0.17.5
-Date: Wed, 24 Oct 2018 04:58:17 +0000
-Message-ID: <48944.patch.f4e7d11a2e3f@nixpkgs.nixlore.dev>
-In-Reply-To: <48944@nixpkgs.nixlore.dev>
-References: <48944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: fix #48917 by setting SYSTEMD_TIMEDATED_NTP_SERVICES
+Date: Wed, 24 Oct 2018 04:58:57 +0000
+Message-ID: <48919.c432513194@nixpkgs.nixlore.dev>
+In-Reply-To: <48919@nixpkgs.nixlore.dev>
+References: <48919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48944/commits/f4e7d11a2e3fb28970206bb64cc6f3194aca903d
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48919#issuecomment-432513194
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/junegunn/fzf/blob/master/CHANGELOG.md
----
- pkgs/tools/misc/fzf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I don't this is necessary for ```systemd-timesyncd```: 
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index b85d2bffc341..a882fe9a9ba3 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "fzf-${version}";
--  version = "0.17.4";
-+  version = "0.17.5";
-   rev = "${version}";
- 
-   goPackagePath = "github.com/junegunn/fzf";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "junegunn";
-     repo = "fzf";
--    sha256 = "10k21v9x82imly36lgra8a7rlvz5a1jd49db16g9xc11wx7cdg8g";
-+    sha256 = "04kalm25sn5k24nrdmbkafp4zvxpm2l3rxchvccl0kz0j3szh62z";
-   };
- 
-   outputs = [ "bin" "out" "man" ];
+```
+peter@mildred:~ $ timedatectl
+               Local time: Wed 2018-10-24 12:58:01 +08
+           Universal time: Wed 2018-10-24 04:58:01 UTC
+                 RTC time: Wed 2018-10-24 04:58:01
+                Time zone: Asia/Singapore (+08, +0800)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+```
+
+This is just with ```services.timesyncd.enable = true;``` and no other modifications.
