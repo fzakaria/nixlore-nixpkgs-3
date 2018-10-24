@@ -1,67 +1,59 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] wip
-Date: Wed, 24 Oct 2018 17:26:19 +0000
-Message-ID: <49055.patch.020bd384cbc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] wip
+Date: Wed, 24 Oct 2018 17:26:20 +0000
+Message-ID: <49055.patch.5b349b7856f6@nixpkgs.nixlore.dev>
 In-Reply-To: <49055@nixpkgs.nixlore.dev>
 References: <49055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055/commits/020bd384cbc16fe03bc786903b81cc8e223e4e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055/commits/5b349b7856f6d856deeedd55770f04996c7e704d
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyarrow/default.nix        | 24 +++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyarrow/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index a9322de8bde7..0589aca677e0 100644
+index 0589aca677e0..8f6ab3d2f1cf 100644
 --- a/pkgs/development/python-modules/pyarrow/default.nix
 +++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -36,7 +36,7 @@ import sys
- print(sys.path)
+@@ -33,10 +33,11 @@ buildPythonPackage rec {
+ cp pyarrow/__init__.py pyarrow/__init__.py.bak
+ cat >pyarrow/__init__.py <<EOF
+ import sys
+-print(sys.path)
  import os
  os.getcwd()
--
-+print("sys.path.pop(0) {}".format(sys.path.pop(0)))
+ print("sys.path.pop(0) {}".format(sys.path.pop(0)))
++print(sys.path)
++from .lib import cpu_count, set_cpu_count
  EOF
  cat pyarrow/__init__.py.bak >> pyarrow/__init__.py
    '';
-@@ -63,16 +63,32 @@ set -x
+@@ -63,6 +64,7 @@ set -x
  env
  pwd
  cat nix_run_setup
-+ls -laR "$out"
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+echo -------------------------------------
-+#rm pyarrow/__init__.py
-+ls -laR .
++find "$out" -print0 | xargs -0 touch -t 7001010000
+ ls -laR "$out"
+ echo -------------------------------------
+ echo -------------------------------------
+@@ -78,12 +80,15 @@ echo -------------------------------------
+ echo -------------------------------------
+ echo -------------------------------------
+ #rm pyarrow/__init__.py
++find . -print0 | xargs -0 touch -t 7001010000
+ ls -laR .
    '';
  
--  installCheckPhase = ''
-+  checkPhase = ''
+   checkPhase = ''
      runHook preCheck
  cat >test.py <<EOF
++import sys
++print("test.py: sys.path.pop(0) {}".format(sys.path.pop(0)))
  print(1)
  import pyarrow
  print(2)
--import pyarrow.lib
--print(3)
-+#import pyarrow.lib
-+#print(3)
- EOF
-     ${python.interpreter} test.py
-     ${python.interpreter} setup.py test
