@@ -1,17 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.txtorcon: 18.0.2 -> 18.3.0
-Date: Wed, 24 Oct 2018 08:37:08 +0000
-Message-ID: <47670.c432565041@nixpkgs.nixlore.dev>
+Date: Wed, 24 Oct 2018 09:01:42 +0000
+Message-ID: <47670.c432574896@nixpkgs.nixlore.dev>
 In-Reply-To: <47670@nixpkgs.nixlore.dev>
 References: <47670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-432565041
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47670#issuecomment-432574896
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, thanks. Lots of PR's and lack of time cause me not to be able to review all PR's.
+@FRidh Yes, the bot is really handy. I didn't know about it but I was thinking of the same idea myself. Great that it exists already and is being used! :+1: 
 
-Once in a while I do batch upgrades where these kind of changes are introduced. I also asked Ryan to start using the bot again for Python packages, as long as the amount of rebuilds is below 10. The PR's made by the bot are typically very easy to review and thus get my preference. Of course, not everything can be done by the bot.
+Would be great, for instance, if the bot informed if nox review failed so then one knows that manual fixes are required. Do you know if it has that feature or what does it do when nox review fails?
+
+Does the automatic bot only update Python packages that are available from PyPI? So Python packages that are only in, for instance, GitHub still require manual updating?
