@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.poyo: 0.4.0 -> 0.4.2
+Subject: Re: [PATCH 0/1] python36Packages.powerline: 2.6 -> 2.7
 Date: Wed, 24 Oct 2018 11:43:33 +0000
-Message-ID: <48995.c432622449@nixpkgs.nixlore.dev>
-In-Reply-To: <48995@nixpkgs.nixlore.dev>
-References: <48995@nixpkgs.nixlore.dev>
+Message-ID: <48996.c432622452@nixpkgs.nixlore.dev>
+In-Reply-To: <48996@nixpkgs.nixlore.dev>
+References: <48996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48995#issuecomment-432622449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48996#issuecomment-432622452
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48995&attempt_id=46889a63-3b34-4a5f-aefc-a5f06c01f262)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48996&attempt_id=ae60df6a-1723-4404-a967-829ccf020f3e)
 
-Attempted: python36Packages.poyo
+Attempted: python36Packages.powerline
 
 Partial log (click to expand)
 ```
-warning: no previously-included files matching '__pycache__' found under directory '*'
-warning: no previously-included files matching '*.py[co]' found under directory '*'
-writing manifest file 'poyo.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/0bw7in76mlwbfj1sjckzsxzq5pjl7303-python3.6-poyo-0.4.2
+patching script interpreter paths in /nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7
+/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/lib/python3.6/site-packages/powerline/bindings/bar/powerline-bar.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/bin/python"
+/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/lib/python3.6/site-packages/powerline/bindings/lemonbar/powerline-lemonbar.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/bin/python"
+/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/lib/python3.6/site-packages/powerline/bindings/i3/powerline-i3.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/bin/python"
+/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/lib/python3.6/site-packages/powerline/bindings/awesome/powerline-awesome.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/bin/python"
+checking for references to /build in /nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7...
+wrapping `/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/bin/powerline-daemon'...
+wrapping `/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/bin/powerline-render'...
+wrapping `/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/bin/powerline-config'...
+wrapping `/nix/store/js8cb2x5iybrys7y78yhnyq5nfm82smk-python3.6-powerline-2.7/bin/powerline-lint'...
 ```
