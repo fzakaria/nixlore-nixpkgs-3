@@ -1,33 +1,27 @@
-From: "Uli Baum" <xeji@cat3.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.django_classytags: clarify why tests are disabled
-Date: Wed, 24 Oct 2018 12:19:22 +0000
-Message-ID: <49003.patch.e1ff8dc5dfdf@nixpkgs.nixlore.dev>
-In-Reply-To: <49003@nixpkgs.nixlore.dev>
-References: <49003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package modem-manager-gui
+Date: Wed, 24 Oct 2018 12:22:32 +0000
+Message-ID: <48959.rc227763504@nixpkgs.nixlore.dev>
+In-Reply-To: <48959.patch.6d34e36ed7a9@nixpkgs.nixlore.dev>
+References: <48959@nixpkgs.nixlore.dev> <48959.patch.6d34e36ed7a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49003/commits/e1ff8dc5dfdf39f1cb411fe4274b74ef8c85fa96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r227763504
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django_classytags/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/modem-manager-gui/default.nix b/pkgs/applications/networking/modem-manager-gui/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    python3
+> +    perldevelPackages.Po4a
+> +    itstool
+> +    libappindicator-gtk3
+> +  ];
+> +
+> +  preConfigure = ''
+> +    sed -i 's|! test -e "/usr/include/gdbm/gdbm.h"|false|' configure
 
-diff --git a/pkgs/development/python-modules/django_classytags/default.nix b/pkgs/development/python-modules/django_classytags/default.nix
-index 3de7412462b8..d3ed0fd18410 100644
---- a/pkgs/development/python-modules/django_classytags/default.nix
-+++ b/pkgs/development/python-modules/django_classytags/default.nix
-@@ -15,8 +15,8 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ django ];
- 
--  # tests appear to be broken on 0.8.0 at least
--  doCheck = ( version != "0.8.0" );
-+  # pypi version doesn't include runtest.py, needed to run tests
-+  doCheck = false;
- 
-   meta = with stdenv.lib; {
-     description = "Class based template tags for Django";
+Could you create a patch file instead? `sed` calls get outdated pretty fast without any warning.
