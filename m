@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.enum: 0.4.4 -> 0.4.7
-Date: Wed, 24 Oct 2018 13:38:25 +0000
-Message-ID: <49009.c432659450@nixpkgs.nixlore.dev>
-In-Reply-To: <49009@nixpkgs.nixlore.dev>
-References: <49009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vim: 8.1.0450 -> 8.1.0490
+Date: Wed, 24 Oct 2018 13:40:16 +0000
+Message-ID: <48880.c432660245@nixpkgs.nixlore.dev>
+In-Reply-To: <48880@nixpkgs.nixlore.dev>
+References: <48880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49009#issuecomment-432659450
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48880#issuecomment-432660245
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49009&attempt_id=5151828b-4846-4378-b763-7384a6d5f64e)
-
-Attempted: python27Packages.enum
-
-Partial log (click to expand)
-```
-Module should have __license__ string. ... ok
-test_url_is_string (test.test_enum.Test_Module)
-Module should have __url__ string. ... ok
-test_version_is_string (test.test_enum.Test_Module)
-Module should have __version__ string. ... ok
-
-----------------------------------------------------------------------
-Ran 52 tests in 0.014s
-
-OK
-```
+The rebuild count are all vim plugins, these are trivial to build (with a few exceptions) so this can go straight to master.
