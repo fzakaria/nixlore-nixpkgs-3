@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
-Date: Wed, 24 Oct 2018 22:57:45 +0000
-Message-ID: <49055.c432856194@nixpkgs.nixlore.dev>
-In-Reply-To: <49055@nixpkgs.nixlore.dev>
-References: <49055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signify: init at v24
+Date: Wed, 24 Oct 2018 22:57:59 +0000
+Message-ID: <48927.rc227987408@nixpkgs.nixlore.dev>
+In-Reply-To: <48927.rc227719255@nixpkgs.nixlore.dev>
+References: <48927@nixpkgs.nixlore.dev> <48927.rc227719255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432856194
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227987408
+X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49055&attempt_id=681875bd-1460-4763-8067-42466a8712c2)
+> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  src = fetchurl {
+> +    url = "https://github.com/aperezdc/signify/archive/${version}.tar.gz";
+> +    sha256 = "0594vyvkq176xxzaz9xbq8qs0xdnr8s9gkd1prblwpdvnzmw0xvc";
+> +  };
+> +
+> +  doCheck = true;
+> +
+> +  buildInputs = [ libbsd pkgconfig ];
 
-Attempted: python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
-Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
-builder for '/nix/store/l6ybrfdkh2qfhlr7x2qmxr68shf5d4vj-python3.6-pyarrow-0.9.0.drv' failed with exit code 1
-error: build of '/nix/store/l6ybrfdkh2qfhlr7x2qmxr68shf5d4vj-python3.6-pyarrow-0.9.0.drv' failed
-```
+Cool - this forced me to learn the distinction here which has so far escaped me. It doesn't seem to be documented anywhere save a GitHub issues, which seems a bit of a shame.
