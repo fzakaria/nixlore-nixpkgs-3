@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.gsd: 1.5.2 -> 1.5.4
-Date: Wed, 24 Oct 2018 15:49:23 +0000
-Message-ID: <49025.c432714389@nixpkgs.nixlore.dev>
-In-Reply-To: <49025@nixpkgs.nixlore.dev>
-References: <49025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.gnureadline: 6.3.3 -> 6.3.8
+Date: Wed, 24 Oct 2018 15:49:24 +0000
+Message-ID: <49032.c432714395@nixpkgs.nixlore.dev>
+In-Reply-To: <49032@nixpkgs.nixlore.dev>
+References: <49032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49025#issuecomment-432714389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49032#issuecomment-432714395
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49025&attempt_id=7b1c1bed-056a-4f54-8d85-dc6e0a1a2eb6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49032&attempt_id=a04ed88e-d6fe-473d-ac6a-f5dfdd83cb86)
 
-Attempted: python36Packages.gsd
+Attempted: python36Packages.gnureadline
 
 Partial log (click to expand)
 ```
-Processing ./gsd-1.5.4-cp36-cp36m-macosx_10_6_x86_64.whl
-Requirement already satisfied: numpy in /nix/store/wd6nr3a4am08clb3jizca9451dhbkr09-python3.6-numpy-1.15.2/lib/python3.6/site-packages (from gsd==1.5.4) (1.15.2)
-Installing collected packages: gsd
-Successfully installed gsd-1.5.4
-/private/tmp/nix-build-python3.6-gsd-1.5.4.drv-0/gsd-1.5.4
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/40r1xf7qysc1khbyyiqayyq4d4423kbj-python3.6-gsd-1.5.4/lib
-patching script interpreter paths in /nix/store/40r1xf7qysc1khbyyiqayyq4d4423kbj-python3.6-gsd-1.5.4
-/nix/store/40r1xf7qysc1khbyyiqayyq4d4423kbj-python3.6-gsd-1.5.4
+running build_ext
+building 'gnureadline' extension
+gcc -Wno-unused-result -Wsign-compare -DNDEBUG -g -fwrapv -O3 -Wall -fPIC -DHAVE_RL_APPEND_HISTORY -DHAVE_RL_CALLBACK -DHAVE_RL_CATCH_SIGNAL -DHAVE_RL_COMPLETION_APPEND_CHARACTER -DHAVE_RL_COMPLETION_DISPLAY_MATCHES_HOOK -DHAVE_RL_COMPLETION_MATCHES -DHAVE_RL_COMPLETION_SUPPRESS_APPEND -DHAVE_RL_PRE_INPUT_HOOK -I. -I/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/include/python3.6m -c Modules/3.x/readline.c -o build/temp.linux-aarch64-3.6/Modules/3.x/readline.o
+gcc -pthread -shared build/temp.linux-aarch64-3.6/Modules/3.x/readline.o readline/libreadline.a readline/libhistory.a -L/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/lib -lncurses -lpython3.6m -o /build/gnureadline-6.3.8/gnureadline.cpython-36m-aarch64-linux-gnu.so
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/cxr4rxrf5fpnbxx0qv4v0c5nv9w5s4a1-python3.6-gnureadline-6.3.8
 ```
