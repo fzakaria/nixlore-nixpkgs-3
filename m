@@ -1,15 +1,15 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.6.2 -> 2.7.0
-Date: Wed, 24 Oct 2018 21:05:33 +0000
-Message-ID: <49072.closed.1540415133@nixpkgs.nixlore.dev>
-In-Reply-To: <49072@nixpkgs.nixlore.dev>
-References: <49072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile: 2017-02-09 -> 2.9.92
+Date: Wed, 24 Oct 2018 21:29:36 +0000
+Message-ID: <49073.c432835070@nixpkgs.nixlore.dev>
+In-Reply-To: <49073@nixpkgs.nixlore.dev>
+References: <49073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49072
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49073#issuecomment-432835070
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Alright. Thank you!
