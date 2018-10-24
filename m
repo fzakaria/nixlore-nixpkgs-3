@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.warlock: 1.2.0 -> 1.3.0
-Date: Wed, 24 Oct 2018 04:08:11 +0000
-Message-ID: <48935.c432505664@nixpkgs.nixlore.dev>
-In-Reply-To: <48935@nixpkgs.nixlore.dev>
-References: <48935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.txtorcon: 18.0.2 -> 18.3.0
+Date: Wed, 24 Oct 2018 04:09:03 +0000
+Message-ID: <48934.c432505819@nixpkgs.nixlore.dev>
+In-Reply-To: <48934@nixpkgs.nixlore.dev>
+References: <48934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48935#issuecomment-432505664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48934#issuecomment-432505819
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48935&attempt_id=635dd630-13ac-4b7d-9b30-bf70871fe339)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48934&attempt_id=cb15cb6d-9abf-4ab1-a198-29ba002e7f86)
 
-Attempted: python36Packages.warlock
+Attempted: python36Packages.txtorcon
 
 Partial log (click to expand)
 ```
-reading manifest file 'warlock.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'warlock.egg-info/SOURCES.txt'
-running build_ext
+    " been resolved to '{}'".format(hsdir, abs_hsdir)
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+test/test_torstate.py::StateTests::test_build_circuit_failure
+  /build/txtorcon-18.3.0/txtorcon/torstate.py:574: RuntimeWarning: Circuit doesn't start with a guard: [<test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0xffffbc3062e8>, <test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0xffffbc3060b8>, <test.test_torstate.StateTests.test_build_circuit_failure.<locals>.FakeRouter object at 0xffffbc306198>]
+    RuntimeWarning
 
-OK
-/nix/store/jvslbxban7ls9khbv5swaifpc781ylmr-python3.6-warlock-1.3.0
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+============== 627 passed, 1 skipped, 18 warnings in 5.70 seconds ==============
+pytestcachePhase
+/nix/store/4zldfa9fx9rlxbjagps4qnf51a1q97ji-python3.6-txtorcon-18.3.0
 ```
