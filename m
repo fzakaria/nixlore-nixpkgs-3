@@ -1,27 +1,34 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Wed, 24 Oct 2018 09:51:32 +0000
-Message-ID: <48927.rc227719980@nixpkgs.nixlore.dev>
-In-Reply-To: <48927.patch.c4a99a5bc8f3@nixpkgs.nixlore.dev>
-References: <48927@nixpkgs.nixlore.dev> <48927.patch.c4a99a5bc8f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r8168 backport
+Date: Wed, 24 Oct 2018 09:52:08 +0000
+Message-ID: <48984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227719980
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48984
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  preInstall = ''
-> +    export PREFIX=$out
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "OpenBSD signing tool";
-> +    longDescription = ''
-> +      OpenBSDs signing tool.
+###### Motivation for this change
 
-No need for the `longDescription` if it is the same text as the short `description`
+Backport of #48921.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/48984
+base-commit: df29219f5118dd1ae1d02108aeea4484e20d67e8
