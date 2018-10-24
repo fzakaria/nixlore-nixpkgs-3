@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm-settings-manager: init at 2018-10-19
-Date: Wed, 24 Oct 2018 03:03:06 +0000
-Message-ID: <48873.c432495534@nixpkgs.nixlore.dev>
-In-Reply-To: <48873@nixpkgs.nixlore.dev>
-References: <48873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.zope_deprecation: 4.1.2 -> 4.2.0
+Date: Wed, 24 Oct 2018 03:04:47 +0000
+Message-ID: <48930.c432495832@nixpkgs.nixlore.dev>
+In-Reply-To: <48930@nixpkgs.nixlore.dev>
+References: <48930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48873#issuecomment-432495534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48930#issuecomment-432495832
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48873&attempt_id=72ae1165-0eae-460d-b505-cd26b59657e3)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48930&attempt_id=4d85865a-d2dc-47bf-a6c8-85a52fdeaa8e)
 
-Attempted: jwm-settings-manager
+Attempted: python36Packages.zope_deprecation
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19
-shrinking /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19/bin/jwm-settings-manager
-shrinking /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19/bin/desktop-file-editor
-shrinking /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19/bin/fltk-mouse
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19/lib  /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19/bin
-patching script interpreter paths in /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19
-checking for references to /build in /nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19...
-/nix/store/vqmwji7kscy66bnra1pmag3nnhxwsnkl-jwm-settings-manager-2018-10-19
+test_string_specifier_sys_modules_already_mutated (zope.deprecation.tests.Test_deprecated) ... ok
+test_it (zope.deprecation.tests.Test_import_aliases) ... ok
+test_unsupported_None (zope.deprecation.tests.Test_moved) ... ok
+test_unsupported_not_None (zope.deprecation.tests.Test_moved) ... ok
+
+----------------------------------------------------------------------
+Ran 53 tests in 0.009s
+
+OK
+/nix/store/x7rm347d7sfi7gzk6iggbirmnpb9nymd-python3.6-zope.deprecation-4.2.0
 ```
