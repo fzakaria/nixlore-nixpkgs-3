@@ -1,25 +1,15 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Wed, 24 Oct 2018 22:53:55 +0000
-Message-ID: <48927.rc227986595@nixpkgs.nixlore.dev>
-In-Reply-To: <48927.rc227719087@nixpkgs.nixlore.dev>
-References: <48927@nixpkgs.nixlore.dev> <48927.rc227719087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [wip] pyarrow darwin debug
+Date: Wed, 24 Oct 2018 22:56:22 +0000
+Message-ID: <49055.c432855919@nixpkgs.nixlore.dev>
+In-Reply-To: <49055@nixpkgs.nixlore.dev>
+References: <49055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r227986595
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49055#issuecomment-432855919
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchurl, libbsd, pkgconfig }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "signify-${version}";
-> +  version = "v24";
-> +
-> +  src = fetchurl {
-
-Good to know - thanks!
+@GrahamcOfBorg build python3Packages.pyarrow
