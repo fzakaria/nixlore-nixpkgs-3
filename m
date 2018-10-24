@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "albertov" <albertov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 0.9.605 -> 0.9.607
-Date: Wed, 24 Oct 2018 18:40:59 +0000
-Message-ID: <49067.c432779709@nixpkgs.nixlore.dev>
-In-Reply-To: <49067@nixpkgs.nixlore.dev>
-References: <49067@nixpkgs.nixlore.dev>
+Subject: ld.gold crashes or produces invalid executables when Musl is used as a libc
+Date: Wed, 24 Oct 2018 18:43:29 +0000
+Message-ID: <49071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49067#issuecomment-432779709
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071
+X-GitHub-Login: albertov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49067&attempt_id=d2b1eab5-64f1-47f4-9fc6-29888839897b)
+## Issue description
 
-Attempted: lollypop
+`ld.gold` crashes or produces invalid executables when using the musl libc. This prevents the use of musl and GHC on `armv7l` (where it also manifests itself) since GHC requires `ld.gold` on that platform to work around https://sourceware.org/bugzilla/show_bug.cgi?id=16177
 
-Partial log (click to expand)
+This also affects `lld` from LLVM 4 apparently
+
+### Steps to reproduce
+```sh
+nix-build -E 'let pkgs = (import <nixpkgs> {}).pkgsMusl; in pkgs.hello.overrideDerivation(_: {CFLAGS="-fuse-ld=gold";})'
 ```
-Wrapping program /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/bin/lollypop-cli
-Wrapping program /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/libexec/lollypop-sp
-shrinking RPATHs of ELF executables and libraries in /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/lib  /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/libexec  /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/bin
-patching script interpreter paths in /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607
-checking for references to /build in /nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607...
-wrapping `/nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/bin/.lollypop-cli-wrapped'...
-wrapping `/nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607/bin/.lollypop-wrapped'...
-/nix/store/xr2mjpvfxyiwm5w54gh5p4ycbdvgyrn7-lollypop-0.9.607
+The above command either fails (on a bare-metal x86_64 system) or produces an executable which segfaults at start (on a x86_64 system running on VM in a laptop). Interestingly, if one passes `-static_libgcc` the produced executable is apparently correct inside the VM but also fails to be created on the bare-metal machine.
+
+## Technical details
 ```
+$ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.78, NixOS, 18.09.1007.f8d156f44fb (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
+ - channels(root): `"nixos-18.09.1007.f8d156f44fb"`
+ - channels(alberto): `"nixos-18.03pre120031.7ebacd1a43, nixpkgs-18.03pre119383.eafd703a63"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+The above system is the desktop bare-metal one
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49071
