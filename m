@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] python3 is now python37 instead of python36
-Date: Wed, 24 Oct 2018 09:28:53 +0000
-Message-ID: <48768.c432583968@nixpkgs.nixlore.dev>
-In-Reply-To: <48768@nixpkgs.nixlore.dev>
-References: <48768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.pudb: 2016.2 -> 2018.1
+Date: Wed, 24 Oct 2018 09:29:45 +0000
+Message-ID: <48975.c432584278@nixpkgs.nixlore.dev>
+In-Reply-To: <48975@nixpkgs.nixlore.dev>
+References: <48975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48768#issuecomment-432583968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48975#issuecomment-432584278
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48768&attempt_id=039c6d88-09f7-4790-992f-e6cffa70b155)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48975&attempt_id=776a93ee-98db-4fa0-b8a8-f39051bdba3c)
 
-Attempted: python
+Attempted: python36Packages.pudb
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/l5yxf7p7lvh2hxcjmngzjrimc84ixahm-python-2.7.15.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/34y018y4wj5xch6bfvl2jn72cxwb68w1-libtool-2.4.6.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/hw3m804zwzgfq3jz8qv26axb3xiv32f7-hook.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/bjcd7039djchlff287nm00z7fcc5in3l-flex-2.6.4.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/9fc9pvfqnffg6fyl5yrhm179d4w6sqxx-bootstrap_cmds-dev-tools-7.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/34famp2vk784czlsfzj139y94ii8hqp6-xnu-osx-10.11.6.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/05jxpplgs9r2cgf09gs5f1h3flaqhxrn-IOKit-osx-10.11.6.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/na5vdr8837h0ms2gjjm9xkl5kklp8wl7-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv': 14 dependencies couldn't be built
-error: build of '/nix/store/535hajj15j97p11hhx5hp26w8s7wadav-python-2.7.15.drv' failed
+  The script pudb3 is installed in '/nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed pudb-2018.1
+/private/tmp/nix-build-python3.6-pudb-2018.1.drv-0/pudb-2018.1
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1/lib  /nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1/bin
+patching script interpreter paths in /nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1
+wrapping `/nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1/bin/pudb3'...
+/nix/store/0b9b7hafqjlsrnraf637vhzsc28dyg0f-python3.6-pudb-2018.1
 ```
