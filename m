@@ -1,35 +1,38 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urh: add support for airspy and limesdr
-Date: Wed, 24 Oct 2018 19:37:56 +0000
-Message-ID: <49076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urh: add support for airspy and limesdr
+Date: Wed, 24 Oct 2018 19:37:57 +0000
+Message-ID: <49076.patch.7e814079533e@nixpkgs.nixlore.dev>
+In-Reply-To: <49076@nixpkgs.nixlore.dev>
+References: <49076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49076/commits/7e814079533e0868589ab6267d9a4e4c5fe83b67
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-URH has native support for the Airspy and LimeSDR devices.
-
-CC @fpletz
-##### Things done
-Tested with Airspy mini LimeSDR-mini
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/urh/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49076
-base-commit: cff6108b7a8d11ad79cdce8a4cb03ab37a263dc6
+diff --git a/pkgs/applications/misc/urh/default.nix b/pkgs/applications/misc/urh/default.nix
+index 2d370113873e..b406df5b1e21 100644
+--- a/pkgs/applications/misc/urh/default.nix
++++ b/pkgs/applications/misc/urh/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchFromGitHub, python3Packages, hackrf, rtl-sdr }:
++{ stdenv, fetchFromGitHub, python3Packages
++, hackrf, rtl-sdr, airspy, limesuite }:
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "urh-${version}";
+@@ -11,7 +12,7 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "0cwbqcv0yffg6fa3g4zknwffa6119i6827w6jm74fhlfa9kwy34c";
+   };
+ 
+-  buildInputs = [ hackrf rtl-sdr ];
++  buildInputs = [ hackrf rtl-sdr airspy limesuite ];
+   propagatedBuildInputs = with python3Packages; [
+     pyqt5 numpy psutil cython pyzmq
+   ];
