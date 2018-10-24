@@ -1,49 +1,31 @@
-From: "Yury G. Kudryashov" <urkud@urkud.name>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kile: 2017-02-09 -> 2.9.92
-Date: Wed, 24 Oct 2018 18:58:11 +0000
-Message-ID: <49073.patch.d4a9c3aec444@nixpkgs.nixlore.dev>
-In-Reply-To: <49073@nixpkgs.nixlore.dev>
-References: <49073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
+Date: Wed, 24 Oct 2018 18:58:59 +0000
+Message-ID: <49070.c432786361@nixpkgs.nixlore.dev>
+In-Reply-To: <49070@nixpkgs.nixlore.dev>
+References: <49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49073/commits/d4a9c3aec444cdd764f63b23460c242cc538a336
-X-GitHub-Login: urkud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-432786361
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to use an old git snapshot, since upstream has a proper beta version.
----
- pkgs/applications/editors/kile/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49070&attempt_id=80ea3166-7dc1-4027-8a8f-3b02438de586)
 
-diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
-index 259c319c70ff..494ad686ee3b 100644
---- a/pkgs/applications/editors/kile/default.nix
-+++ b/pkgs/applications/editors/kile/default.nix
-@@ -1,6 +1,6 @@
- { mkDerivation
- , lib
--, fetchgit
-+, fetchurl
- , extra-cmake-modules
- , kdoctools
- , wrapGAppsHook
-@@ -22,13 +22,11 @@
- }:
- 
- mkDerivation rec {
--  name = "kile-${version}";
--  version = "2017-02-09";
-+  name = "kile-2.9.92";
- 
--  src = fetchgit {
--    url = git://anongit.kde.org/kile.git;
--    rev = "f77f6e627487c152f111e307ad6dc71699ade746";
--    sha256 = "0wpqaix9ssa28cm7qqjj0zfrscjgk8s3kmi5b4kk8h583gsrikib";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/kile/${name}.tar.bz2";
-+    sha256 = "177372dc25b1d109e037a7dbfc64b5dab2efe538320c87f4a8ceada21e9097f2";
- 
-   };
- 
+Attempted: python36Packages.dlib
+
+Partial log (click to expand)
+```
+tools/python/test/test_point.py ...                                      [ 43%]
+tools/python/test/test_range.py .....                                    [ 50%]
+tools/python/test/test_rgb_pixel.py .                                    [ 52%]
+tools/python/test/test_sparse_vector.py ....                             [ 57%]
+tools/python/test/test_svm_c_trainer.py ............                     [ 74%]
+tools/python/test/test_vector.py ..................                      [100%]
+
+===================== 66 passed, 5 skipped in 1.76 seconds =====================
+pytestcachePhase
+/nix/store/pj4pba1xn728bq2imyncl9jdsxfn985x-python3.6-dlib-19.16
+```
