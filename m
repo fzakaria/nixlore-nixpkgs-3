@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.nipy: 0.4.0 -> 0.4.2
-Date: Wed, 24 Oct 2018 08:46:21 +0000
-Message-ID: <48973.c432568653@nixpkgs.nixlore.dev>
-In-Reply-To: <48973@nixpkgs.nixlore.dev>
-References: <48973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sfml: 2.5.0 -> 2.5.1
+Date: Wed, 24 Oct 2018 08:46:45 +0000
+Message-ID: <48907.c432568831@nixpkgs.nixlore.dev>
+In-Reply-To: <48907@nixpkgs.nixlore.dev>
+References: <48907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48973#issuecomment-432568653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48907#issuecomment-432568831
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48973&attempt_id=730577cb-5b94-492f-9314-03d86522655e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48907&attempt_id=6c2cbafa-07fd-457a-a1bd-5da1d9b0732b)
 
-Attempted: python36Packages.nipy
+Attempted: sfml
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/lib/python3.6/site-packages/nipy/algorithms/registration/_registration.cpython-36m-x86_64-linux-gnu.so
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/lib  /nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin
-patching script interpreter paths in /nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2
-checking for references to /build in /nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2...
-wrapping `/nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin/nipy_diagnose'...
-wrapping `/nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin/nipy_4d_realign'...
-wrapping `/nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin/nipy_tsdiffana'...
-wrapping `/nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin/nipy_4dto3d'...
-wrapping `/nix/store/j7s43868zizh53sp2xh3kvjmbj5zswi5-python3.6-nipy-0.4.2/bin/nipy_3dto4d'...
+shrinking RPATHs of ELF executables and libraries in /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1
+shrinking /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib/libsfml-audio.so.2.5.1
+shrinking /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib/libsfml-graphics.so.2.5.1
+shrinking /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib/libsfml-network.so.2.5.1
+shrinking /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib/libsfml-window.so.2.5.1
+shrinking /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib/libsfml-system.so.2.5.1
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1/lib
+patching script interpreter paths in /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1
+checking for references to /build in /nix/store/86z0bpnrxmrkk2lx6b2sf5875ryjkg2w-sfml-2.5.1...
 ```
