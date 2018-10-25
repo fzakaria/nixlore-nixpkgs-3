@@ -1,17 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: fix x509-system on mojave
-Date: Thu, 25 Oct 2018 07:56:47 +0000
-Message-ID: <47676.c432951818@nixpkgs.nixlore.dev>
-In-Reply-To: <47676@nixpkgs.nixlore.dev>
-References: <47676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konqueror: init at 18.08
+Date: Thu, 25 Oct 2018 12:06:52 +0000
+Message-ID: <48033.c433024884@nixpkgs.nixlore.dev>
+In-Reply-To: <48033@nixpkgs.nixlore.dev>
+References: <48033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47676#issuecomment-432951818
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033#issuecomment-433024884
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be in the channel already https://github.com/NixOS/nixpkgs/commit/79bbe4d54399923f732c259427c4593f94a45297.
+My issues were related to QT5 running under Sway.
 
-@matthewbauer Use git cherry-pick -x next time, that makes it easier to find.
+This package seems to work fine. Can someone take a look? Thanks.
