@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.3.1 -> 5.3.2
-Date: Thu, 25 Oct 2018 16:34:16 +0000
-Message-ID: <49110.c433120332@nixpkgs.nixlore.dev>
-In-Reply-To: <49110@nixpkgs.nixlore.dev>
-References: <49110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-index: backport version bump and build fix
+Date: Thu, 25 Oct 2018 16:35:20 +0000
+Message-ID: <49109.c433120672@nixpkgs.nixlore.dev>
+In-Reply-To: <49109@nixpkgs.nixlore.dev>
+References: <49109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49110#issuecomment-433120332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49109#issuecomment-433120672
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49110&attempt_id=5a1600e2-fc10-4bc2-95d1-d4488280bf4e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49109&attempt_id=3a646aa1-a568-4fd6-a71c-d22937202b30)
 
-Attempted: grafana
+Attempted: nix-index
 
 Partial log (click to expand)
 ```
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/SubmitInputType.cpp.o
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/TelephoneInputType.cpp.o
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/TextDocument.cpp.o
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/TextFieldInputType.cpp.o
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/TextInputType.cpp.o
-[ 49%] Building CXX object Source/WebCore/CMakeFiles/WebCore.dir/html/TimeInputType.cpp.o
-building of '/nix/store/n7jgng9ak6c6744a7vwpzpbgisd15v2r-qtwebkit-5.212-alpha-01-26-2018.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/zikcp6k3dfy84gn1clibn61bs3wjg0cd-phantomjs-2.1.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/qw4b88y0137wzaqh0qbslzawmc34qa51-grafana-5.3.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/qw4b88y0137wzaqh0qbslzawmc34qa51-grafana-5.3.2.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
+shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-locate
+shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-index
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin
+patching script interpreter paths in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
+/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/etc/profile.d/command-not-found.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2...
+/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
 ```
