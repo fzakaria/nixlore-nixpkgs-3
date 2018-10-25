@@ -1,88 +1,53 @@
-From: "John Wiegley" <johnw@newartisans.com>
+From: "Mateusz Kowalczyk" <mateusz.kowalczyk@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] coqPackages.Velisarios: New expression
-Date: Thu, 25 Oct 2018 08:44:33 +0000
-Message-ID: <49094.patch.3c4c4ff0515f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] QuadProgpp: Add new package.
+Date: Thu, 25 Oct 2018 08:44:34 +0000
+Message-ID: <49094.patch.b41f8936b932@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/3c4c4ff0515f7078d9488a3ac216d2b9c4d3e9d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/b41f8936b9326c10178e48ddc8f94c3c17af22a2
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Necessary for #48895.
 ---
- .../coq-modules/Velisarios/default.nix        | 50 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/coq-modules/Velisarios/default.nix
+ .../science/math/QuadProgpp/default.nix       | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/development/libraries/science/math/QuadProgpp/default.nix
 
-diff --git a/pkgs/development/coq-modules/Velisarios/default.nix b/pkgs/development/coq-modules/Velisarios/default.nix
+diff --git a/pkgs/development/libraries/science/math/QuadProgpp/default.nix b/pkgs/development/libraries/science/math/QuadProgpp/default.nix
 new file mode 100644
-index 000000000000..cd7ddfefb84a
+index 000000000000..4668839ebb9c
 --- /dev/null
-+++ b/pkgs/development/coq-modules/Velisarios/default.nix
-@@ -0,0 +1,50 @@
-+{ stdenv, fetchFromGitHub, coq }:
-+
-+let params =
-+  {
-+    "8.6" = {
-+      version = "20180221";
-+      rev = "e1eee1f10d5d46331a560bd8565ac101229d0d6b";
-+      sha256 = "0l9885nxy0n955fj1gnijlxl55lyxiv9yjfmz8hmfrn9hl8vv1m2";
-+    };
-+
-+    "8.7" = {
-+      version = "20180221";
-+      rev = "e1eee1f10d5d46331a560bd8565ac101229d0d6b";
-+      sha256 = "0l9885nxy0n955fj1gnijlxl55lyxiv9yjfmz8hmfrn9hl8vv1m2";
-+    };
-+
-+    "8.8" = {
-+      version = "20180221";
-+      rev = "e1eee1f10d5d46331a560bd8565ac101229d0d6b";
-+      sha256 = "0l9885nxy0n955fj1gnijlxl55lyxiv9yjfmz8hmfrn9hl8vv1m2";
-+    };
-+  };
-+  param = params."${coq.coq-version}";
-+in
++++ b/pkgs/development/libraries/science/math/QuadProgpp/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, cmake }:
 +
 +stdenv.mkDerivation rec {
-+  name = "coq${coq.coq-version}-Velisarios-${param.version}";
++  name = "QuadProgpp-${version}";
++  version = "4b6bd65f09fbff99c172a86d6e96ca74449b323f";
 +
 +  src = fetchFromGitHub {
-+    owner = "vrahli";
-+    repo = "Velisarios";
-+    inherit (param) rev sha256;
++    owner = "liuq";
++    repo = "QuadProgpp";
++    rev = version;
++    sha256 = "02r0dlk2yjpafknvm945vbgs4sl26w2i1gw3pllar9hi364y8hnx";
 +  };
 +
-+  buildInputs = [
-+    coq coq.ocaml coq.camlp5 coq.findlib
-+  ];
-+  enableParallelBuilding = true;
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ ];
 +
-+  buildPhase = "make -j$NIX_BUILD_CORES";
-+  preBuild = "./create-makefile.sh";
-+  installPhase = ''
-+    mkdir -p $out/lib/coq/${coq.coq-version}/Velisarios
-+    cp -pR model/*.vo $out/lib/coq/${coq.coq-version}/Velisarios
-+  '';
-+
-+  passthru = {
-+    compatibleCoqVersions = v: builtins.elem v [ "8.6" "8.7" "8.8" ];
-+ };
++  meta = with stdenv.lib; {
++    homepage = https://github.com/liuq/QuadProgpp;
++    license = licenses.mit;
++    description = ''
++      A C++ library for Quadratic Programming which implements the
++      Goldfarb-Idnani active-set dual method.
++    '';
++    maintainers = with maintainers; [ fuuzetsu ];
++    platforms = with platforms; linux;
++  };
 +}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index ca367aeb0d1a..75e9506ac049 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -40,6 +40,7 @@ let
-       ssreflect = callPackage ../development/coq-modules/ssreflect { };
-       stdpp = callPackage ../development/coq-modules/stdpp { };
-       tlc = callPackage ../development/coq-modules/tlc {};
-+      Velisarios = callPackage ../development/coq-modules/Velisarios {};
-     };
- 
-   filterCoqPackages = coq:
