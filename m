@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
-Date: Thu, 25 Oct 2018 21:36:15 +0000
-Message-ID: <49121.c433214078@nixpkgs.nixlore.dev>
-In-Reply-To: <49121@nixpkgs.nixlore.dev>
-References: <49121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: 2.0.1309.29-2 -> 2.1.1337.36-1; vivaldi-ffmpeg-codecs: 69.0.3497.73 -> 70.0.3538.77
+Date: Thu, 25 Oct 2018 21:44:54 +0000
+Message-ID: <49123.c433216278@nixpkgs.nixlore.dev>
+In-Reply-To: <49123@nixpkgs.nixlore.dev>
+References: <49123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49121#issuecomment-433214078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49123#issuecomment-433216278
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49121&attempt_id=409be854-11d9-429e-bc97-fa7d8316ea86)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49123&attempt_id=62e2b2f7-37c5-4da3-8753-78c144e11625)
 
-Attempted: tests.slurm
+The following builds were skipped because they don't evaluate on aarch64-linux: vivaldi, vivaldi-ffmpeg-codecs
 
 Partial log (click to expand)
 ```
-test script finished in 43.03s
-cleaning up
-killing node3 (pid 597)
-killing submit (pid 609)
-killing control (pid 621)
-killing node2 (pid 632)
-killing node1 (pid 645)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/1yh1n1ldarjc8ijprl2v8gk69xghklqs-vm-test-run-slurm
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
