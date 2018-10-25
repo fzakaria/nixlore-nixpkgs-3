@@ -1,64 +1,59 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/28] pythonPackages.uproot-methods: init at 0.2.5
-Date: Thu, 25 Oct 2018 20:41:23 +0000
-Message-ID: <49118.patch.5dd11d66ec71@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/28] pythonPackages.uproot: 2.9.11 -> 3.2.6
+Date: Thu, 25 Oct 2018 20:41:24 +0000
+Message-ID: <49118.patch.632a10828f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/5dd11d66ec714673ccce92e618cb8a52613fa35c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/632a10828f0a3e7dfebb90cd181e983de1193589
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uproot-methods/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/uproot-methods/default.nix
+ .../python-modules/uproot/default.nix         | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uproot-methods/default.nix b/pkgs/development/python-modules/uproot-methods/default.nix
-new file mode 100644
-index 000000000000..b3c2ce714ce4
---- /dev/null
-+++ b/pkgs/development/python-modules/uproot-methods/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
+index e2cc1105f093..120f728365d3 100644
+--- a/pkgs/development/python-modules/uproot/default.nix
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -1,17 +1,30 @@
+-{lib, fetchPypi, buildPythonPackage, numpy}:
++{ lib
 +, fetchPypi
++, buildPythonPackage
 +, numpy
++, python-lz4
++, uproot-methods
 +, awkward
++, cachetools
++, pythonOlder
++, pytestrunner
++, pytest
++, backports_lzma
 +}:
-+
-+buildPythonPackage rec {
-+  version = "0.2.5";
-+  pname = "uproot-methods";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "7d5563b3335af414a12caf5b350c952fdc7576abb17630382de5564a7c254ae6";
-+  };
-+
-+  propagatedBuildInputs = [ numpy awkward ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/scikit-hep/uproot-methods;
-+    description = "Pythonic mix-ins for ROOT classes";
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57fe0eea3f14..f8c635edb5b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7952,6 +7952,8 @@ in {
  
-   uproot = callPackage ../development/python-modules/uproot {};
+ buildPythonPackage rec {
+   pname = "uproot";
+-  version = "2.9.11";
++  version = "3.2.6";
  
-+  uproot-methods = callPackage ../development/python-modules/uproot-methods { };
-+
-   uptime = buildPythonPackage rec {
-     name = "uptime-${version}";
-     version = "3.0.1";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "da71e9e239129ec2ae7a62f9d35aebd46456f05e000ef14f32fe2c9fa8ec92c2";
++    sha256 = "af0a093f0788b8983d07b88fac3094b26c3e28358bc10cdb8d757cc07956f8d4";
+   };
+ 
+-  propagatedBuildInputs = [
+-    numpy
+-  ];
++  buildInputs = [ pytestrunner ];
++  checkInputs = [ pytest ]
++    ++ lib.optionals (pythonOlder "3.3") [ backports_lzma ];
++  propagatedBuildInputs = [ numpy python-lz4 cachetools uproot-methods awkward ];
+ 
+   meta = with lib; {
+     homepage = https://github.com/scikit-hep/uproot;
