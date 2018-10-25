@@ -1,19 +1,15 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Thu, 25 Oct 2018 18:48:36 +0000
-Message-ID: <48927.rc228292930@nixpkgs.nixlore.dev>
-In-Reply-To: <48927.rc228284701@nixpkgs.nixlore.dev>
-References: <48927@nixpkgs.nixlore.dev> <48927.rc228284701@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 19:05:04 +0000
+Message-ID: <48927.c433169251@nixpkgs.nixlore.dev>
+In-Reply-To: <48927@nixpkgs.nixlore.dev>
+References: <48927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#discussion_r228292930
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-433169251
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/signify/default.nix b/pkgs/tools/security/signify/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, stdenvAdapters, fetchFromGitHub, libbsd, pkgconfig }:
-
-oops, yep, removing.
+@GrahamcOfBorg build signify
