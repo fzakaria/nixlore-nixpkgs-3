@@ -1,19 +1,31 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_meson:_0.46.1_=E2=86=92_0.48.2?=
-Date: Tue, 23 Oct 2018 16:58:27 +0000
-Message-ID: <46020.c432331720@nixpkgs.nixlore.dev>
-In-Reply-To: <46020@nixpkgs.nixlore.dev>
-References: <46020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] certmgr: Add patch for optional trust of self-signed certificates at remote cfssl apiserver
+Date: Thu, 25 Oct 2018 15:36:38 +0000
+Message-ID: <45567.c433099851@nixpkgs.nixlore.dev>
+In-Reply-To: <45567@nixpkgs.nixlore.dev>
+References: <45567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46020#issuecomment-432331720
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45567#issuecomment-433099851
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I'm seeing two ways to deal with this (as not adding stuff with `ld-wrapper` doesn't work, I missed the `split` -> `join` logic there):
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.45567&attempt_id=2d90d2aa-24a0-4ffc-995a-91805781f268)
 
-1. Fixing the strip logic so that any reference to eg. `gcc` gets cleaned out properly. For instance are we only getting the problem when we have something like this `ix/store/hash-gcc-*`, while `/nix/store/hash-gcc-*` gets taken care of correctly? If so that might be fixable.
+Attempted: certmgr
 
-2. Null out the end of the RPATH that `ld-wrapper` adds, after meson copies it to the start. In that case we would need to somehow know the length of the stuff `ld-wrapper` adds.
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin
+shrinking /nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin/bin/certmgr
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin/bin
+patching script interpreter paths in /nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin
+checking for references to /build in /nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin...
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+/nix/store/4n2717nk1pfxfk267g80g2xwsqwba5qn-certmgr-1.6.1-bin
+```
