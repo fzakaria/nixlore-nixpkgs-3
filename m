@@ -1,45 +1,89 @@
-From: "Brandon Elam Barker" <beb82@cornell.edu>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] ats2: 0.3.11 -> 0.3.12
-Date: Thu, 25 Oct 2018 08:43:38 +0000
-Message-ID: <49094.patch.68cb7903c7ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] ocamlformat: init at 0.8
+Date: Thu, 25 Oct 2018 08:43:39 +0000
+Message-ID: <49094.patch.cea4806bc5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/68cb7903c7ce9e9f01280eb3e533aee5425452df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/cea4806bc5c425d2f9d9e110ae425b010e870662
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ats2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../tools/ocaml/ocamlformat/default.nix       | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/tools/ocaml/ocamlformat/default.nix
 
-diff --git a/pkgs/development/compilers/ats2/default.nix b/pkgs/development/compilers/ats2/default.nix
-index d6453d1d1071..6da21d7f4009 100644
---- a/pkgs/development/compilers/ats2/default.nix
-+++ b/pkgs/development/compilers/ats2/default.nix
-@@ -3,11 +3,11 @@
- , withContrib ? true }:
+diff --git a/pkgs/development/tools/ocaml/ocamlformat/default.nix b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+new file mode 100644
+index 000000000000..e0b744c83593
+--- /dev/null
++++ b/pkgs/development/tools/ocaml/ocamlformat/default.nix
+@@ -0,0 +1,50 @@
++{ stdenv, fetchFromGitHub, ocamlPackages, dune }:
++
++with ocamlPackages;
++
++if !stdenv.lib.versionAtLeast ocaml.version "4.05"
++then throw "ocamlformat is not available for OCaml ${ocaml.version}"
++else
++
++stdenv.mkDerivation rec {
++  version = "0.8";
++  pname = "ocamlformat";
++  name = "${pname}-${version}";
++
++  src = fetchFromGitHub {
++    owner = "ocaml-ppx";
++    repo = pname;
++    rev = version;
++    sha256 = "1i7rsbs00p43362yv7z7dw0qsnv7vjf630qk676qvfg7kg422w6j";
++  };
++
++  buildInputs = [
++    ocaml
++    dune
++    findlib
++    base
++    cmdliner
++    fpath
++    ocaml-migrate-parsetree
++    stdio
++  ];
++
++  configurePhase = ''
++    patchShebangs tools/gen_version.sh
++    tools/gen_version.sh src/Version.ml version
++  '';
++
++  buildPhase = ''
++    dune build -p ocamlformat
++  '';
++
++  inherit (dune) installPhase;
++
++  meta = {
++    homepage = "https://github.com/ocaml-ppx/ocamlformat";
++    description = "Auto-formatter for OCaml code";
++    maintainers = [ stdenv.lib.maintainers.Zimmi48 ];
++    license = stdenv.lib.licenses.mit;
++    inherit (ocamlPackages.ocaml.meta) platforms;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70c4050d5882..b44edc0a4e7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7266,6 +7266,8 @@ with pkgs;
  
- let
--  versionPkg = "0.3.11" ;
-+  versionPkg = "0.3.12" ;
+   ocamlPackages = recurseIntoAttrs ocaml-ng.ocamlPackages;
  
-   contrib = fetchurl {
-     url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-contrib-${versionPkg}.tgz" ;
--    sha256 = "300884eca8a54cb9b0daa19bd04a86252160cc8ad6ef494198babd56d5a579bc";
-+    sha256 = "6e53e3070f50600373b857a73a76196adffcabc3c0d3173eaaf9a5f50f4596f4";
-   };
++  ocamlformat = callPackage ../development/tools/ocaml/ocamlformat { };
++
+   orc = callPackage ../development/compilers/orc { };
  
-   postInstallContrib = stdenv.lib.optionalString withContrib
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/ats2-lang/ATS2-Postiats-${version}.tgz";
--    sha256 = "feba71f37e9688b8ff0a72c4eb21914ce59f19421350d9dc3f15ad6f8c28428a";
-+    sha256 = "63eb02b225a11752745e8f08691140ed764288ab4ceda3710670cde24835b0d8";
-   };
- 
-   buildInputs = [ gmp ];
+   metaocaml_3_09 = callPackage ../development/compilers/ocaml/metaocaml-3.09.nix { };
