@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cairo: 1.15.14 -> 1.16.0
-Date: Thu, 25 Oct 2018 15:11:06 +0000
-Message-ID: <48734.c433089853@nixpkgs.nixlore.dev>
-In-Reply-To: <48734@nixpkgs.nixlore.dev>
-References: <48734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.12.1 -> 1.12.2
+Date: Thu, 25 Oct 2018 15:11:40 +0000
+Message-ID: <49002.merged.1540480300@nixpkgs.nixlore.dev>
+In-Reply-To: <49002@nixpkgs.nixlore.dev>
+References: <49002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-433089853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49002
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cairo
+Merged into master as bdd3c909aef0c14c5cb074fa1bcf5fe40e2a7600.
