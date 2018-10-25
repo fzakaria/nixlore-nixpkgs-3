@@ -1,10 +1,12 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Justin Humm" <justin.humm@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mapmap: mark broken
-Date: Thu, 25 Oct 2018 15:55:26 +0000
-Message-ID: <49112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mapmap: mark broken
+Date: Thu, 25 Oct 2018 15:55:27 +0000
+Message-ID: <49112.patch.5ab10923d653@nixpkgs.nixlore.dev>
+In-Reply-To: <49112@nixpkgs.nixlore.dev>
+References: <49112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49112/commits/5ab10923d653de14ec8c4f1c6b7619fa876dd1e4
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 the mapmap binary segfaults at the moment at master and nixos-18.09. I
 will speak with upstream for a fix and mark this broken in the meantime.
-
-This needs a backport to `release-18.09`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mapmap/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49112
-base-commit: bdd3c909aef0c14c5cb074fa1bcf5fe40e2a7600
+diff --git a/pkgs/applications/video/mapmap/default.nix b/pkgs/applications/video/mapmap/default.nix
+index c44bd25b91a7..4dd2e019d1d3 100644
+--- a/pkgs/applications/video/mapmap/default.nix
++++ b/pkgs/applications/video/mapmap/default.nix
+@@ -57,6 +57,8 @@ mkDerivation rec {
+     license = licenses.gpl3;
+     maintainers = [ maintainers.erictapen ];
+     platforms = platforms.linux;
++    # binary segfaults at the moment
++    broken = true;
+   };
+ 
+ }
