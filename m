@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: ran update-runtime.py
-Date: Thu, 25 Oct 2018 09:01:03 +0000
-Message-ID: <49095.c432971767@nixpkgs.nixlore.dev>
-In-Reply-To: <49095@nixpkgs.nixlore.dev>
-References: <49095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] veracrypt: 1.22 -> 1.23 / truecrypt: remove and alias to veracrypt
+Date: Thu, 25 Oct 2018 09:04:44 +0000
+Message-ID: <49074.c432972917@nixpkgs.nixlore.dev>
+In-Reply-To: <49074@nixpkgs.nixlore.dev>
+References: <49074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49095#issuecomment-432971767
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49074#issuecomment-432972917
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49095&attempt_id=80a6db1c-e368-4e69-8646-03b0cae86634)
+Hi @c0bw3b !
+Thanks for this PR!
 
-The following builds were skipped because they don't evaluate on x86_64-linux: steam
+This makes sense for me to remove TrueCrypt: VeraCrypt is more mature/secure/tested and can mount TC volumes. Not to mention TrueCrypt has been abandoned years ago...
 
-Partial log (click to expand)
-```
+I have 2 questions about ce67a63dbec461ff91723b3037f015c28c701c07:
+1. You remove code that allowed to build VC without GUI support (to use it via CLI); why?
+2. Why did you changed the license? It seems that the `VeraCrypt License` is still the one (https://www.veracrypt.fr/code/VeraCrypt/tree/License.txt).
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
+Also, for my culture, what is the `install` command you used in the `installPhase` script?
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Have a nice day!
