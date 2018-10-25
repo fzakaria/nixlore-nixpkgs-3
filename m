@@ -1,55 +1,62 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] pythonPackages.uncompyle6: 2.8.3 -> 3.2.3
-Date: Thu, 25 Oct 2018 20:41:29 +0000
-Message-ID: <49118.patch.dee62c2d2b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] pythonPackages.python-telegram-bot: 10.1.0 -> 11.1.0
+Date: Thu, 25 Oct 2018 20:41:30 +0000
+Message-ID: <49118.patch.fb9d702fdf1e@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/dee62c2d2b0f80c41cbc0fa67f45da23bd32f497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/fb9d702fdf1e1c723d23ffbcddc9be47aa04f4bb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uncompyle6/default.nix         | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ .../python-telegram-bot/default.nix           | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
-index 89edc8f184ca..f0428f176034 100644
---- a/pkgs/development/python-modules/uncompyle6/default.nix
-+++ b/pkgs/development/python-modules/uncompyle6/default.nix
-@@ -3,19 +3,30 @@
- , fetchPypi
- , spark_parser
- , xdis
-+, nose
+diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+index 5bb20ae8e77c..5af4383d44b3 100644
+--- a/pkgs/development/python-modules/python-telegram-bot/default.nix
++++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
+@@ -1,12 +1,20 @@
+-{ stdenv, fetchPypi, buildPythonPackage, certifi, future, urllib3 }:
++{ stdenv
++, fetchPypi
++, buildPythonPackage
++, certifi
++, future
++, urllib3
++, tornado
 +, pytest
-+, hypothesis
-+, six
- }:
++}:
  
  buildPythonPackage rec {
-   pname = "uncompyle6";
--  version = "2.8.3";
-+  version = "3.2.3";
+   pname = "python-telegram-bot";
+-  version = "10.1.0";
++  version = "11.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0hx5sji6qjvnq1p0zhvyk5hgracpv2w6iar1j59qwllxv115ffi1";
-+    sha256 = "bd882f3c979b49d28ba7accc5ce7380ced8cab12e782e9170769ca15f0b81f8a";
+-    sha256 = "ca2f8a44ddef7271477e16f4986647fa90ef4df5b55a7953e53b9c9d2672f639";
++    sha256 = "cca4e32ebb8da7fdf35ab2fa2b3edd441211364819c5592fc253acdb7561ea5b";
    };
  
-+  checkInputs = [ nose pytest hypothesis six ];
-   propagatedBuildInputs = [ spark_parser xdis ];
- 
-+  # six import errors (yet it is supplied...)
-+  checkPhase = ''
-+    pytest ./pytest --ignore=pytest/test_build_const_key_map.py \
-+                    --ignore=pytest/test_grammar.py
-+  '';
+   prePatch = ''
+@@ -16,10 +24,14 @@ buildPythonPackage rec {
+       --replace "import telegram.vendor.ptb_urllib3.urllib3.contrib.appengine as appengine" "import urllib3.contrib.appengine as appengine" \
+       --replace "from telegram.vendor.ptb_urllib3.urllib3.connection import HTTPConnection" "from urllib3.connection import HTTPConnection" \
+       --replace "from telegram.vendor.ptb_urllib3.urllib3.util.timeout import Timeout" "from urllib3.util.timeout import Timeout"
 +
++    touch LICENSE.dual
+   '';
+ 
+-  propagatedBuildInputs = [ certifi future urllib3 ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ certifi future urllib3 tornado ];
+ 
++  # tests not included with release
+   doCheck = false;
+ 
    meta = with stdenv.lib; {
-     description = "Python cross-version byte-code deparser";
-     homepage = https://github.com/rocky/python-uncompyle6/;
