@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
-Date: Thu, 25 Oct 2018 09:21:02 +0000
-Message-ID: <42371.c432978236@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 09:21:03 +0000
+Message-ID: <42371.c432978242@nixpkgs.nixlore.dev>
 In-Reply-To: <42371@nixpkgs.nixlore.dev>
 References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-432978236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-432978242
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=31256614-7e30-4e44-b302-1f0d638c9f46)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=63e5c889-8b81-4cc6-a681-0276e60a37d4)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: cntr
+The following builds were skipped because they don't evaluate on x86_64-darwin: cntr
 
 Partial log (click to expand)
 ```
