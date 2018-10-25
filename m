@@ -1,52 +1,55 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] pythonPackages.xdis: 3.2.4 -> 3.8.8
-Date: Thu, 25 Oct 2018 20:41:28 +0000
-Message-ID: <49118.patch.beaa99abb56e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] pythonPackages.uncompyle6: 2.8.3 -> 3.2.3
+Date: Thu, 25 Oct 2018 20:41:29 +0000
+Message-ID: <49118.patch.dee62c2d2b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/beaa99abb56eecd06dfacc3bff2d0942f39b9121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/dee62c2d2b0f80c41cbc0fa67f45da23bd32f497
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xdis/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/uncompyle6/default.nix         | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
-index 5973414f8dc5..76e424cf0118 100644
---- a/pkgs/development/python-modules/xdis/default.nix
-+++ b/pkgs/development/python-modules/xdis/default.nix
-@@ -1,20 +1,25 @@
- { stdenv
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/uncompyle6/default.nix b/pkgs/development/python-modules/uncompyle6/default.nix
+index 89edc8f184ca..f0428f176034 100644
+--- a/pkgs/development/python-modules/uncompyle6/default.nix
++++ b/pkgs/development/python-modules/uncompyle6/default.nix
+@@ -3,19 +3,30 @@
  , fetchPypi
--, nose
+ , spark_parser
+ , xdis
++, nose
 +, pytest
- , six
-+, click
++, hypothesis
++, six
  }:
  
  buildPythonPackage rec {
-   pname = "xdis";
--  version = "3.2.4";
-+  version = "3.8.8";
+   pname = "uncompyle6";
+-  version = "2.8.3";
++  version = "3.2.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
-+    sha256 = "4d212df8a85ab55a35f6ad71b2c29818d903c3e6a95e31eb26d5f3fc66a4e015";
+-    sha256 = "0hx5sji6qjvnq1p0zhvyk5hgracpv2w6iar1j59qwllxv115ffi1";
++    sha256 = "bd882f3c979b49d28ba7accc5ce7380ced8cab12e782e9170769ca15f0b81f8a";
    };
  
--  propagatedBuildInputs = [ nose six ];
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ six click ];
-+
-+  # newest release moves to pytest (tests not packaged with release)
-+  doCheck = false;
++  checkInputs = [ nose pytest hypothesis six ];
+   propagatedBuildInputs = [ spark_parser xdis ];
  
++  # six import errors (yet it is supplied...)
++  checkPhase = ''
++    pytest ./pytest --ignore=pytest/test_build_const_key_map.py \
++                    --ignore=pytest/test_grammar.py
++  '';
++
    meta = with stdenv.lib; {
-     description = "Python cross-version byte-code disassembler and marshal routines";
+     description = "Python cross-version byte-code deparser";
+     homepage = https://github.com/rocky/python-uncompyle6/;
