@@ -1,46 +1,46 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] pythonPAckages.pympler: 0.4.3 -> 0.6
-Date: Thu, 25 Oct 2018 20:41:40 +0000
-Message-ID: <49118.patch.33f67678b4af@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] pythonPAckages.nameparser: 0.3.4 -> 1.0.1
+Date: Thu, 25 Oct 2018 20:41:41 +0000
+Message-ID: <49118.patch.af81d32dfd6a@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/33f67678b4af52bc2a5b3ab4746169aa8148890e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/af81d32dfd6a57efa75c4c31a0f0a06184bb81e4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pympler/default.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/nameparser/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pympler/default.nix b/pkgs/development/python-modules/pympler/default.nix
-index 1a3eb0475105..a331f5e11755 100644
---- a/pkgs/development/python-modules/pympler/default.nix
-+++ b/pkgs/development/python-modules/pympler/default.nix
-@@ -5,19 +5,15 @@
+diff --git a/pkgs/development/python-modules/nameparser/default.nix b/pkgs/development/python-modules/nameparser/default.nix
+index a3e67fa7b985..b5150382b362 100644
+--- a/pkgs/development/python-modules/nameparser/default.nix
++++ b/pkgs/development/python-modules/nameparser/default.nix
+@@ -1,17 +1,21 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
++, glibcLocales
+ }:
  
  buildPythonPackage rec {
-   pname = "Pympler";
--  version = "0.4.3";
-+  version = "0.6";
+   pname = "nameparser";
+-  version = "0.3.4";
++  version = "1.0.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0mhyxqlkha98y8mi5zqcjg23r30mgdjdzs05lghbmqfdyvzjh1a3";
-+    sha256 = "c262ceca4dac67b8b523956833c52443420eabc3321a07185990b358b8ba13a7";
+-    sha256 = "1zi94m99ziwwd6kkip3w2xpnl05r2cfv9iq68inz7np81c3g8vag";
++    sha256 = "c7eeeffbf16e263452b17b5f4b544d366c3364e966721f39d490e6c7c8b44b7f";
    };
  
-- # Remove test asizeof.flatsize(), broken and can be missed as
-- # test is only useful on python 2.5, see https://github.com/pympler/pympler/issues/22
-- patchPhase = ''
--   substituteInPlace ./test/asizeof/test_asizeof.py --replace "n, e = test_flatsize" "#n, e = test_flatsize"
--   substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(n," "#self.assert_(n,"
--   substituteInPlace ./test/asizeof/test_asizeof.py --replace "self.assert_(not e" "#self.assert_(not e"
-+  postPatch = ''
-+   rm test/asizeof/test_asizeof.py
-   '';
- 
-   doCheck = stdenv.hostPlatform.isLinux;
++  LC_ALL="en_US.UTF-8";
++  buildInputs = [ glibcLocales ];
++
+   meta = with stdenv.lib; {
+     description = "A simple Python module for parsing human names into their individual components";
+     homepage = https://github.com/derek73/python-nameparser;
