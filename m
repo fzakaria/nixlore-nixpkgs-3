@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-completions: 0.28.0 -> 0.29.0
-Date: Thu, 25 Oct 2018 03:42:29 +0000
-Message-ID: <49086.patch.545131a7de57@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-completions: 0.28.0 -> 0.29.0
+Date: Thu, 25 Oct 2018 03:55:34 +0000
+Message-ID: <49086.c432905960@nixpkgs.nixlore.dev>
 In-Reply-To: <49086@nixpkgs.nixlore.dev>
 References: <49086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49086/commits/545131a7de57d56061e0ddc61fdba3ea424a5ab3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49086#issuecomment-432905960
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-completions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49086&attempt_id=8ea8ff28-0caa-4ed2-bce1-ca0a1e441533)
 
-diff --git a/pkgs/shells/zsh/zsh-completions/default.nix b/pkgs/shells/zsh/zsh-completions/default.nix
-index ba65f90d909e..29a2a653265d 100644
---- a/pkgs/shells/zsh/zsh-completions/default.nix
-+++ b/pkgs/shells/zsh/zsh-completions/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "zsh-completions-${version}";
--  version = "0.28.0";
-+  version = "0.29.0";
- 
-   src = fetchFromGitHub {
-     owner = "zsh-users";
-     repo = "zsh-completions";
-     rev = "${version}";
--    sha256 = "02n1svaw74y0za856w8zjb98nzg1h6bmy4xsar71irsk1mj3m5h2";
-+    sha256 = "0a4fdh10rhhjcy06qiyyy0xjvg7fapvy3pgif38wrjqvrddaj6pv";
-   };
- 
-   installPhase= ''
+Attempted: zsh-completions
+
+Partial log (click to expand)
+```
+patching sources
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/3x46dslkfs51pzc32lsrff3hayqjfp5g-zsh-completions-0.29.0
+/nix/store/3x46dslkfs51pzc32lsrff3hayqjfp5g-zsh-completions-0.29.0
+```
