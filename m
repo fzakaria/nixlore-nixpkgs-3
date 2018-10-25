@@ -1,49 +1,62 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/28] pythonPackages.rpmfluff: 0.5.3 -> 0.5.5
-Date: Thu, 25 Oct 2018 20:41:33 +0000
-Message-ID: <49118.patch.2e92a416f5aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/28] pythonPAckages.dj-search-url: init at 0.1
+Date: Thu, 25 Oct 2018 20:41:34 +0000
+Message-ID: <49118.patch.198e3c9029ac@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/2e92a416f5aa8a3b26905269aed91add3031e269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/198e3c9029ac7f55316cf8e35fc7b48898644b32
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rpmfluff/default.nix          | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../python-modules/dj-search-url/default.nix  | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dj-search-url/default.nix
 
-diff --git a/pkgs/development/python-modules/rpmfluff/default.nix b/pkgs/development/python-modules/rpmfluff/default.nix
-index c6cd2521292a..a8997e279b27 100644
---- a/pkgs/development/python-modules/rpmfluff/default.nix
-+++ b/pkgs/development/python-modules/rpmfluff/default.nix
-@@ -1,15 +1,21 @@
--{ stdenv, buildPythonPackage, fetchurl }:
+diff --git a/pkgs/development/python-modules/dj-search-url/default.nix b/pkgs/development/python-modules/dj-search-url/default.nix
+new file mode 100644
+index 000000000000..b66f6b8f73a3
+--- /dev/null
++++ b/pkgs/development/python-modules/dj-search-url/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, glibcLocales
++, fetchPypi
++, python
 +}:
- 
- buildPythonPackage rec {
-   pname = "rpmfluff";
--  version = "0.5.3";
--  name  = "${pname}-${version}";
-+  version = "0.5.5";
- 
-   src = fetchurl {
--    url = "https://releases.pagure.org/${pname}/${name}.tar.xz";
--    sha256 = "1i45f012ngpxs83m3dpmaj3hs8z7r9sbf05vnvzgs3hpgsbhxa7r";
-+  url = "https://releases.pagure.org/${pname}/${pname}-${version}.tar.xz";
-+    sha256 = "0m92ihii8fgdyma9vn3s6fhq0px8n930c27zs554la0mm4548ss3";
-   };
- 
-+  LC_ALL="en_US.utf-8";
-+  buildInputs = [ glibcLocales ];
 +
-   meta = with stdenv.lib; {
-     description = "lightweight way of building RPMs, and sabotaging them";
-     homepage = https://pagure.io/rpmfluff;
++buildPythonPackage rec {
++  version = "0.1";
++  pname = "dj-search-url";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "424d1a5852500b3c118abfdd0e30b3e0016fe68e7ed27b8553a67afa20d4fb40";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/dstufft/dj-search-url;
++    description = "Use Search URLs in your Django Haystack Application";
++    license = licenses.bsd0;
++    maintainers = [ maintainers.costrouc ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c4d00f72604..ce36cd90696c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2124,6 +2124,8 @@ in {
+ 
+   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
+ 
++  dj-search-url = callPackage ../development/python-modules/dj-search-url { };
++
+   djmail = callPackage ../development/python-modules/djmail { };
+ 
+   pillowfight = callPackage ../development/python-modules/pillowfight { };
