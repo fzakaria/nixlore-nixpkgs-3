@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdb: init at 0.75
-Date: Thu, 25 Oct 2018 19:49:38 +0000
-Message-ID: <48114.merged.1540496978@nixpkgs.nixlore.dev>
-In-Reply-To: <48114@nixpkgs.nixlore.dev>
-References: <48114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: 10.0.2 -> 11.0.1
+Date: Thu, 25 Oct 2018 22:31:41 +0000
+Message-ID: <48326.c433227464@nixpkgs.nixlore.dev>
+In-Reply-To: <48326@nixpkgs.nixlore.dev>
+References: <48326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48114
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48326#issuecomment-433227464
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cc4200de0b88fcbb2a0101fe69751c3a802de6d.
+Squashed some of my WIP comments ... I think I need someone who has access to darwin to make that update, though?
