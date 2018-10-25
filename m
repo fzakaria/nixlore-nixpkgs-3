@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Thu, 25 Oct 2018 07:54:47 +0000
-Message-ID: <46667.r168248560@nixpkgs.nixlore.dev>
-In-Reply-To: <46667@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev>
+Subject: Re: Provide `hunspell` dictionary with `fr_FR.dict`
+Date: Thu, 25 Oct 2018 13:06:27 +0000
+Message-ID: <46940.c433042869@nixpkgs.nixlore.dev>
+In-Reply-To: <46940@nixpkgs.nixlore.dev>
+References: <46940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667#pullrequestreview-168248560
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46940#issuecomment-433042869
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+updated the PR, would you mind having a look?
