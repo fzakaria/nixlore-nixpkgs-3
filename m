@@ -1,73 +1,67 @@
-From: "Wael Nasreddine" <wael.nasreddine@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] gocode: 2018-07-27 -> 2018-10-22 (#48832)
-Date: Thu, 25 Oct 2018 08:43:29 +0000
-Message-ID: <49094.patch.cc4b9ef40f2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] weechat: add perl.withPackages (#48815)
+Date: Thu, 25 Oct 2018 08:43:30 +0000
+Message-ID: <49094.patch.e20e1e5c2cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/cc4b9ef40f2f891f56968af1163588b649c043e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/e20e1e5c2cb247ed3c10d9560db7c3a509115674
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-github.com/nsf/gocode has also been deprecated in favor of github.com/mdempsky/gocode
+Allows for adding Perl libraries in the same way as for Python. Doesn't
+really need to be a function, since there's only one perlPackages in
+nixpkgs, but I went for consistency with the python plugin.
 ---
- pkgs/development/tools/gocode/default.nix | 13 ++++++++-----
- pkgs/development/tools/gocode/deps.nix    | 11 +++++++++++
- 2 files changed, 19 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/tools/gocode/deps.nix
+ doc/package-notes.xml                                | 8 ++++----
+ pkgs/applications/networking/irc/weechat/default.nix | 8 +++++++-
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/gocode/default.nix b/pkgs/development/tools/gocode/default.nix
-index 64921ec6e10e..bb44074dfc75 100644
---- a/pkgs/development/tools/gocode/default.nix
-+++ b/pkgs/development/tools/gocode/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, buildGoPackage, fetchFromGitHub }:
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+index dad28d3ec8b2..49f94f3bd5d2 100644
+--- a/doc/package-notes.xml
++++ b/doc/package-notes.xml
+@@ -681,10 +681,10 @@ overrides = self: super: rec {
+   </para>
  
- buildGoPackage rec {
--  name = "gocode-${version}";
--  version = "20180727-${stdenv.lib.strings.substring 0 7 rev}";
--  rev = "00e7f5ac290aeb20a3d8d31e737ae560a191a1d5";
-+  name = "gocode-unstable-${version}";
-+  version = "2018-10-22";
-+  rev = "e893215113e5f7594faa3a8eb176c2700c921276";
- 
-   goPackagePath = "github.com/mdempsky/gocode";
- 
-@@ -13,12 +13,15 @@ buildGoPackage rec {
-   allowGoReference = true;
- 
-   src = fetchFromGitHub {
-+    inherit rev;
-+
-     owner = "mdempsky";
-     repo = "gocode";
--    inherit rev;
--    sha256 = "0vrwjq4r90za47hm88yx5h2mvkv7y4yaj2xbx3skg62wq2drsq31";
-+    sha256 = "1zsll7yghv64890k7skl0g2lg9rsaiisgrfnb8kshsxrcxi1kc2l";
-   };
- 
-+  goDeps = ./deps.nix;
-+
-   preBuild = ''
-     # getting an error building the testdata because they contain invalid files
-     # on purpose as part of the testing.
-diff --git a/pkgs/development/tools/gocode/deps.nix b/pkgs/development/tools/gocode/deps.nix
-new file mode 100644
-index 000000000000..4eefdd9c6d04
---- /dev/null
-+++ b/pkgs/development/tools/gocode/deps.nix
-@@ -0,0 +1,11 @@
-+[
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "6fe81c087942f588f40c3f67b41ce284f2f70eee";
-+      sha256 = "04yl7rk2lf94bxz74ja5snh7ava9gcnf2yx6y002pfkk538r6w5d";
-+    };
-+  }
-+]
+   <para>
+-   The python plugin allows the addition of extra libraries. For instance, the
+-   <literal>inotify.py</literal> script in weechat-scripts requires D-Bus or
+-   libnotify, and the <literal>fish.py</literal> script requires pycrypto. To
+-   use these scripts, use the <literal>python</literal> plugin's
++   The python and perl plugins allows the addition of extra libraries. For
++   instance, the <literal>inotify.py</literal> script in weechat-scripts
++   requires D-Bus or libnotify, and the <literal>fish.py</literal> script
++   requires pycrypto. To use these scripts, use the plugin's
+    <literal>withPackages</literal> attribute:
+ <programlisting>weechat.override { configure = {availablePlugins, ...}: {
+     plugins = with availablePlugins; [
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index bf5d06423142..513407a0b710 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -6,7 +6,7 @@
+ , asciidoctor # manpages
+ , guileSupport ? true, guile
+ , luaSupport ? true, lua5
+-, perlSupport ? true, perl
++, perlSupport ? true, perl, perlPackages
+ , pythonSupport ? true, pythonPackages
+ , rubySupport ? true, ruby
+ , tclSupport ? true, tcl
+@@ -108,6 +108,12 @@ in if configure == null then weechat else
+           extraEnv = ''
+             export PATH="${perlInterpreter}/bin:$PATH"
+           '';
++          withPackages = pkgsFun: (perl // {
++            extraEnv = ''
++              ${perl.extraEnv}
++              export PERL5LIB=${lib.makeFullPerlPath (pkgsFun perlPackages)}
++            '';
++          });
+         };
+         tcl = simplePlugin "tcl";
+         ruby = simplePlugin "ruby";
