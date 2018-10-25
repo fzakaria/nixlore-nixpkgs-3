@@ -1,38 +1,30 @@
-From: "Rob Vermaas" <rob.vermaas@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] opentracing-cpp: fix version in derivation
-Date: Thu, 25 Oct 2018 08:43:55 +0000
-Message-ID: <49094.patch.13649b9eee16@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] libuv: add licenses
+Date: Thu, 25 Oct 2018 08:43:56 +0000
+Message-ID: <49094.patch.0d0b4a89884c@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/13649b9eee16174f2e90369cfe68b017ea1d1014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/0d0b4a89884c5dc0afa77871508a2670ade54c2f
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df29219f5118dd1ae1d02108aeea4484e20d67e8)
 ---
- pkgs/development/libraries/opentracing-cpp/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libuv/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/opentracing-cpp/default.nix b/pkgs/development/libraries/opentracing-cpp/default.nix
-index e4bb9bb8ca50..3b0354b9fe8e 100644
---- a/pkgs/development/libraries/opentracing-cpp/default.nix
-+++ b/pkgs/development/libraries/opentracing-cpp/default.nix
-@@ -1,10 +1,11 @@
- { stdenv, fetchFromGitHub, cmake }:
--stdenv.mkDerivation {
--  name = "opentracing-cpp";
-+stdenv.mkDerivation rec {
-+  name = "opentracing-cpp-${version}";
-+  version = "1.5.0";
-   src = fetchFromGitHub {
-     owner = "opentracing";
-     repo = "opentracing-cpp";
--    rev = "v1.5.0";
-+    rev = "v${version}";
-     sha256 = "09hxj59vvz1ncbx4iblgfc3b5i74hvb3vx5245bwwwfkx5cnj1gg";
+diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
+index e608ea300d1a..68c35c49ef37 100644
+--- a/pkgs/development/libraries/libuv/default.nix
++++ b/pkgs/development/libraries/libuv/default.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
+     homepage    = https://github.com/libuv/libuv;
+     maintainers = with maintainers; [ cstrahan ];
+     platforms   = with platforms; linux ++ darwin;
++    license     = with licenses; [ mit isc bsd2 bsd3 cc-by-40 ];
    };
-   buildInputs = [ cmake ];
+ 
+ }
