@@ -1,61 +1,42 @@
-From: "Edmund Wu" <22758444+eadwu@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] vscode-extensions.ms-python.python: 2018.8.0 -> 2018.9.1 (#48849)
-Date: Thu, 25 Oct 2018 08:43:33 +0000
-Message-ID: <49094.patch.a53a3bf1eeee@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] dragonfly-reverb: 0.9.1 -> 0.9.4 (#48691)
+Date: Thu, 25 Oct 2018 08:43:34 +0000
+Message-ID: <49094.patch.3a84f7a6a5a2@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/a53a3bf1eeee268515663bb7d100bc9d340c1317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/3a84f7a6a5a2c368478b3f508a02c0c1bec793bc
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix        | 8 ++++----
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/dragonfly-reverb/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 219fe341d0b6..dd1bb0ad1244 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -4,10 +4,10 @@ let
-   inherit (vscode-utils) buildVscodeMarketplaceExtension;
- in
- #
--# Unless there is a good reason not to, we attemp to use the same name as the 
-+# Unless there is a good reason not to, we attempt to use the same name as the
- # extension's unique identifier (the name the extension gets when installed
- # from vscode under `~/.vscode`) and found on the marketplace extension page.
--# So an extension's attribute name should be of the form: 
-+# So an extension's attribute name should be of the form:
- # "${mktplcRef.publisher}.${mktplcRef.name}".
- #
- rec {
-@@ -24,6 +24,6 @@ rec {
+diff --git a/pkgs/applications/audio/dragonfly-reverb/default.nix b/pkgs/applications/audio/dragonfly-reverb/default.nix
+index b3d9fd580288..fbe987e09cbe 100644
+--- a/pkgs/applications/audio/dragonfly-reverb/default.nix
++++ b/pkgs/applications/audio/dragonfly-reverb/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchgit, libjack2, libGL, pkgconfig, xorg }:
++{ stdenv, fetchFromGitHub, libjack2, libGL, pkgconfig, xorg }:
+ 
+ stdenv.mkDerivation rec {
+   name = "dragonfly-reverb-${src.rev}";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/michaelwillis/dragonfly-reverb";
+-    rev = "0.9.1";
+-    sha256 = "1dbykx044h768bbzabdagl4jh65gqgfsxsrarjrkp07sqnhlnhpd";
++  src = fetchFromGitHub {
++    owner = "michaelwillis";
++    repo = "dragonfly-reverb";
++    rev = "0.9.4";
++    sha256 = "0lc45jybjwg4wrcz4s9lvzpvqawgj825rkqhz2xxvalfbvjazi53";
++    fetchSubmodules = true;
    };
  
-   ms-vscode.cpptools = callPackage ./cpptools {};
--  
-+
-   ms-python.python = callPackage ./python {};
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index db6826b2d7e8..a2d04edea19f 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -20,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2018.8.0";
--    sha256 = "1x1wkqbc0d6h5w2m5qczv6gd5j6yrzhwp0c6wk49bhg2l0ibvyx6";
-+    version = "2018.9.1";
-+    sha256 = "050r1rb0xyfikfa6iq741s368xz600pqdk74w6cxszxpy8kl2hng";
-   };
- 
-   postPatch = ''
+   patchPhase = ''
