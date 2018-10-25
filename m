@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 5.2.4 -> 5.3.2
-Date: Thu, 25 Oct 2018 15:48:27 +0000
-Message-ID: <49111.c433104258@nixpkgs.nixlore.dev>
-In-Reply-To: <49111@nixpkgs.nixlore.dev>
-References: <49111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-index: backport version bump and build fix
+Date: Thu, 25 Oct 2018 15:50:39 +0000
+Message-ID: <49109.c433105032@nixpkgs.nixlore.dev>
+In-Reply-To: <49109@nixpkgs.nixlore.dev>
+References: <49109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49111#issuecomment-433104258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49109#issuecomment-433105032
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49111&attempt_id=fbe85ef9-70fb-4986-b45d-9e97447f0a9a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49109&attempt_id=73d7110c-9d3a-483c-a1fb-6a882b178e71)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: grafana
+Attempted: nix-index
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
+shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-locate
+shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-index
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin
+patching script interpreter paths in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
+/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/etc/profile.d/command-not-found.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2...
+/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
 ```
