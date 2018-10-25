@@ -1,17 +1,15 @@
 From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Thu, 25 Oct 2018 18:20:50 +0000
-Message-ID: <48927.c433155115@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 18:21:27 +0000
+Message-ID: <48927.c433155319@nixpkgs.nixlore.dev>
 In-Reply-To: <48927@nixpkgs.nixlore.dev>
 References: <48927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-433155115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-433155319
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, limited to linux and squashed.
-
-Let's try this again...
+@GrahamcOfBorg build signify
