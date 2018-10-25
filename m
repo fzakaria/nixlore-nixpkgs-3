@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
-Date: Thu, 25 Oct 2018 16:46:15 +0000
-Message-ID: <49079.rc228251672@nixpkgs.nixlore.dev>
-In-Reply-To: <49079.patch.4807e0428301@nixpkgs.nixlore.dev>
-References: <49079@nixpkgs.nixlore.dev> <49079.patch.4807e0428301@nixpkgs.nixlore.dev>
+Subject: Re: ld.gold crashes or produces invalid executables when Musl is used as a libc
+Date: Thu, 25 Oct 2018 16:46:19 +0000
+Message-ID: <49071.c433124165@nixpkgs.nixlore.dev>
+In-Reply-To: <49071@nixpkgs.nixlore.dev>
+References: <49071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#discussion_r228251672
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071#issuecomment-433124165
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmikmod/default.nix b/pkgs/development/libraries/libmikmod/default.nix
-> @@ -11,10 +11,10 @@ in stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [ texinfo ]
-> -    ++ optionals stdenv.isLinux [ alsaLib libpulseaudio ]
-> -    ++ optional stdenv.isDarwin CoreAudio;
-> +    ++ optional stdenv.isLinux alsaLib;
->    propagatedBuildInputs =
-> -    optional stdenv.isLinux libpulseaudio;
-> +    optional stdenv.isLinux libpulseaudio
-> +    ++ optional stdenv.isDarwin CoreAudio;
+> It works if you use overrideAttrs instead! \o/
 
-What does change when you add it to `propgatedBuildInputs`?
+Oh right, this works!
+```
+NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/88ae8f7d.tar.gz nix-build -E 'let pkgs = (import <nixpkgs> {}).pkgsMusl; in pkgs.hello.overrideAttrs(_: {CFLAGS="-fuse-ld=gold"; hardeningEnable = ["pie"]; })'                  
+```
+@dtzWill Should we add something to the musl bits that detects if gold is used and passes pie accordingly?
+
+Also, I assume there should be some upstream gold bug filed somewhere? The musl thread didn't link any being filed.
