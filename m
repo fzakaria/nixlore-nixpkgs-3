@@ -1,83 +1,52 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/28] pythonPackages.spark_parser: 1.4.0 -> 1.8.7
-Date: Thu, 25 Oct 2018 20:41:27 +0000
-Message-ID: <49118.patch.e9c921df292c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/28] pythonPackages.xdis: 3.2.4 -> 3.8.8
+Date: Thu, 25 Oct 2018 20:41:28 +0000
+Message-ID: <49118.patch.beaa99abb56e@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/e9c921df292cb3b1806c34a9d6d36d23676c8c6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/beaa99abb56eecd06dfacc3bff2d0942f39b9121
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spark_parser/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 28 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/spark_parser/default.nix
+ pkgs/development/python-modules/xdis/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spark_parser/default.nix b/pkgs/development/python-modules/spark_parser/default.nix
-new file mode 100644
-index 000000000000..badc99f5e377
---- /dev/null
-+++ b/pkgs/development/python-modules/spark_parser/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, nose
+diff --git a/pkgs/development/python-modules/xdis/default.nix b/pkgs/development/python-modules/xdis/default.nix
+index 5973414f8dc5..76e424cf0118 100644
+--- a/pkgs/development/python-modules/xdis/default.nix
++++ b/pkgs/development/python-modules/xdis/default.nix
+@@ -1,20 +1,25 @@
+ { stdenv
+ , buildPythonPackage
+ , fetchPypi
+-, nose
++, pytest
+ , six
 +, click
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "spark_parser";
-+  version = "1.8.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4c5e6064afbb3c114749016d585b0e4f9222d4ffa97a1854c9ab70b25783ef48";
-+  };
-+
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ click ];
-+
-+  meta = with stdenv.lib; {
-+    description = ''An Early-Algorithm Context-free grammar Parser'';
-+    homepage = "https://github.com/rocky/python-spark";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [raskin];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5158c4fd80f..9c4d00f72604 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6835,24 +6835,7 @@ in {
+ }:
  
-   subprocess32 = callPackage ../development/python-modules/subprocess32 { };
+ buildPythonPackage rec {
+   pname = "xdis";
+-  version = "3.2.4";
++  version = "3.8.8";
  
--  spark_parser = buildPythonPackage (rec {
--    name = "${pname}-${version}";
--    pname = "spark_parser";
--    version = "1.4.0";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
--      sha256 = "1r7d07kw4asgajvhq1gzln4g1qi2r13jw0s8c7d5z3g4kp8y0br8";
--    };
--    buildInputs = with self; [nose];
--    propagatedBuildInputs = [];
--    meta = {
--      description = ''An Early-Algorithm Context-free grammar Parser'';
--      homepage = "https://github.com/rocky/python-spark";
--      license = licenses.mit;
--      maintainers = with maintainers; [raskin];
--      platforms = platforms.all;
--    };
--  });
-+  spark_parser = callPackage ../development/python-modules/spark_parser { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0g2lh70837vigcbc1i58349wp2xzrhlsg2ahc92sn8d3jwxja4dk";
++    sha256 = "4d212df8a85ab55a35f6ad71b2c29818d903c3e6a95e31eb26d5f3fc66a4e015";
+   };
  
-   sphinx = callPackage ../development/python-modules/sphinx { };
+-  propagatedBuildInputs = [ nose six ];
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ six click ];
++
++  # newest release moves to pytest (tests not packaged with release)
++  doCheck = false;
  
+   meta = with stdenv.lib; {
+     description = "Python cross-version byte-code disassembler and marshal routines";
