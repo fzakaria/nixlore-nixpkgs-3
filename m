@@ -1,36 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vivaldi-ffmpeg-codecs: 69.0.3497.73 -> 70.0.3538.77
-Date: Thu, 25 Oct 2018 21:33:01 +0000
-Message-ID: <49123.patch.34964d6f3b70@nixpkgs.nixlore.dev>
-In-Reply-To: <49123@nixpkgs.nixlore.dev>
-References: <49123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
+Date: Thu, 25 Oct 2018 21:36:15 +0000
+Message-ID: <49121.c433214078@nixpkgs.nixlore.dev>
+In-Reply-To: <49121@nixpkgs.nixlore.dev>
+References: <49121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49123/commits/34964d6f3b709e2ebc33ce5c0f348aaf37a8f658
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49121#issuecomment-433214078
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/vivaldi/ffmpeg-codecs.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49121&attempt_id=409be854-11d9-429e-bc97-fa7d8316ea86)
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-index 87ca350731db..349ef233ae21 100644
---- a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-@@ -6,11 +6,11 @@
- stdenv.mkDerivation rec {
-   name = "${product}-${version}";
-   product = "vivaldi-ffmpeg-codecs";
--  version = "69.0.3497.73";
-+  version = "70.0.3538.77";
- 
-   src = fetchurl {
-     url = "https://commondatastorage.googleapis.com/chromium-browser-official/chromium-${version}.tar.xz";
--    sha512 = "3qyzxdybiszwy62izr35wffnh1a1plg9y536vrmd4b2xl8p4nz18c7439blr0cdzsr5qplgrdl64446a27mkyhbw8c3iy0gb4zgb5j9";
-+    sha512 = "128hvkcbyw70j31dj4jviqqjrzyfx38689nb8v0kk5vi2zlgfy5ibz2gyrv4bvrb53ld262y9pvam51nbdmrx2vqd9xrs173py7v0a0";
-   };
- 
-   buildInputs = [ ];
+Attempted: tests.slurm
+
+Partial log (click to expand)
+```
+test script finished in 43.03s
+cleaning up
+killing node3 (pid 597)
+killing submit (pid 609)
+killing control (pid 621)
+killing node2 (pid 632)
+killing node1 (pid 645)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/1yh1n1ldarjc8ijprl2v8gk69xghklqs-vm-test-run-slurm
+```
