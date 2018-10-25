@@ -1,80 +1,68 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] pythonPackages.django-configurations: init at 2.1
-Date: Thu, 25 Oct 2018 20:41:36 +0000
-Message-ID: <49118.patch.5a200385f009@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] pythonPackages.dj-email-url: init at 0.1.0
+Date: Thu, 25 Oct 2018 20:41:37 +0000
+Message-ID: <49118.patch.2d517ec7f523@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/5a200385f0098759f98e3bdbc6daccfc2efccc90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/2d517ec7f523ca338218041559cb4cd9234a5242
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-configurations/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-configurations/default.nix
+ .../python-modules/dj-email-url/default.nix   | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dj-email-url/default.nix
 
-diff --git a/pkgs/development/python-modules/django-configurations/default.nix b/pkgs/development/python-modules/django-configurations/default.nix
+diff --git a/pkgs/development/python-modules/dj-email-url/default.nix b/pkgs/development/python-modules/dj-email-url/default.nix
 new file mode 100644
-index 000000000000..0ca6c400df28
+index 000000000000..c9e56017447e
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-configurations/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/dj-email-url/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, django-discover-runner
-+, mock
-+, dj-database-url
-+, dj-email-url
-+, dj-search-url
-+, django-cache-url
-+, six
-+, django
++, python
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.1";
-+  pname = "django-configurations";
++  version = "0.1.0";
++  pname = "dj-email-url";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "71d9acdff33aa034f0157b0b3d23629fe0cd499bf4d0b6d699b9ca0701d952e8";
++    sha256 = "84f32673156f58d740a14cab09f04ca92a65b2c8881b60e31e09e67d7853e544";
 +  };
 +
-+  checkInputs = [ django-discover-runner mock dj-database-url dj-email-url dj-search-url django-cache-url six ];
-+
 +  checkPhase = ''
-+    export PYTHONPATH=.:$PYTHONPATH
-+    export DJANGO_SETTINGS_MODULE="tests.settings.main"
-+    export DJANGO_CONFIGURATION="Test"
-+    ${django}/bin/django-admin.py test
++    ${python.interpreter} test_dj_email_url.py
 +  '';
 +
-+  # django.core.exceptions.ImproperlyConfigured: django-configurations settings importer wasn't correctly installed
++  # tests not included with pypi release
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://django-configurations.readthedocs.io/;
-+    description = "A helper for organizing Django settings";
++    homepage = https://github.com/migonzalvar/dj-email-url;
++    description = "Use an URL to configure email backend settings in your Django Application";
 +    license = licenses.bsd0;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 875c93fd3e32..42773b4a9dd9 100644
+index 42773b4a9dd9..11f5f74551cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2047,6 +2047,8 @@ in {
+@@ -2128,6 +2128,8 @@ in {
  
-   django-cache-url = callPackage ../development/python-modules/django-cache-url { };
+   dj-database-url = callPackage ../development/python-modules/dj-database-url { };
  
-+  django-configurations = callPackage ../development/python-modules/django-configurations { };
++  dj-email-url = callPackage ../development/python-modules/dj-email-url { };
 +
-   django_compressor = callPackage ../development/python-modules/django_compressor { };
+   dj-search-url = callPackage ../development/python-modules/dj-search-url { };
  
-   django_compat = callPackage ../development/python-modules/django-compat { };
+   djmail = callPackage ../development/python-modules/djmail { };
