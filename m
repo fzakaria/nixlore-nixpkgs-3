@@ -1,33 +1,53 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Add licenses
-Date: Thu, 25 Oct 2018 20:43:32 +0000
-Message-ID: <49119@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] neon: add license
+Date: Thu, 25 Oct 2018 20:43:33 +0000
+Message-ID: <49119.patch.19d1cafb9e1b@nixpkgs.nixlore.dev>
+In-Reply-To: <49119@nixpkgs.nixlore.dev>
+References: <49119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49119/commits/19d1cafb9e1bcddeae3cd8839cf8ad36d73832a7
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/neon/0.29.nix    | 5 +++--
+ pkgs/development/libraries/neon/default.nix | 5 +++--
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49119
-base-commit: 2cc4200de0b88fcbb2a0101fe69751c3a802de6d
+diff --git a/pkgs/development/libraries/neon/0.29.nix b/pkgs/development/libraries/neon/0.29.nix
+index d0f992efb2bc..87f9b5effacd 100644
+--- a/pkgs/development/libraries/neon/0.29.nix
++++ b/pkgs/development/libraries/neon/0.29.nix
+@@ -40,9 +40,10 @@ stdenv.mkDerivation rec {
+   checkInputs = [ perl ];
+   doCheck = false; # fails, needs the net
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "An HTTP and WebDAV client library";
+     homepage = http://www.webdav.org/neon/;
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
++    license = licenses.lgpl2;
+   };
+ }
+diff --git a/pkgs/development/libraries/neon/default.nix b/pkgs/development/libraries/neon/default.nix
+index 7aad5be36f70..61a40753a56f 100644
+--- a/pkgs/development/libraries/neon/default.nix
++++ b/pkgs/development/libraries/neon/default.nix
+@@ -40,9 +40,10 @@ stdenv.mkDerivation rec {
+   checkInputs = [ perl ];
+   doCheck = false; # fails, needs the net
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "An HTTP and WebDAV client library";
+     homepage = http://www.webdav.org/neon/;
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
++    license = licenses.lgpl2;
+   };
+ }
