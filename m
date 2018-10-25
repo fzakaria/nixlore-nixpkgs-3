@@ -1,19 +1,23 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld.gold crashes or produces invalid executables when Musl is used as a libc
-Date: Thu, 25 Oct 2018 14:29:56 +0000
-Message-ID: <49071.c433073860@nixpkgs.nixlore.dev>
-In-Reply-To: <49071@nixpkgs.nixlore.dev>
-References: <49071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-fonts: fix on macOS
+Date: Thu, 25 Oct 2018 14:32:38 +0000
+Message-ID: <49085.rc228198224@nixpkgs.nixlore.dev>
+In-Reply-To: <49085.patch.9cc3aaa67635@nixpkgs.nixlore.dev>
+References: <49085@nixpkgs.nixlore.dev> <49085.patch.9cc3aaa67635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071#issuecomment-433073860
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085#discussion_r228198224
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd expect that `hardeningEnable = ["pie"];` should also work, but it doesn't:
-```
-NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/88ae8f7d.tar.gz nix-build -E 'let pkgs = (import <nixpkgs> {}).pkgsMusl; in pkgs.hello.overrideDerivation(_: {CFLAGS="-fuse-ld=gold"; hardeningEnable = ["pie"]; })'
-```
-Contrary to expectations, this doesn't seem to add the pie flags.
+> diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
+> @@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+>      dest=$out/share/fonts/truetype
+>      mkdir -p $dest
+>      find . -name "*.ttf" -exec cp -v {} $dest \;
+> -    chmod -x $dest/*.ttf
+> +    (cd $dest; chmod -x *.ttf)
+
+It might better to use `xargs` and the `install` command which can also set the executable bit directly.
