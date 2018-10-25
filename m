@@ -1,45 +1,53 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] rng-tools: Rename attribute rng_tools -> rng-tools
-Date: Thu, 25 Oct 2018 08:44:30 +0000
-Message-ID: <49094.patch.6ffdf5a39f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] btrfs-progs: 4.15.1 -> 4.17.1
+Date: Thu, 25 Oct 2018 08:44:31 +0000
+Message-ID: <49094.patch.5de85172926e@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/6ffdf5a39f492c3bff1f253e00bbb1716f35a8e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/5de85172926ef93060086b204270bfa263b4895c
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comply with naming guidelines
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a0f611dd9611..c5cbc3abce99 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -234,6 +234,7 @@ mapAliases ({
-   qwt6 = libsForQt5.qwt;  # added 2015-12-19
-   rdiff_backup = rdiff-backup;  # added 2014-11-23
-   rdmd = dtools;  # added 2017-08-19
-+  rng_tools = rng-tools; # added 2018-10-24
-   robomongo = robo3t; #added 2017-09-28
-   rssglx = rss-glx; #added 2015-03-25
-   ruby_2_0_0 = throw "deprecated 2018-0213: use a newer version of ruby";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2864eec394de..0586e97822d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5085,7 +5085,7 @@ with pkgs;
-     inherit (pythonPackages) sphinx;
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index e84260052a41..42f27e69f38e 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -1,26 +1,18 @@
+ { stdenv, fetchurl, fetchpatch, pkgconfig, attr, acl, zlib, libuuid, e2fsprogs, lzo
+-, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, libxslt, zstd
++, asciidoc, xmlto, docbook_xml_dtd_45, docbook_xsl, libxslt, zstd, python3, python3Packages
+ }:
+ 
+ stdenv.mkDerivation rec {
+   name = "btrfs-progs-${version}";
+-  version = "4.15.1";
++  version = "4.17.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "15izak6jg6pqr6ha9447cdrdj9k6kfiarvwlrj53cpvrsv02l437";
++    sha256 = "0x6d53fbrcmzvhv461575fzsv3373427p4srz646w2wcagqk82xz";
    };
  
--  rng_tools = callPackage ../tools/security/rng-tools { };
-+  rng-tools = callPackage ../tools/security/rng-tools { };
+-  patches = [
+-    # Fix build with e2fsprogs 1.44.0
+-    (fetchpatch {
+-      url = "https://patchwork.kernel.org/patch/10281327/raw/";
+-      sha256 = "016124hjms220809zjvvr7l1gq23j419d3piaijsaw8n7yd3kksf";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+-    pkgconfig asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt
++    pkgconfig asciidoc xmlto docbook_xml_dtd_45 docbook_xsl libxslt python3 python3Packages.setuptools
+   ];
  
-   rnv = callPackage ../tools/text/xml/rnv { };
- 
+   buildInputs = [ attr acl zlib libuuid e2fsprogs lzo zstd ];
