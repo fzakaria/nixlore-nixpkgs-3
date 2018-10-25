@@ -1,58 +1,22 @@
-From: "David Costa" <david@zarel.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailcatcher: repackage using bundlerApp
-Date: Thu, 25 Oct 2018 14:39:27 +0000
-Message-ID: <49104.patch.eec630fb1ecb@nixpkgs.nixlore.dev>
-In-Reply-To: <49104@nixpkgs.nixlore.dev>
-References: <49104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.03] firefox{,-bin}: 62.0.3 -> 63.0 & nss: 3.38-> 3.39
+Date: Thu, 25 Oct 2018 14:40:40 +0000
+Message-ID: <49096.c433077925@nixpkgs.nixlore.dev>
+In-Reply-To: <49096@nixpkgs.nixlore.dev>
+References: <49096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49104/commits/eec630fb1ecba8ef971372301e4e4048b6ff952a
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096#issuecomment-433077925
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/mailcatcher/default.nix | 30 ++++----------------
- 1 file changed, 6 insertions(+), 24 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49096&attempt_id=5af641da-3339-4fb7-abff-72e3ccf60bb0)
 
-diff --git a/pkgs/development/web/mailcatcher/default.nix b/pkgs/development/web/mailcatcher/default.nix
-index 49c5c4d81af1..a2fa509232de 100644
---- a/pkgs/development/web/mailcatcher/default.nix
-+++ b/pkgs/development/web/mailcatcher/default.nix
-@@ -1,29 +1,11 @@
--{ stdenv, bundlerEnv, ruby, makeWrapper }:
-+{ lib, bundlerApp }:
- 
--stdenv.mkDerivation rec {
--  name = "mailcatcher-${version}";
-+bundlerApp {
-+  pname = "mailcatcher";
-+  gemdir = ./.;
-+  exes = [ "mailcatcher" "catchmail" ];
- 
--  version = (import ./gemset.nix).mailcatcher.version;
--
--  env = bundlerEnv {
--    name = "${name}-gems";
--
--    inherit ruby;
--
--    gemdir = ./.;
--  };
--
--  buildInputs = [ makeWrapper ];
--
--  unpackPhase = ":";
--
--  installPhase = ''
--    mkdir -p $out/bin
--    makeWrapper ${env}/bin/mailcatcher $out/bin/mailcatcher
--    makeWrapper ${env}/bin/catchmail $out/bin/catchmail
--  '';
--
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "SMTP server and web interface to locally test outbound emails";
-     homepage    = https://mailcatcher.me/;
-     license     = licenses.mit;
+Attempted: rust-cbindgen
+
+Partial log (click to expand)
+```
+/nix/store/626h5ynd42nv77w3q8ijqp9kcv3i7yhg-rust-cbindgen-0.6.3
+```
