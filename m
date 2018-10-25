@@ -1,40 +1,33 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-fonts: fix on macOS
-Date: Thu, 25 Oct 2018 03:17:47 +0000
-Message-ID: <49085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-fonts: Fix macOS argument list limit issue
+Date: Thu, 25 Oct 2018 03:17:48 +0000
+Message-ID: <49085.patch.9cc3aaa67635@nixpkgs.nixlore.dev>
+In-Reply-To: <49085@nixpkgs.nixlore.dev>
+References: <49085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085/commits/9cc3aaa67635e3144a0b9c13e2c52425933dda94
 X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done:
-
-Small change to the way `chmod -x` is invoked so that the argument list will not be too long for macOS.
-
-macOS has a lower limit on the argument list size and `nix-build '<nixpkgs>' -A google-fonts` fails because the argument list passed to `chmod` is too long.
-
-- [ ] Tested using sandboxing (`nix-build --option build-use-chroot true` or [nix.useChroot](http://nixos.org/nixos/manual/options.html#opt-nix.useChroot) on NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] OS X
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-###### More
-
-Fixes issue #<insert id>
-
-cc @<maintainer>
-
 ---
+ pkgs/data/fonts/google-fonts/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-_Please note, that points are not mandatory, but rather desired._
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49085
-base-commit: c7f4c0350c6ae5d043be6e3a39ae9cd7fe69db58
+diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
+index 0be58d06fa4d..207f3615d1b4 100644
+--- a/pkgs/data/fonts/google-fonts/default.nix
++++ b/pkgs/data/fonts/google-fonts/default.nix
+@@ -37,9 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   installPhase = ''
+     dest=$out/share/fonts/truetype
+-    mkdir -p $dest
+-    find . -name "*.ttf" -exec cp -v {} $dest \;
+-    chmod -x $dest/*.ttf
++    find . -name '*.ttf' -exec install -m 444 -Dt $dest '{}' +
+   '';
+ 
+   meta = with stdenv.lib; {
