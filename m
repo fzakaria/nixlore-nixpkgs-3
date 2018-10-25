@@ -1,19 +1,32 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package modem-manager-gui
-Date: Thu, 25 Oct 2018 05:59:03 +0000
-Message-ID: <48959.rc228042516@nixpkgs.nixlore.dev>
-In-Reply-To: <48959@nixpkgs.nixlore.dev>
-References: <48959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homely: init at 0.15.3
+Date: Thu, 25 Oct 2018 06:41:25 +0000
+Message-ID: <49054.rc228049860@nixpkgs.nixlore.dev>
+In-Reply-To: <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
+References: <49054@nixpkgs.nixlore.dev> <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228042516
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49054#discussion_r228049860
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/modem-manager-gui/remove-fhs-gdbm-check.patch b/pkgs/applications/networking/modem-manager-gui/remove-fhs-gdbm-check.patch
-> @@ -0,0 +1,16 @@
-> +--- a/configure	2018-10-25 14:19:33.361529316 +1100
+> diff --git a/pkgs/applications/misc/homely/default.nix b/pkgs/applications/misc/homely/default.nix
+> @@ -0,0 +1,29 @@
+> +{
+> +  stdenv
 
-This patch should no longer be required with meson.
+Please format as either
+
+```
+{ stdenv
+, pythonPackages
+}:
+```
+
+or
+
+```
+{ stdenv, pythonPackages }:
+```
