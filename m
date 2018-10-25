@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport breakpointHook [18.09]
-Date: Thu, 25 Oct 2018 13:27:00 +0000
-Message-ID: <49099.c433050246@nixpkgs.nixlore.dev>
-In-Reply-To: <49099@nixpkgs.nixlore.dev>
-References: <49099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Enable Vault UI
+Date: Thu, 25 Oct 2018 13:27:32 +0000
+Message-ID: <49082.c433050483@nixpkgs.nixlore.dev>
+In-Reply-To: <49082@nixpkgs.nixlore.dev>
+References: <49082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49099#issuecomment-433050246
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49082#issuecomment-433050483
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49099&attempt_id=8675b67b-c8fb-41b8-af1c-b8d1adf669a4)
+Alas @Mic92 
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: breakpointHook, cntr
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I tried adding it to `node-packages` but I don't think it's a smart idea or feasible.  We don't really record version numbers in `node-packages` at the moment, as we mostly use it to ship "standalone nodejs based applications", not as a set of packages that is used as dependencies for other packages.  Both vault and consul need specific versions of npm libraries, not just "any version" so adding it to our global node package set is not a very scalable approach.  the `node-packages` set as currently set up doesn't really seem to be made for this kind of stuff.  I think vendoring the   needed `yarn.nix` file with the `consul` and `vault` package is the easiest way to go ...
