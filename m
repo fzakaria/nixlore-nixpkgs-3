@@ -1,23 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ld.gold crashes or produces invalid executables when Musl is used as a libc
-Date: Thu, 25 Oct 2018 16:46:19 +0000
-Message-ID: <49071.c433124165@nixpkgs.nixlore.dev>
-In-Reply-To: <49071@nixpkgs.nixlore.dev>
-References: <49071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 5.3.1 -> 5.3.2
+Date: Thu, 25 Oct 2018 16:46:58 +0000
+Message-ID: <49110.c433124375@nixpkgs.nixlore.dev>
+In-Reply-To: <49110@nixpkgs.nixlore.dev>
+References: <49110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071#issuecomment-433124165
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49110#issuecomment-433124375
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It works if you use overrideAttrs instead! \o/
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49110&attempt_id=45d6de72-ad96-4718-a24f-5eb70f481b59)
 
-Oh right, this works!
-```
-NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/88ae8f7d.tar.gz nix-build -E 'let pkgs = (import <nixpkgs> {}).pkgsMusl; in pkgs.hello.overrideAttrs(_: {CFLAGS="-fuse-ld=gold"; hardeningEnable = ["pie"]; })'                  
-```
-@dtzWill Should we add something to the musl bits that detects if gold is used and passes pie accordingly?
+Attempted: grafana
 
-Also, I assume there should be some upstream gold bug filed somewhere? The musl thread didn't link any being filed.
+Partial log (click to expand)
+```
+github.com/grafana/grafana/vendor/github.com/aws/aws-sdk-go/service/ec2/ec2iface
+github.com/grafana/grafana/pkg/services/sqlstore/migrator
+github.com/grafana/grafana/pkg/registry
+github.com/grafana/grafana/pkg/services/search
+github.com/grafana/grafana/pkg/services/dashboards
+github.com/grafana/grafana/pkg/plugins
+github.com/grafana/grafana/pkg/metrics
+github.com/grafana/grafana/pkg/tsdb/cloudwatch
+builder for '/nix/store/8srra9gwkpph7zlgqdanlckb6j05qpn2-grafana-5.3.2.drv' failed with exit code 45
+error: build of '/nix/store/8srra9gwkpph7zlgqdanlckb6j05qpn2-grafana-5.3.2.drv' failed
+```
