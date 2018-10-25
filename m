@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Package modem-manager-gui
-Date: Thu, 25 Oct 2018 05:33:38 +0000
-Message-ID: <48959.rc228038945@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 05:44:26 +0000
+Message-ID: <48959.rc228040337@nixpkgs.nixlore.dev>
 In-Reply-To: <48959.rc227773941@nixpkgs.nixlore.dev>
 References: <48959@nixpkgs.nixlore.dev> <48959.rc227773941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228038945
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228040337
+X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [
 
-It is one of issues with our python. You can fix it by adding `LC_ALL = "en_US.utf-8"` attribute to the derivation and `glibcLocales` to `nativeBuildInputs`.
+That worked. Updated the package to build with meson and ninja.
