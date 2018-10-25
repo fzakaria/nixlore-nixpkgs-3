@@ -1,67 +1,32 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] weechat: add perl.withPackages (#48815)
-Date: Thu, 25 Oct 2018 08:43:30 +0000
-Message-ID: <49094.patch.e20e1e5c2cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] wlroots: remove broken tag
+Date: Thu, 25 Oct 2018 08:43:31 +0000
+Message-ID: <49094.patch.886131c2434d@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/e20e1e5c2cb247ed3c10d9560db7c3a509115674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/886131c2434dfce5e3c8a3584467ae914b482ce9
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows for adding Perl libraries in the same way as for Python. Doesn't
-really need to be a function, since there's only one perlPackages in
-nixpkgs, but I went for consistency with the python plugin.
+See: https://github.com/NixOS/nixpkgs/issues/38344#issuecomment-432032834
 ---
- doc/package-notes.xml                                | 8 ++++----
- pkgs/applications/networking/irc/weechat/default.nix | 8 +++++++-
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/wlroots/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/doc/package-notes.xml b/doc/package-notes.xml
-index dad28d3ec8b2..49f94f3bd5d2 100644
---- a/doc/package-notes.xml
-+++ b/doc/package-notes.xml
-@@ -681,10 +681,10 @@ overrides = self: super: rec {
-   </para>
- 
-   <para>
--   The python plugin allows the addition of extra libraries. For instance, the
--   <literal>inotify.py</literal> script in weechat-scripts requires D-Bus or
--   libnotify, and the <literal>fish.py</literal> script requires pycrypto. To
--   use these scripts, use the <literal>python</literal> plugin's
-+   The python and perl plugins allows the addition of extra libraries. For
-+   instance, the <literal>inotify.py</literal> script in weechat-scripts
-+   requires D-Bus or libnotify, and the <literal>fish.py</literal> script
-+   requires pycrypto. To use these scripts, use the plugin's
-    <literal>withPackages</literal> attribute:
- <programlisting>weechat.override { configure = {availablePlugins, ...}: {
-     plugins = with availablePlugins; [
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index bf5d06423142..513407a0b710 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -6,7 +6,7 @@
- , asciidoctor # manpages
- , guileSupport ? true, guile
- , luaSupport ? true, lua5
--, perlSupport ? true, perl
-+, perlSupport ? true, perl, perlPackages
- , pythonSupport ? true, pythonPackages
- , rubySupport ? true, ruby
- , tclSupport ? true, tcl
-@@ -108,6 +108,12 @@ in if configure == null then weechat else
-           extraEnv = ''
-             export PATH="${perlInterpreter}/bin:$PATH"
-           '';
-+          withPackages = pkgsFun: (perl // {
-+            extraEnv = ''
-+              ${perl.extraEnv}
-+              export PERL5LIB=${lib.makeFullPerlPath (pkgsFun perlPackages)}
-+            '';
-+          });
-         };
-         tcl = simplePlugin "tcl";
-         ruby = simplePlugin "ruby";
+diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+index f724ae009955..c1f401d0badb 100644
+--- a/pkgs/development/libraries/wlroots/default.nix
++++ b/pkgs/development/libraries/wlroots/default.nix
+@@ -85,8 +85,5 @@ in stdenv.mkDerivation rec {
+     license     = licenses.mit;
+     platforms   = platforms.linux;
+     maintainers = with maintainers; [ primeos ];
+-    # Marked as broken until the first official/stable release (upstream
+-    # request). See #38344 for the public discussion.
+-    broken = true;
+   };
+ }
