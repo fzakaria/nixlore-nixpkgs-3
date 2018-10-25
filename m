@@ -1,17 +1,20 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] konqueror: init at 18.08
-Date: Thu, 25 Oct 2018 12:06:52 +0000
-Message-ID: <48033.c433024884@nixpkgs.nixlore.dev>
-In-Reply-To: <48033@nixpkgs.nixlore.dev>
-References: <48033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add pkgs.nixosTest
+Date: Thu, 25 Oct 2018 12:37:21 +0000
+Message-ID: <47684.rc228154587@nixpkgs.nixlore.dev>
+In-Reply-To: <47684.patch.cdca66d7e8af@nixpkgs.nixlore.dev>
+References: <47684@nixpkgs.nixlore.dev> <47684.patch.cdca66d7e8af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033#issuecomment-433024884
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684#discussion_r228154587
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My issues were related to QT5 running under Sway.
+> diff --git a/nixos/lib/testing.nix b/nixos/lib/testing.nix
+> @@ -1,6 +1,6 @@
+> -{ system, minimal ? false, config ? {} }:
+> +{ system, minimal ? false, config ? {}, pkgs ? import ../.. { inherit system config; }, extraConfigurations ? [] }:
 
-This package seems to work fine. Can someone take a look? Thanks.
+nitpick: linebreaks
