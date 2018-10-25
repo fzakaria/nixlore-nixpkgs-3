@@ -1,100 +1,168 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] sway-beta: init at 1.0-beta1 (#48829)
-Date: Thu, 25 Oct 2018 08:44:13 +0000
-Message-ID: <49094.patch.d8d8a0ba14a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/rootston: Remove the module and the package (#48905)
+Date: Thu, 25 Oct 2018 08:44:14 +0000
+Message-ID: <49094.patch.2eb372d59dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/d8d8a0ba14a7be1aa36bcbdf66b7f2cd9df9d3ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/2eb372d59dd67e7eabe9f35472c10716b4cb38f7
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* sway-beta: init at 1.0-beta1
+Rootston is just a reference compositor so it doesn't make that much
+sense to have a module for it. Upstream doesn't really like it as well:
 
-* sway, sway-beta: use https url
+"Rootston will never be intended for downstream packages, it's an
+internal thing we use for testing." - SirCmpwn [0]
+
+Removing the package and the module shouldn't cause much problems
+because it was marked as broken until
+886131c2434dfce5e3c8a3584467ae914b482ce9. If required the package can
+still be accessed via wlroots.bin (could be useful for testing
+purposes).
+
+[0]: https://github.com/NixOS/nixpkgs/issues/38344#issuecomment-378449256
 ---
- .../window-managers/sway/beta.nix             | 43 +++++++++++++++++++
- .../window-managers/sway/default.nix          |  2 +-
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 46 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/window-managers/sway/beta.nix
+ nixos/modules/module-list.nix       |   1 -
+ nixos/modules/programs/rootston.nix | 103 ----------------------------
+ pkgs/top-level/all-packages.nix     |   2 +-
+ 3 files changed, 1 insertion(+), 105 deletions(-)
+ delete mode 100644 nixos/modules/programs/rootston.nix
 
-diff --git a/pkgs/applications/window-managers/sway/beta.nix b/pkgs/applications/window-managers/sway/beta.nix
-new file mode 100644
-index 000000000000..5aebb7ed8dd1
---- /dev/null
-+++ b/pkgs/applications/window-managers/sway/beta.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub
-+, meson, ninja
-+, pkgconfig, scdoc
-+, wayland, libxkbcommon, pcre, json_c, dbus
-+, pango, cairo, libinput, libcap, pam, gdk_pixbuf
-+, wlroots, wayland-protocols
-+, buildDocs ? true
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "sway";
-+  version = "1.0-beta.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "swaywm";
-+    repo = "sway";
-+    rev = version;
-+    sha256 = "0h9kgrg9mh2acks63z72bw3lwff32pf2nb4i7i5xhd9i6l4gfnqa";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgconfig meson ninja
-+  ] ++ stdenv.lib.optional buildDocs scdoc;
-+
-+  buildInputs = [
-+    wayland libxkbcommon pcre json_c dbus
-+    pango cairo libinput libcap pam gdk_pixbuf
-+    wlroots wayland-protocols
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  mesonFlags = "-Dsway-version=${version}";
-+
-+  meta = with stdenv.lib; {
-+    description = "i3-compatible window manager for Wayland";
-+    homepage    = https://swaywm.org;
-+    license     = licenses.mit;
-+    platforms   = platforms.linux;
-+    maintainers = with maintainers; [ primeos synthetica ]; # Trying to keep it up-to-date.
-+  };
-+}
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 50614534f8e7..fb30f0073bfd 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "i3-compatible window manager for Wayland";
--    homepage    = http://swaywm.org;
-+    homepage    = https://swaywm.org;
-     license     = licenses.mit;
-     platforms   = platforms.linux;
-     maintainers = with maintainers; [ primeos ]; # Trying to keep it up-to-date.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index fb6b4262568e..ae7a3a783d3f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -108,7 +108,6 @@
+   ./programs/oblogout.nix
+   ./programs/plotinus.nix
+   ./programs/qt5ct.nix
+-  ./programs/rootston.nix
+   ./programs/screen.nix
+   ./programs/sedutil.nix
+   ./programs/slock.nix
+diff --git a/nixos/modules/programs/rootston.nix b/nixos/modules/programs/rootston.nix
+deleted file mode 100644
+index 842d9e6cfb48..000000000000
+--- a/nixos/modules/programs/rootston.nix
++++ /dev/null
+@@ -1,103 +0,0 @@
+-{ config, pkgs, lib, ... }:
+-
+-with lib;
+-
+-let
+-  cfg = config.programs.rootston;
+-
+-  rootstonWrapped = pkgs.writeScriptBin "rootston" ''
+-    #! ${pkgs.runtimeShell}
+-    if [[ "$#" -ge 1 ]]; then
+-      exec ${pkgs.rootston}/bin/rootston "$@"
+-    else
+-      ${cfg.extraSessionCommands}
+-      exec ${pkgs.rootston}/bin/rootston -C ${cfg.configFile}
+-    fi
+-  '';
+-in {
+-  options.programs.rootston = {
+-    enable = mkEnableOption ''
+-      rootston, the reference compositor for wlroots. The purpose of rootston
+-      is to test and demonstrate the features of wlroots (if you want a real
+-      Wayland compositor you should e.g. use Sway instead). You can manually
+-      start the compositor by running "rootston" from a terminal'';
+-
+-    extraSessionCommands = mkOption {
+-      type = types.lines;
+-      default = "";
+-      example = ''
+-        # Define a keymap (US QWERTY is the default)
+-        export XKB_DEFAULT_LAYOUT=de,us
+-        export XKB_DEFAULT_VARIANT=nodeadkeys
+-        export XKB_DEFAULT_OPTIONS=grp:alt_shift_toggle,caps:escape
+-      '';
+-      description = ''
+-        Shell commands executed just before rootston is started.
+-      '';
+-    };
+-
+-    extraPackages = mkOption {
+-      type = with types; listOf package;
+-      default = with pkgs; [
+-        westonLite xwayland rofi
+-      ];
+-      defaultText = literalExample ''
+-        with pkgs; [
+-          westonLite xwayland rofi
+-        ]
+-      '';
+-      example = literalExample "[ ]";
+-      description = ''
+-        Extra packages to be installed system wide.
+-      '';
+-    };
+-
+-    config = mkOption {
+-      type = types.str;
+-      default = ''
+-        [keyboard]
+-        meta-key = Logo
+-
+-        # Sway/i3 like Keybindings
+-        # Maps key combinations with commands to execute
+-        # Commands include:
+-        # - "exit" to stop the compositor
+-        # - "exec" to execute a shell command
+-        # - "close" to close the current view
+-        # - "next_window" to cycle through windows
+-        [bindings]
+-        Logo+Shift+e = exit
+-        Logo+q = close
+-        Logo+m = maximize
+-        Alt+Tab = next_window
+-        Logo+Return = exec weston-terminal
+-        Logo+d = exec rofi -show run
+-      '';
+-      description = ''
+-        Default configuration for rootston (used when called without any
+-        parameters).
+-      '';
+-    };
+-
+-    configFile = mkOption {
+-      type = types.path;
+-      default = "/etc/rootston.ini";
+-      example = literalExample "${pkgs.rootston}/etc/rootston.ini";
+-      description = ''
+-        Path to the default rootston configuration file (the "config" option
+-        will have no effect if you change the path).
+-      '';
+-    };
+-  };
+-
+-  config = mkIf cfg.enable {
+-    environment.etc."rootston.ini".text = cfg.config;
+-    environment.systemPackages = [ rootstonWrapped ] ++ cfg.extraPackages;
+-
+-    hardware.opengl.enable = mkDefault true;
+-    fonts.enableDefaultFonts = mkDefault true;
+-    programs.dconf.enable = mkDefault true;
+-  };
+-
+-  meta.maintainers = with lib.maintainers; [ primeos gnidorah ];
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27175da249c3..2355c2085752 100644
+index 2355c2085752..cfdeae1d67a3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17199,7 +17199,9 @@ with pkgs;
-   wlroots = callPackage ../development/libraries/wlroots { };
-   rootston = wlroots.bin;
-   orbment = callPackage ../applications/window-managers/orbment { };
-+
-   sway = callPackage ../applications/window-managers/sway { };
-+  sway-beta = callPackage ../applications/window-managers/sway/beta.nix { };
+@@ -17197,7 +17197,7 @@ with pkgs;
  
-   velox = callPackage ../applications/window-managers/velox {
-     stConf = config.st.conf or null;
+   wlc = callPackage ../development/libraries/wlc { };
+   wlroots = callPackage ../development/libraries/wlroots { };
+-  rootston = wlroots.bin;
++
+   orbment = callPackage ../applications/window-managers/orbment { };
+ 
+   sway = callPackage ../applications/window-managers/sway { };
