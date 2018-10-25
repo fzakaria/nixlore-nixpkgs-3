@@ -1,65 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] pythonPackages.structlog: 17.2.0 -> 18.2.0
-Date: Thu, 25 Oct 2018 20:41:26 +0000
-Message-ID: <49118.patch.379805446756@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] pythonPackages.spark_parser: 1.4.0 -> 1.8.7
+Date: Thu, 25 Oct 2018 20:41:27 +0000
+Message-ID: <49118.patch.e9c921df292c@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/37980544675608cb2d4fcc99883ac4154e68dd22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/e9c921df292cb3b1806c34a9d6d36d23676c8c6c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/structlog/default.nix      | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../python-modules/spark_parser/default.nix   | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------------
+ 2 files changed, 28 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/spark_parser/default.nix
 
-diff --git a/pkgs/development/python-modules/structlog/default.nix b/pkgs/development/python-modules/structlog/default.nix
-index f667f17f77df..a4130502e4b9 100644
---- a/pkgs/development/python-modules/structlog/default.nix
-+++ b/pkgs/development/python-modules/structlog/default.nix
-@@ -3,34 +3,30 @@
- , fetchPypi
- , fetchpatch
- , pytest
-+, python-rapidjson
- , pretend
- , freezegun
-+, twisted
- , simplejson
- , six
-+, pythonAtLeast
- }:
+diff --git a/pkgs/development/python-modules/spark_parser/default.nix b/pkgs/development/python-modules/spark_parser/default.nix
+new file mode 100644
+index 000000000000..badc99f5e377
+--- /dev/null
++++ b/pkgs/development/python-modules/spark_parser/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, nose
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "spark_parser";
++  version = "1.8.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "4c5e6064afbb3c114749016d585b0e4f9222d4ffa97a1854c9ab70b25783ef48";
++  };
++
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ click ];
++
++  meta = with stdenv.lib; {
++    description = ''An Early-Algorithm Context-free grammar Parser'';
++    homepage = "https://github.com/rocky/python-spark";
++    license = licenses.mit;
++    maintainers = with maintainers; [raskin];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d5158c4fd80f..9c4d00f72604 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6835,24 +6835,7 @@ in {
  
- buildPythonPackage rec {
-   pname = "structlog";
--  version = "17.2.0";
-+  version = "18.2.0";
+   subprocess32 = callPackage ../development/python-modules/subprocess32 { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6980001045abd235fa12582222627c19b89109e58b85eb77d5a5abc778df6e20";
-+    sha256 = "e361edb3b9aeaa85cd38a1bc9ddbb60cda8a991fc29de9db26832f6300e81eb4";
-   };
+-  spark_parser = buildPythonPackage (rec {
+-    name = "${pname}-${version}";
+-    pname = "spark_parser";
+-    version = "1.4.0";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
+-      sha256 = "1r7d07kw4asgajvhq1gzln4g1qi2r13jw0s8c7d5z3g4kp8y0br8";
+-    };
+-    buildInputs = with self; [nose];
+-    propagatedBuildInputs = [];
+-    meta = {
+-      description = ''An Early-Algorithm Context-free grammar Parser'';
+-      homepage = "https://github.com/rocky/python-spark";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [raskin];
+-      platforms = platforms.all;
+-    };
+-  });
++  spark_parser = callPackage ../development/python-modules/spark_parser { };
  
--  patches = [
--    # Fix tests for pytest 3.3
--    (fetchpatch {
--      url = "https://github.com/hynek/structlog/commit/22f0ae50607a0cb024361599f84610ce290deb99.patch";
--      sha256 = "03622i13ammkpyrdk48kimbz94gbkpcmdpy0kj2z09m1kp6q2ljv";
--    })
--  ];
--
--  checkInputs = [ pytest pretend freezegun simplejson ];
-+  checkInputs = [ pytest pretend freezegun simplejson twisted ]
-+    ++ lib.optionals (pythonAtLeast "3.6") [ python-rapidjson ];
-   propagatedBuildInputs = [ six ];
- 
-   checkPhase = ''
--    rm tests/test_twisted.py*
-+    # rm tests/test_twisted.py*
-     py.test
-   '';
+   sphinx = callPackage ../development/python-modules/sphinx { };
  
