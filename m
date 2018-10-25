@@ -1,33 +1,28 @@
-From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-fonts: Fix macOS argument list limit issue
-Date: Thu, 25 Oct 2018 03:17:48 +0000
-Message-ID: <49085.patch.9cc3aaa67635@nixpkgs.nixlore.dev>
-In-Reply-To: <49085@nixpkgs.nixlore.dev>
-References: <49085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-completions: 0.28.0 -> 0.29.0
+Date: Thu, 25 Oct 2018 03:42:28 +0000
+Message-ID: <49086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085/commits/9cc3aaa67635e3144a0b9c13e2c52425933dda94
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49086
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/google-fonts/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
-index 0be58d06fa4d..207f3615d1b4 100644
---- a/pkgs/data/fonts/google-fonts/default.nix
-+++ b/pkgs/data/fonts/google-fonts/default.nix
-@@ -37,9 +37,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     dest=$out/share/fonts/truetype
--    mkdir -p $dest
--    find . -name "*.ttf" -exec cp -v {} $dest \;
--    chmod -x $dest/*.ttf
-+    find . -name '*.ttf' -exec install -m 444 -Dt $dest '{}' +
-   '';
- 
-   meta = with stdenv.lib; {
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49086
+base-commit: 9a2fd03d67b5264de4f93206d2e39d92c4bbb942
