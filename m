@@ -1,28 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-completions: 0.28.0 -> 0.29.0
-Date: Thu, 25 Oct 2018 03:42:28 +0000
-Message-ID: <49086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-completions: 0.28.0 -> 0.29.0
+Date: Thu, 25 Oct 2018 03:42:29 +0000
+Message-ID: <49086.patch.545131a7de57@nixpkgs.nixlore.dev>
+In-Reply-To: <49086@nixpkgs.nixlore.dev>
+References: <49086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49086/commits/545131a7de57d56061e0ddc61fdba3ea424a5ab3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/zsh-completions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49086
-base-commit: 9a2fd03d67b5264de4f93206d2e39d92c4bbb942
+diff --git a/pkgs/shells/zsh/zsh-completions/default.nix b/pkgs/shells/zsh/zsh-completions/default.nix
+index ba65f90d909e..29a2a653265d 100644
+--- a/pkgs/shells/zsh/zsh-completions/default.nix
++++ b/pkgs/shells/zsh/zsh-completions/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "zsh-completions-${version}";
+-  version = "0.28.0";
++  version = "0.29.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zsh-users";
+     repo = "zsh-completions";
+     rev = "${version}";
+-    sha256 = "02n1svaw74y0za856w8zjb98nzg1h6bmy4xsar71irsk1mj3m5h2";
++    sha256 = "0a4fdh10rhhjcy06qiyyy0xjvg7fapvy3pgif38wrjqvrddaj6pv";
+   };
+ 
+   installPhase= ''
