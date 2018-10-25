@@ -1,63 +1,64 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/28] pythonPackages.awkward: init at 0.3.0
-Date: Thu, 25 Oct 2018 20:41:22 +0000
-Message-ID: <49118.patch.8e46c1e15e5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/28] pythonPackages.uproot-methods: init at 0.2.5
+Date: Thu, 25 Oct 2018 20:41:23 +0000
+Message-ID: <49118.patch.5dd11d66ec71@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/8e46c1e15e5c96a85273e60fb2765e6124744ef1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/5dd11d66ec714673ccce92e618cb8a52613fa35c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/awkward/default.nix        | 24 +++++++++++++++++++
+ .../python-modules/uproot-methods/default.nix | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/awkward/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uproot-methods/default.nix
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+diff --git a/pkgs/development/python-modules/uproot-methods/default.nix b/pkgs/development/python-modules/uproot-methods/default.nix
 new file mode 100644
-index 000000000000..6bbcd1703822
+index 000000000000..b3c2ce714ce4
 --- /dev/null
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/uproot-methods/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, numpy
++, awkward
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.3.0";
-+  pname = "awkward";
++  version = "0.2.5";
++  pname = "uproot-methods";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "fc3080c66987f2a03aa9ba0809e51227eb7aa34198da4b1ee4deb95356409693";
++    sha256 = "7d5563b3335af414a12caf5b350c952fdc7576abb17630382de5564a7c254ae6";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  propagatedBuildInputs = [ numpy awkward ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/scikit-hep/awkward-array;
-+    description = "Manipulate jagged, chunky, and/or bitmasked arrays as easily as Numpy";
++    homepage = https://github.com/scikit-hep/uproot-methods;
++    description = "Pythonic mix-ins for ROOT classes";
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbabd011aa38..57fe0eea3f14 100644
+index 57fe0eea3f14..f8c635edb5b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -204,6 +204,8 @@ in {
+@@ -7952,6 +7952,8 @@ in {
  
-   automat = callPackage ../development/python-modules/automat { };
+   uproot = callPackage ../development/python-modules/uproot {};
  
-+  awkward = callPackage ../development/python-modules/awkward { };
++  uproot-methods = callPackage ../development/python-modules/uproot-methods { };
 +
-   aws-sam-translator = callPackage ../development/python-modules/aws-sam-translator { };
- 
-   aws-xray-sdk = callPackage ../development/python-modules/aws-xray-sdk { };
+   uptime = buildPythonPackage rec {
+     name = "uptime-${version}";
+     version = "3.0.1";
