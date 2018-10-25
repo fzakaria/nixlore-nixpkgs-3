@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-index: backport version bump and build fix
-Date: Thu, 25 Oct 2018 15:50:39 +0000
-Message-ID: <49109.c433105032@nixpkgs.nixlore.dev>
-In-Reply-To: <49109@nixpkgs.nixlore.dev>
-References: <49109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osrm-backend: 5.18.0 -> 5.19.0
+Date: Thu, 25 Oct 2018 15:54:30 +0000
+Message-ID: <49108.c433106552@nixpkgs.nixlore.dev>
+In-Reply-To: <49108@nixpkgs.nixlore.dev>
+References: <49108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49109#issuecomment-433105032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49108#issuecomment-433106552
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49109&attempt_id=73d7110c-9d3a-483c-a1fb-6a882b178e71)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49108&attempt_id=8386c7e8-aba4-48d7-8839-da721264dcd8)
 
-Attempted: nix-index
+Attempted: osrm-backend
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
-shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-locate
-shrinking /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin/nix-index
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/bin
-patching script interpreter paths in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
-/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2/etc/profile.d/command-not-found.sh: interpreter directive changed from "/bin/sh" to "/nix/store/czx8vkrb9jdgjyz8qfksh10vrnqa723l-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2...
-/nix/store/mqn1wclhd8sd35134n40bppmi9dq45cj-nix-index-0.1.2
+shrinking /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin/osrm-partition
+shrinking /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin/osrm-routed
+shrinking /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin/osrm-components
+shrinking /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin/osrm-datastore
+shrinking /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin/osrm-extract
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/lib  /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0/bin
+patching script interpreter paths in /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0
+checking for references to /build in /nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0...
+/nix/store/adjhfyil5dfayvl40y0vrc4xzfs6mc36-osrm-backend-5.19.0
 ```
