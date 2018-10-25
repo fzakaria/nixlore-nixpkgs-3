@@ -1,27 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] veracrypt: 1.22 -> 1.23 / truecrypt: remove and alias to veracrypt
-Date: Thu, 25 Oct 2018 09:30:51 +0000
-Message-ID: <49074.c432981520@nixpkgs.nixlore.dev>
-In-Reply-To: <49074@nixpkgs.nixlore.dev>
-References: <49074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.03] firefox{,-bin}: 62.0.3 -> 63.0 & nss: 3.38-> 3.39
+Date: Thu, 25 Oct 2018 09:47:48 +0000
+Message-ID: <49096.c432987282@nixpkgs.nixlore.dev>
+In-Reply-To: <49096@nixpkgs.nixlore.dev>
+References: <49096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49074#issuecomment-432981520
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096#issuecomment-432987282
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @dsferruzza 
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49096&attempt_id=f4e3cd9f-8518-4331-a709-4131cbcefd73)
 
-All good questions so here we go:
+Attempted: rust-cbindgen
 
-1. I explained the reason to remove the wxGUI build switch [in my comment above](https://github.com/NixOS/nixpkgs/pull/49074#issuecomment-432799041) : basically setting `NOGUI=1` was not sufficient to build VC with text-only interface **and** the normal build exposes **both** GUI and text UI (`veracrypt --text --help` for example or short form `veracrypt -t -h`) so it is perfectly usable via CLI even when built with wxGTK
-
-2. Licensing: [official website explains](https://www.veracrypt.fr/en/VeraCrypt%20License.html) that VC is dual-licensed under `Apache License 2.0` and `TrueCrypt License version 3.0`. I added both in our package definition to translate this dual-licensing. Moreover, since the TC license is not really considered a free/FLOSS license, adding the ASL2 gives us some 'warranty' that we can indeed redistribute VeraCrypt as a free software
-
-3. `install` is just a coreutils command that is useful for packaging because it allows to set rights, modes, owners and create directories as well as copying files. Basically does the same thing as mkdir+cp+chown but I favor one-liners 😸 
-
-Nice day to you too and thanks for reviewing.
-
-/cc @ryantm too as maintainer of truecrypt
+Partial log (click to expand)
+```
+make[3]: Leaving directory '/build/rustc-1.29.1-src/build/x86_64-unknown-linux-gnu/llvm/build'
+make[3]: Entering directory '/build/rustc-1.29.1-src/build/x86_64-unknown-linux-gnu/llvm/build'
+[ 72%] Building CXX object lib/Target/AArch64/InstPrinter/CMakeFiles/LLVMAArch64AsmPrinter.dir/AArch64InstPrinter.cpp.o
+[ 72%] Building CXX object lib/Target/AArch64/CMakeFiles/LLVMAArch64CodeGen.dir/AArch64ISelDAGToDAG.cpp.o
+[ 72%] Building CXX object lib/Target/X86/CMakeFiles/LLVMX86CodeGen.dir/X86WinEHState.cpp.o
+[ 72%] Building CXX object lib/Target/AArch64/CMakeFiles/LLVMAArch64CodeGen.dir/AArch64ISelLowering.cpp.o
+building of '/nix/store/zrz5vjm0hvv9n5zyaqnabm5gshd6ci0v-rustc-1.29.1.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/y3nrfs3krpkc5wgjb1by667g9pzyq4za-cargo-1.29.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/3j65w424awdmdvn0c22mg0hwrkb5b6yh-rust-cbindgen-0.6.3.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/3j65w424awdmdvn0c22mg0hwrkb5b6yh-rust-cbindgen-0.6.3.drv' failed
+```
