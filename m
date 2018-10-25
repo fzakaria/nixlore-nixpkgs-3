@@ -1,36 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "Will Dietz" <github@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] libsigc++: add license
-Date: Thu, 25 Oct 2018 08:43:57 +0000
-Message-ID: <49094.patch.6f854a2085fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] brotli: 1.0.6 -> 1.0.7 (#48874)
+Date: Thu, 25 Oct 2018 08:43:58 +0000
+Message-ID: <49094.patch.edfffe0adf6a@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/6f854a2085fbfa41a0ccf28824cc8bee44b3a81c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/edfffe0adf6a917619625c3744cf64485c47124c
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsigcxx/1.2.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/brotli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsigcxx/1.2.nix b/pkgs/development/libraries/libsigcxx/1.2.nix
-index 38e5ffcb4de0..fa27a80e22ed 100644
---- a/pkgs/development/libraries/libsigcxx/1.2.nix
-+++ b/pkgs/development/libraries/libsigcxx/1.2.nix
-@@ -11,10 +11,11 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ m4];
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index 7047eeeefa61..a3987085c8e3 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -4,13 +4,13 @@
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://libsigcplusplus.github.io/libsigcplusplus/;
-     description = "A typesafe callback system for standard C++";
-     branch = "1.2";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = platforms.unix;
-+    license = licenses.lgpl3;
+ stdenv.mkDerivation rec {
+   name = "brotli-${version}";
+-  version = "1.0.6";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "brotli";
+     rev = "v" + version;
+-    sha256 = "1hng7v7n6asli9v8gnshrqjnia5cvrwzgnx7irmk7r98nnjzlqda";
++    sha256 = "1811b55wdfg4kbsjcgh1kc938g118jpvif97ilgrmbls25dfpvvw";
    };
- }
+ 
+   nativeBuildInputs = [ cmake ];
