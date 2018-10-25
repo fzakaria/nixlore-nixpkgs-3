@@ -1,694 +1,86 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] rust_1_29: backport for rust 1.29.1 from unstable
-Date: Thu, 25 Oct 2018 09:07:28 +0000
-Message-ID: <49096.patch.dc2becf42f17@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] firefox: 62.0.3 -> 63.0
+Date: Thu, 25 Oct 2018 09:07:29 +0000
+Message-ID: <49096.patch.caf1a09c8ced@nixpkgs.nixlore.dev>
 In-Reply-To: <49096@nixpkgs.nixlore.dev>
 References: <49096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096/commits/dc2becf42f1725b9497a1f11658c3637a1f4c9f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096/commits/caf1a09c8ced713547503abfc22c03b3ede5476c
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on commit aef6830d3e59d554dea2cb96c07326922cffe416
 ---
- .../compilers/rust/1.29/binaryBuild.nix       | 117 +++++++++++
- .../compilers/rust/1.29/bootstrap.nix         |  42 ++++
- .../development/compilers/rust/1.29/cargo.nix |  68 +++++++
- .../compilers/rust/1.29/default.nix           |  52 +++++
- .../patches/disable-test-inherit-env.patch    |  10 +
- .../1.29/patches/net-tcp-disable-tests.patch  | 104 ++++++++++
- .../patches/stdsimd-disable-doctest.patch     |  20 ++
- .../development/compilers/rust/1.29/rustc.nix | 182 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   5 +
- 9 files changed, 600 insertions(+)
- create mode 100644 pkgs/development/compilers/rust/1.29/binaryBuild.nix
- create mode 100644 pkgs/development/compilers/rust/1.29/bootstrap.nix
- create mode 100644 pkgs/development/compilers/rust/1.29/cargo.nix
- create mode 100644 pkgs/development/compilers/rust/1.29/default.nix
- create mode 100644 pkgs/development/compilers/rust/1.29/patches/disable-test-inherit-env.patch
- create mode 100644 pkgs/development/compilers/rust/1.29/patches/net-tcp-disable-tests.patch
- create mode 100644 pkgs/development/compilers/rust/1.29/patches/stdsimd-disable-doctest.patch
- create mode 100644 pkgs/development/compilers/rust/1.29/rustc.nix
+ .../networking/browsers/firefox/common.nix     | 18 ++++++++++++++----
+ .../networking/browsers/firefox/packages.nix   |  4 ++--
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/1.29/binaryBuild.nix b/pkgs/development/compilers/rust/1.29/binaryBuild.nix
-new file mode 100644
-index 000000000000..488d43a6fea4
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/binaryBuild.nix
-@@ -0,0 +1,117 @@
-+{ stdenv, makeWrapper, bash, buildRustPackage, curl, darwin
-+, version
-+, src
-+, platform
-+, versionType
-+}:
-+
-+let
-+  inherit (stdenv.lib) optionalString;
-+  inherit (darwin.apple_sdk.frameworks) Security;
-+
-+  bootstrapping = versionType == "bootstrap";
-+
-+  installComponents
-+    = "rustc,rust-std-${platform}"
-+    + (optionalString bootstrapping ",cargo")
-+    ;
-+in
-+
-+rec {
-+  inherit buildRustPackage;
-+
-+  rustc = stdenv.mkDerivation rec {
-+    name = "rustc-${versionType}-${version}";
-+
-+    inherit version;
-+    inherit src;
-+
-+    meta = with stdenv.lib; {
-+      homepage = http://www.rust-lang.org/;
-+      description = "A safe, concurrent, practical language";
-+      maintainers = with maintainers; [ qknight ];
-+      license = [ licenses.mit licenses.asl20 ];
-+    };
-+
-+    buildInputs = [ bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
-+
-+    postPatch = ''
-+      patchShebangs .
-+    '';
-+
-+    installPhase = ''
-+      ./install.sh --prefix=$out \
-+        --components=${installComponents}
-+
-+      ${optionalString (stdenv.isLinux && bootstrapping) ''
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/rustc"
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/rustdoc"
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/cargo"
-+      ''}
-+
-+      ${optionalString (stdenv.isDarwin && bootstrapping) ''
-+        install_name_tool -change /usr/lib/libresolv.9.dylib '${darwin.libresolv}/lib/libresolv.9.dylib' "$out/bin/rustc"
-+        install_name_tool -change /usr/lib/libresolv.9.dylib '${darwin.libresolv}/lib/libresolv.9.dylib' "$out/bin/rustdoc"
-+        install_name_tool -change /usr/lib/libiconv.2.dylib '${darwin.libiconv}/lib/libiconv.2.dylib' "$out/bin/cargo"
-+        install_name_tool -change /usr/lib/libresolv.9.dylib '${darwin.libresolv}/lib/libresolv.9.dylib' "$out/bin/cargo"
-+        install_name_tool -change /usr/lib/libcurl.4.dylib '${stdenv.lib.getLib curl}/lib/libcurl.4.dylib' "$out/bin/cargo"
-+        for f in $out/lib/lib*.dylib; do
-+          install_name_tool -change /usr/lib/libresolv.9.dylib '${darwin.libresolv}/lib/libresolv.9.dylib' "$f"
-+        done
-+      ''}
-+
-+      # Do NOT, I repeat, DO NOT use `wrapProgram` on $out/bin/rustc
-+      # (or similar) here. It causes strange effects where rustc loads
-+      # the wrong libraries in a bootstrap-build causing failures that
-+      # are very hard to track down. For details, see
-+      # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
-+    '';
-+  };
-+
-+  cargo = stdenv.mkDerivation rec {
-+    name = "cargo-${versionType}-${version}";
-+
-+    inherit version;
-+    inherit src;
-+
-+    meta = with stdenv.lib; {
-+      homepage = http://www.rust-lang.org/;
-+      description = "A safe, concurrent, practical language";
-+      maintainers = with maintainers; [ qknight ];
-+      license = [ licenses.mit licenses.asl20 ];
-+    };
-+
-+    buildInputs = [ makeWrapper bash ] ++ stdenv.lib.optional stdenv.isDarwin Security;
-+
-+    postPatch = ''
-+      patchShebangs .
-+    '';
-+
-+    installPhase = ''
-+      patchShebangs ./install.sh
-+      ./install.sh --prefix=$out \
-+        --components=cargo
-+
-+      ${optionalString (stdenv.isLinux && bootstrapping) ''
-+        patchelf \
-+          --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-+          "$out/bin/cargo"
-+      ''}
-+
-+      ${optionalString (stdenv.isDarwin && bootstrapping) ''
-+        install_name_tool -change /usr/lib/libiconv.2.dylib '${darwin.libiconv}/lib/libiconv.2.dylib' "$out/bin/cargo"
-+        install_name_tool -change /usr/lib/libresolv.9.dylib '${darwin.libresolv}/lib/libresolv.9.dylib' "$out/bin/cargo"
-+        install_name_tool -change /usr/lib/libcurl.4.dylib '${stdenv.lib.getLib curl}/lib/libcurl.4.dylib' "$out/bin/cargo"
-+      ''}
-+
-+      wrapProgram "$out/bin/cargo" \
-+        --suffix PATH : "${rustc}/bin"
-+    '';
-+  };
-+}
-diff --git a/pkgs/development/compilers/rust/1.29/bootstrap.nix b/pkgs/development/compilers/rust/1.29/bootstrap.nix
-new file mode 100644
-index 000000000000..55348c5795ad
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/bootstrap.nix
-@@ -0,0 +1,42 @@
-+{ stdenv, fetchurl, callPackage }:
-+
-+let
-+  # Note: the version MUST be one version prior to the version we're
-+  # building
-+  version = "1.28.0";
-+
-+  # fetch hashes by running `print-hashes.sh 1.24.1`
-+  hashes = {
-+    i686-unknown-linux-gnu = "de7cdb4e665e897ea9b10bf6fd545f900683296456d6a11d8510397bb330455f";
-+    x86_64-unknown-linux-gnu = "2a1390340db1d24a9498036884e6b2748e9b4b057fc5219694e298bdaa37b810";
-+    armv7-unknown-linux-gnueabihf = "346558d14050853b87049e5e1fbfae0bf0360a2f7c57433c6985b1a879c349a2";
-+    aarch64-unknown-linux-gnu = "9b6fbcee73070332c811c0ddff399fa31965bec62ef258656c0c90354f6231c1";
-+    i686-apple-darwin = "752e2c9182e057c4a54152d1e0b3949482c225d02bb69d9d9a4127dc2a65fb68";
-+    x86_64-apple-darwin = "5d7a70ed4701fe9410041c1eea025c95cad97e5b3d8acc46426f9ac4f9f02393";
-+  };
-+
-+  platform =
-+    if stdenv.hostPlatform.system == "i686-linux"
-+    then "i686-unknown-linux-gnu"
-+    else if stdenv.hostPlatform.system == "x86_64-linux"
-+    then "x86_64-unknown-linux-gnu"
-+    else if stdenv.hostPlatform.system == "armv7l-linux"
-+    then "armv7-unknown-linux-gnueabihf"
-+    else if stdenv.hostPlatform.system == "aarch64-linux"
-+    then "aarch64-unknown-linux-gnu"
-+    else if stdenv.hostPlatform.system == "i686-darwin"
-+    then "i686-apple-darwin"
-+    else if stdenv.hostPlatform.system == "x86_64-darwin"
-+    then "x86_64-apple-darwin"
-+    else throw "missing bootstrap url for platform ${stdenv.hostPlatform.system}";
-+
-+  src = fetchurl {
-+     url = "https://static.rust-lang.org/dist/rust-${version}-${platform}.tar.gz";
-+     sha256 = hashes."${platform}";
-+  };
-+
-+in callPackage ./binaryBuild.nix
-+  { inherit version src platform;
-+    buildRustPackage = null;
-+    versionType = "bootstrap";
-+  }
-diff --git a/pkgs/development/compilers/rust/1.29/cargo.nix b/pkgs/development/compilers/rust/1.29/cargo.nix
-new file mode 100644
-index 000000000000..25a71965e0b4
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/cargo.nix
-@@ -0,0 +1,68 @@
-+{ stdenv, file, curl, pkgconfig, python, openssl, cmake, zlib
-+, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2, darwin
-+, version
-+, patches ? []
-+, src }:
-+
-+let
-+  inherit (darwin.apple_sdk.frameworks) CoreFoundation;
-+in
-+
-+rustPlatform.buildRustPackage rec {
-+  name = "cargo-${version}";
-+  inherit version src patches;
-+
-+  # the rust source tarball already has all the dependencies vendored, no need to fetch them again
-+  cargoVendorDir = "src/vendor";
-+  preBuild = "cd src; pushd tools/cargo";
-+  postBuild = "popd";
-+
-+  passthru.rustc = rustc;
-+
-+  # changes hash of vendor directory otherwise
-+  dontUpdateAutotoolsGnuConfigScripts = true;
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ cacert file curl python openssl cmake zlib makeWrapper libgit2 ]
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv ];
-+
-+  LIBGIT2_SYS_USE_PKG_CONFIG=1;
-+
-+  # fixes: the cargo feature `edition` requires a nightly version of Cargo, but this is the `stable` channel
-+  RUSTC_BOOTSTRAP=1;
-+
-+  # FIXME: Use impure version of CoreFoundation because of missing symbols.
-+  # CFURLSetResourcePropertyForKey is defined in the headers but there's no
-+  # corresponding implementation in the sources from opensource.apple.com.
-+  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
-+    export NIX_CFLAGS_COMPILE="-F${CoreFoundation}/Library/Frameworks $NIX_CFLAGS_COMPILE"
-+  '';
-+
-+  postInstall = ''
-+    # NOTE: We override the `http.cainfo` option usually specified in
-+    # `.cargo/config`. This is an issue when users want to specify
-+    # their own certificate chain as environment variables take
-+    # precedence
-+    wrapProgram "$out/bin/cargo" \
-+      --suffix PATH : "${rustc}/bin" \
-+      --set CARGO_HTTP_CAINFO "${cacert}/etc/ssl/certs/ca-bundle.crt" \
-+      --set SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"
-+  '';
-+
-+  checkPhase = ''
-+    # Disable cross compilation tests
-+    export CFG_DISABLE_CROSS_TESTS=1
-+    cargo test
-+  '';
-+
-+  # Disable check phase as there are failures (4 tests fail)
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://crates.io;
-+    description = "Downloads your Rust project's dependencies and builds your project";
-+    maintainers = with maintainers; [ wizeman retrry ];
-+    license = [ licenses.mit licenses.asl20 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/compilers/rust/1.29/default.nix b/pkgs/development/compilers/rust/1.29/default.nix
-new file mode 100644
-index 000000000000..7d785093f9b3
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm, fetchurl
-+, targets ? []
-+, targetToolchains ? []
-+, targetPatches ? []
-+}:
-+
-+let
-+  rustPlatform = recurseIntoAttrs (makeRustPlatform (callPackage ./bootstrap.nix {}));
-+  version = "1.29.1";
-+  cargoVersion = "1.29.1";
-+  src = fetchurl {
-+    url = "https://static.rust-lang.org/dist/rustc-${version}-src.tar.gz";
-+    sha256 = "0jd3c57x3yndizns4pb68nh25si47agfmrdvf9nwwsyfcs5p5c7i";
-+  };
-+in rec {
-+  rustc = callPackage ./rustc.nix {
-+    inherit stdenv llvm targets targetPatches targetToolchains rustPlatform version src;
-+
-+    patches = [
-+      ./patches/net-tcp-disable-tests.patch
-+
-+      # Re-evaluate if this we need to disable this one
-+      #./patches/stdsimd-disable-doctest.patch
-+
-+      # Fails on hydra - not locally; the exact reason is unknown.
-+      # Comments in the test suggest that some non-reproducible environment
-+      # variables such $RANDOM can make it fail.
-+      ./patches/disable-test-inherit-env.patch
-+    ];
-+
-+    forceBundledLLVM = true;
-+
-+    configureFlags = [ "--release-channel=stable" ];
-+
-+    # 1. Upstream is not running tests on aarch64:
-+    # see https://github.com/rust-lang/rust/issues/49807#issuecomment-380860567
-+    # So we do the same.
-+    # 2. Tests run out of memory for i686
-+    #doCheck = !stdenv.isAarch64 && !stdenv.isi686;
-+
-+    # Disabled for now; see https://github.com/NixOS/nixpkgs/pull/42348#issuecomment-402115598.
-+    doCheck = false;
-+  };
-+
-+  cargo = callPackage ./cargo.nix rec {
-+    version = cargoVersion;
-+    inherit src;
-+    inherit stdenv;
-+    inherit rustc; # the rustc that will be wrapped by cargo
-+    inherit rustPlatform; # used to build cargo
-+  };
-+}
-diff --git a/pkgs/development/compilers/rust/1.29/patches/disable-test-inherit-env.patch b/pkgs/development/compilers/rust/1.29/patches/disable-test-inherit-env.patch
-new file mode 100644
-index 000000000000..fcb75ed098ec
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/patches/disable-test-inherit-env.patch
-@@ -0,0 +1,10 @@
-+--- rustc-1.26.2-src.org/src/libstd/process.rs	2018-06-01 21:40:11.000000000 +0100
-++++ rustc-1.26.2-src/src/libstd/process.rs	2018-06-08 07:50:23.023828658 +0100
-+@@ -1745,6 +1745,7 @@
-+     }
-+ 
-+     #[test]
-++    #[ignore]
-+     fn test_inherit_env() {
-+         use env;
-+ 
-diff --git a/pkgs/development/compilers/rust/1.29/patches/net-tcp-disable-tests.patch b/pkgs/development/compilers/rust/1.29/patches/net-tcp-disable-tests.patch
-new file mode 100644
-index 000000000000..10713b6b7aa9
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/patches/net-tcp-disable-tests.patch
-@@ -0,0 +1,104 @@
-+diff --git a/src/libstd/net/tcp.rs b/src/libstd/net/tcp.rs
-+index 0f60b5b3e..9b08415e7 100644
-+--- a/src/libstd/net/tcp.rs
-++++ b/src/libstd/net/tcp.rs
-+@@ -962,6 +962,7 @@ mod tests {
-+         }
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn listen_localhost() {
-+         let socket_addr = next_test_ip4();
-+@@ -1020,6 +1021,7 @@ mod tests {
-+         })
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn read_eof() {
-+         each_ip(&mut |addr| {
-+@@ -1039,6 +1041,7 @@ mod tests {
-+         })
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn write_close() {
-+         each_ip(&mut |addr| {
-+@@ -1065,6 +1068,7 @@ mod tests {
-+         })
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn multiple_connect_serial() {
-+         each_ip(&mut |addr| {
-+@@ -1087,6 +1091,7 @@ mod tests {
-+         })
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn multiple_connect_interleaved_greedy_schedule() {
-+         const MAX: usize = 10;
-+@@ -1123,6 +1128,7 @@ mod tests {
-+     }
-+ 
-+     #[test]
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     fn multiple_connect_interleaved_lazy_schedule() {
-+         const MAX: usize = 10;
-+         each_ip(&mut |addr| {
-+@@ -1401,6 +1407,7 @@ mod tests {
-+     }
-+ 
-+     #[test]
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     fn clone_while_reading() {
-+         each_ip(&mut |addr| {
-+             let accept = t!(TcpListener::bind(&addr));
-+@@ -1421,7 +1422,10 @@ mod tests {
-+ 
-+     // FIXME: re-enabled bitrig/openbsd tests once their socket timeout code
-+     //        no longer has rounding errors.
-+-    #[cfg_attr(any(target_os = "bitrig", target_os = "netbsd", target_os = "openbsd"), ignore)]
-++    #[cfg_attr(any(target_os = "bitrig",
-++                   target_os = "netbsd",
-++                   target_os = "openbsd",
-++                   target_os = "macos"), ignore)]
-+     #[test]
-+     fn timeouts() {
-+         let addr = next_test_ip4();
-+@@ -1596,6 +1603,7 @@ mod tests {
-+         drop(listener);
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn nodelay() {
-+         let addr = next_test_ip4();
-+@@ -1610,6 +1618,7 @@ mod tests {
-+         assert_eq!(false, t!(stream.nodelay()));
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn ttl() {
-+         let ttl = 100;
-+@@ -1647,6 +1656,7 @@ mod tests {
-+         }
-+     }
-+ 
-++    #[cfg_attr(target_os = "macos", ignore)]
-+     #[test]
-+     fn peek() {
-+         each_ip(&mut |addr| {
-+@@ -1679,6 +1689,7 @@ mod tests {
-+     }
-+ 
-+     #[test]
-++    #[cfg_attr(any(target_os = "linux", target_os = "macos"), ignore)]
-+     fn connect_timeout_unroutable() {
-+         // this IP is unroutable, so connections should always time out,
-+         // provided the network is reachable to begin with.
-diff --git a/pkgs/development/compilers/rust/1.29/patches/stdsimd-disable-doctest.patch b/pkgs/development/compilers/rust/1.29/patches/stdsimd-disable-doctest.patch
-new file mode 100644
-index 000000000000..6ef7fd0f7ce4
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/patches/stdsimd-disable-doctest.patch
-@@ -0,0 +1,20 @@
-+diff --git a/src/stdsimd/coresimd/x86/mod.rs b/src/stdsimd/coresimd/x86/mod.rs
-+index 32915c332..7cb54f31e 100644
-+--- a/src/stdsimd/coresimd/x86/mod.rs
-++++ b/src/stdsimd/coresimd/x86/mod.rs
-+@@ -279,7 +279,6 @@ types! {
-+     ///
-+     /// # Examples
-+     ///
-+-    /// ```
-+     /// # #![feature(cfg_target_feature, target_feature, stdsimd)]
-+     /// # #![cfg_attr(not(dox), no_std)]
-+     /// # #[cfg(not(dox))]
-+@@ -301,7 +300,6 @@ types! {
-+     /// # }
-+     /// # if is_x86_feature_detected!("sse") { unsafe { foo() } }
-+     /// # }
-+-    /// ```
-+     pub struct __m256(f32, f32, f32, f32, f32, f32, f32, f32);
-+ 
-+     /// 256-bit wide set of four `f64` types, x86-specific
-diff --git a/pkgs/development/compilers/rust/1.29/rustc.nix b/pkgs/development/compilers/rust/1.29/rustc.nix
-new file mode 100644
-index 000000000000..40e3c6ce01f6
---- /dev/null
-+++ b/pkgs/development/compilers/rust/1.29/rustc.nix
-@@ -0,0 +1,182 @@
-+{ stdenv, targetPackages
-+, fetchurl, fetchgit, fetchzip, file, python2, tzdata, procps
-+, llvm, jemalloc, ncurses, darwin, rustPlatform, git, cmake, curl
-+, which, libffi, gdb
-+, version
-+, forceBundledLLVM ? false
-+, src
-+, configureFlags ? []
-+, patches
-+, targets
-+, targetPatches
-+, targetToolchains
-+, doCheck ? true
-+, broken ? false
-+}:
-+
-+let
-+  inherit (stdenv.lib) optional optionalString;
-+  inherit (darwin.apple_sdk.frameworks) Security;
-+
-+  llvmShared = llvm.override { enableSharedLibraries = true; };
-+
-+  target = builtins.replaceStrings [" "] [","] (builtins.toString targets);
-+in
-+
-+stdenv.mkDerivation {
-+  name = "rustc-${version}";
-+  inherit version;
-+
-+  inherit src;
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  # rustc complains about modified source files otherwise
-+  dontUpdateAutotoolsGnuConfigScripts = true;
-+
-+  # Running the default `strip -S` command on Darwin corrupts the
-+  # .rlib files in "lib/".
-+  #
-+  # See https://github.com/NixOS/nixpkgs/pull/34227
-+  stripDebugList = if stdenv.isDarwin then [ "bin" ] else null;
-+
-+  NIX_LDFLAGS = optionalString stdenv.isDarwin "-rpath ${llvmShared}/lib";
-+
-+  # Enable nightly features in stable compiles (used for
-+  # bootstrapping, see https://github.com/rust-lang/rust/pull/37265).
-+  # This loosens the hard restrictions on bootstrapping-compiler
-+  # versions.
-+  RUSTC_BOOTSTRAP = "1";
-+
-+  # Increase codegen units to introduce parallelism within the compiler.
-+  RUSTFLAGS = "-Ccodegen-units=10";
-+
-+  # We need rust to build rust. If we don't provide it, configure will try to download it.
-+  # Reference: https://github.com/rust-lang/rust/blob/master/src/bootstrap/configure.py
-+  configureFlags = configureFlags
-+                ++ [ "--enable-local-rust" "--local-rust-root=${rustPlatform.rust.rustc}" "--enable-rpath" ]
-+                ++ [ "--enable-vendor" ]
-+                # ++ [ "--jemalloc-root=${jemalloc}/lib"
-+                ++ [ "--default-linker=${targetPackages.stdenv.cc}/bin/cc" ]
-+                ++ optional (!forceBundledLLVM) [ "--enable-llvm-link-shared" ]
-+                ++ optional (targets != []) "--target=${target}"
-+                ++ optional (!forceBundledLLVM) "--llvm-root=${llvmShared}";
-+
-+  # The bootstrap.py will generated a Makefile that then executes the build.
-+  # The BOOTSTRAP_ARGS used by this Makefile must include all flags to pass
-+  # to the bootstrap builder.
-+  postConfigure = ''
-+    substituteInPlace Makefile --replace 'BOOTSTRAP_ARGS :=' 'BOOTSTRAP_ARGS := --jobs $(NIX_BUILD_CORES)'
-+  '';
-+
-+  patches = patches ++ targetPatches;
-+
-+  # the rust build system complains that nix alters the checksums
-+  dontFixLibtool = true;
-+
-+  passthru.target = target;
-+
-+  postPatch = ''
-+    patchShebangs src/etc
-+
-+    # Fix dynamic linking against llvm
-+    #${optionalString (!forceBundledLLVM) ''sed -i 's/, kind = \\"static\\"//g' src/etc/mklldeps.py''}
-+
-+    # Fix the configure script to not require curl as we won't use it
-+    sed -i configure \
-+      -e '/probe_need CFG_CURL curl/d'
-+
-+    # Fix the use of jemalloc prefixes which our jemalloc doesn't have
-+    # TODO: reenable if we can figure out how to get our jemalloc to work
-+    #[ -f src/liballoc_jemalloc/lib.rs ] && sed -i 's,je_,,g' src/liballoc_jemalloc/lib.rs
-+    #[ -f src/liballoc/heap.rs ] && sed -i 's,je_,,g' src/liballoc/heap.rs # Remove for 1.4.0+
-+
-+    # Disable fragile tests.
-+    rm -vr src/test/run-make/linker-output-non-utf8 || true
-+    rm -vr src/test/run-make/issue-26092 || true
-+
-+    # Remove test targeted at LLVM 3.9 - https://github.com/rust-lang/rust/issues/36835
-+    rm -vr src/test/run-pass/issue-36023.rs || true
-+
-+    # Disable test getting stuck on hydra - possible fix:
-+    # https://reviews.llvm.org/rL281650
-+    rm -vr src/test/run-pass/issue-36474.rs || true
-+
-+    # On Hydra: `TcpListener::bind(&addr)`: Address already in use (os error 98)'
-+    sed '/^ *fn fast_rebind()/i#[ignore]' -i src/libstd/net/tcp.rs
-+
-+    # https://github.com/rust-lang/rust/issues/39522
-+    echo removing gdb-version-sensitive tests...
-+    find src/test/debuginfo -type f -execdir grep -q ignore-gdb-version '{}' \; -print -delete
-+    rm src/test/debuginfo/{borrowed-c-style-enum.rs,c-style-enum-in-composite.rs,gdb-pretty-struct-and-enums-pre-gdb-7-7.rs,generic-enum-with-different-disr-sizes.rs}
-+
-+    # Useful debugging parameter
-+    # export VERBOSE=1
-+  '' + optionalString stdenv.isDarwin ''
-+    # Disable all lldb tests.
-+    # error: Can't run LLDB test because LLDB's python path is not set
-+    rm -vr src/test/debuginfo/*
-+    rm -v src/test/run-pass/backtrace-debuginfo.rs
-+
-+    # error: No such file or directory
-+    rm -v src/test/run-pass/issue-45731.rs
-+
-+    # Disable tests that fail when sandboxing is enabled.
-+    substituteInPlace src/libstd/sys/unix/ext/net.rs \
-+        --replace '#[test]' '#[test] #[ignore]'
-+    substituteInPlace src/test/run-pass/env-home-dir.rs \
-+        --replace 'home_dir().is_some()' true
-+    rm -v src/test/run-pass/fds-are-cloexec.rs  # FIXME: pipes?
-+    rm -v src/test/run-pass/sync-send-in-std.rs  # FIXME: ???
-+  '';
-+
-+  # rustc unfortunately need cmake for compiling llvm-rt but doesn't
-+  # use it for the normal build. This disables cmake in Nix.
-+  dontUseCmakeConfigure = true;
-+
-+  # (proc)ps is needed for one of the test cases
-+  nativeBuildInputs =
-+    [ file python2 procps rustPlatform.rust.rustc git cmake
-+      which libffi
-+    ]
-+    # Only needed for the debuginfo tests
-+    ++ optional (!stdenv.isDarwin) gdb;
-+
-+  buildInputs = [ ncurses ] ++ targetToolchains
-+    ++ optional stdenv.isDarwin Security
-+    ++ optional (!forceBundledLLVM) llvmShared;
-+
-+  outputs = [ "out" "man" "doc" ];
-+  setOutputFlags = false;
-+
-+  # Disable codegen units and hardening for the tests.
-+  preCheck = ''
-+    export RUSTFLAGS=
-+    export TZDIR=${tzdata}/share/zoneinfo
-+    export hardeningDisable=all
-+  '' +
-+  # Ensure TMPDIR is set, and disable a test that removing the HOME
-+  # variable from the environment falls back to another home
-+  # directory.
-+  optionalString stdenv.isDarwin ''
-+    export TMPDIR=/tmp
-+    sed -i '28s/home_dir().is_some()/true/' ./src/test/run-pass/env-home-dir.rs
-+  '';
-+
-+  inherit doCheck;
-+
-+  configurePlatforms = [];
-+
-+  # https://github.com/NixOS/nixpkgs/pull/21742#issuecomment-272305764
-+  # https://github.com/rust-lang/rust/issues/30181
-+  # enableParallelBuilding = false;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://www.rust-lang.org/;
-+    description = "A safe, concurrent, practical language";
-+    maintainers = with maintainers; [ madjar cstrahan wizeman globin havvy wkennington ];
-+    license = [ licenses.mit licenses.asl20 ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+    broken = broken;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6237ef980824..72f74c8f35ac 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6725,6 +6725,11 @@ with pkgs;
-       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-     });
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 20ef19f0b556..7cb6854c4b56 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -9,7 +9,8 @@
+ , yasm, libGLU_combined, sqlite, unzip, makeWrapper
+ , hunspell, libevent, libstartup_notification, libvpx
+ , cairo, icu, libpng, jemalloc, glib
+-, autoconf213, which, gnused, cargo, rustc, llvmPackages
++, autoconf213, which, gnused, cargo, rustc, rust_1_29, llvmPackages
++, rust-cbindgen, nodejs-8_x
+ , debugBuild ? false
  
-+  rust_1_29 = callPackage ../development/compilers/rust/1.29
-+    (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-+    });
-+
-   buildRustCrate = callPackage ../build-support/rust/build-rust-crate.nix { };
+ ### optionals
+@@ -96,7 +97,11 @@ stdenv.mkDerivation (rec {
+   NIX_CFLAGS_COMPILE = "-I${nspr.dev}/include/nspr -I${nss.dev}/include/nss -I${glib.dev}/include/gio-unix-2.0";
  
-   cargo-vendor = callPackage ../build-support/rust/cargo-vendor {};
+   nativeBuildInputs =
+-    [ autoconf213 which gnused pkgconfig perl python2 cargo rustc ]
++    [ autoconf213 which gnused pkgconfig perl python2 ]
++    # >= 63 requires at least rust version 1.28 and a matching cargo version
++    ++ (if lib.versionAtLeast version "63" then [
++      rust_1_29.rustc rust_1_29.cargo rust-cbindgen nodejs-8_x
++    ] else [rustc cargo])
+     ++ lib.optional gtk3Support wrapGAppsHook ++ extraNativeBuildInputs;
+ 
+   preConfigure = ''
+@@ -160,8 +165,9 @@ stdenv.mkDerivation (rec {
+     "--enable-webrender=build"
+   ]
+ 
+-  # TorBrowser patches these
+-  ++ lib.optionals (!isTorBrowserLike) [
++  # TorBrowser patches these and for version <63.0 we still use our own nss &
++  # nspr, for newer ones we do just use whatever firefox ships
++  ++ lib.optionals (!isTorBrowserLike && (lib.versionOlder version "63")) [
+     "--with-system-nss"
+     "--with-system-nspr"
+   ]
+@@ -197,6 +203,10 @@ stdenv.mkDerivation (rec {
+   ++ lib.optional enableOfficialBranding "--enable-official-branding"
+   ++ extraConfigureFlags;
+ 
++  postPatch = lib.optionalString (lib.versionAtLeast version "63.0" && !isTorBrowserLike) ''
++    substituteInPlace third_party/prio/prio/rand.c --replace 'nspr/prinit.h' 'prinit.h'
++  '';
++
+   # Before 58 we have to run `make -f client.mk configure-files` at
+   # the top level, and then run `./configure` in the obj-* dir (see
+   # above), but in 58 we have to instead run `./mach configure` at the
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index e8887504ec14..2e7c74c7d910 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -20,10 +20,10 @@ rec {
+ 
+   firefox = common rec {
+     pname = "firefox";
+-    version = "62.0.3";
++    version = "63.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "0kvb664s47bmmdq2ppjsnyqy8yaiig1xj81r25s36c3i8igfq3zxvws10k2dlmmmrwyc5k4g9i9imgkxj7r3xwwqxc72dl429wvfys8";
++      sha512 = "095nn50g72l4ihbv26qqqs2jg4ahnmd54vxvm7nxwrnkx901aji7pph6c91zfpf7df26ib1b0pqyir9vsac40sdxc8yrzm6d0lyl1m2";
+     };
+ 
+     patches = nixpkgsPatches ++ [
