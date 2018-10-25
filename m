@@ -1,51 +1,63 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] pythonPackages.selenium: 3.8.1 -> 3.14.1
-Date: Thu, 25 Oct 2018 20:41:21 +0000
-Message-ID: <49118.patch.530d701d8c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] pythonPackages.awkward: init at 0.3.0
+Date: Thu, 25 Oct 2018 20:41:22 +0000
+Message-ID: <49118.patch.8e46c1e15e5c@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/530d701d8c964a39a8126992455467bade9f3d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/8e46c1e15e5c96a85273e60fb2765e6124744ef1
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/selenium/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/awkward/default.nix        | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/awkward/default.nix
 
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index cd4a6389a351..b64b53fb2fbb 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -4,6 +4,7 @@
- , fetchFromGitHub
- , buildPythonPackage
- , geckodriver
-+, urllib3
- , xorg
- }:
+diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
+new file mode 100644
+index 000000000000..6bbcd1703822
+--- /dev/null
++++ b/pkgs/development/python-modules/awkward/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, numpy
++}:
++
++buildPythonPackage rec {
++  version = "0.3.0";
++  pname = "awkward";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "fc3080c66987f2a03aa9ba0809e51227eb7aa34198da4b1ee4deb95356409693";
++  };
++
++  propagatedBuildInputs = [ numpy ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/scikit-hep/awkward-array;
++    description = "Manipulate jagged, chunky, and/or bitmasked arrays as easily as Numpy";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.costrouc ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dbabd011aa38..57fe0eea3f14 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -204,6 +204,8 @@ in {
  
-@@ -22,17 +23,17 @@ in
+   automat = callPackage ../development/python-modules/automat { };
  
- buildPythonPackage rec {
-   pname = "selenium";
--  version = "3.8.1";
-+  version = "3.14.1";
++  awkward = callPackage ../development/python-modules/awkward { };
++
+   aws-sam-translator = callPackage ../development/python-modules/aws-sam-translator { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1lqm2md84g11g7lqi94xqb5lydm93vgmlznfhf27g6sy9ayjvgcs";
-+    sha256 = "ab192cd046164c40fabcf44b47c66c8b12495142f4a69dcc55ea6eeef096e614";
-   };
- 
-   buildInputs = [xorg.libX11];
- 
-   propagatedBuildInputs = [
--    geckodriver
-+    geckodriver urllib3
-   ];
- 
-   patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
+   aws-xray-sdk = callPackage ../development/python-modules/aws-xray-sdk { };
