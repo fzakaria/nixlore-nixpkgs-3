@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signify: init at v24
-Date: Thu, 25 Oct 2018 07:35:18 +0000
-Message-ID: <48927.c432945980@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 07:35:21 +0000
+Message-ID: <48927.c432945989@nixpkgs.nixlore.dev>
 In-Reply-To: <48927@nixpkgs.nixlore.dev>
 References: <48927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-432945980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48927#issuecomment-432945989
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48927&attempt_id=e72d4c7e-4ce7-4f80-93e0-a618406ef623)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48927&attempt_id=35b78a9d-caba-407d-8a55-9b8c5165134a)
 
 Attempted: signify
 
 Partial log (click to expand)
 ```
-install -m 644 -t /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24/share/man/man1 signify.1.gz
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24
-shrinking /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24/bin/signify
-gzipping man pages under /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24/bin
-patching script interpreter paths in /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24
-checking for references to /build in /nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24...
-/nix/store/hkhhvqc292sdlj0gbgaqw3linlklj8bd-signify-24
+sha2.c:952:1: error: only weak aliases are supported on darwin
+MAKE_CLONE(SHA512_256Pad, SHA512Pad);
+^
+./compat.h:30:20: note: expanded from macro 'MAKE_CLONE'
+                                __attribute__((alias (#src)))
+                                               ^
+16 errors generated.
+make: *** [<builtin>: sha2.o] Error 1
+builder for '/nix/store/6bbfj7c6h65x6l3wnrp90wwc7caqxk17-signify-24.drv' failed with exit code 2
+error: build of '/nix/store/6bbfj7c6h65x6l3wnrp90wwc7caqxk17-signify-24.drv' failed
 ```
