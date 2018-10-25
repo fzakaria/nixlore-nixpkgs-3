@@ -1,52 +1,37 @@
 From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] opentracing-cpp: init 1.5.0
-Date: Thu, 25 Oct 2018 08:43:52 +0000
-Message-ID: <49094.patch.87de9f7e8987@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] opentracing-cpp: add meta
+Date: Thu, 25 Oct 2018 08:43:53 +0000
+Message-ID: <49094.patch.a286d2939931@nixpkgs.nixlore.dev>
 In-Reply-To: <49094@nixpkgs.nixlore.dev>
 References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/87de9f7e89874913f7468384a99acacf2da4c411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/a286d2939931ac21188c58477879527e05bc1067
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f49df04c02d083395957fc85e12d231bb536e451)
+(cherry picked from commit 0b695b6682a5e8d391a5dcf81329ddec527c0eb5)
 ---
- .../libraries/opentracing-cpp/default.nix            | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                      |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/libraries/opentracing-cpp/default.nix
+ pkgs/development/libraries/opentracing-cpp/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/libraries/opentracing-cpp/default.nix b/pkgs/development/libraries/opentracing-cpp/default.nix
-new file mode 100644
-index 000000000000..c897421a5c2c
---- /dev/null
+index c897421a5c2c..e4bb9bb8ca50 100644
+--- a/pkgs/development/libraries/opentracing-cpp/default.nix
 +++ b/pkgs/development/libraries/opentracing-cpp/default.nix
-@@ -0,0 +1,12 @@
-+{ stdenv, fetchFromGitHub, cmake }:
-+stdenv.mkDerivation {
-+  name = "opentracing-cpp";
-+  src = fetchFromGitHub {
-+    owner = "opentracing";
-+    repo = "opentracing-cpp";
-+    rev = "v1.5.0";
-+    sha256 = "09hxj59vvz1ncbx4iblgfc3b5i74hvb3vx5245bwwwfkx5cnj1gg";
+@@ -8,5 +8,13 @@ stdenv.mkDerivation {
+     sha256 = "09hxj59vvz1ncbx4iblgfc3b5i74hvb3vx5245bwwwfkx5cnj1gg";
+   };
+   buildInputs = [ cmake ];
++
++  meta = {
++    description = "C++ implementation of the OpenTracing API";
++    homepage = http://opentracing.io;
++    license = stdenv.lib.licenses.asl20;
++    maintainers = with stdenv.lib.maintainers; [ rob ];
 +  };
-+  buildInputs = [ cmake ];
-+}
 +
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9a43ccf0f929..27175da249c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4526,6 +4526,8 @@ with pkgs;
+ }
  
-   opae = callPackage ../development/libraries/opae { };
- 
-+  opentracing-cpp = callPackages ../development/libraries/opentracing-cpp { };
-+
-   openvswitch = callPackage ../os-specific/linux/openvswitch { };
- 
-   optipng = callPackage ../tools/graphics/optipng {
