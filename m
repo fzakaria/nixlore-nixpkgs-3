@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Backport breakpointHook [18.09]
-Date: Thu, 25 Oct 2018 13:28:45 +0000
-Message-ID: <49099.c433050942@nixpkgs.nixlore.dev>
-In-Reply-To: <49099@nixpkgs.nixlore.dev>
-References: <49099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] containerd: 1.1.4 -> 1.2.0
+Date: Thu, 25 Oct 2018 13:32:06 +0000
+Message-ID: <49101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49099#issuecomment-433050942
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49101
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49099&attempt_id=4c5423d7-1632-471b-909e-1ae8015f4fef)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-Attempted: breakpointHook, cntr
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0
-shrinking /nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0/bin/cntr
-strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0/bin
-patching script interpreter paths in /nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0
-checking for references to /build in /nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0...
-/nix/store/0m0w3s7a0da17qz206rlvs4k3pa58acd-hook
-/nix/store/5fhjbrrfws7k3lr92xrz3l7lxbij7ppi-cntr-1.2.0
-```
+Bump to latest containerd released. See https://github.com/containerd/containerd/releases/tag/v1.2.0.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49101
+base-commit: 5dc174804313ab0d3fcb4dfe28c4509f9f3421a0
