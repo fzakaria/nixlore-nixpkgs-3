@@ -1,44 +1,49 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] pythonPackages.pycontracts: 1.8.3 -> 1.8.6
-Date: Thu, 25 Oct 2018 20:41:42 +0000
-Message-ID: <49118.patch.d120e487a9ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] pythonPackages.nose2: 0.5.0 -> 0.8.0
+Date: Thu, 25 Oct 2018 20:41:43 +0000
+Message-ID: <49118.patch.00016324e82b@nixpkgs.nixlore.dev>
 In-Reply-To: <49118@nixpkgs.nixlore.dev>
 References: <49118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/d120e487a9ab02d70d03a1aceec999c9701cf712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49118/commits/00016324e82b58537acda4b5a6f4e53cf52c93cf
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycontracts/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/nose2/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycontracts/default.nix b/pkgs/development/python-modules/pycontracts/default.nix
-index 23633ce248db..cd9c054ddcaa 100644
---- a/pkgs/development/python-modules/pycontracts/default.nix
-+++ b/pkgs/development/python-modules/pycontracts/default.nix
-@@ -1,17 +1,17 @@
- { stdenv, buildPythonPackage, fetchPypi
--, nose, pyparsing, decorator, six }:
-+, nose, pyparsing, decorator, six, future }:
+diff --git a/pkgs/development/python-modules/nose2/default.nix b/pkgs/development/python-modules/nose2/default.nix
+index 9d5c1675359e..e708ff2ee3e7 100644
+--- a/pkgs/development/python-modules/nose2/default.nix
++++ b/pkgs/development/python-modules/nose2/default.nix
+@@ -2,18 +2,23 @@
+ , buildPythonPackage
+ , fetchPypi
+ , six
++, pythonOlder
++, mock
++, coverage
+ }:
  
  buildPythonPackage rec {
-   pname = "PyContracts";
--  version = "1.8.3";
-+  version = "1.8.6";
+   pname = "nose2";
+-  version = "0.5.0";
++  version = "0.8.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8e52c4ddbc015b56cc672b7c005c11f3df4fe407b832964099836fa3cccb8b9d";
-+    sha256 = "8b6ad8750bbb712b1c7b8f89772b42baeefd35b3c7085233e8027b92f277e073";
+-    sha256 = "0595rh6b6dncbj0jigsyrgrh6h8fsl6w1fr69h76mxv9nllv0rlr";
++    sha256 = "9052f2b46807b63d9bdf68e0768da1f8386368889b50043fd5d0889c470258f3";
    };
  
-   buildInputs = [ nose ];
--  propagatedBuildInputs = [ pyparsing decorator six ];
-+  propagatedBuildInputs = [ pyparsing decorator six future ];
+-  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six coverage ]
++    ++ stdenv.lib.optionals (pythonOlder "3.4") [ mock ];
++
+   # AttributeError: 'module' object has no attribute 'collector'
+   doCheck = false;
  
-   meta = with stdenv.lib; {
-     description = "Allows to declare constraints on function parameters and return values";
