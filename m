@@ -1,32 +1,40 @@
-From: "Toshibot" <Toshibot@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Merge Pull Request
-Date: Thu, 25 Oct 2018 08:42:56 +0000
-Message-ID: <49094@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/nextcloud: extend documentation for nginx configuration
+Date: Thu, 25 Oct 2018 08:42:57 +0000
+Message-ID: <49094.patch.2a164f598cab@nixpkgs.nixlore.dev>
+In-Reply-To: <49094@nixpkgs.nixlore.dev>
+References: <49094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49094/commits/2a164f598cabdc231127c6fba08eada7a3c1abc4
 X-GitHub-Login: Toshibot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Robin Gloster <mail@glob.in>
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49094
-base-commit: ceeee0808b5f4915cfca101706c4f53558ebcd77
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index db4c8e1a3d85..797d410dbeb3 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -70,7 +70,15 @@ in {
+       '';
+     };
+ 
+-    nginx.enable = mkEnableOption "nginx vhost management";
++    nginx.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable nginx virtual host management.
++        Further nginx configuration can be done by adapting <literal>services.nginx.virtualHosts.&lt;name&gt;</literal>.
++        See <xref linkend="opt-services.nginx.virtualHosts"/> for further information.
++      '';
++    };
+ 
+     webfinger = mkOption {
+       type = types.bool;
