@@ -1,36 +1,31 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] firefox-esr-60: 60.2.2esr -> 60.3.0esr
-Date: Thu, 25 Oct 2018 09:07:30 +0000
-Message-ID: <49096.patch.5dd40872733e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.03] firefox{,-bin}: 62.0.3 -> 63.0 & nss: 3.38-> 3.39
+Date: Thu, 25 Oct 2018 09:16:24 +0000
+Message-ID: <49096.c432976709@nixpkgs.nixlore.dev>
 In-Reply-To: <49096@nixpkgs.nixlore.dev>
 References: <49096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096/commits/5dd40872733e11478fa3cd63f9c0a7492df85222
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49096#issuecomment-432976709
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3db6ca50ef0ce27b4f9765b783dcc32c0a613a2d)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49096&attempt_id=7016605a-d3e4-450a-aa03-259dfc9289b2)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 2e7c74c7d910..2a7a500091d5 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -78,10 +78,10 @@ rec {
- 
-   firefox-esr-60 = common rec {
-     pname = "firefox-esr";
--    version = "60.2.2esr";
-+    version = "60.3.0esr";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "2h2naaxx4lv90bjpcrsma4sdhl4mvsisx3zi09vakjwv2lad91gy41cmcpqprpcbsmlvpqf8yiv52ah4d02a8d9335xhw2ajw6asjc1";
-+      sha512 = "7ded25a38835fbd73a58085e24ad83308afee1784a3bf853d75093c1500ad46988f5865c106abdae938cfbd1fb10746cc1795ece7994fd7eba8a002158cf1bcd";
-     };
- 
-     patches = nixpkgsPatches ++ [
+The following builds were skipped because they don't evaluate on x86_64-darwin: rust-cbindgen
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
