@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-fonts: fix on macOS
-Date: Thu, 25 Oct 2018 14:02:31 +0000
-Message-ID: <49085.c433063417@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 14:04:40 +0000
+Message-ID: <49085.c433064262@nixpkgs.nixlore.dev>
 In-Reply-To: <49085@nixpkgs.nixlore.dev>
 References: <49085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085#issuecomment-433063417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49085#issuecomment-433064262
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49085&attempt_id=023fcab9-01ba-42d7-b2f3-671b423aebda)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49085&attempt_id=145328bc-34a0-4439-8303-67d01c9fbc62)
 
 Attempted: google-fonts
 
 Partial log (click to expand)
 ```
-'./apache/jsmathcmmi10/jsMath-cmmi10.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/jsMath-cmmi10.ttf'
-'./apache/fontdinerswanky/FontdinerSwanky-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/FontdinerSwanky-Regular.ttf'
-'./apache/homemadeapple/HomemadeApple-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/HomemadeApple-Regular.ttf'
-'./apache/redressed/Redressed-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Redressed-Regular.ttf'
-'./apache/cousine/Cousine-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Cousine-Regular.ttf'
-'./apache/cousine/Cousine-BoldItalic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Cousine-BoldItalic.ttf'
-'./apache/cousine/Cousine-Bold.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Cousine-Bold.ttf'
-'./apache/cousine/Cousine-Italic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Cousine-Italic.ttf'
-'./apache/rancho/Rancho-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Rancho-Regular.ttf'
+'./ufl/ubuntu/Ubuntu-LightItalic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Ubuntu-LightItalic.ttf'
+'./ufl/ubuntu/Ubuntu-Medium.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Ubuntu-Medium.ttf'
+'./ufl/ubuntu/Ubuntu-MediumItalic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Ubuntu-MediumItalic.ttf'
+'./ufl/ubuntu/Ubuntu-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/Ubuntu-Regular.ttf'
+'./ufl/ubuntucondensed/UbuntuCondensed-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/UbuntuCondensed-Regular.ttf'
+'./ufl/ubuntumono/UbuntuMono-Bold.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/UbuntuMono-Bold.ttf'
+'./ufl/ubuntumono/UbuntuMono-BoldItalic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/UbuntuMono-BoldItalic.ttf'
+'./ufl/ubuntumono/UbuntuMono-Italic.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/UbuntuMono-Italic.ttf'
+'./ufl/ubuntumono/UbuntuMono-Regular.ttf' -> '/nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13/share/fonts/truetype/UbuntuMono-Regular.ttf'
 /nix/store/fs525bmwbzjpnmnmi2lscfanlfrx2i2g-google-fonts-2018-07-13
 ```
