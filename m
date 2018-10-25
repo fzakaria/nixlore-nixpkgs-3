@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] breakpointHook: add for debugging failing builds
-Date: Thu, 25 Oct 2018 09:05:25 +0000
-Message-ID: <42371.c432973149@nixpkgs.nixlore.dev>
+Date: Thu, 25 Oct 2018 09:05:36 +0000
+Message-ID: <42371.c432973219@nixpkgs.nixlore.dev>
 In-Reply-To: <42371@nixpkgs.nixlore.dev>
 References: <42371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-432973149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42371#issuecomment-432973219
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=f26f8a2b-1377-4491-8e5a-8f043ddbf7fe)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42371&attempt_id=6b0a02e0-ea13-4fa0-84c2-b4e18c2d1290)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: breakpointHook, cntr
+Attempted: breakpointHook, cntr
 
 Partial log (click to expand)
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+   Compiling parking_lot v0.5.5
+error: aborting due to 3 previous errors
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+For more information about this error, try `rustc --explain E0308`.
+error: Could not compile `cntr-nix`.
 
-
+To learn more, run the command again with --verbose.
+builder for '/nix/store/3z9l5bgbl07dycb0n03afcvnkgx5lgvw-cntr-1.2.0.drv' failed with exit code 101
+error: build of '/nix/store/3z9l5bgbl07dycb0n03afcvnkgx5lgvw-cntr-1.2.0.drv' failed
 ```
