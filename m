@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "crawford" <crawford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: 1.4.15 -> 1.5.3
-Date: Thu, 25 Oct 2018 04:24:36 +0000
-Message-ID: <49088.c432910111@nixpkgs.nixlore.dev>
-In-Reply-To: <49088@nixpkgs.nixlore.dev>
-References: <49088@nixpkgs.nixlore.dev>
+Subject: KiCAD 5 missing modules
+Date: Thu, 25 Oct 2018 04:43:11 +0000
+Message-ID: <49089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49088#issuecomment-432910111
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49089
+X-GitHub-Login: crawford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49088&attempt_id=1bf840ca-1051-47b9-8025-30ec189c2afd)
+## Issue description
 
-Attempted: mosquitto
+KISYSMOD and KISYS3DMOD point to missing directories. On my system they are `/nix/store/dlx19m6rpfh79nqng9n7yxflr1vkqyn0-kicad-5.0.0/share/kicad/modules` and `/nix/store/dlx19m6rpfh79nqng9n7yxflr1vkqyn0-kicad-5.0.0/share/kicad/modules/packages3d/`, respectively. Neither of these paths exist though. I do see a few other kicad-5.0.0 directories in the Nix store, but I'm not sure if I should use those (and if so, which one).
 
-Partial log (click to expand)
+### Steps to reproduce
+
+1. `rm -rf ~/.config/kicad`
+2. `kicad`
+3. View the environment variables (Preferences > Configure Paths...)
+
+## Technical details
+
 ```
-shrinking /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/lib/libmosquittopp.so.1.5.3
-shrinking /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/lib/libmosquitto.so.1.5.3
-shrinking /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/sbin/mosquitto
-gzipping man pages under /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/lib  /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/bin  /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/sbin
-patching script interpreter paths in /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3
-checking for references to /build in /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3...
-moving /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/sbin/* to /nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3/bin
-/nix/store/4nrw1daix9114psjv34rx20hldnnclmj-mosquitto-1.5.3
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.932.09195057114 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09.932.09195057114"`
+ - channels(alex): `"nixpkgs-18.09pre151052.4477cf04b67"`
+ - nixpkgs: `/home/alex/.nix-defexpr/channels/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49089
