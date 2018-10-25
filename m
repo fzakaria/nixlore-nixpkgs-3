@@ -1,98 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mosquitto: 1.4.15 -> 1.5.3
-Date: Thu, 25 Oct 2018 04:11:30 +0000
-Message-ID: <49088.patch.a45fa35742ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: 1.4.15 -> 1.5.3
+Date: Thu, 25 Oct 2018 04:24:35 +0000
+Message-ID: <49088.c432910106@nixpkgs.nixlore.dev>
 In-Reply-To: <49088@nixpkgs.nixlore.dev>
 References: <49088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49088/commits/a45fa35742ac3bc109aa8516bf25a17759e84da9
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49088#issuecomment-432910106
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use cmake on all platforms instead of only macos.
----
- pkgs/servers/mqtt/mosquitto/default.nix | 61 +++++++++++++++----------
- 1 file changed, 38 insertions(+), 23 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49088&attempt_id=2541c2ad-279b-454d-8be7-9ae13dfe1fff)
 
-diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index bce69370d2bd..231124a42efb 100644
---- a/pkgs/servers/mqtt/mosquitto/default.nix
-+++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -1,36 +1,51 @@
--{ stdenv, fetchurl, openssl, libuuid, cmake, libwebsockets, c-ares, libuv }:
-+{ stdenv, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
-+, openssl, libuuid, libwebsockets, c-ares, libuv }:
- 
- stdenv.mkDerivation rec {
--  pname = "mosquitto";
--  version = "1.4.15";
-+  name = "mosquitto-${version}";
-+  version = "1.5.3";
- 
--  name = "${pname}-${version}";
--
--  src = fetchurl {
--    url = "http://mosquitto.org/files/source/mosquitto-${version}.tar.gz";
--    sha256 = "10wsm1n4y61nz45zwk4zjhvrfd86r2cq33370m5wjkivb8j3wfvx";
-+  src = fetchFromGitHub {
-+    owner  = "eclipse";
-+    repo   = "mosquitto";
-+    rev    = "v${version}";
-+    sha256 = "0bknmnvssix7c1cps6mzjjnw9zxdlyfsy6ksqx4zfglcw41p8gnz";
-   };
- 
--  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ]
--    ++ stdenv.lib.optional stdenv.isDarwin cmake;
--
--  makeFlags = stdenv.lib.optionals stdenv.isLinux [
--    "DESTDIR=$(out)"
--    "PREFIX="
-+  patches = [
-+    # https://github.com/eclipse/mosquitto/issues/983
-+    (fetchpatch {
-+      url    = "https://github.com/eclipse/mosquitto/commit/7f1419e4de981f5cc38aa3a9684369b1de27ba46.patch";
-+      sha256 = "05npr0h79mbaxzjyhdw78hi9gs1cwydf2fv67bqxm81jzj2yhx2s";
-+      name   = "fix_threading_on_cmake.patch";
-+    })
-   ];
- 
-   postPatch = ''
--    substituteInPlace config.mk \
--      --replace "/usr/local" ""
--    substituteInPlace config.mk \
--      --replace "WITH_WEBSOCKETS:=no" "WITH_WEBSOCKETS:=yes"
-+    substituteInPlace man/manpage.xsl \
-+      --replace /usr/share/xml/docbook/stylesheet/ ${docbook_xsl}/share/xml/
-+
-+    # the manpages are not generated when using cmake
-+    pushd man
-+    make
-+    popd
-   '';
- 
--  meta = {
--    homepage = http://mosquitto.org/;
-+  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ];
-+
-+  nativeBuildInputs = [ cmake docbook_xsl libxslt ];
-+
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [
-+    "-DWITH_THREADING=ON"
-+  ];
-+
-+  meta = with stdenv.lib; {
-     description = "An open source MQTT v3.1/3.1.1 broker";
--    platforms = stdenv.lib.platforms.unix;
--    # http://www.eclipse.org/legal/epl-v10.html (free software, copyleft)
--    license = stdenv.lib.licenses.epl10;
-+    homepage = http://mosquitto.org/;
-+    license = licenses.epl10;
-+    maintainers = with maintainers; [ peterhoeg ];
-+    platforms = platforms.unix;
-   };
- }
+Attempted: mosquitto
+
+Partial log (click to expand)
+```
+shrinking /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/bin/mosquitto_pub
+shrinking /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/lib/libmosquittopp.so.1.5.3
+shrinking /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/lib/libmosquitto.so.1.5.3
+gzipping man pages under /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/lib  /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/bin  /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/sbin
+patching script interpreter paths in /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3
+checking for references to /build in /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3...
+moving /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/sbin/* to /nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3/bin
+/nix/store/z4w2z2yvsl2bq26q65qlfg116jxpy4si-mosquitto-1.5.3
+```
