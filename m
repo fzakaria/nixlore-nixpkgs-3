@@ -1,84 +1,101 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] pythonPackages.python-wifi: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:49 +0000
-Message-ID: <49192.patch.5e9d8c8e1364@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] pythonPackages.python-etcd: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:50 +0000
+Message-ID: <49192.patch.41db32b5fae2@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/5e9d8c8e136423408a3b52b5eee4db4279628f63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/41db32b5fae2104a682f538024efe4acff1f446f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-wifi/default.nix    | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-wifi/default.nix
+ .../python-modules/python-etcd/default.nix    | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +-------------
+ 2 files changed, 38 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-etcd/default.nix
 
-diff --git a/pkgs/development/python-modules/python-wifi/default.nix b/pkgs/development/python-modules/python-wifi/default.nix
+diff --git a/pkgs/development/python-modules/python-etcd/default.nix b/pkgs/development/python-modules/python-etcd/default.nix
 new file mode 100644
-index 000000000000..7e4f2ebccf05
+index 000000000000..d1780fc782b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-wifi/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/python-etcd/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy27
++, nose
++, mock
++, pyopenssl
++, urllib3
++, dnspython
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-wifi";
-+  version = "0.6.1";
-+  disabled = !isPy27;
++  pname = "python-etcd";
++  version = "0.4.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "tar.bz2";
-+    sha256 = "149c3dznb63d82143cz5hqdim0mqjysz6p3yk0zv271vq3xnmzvv";
++    sha256 = "cf53262b3890d185fe637eed15fe39c8d7a8261864ddcd7037b22c961456d7fc";
 +  };
 +
++  buildInputs = [ nose mock pyopenssl ];
++
++  propagatedBuildInputs = [ urllib3 dnspython ];
++
++  postPatch = ''
++    sed -i '19s/dns/"dnspython"/' setup.py
++  '';
++
++  # Some issues with etcd not in path even though most tests passed
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    inherit version;
-+    description = "Read & write wireless card capabilities using the Linux Wireless Extensions";
-+    homepage = http://pythonwifi.tuxfamily.org/;
-+    # From the README: "pythonwifi is licensed under LGPLv2+, however, the
-+    # examples (e.g. iwconfig.py and iwlist.py) are licensed under GPLv2+."
-+    license = with licenses; [ lgpl2Plus gpl2Plus ];
++    description = "A python client for Etcd";
++    homepage = https://github.com/jplana/python-etcd;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0b2ab7d38e8c..6030bf558ec3 100644
+index 6030bf558ec3..5445e90a511e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3479,25 +3479,7 @@ in {
+@@ -3481,32 +3481,7 @@ in {
  
-   python-ptrace = callPackage ../development/python-modules/python-ptrace { };
+   python-wifi = callPackage ../development/python-modules/python-wifi { };
  
--  python-wifi = buildPythonPackage rec {
--    name = "python-wifi-${version}";
--    version = "0.6.1";
--    disabled = !isPy27;
+-  python-etcd = buildPythonPackage rec {
+-    name = "python-etcd-${version}";
+-    version = "0.4.3";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-wifi/${name}.tar.bz2";
--      sha256 = "149c3dznb63d82143cz5hqdim0mqjysz6p3yk0zv271vq3xnmzvv";
+-      url = "mirror://pypi/p/python-etcd/${name}.tar.gz";
+-      sha256 = "cf53262b3890d185fe637eed15fe39c8d7a8261864ddcd7037b22c961456d7fc";
 -    };
 -
+-    buildInputs = with self; [ nose mock pyopenssl ];
+-
+-    propagatedBuildInputs = with self; [ urllib3 dnspython ];
+-
+-    postPatch = ''
+-      sed -i '19s/dns/"dnspython"/' setup.py
+-    '';
+-
+-    # Some issues with etcd not in path even though most tests passed
+-    doCheck = false;
+-
 -    meta = {
--      inherit version;
--      description = "Read & write wireless card capabilities using the Linux Wireless Extensions";
--      homepage = http://pythonwifi.tuxfamily.org/;
--      # From the README: "pythonwifi is licensed under LGPLv2+, however, the
--      # examples (e.g. iwconfig.py and iwlist.py) are licensed under GPLv2+."
--      license = with licenses; [ lgpl2Plus gpl2Plus ];
+-      description = "A python client for Etcd";
+-      homepage = https://github.com/jplana/python-etcd;
+-      license = licenses.mit;
 -    };
 -  };
-+  python-wifi = callPackage ../development/python-modules/python-wifi { };
++  python-etcd = callPackage ../development/python-modules/python-etcd { };
  
-   python-etcd = buildPythonPackage rec {
-     name = "python-etcd-${version}";
+   pythonnet = callPackage ../development/python-modules/pythonnet {
+     # `mono >= 4.6` required to prevent crashes encountered with earlier versions.
