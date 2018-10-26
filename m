@@ -1,59 +1,79 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] xsecurelock: hardcode path to xset
-Date: Fri, 26 Oct 2018 14:11:49 +0000
-Message-ID: <49154.patch.97ba5aac8df2@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] equilux-theme: init at 20180927
+Date: Fri, 26 Oct 2018 14:11:50 +0000
+Message-ID: <49154.patch.6d6bc0a58c37@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/97ba5aac8df253f90350cf58ea5f2c14eeb97079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/6d6bc0a58c378e37fedad889fa53b486fd6fcba4
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c04e6e04e2f5ed33816c59b1fade01ca3e00aa3f)
+(cherry picked from commit 6892cbce0905fed4f67904425478e5fb35d05582)
 ---
- pkgs/tools/X11/xsecurelock/default.nix | 7 ++++++-
- pkgs/top-level/all-packages.nix        | 4 +++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ pkgs/misc/themes/equilux-theme/default.nix | 39 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/misc/themes/equilux-theme/default.nix
 
-diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
-index 4ee51100b339..88e36bfde39c 100644
---- a/pkgs/tools/X11/xsecurelock/default.nix
-+++ b/pkgs/tools/X11/xsecurelock/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
- , libX11, libXcomposite, libXft, libXmu, pam, apacheHttpd, imagemagick
--, pamtester, xscreensaver }:
-+, pamtester, xscreensaver, xset }:
- 
- stdenv.mkDerivation rec {
-   name = "xsecurelock-${version}";
-@@ -24,6 +24,11 @@ stdenv.mkDerivation rec {
-     "--with-xscreensaver=${xscreensaver}/libexec/xscreensaver"
-   ];
- 
-+  preInstall = ''
-+    substituteInPlace helpers/saver_blank \
-+      --replace 'protect xset' 'protect ${xset}/bin/xset'
+diff --git a/pkgs/misc/themes/equilux-theme/default.nix b/pkgs/misc/themes/equilux-theme/default.nix
+new file mode 100644
+index 000000000000..42fe402a4860
+--- /dev/null
++++ b/pkgs/misc/themes/equilux-theme/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchFromGitHub, gnome3, libxml2, gtk-engine-murrine, gdk_pixbuf, librsvg, bc }:
++
++stdenv.mkDerivation rec {
++  name = "equilux-theme-${version}";
++  version = "20180927";
++
++  src = fetchFromGitHub {
++    owner = "ddnexus";
++    repo = "equilux-theme";
++    rev = "equilux-v${version}";
++    sha256 = "1j7ykygmwv3dmzqdc9byir86sjz6ykhv9bv1pll1bjvvnaalyzgk";
++  };
++
++  nativeBuildInputs = [ gnome3.glib libxml2 bc ];
++
++  buildInputs = [ gnome3.gnome-themes-extra gdk_pixbuf librsvg ];
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    patchShebangs install.sh
++    sed -i install.sh \
++      -e "s|if .*which gnome-shell.*;|if true;|" \
++      -e "s|CURRENT_GS_VERSION=.*$|CURRENT_GS_VERSION=${stdenv.lib.versions.majorMinor gnome3.gnome-shell.version}|"
++    mkdir -p $out/share/themes
++    ./install.sh --dest $out/share/themes
++    rm $out/share/themes/*/COPYING
 +  '';
 +
-   meta = with lib; {
-     description = "X11 screen lock utility with security in mind";
-     homepage = https://github.com/google/xsecurelock;
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "A Material Design theme for GNOME/GTK+ based desktop environments";
++    license = licenses.gpl2;
++    platforms = platforms.all;
++    maintainers = [ maintainers.fpletz ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 075221b8f95c..b9b017e56fe4 100644
+index b9b017e56fe4..6d3863d5e56e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6135,7 +6135,9 @@ with pkgs;
-     libxml2 = libxml2Python;
-   };
+@@ -21451,6 +21451,8 @@ with pkgs;
  
--  xsecurelock = callPackage ../tools/X11/xsecurelock { };
-+  xsecurelock = callPackage ../tools/X11/xsecurelock {
-+    xset = xorg.xset;
-+  };
+   electricsheep = callPackage ../misc/screensavers/electricsheep { };
  
-   xsel = callPackage ../tools/misc/xsel { };
++  equilux-theme = callPackage ../misc/themes/equilux-theme { };
++
+   flam3 = callPackage ../tools/graphics/flam3 { };
  
+   glee = callPackage ../tools/graphics/glee { };
