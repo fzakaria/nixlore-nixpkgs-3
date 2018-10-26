@@ -1,46 +1,100 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mosquitto: 1.4.14 -> 1.4.15
-Date: Fri, 26 Oct 2018 19:57:03 +0000
-Message-ID: <49187.patch.559a4a31c76a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mosquitto: 1.4.15 -> 1.5.3
+Date: Fri, 26 Oct 2018 19:57:04 +0000
+Message-ID: <49187.patch.c7d5cbc3bef2@nixpkgs.nixlore.dev>
 In-Reply-To: <49187@nixpkgs.nixlore.dev>
 References: <49187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187/commits/559a4a31c76ad6178d519081b8da7135258653c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187/commits/c7d5cbc3bef2016beb3ce618780b8092093e69eb
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Semi-automatic update. These checks were done:
+Use cmake on all platforms instead of only macos.
 
-- built on NixOS
-- Warning: no binary found that responded to help or version flags. (This warning appears even if the package isn't expected to have binaries.)
-- found 1.4.15 with grep in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
-- found 1.4.15 in filename of file in /nix/store/7nifpbj16dlhljb2jwbwxyv4wx1zwa1y-mosquitto-1.4.15
-
-(cherry picked from commit a28a2e382970fb94a4e07b09946aafe799b5f391)
+(cherry picked from commit a45fa35742ac3bc109aa8516bf25a17759e84da9)
 ---
- pkgs/servers/mqtt/mosquitto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mqtt/mosquitto/default.nix | 61 +++++++++++++++----------
+ 1 file changed, 38 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/servers/mqtt/mosquitto/default.nix b/pkgs/servers/mqtt/mosquitto/default.nix
-index c157064fcb2b..bce69370d2bd 100644
+index bce69370d2bd..231124a42efb 100644
 --- a/pkgs/servers/mqtt/mosquitto/default.nix
 +++ b/pkgs/servers/mqtt/mosquitto/default.nix
-@@ -2,13 +2,13 @@
+@@ -1,36 +1,51 @@
+-{ stdenv, fetchurl, openssl, libuuid, cmake, libwebsockets, c-ares, libuv }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, docbook_xsl, libxslt
++, openssl, libuuid, libwebsockets, c-ares, libuv }:
  
  stdenv.mkDerivation rec {
-   pname = "mosquitto";
--  version = "1.4.14";
-+  version = "1.4.15";
+-  pname = "mosquitto";
+-  version = "1.4.15";
++  name = "mosquitto-${version}";
++  version = "1.5.3";
  
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "http://mosquitto.org/files/source/mosquitto-${version}.tar.gz";
--    sha256 = "1la2577h7hcyj7lq26vizj0sh2zmi9m7nbxjp3aalayi66kiysqm";
-+    sha256 = "10wsm1n4y61nz45zwk4zjhvrfd86r2cq33370m5wjkivb8j3wfvx";
+-  name = "${pname}-${version}";
+-
+-  src = fetchurl {
+-    url = "http://mosquitto.org/files/source/mosquitto-${version}.tar.gz";
+-    sha256 = "10wsm1n4y61nz45zwk4zjhvrfd86r2cq33370m5wjkivb8j3wfvx";
++  src = fetchFromGitHub {
++    owner  = "eclipse";
++    repo   = "mosquitto";
++    rev    = "v${version}";
++    sha256 = "0bknmnvssix7c1cps6mzjjnw9zxdlyfsy6ksqx4zfglcw41p8gnz";
    };
  
-   buildInputs = [ openssl libuuid libwebsockets c-ares libuv ]
+-  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ]
+-    ++ stdenv.lib.optional stdenv.isDarwin cmake;
+-
+-  makeFlags = stdenv.lib.optionals stdenv.isLinux [
+-    "DESTDIR=$(out)"
+-    "PREFIX="
++  patches = [
++    # https://github.com/eclipse/mosquitto/issues/983
++    (fetchpatch {
++      url    = "https://github.com/eclipse/mosquitto/commit/7f1419e4de981f5cc38aa3a9684369b1de27ba46.patch";
++      sha256 = "05npr0h79mbaxzjyhdw78hi9gs1cwydf2fv67bqxm81jzj2yhx2s";
++      name   = "fix_threading_on_cmake.patch";
++    })
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace config.mk \
+-      --replace "/usr/local" ""
+-    substituteInPlace config.mk \
+-      --replace "WITH_WEBSOCKETS:=no" "WITH_WEBSOCKETS:=yes"
++    substituteInPlace man/manpage.xsl \
++      --replace /usr/share/xml/docbook/stylesheet/ ${docbook_xsl}/share/xml/
++
++    # the manpages are not generated when using cmake
++    pushd man
++    make
++    popd
+   '';
+ 
+-  meta = {
+-    homepage = http://mosquitto.org/;
++  buildInputs = [ openssl libuuid libwebsockets c-ares libuv ];
++
++  nativeBuildInputs = [ cmake docbook_xsl libxslt ];
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = [
++    "-DWITH_THREADING=ON"
++  ];
++
++  meta = with stdenv.lib; {
+     description = "An open source MQTT v3.1/3.1.1 broker";
+-    platforms = stdenv.lib.platforms.unix;
+-    # http://www.eclipse.org/legal/epl-v10.html (free software, copyleft)
+-    license = stdenv.lib.licenses.epl10;
++    homepage = http://mosquitto.org/;
++    license = licenses.epl10;
++    maintainers = with maintainers; [ peterhoeg ];
++    platforms = platforms.unix;
+   };
+ }
