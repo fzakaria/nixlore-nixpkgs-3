@@ -1,10 +1,12 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] pythonPackages.pyarrow: fix running tests on hydra
-Date: Fri, 26 Oct 2018 18:14:37 +0000
-Message-ID: <49175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyarrow: fix running tests on hydra
+Date: Fri, 26 Oct 2018 18:14:38 +0000
+Message-ID: <49175.patch.a9ca9bd04d8f@nixpkgs.nixlore.dev>
+In-Reply-To: <49175@nixpkgs.nixlore.dev>
+References: <49175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49175/commits/a9ca9bd04d8f5227053eb532b0a3a13f1acbd237
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,24 +23,41 @@ call to pytest (setup.py needs `pwd`/pyarrow). The added benefit is that
 we are now testing what is installed in $out.
 
 (cherry picked from commit 6ae3cb4d36079d4738c656c4bef6615ba3f064a1)
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyarrow/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49175
-base-commit: c2ad4bfbc0dd5bbd8c2aa9bfbccdede864272acc
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 1c2cb4a7643d..62a6d25b2384 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, python, isPy3k, fetchurl, arrow-cpp, cmake, cython, futures, numpy, pandas, pytest, pytestrunner, parquet-cpp, pkgconfig, setuptools_scm, six }:
++{ lib, buildPythonPackage, python, isPy3k, fetchurl, arrow-cpp, cmake, cython, futures, numpy, pandas, pytest, parquet-cpp, pkgconfig, setuptools_scm, six }:
+ 
+ let
+   _arrow-cpp = arrow-cpp.override { inherit python;};
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+ 
+   nativeBuildInputs = [ cmake cython pkgconfig setuptools_scm ];
+   propagatedBuildInputs = [ numpy six ] ++ lib.optionals (!isPy3k) [ futures ];
+-  checkInputs = [ pandas pytest pytestrunner ];
++  checkInputs = [ pandas pytest ];
+ 
+   PYARROW_BUILD_TYPE = "release";
+   PYARROW_CMAKE_OPTIONS = "-DCMAKE_INSTALL_RPATH=${ARROW_HOME}/lib;${PARQUET_HOME}/lib";
+@@ -55,6 +55,14 @@ buildPythonPackage rec {
+ 
+   setupPyBuildFlags = ["--with-parquet" ];
+ 
++  checkPhase = ''
++    mv pyarrow/tests tests
++    rm -rf pyarrow
++    mkdir pyarrow
++    mv tests pyarrow/tests
++    pytest -v
++  '';
++
+   meta = with lib; {
+     description = "A cross-language development platform for in-memory data";
+     homepage = https://arrow.apache.org/;
