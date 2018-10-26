@@ -1,115 +1,98 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.pycdio: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:05 +0000
-Message-ID: <49192.patch.edfec0eb2933@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.pycryptopp: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:06 +0000
+Message-ID: <49192.patch.768cf82b52f8@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/edfec0eb293398b0a1421366a9852e024527e242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/768cf82b52f83b87cf150318f29f84ecfb959fbd
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycdio/default.nix         | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 34 +-------------
- 2 files changed, 45 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/development/python-modules/pycdio/default.nix
+ .../python-modules/pycryptopp/default.nix     | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +--------------
+ 2 files changed, 35 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycryptopp/default.nix
 
-diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
+diff --git a/pkgs/development/python-modules/pycryptopp/default.nix b/pkgs/development/python-modules/pycryptopp/default.nix
 new file mode 100644
-index 000000000000..4c7dc52e79b9
+index 000000000000..785da4f6dc88
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycdio/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pycryptopp/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, setuptools
-+, nose
++, isPy3k
++, isPyPy
++, setuptoolsDarcs
++, darcsver
 +, pkgs
-+, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycdio";
-+  version = "2.0.0";
-+  disabled = !isPy27;
++  pname = "pycryptopp";
++  version = "0.6.0.1206569328141510525648634803928199668821045408958";
++  disabled = isPy3k || isPyPy;  # see https://bitbucket.org/pypy/pypy/issue/1190/
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1a1h0lmfl56a2a9xqhacnjclv81nv3906vdylalybxrk4bhrm3hj";
++    sha256 = "0n90h1yg7bfvlbhnc54xb6dbqm286ykaksyg04kxlhyjgf8mhq8i";
 +  };
 +
-+  prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
++  # Prefer crypto++ library from the Nix store over the one that's included
++  # in the pycryptopp distribution.
++  preConfigure = "export PYCRYPTOPP_DISABLE_EMBEDDED_CRYPTOPP=1";
 +
-+  preConfigure = ''
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = [ pkgs.pkgconfig ];
-+  buildInputs = [ setuptools nose pkgs.swig pkgs.libcdio ]
-+    ++ stdenv.lib.optional stdenv.isDarwin pkgs.libiconv;
-+
-+  # Run tests using nosetests but first need to install the binaries
-+  # to the root source directory where they can be found.
-+  checkPhase = ''
-+    ./setup.py install_lib -d .
-+    nosetests
-+  '';
++  buildInputs = [ setuptoolsDarcs darcsver pkgs.cryptopp ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://www.gnu.org/software/libcdio/;
-+    description = "Wrapper around libcdio (CD Input and Control library)";
-+    maintainers = with maintainers; [ rycee ];
-+    license = licenses.gpl3Plus;
++    homepage = http://allmydata.org/trac/pycryptopp;
++    description = "Python wrappers for the Crypto++ library";
++    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57557c33986d..7ddadd82de9c 100644
+index 7ddadd82de9c..e579e5aad302 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3265,39 +3265,7 @@ in {
- 
-   pycaption = callPackage ../development/python-modules/pycaption { };
- 
--  pycdio = buildPythonPackage rec {
--    name = "pycdio-2.0.0";
--    disabled = !isPy27;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pycdio/${name}.tar.gz";
--      sha256 = "1a1h0lmfl56a2a9xqhacnjclv81nv3906vdylalybxrk4bhrm3hj";
--    };
--
--    prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
--
--    preConfigure = ''
--      patchShebangs .
--    '';
--
--    nativeBuildInputs = [ pkgs.pkgconfig ];
--    buildInputs = [ self.setuptools self.nose pkgs.swig pkgs.libcdio ]
--      ++ stdenv.lib.optional stdenv.isDarwin pkgs.libiconv;
--
--    # Run tests using nosetests but first need to install the binaries
--    # to the root source directory where they can be found.
--    checkPhase = ''
--      ./setup.py install_lib -d .
--      nosetests
--    '';
--
--    meta = {
--      homepage = http://www.gnu.org/software/libcdio/;
--      description = "Wrapper around libcdio (CD Input and Control library)";
--      maintainers = with maintainers; [ rycee ];
--      license = licenses.gpl3Plus;
--    };
--  };
-+  pycdio = callPackage ../development/python-modules/pycdio { };
+@@ -3269,32 +3269,7 @@ in {
  
    pycosat = callPackage ../development/python-modules/pycosat { };
+ 
+-  pycryptopp = buildPythonPackage (rec {
+-    name = "pycryptopp-0.6.0.1206569328141510525648634803928199668821045408958";
+-    disabled = isPy3k || isPyPy;  # see https://bitbucket.org/pypy/pypy/issue/1190/
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pycryptopp/${name}.tar.gz";
+-      sha256 = "0n90h1yg7bfvlbhnc54xb6dbqm286ykaksyg04kxlhyjgf8mhq8i";
+-    };
+-
+-    # Prefer crypto++ library from the Nix store over the one that's included
+-    # in the pycryptopp distribution.
+-    preConfigure = "export PYCRYPTOPP_DISABLE_EMBEDDED_CRYPTOPP=1";
+-
+-    buildInputs = with self; [ setuptoolsDarcs darcsver pkgs.cryptopp ];
+-
+-    meta = {
+-      homepage = http://allmydata.org/trac/pycryptopp;
+-
+-      description = "Python wrappers for the Crypto++ library";
+-
+-      license = licenses.gpl2Plus;
+-
+-      maintainers = [ ];
+-      platforms = platforms.linux;
+-    };
+-  });
++  pycryptopp = callPackage ../development/python-modules/pycryptopp { };
+ 
+   pycups = callPackage ../development/python-modules/pycups { };
  
