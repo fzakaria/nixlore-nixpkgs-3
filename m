@@ -1,44 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] ligcgroup: fix CVE-2018-14348
-Date: Fri, 26 Oct 2018 13:13:11 +0000
-Message-ID: <49150.patch.9843fdc532a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] taglib: fix CVE-2018-11439
+Date: Fri, 26 Oct 2018 13:13:12 +0000
+Message-ID: <49150.patch.c994f40de8e5@nixpkgs.nixlore.dev>
 In-Reply-To: <49150@nixpkgs.nixlore.dev>
 References: <49150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49150/commits/9843fdc532a75f34274fb781d69a2daa97a6a0d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49150/commits/c994f40de8e5e632fc71948001a73aaf9d3319cb
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using cgrulesengd it would create a logfile at /var/log/cgred with
-the permission wide open (0666).
 ---
- pkgs/os-specific/linux/libcgroup/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/taglib/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/libcgroup/default.nix b/pkgs/os-specific/linux/libcgroup/default.nix
-index a70ab13db623..1e920247a754 100644
---- a/pkgs/os-specific/linux/libcgroup/default.nix
-+++ b/pkgs/os-specific/linux/libcgroup/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pam, yacc, flex }:
-+{ stdenv, fetchurl, fetchpatch, pam, yacc, flex }:
- 
- stdenv.mkDerivation rec {
-   name    = "libcgroup-${version}";
-@@ -11,6 +11,13 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ pam yacc flex ];
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/libcgroup/files/libcgroup-0.41-remove-umask.patch?id=33e9f4c81de754bbf76b893ea1133ed023f2a0e5";
-+      sha256 = "1x0x29ld0cgmfwq4qy13s6d5c8sym1frfh1j2q47d8gfw6qaxka5";
-+    })
-+  ];
+diff --git a/pkgs/development/libraries/taglib/default.nix b/pkgs/development/libraries/taglib/default.nix
+index 67db6e5097d0..a2cb103a1821 100644
+--- a/pkgs/development/libraries/taglib/default.nix
++++ b/pkgs/development/libraries/taglib/default.nix
+@@ -15,6 +15,13 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/taglib/taglib/commit/eb9ded1206f18.patch";
+       sha256 = "1bvpxsvmlpi3by7myzss9kkpdkv405612n8ff68mw1ambj8h1m90";
+     })
 +
-   postPatch = ''
-     substituteInPlace src/tools/Makefile.in \
-       --replace 'chmod u+s' 'chmod +x'
++    (fetchpatch {
++      # https://github.com/taglib/taglib/pull/869
++      name = "CVE-2018-11439.patch";
++      url = "https://github.com/taglib/taglib/commit/272648ccfcccae30e002ccf34a22e075dd477278.patch";
++      sha256 = "0p397qq4anvcm0p8xs68mxa8hg6dl07chg260lc6k2929m34xv72";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
