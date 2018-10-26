@@ -1,104 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] pythonPackages.pyscss: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:45 +0000
-Message-ID: <49192.patch.174b2f7eb4d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] pythonPackages.pymongo_2_9_1: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:46 +0000
+Message-ID: <49192.patch.9c779e1eb7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/174b2f7eb4d1c8921fba8cb9cb1f91e84e072892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/9c779e1eb7ede41f5c8bb04a26cece5f405915b4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyscss/default.nix         | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +------------
- 2 files changed, 40 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyscss/default.nix
+ .../python-modules/pymongo/2_9_1.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +--------------
+ 2 files changed, 25 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pymongo/2_9_1.nix
 
-diff --git a/pkgs/development/python-modules/pyscss/default.nix b/pkgs/development/python-modules/pyscss/default.nix
+diff --git a/pkgs/development/python-modules/pymongo/2_9_1.nix b/pkgs/development/python-modules/pymongo/2_9_1.nix
 new file mode 100644
-index 000000000000..cf63d3660ef5
+index 000000000000..181d99a93f6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscss/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pymongo/2_9_1.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytest
-+, six
-+, enum34
-+, pathlib
-+, ordereddict
-+, pythonOlder
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyScss";
-+  version = "1.3.5";
++  pname = "pymongo";
++  version = "2.9.1";
 +
-+  src = fetchFromGitHub {
-+    sha256 = "0lfsan74vcw6dypb196gmbprvlbran8p7w6czy8hyl2b1l728mhz";
-+    rev = "v1.3.5";
-+    repo = "pyScss";
-+    owner = "Kronuz";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1nrr1fxyrlxd69bgxl7bvaj2j4z7v3zaciij5sbhxg0vqiz6ny50";
 +  };
 +
-+  checkInputs = [ pytest ];
-+
-+  propagatedBuildInputs = [ six ]
-+    ++ (stdenv.lib.optionals (pythonOlder "3.4") [ enum34 pathlib ])
-+    ++ (stdenv.lib.optionals (pythonOlder "2.7") [ ordereddict ]);
-+
-+  checkPhase = ''
-+    py.test
-+  '';
++  # Tests call a running mongodb instance
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A Scss compiler for Python";
-+    homepage = http://pyscss.readthedocs.org/en/latest/;
-+    license = licenses.mit;
++    homepage = https://github.com/mongodb/mongo-python-driver;
++    license = licenses.asl20;
++    description = "Python driver for MongoDB ";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 15d8f39b7b5e..e30c623dbf99 100644
+index e30c623dbf99..f73fbb7fc9ec 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3463,33 +3463,7 @@ in {
+@@ -3469,24 +3469,7 @@ in {
  
-   pyreadability = callPackage ../development/python-modules/pyreadability { };
+   pymongo = callPackage ../development/python-modules/pymongo {};
  
--  pyscss = buildPythonPackage rec {
--    name = "pyScss-${version}";
--    version = "1.3.5";
+-  pymongo_2_9_1 = buildPythonPackage rec {
+-    name = "pymongo-2.9.1";
+-    version = "2.9.1";
 -
--    src = pkgs.fetchFromGitHub {
--      sha256 = "0lfsan74vcw6dypb196gmbprvlbran8p7w6czy8hyl2b1l728mhz";
--      rev = "v1.3.5";
--      repo = "pyScss";
--      owner = "Kronuz";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pymongo/${name}.tar.gz";
+-      sha256 = "1nrr1fxyrlxd69bgxl7bvaj2j4z7v3zaciij5sbhxg0vqiz6ny50";
 -    };
 -
--    checkInputs = with self; [ pytest ];
--
--    propagatedBuildInputs = with self; [ six ]
--      ++ (optionals (pythonOlder "3.4") [ enum34 pathlib ])
--      ++ (optionals (pythonOlder "2.7") [ ordereddict ]);
--
--    checkPhase = ''
--      py.test
--    '';
+-    # Tests call a running mongodb instance
+-    doCheck = false;
 -
 -    meta = {
--      description = "A Scss compiler for Python";
--      homepage = http://pyscss.readthedocs.org/en/latest/;
--      license = licenses.mit;
+-      homepage = https://github.com/mongodb/mongo-python-driver;
+-      license = licenses.asl20;
+-      description = "Python driver for MongoDB ";
 -    };
 -  };
-+  pyscss = callPackage ../development/python-modules/pyscss { };
++  pymongo_2_9_1 = callPackage ../development/python-modules/pymongo/2_9_1.nix { };
  
-   pyserial = callPackage ../development/python-modules/pyserial {};
+   pyperclip = callPackage ../development/python-modules/pyperclip { };
  
