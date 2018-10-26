@@ -1,74 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.pybcrypt: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:02 +0000
-Message-ID: <49192.patch.d56d6d69e4fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pythonPackages.pyblosxom: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:03 +0000
+Message-ID: <49192.patch.2aee2f51c748@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/d56d6d69e4fa402b1251a38b11c133d9569adf25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/2aee2f51c74805939c884689a93879d3088c1cfc
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pybcrypt/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/pybcrypt/default.nix
+ .../python-modules/pyblosxom/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 32 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyblosxom/default.nix
 
-diff --git a/pkgs/development/python-modules/pybcrypt/default.nix b/pkgs/development/python-modules/pybcrypt/default.nix
+diff --git a/pkgs/development/python-modules/pyblosxom/default.nix b/pkgs/development/python-modules/pyblosxom/default.nix
 new file mode 100644
-index 000000000000..3f9f3b69a78a
+index 000000000000..dfb3e94ba276
 --- /dev/null
-+++ b/pkgs/development/python-modules/pybcrypt/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/pyblosxom/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, pygments
++, markdown
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pybcrypt";
-+  version = "0.4";
++  pname = "pyblosxom";
++  version = "1.5.3";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "5fa13bce551468350d66c4883694850570f3da28d6866bb638ba44fe5eabda78";
++  src = fetchurl {
++    url = "https://github.com/pyblosxom/pyblosxom/archive/v${version}.tar.gz";
++    sha256 = "0de9a7418f4e6d1c45acecf1e77f61c8f96f036ce034493ac67124626fd0d885";
 +  };
 +
++  propagatedBuildInputs = [ pygments markdown ];
++
++  # FAIL:test_generate_entry and test_time
++  # both tests fail due to time issue that doesn't seem to matter in practice
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "bcrypt password hashing and key derivation";
-+    homepage = https://code.google.com/p/py-bcrypt2;
-+    license = licenses.bsd0;
++    homepage = "http://pyblosxom.github.io";
++    description = "File-based blogging engine";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e69b41466fbd..ddba6f77684c 100644
+index ddba6f77684c..4c15ecaf6829 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3257,21 +3257,7 @@ in {
+@@ -3259,27 +3259,7 @@ in {
  
-   pyblock = callPackage ../development/python-modules/pyblock { };
+   pybcrypt = callPackage ../development/python-modules/pybcrypt { };
  
--  pybcrypt = buildPythonPackage rec {
--    pname = "pybcrypt";
--    version = "0.4";
--
+-  pyblosxom = buildPythonPackage rec {
+-    name = "pyblosxom-${version}";
+-    disabled = isPy3k;
+-    version = "1.5.3";
+-    # FAIL:test_generate_entry and test_time
+-    # both tests fail due to time issue that doesn't seem to matter in practice
+-    doCheck = false;
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/py-bcrypt/py-bcrypt-${version}.tar.gz";
--      sha256 = "5fa13bce551468350d66c4883694850570f3da28d6866bb638ba44fe5eabda78";
+-      url = "https://github.com/pyblosxom/pyblosxom/archive/v${version}.tar.gz";
+-      sha256 = "0de9a7418f4e6d1c45acecf1e77f61c8f96f036ce034493ac67124626fd0d885";
 -    };
+-
+-    propagatedBuildInputs = with self; [ pygments markdown ];
 -
 -    meta = {
--      description = "bcrypt password hashing and key derivation";
--      homepage = https://code.google.com/p/py-bcrypt2;
--      license = "BSD";
+-      homepage = "http://pyblosxom.github.io";
+-      description = "File-based blogging engine";
+-      license = licenses.mit;
 -    };
 -  };
-+  pybcrypt = callPackage ../development/python-modules/pybcrypt { };
+-
++  pyblosxom = callPackage ../development/python-modules/pyblosxom { };
  
-   pyblosxom = buildPythonPackage rec {
-     name = "pyblosxom-${version}";
+   pycapnp = buildPythonPackage rec {
+     name = "pycapnp-0.5.1";
