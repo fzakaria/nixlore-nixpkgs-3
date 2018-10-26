@@ -1,79 +1,112 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] pythonPackages.qserve: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:59 +0000
-Message-ID: <49192.patch.a93ec9c04c01@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] pythonPackages.qutip: refactor move to pyhton-modules
+Date: Fri, 26 Oct 2018 20:45:00 +0000
+Message-ID: <49192.patch.c2ee5ac56cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/a93ec9c04c01d0ff042a8104d368557c0fbb4c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/c2ee5ac56cfd6ed1f28a884b4a1134ee97a8fb2f
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qserve/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-------------
- 2 files changed, 25 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/qserve/default.nix
+ .../python-modules/qutip/default.nix          | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 31 +------------
+ 2 files changed, 45 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/development/python-modules/qutip/default.nix
 
-diff --git a/pkgs/development/python-modules/qserve/default.nix b/pkgs/development/python-modules/qserve/default.nix
+diff --git a/pkgs/development/python-modules/qutip/default.nix b/pkgs/development/python-modules/qutip/default.nix
 new file mode 100644
-index 000000000000..ad1a7fd2ca36
+index 000000000000..4a8460ddfdbe
 --- /dev/null
-+++ b/pkgs/development/python-modules/qserve/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/qutip/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, isPy3k
++, fetchurl
++, numpy
++, scipy
++, matplotlib
++, pyqt4
++, cython
++, pkgs
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "qserve";
-+  version = "0.2.8";
-+  disabled = isPy3k;
++  name = "qutip";
++  version = "2.2.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "0b04b2d4d11b464ff1efd42a9ea9f8136187d59f4076f57c9ba95361d41cd7ed";
++  src = fetchurl {
++    url = "https://qutip.googlecode.com/files/QuTiP-2.2.0.tar.gz";
++    sha256 = "a26a639d74b2754b3a1e329d91300e587e8c399d8a81d8f18a4a74c6d6f02ba3";
 +  };
 +
++  propagatedBuildInputs = [ numpy scipy matplotlib pyqt4 cython ];
++
++  buildInputs = [ pkgs.gcc pkgs.qt4 pkgs.blas nose ];
++
 +  meta = with stdenv.lib; {
-+    description = "Job queue server";
-+    homepage = "https://github.com/pediapress/qserve";
-+    license = licenses.bsd3;
++    description = "QuTiP - Quantum Toolbox in Python";
++    longDescription = ''
++      QuTiP is open-source software for simulating the dynamics of
++      open quantum systems. The QuTiP library depends on the
++      excellent Numpy and Scipy numerical packages. In addition,
++      graphical output is provided by Matplotlib. QuTiP aims to
++      provide user-friendly and efficient numerical simulations of a
++      wide variety of Hamiltonians, including those with arbitrary
++      time-dependence, commonly found in a wide range of physics
++      applications such as quantum optics, trapped ions,
++      superconducting circuits, and quantum nanomechanical
++      resonators.
++    '';
++    homepage = http://qutip.org/;
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 037b6264153f..11dbda161806 100644
+index 11dbda161806..154237e19fae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3540,23 +3540,7 @@ in {
+@@ -3550,36 +3550,7 @@ in {
  
-   qscintilla = callPackage ../development/python-modules/qscintilla { };
+   quantities = callPackage ../development/python-modules/quantities { };
  
--  qserve = buildPythonPackage rec {
--    name = "qserve-0.2.8";
--    disabled = isPy3k;
+-  qutip = buildPythonPackage rec {
+-    name = "qutip-2.2.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/q/qserve/${name}.zip";
--      sha256 = "0b04b2d4d11b464ff1efd42a9ea9f8136187d59f4076f57c9ba95361d41cd7ed";
+-      url = "https://qutip.googlecode.com/files/QuTiP-2.2.0.tar.gz";
+-      sha256 = "a26a639d74b2754b3a1e329d91300e587e8c399d8a81d8f18a4a74c6d6f02ba3";
 -    };
 -
--    buildInputs = with self; [ ];
+-    propagatedBuildInputs = with self; [ numpy scipy matplotlib pyqt4
+-      cython ];
+-
+-    buildInputs = [ pkgs.gcc pkgs.qt4 pkgs.blas self.nose ];
 -
 -    meta = {
--      description = "Job queue server";
--      homepage = "https://github.com/pediapress/qserve";
--      license = licenses.bsd3;
+-      description = "QuTiP - Quantum Toolbox in Python";
+-      longDescription = ''
+-        QuTiP is open-source software for simulating the dynamics of
+-        open quantum systems. The QuTiP library depends on the
+-        excellent Numpy and Scipy numerical packages. In addition,
+-        graphical output is provided by Matplotlib. QuTiP aims to
+-        provide user-friendly and efficient numerical simulations of a
+-        wide variety of Hamiltonians, including those with arbitrary
+-        time-dependence, commonly found in a wide range of physics
+-        applications such as quantum optics, trapped ions,
+-        superconducting circuits, and quantum nanomechanical
+-        resonators.
+-      '';
+-      homepage = http://qutip.org/;
 -    };
 -  };
-+  qserve = callPackage ../development/python-modules/qserve { };
++  qutip = callPackage ../development/python-modules/qutip { };
  
-   qtawesome = callPackage ../development/python-modules/qtawesome { };
+   rcssmin = callPackage ../development/python-modules/rcssmin { };
  
