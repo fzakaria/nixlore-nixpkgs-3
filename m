@@ -1,42 +1,40 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] lib/types: enhances separatedString's description
-Date: Fri, 26 Oct 2018 14:12:34 +0000
-Message-ID: <49154.patch.03bf8cd4870c@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] reattach-to-user-namespace: 2.6 -> 2.7
+Date: Fri, 26 Oct 2018 14:12:35 +0000
+Message-ID: <49154.patch.a326dad536ed@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/03bf8cd4870c281bddc959a799a320e66306e5cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/a326dad536edefdf1803b08d830ed0728c7b97f7
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous description "string" is misleading in the full options
-manual pages; they are actually concatenated strings, with a specific
-character.
+Adds macOS Mojave (10.14) support.
 
-The empty string version ("types.string") has been special-cased to
-provide a better message.
-
-(cherry picked from commit 0808c7cd31aaa329aba21430b8b26c3a233dd83f)
+(cherry picked from commit 42088e08b39cfc40b23fd7bb427fd3cf7521c2d8)
 ---
- lib/types.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../darwin/reattach-to-user-namespace/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/lib/types.nix b/lib/types.nix
-index 4d6ac51c8988..6d8e58dc0be8 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -192,7 +192,10 @@ rec {
-     # separator between the values).
-     separatedString = sep: mkOptionType rec {
-       name = "separatedString";
--      description = "string";
-+      description = if sep == ""
-+        then "Concatenated string" # for types.string.
-+        else "strings concatenated with ${builtins.toJSON sep}"
-+      ;
-       check = isString;
-       merge = loc: defs: concatStringsSep sep (getValues defs);
-       functor = (defaultFunctor name) // {
+diff --git a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+index b14008e11f10..631c59523e2a 100644
+--- a/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
++++ b/pkgs/os-specific/darwin/reattach-to-user-namespace/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "reattach-to-user-namespace-${version}";
+-  version = "2.6";
++  version = "2.7";
+ 
+   src = fetchurl {
+-    url = "https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard/archive/v2.6.tar.gz";
+-    sha256 = "1d8ynzkdlxyyky9f88f7z50g9lwdydkpb2n7gkw3jgl2ac569xc0";
++    url = "https://github.com/ChrisJohnsen/tmux-MacOSX-pasteboard/archive/v${version}.tar.gz";
++    sha256 = "00mjyj8yicrpnlm46rlbkvxgl5381l8xawh7rmjk10p3zrm56jbv";
+   };
+ 
+   buildFlags = "ARCHES=x86_64";
