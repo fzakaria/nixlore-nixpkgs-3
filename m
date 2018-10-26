@@ -1,25 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.29.1 -> 1.30.0
-Date: Fri, 26 Oct 2018 13:08:05 +0000
-Message-ID: <49145.c433401313@nixpkgs.nixlore.dev>
-In-Reply-To: <49145@nixpkgs.nixlore.dev>
-References: <49145@nixpkgs.nixlore.dev>
+Subject: Re: Update R packages
+Date: Fri, 26 Oct 2018 13:08:43 +0000
+Message-ID: <49105.c433401490@nixpkgs.nixlore.dev>
+In-Reply-To: <49105@nixpkgs.nixlore.dev>
+References: <49105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145#issuecomment-433401313
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49105#issuecomment-433401490
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49145&attempt_id=7c0ce058-dbaa-45f3-bb81-e070feecb3fe)
+There's something like 13,000 packages on CRAN so providing a full list of "important" upgrades is hard. Nix says that it provides all CRAN packages so I assumed there was a script somewhere ([here?](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/r-modules/generate-r-packages.R)) to update them.
 
-Attempted: rustc
-
-Partial log (click to expand)
+You can test all R packages by doing:
 ```
-these derivations will be built:
-  /nix/store/c6y5nyc90yyf6grcyp6basd2xz54afmy-rustc-1.30.0.drv
-waiting for locks or build slots...
-/nix/store/9mlgmipqar210mkaiqz3c5il0lxdyrl6-rustc-1.30.0
+R CMD check <package-name>.tar.gz
 ```
