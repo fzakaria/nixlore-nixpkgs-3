@@ -1,27 +1,28 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
-Date: Fri, 26 Oct 2018 00:09:10 +0000
-Message-ID: <49079.rc228373673@nixpkgs.nixlore.dev>
-In-Reply-To: <49079.rc228251672@nixpkgs.nixlore.dev>
-References: <49079@nixpkgs.nixlore.dev> <49079.rc228251672@nixpkgs.nixlore.dev>
+Subject: Please change name of FreeCAD-0.17 to FreeCAD-0.17.13541 and update unstable to 0.18_pre
+Date: Fri, 26 Oct 2018 00:15:31 +0000
+Message-ID: <49127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#discussion_r228373673
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49127
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmikmod/default.nix b/pkgs/development/libraries/libmikmod/default.nix
-> @@ -11,10 +11,10 @@ in stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [ texinfo ]
-> -    ++ optionals stdenv.isLinux [ alsaLib libpulseaudio ]
-> -    ++ optional stdenv.isDarwin CoreAudio;
-> +    ++ optional stdenv.isLinux alsaLib;
->    propagatedBuildInputs =
-> -    optional stdenv.isLinux libpulseaudio;
-> +    optional stdenv.isLinux libpulseaudio
-> +    ++ optional stdenv.isDarwin CoreAudio;
+## Issue description
+When using repology we can track when distros are using the most up-to-date version of our stable and devel [FreeCAD] releases. This is tracked and illustrated in https://repology.org/metapackage/freecad/badges 
+Example: 
+[![Packaging status](https://repology.org/badge/vertical-allrepos/freecad.svg)](https://repology.org/metapackage/freecad/versions)
 
-Since frameworks are impure we should avoid propagating them. It can be a bit verbose and annoying, but I prefer to be more explicit about where we depend on them.
+More specifically: 
+[![nixpkgs stable package](https://repology.org/badge/version-for-repo/nix_stable/freecad.svg)](https://repology.org/metapackage/freecad/versions)
+[![nixpkgs unstable package](https://repology.org/badge/version-for-repo/nix_unstable/freecad.svg)](https://repology.org/metapackage/freecad/versions)
+
+Relevant links:
+* [Upstream ticket](https://github.com/luzpaz/FreeCAD-dependencies/issues/6)
+* https://github.com/luzpaz/FreeCAD-dependencies
+* https://github.com/FreeCAD/FreeCAD/releases
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49127
