@@ -1,90 +1,92 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pythonPackages.pyqtgraph: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:25 +0000
-Message-ID: <49192.patch.e6405b10f8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.pyrsistent: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:26 +0000
+Message-ID: <49192.patch.cf53894cfac1@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/e6405b10f8c7127b25c1c9f4c136ce6728e5eac6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/cf53894cfac1600f5ca9571da5be88c7be715c46
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyqtgraph/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------
- 2 files changed, 32 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyqtgraph/default.nix
+ .../python-modules/pyrsistent/default.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +------------
+ 2 files changed, 33 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyrsistent/default.nix
 
-diff --git a/pkgs/development/python-modules/pyqtgraph/default.nix b/pkgs/development/python-modules/pyqtgraph/default.nix
+diff --git a/pkgs/development/python-modules/pyrsistent/default.nix b/pkgs/development/python-modules/pyrsistent/default.nix
 new file mode 100644
-index 000000000000..5eb24f830c7d
+index 000000000000..376b306cbb2b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqtgraph/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/pyrsistent/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, scipy
-+, numpy
-+, pyqt4
-+, pyopengl
++, six
++, pytest
++, hypothesis
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyqtgraph";
-+  version = "0.9.10";
++  pname = "pyrsistent";
++  version = "0.11.12";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "188pcxf3sxxjf0aipjn820lx2rf9f42zzp0sibmcl90955a3ipf1";
++    sha256 = "0jgyhkkq36wn36rymn4jiyqh2vdslmradq4a2mjkxfbk2cz6wpi5";
 +  };
 +
-+  propagatedBuildInputs = [ scipy numpy pyqt4 pyopengl ];
++  propagatedBuildInputs = [ six ];
++  buildInputs = [ pytest hypothesis ];
 +
-+  doCheck = false;  # "PyQtGraph requires either PyQt4 or PySide; neither package could be imported."
++  checkPhase = ''
++    py.test
++  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Scientific Graphics and GUI Library for Python";
-+    homepage = http://www.pyqtgraph.org/;
++    homepage = https://github.com/tobgu/pyrsistent/;
++    description = "Persistent/Functional/Immutable data structures";
 +    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ koral ];
++    maintainers = with maintainers; [ desiderius ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9175b6fe0c5c..681e816101dc 100644
+index 681e816101dc..6ee8e0eec95d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3372,27 +3372,7 @@ in {
+@@ -3378,28 +3378,7 @@ in {
  
-   pyptlib = callPackage ../development/python-modules/pyptlib { };
+   Pyro = callPackage ../development/python-modules/pyro { };
  
--  pyqtgraph = buildPythonPackage rec {
--    name = "pyqtgraph-${version}";
--    version = "0.9.10";
--
--    doCheck = false;  # "PyQtGraph requires either PyQt4 or PySide; neither package could be imported."
+-  pyrsistent = buildPythonPackage (rec {
+-    name = "pyrsistent-0.11.12";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyqtgraph/${name}.tar.gz";
--      sha256 = "188pcxf3sxxjf0aipjn820lx2rf9f42zzp0sibmcl90955a3ipf1";
+-      url = "mirror://pypi/p/pyrsistent/${name}.tar.gz";
+-      sha256 = "0jgyhkkq36wn36rymn4jiyqh2vdslmradq4a2mjkxfbk2cz6wpi5";
 -    };
 -
--    propagatedBuildInputs = with self; [ scipy numpy pyqt4 pyopengl ];
+-    propagatedBuildInputs = with self; [ six ];
+-    buildInputs = with self; [ pytest hypothesis ];
+-
+-    checkPhase = ''
+-      py.test
+-    '';
 -
 -    meta = {
--      description = "Scientific Graphics and GUI Library for Python";
--      homepage = http://www.pyqtgraph.org/;
+-      homepage = https://github.com/tobgu/pyrsistent/;
+-      description = "Persistent/Functional/Immutable data structures";
 -      license = licenses.mit;
--      platforms = platforms.unix;
--      maintainers = with maintainers; [ koral ];
+-      maintainers = with maintainers; [ desiderius ];
 -    };
--  };
-+  pyqtgraph = callPackage ../development/python-modules/pyqtgraph { };
+-  });
++  pyrsistent = callPackage ../development/python-modules/pyrsistent { };
  
-   PyStemmer = callPackage ../development/python-modules/pystemmer {};
- 
+   PyRSS2Gen = buildPythonPackage (rec {
+     pname = "PyRSS2Gen";
