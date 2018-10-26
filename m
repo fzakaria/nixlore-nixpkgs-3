@@ -1,52 +1,59 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc: extend breakpointHook documentation
-Date: Fri, 26 Oct 2018 10:09:05 +0000
-Message-ID: <49146.patch.7f80fb2db4a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc: apply `make format`
+Date: Fri, 26 Oct 2018 10:09:06 +0000
+Message-ID: <49146.patch.764d165f4348@nixpkgs.nixlore.dev>
 In-Reply-To: <49146@nixpkgs.nixlore.dev>
 References: <49146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49146/commits/7f80fb2db4a0a0d0fc6456fbb8c5d193e43f1348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49146/commits/764d165f43483b9f570a7b5bc267016120eafac8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv.xml | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ doc/languages-frameworks/coq.xml |  4 ++--
+ doc/stdenv.xml                   | 14 +++++++-------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
+diff --git a/doc/languages-frameworks/coq.xml b/doc/languages-frameworks/coq.xml
+index 640b04c7da9d..4314df5c9df2 100644
+--- a/doc/languages-frameworks/coq.xml
++++ b/doc/languages-frameworks/coq.xml
+@@ -12,8 +12,8 @@
+ 
+  <para>
+   Some extensions (plugins) might require OCaml and sometimes other OCaml
+-  packages. The <literal>coq.ocamlPackages</literal> attribute can be used
+-  to depend on the same package set Coq was built against.
++  packages. The <literal>coq.ocamlPackages</literal> attribute can be used to
++  depend on the same package set Coq was built against.
+  </para>
+ 
+  <para>
 diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 4f121e328cb7..7d86c0870b73 100644
+index 7d86c0870b73..b2f30bf08db1 100644
 --- a/doc/stdenv.xml
 +++ b/doc/stdenv.xml
-@@ -2451,16 +2451,19 @@ addEnvHooks "$hostOffset" myBashFunction
-      </term>
-      <listitem>
-       <para>
--       This hook will make a build pause instead of stopping
--       when a failure happen. It prevents nix to cleanup the build
--       environment immediatly and allows the user to attach
--       to a build environemnt using the <varname>cntr</varname> command.
--       On build error it will print the instruction that are neccessary for cntr.
--       Note that <varname>cntr</varname> is not installed by default and
--       needs to be installed seperatly. <varname>cntr</varname> also needs to be executed
--       on the machine that is doing the build, which might be not the case
--       when remote builders are enabled. <varname>cntr</varname> is only supported
--       on linux based platforms.
-+       This hook will make a build pause instead of stopping when a failure
-+       happen. It prevents nix to cleanup the build environment immediatly and
-+       allows the user to attach to a build environment using the
-+       <command>cntr</command> command. On build error it will print the
-+       instruction that are neccessary for <command>cntr</command>. Installing
-+       cntr and running the command will provide shell access to the build
-+       sandbox of failed build. At <filename>/var/lib/cntr</filename> the
-+       sandbox filesystem is mounted. All commands and files of the system are
-+       still accessible within the shell. To execute commands from the sandbox
-+       use the cntr exec subcommand. Note that <command>cntr</command> also
-+       needs to be executed on the machine that is doing the build, which might
-+       be not the case when remote builders are enabled.
-+       <command>cntr</command> is only supported on linux based platforms.
-       </para>
-      </listitem>
-     </varlistentry>
+@@ -2099,13 +2099,13 @@ someVar=$(stripHash $name)
+   </para>
+ 
+   <para>
+-   In order to alleviate this burden, the <firstterm>setup
+-   hook</firstterm> mechanism was written, where any package can include a
+-   shell script that [by convention rather than enforcement by Nix], any
+-   downstream reverse-dependency will source as part of its build process. That
+-   allows the downstream dependency to merely specify its dependencies, and
+-   lets those dependencies effectively initialize themselves. No boilerplate
+-   mirroring the list of dependencies is needed.
++   In order to alleviate this burden, the <firstterm>setup hook</firstterm>
++   mechanism was written, where any package can include a shell script that [by
++   convention rather than enforcement by Nix], any downstream
++   reverse-dependency will source as part of its build process. That allows the
++   downstream dependency to merely specify its dependencies, and lets those
++   dependencies effectively initialize themselves. No boilerplate mirroring the
++   list of dependencies is needed.
+   </para>
+ 
+   <para>
