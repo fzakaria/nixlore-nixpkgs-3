@@ -1,15 +1,15 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
-Date: Fri, 26 Oct 2018 10:37:58 +0000
-Message-ID: <48274.c433366068@nixpkgs.nixlore.dev>
-In-Reply-To: <48274@nixpkgs.nixlore.dev>
-References: <48274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] szip: fix url (previous ftp is now private)
+Date: Fri, 26 Oct 2018 21:47:27 +0000
+Message-ID: <48467.c433552320@nixpkgs.nixlore.dev>
+In-Reply-To: <48467@nixpkgs.nixlore.dev>
+References: <48467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#issuecomment-433366068
-X-GitHub-Login: ljli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48467#issuecomment-433552320
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit id you reference in my repo is not of this PR but of a previous WIP.
+Builds fine for me, I'll merge this, even though we can't be sure that there weren't any malicious changes.
