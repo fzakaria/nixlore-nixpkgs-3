@@ -1,90 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackages.pyblosxom: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:03 +0000
-Message-ID: <49192.patch.2aee2f51c748@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pythonPackages.pycapnp: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:04 +0000
+Message-ID: <49192.patch.383e676cc1dc@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/2aee2f51c74805939c884689a93879d3088c1cfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/383e676cc1dc18a79d34c9087386d526f1254afc
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyblosxom/default.nix      | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +------------
- 2 files changed, 32 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyblosxom/default.nix
+ .../python-modules/pycapnp/default.nix        | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +-------------
+ 2 files changed, 35 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycapnp/default.nix
 
-diff --git a/pkgs/development/python-modules/pyblosxom/default.nix b/pkgs/development/python-modules/pyblosxom/default.nix
+diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
 new file mode 100644
-index 000000000000..dfb3e94ba276
+index 000000000000..2ba0e653e774
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyblosxom/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/pycapnp/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, pygments
-+, markdown
++, fetchPypi
++, capnproto
++, cython
++, isPyPy
 +, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyblosxom";
-+  version = "1.5.3";
-+  disabled = isPy3k;
++  pname = "pycapnp";
++  version = "0.6.3";
++  disabled = isPyPy || isPy3k;
 +
-+  src = fetchurl {
-+    url = "https://github.com/pyblosxom/pyblosxom/archive/v${version}.tar.gz";
-+    sha256 = "0de9a7418f4e6d1c45acecf1e77f61c8f96f036ce034493ac67124626fd0d885";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "b3c5a1fcc93fd02fdc070aeccb89654b87f20bdc740f643cc6378925ed6d4c17";
 +  };
 +
-+  propagatedBuildInputs = [ pygments markdown ];
++  buildInputs = [ capnproto cython ];
 +
-+  # FAIL:test_generate_entry and test_time
-+  # both tests fail due to time issue that doesn't seem to matter in practice
-+  doCheck = false;
++  # import setuptools as soon as possible, to minimize monkeypatching mayhem.
++  postConfigure = ''
++    sed -i '3iimport setuptools' setup.py
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://pyblosxom.github.io";
-+    description = "File-based blogging engine";
-+    license = licenses.mit;
++    maintainers = with maintainers; [ cstrahan ];
++    license = licenses.bsd2;
++    homepage = "http://jparyani.github.io/pycapnp/index.html";
++    broken = true; # 2018-04-11
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddba6f77684c..4c15ecaf6829 100644
+index 4c15ecaf6829..57557c33986d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3259,27 +3259,7 @@ in {
+@@ -3261,30 +3261,7 @@ in {
  
-   pybcrypt = callPackage ../development/python-modules/pybcrypt { };
+   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
  
--  pyblosxom = buildPythonPackage rec {
--    name = "pyblosxom-${version}";
--    disabled = isPy3k;
--    version = "1.5.3";
--    # FAIL:test_generate_entry and test_time
--    # both tests fail due to time issue that doesn't seem to matter in practice
--    doCheck = false;
+-  pycapnp = buildPythonPackage rec {
+-    name = "pycapnp-0.5.1";
+-    disabled = isPyPy || isPy3k;
+-
 -    src = pkgs.fetchurl {
--      url = "https://github.com/pyblosxom/pyblosxom/archive/v${version}.tar.gz";
--      sha256 = "0de9a7418f4e6d1c45acecf1e77f61c8f96f036ce034493ac67124626fd0d885";
+-      url = "mirror://pypi/p/pycapnp/${name}.tar.gz";
+-      sha256 = "1kp97il34419gcrhn866n6a10lvh8qr13bnllnnh9473n4cq0cvk";
 -    };
 -
--    propagatedBuildInputs = with self; [ pygments markdown ];
+-    buildInputs = with pkgs; [ capnproto self.cython ];
+-
+-    # import setuptools as soon as possible, to minimize monkeypatching mayhem.
+-    postConfigure = ''
+-      sed -i '3iimport setuptools' setup.py
+-    '';
 -
 -    meta = {
--      homepage = "http://pyblosxom.github.io";
--      description = "File-based blogging engine";
--      license = licenses.mit;
+-      maintainers = with maintainers; [ cstrahan ];
+-      license = licenses.bsd2;
+-      platforms = platforms.all;
+-      homepage = "http://jparyani.github.io/pycapnp/index.html";
+-      broken = true; # 2018-04-11
 -    };
 -  };
--
-+  pyblosxom = callPackage ../development/python-modules/pyblosxom { };
++  pycapnp = callPackage ../development/python-modules/pycapnp { };
  
-   pycapnp = buildPythonPackage rec {
-     name = "pycapnp-0.5.1";
+   pycaption = callPackage ../development/python-modules/pycaption { };
+ 
