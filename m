@@ -1,99 +1,126 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] pythonPackages.pypdf2: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:41 +0000
-Message-ID: <49192.patch.f02c9fdf1a2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] pythonPackages.pyopengl: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:42 +0000
+Message-ID: <49192.patch.1e446d662101@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/f02c9fdf1a2cb5152d3b0d3d27a34b47890e5124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/1e446d662101f4f337b983b5acc32dab66b4370d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypdf2/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-------------
- 2 files changed, 36 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/pypdf2/default.nix
+ .../python-modules/pyopengl/default.nix       | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 39 +--------------
+ 2 files changed, 51 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyopengl/default.nix
 
-diff --git a/pkgs/development/python-modules/pypdf2/default.nix b/pkgs/development/python-modules/pypdf2/default.nix
+diff --git a/pkgs/development/python-modules/pyopengl/default.nix b/pkgs/development/python-modules/pyopengl/default.nix
 new file mode 100644
-index 000000000000..1c3b908396ec
+index 000000000000..11a51f354d9f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypdf2/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/pyopengl/default.nix
+@@ -0,0 +1,50 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, glibcLocales
-+, python
-+, isPy3k
++, pkgs
++, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "PyPDF2";
-+  version = "1.26.0";
++  pname = "pyopengl";
++  version = "3.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11a3aqljg4sawjijkvzhs3irpw0y67zivqpbjpm065ha5wpr13z2";
++    sha256 = "9b47c5c3a094fa518ca88aeed35ae75834d53e4285512c61879f67a48c94ddaf";
 +  };
 +
-+  LC_ALL = "en_US.UTF-8";
-+  buildInputs = [ glibcLocales ];
++  propagatedBuildInputs = [ pkgs.libGLU_combined pkgs.freeglut pillow ];
 +
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover -s Tests
++  patchPhase = let
++    ext = stdenv.hostPlatform.extensions.sharedLibrary; in ''
++    substituteInPlace OpenGL/platform/glx.py \
++      --replace "'GL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
++      --replace "'GLU'" "'${pkgs.libGLU}/lib/libGLU${ext}'" \
++      --replace "'glut'" "'${pkgs.freeglut}/lib/libglut${ext}'"
++    substituteInPlace OpenGL/platform/darwin.py \
++      --replace "'OpenGL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
++      --replace "'GLUT'" "'${pkgs.freeglut}/lib/libglut${ext}'"
 +  '';
 +
-+  # Tests broken on Python 3.x
-+  doCheck = !(isPy3k);
++  # Need to fix test runner
++  # Tests have many dependencies
++  # Extension types could not be found.
++  # Should run test suite from $out/${python.sitePackages}
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A Pure-Python library built as a PDF toolkit";
-+    homepage = "http://mstamy2.github.com/PyPDF2/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ desiderius vrthra ];
++    homepage = http://pyopengl.sourceforge.net/;
++    description = "PyOpenGL, the Python OpenGL bindings";
++    longDescription = ''
++      PyOpenGL is the cross platform Python binding to OpenGL and
++      related APIs.  The binding is created using the standard (in
++      Python 2.5) ctypes library, and is provided under an extremely
++      liberal BSD-style Open-Source license.
++    '';
++    license = "BSD-style";
++    platforms = platforms.mesaPlatforms;
 +  };
++
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c11f652febc9..c2089e85233e 100644
+index c2089e85233e..b14597792e64 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3451,32 +3451,7 @@ in {
+@@ -3453,44 +3453,7 @@ in {
  
-   pyPdf = callPackage ../development/python-modules/pypdf { };
+   pypdf2 = callPackage ../development/python-modules/pypdf2 { };
  
--  pypdf2 = buildPythonPackage rec {
--    name = "PyPDF2-${version}";
--    version = "1.26.0";
+-  pyopengl = buildPythonPackage rec {
+-    name = "pyopengl-${version}";
+-    version = "3.1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/P/PyPDF2/${name}.tar.gz";
--      sha256 = "11a3aqljg4sawjijkvzhs3irpw0y67zivqpbjpm065ha5wpr13z2";
+-      url = "mirror://pypi/P/PyOpenGL/PyOpenGL-${version}.tar.gz";
+-      sha256 = "9b47c5c3a094fa518ca88aeed35ae75834d53e4285512c61879f67a48c94ddaf";
 -    };
--
--    LC_ALL = "en_US.UTF-8";
--    buildInputs = [ pkgs.glibcLocales ];
--
--    checkPhase = ''
--      ${python.interpreter} -m unittest discover -s Tests
+-    propagatedBuildInputs = [ pkgs.libGLU_combined pkgs.freeglut self.pillow ];
+-    patchPhase = let
+-      ext = stdenv.hostPlatform.extensions.sharedLibrary; in ''
+-      substituteInPlace OpenGL/platform/glx.py \
+-        --replace "'GL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
+-        --replace "'GLU'" "'${pkgs.libGLU}/lib/libGLU${ext}'" \
+-        --replace "'glut'" "'${pkgs.freeglut}/lib/libglut${ext}'"
+-      substituteInPlace OpenGL/platform/darwin.py \
+-        --replace "'OpenGL'" "'${pkgs.libGL}/lib/libGL${ext}'" \
+-        --replace "'GLUT'" "'${pkgs.freeglut}/lib/libglut${ext}'"
 -    '';
--
--    # Tests broken on Python 3.x
--    doCheck = !(isPy3k);
--
 -    meta = {
--      description = "A Pure-Python library built as a PDF toolkit";
--      homepage = "http://mstamy2.github.com/PyPDF2/";
--      license = licenses.bsd3;
--      maintainers = with maintainers; [ desiderius vrthra ];
+-      homepage = http://pyopengl.sourceforge.net/;
+-      description = "PyOpenGL, the Python OpenGL bindings";
+-      longDescription = ''
+-        PyOpenGL is the cross platform Python binding to OpenGL and
+-        related APIs.  The binding is created using the standard (in
+-        Python 2.5) ctypes library, and is provided under an extremely
+-        liberal BSD-style Open-Source license.
+-      '';
+-      license = "BSD-style";
+-      platforms = platforms.mesaPlatforms;
 -    };
+-
+-    # Need to fix test runner
+-    # Tests have many dependencies
+-    # Extension types could not be found.
+-    # Should run test suite from $out/${python.sitePackages}
+-    doCheck = false;
 -  };
-+  pypdf2 = callPackage ../development/python-modules/pypdf2 { };
++  pyopengl = callPackage ../development/python-modules/pyopengl { };
  
-   pyopengl = buildPythonPackage rec {
-     name = "pyopengl-${version}";
+   pyopenssl = callPackage ../development/python-modules/pyopenssl { };
+ 
