@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "wassafr" <wassafr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive-new: mktextfm: mf command not found
-Date: Wed, 10 Oct 2018 05:06:18 +0000
-Message-ID: <17717.c428439301@nixpkgs.nixlore.dev>
-In-Reply-To: <17717@nixpkgs.nixlore.dev>
-References: <17717@nixpkgs.nixlore.dev>
+Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
+Date: Fri, 26 Oct 2018 11:47:38 +0000
+Message-ID: <18012.c433381533@nixpkgs.nixlore.dev>
+In-Reply-To: <18012@nixpkgs.nixlore.dev>
+References: <18012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17717#issuecomment-428439301
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-433381533
+X-GitHub-Login: wassafr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@deepfire progress?
+@EstalillaJ Saved my day
