@@ -1,38 +1,54 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] python.pkgs.construct: 2.8.16 -> 2.9.45
-Date: Fri, 26 Oct 2018 14:11:29 +0000
-Message-ID: <49155@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] thunderbird: Remove buildconfig
+Date: Fri, 26 Oct 2018 14:11:30 +0000
+Message-ID: <49154.patch.e11239eb6d20@nixpkgs.nixlore.dev>
+In-Reply-To: <49154@nixpkgs.nixlore.dev>
+References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/e11239eb6d20dc37f13033e9c9ac17c4deb2421f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d117e3ccd8f8e3944d3e2777c06626e5c834a0e1)
+This reduces the closure size from 1689 MiB to 425 MiB.
 
-###### Motivation for this change
-
-This should have been cherry-picked into 18.09 imho.
-
-Construct 2.9 was released in January 2018 and brings a couple of neat improvements.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 2be42950c3b726f3cbf8c0198c66190aed094121)
 ---
+ .../networking/mailreaders/thunderbird/default.nix       | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49155
-base-commit: c2ad4bfbc0dd5bbd8c2aa9bfbccdede864272acc
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index e0bedeb2f045..419cc2fd2d84 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -47,14 +47,17 @@ in stdenv.mkDerivation rec {
+   # from firefox + m4 + wrapperTool
+   nativeBuildInputs = [ m4 autoconf213 which gnused pkgconfig perl python wrapperTool cargo rustc ];
+ 
+-  # https://bugzilla.mozilla.org/show_bug.cgi?format=default&id=1479540
+-  # https://hg.mozilla.org/releases/mozilla-release/rev/bc651d3d910c
+   patches = [
++    # https://bugzilla.mozilla.org/show_bug.cgi?format=default&id=1479540
++    # https://hg.mozilla.org/releases/mozilla-release/rev/bc651d3d910c
+     (fetchpatch {
+       name = "bc651d3d910c.patch";
+       url = "https://hg.mozilla.org/releases/mozilla-release/raw-rev/bc651d3d910c";
+       sha256 = "0iybkadsgsf6a3pq3jh8z1p110vmpkih8i35jfj8micdkhxzi89g";
+     })
++
++    # Remove buildconfig.html to prevent a dependency on clang etc.
++    ../../browsers/firefox/no-buildconfig.patch
+   ];
+ 
+   configureFlags =
+@@ -191,6 +194,8 @@ in stdenv.mkDerivation rec {
+       "$out/bin/thunderbird" --version
+     '';
+ 
++  disallowedRequisites = [ stdenv.cc ];
++
+   meta = with stdenv.lib; {
+     description = "A full-featured e-mail client";
+     homepage = http://www.mozilla.org/thunderbird/;
