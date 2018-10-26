@@ -1,28 +1,28 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] pythonPackages.posix_ipc: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:50 +0000
-Message-ID: <49192.patch.bc6c0ac91052@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] pythonPackages.pox: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:51 +0000
+Message-ID: <49192.patch.4ca8977dd286@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/bc6c0ac910524cbbc9b7b340649e380c08f3c06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/4ca8977dd2868a06c4077bfd7589948b40c067c7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/posix_ipc/default.nix      | 21 +++++++++++++++++++
+ .../python-modules/pox/default.nix            | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 16 +-------------
  2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/posix_ipc/default.nix
+ create mode 100644 pkgs/development/python-modules/pox/default.nix
 
-diff --git a/pkgs/development/python-modules/posix_ipc/default.nix b/pkgs/development/python-modules/posix_ipc/default.nix
+diff --git a/pkgs/development/python-modules/pox/default.nix b/pkgs/development/python-modules/pox/default.nix
 new file mode 100644
-index 000000000000..0114c9b66eb5
+index 000000000000..29a24343f256
 --- /dev/null
-+++ b/pkgs/development/python-modules/posix_ipc/default.nix
++++ b/pkgs/development/python-modules/pox/default.nix
 @@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
@@ -30,45 +30,45 @@ index 000000000000..0114c9b66eb5
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "posix_ipc";
-+  version = "1.0.0";
++  pname = "pox";
++  version = "0.2.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1jzg66708pi5n9w07fbz6rlxx30cjds9hp2yawjjfryafh1hg4ww";
++    sha256 = "22e97ac6d2918c754e65a9581dbe02e9d00ae4a54ca48d05118f87c1ea92aa19";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "POSIX IPC primitives (semaphores, shared memory and message queues)";
++    description = "Utilities for filesystem exploration and automated builds";
 +    license = licenses.bsd3;
-+    homepage = http://semanchuk.com/philip/posix_ipc/;
++    homepage = http://www.cacr.caltech.edu/~mmckerns/pox.htm;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1acda709c231..899046aa86fe 100644
+index 899046aa86fe..f2f316694137 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3179,21 +3179,7 @@ in {
+@@ -3185,21 +3185,7 @@ in {
  
-   polib = callPackage ../development/python-modules/polib {};
+   powerline = callPackage ../development/python-modules/powerline { };
  
--  posix_ipc = buildPythonPackage rec {
--    name = "posix_ipc-${version}";
--    version = "1.0.0";
+-  pox = buildPythonPackage rec {
+-    name = "pox-${version}";
+-    version = "0.2.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/posix_ipc/${name}.tar.gz";
--      sha256 = "1jzg66708pi5n9w07fbz6rlxx30cjds9hp2yawjjfryafh1hg4ww";
+-      url = "mirror://pypi/p/pox/${name}.tgz";
+-      sha256 = "22e97ac6d2918c754e65a9581dbe02e9d00ae4a54ca48d05118f87c1ea92aa19";
 -    };
 -
 -    meta = {
--      description = "POSIX IPC primitives (semaphores, shared memory and message queues)";
+-      description = "Utilities for filesystem exploration and automated builds";
 -      license = licenses.bsd3;
--      homepage = http://semanchuk.com/philip/posix_ipc/;
+-      homepage = http://www.cacr.caltech.edu/~mmckerns/pox.htm;
 -    };
 -  };
-+  posix_ipc = callPackage ../development/python-modules/posix_ipc { };
++  pox = callPackage ../development/python-modules/pox { };
  
-   portend = callPackage ../development/python-modules/portend { };
- 
+   ppft = buildPythonPackage rec {
+     name = "ppft-${version}";
