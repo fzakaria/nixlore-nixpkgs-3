@@ -1,96 +1,115 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.pycapnp: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:04 +0000
-Message-ID: <49192.patch.383e676cc1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.pycdio: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:05 +0000
+Message-ID: <49192.patch.edfec0eb2933@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/383e676cc1dc18a79d34c9087386d526f1254afc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/edfec0eb293398b0a1421366a9852e024527e242
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycapnp/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +-------------
- 2 files changed, 35 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/pycapnp/default.nix
+ .../python-modules/pycdio/default.nix         | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 34 +-------------
+ 2 files changed, 45 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pycdio/default.nix
 
-diff --git a/pkgs/development/python-modules/pycapnp/default.nix b/pkgs/development/python-modules/pycapnp/default.nix
+diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
 new file mode 100644
-index 000000000000..2ba0e653e774
+index 000000000000..4c7dc52e79b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycapnp/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/pycdio/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, capnproto
-+, cython
-+, isPyPy
-+, isPy3k
++, setuptools
++, nose
++, pkgs
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycapnp";
-+  version = "0.6.3";
-+  disabled = isPyPy || isPy3k;
++  pname = "pycdio";
++  version = "2.0.0";
++  disabled = !isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b3c5a1fcc93fd02fdc070aeccb89654b87f20bdc740f643cc6378925ed6d4c17";
++    sha256 = "1a1h0lmfl56a2a9xqhacnjclv81nv3906vdylalybxrk4bhrm3hj";
 +  };
 +
-+  buildInputs = [ capnproto cython ];
++  prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
 +
-+  # import setuptools as soon as possible, to minimize monkeypatching mayhem.
-+  postConfigure = ''
-+    sed -i '3iimport setuptools' setup.py
++  preConfigure = ''
++    patchShebangs .
++  '';
++
++  nativeBuildInputs = [ pkgs.pkgconfig ];
++  buildInputs = [ setuptools nose pkgs.swig pkgs.libcdio ]
++    ++ stdenv.lib.optional stdenv.isDarwin pkgs.libiconv;
++
++  # Run tests using nosetests but first need to install the binaries
++  # to the root source directory where they can be found.
++  checkPhase = ''
++    ./setup.py install_lib -d .
++    nosetests
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    maintainers = with maintainers; [ cstrahan ];
-+    license = licenses.bsd2;
-+    homepage = "http://jparyani.github.io/pycapnp/index.html";
-+    broken = true; # 2018-04-11
++    homepage = http://www.gnu.org/software/libcdio/;
++    description = "Wrapper around libcdio (CD Input and Control library)";
++    maintainers = with maintainers; [ rycee ];
++    license = licenses.gpl3Plus;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4c15ecaf6829..57557c33986d 100644
+index 57557c33986d..7ddadd82de9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3261,30 +3261,7 @@ in {
+@@ -3265,39 +3265,7 @@ in {
  
-   pyblosxom = callPackage ../development/python-modules/pyblosxom { };
+   pycaption = callPackage ../development/python-modules/pycaption { };
  
--  pycapnp = buildPythonPackage rec {
--    name = "pycapnp-0.5.1";
--    disabled = isPyPy || isPy3k;
+-  pycdio = buildPythonPackage rec {
+-    name = "pycdio-2.0.0";
+-    disabled = !isPy27;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pycapnp/${name}.tar.gz";
--      sha256 = "1kp97il34419gcrhn866n6a10lvh8qr13bnllnnh9473n4cq0cvk";
+-      url = "mirror://pypi/p/pycdio/${name}.tar.gz";
+-      sha256 = "1a1h0lmfl56a2a9xqhacnjclv81nv3906vdylalybxrk4bhrm3hj";
 -    };
 -
--    buildInputs = with pkgs; [ capnproto self.cython ];
+-    prePatch = "sed -i -e '/DRIVER_BSDI/d' pycdio.py";
 -
--    # import setuptools as soon as possible, to minimize monkeypatching mayhem.
--    postConfigure = ''
--      sed -i '3iimport setuptools' setup.py
+-    preConfigure = ''
+-      patchShebangs .
+-    '';
+-
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = [ self.setuptools self.nose pkgs.swig pkgs.libcdio ]
+-      ++ stdenv.lib.optional stdenv.isDarwin pkgs.libiconv;
+-
+-    # Run tests using nosetests but first need to install the binaries
+-    # to the root source directory where they can be found.
+-    checkPhase = ''
+-      ./setup.py install_lib -d .
+-      nosetests
 -    '';
 -
 -    meta = {
--      maintainers = with maintainers; [ cstrahan ];
--      license = licenses.bsd2;
--      platforms = platforms.all;
--      homepage = "http://jparyani.github.io/pycapnp/index.html";
--      broken = true; # 2018-04-11
+-      homepage = http://www.gnu.org/software/libcdio/;
+-      description = "Wrapper around libcdio (CD Input and Control library)";
+-      maintainers = with maintainers; [ rycee ];
+-      license = licenses.gpl3Plus;
 -    };
 -  };
-+  pycapnp = callPackage ../development/python-modules/pycapnp { };
++  pycdio = callPackage ../development/python-modules/pycdio { };
  
-   pycaption = callPackage ../development/python-modules/pycaption { };
+   pycosat = callPackage ../development/python-modules/pycosat { };
  
