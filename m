@@ -1,87 +1,97 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] pythonPackages.python3pika: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:48 +0000
-Message-ID: <49192.patch.4587a5dfb24b@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] pythonPackages.python-jenkins: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:49 +0000
+Message-ID: <49192.patch.e3001c741f99@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/4587a5dfb24b084bae97fc07e32cf8d811178a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/e3001c741f99c4857bd42031d27234f1a8279270
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python3pika/default.nix    | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +---------
- 2 files changed, 34 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/python3pika/default.nix
+ .../python-modules/python-jenkins/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +----------
+ 2 files changed, 39 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-jenkins/default.nix
 
-diff --git a/pkgs/development/python-modules/python3pika/default.nix b/pkgs/development/python-modules/python3pika/default.nix
+diff --git a/pkgs/development/python-modules/python-jenkins/default.nix b/pkgs/development/python-modules/python-jenkins/default.nix
 new file mode 100644
-index 000000000000..4f75acff02ec
+index 000000000000..8509caa27944
 --- /dev/null
-+++ b/pkgs/development/python-modules/python3pika/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/python-jenkins/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
-+, nose
++, python
 +, mock
++, pbr
 +, pyyaml
-+, unittest2
++, six
++, multi_key_dict
++, testtools
++, testscenarios
++, testrepository
++, kerberos
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python3-pika";
-+  version = "0.9.14";
-+  disabled = !isPy3k;
++  pname = "python-jenkins";
++  version = "0.4.14";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1c3hifwvn04kvlja88iawf0awyz726jynwnpcb6gn7376b4nfch7";
++    sha256 = "1n8ikvd9jf4dlki7nqlwjlsn8wpsx4x7wg4h3d6bkvyvhwwf8yqf";
 +  };
 +
-+  # Unit tests adds dependencies on pyev, tornado and twisted (and twisted is disabled for Python 3)
-+  doCheck = false;
++  patchPhase = ''
++    sed -i 's@python@${python.interpreter}@' .testr.conf
++  '';
 +
-+  buildInputs = [ nose mock pyyaml ];
-+  propagatedBuildInputs = [ unittest2 ];
++  buildInputs = [ mock ];
++  propagatedBuildInputs = [ pbr pyyaml six multi_key_dict testtools testscenarios testrepository kerberos ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pika.readthedocs.org/;
-+    description = "Pika Python AMQP Client Library";
-+    license = licenses.gpl2;
++    description = "Python bindings for the remote Jenkins API";
++    homepage = https://pypi.python.org/pypi/python-jenkins;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e102b5eb6b50..5b917bdf2471 100644
+index 5b917bdf2471..1acda709c231 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3160,22 +3160,7 @@ in {
+@@ -3162,27 +3162,7 @@ in {
  
-   pysoundfile = callPackage ../development/python-modules/pysoundfile { };
+   python3pika = callPackage ../development/python-modules/python3pika { };
  
--  python3pika = buildPythonPackage {
--    name = "python3-pika-0.9.14";
--    disabled = !isPy3k;
--
--    # Unit tests adds dependencies on pyev, tornado and twisted (and twisted is disabled for Python 3)
--    doCheck = false;
--
+-  python-jenkins = buildPythonPackage rec {
+-    name = "python-jenkins-${version}";
+-    version = "0.4.14";
 -    src = pkgs.fetchurl {
--      url = mirror://pypi/p/python3-pika/python3-pika-0.9.14.tar.gz;
--      sha256 = "1c3hifwvn04kvlja88iawf0awyz726jynwnpcb6gn7376b4nfch7";
+-      url = "mirror://pypi/p/python-jenkins/${name}.tar.gz";
+-      sha256 = "1n8ikvd9jf4dlki7nqlwjlsn8wpsx4x7wg4h3d6bkvyvhwwf8yqf";
 -    };
--    buildInputs = with self; [ nose mock pyyaml ];
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
+-    '';
 -
--    propagatedBuildInputs = with self; [ unittest2 ];
+-    buildInputs = with self; [ mock ];
+-    propagatedBuildInputs = with self; [ pbr pyyaml six multi_key_dict testtools
+-     testscenarios testrepository kerberos ];
+-
+-    meta = {
+-      description = "Python bindings for the remote Jenkins API";
+-      homepage = https://pypi.python.org/pypi/python-jenkins;
+-      license = licenses.bsd3;
+-    };
 -  };
--
-+  python3pika = callPackage ../development/python-modules/python3pika { };
++  python-jenkins = callPackage ../development/python-modules/python-jenkins { };
  
-   python-jenkins = buildPythonPackage rec {
-     name = "python-jenkins-${version}";
+   pystringtemplate = callPackage ../development/python-modules/stringtemplate { };
+ 
