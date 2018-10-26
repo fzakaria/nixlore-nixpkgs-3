@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Recursive nix?
-Date: Thu, 25 Oct 2018 07:37:16 +0000
-Message-ID: <34284.c432946498@nixpkgs.nixlore.dev>
+Date: Fri, 26 Oct 2018 15:46:11 +0000
+Message-ID: <34284.c433453129@nixpkgs.nixlore.dev>
 In-Reply-To: <34284@nixpkgs.nixlore.dev>
 References: <34284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34284#issuecomment-432946498
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34284#issuecomment-433453129
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah seems `nix-instantiate`s are masking issues https://github.com/fractalide/racket2nix/issues/226#issuecomment-432888117
+For an example of the environment variables you need to run Nix inside a Nix build: https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/make-tarball.nix
