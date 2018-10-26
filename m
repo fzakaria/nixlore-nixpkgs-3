@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseeffects: 4.3.7 -> 4.3.9
-Date: Fri, 26 Oct 2018 20:20:47 +0000
-Message-ID: <49179.c433531832@nixpkgs.nixlore.dev>
-In-Reply-To: <49179@nixpkgs.nixlore.dev>
-References: <49179@nixpkgs.nixlore.dev>
+Subject: Re: Use nvidia_x11 from different channel on 1809
+Date: Fri, 26 Oct 2018 20:20:59 +0000
+Message-ID: <49139.c433531890@nixpkgs.nixlore.dev>
+In-Reply-To: <49139@nixpkgs.nixlore.dev>
+References: <49139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49179#issuecomment-433531832
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49139#issuecomment-433531890
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49179&attempt_id=51197614-b1a3-494f-bb07-44ce3e839fa6)
-
-Attempted: pulseeffects
-
-Partial log (click to expand)
-```
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.30.0-src/src/libproc_macro)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.30.0-src/src/libsyntax_ext)
-   Compiling rustc_metadata_utils v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_metadata_utils)
-building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s45nfy009nwq82bh7k6440z6q1ga7d82-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/p0xv7zlsf8qf5k08c0fp65bpfdp7v4s7-gst-plugins-bad-1.14.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vqhk2zgl0hiy6s1k22mnb54xjlzbxf55-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/m1jismzngfik2j1ln575dr6d2s6lhxbv-pulseeffects-4.3.9.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/m1jismzngfik2j1ln575dr6d2s6lhxbv-pulseeffects-4.3.9.drv' failed
-```
+From what I know, nvidia drivers are enabled only through string values (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/hardware/video/nvidia.nix#L14). Since it is indexed from `config.boot.kernelPackages`, you can try setting `boot.kernelPackages` to one from unstable, though that would probably upgrade your kernel as well. If you don't prefer to upgrade your kernel, the other way would be override the module yourself, adding `<nixpkgs/nixos/modules/hardware/video/nvidia.nix>` to `disabledModules` and importing the changed `nvidia.nix` through `imports`. Here, you probably would want add an option to override the package used for the driver.
