@@ -1,12 +1,12 @@
 From: "alesya-h" <alesya-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Package modem-manager-gui
-Date: Fri, 26 Oct 2018 04:26:57 +0000
-Message-ID: <48959.rc228402332@nixpkgs.nixlore.dev>
+Date: Fri, 26 Oct 2018 05:23:42 +0000
+Message-ID: <48959.rc228408405@nixpkgs.nixlore.dev>
 In-Reply-To: <48959.rc228401622@nixpkgs.nixlore.dev>
 References: <48959@nixpkgs.nixlore.dev> <48959.rc228401622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228402332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228408405
 X-GitHub-Login: alesya-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.4.17";
 > +  rev = "v${version}";
 
-a copy-paste error
+fixed
