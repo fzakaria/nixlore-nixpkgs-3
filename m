@@ -1,65 +1,99 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rustc: fix moved tests and darwin build
-Date: Fri, 26 Oct 2018 09:38:30 +0000
-Message-ID: <49145.patch.0d64e81ce616@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] cargo: fix darwin build
+Date: Fri, 26 Oct 2018 09:38:31 +0000
+Message-ID: <49145.patch.1b47b95638cb@nixpkgs.nixlore.dev>
 In-Reply-To: <49145@nixpkgs.nixlore.dev>
 References: <49145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145/commits/0d64e81ce6166eb5920e01563b78b9cb6e2c2043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145/commits/1b47b95638cb8a10248baeaad3d5e91a3a39fdd3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It depends the Security framework now.
 ---
- pkgs/development/compilers/rust/rustc.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/rust/cargo.nix   |  9 +++------
+ pkgs/development/compilers/rust/default.nix |  4 ++--
+ pkgs/top-level/all-packages.nix             | 11 ++++++-----
+ 3 files changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index a054ed0eb557..decf14a32948 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -92,15 +92,15 @@ stdenv.mkDerivation {
-     #[ -f src/liballoc/heap.rs ] && sed -i 's,je_,,g' src/liballoc/heap.rs # Remove for 1.4.0+
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index 25a71965e0b4..02ea7ebbbfbf 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -1,13 +1,10 @@
+ { stdenv, file, curl, pkgconfig, python, openssl, cmake, zlib
+-, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2, darwin
++, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2
++, CoreFoundation, Security
+ , version
+ , patches ? []
+ , src }:
  
-     # Disable fragile tests.
--    rm -vr src/test/run-make/linker-output-non-utf8 || true
--    rm -vr src/test/run-make/issue-26092 || true
-+    rm -vr src/test/run-make-fulldeps/linker-output-non-utf8 || true
-+    rm -vr src/test/run-make-fulldeps/issue-26092 || true
+-let
+-  inherit (darwin.apple_sdk.frameworks) CoreFoundation;
+-in
+-
+ rustPlatform.buildRustPackage rec {
+   name = "cargo-${version}";
+   inherit version src patches;
+@@ -24,7 +21,7 @@ rustPlatform.buildRustPackage rec {
  
-     # Remove test targeted at LLVM 3.9 - https://github.com/rust-lang/rust/issues/36835
--    rm -vr src/test/run-pass/issue-36023.rs || true
-+    rm -vr src/test/ui/run-pass/issue-36023.rs || true
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ cacert file curl python openssl cmake zlib makeWrapper libgit2 ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv ];
++    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation Security libiconv ];
  
-     # Disable test getting stuck on hydra - possible fix:
-     # https://reviews.llvm.org/rL281650
--    rm -vr src/test/run-pass/issue-36474.rs || true
-+    rm -vr src/test/ui/run-pass/issue-36474.rs || true
+   LIBGIT2_SYS_USE_PKG_CONFIG=1;
  
-     # On Hydra: `TcpListener::bind(&addr)`: Address already in use (os error 98)'
-     sed '/^ *fn fast_rebind()/i#[ignore]' -i src/libstd/net/tcp.rs
-@@ -116,18 +116,18 @@ stdenv.mkDerivation {
-     # Disable all lldb tests.
-     # error: Can't run LLDB test because LLDB's python path is not set
-     rm -vr src/test/debuginfo/*
--    rm -v src/test/run-pass/backtrace-debuginfo.rs
-+    rm -v src/test/run-pass/backtrace-debuginfo.rs || true
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index 7e95f3c6caee..a925127596d5 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm, fetchurl
++, CoreFoundation, Security
+ , targets ? []
+ , targetToolchains ? []
+ , targetPatches ? []
+@@ -44,8 +45,7 @@ in rec {
  
-     # error: No such file or directory
--    rm -v src/test/run-pass/issue-45731.rs
-+    rm -v src/test/ui/run-pass/issues/issue-45731.rs || true
+   cargo = callPackage ./cargo.nix rec {
+     version = cargoVersion;
+-    inherit src;
+-    inherit stdenv;
++    inherit src stdenv CoreFoundation Security;
+     inherit rustc; # the rustc that will be wrapped by cargo
+     inherit rustPlatform; # used to build cargo
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57f65c28deb2..cdb487c80ff8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7327,10 +7327,11 @@ with pkgs;
+   };
  
-     # Disable tests that fail when sandboxing is enabled.
-     substituteInPlace src/libstd/sys/unix/ext/net.rs \
-         --replace '#[test]' '#[test] #[ignore]'
-     substituteInPlace src/test/run-pass/env-home-dir.rs \
-         --replace 'home_dir().is_some()' true
--    rm -v src/test/run-pass/fds-are-cloexec.rs  # FIXME: pipes?
--    rm -v src/test/run-pass/sync-send-in-std.rs  # FIXME: ???
-+    rm -v src/test/run-pass/fds-are-cloexec.rs || true  # FIXME: pipes?
-+    rm -v src/test/ui/run-pass/threads-sendsync/sync-send-in-std.rs || true  # FIXME: ???
-   '';
+   # For beta and nightly releases use the nixpkgs-mozilla overlay
+-  rust = callPackage ../development/compilers/rust
+-    (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+-      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+-    });
++  rust = callPackage ../development/compilers/rust ({
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
++  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++    stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
++  });
+   inherit (rust) cargo rustc;
  
-   # rustc unfortunately need cmake for compiling llvm-rt but doesn't
+   buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };
+@@ -21152,7 +21153,7 @@ with pkgs;
+   liblapackWithAtlas = liblapack;
+ 
+   liblbfgs = callPackage ../development/libraries/science/math/liblbfgs { };
+-  
++
+   lrs = callPackage ../development/libraries/science/math/lrs { };
+ 
+   m4ri = callPackage ../development/libraries/science/math/m4ri { };
