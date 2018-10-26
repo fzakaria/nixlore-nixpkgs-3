@@ -1,29 +1,31 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dmrconfig: init at 2018-10-20
-Date: Fri, 26 Oct 2018 17:46:55 +0000
-Message-ID: <49052.rc228611943@nixpkgs.nixlore.dev>
-In-Reply-To: <49052.rc228548680@nixpkgs.nixlore.dev>
-References: <49052@nixpkgs.nixlore.dev> <49052.rc228548680@nixpkgs.nixlore.dev>
+Date: Fri, 26 Oct 2018 18:04:28 +0000
+Message-ID: <49052.c433494815@nixpkgs.nixlore.dev>
+In-Reply-To: <49052@nixpkgs.nixlore.dev>
+References: <49052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49052#discussion_r228611943
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49052#issuecomment-433494815
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dmrconfig/default.nix b/pkgs/applications/misc/dmrconfig/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [
-> +    libusb1 systemd
-> +  ];
-> +
-> +  preConfigure = ''
-> +    substituteInPlace Makefile                                                 \
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49052&attempt_id=39abc0d0-9acc-4f2f-924c-2f2849a2688a)
 
-I don't know, because it's pretty? :smile: 
+The following builds were skipped because they don't evaluate on x86_64-darwin: dmrconfig
 
-I'll change it.
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
