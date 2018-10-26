@@ -1,84 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] pythonPackages.piep: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:45 +0000
-Message-ID: <49192.patch.82bc4adb87a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pythonPackages.pika: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:46 +0000
+Message-ID: <49192.patch.9f1cf3cd3453@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/82bc4adb87a7bef632dfc3ae5a6b920754a43507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/9f1cf3cd3453395f1466d8251d41608e44bccecf
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/piep/default.nix           | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/piep/default.nix
+ .../python-modules/pika/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +----------
+ 2 files changed, 36 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pika/default.nix
 
-diff --git a/pkgs/development/python-modules/piep/default.nix b/pkgs/development/python-modules/piep/default.nix
+diff --git a/pkgs/development/python-modules/pika/default.nix b/pkgs/development/python-modules/pika/default.nix
 new file mode 100644
-index 000000000000..671f631a40c6
+index 000000000000..3cc1ba3b00fd
 --- /dev/null
-+++ b/pkgs/development/python-modules/piep/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/pika/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pygments
 +, isPy3k
++, nose
++, mock
++, pyyaml
++, unittest2
++, pyev
++, twisted
++, tornado
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.8.0";
-+  pname = "piep";
-+  disabled = isPy3k;
++  pname = "pika";
++  version = "0.10.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1wgkg1kc28jpya5k4zvbc9jmpa60b3d5c3gwxfbp15hw6smyqirj";
++    sha256 = "0nb4h08di432lv7dy2v9kpwgk0w92f24sqc2hw2s9vwr5b8v8xvj";
 +  };
 +
-+  propagatedBuildInputs = [ pygments ];
++  # Tests require twisted which is only availalble for python-2.x
++  doCheck = !isPy3k;
++
++  buildInputs = [ nose mock pyyaml unittest2 pyev ]
++    ++ stdenv.lib.optionals (!isPy3k) [ twisted tornado ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Bringing the power of python to stream editing";
-+    homepage = https://github.com/timbertson/piep;
-+    maintainers = with maintainers; [ timbertson ];
-+    license = licenses.gpl3;
++    description = "Pure-Python implementation of the AMQP 0-9-1 protocol";
++    homepage = https://pika.readthedocs.org;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e9b3f317267a..d2aa573a1e18 100644
+index d2aa573a1e18..1b3af77ec832 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3125,25 +3125,7 @@ in {
+@@ -3136,26 +3136,7 @@ in {
+     glibcLocales = pkgs.glibcLocales;
+   };
  
-   pickleshare = callPackage ../development/python-modules/pickleshare { };
- 
--  piep = buildPythonPackage rec {
--    version = "0.8.0";
--    name = "piep-${version}";
--    disabled = isPy3k;
+-  pika = buildPythonPackage rec {
+-    name = "pika-${version}";
+-    version = "0.10.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/piep/piep-${version}.tar.gz";
--      sha256 = "1wgkg1kc28jpya5k4zvbc9jmpa60b3d5c3gwxfbp15hw6smyqirj";
+-      url = "https://pypi.python.org/packages/source/p/pika/${name}.tar.gz";
+-      sha256 = "0nb4h08di432lv7dy2v9kpwgk0w92f24sqc2hw2s9vwr5b8v8xvj";
 -    };
 -
--    propagatedBuildInputs = with self; [pygments];
+-    # Tests require twisted which is only availalble for python-2.x
+-    doCheck = !isPy3k;
+-
+-    buildInputs = with self; [ nose mock pyyaml unittest2 pyev ] ++ optionals (!isPy3k) [ twisted tornado ];
 -
 -    meta = {
--      description = "Bringing the power of python to stream editing";
--      homepage = https://github.com/timbertson/piep;
--      maintainers = with maintainers; [ timbertson ];
--      license = licenses.gpl3;
+-      description = "Pure-Python implementation of the AMQP 0-9-1 protocol";
+-      homepage = https://pika.readthedocs.org;
+-      license = licenses.bsd3;
 -    };
 -  };
-+  piep = callPackage ../development/python-modules/piep { };
++  pika = callPackage ../development/python-modules/pika { };
  
-   piexif = callPackage ../development/python-modules/piexif { };
+   pika-pool = callPackage ../development/python-modules/pika-pool { };
  
