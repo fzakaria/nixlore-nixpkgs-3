@@ -1,59 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: apply `make format`
-Date: Fri, 26 Oct 2018 10:09:06 +0000
-Message-ID: <49146.patch.764d165f4348@nixpkgs.nixlore.dev>
-In-Reply-To: <49146@nixpkgs.nixlore.dev>
-References: <49146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: symlinkJoin all plugins
+Date: Fri, 26 Oct 2018 10:17:32 +0000
+Message-ID: <49141.c433361014@nixpkgs.nixlore.dev>
+In-Reply-To: <49141@nixpkgs.nixlore.dev>
+References: <49141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49146/commits/764d165f43483b9f570a7b5bc267016120eafac8
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49141#issuecomment-433361014
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/coq.xml |  4 ++--
- doc/stdenv.xml                   | 14 +++++++-------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49141&attempt_id=a57ce5db-786b-47d7-af25-ec258a4c335b)
 
-diff --git a/doc/languages-frameworks/coq.xml b/doc/languages-frameworks/coq.xml
-index 640b04c7da9d..4314df5c9df2 100644
---- a/doc/languages-frameworks/coq.xml
-+++ b/doc/languages-frameworks/coq.xml
-@@ -12,8 +12,8 @@
- 
-  <para>
-   Some extensions (plugins) might require OCaml and sometimes other OCaml
--  packages. The <literal>coq.ocamlPackages</literal> attribute can be used
--  to depend on the same package set Coq was built against.
-+  packages. The <literal>coq.ocamlPackages</literal> attribute can be used to
-+  depend on the same package set Coq was built against.
-  </para>
- 
-  <para>
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 7d86c0870b73..b2f30bf08db1 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2099,13 +2099,13 @@ someVar=$(stripHash $name)
-   </para>
- 
-   <para>
--   In order to alleviate this burden, the <firstterm>setup
--   hook</firstterm> mechanism was written, where any package can include a
--   shell script that [by convention rather than enforcement by Nix], any
--   downstream reverse-dependency will source as part of its build process. That
--   allows the downstream dependency to merely specify its dependencies, and
--   lets those dependencies effectively initialize themselves. No boilerplate
--   mirroring the list of dependencies is needed.
-+   In order to alleviate this burden, the <firstterm>setup hook</firstterm>
-+   mechanism was written, where any package can include a shell script that [by
-+   convention rather than enforcement by Nix], any downstream
-+   reverse-dependency will source as part of its build process. That allows the
-+   downstream dependency to merely specify its dependencies, and lets those
-+   dependencies effectively initialize themselves. No boilerplate mirroring the
-+   list of dependencies is needed.
-   </para>
- 
-   <para>
+Attempted: zathura
+
+Partial log (click to expand)
+```
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/q84q4fsg62k1psccdyvl5mvl30bcyj1g-zathura-djvu-0.2.8
+shrinking /nix/store/q84q4fsg62k1psccdyvl5mvl30bcyj1g-zathura-djvu-0.2.8/lib/zathura/libdjvu.so
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q84q4fsg62k1psccdyvl5mvl30bcyj1g-zathura-djvu-0.2.8/lib
+patching script interpreter paths in /nix/store/q84q4fsg62k1psccdyvl5mvl30bcyj1g-zathura-djvu-0.2.8
+checking for references to /build in /nix/store/q84q4fsg62k1psccdyvl5mvl30bcyj1g-zathura-djvu-0.2.8...
+building '/nix/store/dm2g71dq29n3grhbp9mk9jsxwyir7l5j-zathura-with-plugins-0.4.1.drv'...
+/nix/store/7c2ww9diw9rbxswj1p4z15f6qg7niblg-zathura-with-plugins-0.4.1
+```
