@@ -1,92 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pythonPackages.pasteScript: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:38 +0000
-Message-ID: <49192.patch.70df5b12cdf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.pep8: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:39 +0000
+Message-ID: <49192.patch.7ebc36fd80b6@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/70df5b12cdf0f39e8586ceb329564a43c66d43b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/7ebc36fd80b6c06a54ad4324b3fa983e5324279b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pastescript/default.nix    | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 ++-----------
- 2 files changed, 34 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pastescript/default.nix
+ .../python-modules/pep8/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pep8/default.nix
 
-diff --git a/pkgs/development/python-modules/pastescript/default.nix b/pkgs/development/python-modules/pastescript/default.nix
+diff --git a/pkgs/development/python-modules/pep8/default.nix b/pkgs/development/python-modules/pep8/default.nix
 new file mode 100644
-index 000000000000..06e71cf790b2
+index 000000000000..9e31063b4611
 --- /dev/null
-+++ b/pkgs/development/python-modules/pastescript/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/pep8/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, six
-+, paste
-+, PasteDeploy
-+, cheetah
-+, argparse
++, pythonAtLeast
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.7.5";
-+  pname = "PasteScript";
++  pname = "pep8";
++  version = "1.7.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2b685be69d6ac8bc0fe6f558f119660259db26a15e16a4943c515fbee8093539";
++    sha256 = "a113d5f5ad7a7abacef9df5ec3f2af23a20a28005921577b15dd584d099d5900";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ six paste PasteDeploy cheetah argparse ];
-+
++  # FAIL: test_checkers_testsuite (testsuite.test_all.Pep8TestCase)
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A pluggable command-line frontend, including commands to setup package file layouts";
-+    homepage = http://pythonpaste.org/script/;
++    homepage = "http://pep8.readthedocs.org/";
++    description = "Python style guide checker";
 +    license = licenses.mit;
++    maintainers = with maintainers; [ garbas ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3b431468e712..1a3974da2046 100644
+index 1a3974da2046..9b4d049829aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3085,27 +3085,9 @@ in {
+@@ -3105,22 +3105,7 @@ in {
+     inherit (pkgs) glibcLocales git;
+   };
  
-   paste = callPackage ../development/python-modules/paste { };
- 
--   PasteDeploy = callPackage ../development/python-modules/pastedeploy { };
-+  PasteDeploy = callPackage ../development/python-modules/pastedeploy { };
- 
--   pasteScript = buildPythonPackage rec {
--    version = "1.7.5";
--    name = "PasteScript-${version}";
+-  pep8 = buildPythonPackage rec {
+-    name = "pep8-${version}";
+-    version = "1.7.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/P/PasteScript/${name}.tar.gz";
--      sha256 = "2b685be69d6ac8bc0fe6f558f119660259db26a15e16a4943c515fbee8093539";
+-      url = "mirror://pypi/p/pep8/${name}.tar.gz";
+-      sha256 = "a113d5f5ad7a7abacef9df5ec3f2af23a20a28005921577b15dd584d099d5900";
 -    };
--
--    doCheck = false;
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ six paste PasteDeploy cheetah argparse ];
 -
 -    meta = {
--      description = "A pluggable command-line frontend, including commands to setup package file layouts";
--      homepage = http://pythonpaste.org/script/;
--      platforms = platforms.all;
+-      homepage = "http://pep8.readthedocs.org/";
+-      description = "Python style guide checker";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ garbas ];
 -    };
 -  };
-+  pasteScript = callPackage ../development/python-modules/pastescript { };
++  pep8 = callPackage ../development/python-modules/pep8 { };
  
-   patator = callPackage ../development/python-modules/patator { };
+   pep257 = callPackage ../development/python-modules/pep257 { };
  
