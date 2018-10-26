@@ -1,41 +1,23 @@
-From: =?utf-8?q?J=C3=A1n_Hrnko?= <jan.hrnko@satoshilabs.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/trezord: revised and updated udev rules
-Date: Fri, 26 Oct 2018 13:43:14 +0000
-Message-ID: <49152.patch.a88e0ef9aa79@nixpkgs.nixlore.dev>
-In-Reply-To: <49152@nixpkgs.nixlore.dev>
-References: <49152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: 2.14 -> 2.15
+Date: Fri, 26 Oct 2018 13:53:14 +0000
+Message-ID: <49134.r168833583@nixpkgs.nixlore.dev>
+In-Reply-To: <49134@nixpkgs.nixlore.dev>
+References: <49134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49152/commits/a88e0ef9aa79ec3910898b056e087e9452c1964d
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49134#pullrequestreview-168833583
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/trezord.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/hardware/trezord.nix b/nixos/modules/services/hardware/trezord.nix
-index dfefc1171e62..c06a0665d02f 100644
---- a/nixos/modules/services/hardware/trezord.nix
-+++ b/nixos/modules/services/hardware/trezord.nix
-@@ -27,13 +27,13 @@ in {
-       destination = "/etc/udev/rules.d/51-trezor.rules";
-       text = ''
-         # TREZOR v1 (One)
--        SUBSYSTEM=="usb", ATTR{idVendor}=="534c", ATTR{idProduct}=="0001", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
--        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001",  MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="534c", ATTR{idProduct}=="0001", MODE="0660", GROUP="trezord", TAG+="uaccess", SYMLINK+="trezor%n"
-+        KERNEL=="hidraw*", ATTRS{idVendor}=="534c", ATTRS{idProduct}=="0001", MODE="0660", GROUP="trezord", TAG+="uaccess"
- 
-         # TREZOR v2 (T)
--        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c0", MODE="0661", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
--        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl", SYMLINK+="trezor%n"
--        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0666", GROUP="dialout", TAG+="uaccess", TAG+="udev-acl"
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c0", MODE="0660", GROUP="trezord", TAG+="uaccess", SYMLINK+="trezor%n"
-+        SUBSYSTEM=="usb", ATTR{idVendor}=="1209", ATTR{idProduct}=="53c1", MODE="0660", GROUP="trezord", TAG+="uaccess", SYMLINK+="trezor%n"
-+        KERNEL=="hidraw*", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="53c1", MODE="0660", GROUP="trezord", TAG+="uaccess"
-       '';
-     });
- 
+Code runs fine. I do have an issue with one site, where urlwatch fails with
+```
+('Received response with content-encoding: gzip, but failed to decode it.', error('Error -3 while decompressing data: incorrect header check',))
+```
+but this has been the case for some time even with urlwatch 2.14, so it's not a blocker AFAIC.
+
+Reviewed-by: 4z3 <4z3@users.noreply.github.com>
