@@ -1,48 +1,63 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] debian vm tools: use snapshot.debian.org
-Date: Fri, 26 Oct 2018 14:11:16 +0000
-Message-ID: <49154.patch.d0b24be55da0@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nixos-container: Force container to talk to host nix-daemon
+Date: Fri, 26 Oct 2018 14:11:17 +0000
+Message-ID: <49154.patch.76c1cd35d055@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/d0b24be55da0949b73c5266e77089d5362a23e38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/76c1cd35d05506ae014fd0af90e3b9aeba614b13
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-snapshot.debian.org actually keeps track of all of the updates as they
-come in rather than doing arbitrary (?) snapshots.
+When logging into a container by using
+  nixos-container root-login
+all nix-related commands in the container would fail, as they
+tried to modify the nix db and nix store, which are mounted
+read-only in the container.  We want nixos-container to not
+try to modify the nix store at all, but instead delegate
+any build commands to the nix daemon of the host operating system.
 
-(cherry picked from commit 9cc18fa7f969e7671a34cf85e6296be9e9823f63)
+This already works for non-root users inside a nixos-container,
+as it doesn't 'own' the nix-store, and thus defaults
+to talking to the daemon socket at /nix/var/nix/daemon-socket/,
+which is bind-mounted to the host daemon-socket, causing all nix
+commands to be delegated to the host.
+
+However, when we are the root user inside the container, we have the
+same uid as the nix store owner, eventhough it's not actually
+the same root user (due to user namespaces). Nix gets confused,
+and is convinced it's running in single-user mode, and tries
+to modify the nix store directly instead.
+
+By setting `NIX_REMOTE=daemon` in `/etc/profile`, we force nix
+to operate in multi-user mode, so that it will talk to the host
+daemon instead, which will modify the nix store for the container.
+
+This fixes #40355
+
+(cherry picked from commit 3624bb536244ea99f9f9a6d18ff00bbe4a5204af)
 ---
- pkgs/build-support/vm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/virtualisation/container-config.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
-index 67c67c881776..7880d98e6b6a 100644
---- a/pkgs/build-support/vm/default.nix
-+++ b/pkgs/build-support/vm/default.nix
-@@ -990,8 +990,8 @@ rec {
-       name = "debian-9.4-stretch-i386";
-       fullName = "Debian 9.4 Stretch (i386)";
-       packagesList = fetchurl {
--        url = mirror://debian/dists/stretch/main/binary-i386/Packages.xz;
--        sha256 = "05z5ccg4ysbrgallhai53sh83i0364w7a3fdq84dpv1li059jf10";
-+        url = http://snapshot.debian.org/archive/debian/20180912T154744Z/dists/stretch/main/binary-i386/Packages.xz;
-+        sha256 = "0flvn8zn7vk04p10ndf3aq0mdr8k2ic01g51aq4lsllkv8lmwzyh";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
-@@ -1001,8 +1001,8 @@ rec {
-       name = "debian-9.4-stretch-amd64";
-       fullName = "Debian 9.4 Stretch (amd64)";
-       packagesList = fetchurl {
--        url = mirror://debian/dists/stretch/main/binary-amd64/Packages.xz;
--        sha256 = "19j0c54b1b9lbk9fv2c2aswdh0s2c3klf97zrlmsz4hs8wm9jylq";
-+        url = http://snapshot.debian.org/archive/debian/20180912T154744Z/dists/stretch/main/binary-amd64/Packages.xz;
-+        sha256 = "11vnn9bba2jabixvabfbw9zparl326c88xn99di7pbr5xsnl15jm";
-       };
-       urlPrefix = mirror://debian;
-       packages = commonDebianPackages;
+diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
+index 5e368acd6d8b..561db7cabcfb 100644
+--- a/nixos/modules/virtualisation/container-config.nix
++++ b/nixos/modules/virtualisation/container-config.nix
+@@ -22,6 +22,13 @@ with lib;
+     # Not supported in systemd-nspawn containers.
+     security.audit.enable = false;
+ 
++    # Make sure that root user in container will talk to host nix-daemon
++    environment.etc."profile".text = ''
++    export NIX_REMOTE=daemon
++    '';
++
++
++
+   };
+ 
+ }
