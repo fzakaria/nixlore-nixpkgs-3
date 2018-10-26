@@ -1,83 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalapack: switch to openblas + add test
-Date: Fri, 26 Oct 2018 23:13:12 +0000
-Message-ID: <49199.patch.41a579aa68a5@nixpkgs.nixlore.dev>
-In-Reply-To: <49199@nixpkgs.nixlore.dev>
-References: <49199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan-swanctl: adapt options to strongswan-5.7.1
+Date: Fri, 26 Oct 2018 23:13:56 +0000
+Message-ID: <49197.c433566859@nixpkgs.nixlore.dev>
+In-Reply-To: <49197@nixpkgs.nixlore.dev>
+References: <49197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49199/commits/41a579aa68a58bd496b852dd6380fa81f9cf0a7f
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49197#issuecomment-433566859
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* change from blas,lapack to openblas
-* add check phase
-* enable parallel building
-* fix license
----
- .../science/math/scalapack/default.nix        | 42 ++++++++++++++-----
- 1 file changed, 32 insertions(+), 10 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49197&attempt_id=328a904b-4977-44c7-8479-852b18aa9995)
 
-diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-index 83e177c66c18..3961374a9b11 100644
---- a/pkgs/development/libraries/science/math/scalapack/default.nix
-+++ b/pkgs/development/libraries/science/math/scalapack/default.nix
-@@ -1,11 +1,7 @@
--{ stdenv
--, fetchurl
--, gfortran
--, cmake
--, blas
--, liblapack
--, mpi
--}:
-+{ stdenv, fetchurl, cmake, openssh
-+, gfortran, mpi, openblasCompat
-+} :
-+
- 
- stdenv.mkDerivation rec {
-   name = "scalapack-${version}";
-@@ -16,12 +12,38 @@ stdenv.mkDerivation rec {
-     sha256 = "0p1r61ss1fq0bs8ynnx7xq4wwsdvs32ljvwjnx6yxr8gd6pawx0c";
-   };
- 
--  buildInputs = [ cmake mpi liblapack blas gfortran ];
-+  nativeBuildInputs = [ cmake openssh ];
-+  buildInputs = [ mpi gfortran openblasCompat ];
-+
-+  enableParallelBuilding = true;
-+
-+  doCheck = true;
-+
-+  preConfigure = ''
-+    cmakeFlagsArray+=(
-+      -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=OFF
-+      -DLAPACK_LIBRARIES="-lopenblas"
-+      -DBLAS_LIBRARIES="-lopenblas"
-+      )
-+  '';
-+
-+  checkPhase = ''
-+    # make sure the test starts even if we have less than 4 cores
-+    export OMPI_MCA_rmaps_base_oversubscribe=1
-+
-+    # Run single threaded
-+    export OMP_NUM_THREADS=1
-+
-+    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:`pwd`/lib
-+    export CTEST_OUTPUT_ON_FAILURE=1
-+
-+    make test
-+  '';
- 
-   meta = with stdenv.lib; {
-     homepage = http://www.netlib.org/scalapack/;
-     description = "Library of high-performance linear algebra routines for parallel distributed memory machines";
--    license = licenses.bsdOriginal;
-+    license = licenses.bsd3;
-     platforms = platforms.all;
-     maintainers = [ maintainers.costrouc ];
-   };
+Attempted: tests.strongswan-swanctl
+
+Partial log (click to expand)
+```
+test script finished in 46.16s
+cleaning up
+killing carol (pid 598)
+killing alice (pid 610)
+killing moon (pid 622)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde0.ctl': Directory not empty
+/nix/store/fbdzaif5kfjv3i36vpmbb2hv1nx1ql9v-vm-test-run-strongswan-swanctl
+```
