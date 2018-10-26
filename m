@@ -1,40 +1,58 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] linux: 4.18.12 -> 4.18.13
-Date: Fri, 26 Oct 2018 14:11:47 +0000
-Message-ID: <49154.patch.42725274ef08@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] alacritty: 0.2.0 -> 0.2.1
+Date: Fri, 26 Oct 2018 14:11:48 +0000
+Message-ID: <49154.patch.85b269a5d559@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/42725274ef0855ff28bf01cffc7953326ca58e5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/85b269a5d559d607a2f43634a025006bd7bdcb11
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf440dae56392484f893eb6913b56cb5865976e8)
+(cherry picked from commit 3bc454fda771ac97cdc71dcc01c26929b11a1f9a)
 ---
- pkgs/os-specific/linux/kernel/linux-4.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/alacritty/default.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.18.nix b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-index aa936929a44c..2b65ed377ffc 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "4.18.12";
-+  version = "4.18.13";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1icz2nkhkb1xhpmc9gxfhc3ywkni8nywk25ixrmgcxp5rgcmlsl4";
-+    sha256 = "0l4n72gajgw2vqghl6ps0yjy1safnypyzkcp841zkkwinp3a31yw";
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 34e46e9fa0f0..e4dffa98f39a 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv,
+   lib,
+-  fetchgit,
++  fetchFromGitHub,
+   rustPlatform,
+   cmake,
+   makeWrapper,
+@@ -51,18 +51,16 @@ let
+   ];
+ in buildRustPackage rec {
+   name = "alacritty-unstable-${version}";
+-  version = "0.2.0";
+-
+-  # At the moment we cannot handle git dependencies in buildRustPackage.
+-  # This fork only replaces rust-fontconfig/libfontconfig with a git submodules.
+-  src = fetchgit {
+-    url = https://github.com/Mic92/alacritty.git;
+-    rev = "rev-${version}";
+-    sha256 = "1c9izflacm693rwkxwakxgnpkvxwc8mqasr5p7x0ys6xg91h9sxn";
+-    fetchSubmodules = true;
++  version = "0.2.1";
++
++  src = fetchFromGitHub {
++    owner = "jwilm";
++    repo = "alacritty";
++    rev = "v${version}";
++    sha256 = "1402axwjz70gg6ylhhm82f1rl6xvxkr1qy0jx3r4r32vzfap1l67";
    };
- } // (args.argsOverride or {}))
+ 
+-  cargoSha256 = "1ijgkwv9ij4haig1h6n2b9xbhp5vahy9vp1sx72wxaaj9476msjx";
++  cargoSha256 = "0slcyn77svj0686g1vk7kgndzirpkba9jwwybgsdl755r53dswk0";
+ 
+   nativeBuildInputs = [
+     cmake
