@@ -1,91 +1,47 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] nixpkgs docs: document recursivelyUpdateUntil
-Date: Fri, 26 Oct 2018 14:12:31 +0000
-Message-ID: <49154.patch.c30b39cfb1b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nixpkgs docs: document recursivelyUpdate
+Date: Fri, 26 Oct 2018 14:12:32 +0000
+Message-ID: <49154.patch.c8342644cf1c@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/c30b39cfb1b1b4852495f23b6a78e6a17494b9c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/c8342644cf1cb683ad4d2d3d0973723b6fe23878
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c100a456b1da162ea010e5880cded268aa68cec6)
+(cherry picked from commit 0eb3b93e1ae4ee6cea97768a1f24f90a88635753)
 ---
- doc/functions/library/attrsets.xml | 108 +++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
+ doc/functions/library/attrsets.xml | 57 ++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
 
 diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index a719b7958458..a6fa2ea0e295 100644
+index a6fa2ea0e295..65d0b40e2e82 100644
 --- a/doc/functions/library/attrsets.xml
 +++ b/doc/functions/library/attrsets.xml
-@@ -1563,4 +1563,112 @@ lib.attrsets.zipAttrs
+@@ -1671,4 +1671,61 @@ lib.attrsets.recursiveUpdateUntil (path: l: r: path == ["foo"])
       ]]></programlisting>
    </example>
   </section>
 +
-+ <section xml:id="function-library-lib.attrsets.recursiveUpdateUntil">
-+  <title><function>lib.attrsets.recursiveUpdateUntil</function></title>
++ <section xml:id="function-library-lib.attrsets.recursiveUpdate">
++  <title><function>lib.attrsets.recursiveUpdate</function></title>
 +
-+  <subtitle><literal>recursiveUpdateUntil :: ( [ String ] -> AttrSet -> AttrSet -> Bool ) -> AttrSet -> AttrSet -> AttrSet</literal>
++  <subtitle><literal>recursiveUpdate :: AttrSet -> AttrSet -> AttrSet</literal>
 +  </subtitle>
 +
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.recursiveUpdateUntil" />
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.recursiveUpdate" />
 +
 +  <para>
-+   Does the same as the update operator <literal>//</literal> except that
-+   attributes are merged until the given predicate is verified. The predicate
-+   should accept 3 arguments which are the path to reach the attribute, a part
-+   of the first attribute set and a part of the second attribute set. When the
-+   predicate is verified, the value of the first attribute set is replaced by
-+   the value of the second attribute set.
++   A recursive variant of the update operator <literal>//</literal>. The
++   recursion stops when one of the attribute values is not an attribute set, in
++   which case the right hand side value takes precedence over the left hand
++   side value.
 +  </para>
 +
 +  <variablelist>
-+   <varlistentry>
-+    <term>
-+     <varname>pred</varname>
-+    </term>
-+    <listitem>
-+     <para>
-+      <literal>[ String ] -> AttrSet -> AttrSet -> Bool</literal>
-+     </para>
-+     <variablelist>
-+      <varlistentry>
-+       <term>
-+        <varname>path</varname>
-+       </term>
-+       <listitem>
-+        <para>
-+         The path to the values in the left and right hand sides.
-+        </para>
-+       </listitem>
-+      </varlistentry>
-+      <varlistentry>
-+       <term>
-+        <varname>l</varname>
-+       </term>
-+       <listitem>
-+        <para>
-+         The left hand side value.
-+        </para>
-+       </listitem>
-+      </varlistentry>
-+      <varlistentry>
-+       <term>
-+        <varname>r</varname>
-+       </term>
-+       <listitem>
-+        <para>
-+         The right hand side value.
-+        </para>
-+       </listitem>
-+      </varlistentry>
-+     </variablelist>
-+    </listitem>
-+   </varlistentry>
 +   <varlistentry>
 +    <term>
 +     <varname>lhs</varname>
@@ -108,29 +64,22 @@ index a719b7958458..a6fa2ea0e295 100644
 +   </varlistentry>
 +  </variablelist>
 +
-+  <example xml:id="function-library-lib.attrsets.recursiveUpdateUntil-example">
++  <example xml:id="function-library-lib.attrsets.recursiveUpdate-example">
 +   <title>Recursively merging two attribute sets</title>
 +<programlisting><![CDATA[
-+lib.attrsets.recursiveUpdateUntil (path: l: r: path == ["foo"])
++recursiveUpdate
 +  {
-+    # first attribute set
-+    foo.bar = 1;
-+    foo.baz = 2;
-+    bar = 3;
++    boot.loader.grub.enable = true;
++    boot.loader.grub.device = "/dev/hda";
 +  }
 +  {
-+    #second attribute set
-+    foo.bar = 1;
-+    foo.quz = 2;
-+    baz = 4;
++    boot.loader.grub.device = "";
 +  }
 +=> {
-+  foo.bar = 1; # 'foo.*' from the second set
-+  foo.quz = 2; #
-+  bar = 3;     # 'bar' from the first set
-+  baz = 4;     # 'baz' from the second set
++  boot.loader.grub.enable = true;
++  boot.loader.grub.device = "";
 +}
-+     ]]></programlisting>
++]]></programlisting>
 +  </example>
 + </section>
  </section>
