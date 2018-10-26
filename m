@@ -1,99 +1,46 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "albertov" <albertov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo: fix darwin build
-Date: Fri, 26 Oct 2018 09:38:31 +0000
-Message-ID: <49145.patch.1b47b95638cb@nixpkgs.nixlore.dev>
-In-Reply-To: <49145@nixpkgs.nixlore.dev>
-References: <49145@nixpkgs.nixlore.dev>
+Subject: Re: ld.gold crashes or produces invalid executables when Musl is used as a libc
+Date: Fri, 26 Oct 2018 09:40:53 +0000
+Message-ID: <49071.c433350655@nixpkgs.nixlore.dev>
+In-Reply-To: <49071@nixpkgs.nixlore.dev>
+References: <49071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145/commits/1b47b95638cb8a10248baeaad3d5e91a3a39fdd3
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49071#issuecomment-433350655
+X-GitHub-Login: albertov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It depends the Security framework now.
----
- pkgs/development/compilers/rust/cargo.nix   |  9 +++------
- pkgs/development/compilers/rust/default.nix |  4 ++--
- pkgs/top-level/all-packages.nix             | 11 ++++++-----
- 3 files changed, 11 insertions(+), 13 deletions(-)
+For the record, inside a nixos VM in a laptop, passing `hardeningEnable=["pie"]` makes it build correctly and the executable works. Without `hardeningEnable` (the original command from the description) the executable segfaults.
 
-diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 25a71965e0b4..02ea7ebbbfbf 100644
---- a/pkgs/development/compilers/rust/cargo.nix
-+++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -1,13 +1,10 @@
- { stdenv, file, curl, pkgconfig, python, openssl, cmake, zlib
--, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2, darwin
-+, makeWrapper, libiconv, cacert, rustPlatform, rustc, libgit2
-+, CoreFoundation, Security
- , version
- , patches ? []
- , src }:
- 
--let
--  inherit (darwin.apple_sdk.frameworks) CoreFoundation;
--in
--
- rustPlatform.buildRustPackage rec {
-   name = "cargo-${version}";
-   inherit version src patches;
-@@ -24,7 +21,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ cacert file curl python openssl cmake zlib makeWrapper libgit2 ]
--    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation libiconv ];
-+    ++ stdenv.lib.optionals stdenv.isDarwin [ CoreFoundation Security libiconv ];
- 
-   LIBGIT2_SYS_USE_PKG_CONFIG=1;
- 
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index 7e95f3c6caee..a925127596d5 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -1,4 +1,5 @@
- { stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm, fetchurl
-+, CoreFoundation, Security
- , targets ? []
- , targetToolchains ? []
- , targetPatches ? []
-@@ -44,8 +45,7 @@ in rec {
- 
-   cargo = callPackage ./cargo.nix rec {
-     version = cargoVersion;
--    inherit src;
--    inherit stdenv;
-+    inherit src stdenv CoreFoundation Security;
-     inherit rustc; # the rustc that will be wrapped by cargo
-     inherit rustPlatform; # used to build cargo
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57f65c28deb2..cdb487c80ff8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7327,10 +7327,11 @@ with pkgs;
-   };
- 
-   # For beta and nightly releases use the nixpkgs-mozilla overlay
--  rust = callPackage ../development/compilers/rust
--    (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
--      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
--    });
-+  rust = callPackage ../development/compilers/rust ({
-+    inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
-+  } // stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
-+    stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
-+  });
-   inherit (rust) cargo rustc;
- 
-   buildRustCrate = callPackage ../build-support/rust/build-rust-crate { };
-@@ -21152,7 +21153,7 @@ with pkgs;
-   liblapackWithAtlas = liblapack;
- 
-   liblbfgs = callPackage ../development/libraries/science/math/liblbfgs { };
--  
-+
-   lrs = callPackage ../development/libraries/science/math/lrs { };
- 
-   m4ri = callPackage ../development/libraries/science/math/m4ri { };
+I can't understand the discrepancies between machines, both are `x86_64` systems. The laptop is a macbook pro while the desktop has this processor according to `/proc/cpuinfo`:
+```
+processor       : 15
+vendor_id       : GenuineIntel
+cpu family      : 6
+model           : 79
+model name      : Intel(R) Core(TM) i7-6900K CPU @ 3.20GHz
+stepping        : 1
+microcode       : 0xb00001c
+cpu MHz         : 3499.257
+cache size      : 20480 KB
+physical id     : 0
+siblings        : 16
+core id         : 7
+cpu cores       : 8
+apicid          : 15
+initial apicid  : 15
+fpu             : yes
+fpu_exception   : yes
+cpuid level     : 20
+wp              : yes
+flags           : fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cdp_l3 invpcid_single pti intel_ppin tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap intel_pt xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts
+bugs            : cpu_meltdown spectre_v1 spectre_v2 spec_store_bypass l1tf
+bogomips        : 6398.64
+clflush size    : 64
+cache_alignment : 64
+address sizes   : 46 bits physical, 48 bits virtual
+power management:
+```
+I'll try to run it on other machines today to see if I can spot a pattern
