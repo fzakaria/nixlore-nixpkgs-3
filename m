@@ -1,69 +1,76 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Vincent Ambo" <github@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] net_snmp: fix CVE-2018-18065
-Date: Fri, 26 Oct 2018 14:11:22 +0000
-Message-ID: <49154.patch.9bf0cd9ccbe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] journaldriver: 1.0.0 -> 1.1.0 (#48106)
+Date: Fri, 26 Oct 2018 14:11:23 +0000
+Message-ID: <49154.patch.59fe4c7f17a8@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/9bf0cd9ccbe4c76ea63edbcdcecb3be4ce4befca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/59fe4c7f17a8efd9fe182bb23f47554d4b1d98c2
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f7c24295357240da704cb28c4240ecef36bcd7c)
----
- .../monitoring/net-snmp/CVE-2018-18065.patch  | 30 +++++++++++++++++++
- pkgs/servers/monitoring/net-snmp/default.nix  |  1 +
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/monitoring/net-snmp/CVE-2018-18065.patch
+Included changes:
 
-diff --git a/pkgs/servers/monitoring/net-snmp/CVE-2018-18065.patch b/pkgs/servers/monitoring/net-snmp/CVE-2018-18065.patch
-new file mode 100644
-index 000000000000..c33f7bb03fa8
---- /dev/null
-+++ b/pkgs/servers/monitoring/net-snmp/CVE-2018-18065.patch
-@@ -0,0 +1,30 @@
-+commit 7ffb8e25a0db851953155de91f0170e9bf8c457d
-+Author: Robert Story <rstory@freesnmp.com>
-+Date:   Thu Oct 6 10:43:10 2016 -0400
-+
-+    CHANGES: BUG: 2743: snmpd crashes when receiving a GetNext PDU with multiple Varbinds
-+    
-+    skip out-of-range varbinds when calling next handler
-+
-+diff --git a/agent/helpers/table.c b/agent/helpers/table.c
-+index 32a08033a..2666638b5 100644
-+--- a/agent/helpers/table.c
-++++ b/agent/helpers/table.c
-+@@ -340,6 +340,8 @@ table_helper_handler(netsnmp_mib_handler *handler,
-+             else if (reqinfo->mode == MODE_GET)
-+                 table_helper_cleanup(reqinfo, request,
-+                                      SNMP_NOSUCHOBJECT);
-++            else
-++                request->processed = 1; /* skip if next handler called */
-+             continue;
-+         }
-+ 
-+@@ -409,6 +411,8 @@ table_helper_handler(netsnmp_mib_handler *handler,
-+                 else if (reqinfo->mode == MODE_GET)
-+                     table_helper_cleanup(reqinfo, request,
-+                                          SNMP_NOSUCHOBJECT);
-++                else
-++                    request->processed = 1; /* skip if next handler called */
-+                 continue;
-+             }
-+             /*
-diff --git a/pkgs/servers/monitoring/net-snmp/default.nix b/pkgs/servers/monitoring/net-snmp/default.nix
-index a6b738270a9a..0e7a53306eb4 100644
---- a/pkgs/servers/monitoring/net-snmp/default.nix
-+++ b/pkgs/servers/monitoring/net-snmp/default.nix
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-     (fetchAlpinePatch "fix-includes.patch" "0zpkbb6k366qpq4dax5wknwprhwnhighcp402mlm7950d39zfa3m")
-     (fetchAlpinePatch "netsnmp-swinst-crash.patch" "0gh164wy6zfiwiszh58fsvr25k0ns14r3099664qykgpmickkqid")
-     (fetchAlpinePatch "remove-U64-typedef.patch" "1msxyhcqkvhqa03dwb50288g7f6nbrcd9cs036m9xc8jdgjb8k8j")
-+    ./CVE-2018-18065.patch
-   ];
+* upstream repository has moved, URLs changed accordingly
+* journaldriver bumped to new upstream release
+
+The new release includes an important workaround for an issue that
+could cause log-forwarding to fail after service restarts due to
+invalid journal cursors being persisted.
+
+(cherry picked from commit 5ead27394d6adf7ea41497768ada6faee1bf1f88)
+
+backported because of moved upstream repo
+---
+ nixos/modules/services/logging/journaldriver.nix |  2 +-
+ pkgs/tools/misc/journaldriver/default.nix        | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/logging/journaldriver.nix b/nixos/modules/services/logging/journaldriver.nix
+index 74ac3d4c2365..9bd581e9ec0e 100644
+--- a/nixos/modules/services/logging/journaldriver.nix
++++ b/nixos/modules/services/logging/journaldriver.nix
+@@ -7,7 +7,7 @@
+ # to be set.
+ #
+ # For further information please consult the documentation in the
+-# upstream repository at: https://github.com/aprilabank/journaldriver/
++# upstream repository at: https://github.com/tazjin/journaldriver/
  
-   preConfigure =
+ { config, lib, pkgs, ...}:
+ 
+diff --git a/pkgs/tools/misc/journaldriver/default.nix b/pkgs/tools/misc/journaldriver/default.nix
+index 58c9ee770b7f..e97f4048f0ff 100644
+--- a/pkgs/tools/misc/journaldriver/default.nix
++++ b/pkgs/tools/misc/journaldriver/default.nix
+@@ -2,14 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   name        = "journaldriver-${version}";
+-  version     = "1.0.0";
+-  cargoSha256 = "04llhriwsrjqnkbjgd22nhci6zmhadclnd8r2bw5092gwdamf49k";
++  version     = "1.1.0";
++  cargoSha256 = "03rq96hzv97wh2gbzi8sz796bqgh6pbpvdn0zy6zgq2f2sgkavsl";
+ 
+   src = fetchFromGitHub {
+-    owner  = "aprilabank";
++    owner  = "tazjin";
+     repo   = "journaldriver";
+     rev    = "v${version}";
+-    sha256 = "1163ghf7dxxchyawdaa7zdi8ly2pxmc005c2k549larbirjjbmgc";
++    sha256 = "0672iq6s9klb1p37hciyl7snbjgjw98kwrbfkypv07lplc5qcnrf";
+   };
+ 
+   buildInputs       = [ openssl systemd ];
+@@ -17,7 +17,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "Log forwarder from journald to Stackdriver Logging";
+-    homepage    = "https://github.com/aprilabank/journaldriver";
++    homepage    = "https://github.com/tazjin/journaldriver";
+     license     = licenses.gpl3;
+     maintainers = [ maintainers.tazjin ];
+     platforms   = platforms.linux;
