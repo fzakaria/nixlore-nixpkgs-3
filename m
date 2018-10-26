@@ -1,15 +1,15 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package modem-manager-gui
-Date: Fri, 26 Oct 2018 05:31:53 +0000
-Message-ID: <48959.c433291311@nixpkgs.nixlore.dev>
-In-Reply-To: <48959@nixpkgs.nixlore.dev>
-References: <48959@nixpkgs.nixlore.dev>
+Subject: Re: Steam won't install - cannot download libvulkan1.deb from any mirror
+Date: Fri, 26 Oct 2018 06:38:16 +0000
+Message-ID: <49048.c433302880@nixpkgs.nixlore.dev>
+In-Reply-To: <49048@nixpkgs.nixlore.dev>
+References: <49048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#issuecomment-433291311
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49048#issuecomment-433302880
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar thanks. ModemManager backend works for my hardware, so maybe another time.
+I can confirm this happens on unstable too.
