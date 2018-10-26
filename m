@@ -1,15 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] units: 2.17 -> 2.18
-Date: Fri, 26 Oct 2018 17:32:52 +0000
-Message-ID: <48863.merged.1540575172@nixpkgs.nixlore.dev>
-In-Reply-To: <48863@nixpkgs.nixlore.dev>
-References: <48863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmrconfig: init at 2018-10-20
+Date: Fri, 26 Oct 2018 17:46:55 +0000
+Message-ID: <49052.rc228611943@nixpkgs.nixlore.dev>
+In-Reply-To: <49052.rc228548680@nixpkgs.nixlore.dev>
+References: <49052@nixpkgs.nixlore.dev> <49052.rc228548680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48863
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49052#discussion_r228611943
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 453a37485a96ce085856a9849a63b833cb9711c9.
+> diff --git a/pkgs/applications/misc/dmrconfig/default.nix b/pkgs/applications/misc/dmrconfig/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [
+> +    libusb1 systemd
+> +  ];
+> +
+> +  preConfigure = ''
+> +    substituteInPlace Makefile                                                 \
+
+I don't know, because it's pretty? :smile: 
+
+I'll change it.
