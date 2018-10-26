@@ -1,93 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pythonPackages.pycurl2: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:07 +0000
-Message-ID: <49192.patch.0b889e03416b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pythonPackages.pydispatcher: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:08 +0000
+Message-ID: <49192.patch.f08338469ba3@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/0b889e03416b35bd755fc6d663d8bedaaf21fb65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/f08338469ba3b12f12ab59148e763c3080914453
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycurl2/default.nix        | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------
- 2 files changed, 35 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pycurl2/default.nix
+ .../python-modules/pydispatcher/default.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +-------------
+ 2 files changed, 29 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pydispatcher/default.nix
 
-diff --git a/pkgs/development/python-modules/pycurl2/default.nix b/pkgs/development/python-modules/pycurl2/default.nix
+diff --git a/pkgs/development/python-modules/pydispatcher/default.nix b/pkgs/development/python-modules/pydispatcher/default.nix
 new file mode 100644
-index 000000000000..9b04f2b6fcb4
+index 000000000000..29d464587a0a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycurl2/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/pydispatcher/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, isPy3k
-+, simplejson
-+, unittest2
-+, nose
-+, pkgs
++, fetchPypi
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pycurl2";
-+  version = "7.20.0";
-+  disabled = isPy3k;
++  version = "2.0.5";
++  pname = "pydispatcher";
 +
-+  src = fetchgit {
-+    url = "https://github.com/Lispython/pycurl.git";
-+    rev = "0f00109950b883d680bd85dc6e8a9c731a7d0d13";
-+    sha256 = "1qmw3cm93kxj94s71a8db9lwv2cxmr2wjv7kp1r8zildwdzhaw7j";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1bswbmhlbqdxlgbxlb6xrlm4k253sg8nvpl1whgsys8p3fg0cw2m";
 +  };
 +
-+  # error: (6, "Couldn't resolve host 'h.wrttn.me'")
-+  doCheck = false;
++  buildInputs = [ pytest ];
 +
-+  buildInputs = [ pkgs.curl simplejson unittest2 nose ];
++  checkPhase = ''
++    py.test
++  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/pycurl2;
-+    description = "A fork from original PycURL library that no maintained from 7.19.0";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
++    homepage = http://pydispatcher.sourceforge.net/;
++    description = "Signal-registration and routing infrastructure for use in multiple contexts";
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e579e5aad302..b1d2713cddfb 100644
+index b1d2713cddfb..f841adef4544 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3275,27 +3275,7 @@ in {
+@@ -3277,26 +3277,7 @@ in {
  
-   pycurl = callPackage ../development/python-modules/pycurl { };
+   pycurl2 = callPackage ../development/python-modules/pycurl2 { };
  
--  pycurl2 = buildPythonPackage (rec {
--    name = "pycurl2-7.20.0";
--    disabled = isPy3k;
--
--    src = pkgs.fetchgit {
--      url = "https://github.com/Lispython/pycurl.git";
--      rev = "0f00109950b883d680bd85dc6e8a9c731a7d0d13";
--      sha256 = "1qmw3cm93kxj94s71a8db9lwv2cxmr2wjv7kp1r8zildwdzhaw7j";
+-  pydispatcher = buildPythonPackage (rec {
+-    version = "2.0.5";
+-    name = "pydispatcher-${version}";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/P/PyDispatcher/PyDispatcher-${version}.tar.gz";
+-      sha256 = "1bswbmhlbqdxlgbxlb6xrlm4k253sg8nvpl1whgsys8p3fg0cw2m";
 -    };
 -
--    # error: (6, "Couldn't resolve host 'h.wrttn.me'")
--    doCheck = false;
+-    buildInputs = with self; [ pytest ];
 -
--    buildInputs = with self; [ pkgs.curl simplejson unittest2 nose ];
+-    checkPhase = ''
+-      py.test
+-    '';
 -
 -    meta = {
--      homepage = https://pypi.python.org/pypi/pycurl2;
--      description = "A fork from original PycURL library that no maintained from 7.19.0";
--      platforms = platforms.linux;
+-      homepage = http://pydispatcher.sourceforge.net/;
+-      description = "Signal-registration and routing infrastructure for use in multiple contexts";
+-      license = licenses.bsd3;
 -    };
--  });
-+  pycurl2 = callPackage ../development/python-modules/pycurl2 { };
+-   });
++  pydispatcher = callPackage ../development/python-modules/pydispatcher { };
  
-   pydispatcher = buildPythonPackage (rec {
-     version = "2.0.5";
+   pydot = callPackage ../development/python-modules/pydot { };
+ 
