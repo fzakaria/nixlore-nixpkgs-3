@@ -1,35 +1,45 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] opencv3: Reduce closure size from 520 to 154 MiB
-Date: Fri, 26 Oct 2018 14:11:31 +0000
-Message-ID: <49154.patch.70647250bb0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] digikam: libGLU_combined -> libGL + libGLU
+Date: Fri, 26 Oct 2018 14:11:32 +0000
+Message-ID: <49154.patch.a1dc97e7bae2@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/70647250bb0fdbe3e98fd739ec7cecc5ac3a1b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/a1dc97e7bae2eda4e394faa2da3a04f7371f70d0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c8a2533516b4174455601572c80298d0c23b08c8)
----
- pkgs/development/libraries/opencv/3.x.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+This prevents a runtime dependency on a large number of -dev outputs.
 
-diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-index dd87fa932604..64aa11e17634 100644
---- a/pkgs/development/libraries/opencv/3.x.nix
-+++ b/pkgs/development/libraries/opencv/3.x.nix
-@@ -165,6 +165,11 @@ stdenv.mkDerivation rec {
-       ${installExtraFiles face}
-     '');
+(cherry picked from commit a3382a85b38227f9c82ce325150c57250c9514bb)
+---
+ pkgs/applications/graphics/digikam/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index a31bbe8caeb6..fb99d3e38322 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -34,7 +34,8 @@
+ , libqtav
+ , libusb1
+ , marble
+-, libGLU_combined
++, libGL
++, libGLU
+ , opencv3
+ , pcre
+ , threadweaver
+@@ -75,7 +76,8 @@ mkDerivation rec {
+     liblqr1
+     libqtav
+     libusb1
+-    libGLU_combined
++    libGL
++    libGLU
+     opencv3
+     pcre
  
-+  postConfigure = ''
-+    [ -e modules/core/version_string.inc ]
-+    echo '"(build info elided)"' > modules/core/version_string.inc
-+  '';
-+
-   buildInputs =
-        [ zlib pcre hdf5 glog boost google-gflags protobuf ]
-     ++ lib.optional enablePython pythonPackages.python
