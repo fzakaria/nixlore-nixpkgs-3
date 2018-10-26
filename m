@@ -1,63 +1,61 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.aioh2: init at 0.2.2
-Date: Fri, 26 Oct 2018 14:47:37 +0000
-Message-ID: <49158.patch.1f1bd5c8e805@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] doh-proxy: init at 0.0.8
+Date: Fri, 26 Oct 2018 14:47:38 +0000
+Message-ID: <49158.patch.39edfe5a2dbf@nixpkgs.nixlore.dev>
 In-Reply-To: <49158@nixpkgs.nixlore.dev>
 References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158/commits/1f1bd5c8e8050ee07c1ffae24359f5ee26c58a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158/commits/39edfe5a2dbf1a128e0d36754b7a200dce5dba1d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests skipped due to https://github.com/decentfox/aioh2/issues/17.
 ---
- .../python-modules/aioh2/default.nix          | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioh2/default.nix
+ pkgs/servers/dns/doh-proxy/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/servers/dns/doh-proxy/default.nix
 
-diff --git a/pkgs/development/python-modules/aioh2/default.nix b/pkgs/development/python-modules/aioh2/default.nix
+diff --git a/pkgs/servers/dns/doh-proxy/default.nix b/pkgs/servers/dns/doh-proxy/default.nix
 new file mode 100644
-index 000000000000..fdeb5fb0082e
+index 000000000000..ac44dbbf04d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/aioh2/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, isPy3k, fetchPypi, h2, priority }:
++++ b/pkgs/servers/dns/doh-proxy/default.nix
+@@ -0,0 +1,22 @@
++{ lib, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "aioh2";
-+  version = "0.2.2";
-+  disabled = !isPy3k;
++python3Packages.buildPythonApplication rec {
++  pname = "doh-proxy";
++  version = "0.0.8";
 +
-+  src = fetchPypi {
++  src = python3Packages.fetchPypi {
 +    inherit pname version;
-+    sha256 = "03i24wzpw0mrnrpck3w6qy83iigwl7n99sdrndqzxfyrc69b99wd";
++    sha256 = "0mfl84mcklby6cnsw29kpcxj7mh1cx5yw6mjs4sidr1psyni7x6c";
 +  };
 +
-+  propagatedBuildInputs = [ h2 priority ];
-+
-+  doCheck = false; # https://github.com/decentfox/aioh2/issues/17
++  propagatedBuildInputs = with python3Packages;
++    [ aioh2 dnspython aiohttp-remotes pytestrunner flake8 ];
++  doCheck = false; # Trouble packaging unittest-data-provider
 +
 +  meta = with lib; {
-+    homepage = https://github.com/decentfox/aioh2;
-+    description = "HTTP/2 implementation with hyper-h2 on Python 3 asyncio";
++    homepage = https://facebookexperimental.github.io/doh-proxy/;
++    description = "A proof of concept DNS-Over-HTTPS proxy";
 +    license = licenses.bsd3;
 +    maintainers = [ maintainers.qyliss ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98afb6396313..1d5ff1778df0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -702,6 +702,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ace934df957..244af7305404 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13208,6 +13208,8 @@ with pkgs;
  
-   aiofiles = callPackage ../development/python-modules/aiofiles { };
+   dex-oidc = callPackage ../servers/dex { };
  
-+  aioh2 = callPackage ../development/python-modules/aioh2 { };
++  doh-proxy = callPackage ../servers/dns/doh-proxy { };
 +
-   aiohttp = callPackage ../development/python-modules/aiohttp { };
+   dgraph = callPackage ../servers/dgraph { };
  
-   aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
+   dico = callPackage ../servers/dico { };
