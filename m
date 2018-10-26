@@ -1,81 +1,77 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] pythonPackages.process-tests: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:33 +0000
-Message-ID: <49192.patch.d6da0c1ca241@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] pythonPackages.ptest: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:34 +0000
+Message-ID: <49192.patch.8444d55d3a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/d6da0c1ca24136978906997baa7192bb39494029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/8444d55d3a7fcdbb119ede6a56b923400c4bebbe
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/process-tests/default.nix  | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +---------------
- 2 files changed, 25 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/process-tests/default.nix
+ .../python-modules/ptest/default.nix          | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-------------
+ 2 files changed, 24 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ptest/default.nix
 
-diff --git a/pkgs/development/python-modules/process-tests/default.nix b/pkgs/development/python-modules/process-tests/default.nix
+diff --git a/pkgs/development/python-modules/ptest/default.nix b/pkgs/development/python-modules/ptest/default.nix
 new file mode 100644
-index 000000000000..8f8bbc59d4fe
+index 000000000000..0de6f98828fe
 --- /dev/null
-+++ b/pkgs/development/python-modules/process-tests/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/ptest/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "process-tests";
-+  version = "1.2.1";
++  pname = "ptest";
++  version =  "1.5.3";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "65c9d7a0260f31c15b4a22a851757e61f7072d0557db5f8a976112fbe81ff7e9";
++  src = fetchFromGitHub {
++    owner = "KarlGong";
++    repo = pname;
++    rev = version + "-release";
++    sha256 = "1r50lm6n59jzdwpp53n0c0hp3aj1jxn304bk5gh830226gsaf2hn";
 +  };
 +
-+  # No tests
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "Tools for testing processes";
-+    license = licenses.bsd2;
-+    homepage = https://github.com/ionelmc/python-process-tests;
++    description = "Test classes and test cases using decorators, execute test cases by command line, and get clear reports";
++    homepage = https://pypi.python.org/pypi/ptest;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1c53dc69dbe..63bd56068692 100644
+index 63bd56068692..b9da66605d51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3413,25 +3413,7 @@ in {
+@@ -3429,22 +3429,7 @@ in {
  
-   pynzb = callPackage ../development/python-modules/pynzb { };
+   ldap3 = callPackage ../development/python-modules/ldap3 {};
  
--  process-tests = buildPythonPackage rec {
--    pname = "process-tests";
--    name = "${pname}-${version}";
--    version = "1.2.1";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "65c9d7a0260f31c15b4a22a851757e61f7072d0557db5f8a976112fbe81ff7e9";
+-  ptest = buildPythonPackage rec {
+-    name = pname + "-" + version;
+-    pname = "ptest";
+-    version =  "1.5.3";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "KarlGong";
+-      repo = pname;
+-      rev = version + "-release";
+-      sha256 = "1r50lm6n59jzdwpp53n0c0hp3aj1jxn304bk5gh830226gsaf2hn";
 -    };
--
--    # No tests
--    doCheck = false;
--
 -    meta = {
--      description = "Tools for testing processes";
--      license = licenses.bsd2;
--      homepage = https://github.com/ionelmc/python-process-tests;
+-      description = "Test classes and test cases using decorators, execute test cases by command line, and get clear reports";
+-      homepage = https://pypi.python.org/pypi/ptest;
+-      license = licenses.asl20;
 -    };
 -  };
-+  process-tests = callPackage ../development/python-modules/process-tests { };
++  ptest = callPackage ../development/python-modules/ptest { };
  
-   progressbar = callPackage ../development/python-modules/progressbar {};
+   ptyprocess = callPackage ../development/python-modules/ptyprocess { };
  
