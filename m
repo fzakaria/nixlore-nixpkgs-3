@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] flatpak: 1.0.2 -> 1.0.4 (cherry-picked from master)
-Date: Fri, 26 Oct 2018 11:45:23 +0000
-Message-ID: <49117.c433380997@nixpkgs.nixlore.dev>
-In-Reply-To: <49117@nixpkgs.nixlore.dev>
-References: <49117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
+Date: Fri, 26 Oct 2018 11:47:50 +0000
+Message-ID: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49117#issuecomment-433380997
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49117&attempt_id=5b5557ee-e28c-4a86-b8ad-4e92111e2e87)
+###### Motivation for this change
 
-Attempted: tests.flatpak
+A normal update. I tried to keep the nix expression like it was before, although I'm not sure why there's a `checkPhase` and even check dependencies when `doCheck` is false.
 
-Partial log (click to expand)
-```
-machine# [ 3560.004564] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3565.004626] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3570.004674] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3575.004659] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3580.004569] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3585.004553] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3590.005026] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-machine# [ 3595.004626] gnome-desktop-testing-runner[956]: Executing: flatpak/test-oci-registry@user.wrap.test
-building of '/nix/store/j0g0r9qpxrn3zni1mp5lfxngh8icvwgi-vm-test-run-flatpak.drv' timed out after 3600 seconds
-error: build of '/nix/store/j0g0r9qpxrn3zni1mp5lfxngh8icvwgi-vm-test-run-flatpak.drv' failed
-```
+I've tested the library itself.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49147
+base-commit: b3ed2b4c182502c56053bd9aa491aa7e8ca5da28
