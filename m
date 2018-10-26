@@ -1,40 +1,33 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "volth" <volth@webmaster.ms>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] linux: 4.18.13 -> 4.18.14
-Date: Fri, 26 Oct 2018 14:12:44 +0000
-Message-ID: <49154.patch.d96c7a356383@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] bootStage1: fix cross build
+Date: Fri, 26 Oct 2018 14:12:45 +0000
+Message-ID: <49154.patch.e1fbfca6e0e8@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/d96c7a356383302db4426a0d5a8383af921d964f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/e1fbfca6e0e8677c9d7851c01d35a5d4841c407e
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0ba1f0aa727bb76aa4ebc76a42ee3fb78844b932)
+(cherry picked from commit 9dd5dc57a77b1b592708a6d27fef081be0b06fa8)
 ---
- pkgs/os-specific/linux/kernel/linux-4.18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/stage-1.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.18.nix b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-index 2b65ed377ffc..9bf33c068b55 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.18.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.18.nix
-@@ -3,7 +3,7 @@
- with stdenv.lib;
- 
- buildLinux (args // rec {
--  version = "4.18.13";
-+  version = "4.18.14";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStrings (intersperse "." (take 3 (splitString "." "${version}.0"))) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0l4n72gajgw2vqghl6ps0yjy1safnypyzkcp841zkkwinp3a31yw";
-+    sha256 = "1lv2hpxzlk1yzr5dcjb0q0ylvlwx4ln2jvfvf01b9smr1lvd3iin";
-   };
- } // (args.argsOverride or {}))
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index f58b68cb3353..8688b5ad9bfb 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -251,7 +251,8 @@ let
+     postInstall = ''
+       echo checking syntax
+       # check both with bash
+-      ${pkgs.bash}/bin/sh -n $target
++      ${pkgs.buildPackages.bash}/bin/sh -n $target
++    '' + optionalString (pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) ''
+       # and with ash shell, just in case
+       ${extraUtils}/bin/ash -n $target
+     '';
