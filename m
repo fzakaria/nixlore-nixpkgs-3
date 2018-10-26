@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hunspellDict.fr-any: Link `fr-moderne.dic` to `fr_FR.dic`
-Date: Fri, 26 Oct 2018 13:45:07 +0000
-Message-ID: <47153.c433412648@nixpkgs.nixlore.dev>
-In-Reply-To: <47153@nixpkgs.nixlore.dev>
-References: <47153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/networking: add hostname to /etc/hosts by default, simplify
+Date: Fri, 26 Oct 2018 18:09:37 +0000
+Message-ID: <47241.c433496312@nixpkgs.nixlore.dev>
+In-Reply-To: <47241@nixpkgs.nixlore.dev>
+References: <47241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47153#issuecomment-433412648
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47241#issuecomment-433496312
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed and rebased onto master.
+Can we merge this yet?
+
+/cc @xeji @mic92
