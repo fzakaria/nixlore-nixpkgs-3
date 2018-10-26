@@ -1,88 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] pythonPackages.rbtools: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:55 +0000
-Message-ID: <49192.patch.0b287598c571@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pythonPackages.rencode: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:56 +0000
+Message-ID: <49192.patch.bb8ea04dc92d@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/0b287598c5714d89b64924e24ba7af1eb31f983d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/bb8ea04dc92d36a8b82b440ea146343ee1a646a8
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rbtools/default.nix        | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-----------
- 2 files changed, 32 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/rbtools/default.nix
+ .../python-modules/rencode/default.nix        | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 28 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/rencode/default.nix
 
-diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
+diff --git a/pkgs/development/python-modules/rencode/default.nix b/pkgs/development/python-modules/rencode/default.nix
 new file mode 100644
-index 000000000000..127188ac3fbd
+index 000000000000..ac041d664ae4
 --- /dev/null
-+++ b/pkgs/development/python-modules/rbtools/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/rencode/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, nose
-+, six
-+, isPy3k
++, isPy33
++, fetchgit
++, cython
 +}:
 +
 +buildPythonPackage rec {
-+  name = "rbtools";
-+  version = "0.7.2";
-+  disabled = isPy3k;
++  pname = "rencode";
++  version = "git20150810";
++  disabled = isPy33;
 +
-+  src = fetchurl {
-+    url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
-+    sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
++  src = fetchgit {
++    url = https://github.com/aresch/rencode;
++    rev = "b45e04abdca0dea36e383a8199783269f186c99e";
++    sha256 = "b4bd82852d4220e8a9493d3cfaecbc57b1325708a2d48c0f8acf262edb10dc40";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ six ];
-+
-+  checkPhase = "nosetests";
++  buildInputs = [ cython ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://www.reviewboard.org/docs/rbtools/dev/;
-+    description = "RBTools is a set of command line tools for working with Review Board and RBCommons";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ domenkozar ];
++    homepage = https://github.com/aresch/rencode;
++    description = "Fast (basic) object serialization similar to bencode";
++    license = licenses.gpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a5819f75cf65..155401efc051 100644
+index 155401efc051..a60470931c3a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3510,25 +3510,7 @@ in {
+@@ -3512,25 +3512,7 @@ in {
  
-   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
+   rbtools = callPackage ../development/python-modules/rbtools { };
  
--  rbtools = buildPythonPackage rec {
--    name = "rbtools-0.7.2";
+-  rencode = buildPythonPackage rec {
+-    name = "rencode-${version}";
+-    version = "git20150810";
+-    disabled = isPy33;
 -
--    src = pkgs.fetchurl {
--      url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
--      sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
+-    src = pkgs.fetchgit {
+-      url = https://github.com/aresch/rencode;
+-      rev = "b45e04abdca0dea36e383a8199783269f186c99e";
+-      sha256 = "b4bd82852d4220e8a9493d3cfaecbc57b1325708a2d48c0f8acf262edb10dc40";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ six ];
--
--    checkPhase = "nosetests";
--
--    disabled = isPy3k;
+-    buildInputs = with self; [ cython ];
 -
 -    meta = {
--      maintainers = with maintainers; [ domenkozar ];
+-      homepage = https://github.com/aresch/rencode;
+-      description = "Fast (basic) object serialization similar to bencode";
+-      license = licenses.gpl3;
 -    };
 -  };
-+  rbtools = callPackage ../development/python-modules/rbtools { };
++  rencode = callPackage ../development/python-modules/rencode { };
  
-   rencode = buildPythonPackage rec {
-     name = "rencode-${version}";
+   reportlab = callPackage ../development/python-modules/reportlab { };
+ 
