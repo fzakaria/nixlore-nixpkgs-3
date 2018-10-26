@@ -1,63 +1,66 @@
 From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos-container: Force container to talk to host nix-daemon
-Date: Fri, 26 Oct 2018 14:11:17 +0000
-Message-ID: <49154.patch.76c1cd35d055@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Revert "Revert "Revert "doc: Update section about imperative containers"""
+Date: Fri, 26 Oct 2018 14:11:18 +0000
+Message-ID: <49154.patch.cf9b801b6088@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/76c1cd35d05506ae014fd0af90e3b9aeba614b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/cf9b801b60882da6decfb7098e1d7728dade6894
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When logging into a container by using
-  nixos-container root-login
-all nix-related commands in the container would fail, as they
-tried to modify the nix db and nix store, which are mounted
-read-only in the container.  We want nixos-container to not
-try to modify the nix store at all, but instead delegate
-any build commands to the nix daemon of the host operating system.
+nixos-container can now execute nix commands again inside the container
 
-This already works for non-root users inside a nixos-container,
-as it doesn't 'own' the nix-store, and thus defaults
-to talking to the daemon socket at /nix/var/nix/daemon-socket/,
-which is bind-mounted to the host daemon-socket, causing all nix
-commands to be delegated to the host.
+This reverts commit 9622cd3b38ddbc7faa4cac2a48dbd70bd99570d0.
 
-However, when we are the root user inside the container, we have the
-same uid as the nix store owner, eventhough it's not actually
-the same root user (due to user namespaces). Nix gets confused,
-and is convinced it's running in single-user mode, and tries
-to modify the nix store directly instead.
-
-By setting `NIX_REMOTE=daemon` in `/etc/profile`, we force nix
-to operate in multi-user mode, so that it will talk to the host
-daemon instead, which will modify the nix store for the container.
-
-This fixes #40355
-
-(cherry picked from commit 3624bb536244ea99f9f9a6d18ff00bbe4a5204af)
+(cherry picked from commit bb31835b1d2d1933a6c1d2cb196491ba1efa9233)
 ---
- nixos/modules/virtualisation/container-config.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../administration/imperative-containers.xml   | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/container-config.nix b/nixos/modules/virtualisation/container-config.nix
-index 5e368acd6d8b..561db7cabcfb 100644
---- a/nixos/modules/virtualisation/container-config.nix
-+++ b/nixos/modules/virtualisation/container-config.nix
-@@ -22,6 +22,13 @@ with lib;
-     # Not supported in systemd-nspawn containers.
-     security.audit.enable = false;
+diff --git a/nixos/doc/manual/administration/imperative-containers.xml b/nixos/doc/manual/administration/imperative-containers.xml
+index fa380477f6cb..9bb62bc2ece9 100644
+--- a/nixos/doc/manual/administration/imperative-containers.xml
++++ b/nixos/doc/manual/administration/imperative-containers.xml
+@@ -73,7 +73,8 @@ Linux foo 3.4.82 #1-NixOS SMP Thu Mar 20 14:44:05 UTC 2014 x86_64 GNU/Linux
+  </para>
  
-+    # Make sure that root user in container will talk to host nix-daemon
-+    environment.etc."profile".text = ''
-+    export NIX_REMOTE=daemon
-+    '';
+  <para>
+-  To change the configuration of the container, you can edit
++  There are several ways to change the configuration of the container. First,
++  on the host, you can edit
+   <literal>/var/lib/container/<replaceable>name</replaceable>/etc/nixos/configuration.nix</literal>,
+   and run
+ <screen>
+@@ -86,7 +87,8 @@ Linux foo 3.4.82 #1-NixOS SMP Thu Mar 20 14:44:05 UTC 2014 x86_64 GNU/Linux
+   <xref linkend="opt-services.httpd.enable"/> = true;
+   <xref linkend="opt-services.httpd.adminAddr"/> = "foo@example.org";
+   <xref linkend="opt-networking.firewall.allowedTCPPorts"/> = [ 80 ];
+-  '
++'
 +
-+
-+
-   };
+ # curl http://$(nixos-container show-ip foo)/
+ &lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">…
+ </screen>
+@@ -95,13 +97,11 @@ Linux foo 3.4.82 #1-NixOS SMP Thu Mar 20 14:44:05 UTC 2014 x86_64 GNU/Linux
+  </para>
  
- }
+  <para>
+-  Note that in previous versions of NixOS (17.09 and earlier) one could also
+-  use all nix-related commands (like <command>nixos-rebuild switch</command>)
+-  from inside the container. However, since the release of Nix 2.0 this is not
+-  supported anymore. Supporting Nix commands inside the container might be
+-  possible again in future versions. See
+-  <link xlink:href="https://github.com/NixOS/nixpkgs/issues/40355">the github
+-  issue</link> for tracking progress on this issue.
++  Alternatively, you can change the configuration from within the container
++  itself by running <command>nixos-rebuild switch</command> inside the
++  container. Note that the container by default does not have a copy of the
++  NixOS channel, so you should run <command>nix-channel --update</command>
++  first.
+  </para>
+ 
+  <para>
