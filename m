@@ -1,83 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] pythonPackages.PyRSS2Gen: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:27 +0000
-Message-ID: <49192.patch.ed5179a8e8c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] pythonPackages.pysmi: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:28 +0000
+Message-ID: <49192.patch.59a0925c1517@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/ed5179a8e8c466e3469148566a4d28b97af65afa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/59a0925c1517b676d7f44a0b133b9416d3c80663
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyrss2gen/default.nix      | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------------
- 2 files changed, 26 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyrss2gen/default.nix
+ .../python-modules/pysmi/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 29 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pysmi/default.nix
 
-diff --git a/pkgs/development/python-modules/pyrss2gen/default.nix b/pkgs/development/python-modules/pyrss2gen/default.nix
+diff --git a/pkgs/development/python-modules/pysmi/default.nix b/pkgs/development/python-modules/pysmi/default.nix
 new file mode 100644
-index 000000000000..1c65d7ca5c71
+index 000000000000..0471e948f2ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyrss2gen/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/pysmi/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, ply
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "PyRSS2Gen";
-+  version = "1.1";
++  version = "0.0.7";
++  pname = "pysmi";
 +
-+  src = fetchPypi {
++ src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1rvf5jw9hknqz02rp1vg8abgb1lpa0bc65l7ylmlillqx7bswq3r";
++    sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
 +  };
 +
-+  # No tests in archive
++  propagatedBuildInputs = [ ply ];
++
++  # Tests require pysnmp, which in turn requires pysmi => infinite recursion
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://www.dalkescientific.om/Python/PyRSS2Gen.html;
-+    description = "Library for generating RSS 2.0 feeds";
++    homepage = http://pysmi.sf.net;
++    description = "SNMP SMI/MIB Parser";
 +    license = licenses.bsd2;
-+    maintainers = with maintainers; [ domenkozar ];
++    maintainers = with maintainers; [ koral ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ee8e0eec95d..c5e5f8605aa0 100644
+index c5e5f8605aa0..31a744eff95c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3380,26 +3380,7 @@ in {
+@@ -3382,28 +3382,7 @@ in {
  
-   pyrsistent = callPackage ../development/python-modules/pyrsistent { };
+   PyRSS2Gen = callPackage ../development/python-modules/pyrss2gen { };
  
--  PyRSS2Gen = buildPythonPackage (rec {
--    pname = "PyRSS2Gen";
--    version = "1.1";
--    name = "${pname}-${version}";
+-  pysmi = buildPythonPackage rec {
+-    version = "0.0.7";
+-    name = "pysmi-${version}";
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "1rvf5jw9hknqz02rp1vg8abgb1lpa0bc65l7ylmlillqx7bswq3r";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pysmi/${name}.tar.gz";
+-      sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
 -    };
 -
--    # No tests in archive
+-    # Tests require pysnmp, which in turn requires pysmi => infinite recursion
 -    doCheck = false;
 -
+-    propagatedBuildInputs = with self; [ ply ];
+-
 -    meta = {
--      homepage = http://www.dalkescientific.om/Python/PyRSS2Gen.html;
--      description = "Library for generating RSS 2.0 feeds";
+-      homepage = http://pysmi.sf.net;
+-      description = "SNMP SMI/MIB Parser";
 -      license = licenses.bsd2;
--      maintainers = with maintainers; [ domenkozar ];
+-      platforms = platforms.all;
+-      maintainers = with maintainers; [ koral ];
 -    };
--  });
-+  PyRSS2Gen = callPackage ../development/python-modules/pyrss2gen { };
+-  };
++  pysmi = callPackage ../development/python-modules/pysmi { };
  
-   pysmi = buildPythonPackage rec {
-     version = "0.0.7";
+   pysnmp = buildPythonPackage rec {
+     version = "4.3.2";
