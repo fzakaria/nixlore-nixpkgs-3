@@ -1,37 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] wireguard: 0.0.20181006 -> 0.0.20181007
-Date: Fri, 26 Oct 2018 14:12:40 +0000
-Message-ID: <49154.patch.aa25fb3de4da@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] linux: 4.4.160 -> 4.4.161
+Date: Fri, 26 Oct 2018 14:12:41 +0000
+Message-ID: <49154.patch.1b3c777a979a@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/aa25fb3de4da907b9291f4d23f1b53f880610b31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/1b3c777a979ad5ef401f9c2627e4a2a910abb056
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97d2779059869653e2d97ed46da16842046eff81)
+(cherry picked from commit 3ad8afbf3e5cda12b402fa0ee80241741c8cf4cb)
 ---
- pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
-index ccd474839d62..2e0a4c3804c3 100644
---- a/pkgs/tools/networking/wireguard-tools/default.nix
-+++ b/pkgs/tools/networking/wireguard-tools/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 39e96d4b5dc2..641e368f74e6 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
- stdenv.mkDerivation rec {
-   name = "wireguard-tools-${version}";
--  version = "0.0.20181006";
-+  version = "0.0.20181007";
+ buildLinux (args // rec {
+-  version = "4.4.160";
++  version = "4.4.161";
+   extraMeta.branch = "4.4";
  
-   src = fetchzip {
-     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "0283slpyqb8d4cx9wyahqmqi4lwhzamc4i2710zid5y71vjgsgw3";
-+    sha256 = "1nrhwnccs6sqq1qs7yhxqb989inrc9n2saibpqs6ga6gb0pvpac6";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1i0wqccab2xxjsx58pgzgbmm5cclfd3hh3yjasnfrqsdaarxvgkd";
++    sha256 = "11rz66qvbcb6y3fz9k04jzn547sqdahqknd43imsr9sjgkaq60xy";
    };
- 
-   sourceRoot = "source/src/tools";
+ } // (args.argsOverride or {}))
