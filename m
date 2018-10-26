@@ -1,60 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.construct: 2.8.16 -> 2.9.45
-Date: Fri, 26 Oct 2018 14:11:30 +0000
-Message-ID: <49155.patch.654c3c86a60b@nixpkgs.nixlore.dev>
-In-Reply-To: <49155@nixpkgs.nixlore.dev>
-References: <49155@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] opencv3: Reduce closure size from 520 to 154 MiB
+Date: Fri, 26 Oct 2018 14:11:31 +0000
+Message-ID: <49154.patch.70647250bb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <49154@nixpkgs.nixlore.dev>
+References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49155/commits/654c3c86a60b152d672164a36b32258e3f459db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/70647250bb0fdbe3e98fd739ec7cecc5ac3a1b0e
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d117e3ccd8f8e3944d3e2777c06626e5c834a0e1)
+(cherry picked from commit c8a2533516b4174455601572c80298d0c23b08c8)
 ---
- .../python-modules/construct/default.nix      | 23 +++++++++++--------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/opencv/3.x.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
-index 680f6e02cd01..f8e739f0bc7d 100644
---- a/pkgs/development/python-modules/construct/default.nix
-+++ b/pkgs/development/python-modules/construct/default.nix
-@@ -1,23 +1,26 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, six, pytest }:
-+{ stdenv, buildPythonPackage, fetchFromGitHub
-+, six, pytest, arrow
-+}:
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+index dd87fa932604..64aa11e17634 100644
+--- a/pkgs/development/libraries/opencv/3.x.nix
++++ b/pkgs/development/libraries/opencv/3.x.nix
+@@ -165,6 +165,11 @@ stdenv.mkDerivation rec {
+       ${installExtraFiles face}
+     '');
  
- buildPythonPackage rec {
--  pname = "construct";
--  version = "2.8.16";
--  name = pname + "-" + version;
-+  pname   = "construct";
-+  version = "2.9.45";
- 
-   src = fetchFromGitHub {
--    owner = "construct";
--    repo = "construct";
--    rev = "v${version}";
--    sha256 = "0lzz1dy419n254qccch7yx4nkpwd0fsyjhnsnaf6ysgwzqxxv63j";
-+    owner  = pname;
-+    repo   = pname;
-+    rev    = "v${version}";
-+    sha256 = "0ig66xrzswpkhhmw123p2nvr15a9lxz54a1fmycfdh09327c1d3y";
-   };
- 
-   propagatedBuildInputs = [ six ];
- 
--  checkInputs = [ pytest ];
-+  checkInputs = [ pytest arrow ];
- 
-+  # TODO: figure out missing dependencies
-+  doCheck = false;
-   checkPhase = ''
--    py.test -k 'not test_numpy' tests
-+    py.test -k 'not test_numpy and not test_gallery' tests
-   '';
- 
-   meta = with stdenv.lib; {
++  postConfigure = ''
++    [ -e modules/core/version_string.inc ]
++    echo '"(build info elided)"' > modules/core/version_string.inc
++  '';
++
+   buildInputs =
+        [ zlib pcre hdf5 glog boost google-gflags protobuf ]
+     ++ lib.optional enablePython pythonPackages.python
