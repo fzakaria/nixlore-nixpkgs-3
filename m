@@ -1,125 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pythonPackages.pyutil: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:51 +0000
-Message-ID: <49192.patch.b290ffddf002@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pythonPackages.pywebkitgtk: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:52 +0000
+Message-ID: <49192.patch.221d364c82db@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/b290ffddf0024d61b880195e74c43b71e3c96440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/221d364c82db0ee03f5b45c3b8057fa429ab0f57
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyutil/default.nix         | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 38 +-------------
- 2 files changed, 51 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyutil/default.nix
+ .../python-modules/pywebkitgtk/default.nix    | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +---------------
+ 2 files changed, 28 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pywebkitgtk/default.nix
 
-diff --git a/pkgs/development/python-modules/pyutil/default.nix b/pkgs/development/python-modules/pyutil/default.nix
+diff --git a/pkgs/development/python-modules/pywebkitgtk/default.nix b/pkgs/development/python-modules/pywebkitgtk/default.nix
 new file mode 100644
-index 000000000000..8f875acac1bc
+index 000000000000..5448f5c6951d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyutil/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pywebkitgtk/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, setuptoolsDarcs
-+, setuptoolsTrial
-+, simplejson
-+, zbase32
-+, argparse
-+, twisted
-+, isPyPy
++, fetchurl
++, pkgs
++, pygtk
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyutil";
-+  version = "2.0.0";
++  pname = "pywebkitgtk";
++  version = "1.1.8";
++  format = "other";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1fsg9yz5mi2sb0h6c1vvcqchx56i89nbvdb5gfgv1ia3b2w5ra8c";
++  src = fetchurl {
++    url = "http://pywebkitgtk.googlecode.com/files/${pname}-${version}.tar.bz2";
++    sha256 = "1svlwyl61rvbqbcbalkg6pbf38yjyv7qkq9sx4x35yk69lscaac2";
 +  };
 +
-+  buildInputs = [ setuptoolsDarcs setuptoolsTrial ] ++ (if doCheck then [ simplejson ] else []);
-+  propagatedBuildInputs = [ zbase32 argparse twisted ];
-+
-+  # Tests fail because they try to write new code into the twisted
-+  # package, apparently some kind of plugin.
-+  doCheck = false;
-+
-+  prePatch = stdenv.lib.optionalString isPyPy ''
-+    grep -rl 'utf-8-with-signature-unix' ./ | xargs sed -i -e "s|utf-8-with-signature-unix|utf-8|g"
-+  '';
++  nativeBuildInputs = [ pkgs.pkgconfig ];
++  buildInputs = [ pygtk pkgs.gtk2 pkgs.libxml2 pkgs.libxslt pkgs.libsoup pkgs.webkitgtk24x-gtk2 pkgs.icu ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Pyutil, a collection of mature utilities for Python programmers";
-+
-+    longDescription = ''
-+      These are a few data structures, classes and functions which
-+      we've needed over many years of Python programming and which
-+      seem to be of general use to other Python programmers. Many of
-+      the modules that have existed in pyutil over the years have
-+      subsequently been obsoleted by new features added to the
-+      Python language or its standard library, thus showing that
-+      we're not alone in wanting tools like these.
-+    '';
-+
-+    homepage = http://allmydata.org/trac/pyutil;
-+    license = licenses.gpl2Plus;
++    homepage = "https://code.google.com/p/pywebkitgtk/";
++    description = "Python bindings for the WebKit GTK+ port";
++    license = licenses.lgpl2Plus;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5445e90a511e..df563f9af308 100644
+index df563f9af308..c647099e8253 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3492,43 +3492,7 @@ in {
+@@ -3494,28 +3494,7 @@ in {
  
-   pytzdata = callPackage ../development/python-modules/pytzdata { };
+   pyutil = callPackage ../development/python-modules/pyutil { };
  
--  pyutil = buildPythonPackage (rec {
--    name = "pyutil-2.0.0";
+-  pywebkitgtk = buildPythonPackage rec {
+-    name = "pywebkitgtk-${version}";
+-    version = "1.1.8";
+-    format = "other";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyutil/${name}.tar.gz";
--      sha256 = "1fsg9yz5mi2sb0h6c1vvcqchx56i89nbvdb5gfgv1ia3b2w5ra8c";
+-      url = "http://pywebkitgtk.googlecode.com/files/${name}.tar.bz2";
+-      sha256 = "1svlwyl61rvbqbcbalkg6pbf38yjyv7qkq9sx4x35yk69lscaac2";
 -    };
 -
--    buildInputs = with self; [ setuptoolsDarcs setuptoolsTrial ] ++ (if doCheck then [ simplejson ] else []);
--    propagatedBuildInputs = with self; [ zbase32 argparse twisted ];
--    # Tests fail because they try to write new code into the twisted
--    # package, apparently some kind of plugin.
--    doCheck = false;
--
--    prePatch = optionalString isPyPy ''
--      grep -rl 'utf-8-with-signature-unix' ./ | xargs sed -i -e "s|utf-8-with-signature-unix|utf-8|g"
--    '';
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = [
+-      pkgs.gtk2 self.pygtk pkgs.libxml2
+-      pkgs.libxslt pkgs.libsoup pkgs.webkitgtk24x-gtk2 pkgs.icu
+-    ];
 -
 -    meta = {
--      description = "Pyutil, a collection of mature utilities for Python programmers";
--
--      longDescription = ''
--        These are a few data structures, classes and functions which
--        we've needed over many years of Python programming and which
--        seem to be of general use to other Python programmers. Many of
--        the modules that have existed in pyutil over the years have
--        subsequently been obsoleted by new features added to the
--        Python language or its standard library, thus showing that
--        we're not alone in wanting tools like these.
--      '';
--
--      homepage = http://allmydata.org/trac/pyutil;
--
--      license = licenses.gpl2Plus;
+-      homepage = "https://code.google.com/p/pywebkitgtk/";
+-      description = "Python bindings for the WebKit GTK+ port";
+-      license = licenses.lgpl2Plus;
 -    };
--  });
--
-+  pyutil = callPackage ../development/python-modules/pyutil { };
+-  };
++  pywebkitgtk = callPackage ../development/python-modules/pywebkitgtk { };
  
-   pywebkitgtk = buildPythonPackage rec {
-     name = "pywebkitgtk-${version}";
+   pywinrm = callPackage ../development/python-modules/pywinrm { };
+ 
