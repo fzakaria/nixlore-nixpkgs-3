@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whois: 5.3.2 -> 5.4.0
-Date: Fri, 26 Oct 2018 18:49:37 +0000
-Message-ID: <49176.c433508059@nixpkgs.nixlore.dev>
-In-Reply-To: <49176@nixpkgs.nixlore.dev>
-References: <49176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.2 -> 8.0.3
+Date: Fri, 26 Oct 2018 18:51:02 +0000
+Message-ID: <49173.c433508446@nixpkgs.nixlore.dev>
+In-Reply-To: <49173@nixpkgs.nixlore.dev>
+References: <49173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49176#issuecomment-433508059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49173#issuecomment-433508446
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49176&attempt_id=9f1e5972-1164-4710-9fb2-f1783787451a)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49173&attempt_id=d6b70d9f-f80a-4f0f-9a7b-78b399b95dfd)
 
-Attempted: whois
+Attempted: firefoxPackages.tor-browser
 
 Partial log (click to expand)
 ```
-install -m 0644 whois.conf.5 /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0/share/man/man5/
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0
-shrinking /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0/bin/whois
-gzipping man pages under /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0/bin
-patching script interpreter paths in /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0
-checking for references to /build in /nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0...
-/nix/store/jd4dfya89j0nq3j2c511k533in5albsq-whois-5.4.0
+   Compiling gkrust-shared v0.1.0 (/build/tor-browser/toolkit/library/rust/shared)
+   Compiling gkrust v0.1.0 (/build/tor-browser/toolkit/library/rust)
+    Finished release [optimized] target(s) in 23m 55s
+make[3]: Leaving directory '/build/tor-browser/obj-aarch64-unknown-linux-gnu/toolkit/library/rust'
+make[2]: Leaving directory '/build/tor-browser/obj-aarch64-unknown-linux-gnu'
+make[1]: *** [/build/tor-browser/config/recurse.mk:33: compile] Error 2
+make[1]: Leaving directory '/build/tor-browser/obj-aarch64-unknown-linux-gnu'
+make: *** [/build/tor-browser/config/rules.mk:434: default] Error 2
+builder for '/nix/store/9zdzsippbj540l1ngkbax945v21h5sdy-tor-browser-unwrapped-8.0.3.drv' failed with exit code 2
+error: build of '/nix/store/9zdzsippbj540l1ngkbax945v21h5sdy-tor-browser-unwrapped-8.0.3.drv' failed
 ```
