@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh: 7.7p1 -> 7.9p1
-Date: Thu, 25 Oct 2018 23:18:52 +0000
-Message-ID: <48784.c433236795@nixpkgs.nixlore.dev>
-In-Reply-To: <48784@nixpkgs.nixlore.dev>
-References: <48784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fmtlib: add pkgconfig
+Date: Fri, 26 Oct 2018 00:22:47 +0000
+Message-ID: <48960.c433247531@nixpkgs.nixlore.dev>
+In-Reply-To: <48960@nixpkgs.nixlore.dev>
+References: <48960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48784#issuecomment-433236795
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48960#issuecomment-433247531
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oops, saw your comment too late
+@Mic92 I went ahead and already updated this PR to pull from `fmt`'s master, I just don't know if it's prudent or appropriate for `nixpkgs`. I'm looking for some encouragement one way or the other.
