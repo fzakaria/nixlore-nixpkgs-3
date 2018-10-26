@@ -1,58 +1,51 @@
 From: =?utf-8?q?Kristoffer_Th=C3=B8mt_Ravneberg?= <ktra@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] gitlab: 11.2.3 -> 11.3.4
-Date: Fri, 26 Oct 2018 14:11:38 +0000
-Message-ID: <49154.patch.0d110efa2b8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] gitlab-ee: Add ee rubyEnv, fixes regression introduced by 11.3.0 in #45574
+Date: Fri, 26 Oct 2018 14:11:39 +0000
+Message-ID: <49154.patch.71f195761f72@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/0d110efa2b8def11adeefe6f32b2dbd04a9dea9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/71f195761f72a3a4227c94d3e3ce4f65a37f58f6
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d837338d6b16146cc4d388f223c8bed878546061)
+(cherry picked from commit 0083ca12664a4fbda9a8716267c5173676a8194a)
 ---
- .../applications/version-management/gitlab/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../version-management/gitlab/Gemfile         |  446 --
+ .../version-management/gitlab/Gemfile.lock    | 1202 ------
+ .../version-management/gitlab/default.nix     |    2 +-
+ .../version-management/gitlab/gemset.nix      | 3560 ----------------
+ .../gitlab/rubyEnv-ce/Gemfile                 |  446 ++
+ .../gitlab/rubyEnv-ce/Gemfile.lock            | 1202 ++++++
+ .../gitlab/rubyEnv-ce/gemset.nix              | 3560 ++++++++++++++++
+ .../gitlab/rubyEnv-ee/Gemfile                 |  461 +++
+ .../gitlab/rubyEnv-ee/Gemfile.lock            | 1239 ++++++
+ .../gitlab/rubyEnv-ee/gemset.nix              | 3681 +++++++++++++++++
+ 10 files changed, 10590 insertions(+), 5209 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/gitlab/Gemfile
+ delete mode 100644 pkgs/applications/version-management/gitlab/Gemfile.lock
+ delete mode 100644 pkgs/applications/version-management/gitlab/gemset.nix
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
+ create mode 100644 pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
 
+[nixlore: this patch is 434412 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/version-management/gitlab/Gemfile b/pkgs/applications/version-management/gitlab/Gemfile
+diff --git a/pkgs/applications/version-management/gitlab/Gemfile.lock b/pkgs/applications/version-management/gitlab/Gemfile.lock
 diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index 98e2e739e0d7..c66260912612 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -11,29 +11,29 @@ let
-     groups = [ "default" "unicorn" "ed25519" "metrics" ];
-   };
- 
--  version = "11.3.0";
-+  version = "11.3.4";
- 
-   sources = if gitlabEnterprise then {
-     gitlabDeb = fetchurl {
-       url = "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_${version}-ee.0_amd64.deb/download.deb";
--      sha256 = "1l5cfbc45xa3gq90wyly3szn93szh162g9szc6dnkqx0db70j9l3";
-+      sha256 = "1cgwm6g1mij1958mdyds8f76qjw39nllsr23dvsqgf60h4vbsdfd";
-     };
-     gitlab = fetchFromGitLab {
-       owner = "gitlab-org";
-       repo = "gitlab-ee";
-       rev = "v${version}-ee";
--      sha256 = "0gmainjhs21hipbvshga5dzkjrpmlkk9vxxnxgwjaqbg9wrhw47m";
-+      sha256 = "1ifaa879l85d4yfzrgszrgj04bfjxjh3n7v31zfb6lsqmh87xbm4";
-     };
-   } else {
-     gitlabDeb = fetchurl {
-       url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_${version}-ce.0_amd64.deb/download.deb";
--      sha256 = "162xy8xpa2qhz10nh2dw0vbd0665pz9984vnim9i30xcafr5picq";
-+      sha256 = "0hls81ns9n10xrzw0b9pn1916445irqrysbicsdl8kdn83ds35p7";
-     };
-     gitlab = fetchFromGitLab {
-       owner = "gitlab-org";
-       repo = "gitlab-ce";
-       rev = "v${version}";
--      sha256 = "158n2qnp1zsj5kk2w3v9xyakgdb739n955hlq3i9sl80q8f4xda3";
-+      sha256 = "0dymr706yn917niybg2gj1pkgrzgiirbv4ib9pkgs140kbf3hn0c";
-     };
-   };
- 
+diff --git a/pkgs/applications/version-management/gitlab/gemset.nix b/pkgs/applications/version-management/gitlab/gemset.nix
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/71f195761f72a3a4227c94d3e3ce4f65a37f58f6.patch
