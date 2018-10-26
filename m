@@ -1,84 +1,70 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] pythonPackages.rencode: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:56 +0000
-Message-ID: <49192.patch.bb8ea04dc92d@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] pythonPackages.retry_decotrator: refactor move to pyhton-modules
+Date: Fri, 26 Oct 2018 20:44:57 +0000
+Message-ID: <49192.patch.f55e577dc4cb@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/bb8ea04dc92d36a8b82b440ea146343ee1a646a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/f55e577dc4cb36f18f01a8be3d686805de81834c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rencode/default.nix        | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 28 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/rencode/default.nix
+ .../retry_decorator/default.nix               | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 +----------
+ 2 files changed, 22 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/retry_decorator/default.nix
 
-diff --git a/pkgs/development/python-modules/rencode/default.nix b/pkgs/development/python-modules/rencode/default.nix
+diff --git a/pkgs/development/python-modules/retry_decorator/default.nix b/pkgs/development/python-modules/retry_decorator/default.nix
 new file mode 100644
-index 000000000000..ac041d664ae4
+index 000000000000..15ab826b0a64
 --- /dev/null
-+++ b/pkgs/development/python-modules/rencode/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/retry_decorator/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
-+, isPy33
-+, fetchgit
-+, cython
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "rencode";
-+  version = "git20150810";
-+  disabled = isPy33;
++  pname = "retry_decorator";
++  version = "1.0.0";
 +
-+  src = fetchgit {
-+    url = https://github.com/aresch/rencode;
-+    rev = "b45e04abdca0dea36e383a8199783269f186c99e";
-+    sha256 = "b4bd82852d4220e8a9493d3cfaecbc57b1325708a2d48c0f8acf262edb10dc40";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "086zahyb6yn7ggpc58909c5r5h3jz321i1694l1c28bbpaxnlk88";
 +  };
 +
-+  buildInputs = [ cython ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/aresch/rencode;
-+    description = "Fast (basic) object serialization similar to bencode";
-+    license = licenses.gpl3;
++    homepage = https://github.com/pnpnpn/retry-decorator;
++    description = "Retry Decorator for python functions";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 155401efc051..a60470931c3a 100644
+index a60470931c3a..60b7b54f8203 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3512,25 +3512,7 @@ in {
+@@ -3532,17 +3532,7 @@ in {
+   requests-toolbelt = callPackage ../development/python-modules/requests-toolbelt { };
+   requests_toolbelt = self.requests-toolbelt; # Old attr, 2017-09-26
  
-   rbtools = callPackage ../development/python-modules/rbtools { };
- 
--  rencode = buildPythonPackage rec {
--    name = "rencode-${version}";
--    version = "git20150810";
--    disabled = isPy33;
--
--    src = pkgs.fetchgit {
--      url = https://github.com/aresch/rencode;
--      rev = "b45e04abdca0dea36e383a8199783269f186c99e";
--      sha256 = "b4bd82852d4220e8a9493d3cfaecbc57b1325708a2d48c0f8acf262edb10dc40";
+-  retry_decorator = buildPythonPackage rec {
+-    name = "retry_decorator-1.0.0";
+-    src = pkgs.fetchurl {
+-      url = mirror://pypi/r/retry_decorator/retry_decorator-1.0.0.tar.gz;
+-      sha256 = "086zahyb6yn7ggpc58909c5r5h3jz321i1694l1c28bbpaxnlk88";
 -    };
--
--    buildInputs = with self; [ cython ];
--
 -    meta = {
--      homepage = https://github.com/aresch/rencode;
--      description = "Fast (basic) object serialization similar to bencode";
--      license = licenses.gpl3;
+-      homepage = https://github.com/pnpnpn/retry-decorator;
+-      license = licenses.mit;
 -    };
 -  };
-+  rencode = callPackage ../development/python-modules/rencode { };
++  retry_decorator = callPackage ../development/python-modules/retry_decorator { };
  
-   reportlab = callPackage ../development/python-modules/reportlab { };
- 
+   quandl = callPackage ../development/python-modules/quandl { };
+   # alias for an older package which did not support Python 3
