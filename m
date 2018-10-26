@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Plasma5 task manager is too slow
-Date: Fri, 26 Oct 2018 16:57:44 +0000
-Message-ID: <49162.c433475066@nixpkgs.nixlore.dev>
-In-Reply-To: <49162@nixpkgs.nixlore.dev>
-References: <49162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eternal-terminal: enable darwin build.
+Date: Fri, 26 Oct 2018 16:59:28 +0000
+Message-ID: <49167.merged.1540573168@nixpkgs.nixlore.dev>
+In-Reply-To: <49167@nixpkgs.nixlore.dev>
+References: <49167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49162#issuecomment-433475066
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49167
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is probably an upstream issue, but since we don't know that yet
-
-I don't see how this could be related to NixOS.
-
-I think it would be a good idea to report this at their [bugtracker](https://bugs.kde.org/).
+Merged into master as 145627391b10d32496f2900b1b05146c0b303e95.
