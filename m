@@ -1,96 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] pythonPackages.fasteners: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:26 +0000
-Message-ID: <49192.patch.31c141fa2784@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] pythonPackages.aioeventlet: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:27 +0000
+Message-ID: <49192.patch.b4aea5ffda3c@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/31c141fa2784ce5579ad32d0db4b3607c019acc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/b4aea5ffda3c62a686d168309b48e257e20228fe
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fasteners/default.nix      | 35 +++++++++++++++++++
+ .../python-modules/aioeventlet/default.nix    | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 24 +------------
  2 files changed, 36 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/fasteners/default.nix
+ create mode 100644 pkgs/development/python-modules/aioeventlet/default.nix
 
-diff --git a/pkgs/development/python-modules/fasteners/default.nix b/pkgs/development/python-modules/fasteners/default.nix
+diff --git a/pkgs/development/python-modules/aioeventlet/default.nix b/pkgs/development/python-modules/aioeventlet/default.nix
 new file mode 100644
-index 000000000000..77a6f9b04088
+index 000000000000..73d4b278058e
 --- /dev/null
-+++ b/pkgs/development/python-modules/fasteners/default.nix
++++ b/pkgs/development/python-modules/aioeventlet/default.nix
 @@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, monotonic
-+, testtools
++, eventlet
++, trollius
++, asyncio
++, mock
 +, python
-+, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fasteners";
-+  version = "0.14.1";
++  pname = "aioeventlet";
++  version = "0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "063y20kx01ihbz2mziapmjxi2cd0dq48jzg587xdsdp07xvpcz22";
++    sha256 = "19krvycaiximchhv1hcfhz81249m3w3jrbp2h4apn1yf4yrc4y7y";
 +  };
 +
-+  propagatedBuildInputs = [ six monotonic testtools ];
++  propagatedBuildInputs = [ eventlet trollius asyncio ];
++  buildInputs = [ mock ];
 +
++  # 2 tests error out
++  doCheck = false;
 +  checkPhase = ''
-+    ${python.interpreter} -m unittest discover
++    ${python.interpreter} runtests.py
 +  '';
 +
-+  # Tests are written for Python 3.x only (concurrent.futures)
-+  doCheck = isPy3k;
-+
 +  meta = with stdenv.lib; {
-+    description = "Fasteners";
-+    homepage = https://github.com/harlowja/fasteners;
++    description = "aioeventlet implements the asyncio API (PEP 3156) on top of eventlet. It makes";
++    homepage = http://aioeventlet.readthedocs.org/;
 +    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7188cdfbee70..5ccefd5ac6ff 100644
+index 5ccefd5ac6ff..d7b2f5f66b73 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3033,29 +3033,7 @@ in {
+@@ -3035,29 +3035,7 @@ in {
  
-   retrying = callPackage ../development/python-modules/retrying { };
+   fasteners = callPackage ../development/python-modules/fasteners { };
  
--  fasteners = buildPythonPackage rec {
--    name = "fasteners-${version}";
--    version = "0.14.1";
+-  aioeventlet = buildPythonPackage rec {
+-    name = "aioeventlet-${version}";
+-    version = "0.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/f/fasteners/${name}.tar.gz";
--      sha256 = "063y20kx01ihbz2mziapmjxi2cd0dq48jzg587xdsdp07xvpcz22";
+-      url = "mirror://pypi/a/aioeventlet/aioeventlet-0.4.tar.gz";
+-      sha256 = "19krvycaiximchhv1hcfhz81249m3w3jrbp2h4apn1yf4yrc4y7y";
 -    };
 -
--    propagatedBuildInputs = with self; [ six monotonic testtools ];
+-    propagatedBuildInputs = with self; [ eventlet trollius asyncio ];
+-    buildInputs = with self; [ mock ];
 -
+-    # 2 tests error out
+-    doCheck = false;
 -    checkPhase = ''
--      ${python.interpreter} -m unittest discover
+-      ${python.interpreter} runtests.py
 -    '';
--    # Tests are written for Python 3.x only (concurrent.futures)
--    doCheck = isPy3k;
--
 -
 -    meta = with stdenv.lib; {
--      description = "Fasteners";
--      homepage = https://github.com/harlowja/fasteners;
+-      description = "aioeventlet implements the asyncio API (PEP 3156) on top of eventlet. It makes";
+-      homepage = http://aioeventlet.readthedocs.org/;
 -    };
 -  };
-+  fasteners = callPackage ../development/python-modules/fasteners { };
++  aioeventlet = callPackage ../development/python-modules/aioeventlet { };
  
-   aioeventlet = buildPythonPackage rec {
-     name = "aioeventlet-${version}";
+   olefile = callPackage ../development/python-modules/olefile { };
+ 
