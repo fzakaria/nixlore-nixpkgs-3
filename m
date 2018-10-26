@@ -1,54 +1,60 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] thunderbird: Remove buildconfig
+Subject: [PATCH 1/1] python.pkgs.construct: 2.8.16 -> 2.9.45
 Date: Fri, 26 Oct 2018 14:11:30 +0000
-Message-ID: <49154.patch.e11239eb6d20@nixpkgs.nixlore.dev>
-In-Reply-To: <49154@nixpkgs.nixlore.dev>
-References: <49154@nixpkgs.nixlore.dev>
+Message-ID: <49155.patch.654c3c86a60b@nixpkgs.nixlore.dev>
+In-Reply-To: <49155@nixpkgs.nixlore.dev>
+References: <49155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/e11239eb6d20dc37f13033e9c9ac17c4deb2421f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49155/commits/654c3c86a60b152d672164a36b32258e3f459db3
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reduces the closure size from 1689 MiB to 425 MiB.
-
-(cherry picked from commit 2be42950c3b726f3cbf8c0198c66190aed094121)
+(cherry picked from commit d117e3ccd8f8e3944d3e2777c06626e5c834a0e1)
 ---
- .../networking/mailreaders/thunderbird/default.nix       | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/construct/default.nix      | 23 +++++++++++--------
+ 1 file changed, 13 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index e0bedeb2f045..419cc2fd2d84 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -47,14 +47,17 @@ in stdenv.mkDerivation rec {
-   # from firefox + m4 + wrapperTool
-   nativeBuildInputs = [ m4 autoconf213 which gnused pkgconfig perl python wrapperTool cargo rustc ];
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 680f6e02cd01..f8e739f0bc7d 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
+@@ -1,23 +1,26 @@
+-{ stdenv, buildPythonPackage, fetchFromGitHub, six, pytest }:
++{ stdenv, buildPythonPackage, fetchFromGitHub
++, six, pytest, arrow
++}:
  
--  # https://bugzilla.mozilla.org/show_bug.cgi?format=default&id=1479540
--  # https://hg.mozilla.org/releases/mozilla-release/rev/bc651d3d910c
-   patches = [
-+    # https://bugzilla.mozilla.org/show_bug.cgi?format=default&id=1479540
-+    # https://hg.mozilla.org/releases/mozilla-release/rev/bc651d3d910c
-     (fetchpatch {
-       name = "bc651d3d910c.patch";
-       url = "https://hg.mozilla.org/releases/mozilla-release/raw-rev/bc651d3d910c";
-       sha256 = "0iybkadsgsf6a3pq3jh8z1p110vmpkih8i35jfj8micdkhxzi89g";
-     })
-+
-+    # Remove buildconfig.html to prevent a dependency on clang etc.
-+    ../../browsers/firefox/no-buildconfig.patch
-   ];
+ buildPythonPackage rec {
+-  pname = "construct";
+-  version = "2.8.16";
+-  name = pname + "-" + version;
++  pname   = "construct";
++  version = "2.9.45";
  
-   configureFlags =
-@@ -191,6 +194,8 @@ in stdenv.mkDerivation rec {
-       "$out/bin/thunderbird" --version
-     '';
+   src = fetchFromGitHub {
+-    owner = "construct";
+-    repo = "construct";
+-    rev = "v${version}";
+-    sha256 = "0lzz1dy419n254qccch7yx4nkpwd0fsyjhnsnaf6ysgwzqxxv63j";
++    owner  = pname;
++    repo   = pname;
++    rev    = "v${version}";
++    sha256 = "0ig66xrzswpkhhmw123p2nvr15a9lxz54a1fmycfdh09327c1d3y";
+   };
  
-+  disallowedRequisites = [ stdenv.cc ];
-+
+   propagatedBuildInputs = [ six ];
+ 
+-  checkInputs = [ pytest ];
++  checkInputs = [ pytest arrow ];
+ 
++  # TODO: figure out missing dependencies
++  doCheck = false;
+   checkPhase = ''
+-    py.test -k 'not test_numpy' tests
++    py.test -k 'not test_numpy and not test_gallery' tests
+   '';
+ 
    meta = with stdenv.lib; {
-     description = "A full-featured e-mail client";
-     homepage = http://www.mozilla.org/thunderbird/;
