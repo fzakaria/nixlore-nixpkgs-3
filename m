@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
-Date: Fri, 26 Oct 2018 08:30:40 +0000
-Message-ID: <49137.c433330705@nixpkgs.nixlore.dev>
+Date: Fri, 26 Oct 2018 08:31:12 +0000
+Message-ID: <49137.c433330867@nixpkgs.nixlore.dev>
 In-Reply-To: <49137@nixpkgs.nixlore.dev>
 References: <49137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49137#issuecomment-433330705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49137#issuecomment-433330867
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49137&attempt_id=5b752ac7-57e1-4086-9d21-da18b9f75656)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49137&attempt_id=df882d18-3f90-48ef-86d3-90ce5f019298)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: slurm
+Attempted: slurm
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/5bpiax51vkz2kdalj526nddm1zw9k02n-slurm-18.08.3.1
 ```
