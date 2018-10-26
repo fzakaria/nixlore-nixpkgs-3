@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.8.3 -> 1.8.4, drop included patch \o/
-Date: Fri, 26 Oct 2018 18:56:40 +0000
-Message-ID: <49177.c433510121@nixpkgs.nixlore.dev>
-In-Reply-To: <49177@nixpkgs.nixlore.dev>
-References: <49177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.2 -> 8.0.3
+Date: Fri, 26 Oct 2018 19:02:02 +0000
+Message-ID: <49173.c433511655@nixpkgs.nixlore.dev>
+In-Reply-To: <49173@nixpkgs.nixlore.dev>
+References: <49173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49177#issuecomment-433510121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49173#issuecomment-433511655
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49177&attempt_id=9f5948e6-2996-4902-a537-c8082c9a9748)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49173&attempt_id=390d9976-6f0a-44ce-97b9-e137fab7a9b9)
 
-Attempted: libgcrypt
+Attempted: firefoxPackages.tor-browser
 
 Partial log (click to expand)
 ```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0y1r5z9ycz11a9v4w39l69mf08k2a9w9-libgcrypt-1.8.4-dev/bin
-patching script interpreter paths in /nix/store/0y1r5z9ycz11a9v4w39l69mf08k2a9w9-libgcrypt-1.8.4-dev
-/nix/store/0y1r5z9ycz11a9v4w39l69mf08k2a9w9-libgcrypt-1.8.4-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/0y1r5z9ycz11a9v4w39l69mf08k2a9w9-libgcrypt-1.8.4-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/yamaps3b10k1rzggdh7czasn9vm66nvr-libgcrypt-1.8.4-info
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/yamaps3b10k1rzggdh7czasn9vm66nvr-libgcrypt-1.8.4-info
-checking for references to /build in /nix/store/yamaps3b10k1rzggdh7czasn9vm66nvr-libgcrypt-1.8.4-info...
-/nix/store/47jqqbc0cnf34z0cw88fs6y0qcaill5v-libgcrypt-1.8.4
+cannot build derivation '/nix/store/vqhk2zgl0hiy6s1k22mnb54xjlzbxf55-hook.drv': 1 dependencies couldn't be built
+
+trying https://github.com/SLNOS/tor-browser/archive/bd512ad9c40069adfc983f4f03dbd9d220cdf2f9.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   159    0   159    0     0    404      0 --:--:-- --:--:-- --:--:--   403
+100  367M    0  367M    0     0  7995k      0 --:--:--  0:00:47 --:--:-- 7203k
+unpacking source archive /build/bd512ad9c40069adfc983f4f03dbd9d220cdf2f9.tar.gz
+cannot build derivation '/nix/store/506bifjy2781qwvp2s7cfvm96g71lh0p-tor-browser-unwrapped-8.0.3.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/506bifjy2781qwvp2s7cfvm96g71lh0p-tor-browser-unwrapped-8.0.3.drv' failed
 ```
