@@ -1,15 +1,25 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam won't install - cannot download libvulkan1.deb from any mirror
-Date: Fri, 26 Oct 2018 06:38:16 +0000
-Message-ID: <49048.c433302880@nixpkgs.nixlore.dev>
-In-Reply-To: <49048@nixpkgs.nixlore.dev>
-References: <49048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Package modem-manager-gui
+Date: Fri, 26 Oct 2018 07:04:02 +0000
+Message-ID: <48959.rc228423529@nixpkgs.nixlore.dev>
+In-Reply-To: <48959.patch.29080af27f67@nixpkgs.nixlore.dev>
+References: <48959@nixpkgs.nixlore.dev> <48959.patch.29080af27f67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49048#issuecomment-433302880
-X-GitHub-Login: DIzFer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228423529
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this happens on unstable too.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -12389,7 +12389,7 @@ let
+>        export PERL_MB_OPT="--install_base=$out --prefix=$out"
+>        substituteInPlace Po4aBuilder.pm --replace "\$self->install_sets(\$self->installdirs)->{'bindoc'}" "'$out/share/man/man1'"
+>      '';
+> -    buildPhase = "perl Build.PL --install_base=$out; ./Build build";
+> +    buildPhase = "perl Build.PL --install_base=$out --install_path=\"sbin=$out/bin\" --install_path=\"lib=$out/lib/perl5/site_perl\"; ./Build build ";
+
+Why a this needed?
+
+Is not there something like `python.sitePackages` for Perl so the path does not need to be specified manually?
