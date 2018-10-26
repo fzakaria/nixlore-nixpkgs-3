@@ -1,39 +1,37 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] wireguard-go: 0.0.20180613 -> 0.0.20181001
-Date: Fri, 26 Oct 2018 14:12:39 +0000
-Message-ID: <49154.patch.9787b0c11d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] wireguard: 0.0.20181006 -> 0.0.20181007
+Date: Fri, 26 Oct 2018 14:12:40 +0000
+Message-ID: <49154.patch.aa25fb3de4da@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/9787b0c11d295dd26497e387892ce75b8e7b3f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/aa25fb3de4da907b9291f4d23f1b53f880610b31
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fed0a4ec94cacca2ebec9b6f2929d65bac0e60cd)
+(cherry picked from commit 97d2779059869653e2d97ed46da16842046eff81)
 ---
- pkgs/tools/networking/wireguard-go/default.nix | 4 ++--
+ pkgs/tools/networking/wireguard-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-index c6b8cb242fdc..a6a32ccf12ad 100644
---- a/pkgs/tools/networking/wireguard-go/default.nix
-+++ b/pkgs/tools/networking/wireguard-go/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/networking/wireguard-tools/default.nix b/pkgs/tools/networking/wireguard-tools/default.nix
+index ccd474839d62..2e0a4c3804c3 100644
+--- a/pkgs/tools/networking/wireguard-tools/default.nix
++++ b/pkgs/tools/networking/wireguard-tools/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
  
- buildGoPackage rec {
-   name = "wireguard-go-${version}";
--  version = "0.0.20180613";
-+  version = "0.0.20181001";
- 
-   goPackagePath = "git.zx2c4.com/wireguard-go";
+ stdenv.mkDerivation rec {
+   name = "wireguard-tools-${version}";
+-  version = "0.0.20181006";
++  version = "0.0.20181007";
  
    src = fetchzip {
-     url = "https://git.zx2c4.com/wireguard-go/snapshot/wireguard-go-${version}.tar.xz";
--    sha256 = "0pvg7s1kyn48az54lsnyn1ryhjk0flmpz5dx520rc94g6xn88fic";
-+    sha256 = "0yh9f58xn8kcq3wgx2s8j19k2h1vbmg70fn5gvw9k98f5mzynls3";
+     url = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "0283slpyqb8d4cx9wyahqmqi4lwhzamc4i2710zid5y71vjgsgw3";
++    sha256 = "1nrhwnccs6sqq1qs7yhxqb989inrc9n2saibpqs6ga6gb0pvpac6";
    };
  
-   goDeps = ./deps.nix;
+   sourceRoot = "source/src/tools";
