@@ -1,82 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] pythonPackages.pdfkit: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:42 +0000
-Message-ID: <49192.patch.1bef381a2479@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pythonPackages.pg8000: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:43 +0000
+Message-ID: <49192.patch.a5324af5f0fc@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/1bef381a2479b82a88b9265633295e0f26647a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/a5324af5f0fc347588f96727385865e62ec9a1d7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pdfkit/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pdfkit/default.nix
+ .../python-modules/pg8000/default.nix         | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 ++-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pg8000/default.nix
 
-diff --git a/pkgs/development/python-modules/pdfkit/default.nix b/pkgs/development/python-modules/pdfkit/default.nix
+diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
 new file mode 100644
-index 000000000000..c797c57c40f9
+index 000000000000..65301a8c4067
 --- /dev/null
-+++ b/pkgs/development/python-modules/pdfkit/default.nix
++++ b/pkgs/development/python-modules/pg8000/default.nix
 @@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, pytz
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pdfkit";
-+  version = "0.5.0";
++  pname = "pg8000";
++  version = "1.10.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "1p1m6gp51ql3wzjs2iwds8sc3hg1i48yysii9inrky6qc3s6q5vf";
++    sha256 = "188658db63c2ca931ae1bf0167b34efaac0ecc743b707f0118cc4b87e90ce488";
 +  };
 +
-+  # tests are not distributed
-+  doCheck = false;
++  propagatedBuildInputs = [ pytz ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/pdfkit;
-+    description = "Wkhtmltopdf python wrapper to convert html to pdf using the webkit rendering engine and qt";
-+    license = licenses.mit;
++    homepage = https://github.com/realazthat/aiopg8000;
++    description = "PostgreSQL interface library, for asyncio";
++    maintainers = with maintainers; [ garbas domenkozar ];
++    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0824d459b66..543d7a48b01f 100644
+index 543d7a48b01f..ae91ddf66a9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3115,25 +3115,7 @@ in {
+@@ -3117,23 +3117,9 @@ in {
  
-   pexpect = callPackage ../development/python-modules/pexpect { };
+   pdfkit = callPackage ../development/python-modules/pdfkit { };
  
--  pdfkit = buildPythonPackage rec {
--    name = "pdfkit-${version}";
--    version = "0.5.0";
+-    periodictable = callPackage ../development/python-modules/periodictable { };
++  periodictable = callPackage ../development/python-modules/periodictable { };
+ 
+-  pg8000 = buildPythonPackage rec {
+-    name = "pg8000-1.10.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pdfkit/${name}.zip";
--      sha256 = "1p1m6gp51ql3wzjs2iwds8sc3hg1i48yysii9inrky6qc3s6q5vf";
+-      url = "mirror://pypi/p/pg8000/${name}.tar.gz";
+-      sha256 = "188658db63c2ca931ae1bf0167b34efaac0ecc743b707f0118cc4b87e90ce488";
 -    };
 -
--    buildInputs = with self; [ ];
--    # tests are not distributed
--    doCheck = false;
+-    propagatedBuildInputs = with self; [ pytz ];
 -
 -    meta = {
--      homepage = https://pypi.python.org/pypi/pdfkit;
--      description = "Wkhtmltopdf python wrapper to convert html to pdf using the webkit rendering engine and qt";
--      license = licenses.mit;
+-      maintainers = with maintainers; [ garbas domenkozar ];
+-      platforms = platforms.linux;
 -    };
 -  };
-+  pdfkit = callPackage ../development/python-modules/pdfkit { };
++  pg8000 = callPackage ../development/python-modules/pg8000 { };
  
-     periodictable = callPackage ../development/python-modules/periodictable { };
+   pgspecial = callPackage ../development/python-modules/pgspecial { };
  
