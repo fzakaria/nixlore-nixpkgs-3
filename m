@@ -1,32 +1,32 @@
 From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] nixos/emby : use the dataDir option
-Date: Fri, 26 Oct 2018 14:12:18 +0000
-Message-ID: <49154.patch.ec61247898d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] nixos/emby : delete programData hardcode in pkg
+Date: Fri, 26 Oct 2018 14:12:19 +0000
+Message-ID: <49154.patch.2c5f94b83671@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/ec61247898d377f74fc62df2d6a141f32aaa6b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/2c5f94b83671bcaa85bc96fb6411a1aec6224471
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d43e2a86144d1834019e4917aad60a35d1e68ca)
+(cherry picked from commit 751c64754fd289a6bef611979de671519d4745d0)
 ---
- nixos/modules/services/misc/emby.nix | 2 +-
+ pkgs/servers/emby/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
-index 151edd0e761a..0ad4a3f7376f 100644
---- a/nixos/modules/services/misc/emby.nix
-+++ b/nixos/modules/services/misc/emby.nix
-@@ -55,7 +55,7 @@ in
-         User = cfg.user;
-         Group = cfg.group;
-         PermissionsStartOnly = "true";
--        ExecStart = "${pkgs.emby}/bin/emby";
-+        ExecStart = "${pkgs.emby}/bin/emby -programdata ${cfg.dataDir}";
-         Restart = "on-failure";
-       };
-     };
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 932d070577e6..12b0dde0c9b4 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [
+         sqlite
+       ]}" \
+-      --add-flags "$out/opt/emby-server/EmbyServer.dll -programdata /var/lib/emby/ProgramData-Server -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
++      --add-flags "$out/opt/emby-server/EmbyServer.dll -ffmpeg ${ffmpeg}/bin/ffmpeg -ffprobe ${ffmpeg}/bin/ffprobe"
+   '';
+ 
+   meta =  with stdenv.lib; {
