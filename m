@@ -1,29 +1,31 @@
-From: =?utf-8?q?Philipp_Steinpa=C3=9F?= <philipp@xndr.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: update package set The CRAN snapshot is at 2018-10-25. Bioc is still at 3.8
-Date: Fri, 26 Oct 2018 20:07:12 +0000
-Message-ID: <49188.patch.10741259c0e7@nixpkgs.nixlore.dev>
-In-Reply-To: <49188@nixpkgs.nixlore.dev>
-References: <49188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.03] mosquitto: 1.4.14 ->1.5.3
+Date: Fri, 26 Oct 2018 20:08:29 +0000
+Message-ID: <49187.c433528567@nixpkgs.nixlore.dev>
+In-Reply-To: <49187@nixpkgs.nixlore.dev>
+References: <49187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49188/commits/10741259c0e76c851177bd81d982036ad9a1f8c8
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187#issuecomment-433528567
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../r-modules/bioc-annotation-packages.nix    |  292 +-
- .../r-modules/bioc-experiment-packages.nix    |  161 +-
- pkgs/development/r-modules/bioc-packages.nix  | 1523 +++---
- pkgs/development/r-modules/cran-packages.nix  | 4755 +++++++++--------
- 4 files changed, 3696 insertions(+), 3035 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49187&attempt_id=ab7107db-9bb0-45c2-b24b-4d0f53baa948)
 
-[nixlore: this patch is 2644775 bytes, so its hunks are left out. The file headers below are complete.]
+Attempted: mosquitto
 
-diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/10741259c0e76c851177bd81d982036ad9a1f8c8.patch
+Partial log (click to expand)
+```
+shrinking /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/bin/mosquitto_pub
+shrinking /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/lib/libmosquittopp.so.1.5.3
+shrinking /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/lib/libmosquitto.so.1.5.3
+gzipping man pages under /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/share/man/
+strip is /nix/store/hy39vplmzpwckvzxgyhr54dwz0mnfv2p-binutils-2.28.1/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/lib  /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/bin  /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/sbin
+patching script interpreter paths in /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3
+checking for references to /build in /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3...
+moving /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/sbin/* to /nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3/bin
+/nix/store/9kpy1bgz04sbnrrzh9r79kpfczbv6wb5-mosquitto-1.5.3
+```
