@@ -1,20 +1,35 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "1000101" <1000101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] flatpak: 1.0.2 -> 1.0.4 (cherry-picked from master)
-Date: Fri, 26 Oct 2018 14:17:28 +0000
-Message-ID: <49117.c433423185@nixpkgs.nixlore.dev>
-In-Reply-To: <49117@nixpkgs.nixlore.dev>
-References: <49117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.03] nixos/trezord: revised and updated udev rules
+Date: Fri, 26 Oct 2018 14:23:31 +0000
+Message-ID: <49157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49117#issuecomment-433423185
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49157
+X-GitHub-Login: 1000101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did
-```console
-$ nix-build nixos/release.nix -A tests.flatpak.x86_64-linux
-$ nix-build nixos/release.nix -A tests.xdg-desktop-portal.x86_64-linux
-```
-as suggested in [this comment](https://github.com/NixOS/nixpkgs/pull/47515#issuecomment-425724924).  The tests seem to have passed.
+(cherry picked from commit a88e0ef9aa79ec3910898b056e087e9452c1964d)
+
+###### Motivation for this change
+Applied more restrictive policies (improved security), replaced generic dialout group with trezord group. Tested with both Trezor One and Trezor Model T.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49157
+base-commit: b4e3a404e67d7c12c7e36ad5b98f88f8e0c58709
