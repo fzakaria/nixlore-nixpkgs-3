@@ -1,32 +1,74 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] nixpkgs docs: finish up mapAttrsRecursive
-Date: Fri, 26 Oct 2018 14:12:21 +0000
-Message-ID: <49154.patch.45dbf83bbc4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] nixpkgs docs: document mapAttrsRecursiveCond
+Date: Fri, 26 Oct 2018 14:12:22 +0000
+Message-ID: <49154.patch.27b549342b3d@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/45dbf83bbc4d5aa4f4868f8e34c6c62b74f151dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/27b549342b3d22e69294238a8ab40730133315e1
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e7549b96ad013da56e990440bb58986683d80d7c)
+(cherry picked from commit d664b8f5e3aeff8d6cf826d103bca342a7cf81c2)
 ---
- doc/functions/library/attrsets.xml | 82 ++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
+ doc/functions/library/attrsets.xml | 123 +++++++++++++++++++++++++++++
+ 1 file changed, 123 insertions(+)
 
 diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index 6f23e267bab2..5d8182cc6097 100644
+index 5d8182cc6097..7a8ce95fd030 100644
 --- a/doc/functions/library/attrsets.xml
 +++ b/doc/functions/library/attrsets.xml
-@@ -966,5 +966,87 @@ lib.attrsets.mapAttrsToList (name: value: "${name}=${value}")
-    itself to attribute sets. Also, the first argument of the argument function
-    is a <emphasis>list</emphasis> of the names of the containing attributes.
-   </para>
+@@ -1049,4 +1049,127 @@ mapAttrsRecursive
+     ]]></programlisting>
+   </example>
+  </section>
++
++ <section xml:id="function-library-lib.attrsets.mapAttrsRecursiveCond">
++  <title><function>lib.attrsets.mapAttrsRecursiveCond</function></title>
++
++  <subtitle><literal>mapAttrsRecursiveCond :: (AttrSet -> Bool) -> ([ String ] -> Any -> Any) -> AttrSet -> AttrSet</literal>
++  </subtitle>
++
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.mapAttrsRecursiveCond" />
++
++  <para>
++   Like <function>mapAttrsRecursive</function>, but it takes an additional
++   predicate function that tells it whether to recursive into an attribute set.
++   If it returns false, <function>mapAttrsRecursiveCond</function> does not
++   recurse, but does apply the map function. It is returns true, it does
++   recurse, and does not apply the map function.
++  </para>
 +
 +  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>cond</varname>
++    </term>
++    <listitem>
++     <para>
++      <literal>(AttrSet -> Bool)</literal>
++     </para>
++     <para>
++      Determine if <function>mapAttrsRecursive</function> should recurse deeper
++      in to the attribute set.
++     </para>
++     <variablelist>
++      <varlistentry>
++       <term>
++        <varname>attributeset</varname>
++       </term>
++       <listitem>
++        <para>
++         An attribute set.
++        </para>
++       </listitem>
++      </varlistentry>
++     </variablelist>
++    </listitem>
++   </varlistentry>
 +   <varlistentry>
 +    <term>
 +     <varname>f</varname>
@@ -80,32 +122,30 @@ index 6f23e267bab2..5d8182cc6097 100644
 +   </varlistentry>
 +  </variablelist>
 +
-+  <example xml:id="function-library-lib.attrsets.mapAttrsRecursive-example">
-+   <title>A contrived example of using <function>lib.attrsets.mapAttrsRecursive</function></title>
++  <example xml:id="function-library-lib.attrsets.mapAttrsRecursiveCond-example">
++   <title>Only convert attribute values to JSON if the containing attribute set is marked for recursion</title>
 +<programlisting><![CDATA[
-+mapAttrsRecursive
-+  (path: value: concatStringsSep "-" (path ++ [value]))
++lib.attrsets.mapAttrsRecursiveCond
++  ({ recurse ? false, ... }: recurse)
++  (name: value: builtins.toJSON value)
 +  {
-+    n = {
-+      a = "A";
-+      m = {
-+        b = "B";
-+        c = "C";
-+      };
++    dorecur = {
++      recurse = true;
++      hello = "there";
 +    };
-+    d = "D";
++    dontrecur = {
++      converted-to- = "json";
++    };
 +  }
 +=> {
-+     n = {
-+       a = "n-a-A";
-+       m = {
-+         b = "n-m-b-B";
-+         c = "n-m-c-C";
-+       };
++     dorecur = {
++       hello = "\"there\"";
++       recurse = "true";
 +     };
-+     d = "d-D";
++     dontrecur = "{\"converted-to\":\"json\"}";
 +   }
 +    ]]></programlisting>
 +  </example>
-  </section>
++ </section>
++
  </section>
