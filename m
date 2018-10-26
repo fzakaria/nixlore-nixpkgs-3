@@ -1,27 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono: Unbreak on aarch64
-Date: Fri, 26 Oct 2018 16:22:24 +0000
-Message-ID: <49164.c433464489@nixpkgs.nixlore.dev>
-In-Reply-To: <49164@nixpkgs.nixlore.dev>
-References: <49164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] flatpak: 1.0.2 -> 1.0.4 (cherry-picked from master)
+Date: Fri, 26 Oct 2018 16:27:07 +0000
+Message-ID: <49117.c433465952@nixpkgs.nixlore.dev>
+In-Reply-To: <49117@nixpkgs.nixlore.dev>
+References: <49117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49164#issuecomment-433464489
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49117#issuecomment-433465952
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49164&attempt_id=93250828-bec8-4018-a5ab-cb85ac6c4a62)
+Well after looking it up 1.0.3 has:
 
-Attempted: mono
+> permissions: Avoid errors if there is no permissions table
 
-Partial log (click to expand)
-```
-these paths will be fetched (114.02 MiB download, 434.46 MiB unpacked):
-  /nix/store/hska1hhbxhpxvwpyas4g9yjj8019s864-libgdiplus-2.10.9
-  /nix/store/sx8h2w1hfgbs542fhr3a3pmk1yrzb1kx-mono-5.8.0.108
-copying path '/nix/store/hska1hhbxhpxvwpyas4g9yjj8019s864-libgdiplus-2.10.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/sx8h2w1hfgbs542fhr3a3pmk1yrzb1kx-mono-5.8.0.108' from 'https://cache.nixos.org'...
-/nix/store/sx8h2w1hfgbs542fhr3a3pmk1yrzb1kx-mono-5.8.0.108
-```
+And 1.0.4 has:
+
+> A crash was fixed when reading invalid .flatpakref files.
+> A crash during updates when a local ref was unexpectedly missing was fixed.
+> An error case on uninstalling was incorrectly returning success even
+> thought there was an error.
+
+So it seems reasonable to backport
