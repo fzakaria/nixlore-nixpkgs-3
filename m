@@ -1,31 +1,56 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "naominitel" <naominitel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.29.1 -> 1.30.0
-Date: Fri, 26 Oct 2018 15:28:16 +0000
-Message-ID: <49145.c433447414@nixpkgs.nixlore.dev>
-In-Reply-To: <49145@nixpkgs.nixlore.dev>
-References: <49145@nixpkgs.nixlore.dev>
+Subject: PAM-LDAP login does not permit `passwd`
+Date: Fri, 26 Oct 2018 15:36:04 +0000
+Message-ID: <49161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145#issuecomment-433447414
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49161
+X-GitHub-Login: naominitel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49145&attempt_id=5dfeb0ef-83f0-455b-b7fd-e3209a66e472)
+I set-up a machine with PAM login against an LDAP server. Authentication by SSH works as expected : 
 
-Attempted: cargo, rustc
+```
+            users.ldap = {
+                enable = true;
+                daemon.enable = true;
 
-Partial log (click to expand)
+                server = "...";
+                base = "...";
+
+                daemon.extraConfig = ''
+                    tls_cacert  /ldap/cacert.pem
+                '';
+            };
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0
-shrinking /nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0/bin/.cargo-wrapped
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0/bin
-patching script interpreter paths in /nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0
-checking for references to /build in /nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0...
-/nix/store/b6m5awq2vjfa430pwbj9pqz3gg8y5cnj-cargo-1.30.0
-/nix/store/ichjgdq9pznhcbqpdw1b9wspq416bbgz-rustc-1.30.0
+
+However a user trying to change their own password with `passwd` will get the following error:
+
 ```
+passwd: User not known to the underlying authentication module
+passwd: password unchanged
+```
+
+The generated `/etc/pam.d/passwd` which handles PAM options for the `passwd` tool contains the following options:
+
+```
+password requisite pam_unix.so nullok sha512
+password sufficient /nix/store/snfwsiqw20bmj80bif26fjpk2rzs878p-nss-pam-ldapd-0.9.7/lib/security/pam_ldap.so
+```
+
+The `requisite pam_unix` module in the `password` section seems to be blocking the whole chain since the user does not exist in the standard `/etc/passwd` file and prevents to use the following LDAP line.
+
+It seems to be coming from that file:
+
+https://github.com/NixOS/nixpkgs/blob/4c5b6d6e53556bb98e243e3c8bbda419a9863a96/nixos/modules/security/pam.nix#L341
+
+I'm no expert in PAM and I'm not sure what the proper fix would be (turning the `requisite` into a `sufficient` or changing the order?) but the actual configuration sounds just wrong, the LDAP pass will only be attempted if the `pam_unix` pass succeeds firsts. This makes little sense.
+
+See: https://wiki.archlinux.org/index.php/LDAP_authentication#PAM_Configuration
+
+Edit: As a temporary workaround, I manually edited the `/etc/pam.d/passwd` file to comment out the `requisite pam_unix.so` line I was able to change my LDAP password as expected. This is a bad fix though since it will be overwritten at every `nixos-rebuild`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49161
