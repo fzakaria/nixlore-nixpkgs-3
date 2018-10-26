@@ -1,33 +1,41 @@
-From: "Arian van Putten" <aeroboy94@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixos/containers: Add regression test for #40355
-Date: Fri, 26 Oct 2018 14:11:19 +0000
-Message-ID: <49154.patch.1ada6fcde10a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] sbt: 1.2.3 -> 1.2.4
+Date: Fri, 26 Oct 2018 14:11:20 +0000
+Message-ID: <49154.patch.01762972bece@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/1ada6fcde10ab6cc766802d933d1e72f0828b155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/01762972bece00e4bdf39b0ae1e6189023db176a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0668906e8470bb1bfa03a47cbedec5050a16a905)
+(cherry picked from commit 844bcbd13728fc55f5459341287e5e8943a5418f)
 ---
- nixos/tests/containers-imperative.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/tests/containers-imperative.nix b/nixos/tests/containers-imperative.nix
-index 6f86819f4e88..782095a09dad 100644
---- a/nixos/tests/containers-imperative.nix
-+++ b/nixos/tests/containers-imperative.nix
-@@ -86,6 +86,9 @@ import ./make-test.nix ({ pkgs, ...} : {
-       # Execute commands via the root shell.
-       $machine->succeed("nixos-container run $id1 -- uname") =~ /Linux/ or die;
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index bbbbbf462ec8..60f342db12aa 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -2,7 +2,7 @@
  
-+      # Execute a nix command via the root shell. (regression test for #40355)
-+      $machine->succeed("nixos-container run $id1 -- nix-instantiate -E 'derivation { name = \"empty\"; builder = \"false\"; system = \"false\"; }'");
-+
-       # Stop and start (regression test for #4989)
-       $machine->succeed("nixos-container stop $id1");
-       $machine->succeed("nixos-container start $id1");
+ stdenv.mkDerivation rec {
+   name = "sbt-${version}";
+-  version = "1.2.3";
++  version = "1.2.4";
+ 
+   src = fetchurl {
+     urls = [
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+       "https://cocl.us/sbt-${version}.tgz"
+     ];
+-    sha256 = "1szyp9hgrvr3r5rhr98cn5mkhca1mr0qfs6cd8fiihm6hzjzn0nm";
++    sha256 = "06zv1mm4rhl0h6qa7m4w5lbwjcyqp43r183q36q9zlyip965mnrn";
+   };
+ 
+   patchPhase = ''
