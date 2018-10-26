@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.aniso8601: 3.0.2 -> 4.0.1
-Date: Fri, 26 Oct 2018 19:27:54 +0000
-Message-ID: <49181.c433518135@nixpkgs.nixlore.dev>
-In-Reply-To: <49181@nixpkgs.nixlore.dev>
-References: <49181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_gusb:_0.2.11_=E2=86=92_0.3.0?=
+Date: Fri, 26 Oct 2018 19:29:58 +0000
+Message-ID: <49183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49181#issuecomment-433518135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49183
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49181&attempt_id=1f21b37d-58ce-4b8f-8f8c-aa8bb5e819cc)
+###### Motivation for this change
+Size impact: 6% overall increase (115 MB → 122 MB due to 7 MB hwinfo). But we also split the outputs now, reducing the size of `out` to 51 MB.
 
-Attempted: python36Packages.aniso8601
+###### Things done
 
-Partial log (click to expand)
-```
-reading manifest file 'aniso8601.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'aniso8601.egg-info/SOURCES.txt'
-running build_ext
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
+---
 
-OK
-/nix/store/ikaal4qpdzx8ld6k02s8b1r8p343v1q8-python3.6-aniso8601-4.0.1
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49183
+base-commit: 3421430d9cd035e483f57ad28a7581a420e917ee
