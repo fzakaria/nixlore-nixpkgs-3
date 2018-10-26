@@ -1,44 +1,41 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@github.danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] dia: fix on darwin (#48176)
-Date: Fri, 26 Oct 2018 14:11:41 +0000
-Message-ID: <49154.patch.abd6a5bff3e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] resilio-sync: 2.6.0 -> 2.6.1 (#47973)
+Date: Fri, 26 Oct 2018 14:11:42 +0000
+Message-ID: <49154.patch.cbf6eede2693@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/abd6a5bff3e5080551568d029524a541a0a18d50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/cbf6eede269398fdd73ce4a127018cebee0c6d52
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes runtime error:
-  GTK+ 2.x symbols detected. Using GTK+ 2.x and GTK+ 3 in the same process is not supported
-
-(cherry picked from commit c047572a1798f142c24b1e9c673f5ce91ff48dfa)
+Changelog: https://help.resilio.com/hc/en-us/articles/206216855-Sync-2-x-change-log
+(cherry picked from commit 632ae0502e1671c887c538097b431809762e8099)
 ---
- pkgs/applications/graphics/dia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/resilio-sync/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/dia/default.nix b/pkgs/applications/graphics/dia/default.nix
-index a1f26f7bc09f..222328d2b917 100644
---- a/pkgs/applications/graphics/dia/default.nix
-+++ b/pkgs/applications/graphics/dia/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchgit, autoconf, automake, libtool, gtk2, pkgconfig, perl,
- perlXMLParser, libxml2, gettext, python, libxml2Python, docbook5, docbook_xsl,
- libxslt, intltool, libart_lgpl, withGNOME ? false, libgnomeui, hicolor-icon-theme,
--gtk-mac-integration }:
-+gtk-mac-integration-gtk2 }:
+diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
+index b59219d99366..b6c54a6d4525 100644
+--- a/pkgs/applications/networking/resilio-sync/default.nix
++++ b/pkgs/applications/networking/resilio-sync/default.nix
+@@ -9,13 +9,13 @@ let
  
- stdenv.mkDerivation rec {
-   name = "dia-${version}";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-     [ gtk2 perlXMLParser libxml2 gettext python libxml2Python docbook5
-       libxslt docbook_xsl libart_lgpl hicolor-icon-theme ]
-       ++ stdenv.lib.optional withGNOME libgnomeui
--      ++ stdenv.lib.optional stdenv.isDarwin gtk-mac-integration;
-+      ++ stdenv.lib.optional stdenv.isDarwin gtk-mac-integration-gtk2;
+ in stdenv.mkDerivation rec {
+   name = "resilio-sync-${version}";
+-  version = "2.6.0";
++  version = "2.6.1";
  
-   nativeBuildInputs = [ autoconf automake libtool pkgconfig intltool perl ];
+   src = fetchurl {
+     url = "https://download-cdn.resilio.com/${version}/linux-${arch}/resilio-sync_${arch}.tar.gz";
+     sha256 = {
+-      "x86_64-linux" = "0041axi9carspkfaxvyirfvsa29zz55al01x90nh93nzxvpvywsz";
+-      "i686-linux"   = "1ar36lp4f6a1z9i82g3gpak4q4ny09faqxdd59q1pvfzq25ypdhs";
++      "x86_64-linux" = "02wbllrj80kqpyywfr05fsqpgwrv2i8smr3gfdpn7ni9b8hkj0ji";
++      "i686-linux"   = "02zhh6gfds6miznbx30ghzihhm330mh5xnm42mxj8j29aqlzgd95";
+     }.${stdenv.hostPlatform.system};
+   };
  
