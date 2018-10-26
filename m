@@ -1,18 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] veracrypt: 1.22 -> 1.23 / truecrypt: remove and alias to veracrypt
-Date: Fri, 26 Oct 2018 11:58:37 +0000
-Message-ID: <49074.c433383943@nixpkgs.nixlore.dev>
-In-Reply-To: <49074@nixpkgs.nixlore.dev>
-References: <49074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
+Date: Fri, 26 Oct 2018 12:03:12 +0000
+Message-ID: <49147.c433385025@nixpkgs.nixlore.dev>
+In-Reply-To: <49147@nixpkgs.nixlore.dev>
+References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49074#issuecomment-433383943
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-433385025
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically feasible but I can't see a use case where this would be useful (a boolean switch that would just make the build fail).
-Keeping in mind that it was already failing up to now, so anyone trying to do it out of tree would see the build failure.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49147&attempt_id=3050cb0f-3253-4ccc-8ebd-e2d6b00b540e)
 
-Thank you for the review and the approval nonetheless! @ryantm
+Attempted: python36Packages.imageio
+
+Partial log (click to expand)
+```
+/nix/store/sfnlxf8bk5m15pzd1qhy5zvhzcd0wbk2-python3.6-imageio-2.4.1
+```
