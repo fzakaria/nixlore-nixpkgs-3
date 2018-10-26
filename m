@@ -1,129 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pythonPackages.pyparted: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:23 +0000
-Message-ID: <49192.patch.fcc623472450@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] pythonPackages.pyptlib: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:24 +0000
+Message-ID: <49192.patch.ce5b5ec947af@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/fcc623472450229bfe9c6088ab5c67b387392c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/ce5b5ec947af33f25ccb88183c7d5b5ac7b7ded8
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyparted/default.nix       | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 43 +---------------
- 2 files changed, 50 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyparted/default.nix
+ .../python-modules/pyptlib/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyptlib/default.nix
 
-diff --git a/pkgs/development/python-modules/pyparted/default.nix b/pkgs/development/python-modules/pyparted/default.nix
+diff --git a/pkgs/development/python-modules/pyptlib/default.nix b/pkgs/development/python-modules/pyptlib/default.nix
 new file mode 100644
-index 000000000000..1db09842fa98
+index 000000000000..6349b56b4749
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyparted/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyptlib/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
++, fetchPypi
 +, isPyPy
-+, pkgs
-+, python
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  name = "pyparted-${version}";
-+  version = "3.10.7";
-+  disabled = isPyPy;
++  pname = "pyptlib";
++  version = "0.0.6";
++  disabled = isPyPy || isPy3k;
 +
-+  src = pkgs.fetchurl {
-+    url = "https://github.com/rhinstaller/pyparted/archive/v${version}.tar.gz";
-+    sha256 = "0c9ljrdggwawd8wdzqqqzrna9prrlpj6xs59b0vkxzip0jkf652r";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "01y6vbwncqb0hxlnin6whd9wrrm5my4qzjhk76fnix78v7ip515r";
 +  };
 +
-+  postPatch = ''
-+    sed -i -e 's|mke2fs|${pkgs.e2fsprogs}/bin/mke2fs|' tests/baseclass.py
-+    sed -i -e '
-+      s|e\.path\.startswith("/tmp/temp-device-")|"temp-device-" in e.path|
-+    ' tests/test__ped_ped.py
-+  '' + stdenv.lib.optionalString stdenv.isi686 ''
-+    # remove some integers in this test case which overflow on 32bit systems
-+    sed -i -r -e '/class *UnitGetSizeTestCase/,/^$/{/[0-9]{11}/d}' \
-+      tests/test__ped_ped.py
-+  '';
-+
-+  preConfigure = ''
-+    PATH="${pkgs.parted}/sbin:$PATH"
-+  '';
-+
-+  nativeBuildInputs = [ pkgs.pkgconfig ];
-+  propagatedBuildInputs = [ pkgs.parted ];
-+
-+  checkPhase = ''
-+    patchShebangs Makefile
-+    make test PYTHON=${python.executable}
-+  '';
++  doCheck = false;  # No such file or directory errors on 32bit
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://fedorahosted.org/pyparted/";
-+    description = "Python interface for libparted";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
++    homepage = https://pypi.org/project/pyptlib/;
++    description = "A python implementation of the Pluggable Transports for Circumvention specification for Tor";
++    license = licenses.bsd2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0343b728e42b..99181d4d668e 100644
+index 99181d4d668e..9175b6fe0c5c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3368,48 +3368,7 @@ in {
+@@ -3370,22 +3370,7 @@ in {
  
-   pyparsing = callPackage ../development/python-modules/pyparsing { };
+   pyparted = callPackage ../development/python-modules/pyparted { };
  
--  pyparted = buildPythonPackage rec {
--    name = "pyparted-${version}";
--    version = "3.10.7";
--    disabled = isPyPy;
+-  pyptlib = buildPythonPackage (rec {
+-    name = "pyptlib-${version}";
+-    disabled = isPyPy || isPy3k;
+-    version = "0.0.6";
+-
+-    doCheck = false;  # No such file or directory errors on 32bit
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/rhinstaller/pyparted/archive/v${version}.tar.gz";
--      sha256 = "0c9ljrdggwawd8wdzqqqzrna9prrlpj6xs59b0vkxzip0jkf652r";
+-      url = "mirror://pypi/p/pyptlib/pyptlib-${version}.tar.gz";
+-      sha256 = "01y6vbwncqb0hxlnin6whd9wrrm5my4qzjhk76fnix78v7ip515r";
 -    };
--
--    postPatch = ''
--      sed -i -e 's|mke2fs|${pkgs.e2fsprogs}/bin/mke2fs|' tests/baseclass.py
--      sed -i -e '
--        s|e\.path\.startswith("/tmp/temp-device-")|"temp-device-" in e.path|
--      ' tests/test__ped_ped.py
--    '' + optionalString stdenv.isi686 ''
--      # remove some integers in this test case which overflow on 32bit systems
--      sed -i -r -e '/class *UnitGetSizeTestCase/,/^$/{/[0-9]{11}/d}' \
--        tests/test__ped_ped.py
--    '';
--
--    preConfigure = ''
--      PATH="${pkgs.parted}/sbin:$PATH"
--    '';
--
--    nativeBuildInputs = [ pkgs.pkgconfig ];
--
--    propagatedBuildInputs = with self; [ pkgs.parted ];
--
--    checkPhase = ''
--      patchShebangs Makefile
--      make test PYTHON=${python.executable}
--    '';
--
 -    meta = {
--      homepage = "https://fedorahosted.org/pyparted/";
--      description = "Python interface for libparted";
--      license = licenses.gpl2Plus;
--      platforms = platforms.linux;
+-      description = "A python implementation of the Pluggable Transports for Circumvention specification for Tor";
+-      license = licenses.bsd2;
 -    };
--  };
--
-+  pyparted = callPackage ../development/python-modules/pyparted { };
+-  });
++  pyptlib = callPackage ../development/python-modules/pyptlib { };
  
-   pyptlib = buildPythonPackage (rec {
-     name = "pyptlib-${version}";
+   pyqtgraph = buildPythonPackage rec {
+     name = "pyqtgraph-${version}";
