@@ -1,81 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] pythonPackages.xlrd: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:30 +0000
-Message-ID: <49192.patch.88836c46574f@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] pythonPackages.pamqp: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:31 +0000
+Message-ID: <49192.patch.045b10f7ffb9@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/88836c46574fb082e98f43e6c592c58761f32191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/045b10f7ffb98355ada18e9f6db775ed89098e9a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xlrd/default.nix           | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +----------
- 2 files changed, 29 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/xlrd/default.nix
+ .../python-modules/pamqp/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------
+ 2 files changed, 29 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pamqp/default.nix
 
-diff --git a/pkgs/development/python-modules/xlrd/default.nix b/pkgs/development/python-modules/xlrd/default.nix
+diff --git a/pkgs/development/python-modules/pamqp/default.nix b/pkgs/development/python-modules/pamqp/default.nix
 new file mode 100644
-index 000000000000..4e94078b9bf6
+index 000000000000..89e88476e377
 --- /dev/null
-+++ b/pkgs/development/python-modules/xlrd/default.nix
++++ b/pkgs/development/python-modules/pamqp/default.nix
 @@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, mock
 +, nose
++, pep8
++, pylint
++, mccabe
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xlrd";
-+  version = "0.9.4";
++  version = "1.6.1";
++  pname = "pamqp";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "8e8d3359f39541a6ff937f4030db54864836a06e42988c452db5b6b86d29ea72";
++    sha256 = "1vmyvynqzx5zvbipaxff4fnzy3h3dvl3zicyr15yb816j93jl2ca";
 +  };
 +
-+  buildInputs = [ nose ];
-+
-+  checkPhase = ''
-+    nosetests -v
-+  '';
++  buildInputs = [ mock nose pep8 pylint mccabe ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://www.python-excel.org/;
-+    description = "Library for developers to extract data from Microsoft Excel (tm) spreadsheet files";
-+    license = licenses.bsd0;
++    description = "RabbitMQ Focused AMQP low-level library";
++    homepage = https://pypi.python.org/pypi/pamqp;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86898412fd98..488564552274 100644
+index 488564552274..6ad97b9d2b77 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3055,21 +3055,7 @@ in {
+@@ -3061,23 +3061,7 @@ in {
  
-   pandas_0_17_1 = callPackage ../development/python-modules/pandas/0.17.1.nix { };
+   paho-mqtt = callPackage ../development/python-modules/paho-mqtt { };
  
--  xlrd = buildPythonPackage rec {
--    name = "xlrd-${version}";
+-  pamqp = buildPythonPackage rec {
+-    version = "1.6.1";
+-    name = "pamqp-${version}";
 -
--    version = "0.9.4";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/x/xlrd/xlrd-${version}.tar.gz";
--      sha256 = "8e8d3359f39541a6ff937f4030db54864836a06e42988c452db5b6b86d29ea72";
+-      url = "mirror://pypi/p/pamqp/${name}.tar.gz";
+-      sha256 = "1vmyvynqzx5zvbipaxff4fnzy3h3dvl3zicyr15yb816j93jl2ca";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    checkPhase = ''
--      nosetests -v
--    '';
+-    buildInputs = with self; [ mock nose pep8 pylint mccabe ];
 -
+-    meta = {
+-      description = "RabbitMQ Focused AMQP low-level library";
+-      homepage = https://pypi.python.org/pypi/pamqp;
+-      license = licenses.bsd3;
+-    };
 -  };
-+  xlrd = callPackage ../development/python-modules/xlrd { };
++  pamqp = callPackage ../development/python-modules/pamqp { };
  
-   bottleneck = callPackage ../development/python-modules/bottleneck { };
- 
+   parsedatetime = buildPythonPackage rec {
+     name = "parsedatetime-${version}";
