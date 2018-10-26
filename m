@@ -1,71 +1,81 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] pythonPackages.pagerduty: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:29 +0000
-Message-ID: <49192.patch.92f32a84e5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] pythonPackages.xlrd: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:30 +0000
+Message-ID: <49192.patch.88836c46574f@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/92f32a84e5fc320382c08a2c59f60a140020025f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/88836c46574fb082e98f43e6c592c58761f32191
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pagerduty/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 11 +--------
- 2 files changed, 24 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/python-modules/pagerduty/default.nix
+ .../python-modules/xlrd/default.nix           | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +----------
+ 2 files changed, 29 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xlrd/default.nix
 
-diff --git a/pkgs/development/python-modules/pagerduty/default.nix b/pkgs/development/python-modules/pagerduty/default.nix
+diff --git a/pkgs/development/python-modules/xlrd/default.nix b/pkgs/development/python-modules/xlrd/default.nix
 new file mode 100644
-index 000000000000..634de3947a67
+index 000000000000..4e94078b9bf6
 --- /dev/null
-+++ b/pkgs/development/python-modules/pagerduty/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/xlrd/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pagerduty";
-+  version = "0.2.1";
-+  disabled = isPy3k;
++  pname = "xlrd";
++  version = "0.9.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e8c237239d3ffb061069aa04fc5b3d8ae4fb0af16a9713fe0977f02261d323e9";
++    sha256 = "8e8d3359f39541a6ff937f4030db54864836a06e42988c452db5b6b86d29ea72";
 +  };
 +
++  buildInputs = [ nose ];
++
++  checkPhase = ''
++    nosetests -v
++  '';
++
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/samuel/python-pagerduty;
-+    description = "Library for the PagerDuty service API";
++    homepage = http://www.python-excel.org/;
++    description = "Library for developers to extract data from Microsoft Excel (tm) spreadsheet files";
 +    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 803acfa5b7d6..86898412fd98 100644
+index 86898412fd98..488564552274 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3049,16 +3049,7 @@ in {
+@@ -3055,21 +3055,7 @@ in {
  
-   wrapt = callPackage ../development/python-modules/wrapt { };
+   pandas_0_17_1 = callPackage ../development/python-modules/pandas/0.17.1.nix { };
  
--  pagerduty = buildPythonPackage rec {
--    name = "pagerduty-${version}";
--    version = "0.2.1";
--    disabled = isPy3k;
+-  xlrd = buildPythonPackage rec {
+-    name = "xlrd-${version}";
 -
+-    version = "0.9.4";
 -    src = pkgs.fetchurl {
--        url = "mirror://pypi/p/pagerduty/pagerduty-${version}.tar.gz";
--        sha256 = "e8c237239d3ffb061069aa04fc5b3d8ae4fb0af16a9713fe0977f02261d323e9";
+-      url = "mirror://pypi/x/xlrd/xlrd-${version}.tar.gz";
+-      sha256 = "8e8d3359f39541a6ff937f4030db54864836a06e42988c452db5b6b86d29ea72";
 -    };
+-
+-    buildInputs = with self; [ nose ];
+-    checkPhase = ''
+-      nosetests -v
+-    '';
+-
 -  };
-+  pagerduty = callPackage ../development/python-modules/pagerduty { };
++  xlrd = callPackage ../development/python-modules/xlrd { };
  
-   pandas = callPackage ../development/python-modules/pandas { };
+   bottleneck = callPackage ../development/python-modules/bottleneck { };
  
