@@ -1,38 +1,29 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: =?utf-8?q?Philipp_Steinpa=C3=9F?= <philipp@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: update package set
-Date: Fri, 26 Oct 2018 20:07:11 +0000
-Message-ID: <49188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: update package set The CRAN snapshot is at 2018-10-25. Bioc is still at 3.8
+Date: Fri, 26 Oct 2018 20:07:12 +0000
+Message-ID: <49188.patch.10741259c0e7@nixpkgs.nixlore.dev>
+In-Reply-To: <49188@nixpkgs.nixlore.dev>
+References: <49188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49188/commits/10741259c0e76c851177bd81d982036ad9a1f8c8
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CRAN snapshot is at 2018-10-25. Bioc is still at 3.8
-
-automatic update for the R modules as [documented](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/r.section.md#updating-the-package-set).
-No testing done whatsoever.
-
-###### Motivation for this change
-Fixes #49105
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../r-modules/bioc-annotation-packages.nix    |  292 +-
+ .../r-modules/bioc-experiment-packages.nix    |  161 +-
+ pkgs/development/r-modules/bioc-packages.nix  | 1523 +++---
+ pkgs/development/r-modules/cran-packages.nix  | 4755 +++++++++--------
+ 4 files changed, 3696 insertions(+), 3035 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49188
-base-commit: 3421430d9cd035e483f57ad28a7581a420e917ee
+[nixlore: this patch is 2644775 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-annotation-packages.nix b/pkgs/development/r-modules/bioc-annotation-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-experiment-packages.nix b/pkgs/development/r-modules/bioc-experiment-packages.nix
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/10741259c0e76c851177bd81d982036ad9a1f8c8.patch
