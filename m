@@ -1,94 +1,102 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] pythonPackages.pyelftools: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:10 +0000
-Message-ID: <49192.patch.0014fd35f5c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pythonPackages.pyenchant: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:11 +0000
+Message-ID: <49192.patch.262ee73bb87f@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/0014fd35f5c664edd69ecaeda67e3705228736bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/262ee73bb87f6fee693b6604ee2f3b63c45118ac
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyelftools/default.nix     | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +---------------
- 2 files changed, 32 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyelftools/default.nix
+ .../python-modules/pyenchant/default.nix      | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +--------------
+ 2 files changed, 37 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyenchant/default.nix
 
-diff --git a/pkgs/development/python-modules/pyelftools/default.nix b/pkgs/development/python-modules/pyelftools/default.nix
+diff --git a/pkgs/development/python-modules/pyenchant/default.nix b/pkgs/development/python-modules/pyenchant/default.nix
 new file mode 100644
-index 000000000000..cb3e77f0e8d9
+index 000000000000..f775612d90ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyelftools/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/pyenchant/default.nix
+@@ -0,0 +1,36 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyelftools";
-+  version = "0.24";
++  pname = "pyenchant";
++  version = "1.6.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "17259kf6hwwsmizr5myp9jv3k9g5i3dvmnl8m646pfd5hpb9gpg9";
++    sha256 = "25c9d2667d512f8fc4410465fdd2e868377ca07eb3d56e2b6e534a86281d64d3";
 +  };
 +
-+  checkPhase = ''
-+    ${python.interpreter} test/all_tests.py
++  propagatedBuildInputs = [ pkgs.enchant ];
++
++  patchPhase = let
++    path_hack_script = "s|LoadLibrary(e_path)|LoadLibrary('${pkgs.enchant}/lib/' + e_path)|";
++  in ''
++    sed -i "${path_hack_script}" enchant/_enchant.py
++
++    # They hardcode a bad path for Darwin in their library search code
++    substituteInPlace enchant/_enchant.py --replace '/opt/local/lib/' ""
 +  '';
 +
-+  # Tests cannot pass against system-wide readelf
-+  # https://github.com/eliben/pyelftools/issues/65
++  # dictionaries needed for tests
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A library for analyzing ELF files and DWARF debugging information";
-+    homepage = https://github.com/eliben/pyelftools;
-+    license = licenses.publicDomain;
-+    maintainers = [ maintainers.igsha ];
++    description = "pyenchant: Python bindings for the Enchant spellchecker";
++    homepage = https://pythonhosted.org/pyenchant/;
++    license = licenses.lgpl21;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 422b80c8fa22..4f59507ce631 100644
+index 4f59507ce631..7f8d4525486a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3283,31 +3283,7 @@ in {
+@@ -3285,34 +3285,7 @@ in {
  
-   pydot_ng = callPackage ../development/python-modules/pydot_ng { };
+   pyelftools = callPackage ../development/python-modules/pyelftools { };
  
--  pyelftools = buildPythonPackage rec {
--    pname = "pyelftools";
--    version = "0.24";
--    name = "${pname}-${version}";
+-  pyenchant = buildPythonPackage rec {
+-    name = "pyenchant-1.6.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "17259kf6hwwsmizr5myp9jv3k9g5i3dvmnl8m646pfd5hpb9gpg9";
+-      url = "mirror://pypi/p/pyenchant/pyenchant-1.6.6.tar.gz";
+-      sha256 = "25c9d2667d512f8fc4410465fdd2e868377ca07eb3d56e2b6e534a86281d64d3";
 -    };
 -
--    checkPhase = ''
--      ${python.interpreter} test/all_tests.py
+-    propagatedBuildInputs = [ pkgs.enchant ];
+-
+-    patchPhase = let
+-      path_hack_script = "s|LoadLibrary(e_path)|LoadLibrary('${pkgs.enchant}/lib/' + e_path)|";
+-    in ''
+-      sed -i "${path_hack_script}" enchant/_enchant.py
+-
+-      # They hardcode a bad path for Darwin in their library search code
+-      substituteInPlace enchant/_enchant.py --replace '/opt/local/lib/' ""
 -    '';
--    # Tests cannot pass against system-wide readelf
--    # https://github.com/eliben/pyelftools/issues/65
+-
+-    # dictionaries needed for tests
 -    doCheck = false;
 -
 -    meta = {
--      description = "A library for analyzing ELF files and DWARF debugging information";
--      homepage = https://github.com/eliben/pyelftools;
--      license = licenses.publicDomain;
--      platforms = platforms.all;
--      maintainers = [ maintainers.igsha ];
+-      description = "pyenchant: Python bindings for the Enchant spellchecker";
+-      homepage = https://pythonhosted.org/pyenchant/;
+-      license = licenses.lgpl21;
 -    };
 -  };
-+  pyelftools = callPackage ../development/python-modules/pyelftools { };
++  pyenchant = callPackage ../development/python-modules/pyenchant { };
  
-   pyenchant = buildPythonPackage rec {
-     name = "pyenchant-1.6.6";
+   pyev = callPackage ../development/python-modules/pyev { };
+ 
