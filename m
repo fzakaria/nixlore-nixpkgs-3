@@ -1,45 +1,44 @@
-From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
+From: "Uli Baum" <xeji@cat3.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] minikube: bump version 0.29.0 -> 0.30.0
-Date: Fri, 26 Oct 2018 14:12:07 +0000
-Message-ID: <49154.patch.c0c867ddb739@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] nixos/network-interfaces-scripted: fix container networking bug
+Date: Fri, 26 Oct 2018 14:12:08 +0000
+Message-ID: <49154.patch.589d270ce440@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/c0c867ddb739079d422a2e07a374f43fc8dcb1a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/589d270ce4403cd491b4532eb425434d6303b148
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a fix release for CVE-2018-1002103. More details in
-https://github.com/kubernetes/minikube/issues/3208
+When a bridge interface was reconfigured, running containers using
+this bridge lost connectivity: restarting network-addresses-brN.service
+triggered a restart of network-setup.service via a "partOf" relationship
+introduced in 07e0c0e0a2f237639600f2a0d62f6eac748b1e6e.
+This in turn restarted brN-netdev.service.
+The bridge was thus destroyed and recreated with the same name but a new
+interface id, causing attached veth interfaces to lose their connection.
 
-(cherry picked from commit e5ee89f7583319672632866364ff4c1ed875e4a2)
-Backport of #48256
+This change removes the "partOf" relationship between
+network-setup.service and network-addresses-brN.service for all bridges.
+
+(cherry picked from commit 27420636772da3301d8eed2af417869f7eceac4f)
 ---
- pkgs/applications/networking/cluster/minikube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/network-interfaces-scripted.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index c68fb48fa1a4..c44b7ac1dc76 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -14,7 +14,7 @@ let
- in buildGoPackage rec {
-   pname   = "minikube";
-   name    = "${pname}-${version}";
--  version = "0.29.0";
-+  version = "0.30.0";
+diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
+index af61c95da0af..93dfefdce902 100644
+--- a/nixos/modules/tasks/network-interfaces-scripted.nix
++++ b/nixos/modules/tasks/network-interfaces-scripted.nix
+@@ -85,7 +85,8 @@ let
+             after = [ "network-pre.target" "systemd-udevd.service" "systemd-sysctl.service" ];
+             before = [ "network.target" "shutdown.target" ];
+             wants = [ "network.target" ];
+-            partOf = map (i: "network-addresses-${i.name}.service") interfaces;
++            # exclude bridges from the partOf relationship to fix container networking bug #47210
++            partOf = map (i: "network-addresses-${i.name}.service") (filter (i: !(hasAttr i.name cfg.bridges)) interfaces);
+             conflicts = [ "shutdown.target" ];
+             wantedBy = [ "multi-user.target" ] ++ optional hasDefaultGatewaySet "network-online.target";
  
-   kubernetesVersion = "1.11.2";
- 
-@@ -24,7 +24,7 @@ in buildGoPackage rec {
-     owner  = "kubernetes";
-     repo   = "minikube";
-     rev    = "v${version}";
--    sha256 = "09px8pxml7xrnfhyjvlhf1hw7zdj9sw47a0fv5wj5aard54lhs1l";
-+    sha256 = "02jxwh8qrvjn31rzjwx23908nd1i592drfdykxbc5b6a62fwp02z";
-   };
- 
-   buildInputs = [ go-bindata makeWrapper gpgme ] ++ stdenv.lib.optional stdenv.hostPlatform.isDarwin vmnet;
