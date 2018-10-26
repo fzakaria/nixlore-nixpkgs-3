@@ -1,24 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS(?) mounts on mountpoints with spaces in the name fail
-Date: Fri, 26 Oct 2018 22:49:35 +0000
-Message-ID: <49019.c433563333@nixpkgs.nixlore.dev>
-In-Reply-To: <49019@nixpkgs.nixlore.dev>
-References: <49019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homely: init at 0.15.3
+Date: Fri, 26 Oct 2018 23:46:15 +0000
+Message-ID: <49054.rc228690899@nixpkgs.nixlore.dev>
+In-Reply-To: <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
+References: <49054@nixpkgs.nixlore.dev> <49054.patch.d2b96b1028fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49019#issuecomment-433563333
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49054#discussion_r228690899
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #29273.
+> diff --git a/pkgs/applications/misc/homely/default.nix b/pkgs/applications/misc/homely/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  propagatedBuildInputs = with pythonPackages; [
+> +    requests
+> +    simplejson
+> +    click
+> +    pythondaemon
+> +  ];
+> +
+> +  doCheck = false;
 
-Wrote a fix for it but do not understand how to properly write a NixOS test for this scenario.
-
-See fix: https://github.com/NixOS/nixpkgs/compare/master...aanderse:fstab-escaping
-See question asking how I can write a test for this: https://discourse.nixos.org/t/dynamically-modifying-a-machine-during-a-nixos-test/1262
-
-Would really appreciate answers on how I can write a NixOS test for this.
-
-NOTE: i have not tested my patch yet, as I'm waiting to test it via a NixOS test instead of manually.
+Also works with this removed
