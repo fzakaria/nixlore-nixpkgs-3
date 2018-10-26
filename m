@@ -1,27 +1,25 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add pkgs.nixosTest
-Date: Thu, 25 Oct 2018 13:58:33 +0000
-Message-ID: <47684.rc228183934@nixpkgs.nixlore.dev>
-In-Reply-To: <47684.rc228155763@nixpkgs.nixlore.dev>
-References: <47684@nixpkgs.nixlore.dev> <47684.rc228155763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kind: init at 2ae73f8e
+Date: Fri, 26 Oct 2018 21:07:19 +0000
+Message-ID: <47967.rc228665865@nixpkgs.nixlore.dev>
+In-Reply-To: <47967.rc224723532@nixpkgs.nixlore.dev>
+References: <47967@nixpkgs.nixlore.dev> <47967.rc224723532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684#discussion_r228183934
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47967#discussion_r228665865
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/nixos-functions/default.nix b/pkgs/test/nixos-functions/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +      };
-> +      testScript = ''
-> +        $machine->succeed("hello");
-> +      '';
-> +    });
+> diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
+> @@ -0,0 +1,28 @@
+> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
 > +
-> +  }
-> +)
+> +with stdenv.lib;
+> +
+> +buildGoPackage rec {
+> +  name = "kind-${version}";
+> +  version = "20181003-${stdenv.lib.strings.substring 0 7 rev}";
 
-Done.
+Ok i understand, i fixed it.
