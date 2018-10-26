@@ -1,23 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Package modem-manager-gui
-Date: Fri, 26 Oct 2018 21:48:13 +0000
-Message-ID: <48959.rc228674350@nixpkgs.nixlore.dev>
-In-Reply-To: <48959.rc228423529@nixpkgs.nixlore.dev>
-References: <48959@nixpkgs.nixlore.dev> <48959.rc228423529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmrconfig: init at 2018-10-20
+Date: Fri, 26 Oct 2018 22:12:53 +0000
+Message-ID: <49052.merged.1540591973@nixpkgs.nixlore.dev>
+In-Reply-To: <49052@nixpkgs.nixlore.dev>
+References: <49052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48959#discussion_r228674350
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49052
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -12389,7 +12389,7 @@ let
->        export PERL_MB_OPT="--install_base=$out --prefix=$out"
->        substituteInPlace Po4aBuilder.pm --replace "\$self->install_sets(\$self->installdirs)->{'bindoc'}" "'$out/share/man/man1'"
->      '';
-> -    buildPhase = "perl Build.PL --install_base=$out; ./Build build";
-> +    buildPhase = "perl Build.PL --install_base=$out --install_path=\"sbin=$out/bin\" --install_path=\"lib=$out/lib/perl5/site_perl\"; ./Build build ";
-
-`--install_path=\"lib=$out/${perl.libPrefix}\"` seems to be enough. Also no need for adding the final space.
+Merged into master as 1a1aa4d4d57170ce6d38d839d253082b3c632253.
