@@ -1,82 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonPackages.pyPdf: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:40 +0000
-Message-ID: <49192.patch.b0f233291790@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pythonPackages.pypdf2: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:41 +0000
+Message-ID: <49192.patch.f02c9fdf1a2c@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/b0f233291790f215541e3b23f01be996dfd28ba3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/f02c9fdf1a2cb5152d3b0d3d27a34b47890e5124
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypdf/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pypdf/default.nix
+ .../python-modules/pypdf2/default.nix         | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 27 +-------------
+ 2 files changed, 36 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pypdf2/default.nix
 
-diff --git a/pkgs/development/python-modules/pypdf/default.nix b/pkgs/development/python-modules/pypdf/default.nix
+diff --git a/pkgs/development/python-modules/pypdf2/default.nix b/pkgs/development/python-modules/pypdf2/default.nix
 new file mode 100644
-index 000000000000..5842e1c510af
+index 000000000000..1c3b908396ec
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypdf/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/pypdf2/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, glibcLocales
++, python
 +, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyPdf";
-+  version = "1.13";
++  pname = "PyPDF2";
++  version = "1.26.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "3aede4c3c9c6ad07c98f059f90db0b09ed383f7c791c46100f649e1cabda0e3b";
++    sha256 = "11a3aqljg4sawjijkvzhs3irpw0y67zivqpbjpm065ha5wpr13z2";
 +  };
 +
-+  # Not supported. Package is no longer maintained.
-+  disabled = isPy3k;
++  LC_ALL = "en_US.UTF-8";
++  buildInputs = [ glibcLocales ];
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s Tests
++  '';
++
++  # Tests broken on Python 3.x
++  doCheck = !(isPy3k);
 +
 +  meta = with stdenv.lib; {
-+    description = "Pure-Python PDF toolkit";
-+    homepage = "http://pybrary.net/pyPdf/";
++    description = "A Pure-Python library built as a PDF toolkit";
++    homepage = "http://mstamy2.github.com/PyPDF2/";
 +    license = licenses.bsd3;
++    maintainers = with maintainers; [ desiderius vrthra ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e9302c615a67..c11f652febc9 100644
+index c11f652febc9..c2089e85233e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3449,25 +3449,7 @@ in {
+@@ -3451,32 +3451,7 @@ in {
  
-   pymaging_png = callPackage ../development/python-modules/pymaging_png { };
+   pyPdf = callPackage ../development/python-modules/pypdf { };
  
--  pyPdf = buildPythonPackage rec {
--    name = "pyPdf-1.13";
+-  pypdf2 = buildPythonPackage rec {
+-    name = "PyPDF2-${version}";
+-    version = "1.26.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pyPdf/${name}.tar.gz";
--      sha256 = "3aede4c3c9c6ad07c98f059f90db0b09ed383f7c791c46100f649e1cabda0e3b";
+-      url = "mirror://pypi/P/PyPDF2/${name}.tar.gz";
+-      sha256 = "11a3aqljg4sawjijkvzhs3irpw0y67zivqpbjpm065ha5wpr13z2";
 -    };
 -
--    buildInputs = with self; [ ];
+-    LC_ALL = "en_US.UTF-8";
+-    buildInputs = [ pkgs.glibcLocales ];
 -
--    # Not supported. Package is no longer maintained.
--    disabled = isPy3k;
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover -s Tests
+-    '';
+-
+-    # Tests broken on Python 3.x
+-    doCheck = !(isPy3k);
 -
 -    meta = {
--      description = "Pure-Python PDF toolkit";
--      homepage = "http://pybrary.net/pyPdf/";
+-      description = "A Pure-Python library built as a PDF toolkit";
+-      homepage = "http://mstamy2.github.com/PyPDF2/";
 -      license = licenses.bsd3;
+-      maintainers = with maintainers; [ desiderius vrthra ];
 -    };
 -  };
-+  pyPdf = callPackage ../development/python-modules/pypdf { };
++  pypdf2 = callPackage ../development/python-modules/pypdf2 { };
  
-   pypdf2 = buildPythonPackage rec {
-     name = "PyPDF2-${version}";
+   pyopengl = buildPythonPackage rec {
+     name = "pyopengl-${version}";
