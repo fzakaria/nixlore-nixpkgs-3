@@ -1,48 +1,47 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Tycho Grouwstra" <tychogrouwstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] rambox: 0.5.17 -> 0.6.1
-Date: Fri, 26 Oct 2018 14:12:49 +0000
-Message-ID: <49154.patch.9345561c18ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] skypeforlinux: 8.28.0.41 -> 8.32.0.44 (#48391)
+Date: Fri, 26 Oct 2018 14:12:50 +0000
+Message-ID: <49154.patch.320499ca338b@nixpkgs.nixlore.dev>
 In-Reply-To: <49154@nixpkgs.nixlore.dev>
 References: <49154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/9345561c18ffb735699fcbaf8f3d990c66af73bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/320499ca338b1bc72c219ed6870f8e7ffa023745
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a25e765dc90a6896f33f1fdfe0fe535006c468f4)
----
- .../networking/instant-messengers/rambox/bare.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* skypeforlinux: 8.28.0.41 -> 8.32.0.44
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-index 334c50814d78..2a80349c4e62 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-@@ -3,13 +3,13 @@
+Fixes 404 on https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_8.28.0.41_amd64.deb, as only [more recent versions](https://repo.skype.com/deb/pool/main/s/skypeforlinux/) are still available, as previously noted at #31047. Avoiding `x.y.76.z` releases as per the comment.
+
+* update sha256
+
+(cherry picked from commit 72128fcd9dc01b06b1acac4aecdded7a773c55f8)
+---
+ .../networking/instant-messengers/skypeforlinux/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+index eaa9103a7b64..49e5a12d447c 100644
+--- a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
++++ b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+@@ -6,7 +6,7 @@ let
  
- stdenv.mkDerivation rec {
-   name = "rambox-bare-${version}";
--  version = "0.5.17";
-+  version = "0.6.1";
+   # Please keep the version x.y.0.z and do not update to x.y.76.z because the
+   # source of the latter disappears much faster.
+-  version = "8.28.0.41";
++  version = "8.32.0.44";
  
-   src = fetchFromGitHub {
-     owner = "saenzramiro";
-     repo = "rambox";
-     rev = version;
--    sha256 = "18adga0symhb825db80l4c7kjl3lzzh54p1qibqsfa087rjxx9ay";
-+    sha256 = "1cyxxgcv0qvm1la8yl5ag3j11spw7zvnj75zpf9c1y33pqmp44yc";
-   };
- 
-   nativeBuildInputs = [ nodejs-8_x ruby sencha ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     inherit src;
- 
-     nodejs = nodejs-8_x;
--    sha256 = "1v7zwp8vs2pgy04qi92lvnxgfwkyxbid04lab8925wg1pvm2pk3k";
-+    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
-   };
- 
-   patches = [ ./isDev.patch ];
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -56,7 +56,7 @@ let
+     if stdenv.hostPlatform.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://repo.skype.com/deb/pool/main/s/skypeforlinux/skypeforlinux_${version}_amd64.deb";
+-        sha256 = "1kydf71qbz35dx4674h3nxfx8a88k620217906i54ic4qq2mgy2x";
++        sha256 = "0yzh4bmv8mrfp0ml9nhcpcy0lhi8jp1fnmnxy0krvnphkp8750c7";
+       }
+     else
+       throw "Skype for linux is not supported on ${stdenv.hostPlatform.system}";
