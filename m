@@ -1,101 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pythonPackages.readme: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:45:02 +0000
-Message-ID: <49192.patch.fb0fe89b365e@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] pythonPackages.geoalchemy2: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:45:03 +0000
+Message-ID: <49192.patch.e219275d3cea@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/fb0fe89b365e71ab1585e24d21499b76a116caee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/e219275d3cea3a289ffdb7abd80b9a054c4a5df7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/readme/default.nix         | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 27 +-------------
- 2 files changed, 38 insertions(+), 26 deletions(-)
- create mode 100644 pkgs/development/python-modules/readme/default.nix
+ .../python-modules/geoalchemy2/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/geoalchemy2/default.nix
 
-diff --git a/pkgs/development/python-modules/readme/default.nix b/pkgs/development/python-modules/readme/default.nix
+diff --git a/pkgs/development/python-modules/geoalchemy2/default.nix b/pkgs/development/python-modules/geoalchemy2/default.nix
 new file mode 100644
-index 000000000000..4bc7e1cc233a
+index 000000000000..ca99f73c0213
 --- /dev/null
-+++ b/pkgs/development/python-modules/readme/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/geoalchemy2/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pytest
-+, six
-+, docutils
-+, pygments
-+, bleach
-+, html5lib
++, sqlalchemy
++, shapely
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "readme";
-+  version = "0.6.0";
++  pname = "GeoAlchemy2";
++  version = "0.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "08j2w67nilczn1i5r7h22vag9673i6vnfhyq2rv27r1bdmi5a30m";
++    sha256 = "0p2h1kgl5b0jz8wadx485vjh1mmm5s67p71yxh9lhp1441hkfswf";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ six docutils pygments bleach html5lib ];
-+
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  # Tests fail, possibly broken.
-+  doCheck = false;
++  propagatedBuildInputs = [ sqlalchemy shapely ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Readme is a library for rendering readme descriptions for Warehouse";
-+    homepage = "https://github.com/pypa/readme";
-+    license = licenses.asl20;
++    homepage =  http://geoalchemy.org/;
++    license = licenses.mit;
++    description = "Toolkit for working with spatial databases";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a1e310aea3d..1c0a3f7fc286 100644
+index 1c0a3f7fc286..2fe607d3903a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3566,32 +3566,7 @@ in {
+@@ -3580,23 +3580,7 @@ in {
  
-   restview = callPackage ../development/python-modules/restview { };
+   django-haystack = callPackage ../development/python-modules/django-haystack { };
  
--  readme = buildPythonPackage rec {
--    name = "readme-${version}";
--    version = "0.6.0";
+-  geoalchemy2 = buildPythonPackage rec {
+-    name = "GeoAlchemy2-${version}";
+-    version = "0.3.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/readme/readme-${version}.tar.gz";
--      sha256 = "08j2w67nilczn1i5r7h22vag9673i6vnfhyq2rv27r1bdmi5a30m";
+-      url = "mirror://pypi/G/GeoAlchemy2/${name}.tar.gz";
+-      sha256 = "0p2h1kgl5b0jz8wadx485vjh1mmm5s67p71yxh9lhp1441hkfswf";
 -    };
 -
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [
--      six docutils pygments bleach html5lib
--    ];
+-    propagatedBuildInputs = with self ; [ sqlalchemy shapely ];
 -
--    checkPhase = ''
--      py.test
--    '';
--
--    # Tests fail, possibly broken.
--    doCheck = false;
--
--    meta = with stdenv.lib; {
--      description = "Readme";
--      homepage = "https://github.com/pypa/readme";
+-    meta = {
+-      homepage =  http://geoalchemy.org/;
+-      license = licenses.mit;
+-      description = "Toolkit for working with spatial databases";
 -    };
 -  };
-+  readme = callPackage ../development/python-modules/readme { };
++  geoalchemy2 = callPackage ../development/python-modules/geoalchemy2 { };
  
-   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
- 
+   geopy = buildPythonPackage rec {
+     name = "geopy-${version}";
