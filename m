@@ -1,76 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pythonPAckages.recaptcha_client: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:54 +0000
-Message-ID: <49192.patch.d57bfb4d5e36@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] pythonPackages.rbtools: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:55 +0000
+Message-ID: <49192.patch.0b287598c571@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/d57bfb4d5e36dcf6d39de5cd6b61e270da5a7386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/0b287598c5714d89b64924e24ba7af1eb31f983d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../recaptcha_client/default.nix              | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +------------
- 2 files changed, 24 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/recaptcha_client/default.nix
+ .../python-modules/rbtools/default.nix        | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------
+ 2 files changed, 32 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/rbtools/default.nix
 
-diff --git a/pkgs/development/python-modules/recaptcha_client/default.nix b/pkgs/development/python-modules/recaptcha_client/default.nix
+diff --git a/pkgs/development/python-modules/rbtools/default.nix b/pkgs/development/python-modules/rbtools/default.nix
 new file mode 100644
-index 000000000000..09090540a5b0
+index 000000000000..127188ac3fbd
 --- /dev/null
-+++ b/pkgs/development/python-modules/recaptcha_client/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/rbtools/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, pythonAtLeast
++, fetchurl
++, nose
++, six
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "recaptcha-client";
-+  version = "1.0.6";
-+  disabled = pythonAtLeast "3.5";
++  name = "rbtools";
++  version = "0.7.2";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "28c6853c1d13d365b7dc71a6b05e5ffb56471f70a850de318af50d3d7c0dea2f";
++  src = fetchurl {
++    url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
++    sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
 +  };
 +
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ six ];
++
++  checkPhase = "nosetests";
++
 +  meta = with stdenv.lib; {
-+    description = "A CAPTCHA for Python using the reCAPTCHA service";
-+    homepage = http://recaptcha.net/;
++    homepage = https://www.reviewboard.org/docs/rbtools/dev/;
++    description = "RBTools is a set of command line tools for working with Review Board and RBCommons";
 +    license = licenses.mit;
++    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60a875df5019..a5819f75cf65 100644
+index a5819f75cf65..155401efc051 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3508,21 +3508,7 @@ in {
+@@ -3510,25 +3510,7 @@ in {
  
-   radicale_infcloud = callPackage ../development/python-modules/radicale_infcloud {};
+   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
  
--  recaptcha_client = buildPythonPackage rec {
--    name = "recaptcha-client-1.0.6";
+-  rbtools = buildPythonPackage rec {
+-    name = "rbtools-0.7.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/recaptcha-client/${name}.tar.gz";
--      sha256 = "28c6853c1d13d365b7dc71a6b05e5ffb56471f70a850de318af50d3d7c0dea2f";
+-      url = "http://downloads.reviewboard.org/releases/RBTools/0.7/RBTools-0.7.2.tar.gz";
+-      sha256 = "1ng8l8cx81cz23ls7fq9wz4ijs0zbbaqh4kj0mj6plzcqcf8na4i";
 -    };
 -
--    disabled = isPy35 || isPy36;
+-    buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [ six ];
+-
+-    checkPhase = "nosetests";
+-
+-    disabled = isPy3k;
 -
 -    meta = {
--      description = "A CAPTCHA for Python using the reCAPTCHA service";
--      homepage = http://recaptcha.net/;
+-      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
-+  recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
++  rbtools = callPackage ../development/python-modules/rbtools { };
  
-   rbtools = buildPythonPackage rec {
-     name = "rbtools-0.7.2";
+   rencode = buildPythonPackage rec {
+     name = "rencode-${version}";
