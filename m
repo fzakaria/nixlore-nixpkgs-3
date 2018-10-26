@@ -1,78 +1,33 @@
-From: =?utf-8?q?David_P=C3=A4tzel?= <dpaetzel@posteo.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabula: init at 1.2.1
-Date: Fri, 26 Oct 2018 13:25:08 +0000
-Message-ID: <49151.patch.7834e268557e@nixpkgs.nixlore.dev>
-In-Reply-To: <49151@nixpkgs.nixlore.dev>
-References: <49151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Various security issues
+Date: Fri, 26 Oct 2018 13:28:11 +0000
+Message-ID: <49150.c433407347@nixpkgs.nixlore.dev>
+In-Reply-To: <49150@nixpkgs.nixlore.dev>
+References: <49150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49151/commits/7834e268557e8dfc488f20973229ad3db73d8014
-X-GitHub-Login: dpaetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49150#issuecomment-433407347
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tabula/default.nix | 39 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/applications/misc/tabula/default.nix
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49150&attempt_id=93a9fc6a-f222-4a2e-b102-80d4ea01e59a)
 
-diff --git a/pkgs/applications/misc/tabula/default.nix b/pkgs/applications/misc/tabula/default.nix
-new file mode 100644
-index 000000000000..52e39b98a3b6
---- /dev/null
-+++ b/pkgs/applications/misc/tabula/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchzip, jre, makeWrapper }:
-+
-+
-+stdenv.mkDerivation rec {
-+  name = "tabula-${version}";
-+  version = "1.2.1";
-+
-+
-+  src = fetchzip {
-+    url = "https://github.com/tabulapdf/tabula/releases/download/v${version}/tabula-jar-${version}.zip";
-+    sha256 = "0lkpv8hkji81fanyxm7ph8421fr9a6phqc3pbhw2bc4gljg7sgxi";
-+  };
-+
-+
-+  buildInputs = [ makeWrapper ];
-+
-+
-+  installPhase = ''
-+    mkdir -pv $out/share/tabula
-+    cp -v * $out/share/tabula
-+
-+    makeWrapper ${jre}/bin/java $out/bin/tabula --add-flags "-jar $out/share/tabula/tabula.jar"
-+  '';
-+
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool for liberating data tables locked inside PDF files";
-+    longDescription = ''
-+      If you’ve ever tried to do anything with data provided to you in PDFs, you
-+      know how painful it is — there's no easy way to copy-and-paste rows of data
-+      out of PDF files. Tabula allows you to extract that data into a CSV or
-+      Microsoft Excel spreadsheet using a simple, easy-to-use interface.
-+    '';
-+    homepage = https://tabula.technology/;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.dpaetzel ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 57f65c28deb2..f1ab6180c2a3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19122,6 +19122,8 @@ with pkgs;
- 
-   taskjuggler = callPackage ../applications/misc/taskjuggler { };
- 
-+  tabula = callPackage ../applications/misc/tabula { };
-+
-   tasknc = callPackage ../applications/misc/tasknc { };
- 
-   taskwarrior = callPackage ../applications/misc/taskwarrior { };
+Attempted: taglib, yara
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: batik, kiwix, sddm
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/lib/libtag_c.0.0.0.dylib
+-- Installing: /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/lib/libtag_c.0.dylib
+-- Installing: /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/lib/libtag_c.dylib
+-- Installing: /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/include/taglib/tag_c.h
+-- Installing: /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/lib/pkgconfig/taglib_c.pc
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/lib  /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/bin
+patching script interpreter paths in /nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1
+/nix/store/cqk88hjbjx2xg8vp7bkmc7ldxh5ah1ds-taglib-1.11.1/bin/taglib-config: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+```
