@@ -1,78 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] pythonPackages.lz4: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:24 +0000
-Message-ID: <49192.patch.cfabc446d2ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] pythonPackages.retrying: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:25 +0000
+Message-ID: <49192.patch.2a57cc15eb83@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/cfabc446d2abbd717b10edc21557d82024b9d550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/2a57cc15eb832be8a35a53bd96a8b676407f2cf8
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lz4/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/lz4/default.nix
+ .../python-modules/retrying/default.nix       | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------------
+ 2 files changed, 28 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/retrying/default.nix
 
-diff --git a/pkgs/development/python-modules/lz4/default.nix b/pkgs/development/python-modules/lz4/default.nix
+diff --git a/pkgs/development/python-modules/retrying/default.nix b/pkgs/development/python-modules/retrying/default.nix
 new file mode 100644
-index 000000000000..adc0042a52e5
+index 000000000000..9074634e9b6a
 --- /dev/null
-+++ b/pkgs/development/python-modules/lz4/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/retrying/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "lz4";
-+  version = "0.8.2";
++  pname = "retrying";
++  version = "1.3.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1irad4sq4hdr30fr53smvv3zzk4rddcf9b4jx19w8s9xsxhr1x3b";
++    sha256 = "0fwp86xv0rvkncjdvy2mwcvbglw4w9k0fva25i7zx8kd19b3kh08";
 +  };
 +
-+  buildInputs = [ nose ];
++  propagatedBuildInputs = [ six ];
++
++  # doesn't ship tests in tarball
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Compression library";
-+    homepage = https://github.com/python-lz4/python-lz4;
-+    license = licenses.bsd3;
++    homepage = https://github.com/rholder/retrying;
++    description = "General-purpose retrying library";
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f6dd54a4afec..d3c07c3e1a68 100644
+index d3c07c3e1a68..7188cdfbee70 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3029,22 +3029,7 @@ in {
+@@ -3031,24 +3031,7 @@ in {
  
-   ldappool = callPackage ../development/python-modules/ldappool { };
+   lz4 = callPackage ../development/python-modules/lz4 { };
  
--  lz4 = buildPythonPackage rec {
--    name = "lz4-0.8.2";
+- retrying = buildPythonPackage rec {
+-    name = "retrying-${version}";
+-    version = "1.3.3";
 -
 -    src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/b5/f0/e1de2bb7feb54011f3c4dcf35b7cca3536e19526764db051b50ea26b58e7/lz4-0.8.2.tar.gz";
--      sha256 = "1irad4sq4hdr30fr53smvv3zzk4rddcf9b4jx19w8s9xsxhr1x3b";
+-      url = "mirror://pypi/r/retrying/retrying-1.3.3.tar.gz";
+-      sha256 = "0fwp86xv0rvkncjdvy2mwcvbglw4w9k0fva25i7zx8kd19b3kh08";
 -    };
 -
--    buildInputs= with self; [ nose ];
+-    propagatedBuildInputs = with self; [ six ];
+-
+-    # doesn't ship tests in tarball
+-    doCheck = false;
 -
 -    meta = with stdenv.lib; {
--      description = "Compression library";
--      homepage = https://github.com/python-lz4/python-lz4;
--      license = licenses.bsd3;
+-      homepage = https://github.com/rholder/retrying;
 -    };
 -  };
-+  lz4 = callPackage ../development/python-modules/lz4 { };
++  retrying = callPackage ../development/python-modules/retrying { };
  
-  retrying = buildPythonPackage rec {
-     name = "retrying-${version}";
+   fasteners = buildPythonPackage rec {
+     name = "fasteners-${version}";
