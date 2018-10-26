@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.29.1 -> 1.30.0
-Date: Fri, 26 Oct 2018 13:15:12 +0000
-Message-ID: <49145.c433403362@nixpkgs.nixlore.dev>
-In-Reply-To: <49145@nixpkgs.nixlore.dev>
-References: <49145@nixpkgs.nixlore.dev>
+Subject: Re: Update R packages
+Date: Fri, 26 Oct 2018 13:18:46 +0000
+Message-ID: <49105.c433404421@nixpkgs.nixlore.dev>
+In-Reply-To: <49105@nixpkgs.nixlore.dev>
+References: <49105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49145#issuecomment-433403362
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49105#issuecomment-433404421
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49145&attempt_id=0c204e03-6d4c-4936-b5c2-72b1f7598d32)
-
-Attempted: rustc
-
-Partial log (click to expand)
-```
-   Compiling rustc_data_structures v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_data_structures)
-   Compiling arena v0.0.0 (file:///build/rustc-1.30.0-src/src/libarena)
-   Compiling syntax_pos v0.0.0 (file:///build/rustc-1.30.0-src/src/libsyntax_pos)
-   Compiling rustc_errors v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_errors)
-   Compiling proc_macro v0.0.0 (file:///build/rustc-1.30.0-src/src/libproc_macro)
-   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.30.0-src/src/libsyntax_ext)
-   Compiling rustc_metadata_utils v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_metadata_utils)
-   Compiling rustc_typeck v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_typeck)
-building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 3600 seconds
-error: build of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' failed
-```
+It looks like @peti is the one that is responsible to updating the snapshot of R package see commit https://github.com/NixOS/nixpkgs/commit/49c649d57358acba87b851a763fdd4e1dc093112 . He has  been doing this for about 2 years. I am sure that he can speak more about the R community within nixpkgs. I mainly focus on `python` development but I would love to see a strong R packaging ecosystem because of how important both languages are for data science.
