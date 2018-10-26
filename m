@@ -1,97 +1,74 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] pythonPackages.python-jenkins: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:49 +0000
-Message-ID: <49192.patch.e3001c741f99@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pythonPackages.posix_ipc: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:50 +0000
+Message-ID: <49192.patch.bc6c0ac91052@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/e3001c741f99c4857bd42031d27234f1a8279270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/bc6c0ac910524cbbc9b7b340649e380c08f3c06c
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-jenkins/default.nix | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +----------
- 2 files changed, 39 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-jenkins/default.nix
+ .../python-modules/posix_ipc/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/posix_ipc/default.nix
 
-diff --git a/pkgs/development/python-modules/python-jenkins/default.nix b/pkgs/development/python-modules/python-jenkins/default.nix
+diff --git a/pkgs/development/python-modules/posix_ipc/default.nix b/pkgs/development/python-modules/posix_ipc/default.nix
 new file mode 100644
-index 000000000000..8509caa27944
+index 000000000000..0114c9b66eb5
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-jenkins/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/posix_ipc/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
-+, mock
-+, pbr
-+, pyyaml
-+, six
-+, multi_key_dict
-+, testtools
-+, testscenarios
-+, testrepository
-+, kerberos
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-jenkins";
-+  version = "0.4.14";
++  pname = "posix_ipc";
++  version = "1.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1n8ikvd9jf4dlki7nqlwjlsn8wpsx4x7wg4h3d6bkvyvhwwf8yqf";
++    sha256 = "1jzg66708pi5n9w07fbz6rlxx30cjds9hp2yawjjfryafh1hg4ww";
 +  };
 +
-+  patchPhase = ''
-+    sed -i 's@python@${python.interpreter}@' .testr.conf
-+  '';
-+
-+  buildInputs = [ mock ];
-+  propagatedBuildInputs = [ pbr pyyaml six multi_key_dict testtools testscenarios testrepository kerberos ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Python bindings for the remote Jenkins API";
-+    homepage = https://pypi.python.org/pypi/python-jenkins;
++    description = "POSIX IPC primitives (semaphores, shared memory and message queues)";
 +    license = licenses.bsd3;
++    homepage = http://semanchuk.com/philip/posix_ipc/;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b917bdf2471..1acda709c231 100644
+index 1acda709c231..899046aa86fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3162,27 +3162,7 @@ in {
+@@ -3179,21 +3179,7 @@ in {
  
-   python3pika = callPackage ../development/python-modules/python3pika { };
+   polib = callPackage ../development/python-modules/polib {};
  
--  python-jenkins = buildPythonPackage rec {
--    name = "python-jenkins-${version}";
--    version = "0.4.14";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-jenkins/${name}.tar.gz";
--      sha256 = "1n8ikvd9jf4dlki7nqlwjlsn8wpsx4x7wg4h3d6bkvyvhwwf8yqf";
--    };
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--    '';
+-  posix_ipc = buildPythonPackage rec {
+-    name = "posix_ipc-${version}";
+-    version = "1.0.0";
 -
--    buildInputs = with self; [ mock ];
--    propagatedBuildInputs = with self; [ pbr pyyaml six multi_key_dict testtools
--     testscenarios testrepository kerberos ];
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/posix_ipc/${name}.tar.gz";
+-      sha256 = "1jzg66708pi5n9w07fbz6rlxx30cjds9hp2yawjjfryafh1hg4ww";
+-    };
 -
 -    meta = {
--      description = "Python bindings for the remote Jenkins API";
--      homepage = https://pypi.python.org/pypi/python-jenkins;
+-      description = "POSIX IPC primitives (semaphores, shared memory and message queues)";
 -      license = licenses.bsd3;
+-      homepage = http://semanchuk.com/philip/posix_ipc/;
 -    };
 -  };
-+  python-jenkins = callPackage ../development/python-modules/python-jenkins { };
++  posix_ipc = callPackage ../development/python-modules/posix_ipc { };
  
-   pystringtemplate = callPackage ../development/python-modules/stringtemplate { };
+   portend = callPackage ../development/python-modules/portend { };
  
