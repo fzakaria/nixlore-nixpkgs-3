@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.google_api_core: 1.3.0 -> 1.5.0
-Date: Fri, 26 Oct 2018 21:03:37 +0000
-Message-ID: <49062.c433542798@nixpkgs.nixlore.dev>
-In-Reply-To: <49062@nixpkgs.nixlore.dev>
-References: <49062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubicorn: init at 4c7f3623
+Date: Fri, 26 Oct 2018 21:04:20 +0000
+Message-ID: <49194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49062#issuecomment-433542798
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49194
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49062&attempt_id=202eb43f-944e-4040-9580-c3e6aab5d472)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: python2Packages.google_cloud_speech, python2Packages.google_cloud_core, python3Packages.google_cloud_speech, python3Packages.google_cloud_core
+---
 
-Partial log (click to expand)
-```
-  /nix/store/z42zb3bzqx5ynh8rg15whyg47xqznxwp-python3.6-google-cloud-core-0.28.1/lib/python3.6/site-packages/google/cloud/iam.py:127: DeprecationWarning: Assigning to 'viewers' is deprecated.  Replace with 'policy[roles/viewer] = members.
-    DeprecationWarning)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-==================== 156 passed, 3 warnings in 1.84 seconds ====================
-pytestcachePhase
-/nix/store/dankm1p6vkr9rj65pfhqyl0v7y236qks-python2.7-google-cloud-speech-0.35.0
-/nix/store/nvavwkbysr0408xy9bz3rb2ahwk4va7l-python2.7-google-cloud-core-0.28.1
-/nix/store/s8azbvfyb45xzynnnhfigk8qv10zi73l-python3.6-google-cloud-speech-0.35.0
-/nix/store/z42zb3bzqx5ynh8rg15whyg47xqznxwp-python3.6-google-cloud-core-0.28.1
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49194
+base-commit: d4d49e2839901a2cf5bdb6cec1b6bdf217bc2198
