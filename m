@@ -1,80 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.pyfantom: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:13 +0000
-Message-ID: <49192.patch.18ec31bfd225@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.pyx: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:14 +0000
+Message-ID: <49192.patch.60842211cf0e@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/18ec31bfd225baf7bb46d2f1ed5f1470e36b2675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/60842211cf0ea4bfd1c0ac996c1eb6f0097916a2
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfantom/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +--------------
- 2 files changed, 25 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyfantom/default.nix
+ .../python-modules/pyx/default.nix            | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------------
+ 2 files changed, 28 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyx/default.nix
 
-diff --git a/pkgs/development/python-modules/pyfantom/default.nix b/pkgs/development/python-modules/pyfantom/default.nix
+diff --git a/pkgs/development/python-modules/pyx/default.nix b/pkgs/development/python-modules/pyx/default.nix
 new file mode 100644
-index 000000000000..1abf04079880
+index 000000000000..a377845563aa
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyfantom/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/pyx/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
++, fetchPypi
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyfantom";
-+  version = "unstable-2013-12-18";
++  pname = "pyx";
++  version = "0.14.1";
 +
-+  src = fetchgit {
-+    url = "http://git.ni.fr.eu.org/pyfantom.git";
-+    sha256 = "1m53n8bxslq5zmvcf7i1xzsgq5bdsf1z529br5ypmj5bg0s86j4q";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "05d1b7fc813379d2c12fcb5bd0195cab522b5aabafac88f72913f1d47becd912";
 +  };
 +
-+  # No tests included
++  disabled = !isPy3k;
++
++  # No tests in archive
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://pyfantom.ni.fr.eu.org/;
-+    description = "Wrapper for the LEGO Mindstorms Fantom Driver";
-+    license = licenses.gpl2;
++    description = "Python package for the generation of PostScript, PDF, and SVG files";
++    homepage = http://pyx.sourceforge.net/;
++    license = with licenses; [ gpl2 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29cc50eaeddd..5df6fb8faf7e 100644
+index 5df6fb8faf7e..f537e43b521d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3293,24 +3293,7 @@ in {
+@@ -3338,26 +3338,7 @@ in {
  
-   pyext = callPackage ../development/python-modules/pyext { };
+   pyspread = callPackage ../development/python-modules/pyspread { };
  
--  pyfantom = buildPythonPackage rec {
--     name = "pyfantom-${version}";
--     version = "unstable-2013-12-18";
+-  pyx = buildPythonPackage rec {
+-    name = "pyx-${version}";
+-    version = "0.14.1";
 -
--     src = pkgs.fetchgit {
--       url = "http://git.ni.fr.eu.org/pyfantom.git";
--       sha256 = "1m53n8bxslq5zmvcf7i1xzsgq5bdsf1z529br5ypmj5bg0s86j4q";
--     };
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/P/PyX/PyX-${version}.tar.gz";
+-      sha256 = "05d1b7fc813379d2c12fcb5bd0195cab522b5aabafac88f72913f1d47becd912";
+-    };
 -
--     # No tests included
--     doCheck = false;
+-    disabled = !isPy3k;
 -
--     meta = {
--       homepage = http://pyfantom.ni.fr.eu.org/;
--       description = "Wrapper for the LEGO Mindstorms Fantom Driver";
--       license = licenses.gpl2;
--     };
--   };
-+  pyfantom = callPackage ../development/python-modules/pyfantom { };
+-    # No tests in archive
+-    doCheck = false;
+-
+-    meta = {
+-      description = "Python package for the generation of PostScript, PDF, and SVG files";
+-      homepage = http://pyx.sourceforge.net/;
+-      license = with licenses; [ gpl2 ];
+-    };
+-  };
++  pyx = callPackage ../development/python-modules/pyx { };
  
-   pyfftw = callPackage ../development/python-modules/pyfftw { };
- 
+   mmpython = buildPythonPackage rec {
+     version = "0.4.10";
