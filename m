@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
-Date: Fri, 26 Oct 2018 08:51:15 +0000
-Message-ID: <49137.c433336471@nixpkgs.nixlore.dev>
-In-Reply-To: <49137@nixpkgs.nixlore.dev>
-References: <49137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zathura: symlinkJoin all plugins
+Date: Fri, 26 Oct 2018 08:57:55 +0000
+Message-ID: <49141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49137#issuecomment-433336471
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49141
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49137&attempt_id=5da4e5f4-fa81-4b39-8c3e-809934f44d9f)
+###### Motivation for this change
+Zathura is not registered as a pdf reader, for instance nautilus doesn't propose it as a pdf reader.
+It's because the default .desktop file doesn't contain any MimeType, these are provided by the plugins see https://git.pwmt.org/pwmt/zathura/issues/45#note_416.
 
-Attempted: tests.slurm
+Instead of copying the .desktop entries, I relied on the already present symlinkJoin.
 
-Partial log (click to expand)
-```
-test script finished in 63.11s
-cleaning up
-killing node3 (pid 597)
-killing node2 (pid 609)
-killing node1 (pid 621)
-killing control (pid 633)
-killing submit (pid 645)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/wmk33rwpldkdjyyxnzsl37s7p2pqzwfg-vm-test-run-slurm
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49141
+base-commit: e438125d979151674599ceaf1d05fbd776e476a0
