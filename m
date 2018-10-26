@@ -1,31 +1,41 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 1.0.8 -> 1.0.9
-Date: Fri, 26 Oct 2018 23:12:48 +0000
-Message-ID: <49142.c433566694@nixpkgs.nixlore.dev>
-In-Reply-To: <49142@nixpkgs.nixlore.dev>
-References: <49142@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalapack: switch to openblas and add test
+Date: Fri, 26 Oct 2018 23:13:11 +0000
+Message-ID: <49199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49142#issuecomment-433566694
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49199
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49142&attempt_id=b58bbf98-6ff2-4fab-88c3-8619c9a4ab34)
+###### Motivation for this change
+Use `openblas`  instead of the reference implementations of BLAS and LAPACK.
 
-Attempted: kustomize
+CC @costrouc for testing and comments
 
-Partial log (click to expand)
-```
-sigs.k8s.io/kustomize
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5i11hmjs5l5yp6zbnmkl9r3gf68c3fa3-kustomize-1.0.9-bin
-shrinking /nix/store/5i11hmjs5l5yp6zbnmkl9r3gf68c3fa3-kustomize-1.0.9-bin/bin/kustomize
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5i11hmjs5l5yp6zbnmkl9r3gf68c3fa3-kustomize-1.0.9-bin/bin
-patching script interpreter paths in /nix/store/5i11hmjs5l5yp6zbnmkl9r3gf68c3fa3-kustomize-1.0.9-bin
-checking for references to /build in /nix/store/5i11hmjs5l5yp6zbnmkl9r3gf68c3fa3-kustomize-1.0.9-bin...
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-```
+###### Things done
+
+* change from blas,lapack to openblas
+* add check phase
+* enable parallel building
+* move `cmake` to `nativeBuildInputs`
+* fix license (it's a BSD 3-clause license)
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49199
+base-commit: 657d50b762b692eace73a349492d265d2b85f748
