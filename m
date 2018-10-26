@@ -1,28 +1,32 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please change name of FreeCAD-0.17 to FreeCAD-0.17.13541 and update unstable to 0.18_pre
-Date: Fri, 26 Oct 2018 00:15:31 +0000
-Message-ID: <49127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: 410.66 -> 410.73
+Date: Fri, 26 Oct 2018 00:20:43 +0000
+Message-ID: <49128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49127
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49128
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When using repology we can track when distros are using the most up-to-date version of our stable and devel [FreeCAD] releases. This is tracked and illustrated in https://repology.org/metapackage/freecad/badges 
-Example: 
-[![Packaging status](https://repology.org/badge/vertical-allrepos/freecad.svg)](https://repology.org/metapackage/freecad/versions)
+###### Motivation for this change
 
-More specifically: 
-[![nixpkgs stable package](https://repology.org/badge/version-for-repo/nix_stable/freecad.svg)](https://repology.org/metapackage/freecad/versions)
-[![nixpkgs unstable package](https://repology.org/badge/version-for-repo/nix_unstable/freecad.svg)](https://repology.org/metapackage/freecad/versions)
+###### Things done
 
-Relevant links:
-* [Upstream ticket](https://github.com/luzpaz/FreeCAD-dependencies/issues/6)
-* https://github.com/luzpaz/FreeCAD-dependencies
-* https://github.com/FreeCAD/FreeCAD/releases
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49127
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49128
+base-commit: 2337c7522af3b186d4d7ecefe9e19c33aafc6626
