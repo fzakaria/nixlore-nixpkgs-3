@@ -1,74 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pythonPackages.purepng: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:37 +0000
-Message-ID: <49192.patch.c161f34b6d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pythonPackages.pymaging: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:38 +0000
+Message-ID: <49192.patch.1776b08b70a6@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/c161f34b6d814a167a4453f0c4ef223aba9bc2b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/1776b08b70a6798fbf9edb27b0a1e3834ca7d899
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/purepng/default.nix        | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/purepng/default.nix
+ .../python-modules/pymaging/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-------------
+ 2 files changed, 25 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pymaging/default.nix
 
-diff --git a/pkgs/development/python-modules/purepng/default.nix b/pkgs/development/python-modules/purepng/default.nix
+diff --git a/pkgs/development/python-modules/pymaging/default.nix b/pkgs/development/python-modules/pymaging/default.nix
 new file mode 100644
-index 000000000000..49e4d93a5342
+index 000000000000..34620c55c80f
 --- /dev/null
-+++ b/pkgs/development/python-modules/purepng/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/pymaging/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "purepng";
-+  version = "0.2.0";
++  name = "pymaging";
++  version = "unstable-2016-11-16";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1kcl7a6d7d59360fbz2jwfk6ha6pmqgn396962p4s62j893d2r0d";
++  src = fetchFromGitHub {
++    owner = "ojii";
++    repo = "pymaging";
++    rev = "596a08fce5664e58d6e8c96847393fbe987783f2";
++    sha256 = "18g3n7kfrark30l4vzykh0gdbnfv5wb1zvvjbs17sj6yampypn38";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Pure Python library for PNG image encoding/decoding";
-+    homepage    = https://github.com/scondo/purepng;
++    description = "Pure Python imaging library with Python 2.6, 2.7, 3.1+ support";
++    homepage    = http://pymaging.rtfd.org;
 +    license     = licenses.mit;
++    maintainers = with maintainers; [ mic92 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 42556e4cf19e..c84e50a5d9b9 100644
+index c84e50a5d9b9..2ee8dca05b84 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3443,21 +3443,7 @@ in {
+@@ -3445,23 +3445,7 @@ in {
  
-   pyplatec = callPackage ../development/python-modules/pyplatec { };
+   purepng = callPackage ../development/python-modules/purepng { };
  
--  purepng = buildPythonPackage rec {
--    name = "purepng-${version}";
--    version = "0.2.0";
+-  pymaging = buildPythonPackage rec {
+-    name = "pymaging-unstable-2016-11-16";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/purepng/${name}.tar.gz";
--      sha256 = "1kcl7a6d7d59360fbz2jwfk6ha6pmqgn396962p4s62j893d2r0d";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "ojii";
+-      repo = "pymaging";
+-      rev = "596a08fce5664e58d6e8c96847393fbe987783f2";
+-      sha256 = "18g3n7kfrark30l4vzykh0gdbnfv5wb1zvvjbs17sj6yampypn38";
 -    };
 -
 -    meta = {
--      description = "Pure Python library for PNG image encoding/decoding";
--      homepage    = https://github.com/scondo/purepng;
+-      description = "Pure Python imaging library with Python 2.6, 2.7, 3.1+ support";
+-      homepage    = http://pymaging.rtfd.org;
 -      license     = licenses.mit;
+-      maintainers = with maintainers; [ mic92 ];
 -    };
 -  };
-+  purepng = callPackage ../development/python-modules/purepng { };
++  pymaging = callPackage ../development/python-modules/pymaging { };
  
-   pymaging = buildPythonPackage rec {
-     name = "pymaging-unstable-2016-11-16";
+   pymaging_png = buildPythonPackage rec {
+     name = "pymaging-png-unstable-2016-11-16";
