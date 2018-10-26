@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyarrow: fix running tests on hydra
-Date: Fri, 26 Oct 2018 04:10:14 +0000
-Message-ID: <49130.c433280160@nixpkgs.nixlore.dev>
-In-Reply-To: <49130@nixpkgs.nixlore.dev>
-References: <49130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.7.3 -> 1.7.4
+Date: Fri, 26 Oct 2018 04:53:18 +0000
+Message-ID: <49103.c433285869@nixpkgs.nixlore.dev>
+In-Reply-To: <49103@nixpkgs.nixlore.dev>
+References: <49103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49130#issuecomment-433280160
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49103#issuecomment-433285869
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49130&attempt_id=75d20f01-5ee4-48c8-b189-46e4c18cdb90)
-
-Attempted: python2Packages.pyarrow, python3Packages.pyarrow
-
-Partial log (click to expand)
-```
-  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    return self.values[slicer]
-  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    result = getitem(key)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
- 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 593.53 seconds
-builder for '/nix/store/k37vq3id2j6pmwr9dc64gghdk5yidw7x-python3.6-pandas-0.23.4.drv' failed with exit code 1
-cannot build derivation '/nix/store/k1iwyjhi2xlr7l3sb81m4xy94b7rpagr-python3.6-pyarrow-0.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/k1iwyjhi2xlr7l3sb81m4xy94b7rpagr-python3.6-pyarrow-0.11.0.drv', '/nix/store/s6z68lma527d6hd5pwq33z68s8001fr2-python2.7-pyarrow-0.11.0.drv' failed
-```
+@mic92 There are no security issues fixed with this version, only minor bugs and improvements...
