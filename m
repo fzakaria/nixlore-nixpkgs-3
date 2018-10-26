@@ -1,30 +1,16 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Enable Vault UI
-Date: Fri, 26 Oct 2018 09:09:55 +0000
-Message-ID: <49082.c433341767@nixpkgs.nixlore.dev>
-In-Reply-To: <49082@nixpkgs.nixlore.dev>
-References: <49082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware: add udev rules for Ledger Nano S
+Date: Fri, 26 Oct 2018 09:17:11 +0000
+Message-ID: <49106.c433343798@nixpkgs.nixlore.dev>
+In-Reply-To: <49106@nixpkgs.nixlore.dev>
+References: <49106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49082#issuecomment-433341767
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49106#issuecomment-433343798
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disabled import from derivation by explicitly passing a lockfile I
-thought.
-
-On Fri, Oct 26, 2018, 02:24 Daiderd Jordan <notifications@github.com> wrote:
-
-> I think the evaluation error is cause by the way yarn2nix works, it uses
-> import from derivation which isn't allowed on ofborg or hydra.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/49082#issuecomment-433247751>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAmWo1FoG7q2Sqzn-ujhxx8KuJ3eu4FQks5uolYrgaJpZM4X5Sql>
-> .
->
+Creating the udev rule is not much longer than setting the option; maybe it would be better to "just" document this in the wiki (for example) and let people copy the udev rule from the wiki to their conf if they have this hardware. 
+By "better" I mean that, for example, each option makes the evaluation time longer for everyone.
