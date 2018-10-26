@@ -1,15 +1,15 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox GUI unresponsive
-Date: Fri, 26 Oct 2018 16:04:20 +0000
-Message-ID: <49039.c433458879@nixpkgs.nixlore.dev>
-In-Reply-To: <49039@nixpkgs.nixlore.dev>
-References: <49039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
+Date: Fri, 26 Oct 2018 16:11:43 +0000
+Message-ID: <48803.c433461164@nixpkgs.nixlore.dev>
+In-Reply-To: <48803@nixpkgs.nixlore.dev>
+References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49039#issuecomment-433458879
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-433461164
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. I also have a desktop machine that's subject to regular rebuilds. Also suffers some weird eventual failures. Usually fixed by reboot too.
+Actually I won't be :(. I was too slow, and no tdpace left.
