@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parity: init at 1.6.5
-Date: Sun, 14 Oct 2018 17:47:56 +0000
-Message-ID: <24396.closed.1539539276@nixpkgs.nixlore.dev>
-In-Reply-To: <24396@nixpkgs.nixlore.dev>
-References: <24396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
+Date: Fri, 26 Oct 2018 16:14:43 +0000
+Message-ID: <24476.c433462120@nixpkgs.nixlore.dev>
+In-Reply-To: <24476@nixpkgs.nixlore.dev>
+References: <24476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24396
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#issuecomment-433462120
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+my 2ct: rebase, clean up, merge please :-)
