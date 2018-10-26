@@ -1,32 +1,38 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] qtgraphicaleffects: Add dev output
+Subject: [PATCH 0/1] [18.09] python.pkgs.construct: 2.8.16 -> 2.9.45
 Date: Fri, 26 Oct 2018 14:11:29 +0000
-Message-ID: <49154.patch.0465040d0645@nixpkgs.nixlore.dev>
-In-Reply-To: <49154@nixpkgs.nixlore.dev>
-References: <49154@nixpkgs.nixlore.dev>
+Message-ID: <49155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/0465040d06453716de7aeced7b85ad843e066f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49155
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This shrank my system closure by about 192 MiB.
+(cherry picked from commit d117e3ccd8f8e3944d3e2777c06626e5c834a0e1)
 
-(cherry picked from commit 9bbd4f653fff6ac1b5befc7ff6095d0806e25369)
+###### Motivation for this change
+
+This should have been cherry-picked into 18.09 imho.
+
+Construct 2.9 was released in January 2018 and brings a couple of neat improvements.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-index 888f627baab8..d0be6ae77694 100644
---- a/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtgraphicaleffects.nix
-@@ -3,5 +3,5 @@
- qtModule {
-   name = "qtgraphicaleffects";
-   qtInputs = [ qtdeclarative ];
--  outputs = [ "out" ];
-+  outputs = [ "out" "dev" ];
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49155
+base-commit: c2ad4bfbc0dd5bbd8c2aa9bfbccdede864272acc
