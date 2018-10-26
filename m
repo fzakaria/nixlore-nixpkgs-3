@@ -1,41 +1,20 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dbeaver: 5.2.1 -> 5.2.2 (#48442)
-Date: Fri, 26 Oct 2018 14:12:52 +0000
-Message-ID: <49154.patch.c06f5302f63a@nixpkgs.nixlore.dev>
-In-Reply-To: <49154@nixpkgs.nixlore.dev>
-References: <49154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] flatpak: 1.0.2 -> 1.0.4 (cherry-picked from master)
+Date: Fri, 26 Oct 2018 14:17:28 +0000
+Message-ID: <49117.c433423185@nixpkgs.nixlore.dev>
+In-Reply-To: <49117@nixpkgs.nixlore.dev>
+References: <49117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49154/commits/c06f5302f63af92c9ba0e10401f366e0c7bd7d49
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49117#issuecomment-433423185
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22c12da8aa6e12e6c92f687dff4b47660bc1b6ee)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 681ee5b0bece..412a2e9d4fd0 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0zm320cdpypv2s58gcg89mdkir9xpz1824dscfqkmahx89g1ma81";
-+    sha256 = "1rrj0c7ksvv9irsz9hb4ip30qgmzps4dy1nj4vl8mzzf389xa43n";
-   };
- 
-   installPhase = ''
+I did
+```console
+$ nix-build nixos/release.nix -A tests.flatpak.x86_64-linux
+$ nix-build nixos/release.nix -A tests.xdg-desktop-portal.x86_64-linux
+```
+as suggested in [this comment](https://github.com/NixOS/nixpkgs/pull/47515#issuecomment-425724924).  The tests seem to have passed.
