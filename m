@@ -1,43 +1,31 @@
-From: "Matthieu Coudron" <mattator@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zathura: symlinkJoin all of plugins
-Date: Fri, 26 Oct 2018 08:57:56 +0000
-Message-ID: <49141.patch.6f7e6c0e362e@nixpkgs.nixlore.dev>
-In-Reply-To: <49141@nixpkgs.nixlore.dev>
-References: <49141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
+Date: Fri, 26 Oct 2018 08:57:58 +0000
+Message-ID: <49137.c433338323@nixpkgs.nixlore.dev>
+In-Reply-To: <49137@nixpkgs.nixlore.dev>
+References: <49137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49141/commits/6f7e6c0e362ec8c23df4c64fa12407c226197769
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49137#issuecomment-433338323
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/zathura/wrapper.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49137&attempt_id=bd6c4342-ba3b-439d-b1f5-9cc3975a2aeb)
 
-diff --git a/pkgs/applications/misc/zathura/wrapper.nix b/pkgs/applications/misc/zathura/wrapper.nix
-index 64f617782f2d..2244befeb048 100644
---- a/pkgs/applications/misc/zathura/wrapper.nix
-+++ b/pkgs/applications/misc/zathura/wrapper.nix
-@@ -1,17 +1,13 @@
- { symlinkJoin, lib, makeWrapper, zathura_core, plugins ? [] }:
--
--let
--  pluginsPath = lib.makeSearchPath "lib/zathura" plugins;
--
--in symlinkJoin {
-+symlinkJoin {
-   name = "zathura-with-plugins-${zathura_core.version}";
- 
--  paths = [ zathura_core ];
-+  paths = [ zathura_core ] ++ plugins;
- 
-   buildInputs = [ makeWrapper ];
- 
-   postBuild = ''
--    wrapProgram $out/bin/zathura --add-flags --plugins-dir=${pluginsPath}
-+    wrapProgram $out/bin/zathura --add-flags --plugins-dir="''${out}/lib/zathura"
-   '';
- 
-   meta = with lib; {
+Attempted: tests.slurm
+
+Partial log (click to expand)
+```
+test script finished in 145.02s
+cleaning up
+killing control (pid 631)
+killing node1 (pid 643)
+killing submit (pid 657)
+killing node2 (pid 670)
+killing node3 (pid 683)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/6yaxfidxw9xrgr3v4adw1m10f84c0ph2-vm-test-run-slurm
+```
