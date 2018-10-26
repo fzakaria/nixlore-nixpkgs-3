@@ -1,73 +1,63 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.aiohttp_remotes: init at 0.1.2
-Date: Fri, 26 Oct 2018 14:47:36 +0000
-Message-ID: <49158.patch.cd1ff3beded0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.aioh2: init at 0.2.2
+Date: Fri, 26 Oct 2018 14:47:37 +0000
+Message-ID: <49158.patch.1f1bd5c8e805@nixpkgs.nixlore.dev>
 In-Reply-To: <49158@nixpkgs.nixlore.dev>
 References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158/commits/cd1ff3beded0ca8fcb7afd63df83ba0df1ee3eb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158/commits/1f1bd5c8e8050ee07c1ffae24359f5ee26c58a68
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Tests skipped due to https://github.com/decentfox/aioh2/issues/17.
 ---
- .../aiohttp-remotes/default.nix               | 34 +++++++++++++++++++
+ .../python-modules/aioh2/default.nix          | 23 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiohttp-remotes/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioh2/default.nix
 
-diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
+diff --git a/pkgs/development/python-modules/aioh2/default.nix b/pkgs/development/python-modules/aioh2/default.nix
 new file mode 100644
-index 000000000000..51120d07121c
+index 000000000000..fdeb5fb0082e
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiohttp-remotes/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, fetchpatch, buildPythonPackage, fetchPypi
-+, aiohttp, pytest, pytestcov, pytest-aiohttp
-+}:
++++ b/pkgs/development/python-modules/aioh2/default.nix
+@@ -0,0 +1,23 @@
++{ lib, buildPythonPackage, isPy3k, fetchPypi, h2, priority }:
 +
 +buildPythonPackage rec {
-+  pname = "aiohttp_remotes";
-+  version = "0.1.2";
++  pname = "aioh2";
++  version = "0.2.2";
++  disabled = !isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "43c3f7e1c5ba27f29fb4dbde5d43b900b5b5fc7e37bf7e35e6eaedabaec4a3fc";
++    sha256 = "03i24wzpw0mrnrpck3w6qy83iigwl7n99sdrndqzxfyrc69b99wd";
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      url = https://github.com/aio-libs/aiohttp-remotes/commit/188772abcea038c31dae7d607e487eeed44391bc.patch;
-+      sha256 = "0pb1y4jb8ar1szhnjiyj2sdmdk6z9h6c3wrxw59nv9kr3if5igvs";
-+    })
-+  ];
++  propagatedBuildInputs = [ h2 priority ];
 +
-+  propagatedBuildInputs = [ aiohttp ];
-+
-+  checkInputs = [ pytest pytestcov pytest-aiohttp ];
-+  checkPhase = ''
-+    python -m pytest
-+  '';
++  doCheck = false; # https://github.com/decentfox/aioh2/issues/17
 +
 +  meta = with lib; {
-+    homepage = https://github.com/wikibusiness/aiohttp-remotes;
-+    description = "A set of useful tools for aiohttp.web server";
-+    license = licenses.mit;
++    homepage = https://github.com/decentfox/aioh2;
++    description = "HTTP/2 implementation with hyper-h2 on Python 3 asyncio";
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.qyliss ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e732eb38bb38..98afb6396313 100644
+index 98afb6396313..1d5ff1778df0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -708,6 +708,8 @@ in {
+@@ -702,6 +702,8 @@ in {
  
-   aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+   aiofiles = callPackage ../development/python-modules/aiofiles { };
  
-+  aiohttp-remotes = callPackage ../development/python-modules/aiohttp-remotes { };
++  aioh2 = callPackage ../development/python-modules/aioh2 { };
 +
-   aioprocessing = callPackage ../development/python-modules/aioprocessing { };
+   aiohttp = callPackage ../development/python-modules/aiohttp { };
  
-   ajpy = callPackage ../development/python-modules/ajpy { };
+   aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
