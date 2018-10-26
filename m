@@ -1,102 +1,129 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackages.pykickstart: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:22 +0000
-Message-ID: <49192.patch.ef9faeddcb63@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pythonPackages.pyparted: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:23 +0000
+Message-ID: <49192.patch.fcc623472450@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/ef9faeddcb63fb989b7a58635e2c654ca3609749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/fcc623472450229bfe9c6088ab5c67b387392c6a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pykickstart/default.nix    | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 29 +--------------
- 2 files changed, 37 insertions(+), 28 deletions(-)
- create mode 100644 pkgs/development/python-modules/pykickstart/default.nix
+ .../python-modules/pyparted/default.nix       | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 43 +---------------
+ 2 files changed, 50 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyparted/default.nix
 
-diff --git a/pkgs/development/python-modules/pykickstart/default.nix b/pkgs/development/python-modules/pykickstart/default.nix
+diff --git a/pkgs/development/python-modules/pyparted/default.nix b/pkgs/development/python-modules/pyparted/default.nix
 new file mode 100644
-index 000000000000..98b26387d01d
+index 000000000000..1db09842fa98
 --- /dev/null
-+++ b/pkgs/development/python-modules/pykickstart/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/pyparted/default.nix
+@@ -0,0 +1,49 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchurl
-+, urlgrabber
++, isPyPy
++, pkgs
 +, python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pykickstart";
-+  version = "1.99.39";
-+  md5_path = "d249f60aa89b1b4facd63f776925116d";
++  name = "pyparted-${version}";
++  version = "3.10.7";
++  disabled = isPyPy;
 +
-+  src = fetchurl rec {
-+    url = "http://src.fedoraproject.org/repo/pkgs/pykickstart/"
-+    + "${pname}-${version}.tar.gz/${md5_path}/${pname}-${version}.tar.gz";
-+    sha256 = "e0d0f98ac4c5607e6a48d5c1fba2d50cc804de1081043f9da68cbfc69cad957a";
++  src = pkgs.fetchurl {
++    url = "https://github.com/rhinstaller/pyparted/archive/v${version}.tar.gz";
++    sha256 = "0c9ljrdggwawd8wdzqqqzrna9prrlpj6xs59b0vkxzip0jkf652r";
 +  };
 +
 +  postPatch = ''
-+    sed -i -e "s/for tst in tstList/for tst in sorted(tstList, \
-+               key=lambda m: m.__name__)/" tests/baseclass.py
++    sed -i -e 's|mke2fs|${pkgs.e2fsprogs}/bin/mke2fs|' tests/baseclass.py
++    sed -i -e '
++      s|e\.path\.startswith("/tmp/temp-device-")|"temp-device-" in e.path|
++    ' tests/test__ped_ped.py
++  '' + stdenv.lib.optionalString stdenv.isi686 ''
++    # remove some integers in this test case which overflow on 32bit systems
++    sed -i -r -e '/class *UnitGetSizeTestCase/,/^$/{/[0-9]{11}/d}' \
++      tests/test__ped_ped.py
 +  '';
 +
-+  propagatedBuildInputs = [ urlgrabber ];
++  preConfigure = ''
++    PATH="${pkgs.parted}/sbin:$PATH"
++  '';
++
++  nativeBuildInputs = [ pkgs.pkgconfig ];
++  propagatedBuildInputs = [ pkgs.parted ];
 +
 +  checkPhase = ''
-+    ${python.interpreter} tests/baseclass.py -vv
++    patchShebangs Makefile
++    make test PYTHON=${python.executable}
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://fedoraproject.org/wiki/Pykickstart";
-+    description = "Read and write Fedora kickstart files";
++    homepage = "https://fedorahosted.org/pyparted/";
++    description = "Python interface for libparted";
 +    license = licenses.gpl2Plus;
++    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 59b4e5182f52..0343b728e42b 100644
+index 0343b728e42b..99181d4d668e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3356,34 +3356,7 @@ in {
+@@ -3368,48 +3368,7 @@ in {
  
-   pyjwt = callPackage ../development/python-modules/pyjwt { };
+   pyparsing = callPackage ../development/python-modules/pyparsing { };
  
--  pykickstart = buildPythonPackage rec {
--    name = "pykickstart-${version}";
--    version = "1.99.39";
--    md5_path = "d249f60aa89b1b4facd63f776925116d";
+-  pyparted = buildPythonPackage rec {
+-    name = "pyparted-${version}";
+-    version = "3.10.7";
+-    disabled = isPyPy;
 -
--    src = pkgs.fetchurl rec {
--      url = "http://src.fedoraproject.org/repo/pkgs/pykickstart/"
--          + "${name}.tar.gz/${md5_path}/${name}.tar.gz";
--      sha256 = "e0d0f98ac4c5607e6a48d5c1fba2d50cc804de1081043f9da68cbfc69cad957a";
+-    src = pkgs.fetchurl {
+-      url = "https://github.com/rhinstaller/pyparted/archive/v${version}.tar.gz";
+-      sha256 = "0c9ljrdggwawd8wdzqqqzrna9prrlpj6xs59b0vkxzip0jkf652r";
 -    };
 -
 -    postPatch = ''
--      sed -i -e "s/for tst in tstList/for tst in sorted(tstList, \
--                 key=lambda m: m.__name__)/" tests/baseclass.py
+-      sed -i -e 's|mke2fs|${pkgs.e2fsprogs}/bin/mke2fs|' tests/baseclass.py
+-      sed -i -e '
+-        s|e\.path\.startswith("/tmp/temp-device-")|"temp-device-" in e.path|
+-      ' tests/test__ped_ped.py
+-    '' + optionalString stdenv.isi686 ''
+-      # remove some integers in this test case which overflow on 32bit systems
+-      sed -i -r -e '/class *UnitGetSizeTestCase/,/^$/{/[0-9]{11}/d}' \
+-        tests/test__ped_ped.py
 -    '';
 -
--    propagatedBuildInputs = with self; [ urlgrabber ];
+-    preConfigure = ''
+-      PATH="${pkgs.parted}/sbin:$PATH"
+-    '';
+-
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-
+-    propagatedBuildInputs = with self; [ pkgs.parted ];
 -
 -    checkPhase = ''
--      ${python.interpreter} tests/baseclass.py -vv
+-      patchShebangs Makefile
+-      make test PYTHON=${python.executable}
 -    '';
 -
 -    meta = {
--      homepage = "http://fedoraproject.org/wiki/Pykickstart";
--      description = "Read and write Fedora kickstart files";
+-      homepage = "https://fedorahosted.org/pyparted/";
+-      description = "Python interface for libparted";
 -      license = licenses.gpl2Plus;
+-      platforms = platforms.linux;
 -    };
 -  };
-+  pykickstart = callPackage ../development/python-modules/pykickstart { };
+-
++  pyparted = callPackage ../development/python-modules/pyparted { };
  
-   pyobjc = if stdenv.isDarwin
-     then callPackage ../development/python-modules/pyobjc {}
+   pyptlib = buildPythonPackage (rec {
+     name = "pyptlib-${version}";
