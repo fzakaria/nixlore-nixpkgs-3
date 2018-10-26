@@ -1,88 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] pythonPackages.pysmi: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:44:28 +0000
-Message-ID: <49192.patch.59a0925c1517@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] pythonPackages.pysnmp: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:44:29 +0000
+Message-ID: <49192.patch.68f74e8e2a9a@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/59a0925c1517b676d7f44a0b133b9416d3c80663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/68f74e8e2a9a32a443d1a0c006fa67d526876aa9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysmi/default.nix          | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +--------------
- 2 files changed, 29 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/pysmi/default.nix
+ .../python-modules/pysnmp/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 31 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pysnmp/default.nix
 
-diff --git a/pkgs/development/python-modules/pysmi/default.nix b/pkgs/development/python-modules/pysmi/default.nix
+diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
 new file mode 100644
-index 000000000000..0471e948f2ff
+index 000000000000..22fdf17b3b65
 --- /dev/null
-+++ b/pkgs/development/python-modules/pysmi/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/pysnmp/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, ply
++, pyasn1
++, pycrypto
++, pysmi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.0.7";
-+  pname = "pysmi";
++  version = "4.3.2";
++  pname = "pysnmp";
 +
-+ src = fetchPypi {
++  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
++    sha256 = "0xw925f3p02vdpb3f0ls60qj59w44aiyfs3s0nhdr9vsy4fxhavw";
 +  };
 +
-+  propagatedBuildInputs = [ ply ];
-+
-+  # Tests require pysnmp, which in turn requires pysmi => infinite recursion
++  # NameError: name 'mibBuilder' is not defined
 +  doCheck = false;
 +
++  propagatedBuildInputs = [ pyasn1 pycrypto pysmi ];
++
 +  meta = with stdenv.lib; {
-+    homepage = http://pysmi.sf.net;
-+    description = "SNMP SMI/MIB Parser";
++    homepage = http://pysnmp.sf.net;
++    description = "A pure-Python SNMPv1/v2c/v3 library";
 +    license = licenses.bsd2;
 +    maintainers = with maintainers; [ koral ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c5e5f8605aa0..31a744eff95c 100644
+index 31a744eff95c..54850c4909cc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3382,28 +3382,7 @@ in {
+@@ -3384,28 +3384,7 @@ in {
  
-   PyRSS2Gen = callPackage ../development/python-modules/pyrss2gen { };
+   pysmi = callPackage ../development/python-modules/pysmi { };
  
--  pysmi = buildPythonPackage rec {
--    version = "0.0.7";
--    name = "pysmi-${version}";
+-  pysnmp = buildPythonPackage rec {
+-    version = "4.3.2";
+-    name = "pysnmp-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pysmi/${name}.tar.gz";
--      sha256 = "05h1lv2a687b9qjc399w6728ildx7majbn338a0c4k3gw6wnv7wr";
+-      url = "mirror://pypi/p/pysnmp/${name}.tar.gz";
+-      sha256 = "0xw925f3p02vdpb3f0ls60qj59w44aiyfs3s0nhdr9vsy4fxhavw";
 -    };
 -
--    # Tests require pysnmp, which in turn requires pysmi => infinite recursion
+-    # NameError: name 'mibBuilder' is not defined
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ ply ];
+-    propagatedBuildInputs = with self; [ pyasn1 pycrypto pysmi ];
 -
 -    meta = {
--      homepage = http://pysmi.sf.net;
--      description = "SNMP SMI/MIB Parser";
+-      homepage = http://pysnmp.sf.net;
+-      description = "A pure-Python SNMPv1/v2c/v3 library";
 -      license = licenses.bsd2;
 -      platforms = platforms.all;
 -      maintainers = with maintainers; [ koral ];
 -    };
 -  };
-+  pysmi = callPackage ../development/python-modules/pysmi { };
++  pysnmp = callPackage ../development/python-modules/pysnmp { };
  
-   pysnmp = buildPythonPackage rec {
-     version = "4.3.2";
+   pysocks = buildPythonPackage rec {
+     name = "pysocks-${version}";
