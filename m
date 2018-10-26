@@ -1,83 +1,96 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] pythonPackages.retrying: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:25 +0000
-Message-ID: <49192.patch.2a57cc15eb83@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] pythonPackages.fasteners: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:26 +0000
+Message-ID: <49192.patch.31c141fa2784@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/2a57cc15eb832be8a35a53bd96a8b676407f2cf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/31c141fa2784ce5579ad32d0db4b3607c019acc3
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/retrying/default.nix       | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 28 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/retrying/default.nix
+ .../python-modules/fasteners/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +------------
+ 2 files changed, 36 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/fasteners/default.nix
 
-diff --git a/pkgs/development/python-modules/retrying/default.nix b/pkgs/development/python-modules/retrying/default.nix
+diff --git a/pkgs/development/python-modules/fasteners/default.nix b/pkgs/development/python-modules/fasteners/default.nix
 new file mode 100644
-index 000000000000..9074634e9b6a
+index 000000000000..77a6f9b04088
 --- /dev/null
-+++ b/pkgs/development/python-modules/retrying/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/fasteners/default.nix
+@@ -0,0 +1,35 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, six
++, monotonic
++, testtools
++, python
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "retrying";
-+  version = "1.3.3";
++  pname = "fasteners";
++  version = "0.14.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fwp86xv0rvkncjdvy2mwcvbglw4w9k0fva25i7zx8kd19b3kh08";
++    sha256 = "063y20kx01ihbz2mziapmjxi2cd0dq48jzg587xdsdp07xvpcz22";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six monotonic testtools ];
 +
-+  # doesn't ship tests in tarball
-+  doCheck = false;
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover
++  '';
++
++  # Tests are written for Python 3.x only (concurrent.futures)
++  doCheck = isPy3k;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/rholder/retrying;
-+    description = "General-purpose retrying library";
++    description = "Fasteners";
++    homepage = https://github.com/harlowja/fasteners;
 +    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3c07c3e1a68..7188cdfbee70 100644
+index 7188cdfbee70..5ccefd5ac6ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3031,24 +3031,7 @@ in {
+@@ -3033,29 +3033,7 @@ in {
  
-   lz4 = callPackage ../development/python-modules/lz4 { };
+   retrying = callPackage ../development/python-modules/retrying { };
  
-- retrying = buildPythonPackage rec {
--    name = "retrying-${version}";
--    version = "1.3.3";
+-  fasteners = buildPythonPackage rec {
+-    name = "fasteners-${version}";
+-    version = "0.14.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/r/retrying/retrying-1.3.3.tar.gz";
--      sha256 = "0fwp86xv0rvkncjdvy2mwcvbglw4w9k0fva25i7zx8kd19b3kh08";
+-      url = "mirror://pypi/f/fasteners/${name}.tar.gz";
+-      sha256 = "063y20kx01ihbz2mziapmjxi2cd0dq48jzg587xdsdp07xvpcz22";
 -    };
 -
--    propagatedBuildInputs = with self; [ six ];
+-    propagatedBuildInputs = with self; [ six monotonic testtools ];
 -
--    # doesn't ship tests in tarball
--    doCheck = false;
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover
+-    '';
+-    # Tests are written for Python 3.x only (concurrent.futures)
+-    doCheck = isPy3k;
+-
 -
 -    meta = with stdenv.lib; {
--      homepage = https://github.com/rholder/retrying;
+-      description = "Fasteners";
+-      homepage = https://github.com/harlowja/fasteners;
 -    };
 -  };
-+  retrying = callPackage ../development/python-modules/retrying { };
++  fasteners = callPackage ../development/python-modules/fasteners { };
  
-   fasteners = buildPythonPackage rec {
-     name = "fasteners-${version}";
+   aioeventlet = buildPythonPackage rec {
+     name = "aioeventlet-${version}";
