@@ -1,86 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] pythonPackages.patch: refactor move to python-modules
-Date: Fri, 26 Oct 2018 20:43:34 +0000
-Message-ID: <49192.patch.be5d85eb3e1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] pythonPackages.pathos: refactor move to python-modules
+Date: Fri, 26 Oct 2018 20:43:35 +0000
+Message-ID: <49192.patch.f263f9074f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <49192@nixpkgs.nixlore.dev>
 References: <49192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/be5d85eb3e1db3d476bcc1307adb33264c4b33fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49192/commits/f263f9074f7c8562b967ac2c8158eff7f72b03b4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/patch/default.nix          | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 27 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/patch/default.nix
+ .../python-modules/pathos/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +------------
+ 2 files changed, 31 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pathos/default.nix
 
-diff --git a/pkgs/development/python-modules/patch/default.nix b/pkgs/development/python-modules/patch/default.nix
+diff --git a/pkgs/development/python-modules/pathos/default.nix b/pkgs/development/python-modules/pathos/default.nix
 new file mode 100644
-index 000000000000..fbd625003714
+index 000000000000..081e5bb3aa48
 --- /dev/null
-+++ b/pkgs/development/python-modules/patch/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/pathos/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, dill
++, pox
++, ppft
++, multiprocess
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.16";
-+  pname = "patch";
++  pname = "pathos";
++  version = "0.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "1nj55hvyvzax4lxq7vkyfbw91pianzr3hp7ka7j12pgjxccac50g";
++    sha256 = "e35418af733bf434da83746d46acca94375d6e306b3df330b2a1808db026a188";
 +  };
 +
-+  # No tests included in archive
++  propagatedBuildInputs = [ dill pox ppft multiprocess ];
++
++  # Require network
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A library to parse and apply unified diffs";
-+    homepage = https://github.com/techtonik/python-patch/;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.igsha ];
++    description = "Parallel graph management and execution in heterogeneous computing";
++    homepage = http://www.cacr.caltech.edu/~mmckerns/pathos.htm;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b59714970cab..bb28983df9c5 100644
+index bb28983df9c5..2cc291d0b26c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3077,28 +3077,7 @@ in {
+@@ -3079,26 +3079,7 @@ in {
  
-   partd = callPackage ../development/python-modules/partd { };
+   patch = callPackage ../development/python-modules/patch { };
  
--  patch = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    version = "1.16";
--    pname = "patch";
+-  pathos = buildPythonPackage rec {
+-    name = "pathos-${version}";
+-    version = "0.2.0";
 -
--    src = pkgs.fetchzip {
--      url = "mirror://pypi/p/${pname}/${name}.zip";
--      sha256 = "1nj55hvyvzax4lxq7vkyfbw91pianzr3hp7ka7j12pgjxccac50g";
--      stripRoot = false;
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pathos/${name}.tgz";
+-      sha256 = "e35418af733bf434da83746d46acca94375d6e306b3df330b2a1808db026a188";
 -    };
 -
--    # No tests included in archive
+-    propagatedBuildInputs = with self; [ dill pox ppft multiprocess ];
+-
+-    # Require network
 -    doCheck = false;
 -
 -    meta = {
--      description = "A library to parse and apply unified diffs";
--      homepage = https://github.com/techtonik/python-patch/;
--      license = licenses.mit;
--      platforms = platforms.all;
--      maintainers = [ maintainers.igsha ];
+-      description = "Parallel graph management and execution in heterogeneous computing";
+-      homepage = http://www.cacr.caltech.edu/~mmckerns/pathos.htm;
+-      license = licenses.bsd3;
 -    };
 -  };
-+  patch = callPackage ../development/python-modules/patch { };
++  pathos = callPackage ../development/python-modules/pathos { };
  
-   pathos = buildPythonPackage rec {
-     name = "pathos-${version}";
+   patsy = callPackage ../development/python-modules/patsy { };
+ 
