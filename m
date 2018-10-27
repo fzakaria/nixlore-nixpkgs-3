@@ -1,172 +1,111 @@
 From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] vagrant: 2.1.2 -> 2.2.0
-Date: Sat, 27 Oct 2018 06:45:26 +0000
-Message-ID: <49220.patch.6b145678df30@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] vagrant-libvirt: init at 2.2.0
+Date: Sat, 27 Oct 2018 06:45:27 +0000
+Message-ID: <49220.patch.11bec6cf3eca@nixpkgs.nixlore.dev>
 In-Reply-To: <49220@nixpkgs.nixlore.dev>
 References: <49220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220/commits/6b145678df301fa4ae5fb0f6ae842b232ccdcc53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220/commits/11bec6cf3ecaf8f1675e8b63308ccb714f743eec
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Adds a flag and a new package to build vagrant with libvirt support,
+to be able to install and use the vagrant-libvirt plugin.
 ---
- pkgs/development/tools/vagrant/default.nix |  4 +-
- pkgs/development/tools/vagrant/gemset.nix  | 47 +++++++++++++---------
- 2 files changed, 30 insertions(+), 21 deletions(-)
+ pkgs/development/tools/vagrant/default.nix    | 15 +++++++++++----
+ .../tools/vagrant/gemset_libvirt.nix          | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 31 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/development/tools/vagrant/gemset_libvirt.nix
 
 diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index ecc1a2d00946..c06d1d0f9d0a 100644
+index c06d1d0f9d0a..2b77d5358196 100644
 --- a/pkgs/development/tools/vagrant/default.nix
 +++ b/pkgs/development/tools/vagrant/default.nix
-@@ -3,9 +3,9 @@
+@@ -1,4 +1,4 @@
+-{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, writeText }:
++{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, writeText, withLibvirt ? false, libvirt, pkgconfig }:
+ 
  let
    # NOTE: bumping the version and updating the hash is insufficient;
-   # you must use bundix to generate a new gemset.nix in the Vagrant source.
--  version = "2.1.2";
-+  version = "2.2.0";
-   url = "https://github.com/hashicorp/vagrant/archive/v${version}.tar.gz";
--  sha256 = "0fb90v43d30whhyjlgb9mmy93ccbpr01pz97kp5hrg3wfd7703b1";
-+  sha256 = "1wa8l3j6hpy0m0snz7wvfcf0wsjikp22c2z29crpk10f7xl7c56b";
+@@ -15,7 +15,7 @@ let
+     inherit ruby;
+     gemfile = writeText "Gemfile" "";
+     lockfile = writeText "Gemfile.lock" "";
+-    gemset = lib.recursiveUpdate (import ./gemset.nix) {
++    gemset = lib.recursiveUpdate (import ./gemset.nix) ({
+       vagrant = {
+         source = {
+           type = "url";
+@@ -23,7 +23,7 @@ let
+         };
+         inherit version;
+       };
+-    };
++    } // lib.optionalAttrs withLibvirt (import ./gemset_libvirt.nix));
+   };
  
-   deps = bundlerEnv rec {
-     name = "${pname}-${version}";
-diff --git a/pkgs/development/tools/vagrant/gemset.nix b/pkgs/development/tools/vagrant/gemset.nix
-index 598f5cc67235..39eeb02ce55c 100644
---- a/pkgs/development/tools/vagrant/gemset.nix
-+++ b/pkgs/development/tools/vagrant/gemset.nix
-@@ -70,10 +70,10 @@
-   ffi = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0zw6pbyvmj8wafdc7l5h7w20zkp1vbr2805ql5d941g2b20pk4zr";
-+      sha256 = "0jpm2dis1j7zvvy3lg7axz9jml316zrn7s0j59vyq3qr127z0m7q";
-       type = "gem";
-     };
--    version = "1.9.23";
-+    version = "1.9.25";
-   };
-   gssapi = {
-     dependencies = ["ffi"];
-@@ -172,18 +172,18 @@
-     dependencies = ["mime-types-data"];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0087z9kbnlqhci7fxh9f6il63hj1k02icq2rs0c6cppmqchr753m";
-+      sha256 = "0fjxy1jm52ixpnv3vg9ld9pr9f35gy0jp66i1njhqjvmnvq0iwwk";
-       type = "gem";
-     };
--    version = "3.1";
-+    version = "3.2.2";
-   };
-   mime-types-data = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "04my3746hwa4yvbx1ranhfaqkgf6vavi1kyijjnw8w3dy37vqhkm";
-+      sha256 = "07wvp0aw2gjm4njibb70as6rh5hi1zzri5vky1q6jx95h8l56idc";
-       type = "gem";
-     };
--    version = "3.2016.0521";
-+    version = "3.2018.0812";
-   };
-   multi_json = {
-     source = {
-@@ -214,10 +214,10 @@
-   net-ssh = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "07c4v97zl1daabmri9zlbzs6yvkl56z1q14bw74d53jdj0c17nhx";
-+      sha256 = "0qfanf71yv8w7yl9l9wqcy68i2x1ghvnf8m581yy4pl0anfdhqw8";
-       type = "gem";
-     };
--    version = "4.2.0";
-+    version = "5.0.2";
-   };
-   netrc = {
-     source = {
-@@ -238,10 +238,10 @@
-   public_suffix = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "0mvzd9ycjw8ydb9qy3daq3kdzqs2vpqvac4dqss6ckk4rfcjc637";
-+      sha256 = "08q64b5br692dd3v0a9wq9q5dvycc6kmiqmjbdxkxbfizggsvx6l";
-       type = "gem";
-     };
--    version = "3.0.1";
-+    version = "3.0.3";
-   };
-   rake = {
-     source = {
-@@ -358,10 +358,10 @@
-   rubyzip = {
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "06js4gznzgh8ac2ldvmjcmg9v1vg9llm357yckkpylaj6z456zqz";
-+      sha256 = "1n1lb2sdwh9h27y244hxzg1lrxxg2m53pk1vq7p33bna003qkyrj";
-       type = "gem";
-     };
--    version = "1.2.1";
-+    version = "1.2.2";
-   };
-   safe_yaml = {
-     source = {
-@@ -397,19 +397,28 @@
-     version = "0.0.7.5";
-   };
-   vagrant = {
--    dependencies = ["childprocess" "erubis" "hashicorp-checkpoint" "i18n" "listen" "log4r" "net-scp" "net-sftp" "net-ssh" "rb-kqueue" "rest-client" "ruby_dep" "wdm" "winrm" "winrm-elevated" "winrm-fs"];
-+    dependencies = ["childprocess" "erubis" "hashicorp-checkpoint" "i18n" "listen" "log4r" "net-scp" "net-sftp" "net-ssh" "rb-kqueue" "rest-client" "ruby_dep" "rubyzip" "vagrant_cloud" "wdm" "winrm" "winrm-elevated" "winrm-fs"];
-   };
-   vagrant-spec = {
-     dependencies = ["childprocess" "log4r" "rspec" "thor"];
-     source = {
-       fetchSubmodules = false;
--      rev = "9413ab298407114528766efefd1fb1ff24589636";
--      sha256 = "1z77m3p6x82hipa7y4i71zafy0rdfajw2vhqdxczjmrlwp0pvisl";
-+      rev = "abfc34474d122235d56e4c6b6fb5d3e35bedfa90";
-+      sha256 = "08xy2c82lrxkwjlvrbx1v32968a6psni3952y3knriqgygv2kzbn";
-       type = "git";
-       url = "https://github.com/hashicorp/vagrant-spec.git";
-     };
-     version = "0.0.1";
-   };
-+  vagrant_cloud = {
-+    dependencies = ["rest-client"];
+ in buildRubyGem rec {
+@@ -35,6 +35,8 @@ in buildRubyGem rec {
+   dontBuild = false;
+   src = fetchurl { inherit url sha256; };
+ 
++  buildInputs = lib.optional withLibvirt [ libvirt pkgconfig ];
++
+   patches = [
+     ./unofficial-installation-nowarn.patch
+     ./use-system-bundler-version.patch
+@@ -45,7 +47,12 @@ in buildRubyGem rec {
+   postInstall = ''
+     wrapProgram "$out/bin/vagrant" \
+       --set GEM_PATH "${deps}/lib/ruby/gems/${ruby.version.libDir}" \
+-      --prefix PATH ':' "${lib.getBin libarchive}/bin"
++      --prefix PATH ':' "${lib.getBin libarchive}/bin" \
++      ${lib.optionalString withLibvirt ''
++        --prefix PATH ':' "${pkgconfig}/bin" \
++        --prefix PKG_CONFIG_PATH ':' \
++          "${lib.makeSearchPath "lib/pkgconfig" [ libvirt ]}"
++      ''}
+   '';
+ 
+   installCheckPhase = ''
+diff --git a/pkgs/development/tools/vagrant/gemset_libvirt.nix b/pkgs/development/tools/vagrant/gemset_libvirt.nix
+new file mode 100644
+index 000000000000..aeaf42341a87
+--- /dev/null
++++ b/pkgs/development/tools/vagrant/gemset_libvirt.nix
+@@ -0,0 +1,19 @@
++{
++  mini_portile2 = {
 +    source = {
 +      remotes = ["https://rubygems.org"];
-+      sha256 = "0k325a1cblj3jd2av8a6j3xsjjm36g578gpbmxw7h5dbffp49il1";
++      sha256 = "0gzfmcywp1da8nzfqsql2zqi648mfnx6qwkig3cv36n9m0yy676y";
 +      type = "gem";
 +    };
-+    version = "2.0.1";
-+  };
-   wdm = {
-     source = {
-       remotes = ["https://rubygems.org"];
-@@ -431,10 +440,10 @@
-     dependencies = ["builder" "erubis" "gssapi" "gyoku" "httpclient" "logging" "nori" "rubyntlm"];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "02lzbixdbjvhmb0byqx9rl9x4xx9pqc8jwm7y6mmp7w7mri72zh6";
-+      sha256 = "05c1xji4afwxx4vgim5n4nj62zbyppmm67ci3kwi0jjrqaj9y11q";
-       type = "gem";
-     };
--    version = "2.2.3";
 +    version = "2.3.0";
-   };
-   winrm-elevated = {
-     dependencies = ["winrm" "winrm-fs"];
-@@ -449,9 +458,9 @@
-     dependencies = ["erubis" "logging" "rubyzip" "winrm"];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "1i3w2j2rmhjqj8lynca2m1dm1m5fv1x35xwhk3vyr15dn260z56g";
-+      sha256 = "12g9grzp03knh1nxcicnm93pmlf4r264lhvl5yviyri8swmqlbz5";
-       type = "gem";
-     };
--    version = "1.2.0";
-+    version = "1.3.1";
-   };
- }
-\ No newline at end of file
++  };
++  nokogiri = {
++    dependencies = ["mini_portile2"];
++      source = {
++        remotes = ["https://rubygems.org"];
++        sha256 = "0byyxrazkfm29ypcx5q4syrv126nvjnf7z6bqi01sqkv4llsi4qz";
++        type = "gem";
++      };
++    version = "1.8.5";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1fdeed352907..97d9f9cd0910 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8956,6 +8956,7 @@ with pkgs;
+   universal-ctags = callPackage ../development/tools/misc/universal-ctags { };
+ 
+   vagrant = callPackage ../development/tools/vagrant {};
++  vagrant-libvirt = self.vagrant.override { withLibvirt = true; };
+ 
+   bashdb = callPackage ../development/tools/misc/bashdb { };
+ 
