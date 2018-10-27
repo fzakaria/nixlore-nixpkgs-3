@@ -1,31 +1,31 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] libnftnl: Split into multiple outputs
-Date: Sat, 27 Oct 2018 17:18:56 +0000
-Message-ID: <49294.patch.60aa911c3ff6@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] procps-ng: Split into multiple outputs
+Date: Sat, 27 Oct 2018 17:18:57 +0000
+Message-ID: <49294.patch.e936cf842115@nixpkgs.nixlore.dev>
 In-Reply-To: <49294@nixpkgs.nixlore.dev>
 References: <49294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49294/commits/60aa911c3ff648eac285c11c7006593dad1ee3ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49294/commits/e936cf8421153e69d512722ba6ce62dfd2c08474
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libnftnl/default.nix | 2 ++
+ pkgs/os-specific/linux/procps-ng/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-index 0d4d6504142a..974c4e65cde8 100644
---- a/pkgs/development/libraries/libnftnl/default.nix
-+++ b/pkgs/development/libraries/libnftnl/default.nix
-@@ -9,6 +9,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1wmgjfcb35mscb2srzia5931srygywrs1aznxmg67v177x0nasjx";
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index 272812ccb588..9c6814385337 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
    };
  
-+  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "man" "doc" ];
 +
+   buildInputs = [ ncurses ]
+     ++ lib.optional withSystemd systemd;
    nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libmnl ];
- 
