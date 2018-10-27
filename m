@@ -1,279 +1,186 @@
 From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] build-support: add writers from krebs/writers
-Date: Sat, 27 Oct 2018 17:11:02 +0000
-Message-ID: <49290.patch.abd0efae35fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support writers: add tests
+Date: Sat, 27 Oct 2018 17:11:03 +0000
+Message-ID: <49290.patch.2d02cd7790a2@nixpkgs.nixlore.dev>
 In-Reply-To: <49290@nixpkgs.nixlore.dev>
 References: <49290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49290/commits/abd0efae35fa902730f0f2aad25d8ad3c7dabe9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49290/commits/2d02cd7790a2f12227e715800c8fe524de04f196
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference https://github.com/krebs/nix-writers revision 40fde9e
 ---
- pkgs/build-support/writers/default.nix | 239 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |   2 +
- 2 files changed, 241 insertions(+)
- create mode 100644 pkgs/build-support/writers/default.nix
+ pkgs/build-support/writers/test.nix | 149 ++++++++++++++++++++++++++++
+ pkgs/test/default.nix               |   2 +
+ 2 files changed, 151 insertions(+)
+ create mode 100644 pkgs/build-support/writers/test.nix
 
-diff --git a/pkgs/build-support/writers/default.nix b/pkgs/build-support/writers/default.nix
+diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
 new file mode 100644
-index 000000000000..8aa3e52f5e8b
+index 000000000000..68b7b27e6130
 --- /dev/null
-+++ b/pkgs/build-support/writers/default.nix
-@@ -0,0 +1,239 @@
-+{ pkgs, lib }:
++++ b/pkgs/build-support/writers/test.nix
+@@ -0,0 +1,149 @@
++{ stdenv, lib, runCommand, haskellPackages, nodePackages, perlPackages, python2Packages, python3Packages, writers}:
++with writers;
++let
 +
-+with lib;
-+rec {
-+  # Base implementation for non-compiled executables.
-+  # Takes an interpreter, for example `${pkgs.bash}/bin/bash`
-+  #
-+  # Examples:
-+  #   writeBash = makeScriptWriter { interpreter = "${pkgs.bash}/bin/bash"; }
-+  #   makeScriptWriter { interpreter = "${pkgs.dash}/bin/dash"; } "hello" "echo hello world"
-+  makeScriptWriter = { interpreter, check ? "" }: name: text:
-+    assert lib.or (types.path.check name) (builtins.match "([0-9A-Za-z._])[0-9A-Za-z._-]*" name != null);
++  bin = {
++    bash = writeBashBin "test_writers" ''
++     if [[ "test" == "test" ]]; then echo "success"; fi
++    '';
 +
-+    pkgs.writeTextFile {
-+      name = last (builtins.split "/" name);
-+      executable = true;
-+      destination = if types.path.check name then name else "";
-+      text = ''
-+        #! ${interpreter}
-+        ${text}
-+        '';
-+      checkPhase = check;
-+    };
++    c = writeCBin "test_writers" { libraries = [ ]; } ''
++      #include <stdio.h>
++      int main() {
++        printf("success\n");
++        return 0;
++      }
++    '';
 +
-+  # Like writeScript but the first line is a shebang to bash
-+  #
-+  # Example:
-+  #   writeBash "example" ''
-+  #     echo hello world
-+  #   ''
-+  writeBash = makeScriptWriter {
-+    interpreter = "${pkgs.bash}/bin/bash";
++    dash = writeDashBin "test_writers" ''
++     test '~' = '~' && echo 'success'
++    '';
++
++    haskell = writeHaskellBin "test_writers" { libraries = [ haskellPackages.acme-default ]; } ''
++      import Data.Default
++
++      int :: Int
++      int = def
++
++      main :: IO ()
++      main = case int of
++        18871 -> putStrLn $ id "success"
++        _ -> print "fail"
++    '';
++
++    js = writeJSBin "test_writers" { libraries = [ nodePackages.semver ]; } ''
++      var semver = require('semver');
++
++      if (semver.valid('1.2.3')) {
++        console.log('success')
++      } else {
++        console.log('fail')
++      }
++    '';
++
++    perl = writePerlBin "test_writers" { libraries = [ perlPackages.boolean ]; } ''
++      use boolean;
++      print "success\n" if true;
++    '';
++
++    python2 = writePython2Bin "test_writers" { libraries = [ python2Packages.enum ]; } ''
++      from enum import Enum
++
++      class Test(Enum):
++          a = "success"
++
++      print Test.a
++    '';
++
++    python3 = writePython3Bin "test_writers" { libraries = [ python3Packages.pyyaml ]; } ''
++      import yaml
++
++      y = yaml.load("""
++        - test: success
++      """)
++      print(y[0]['test'])
++    '';
 +  };
 +
-+  # Like writeScriptBIn but the first line is a shebang to bash
-+  writeBashBin = name:
-+    writeBash "/bin/${name}";
-+
-+  # writeC writes an executable c package called `name` to `destination` using `libraries`.
-+  #
-+  #  Examples:
-+  #    writeC "hello-world-ncurses" { libraries = [ pkgs.ncurses ]; } ''
-+  #      #include <ncurses.h>
-+  #      int main() {
-+  #        initscr();
-+  #        printw("Hello World !!!");
-+  #        refresh(); endwin();
-+  #        return 0;
-+  #      }
-+  #    ''
-+  writeC = name: {
-+    libraries ? [],
-+  }: text: pkgs.runCommand name {
-+    inherit text;
-+    buildInputs = [ pkgs.pkgconfig ] ++ libraries;
-+    passAsFile = [ "text" ];
-+  } ''
-+    PATH=${makeBinPath [
-+      pkgs.binutils-unwrapped
-+      pkgs.coreutils
-+      pkgs.gcc
-+      pkgs.pkgconfig
-+    ]}
-+    mkdir -p "$(dirname "$out")"
-+    gcc \
-+        ${optionalString (libraries != [])
-+          "$(pkg-config --cflags --libs ${
-+            concatMapStringsSep " " (lib: escapeShellArg (builtins.parseDrvName lib.name).name) (libraries)
-+          })"
-+        } \
-+        -O \
-+        -o "$out" \
-+        -Wall \
-+        -x c \
-+        "$textPath"
-+    strip --strip-unneeded "$out"
-+  '';
-+
-+  # writeCBin takes the same arguments as writeC but outputs a directory (like writeScriptBin)
-+  writeCBin = name: spec: text:
-+    pkgs.runCommand name {
-+    } ''
-+      mkdir -p $out/bin
-+      ln -s ${writeC name spec text} $out/bin/${name}
++  simple = {
++    bash = writeBash "test_bash" ''
++     if [[ "test" == "test" ]]; then echo "success"; fi
 +    '';
 +
-+  # Like writeScript but the first line is a shebang to dash
-+  #
-+  # Example:
-+  #   writeDash "example" ''
-+  #     echo hello world
-+  #   ''
-+  writeDash = makeScriptWriter {
-+    interpreter = "${pkgs.dash}/bin/dash";
++    c = writeC "test_c" { libraries = [ ]; } ''
++      #include <stdio.h>
++      int main() {
++        printf("success\n");
++        return 0;
++      }
++    '';
++
++    dash = writeDash "test_dash" ''
++     test '~' = '~' && echo 'success'
++    '';
++
++    haskell = writeHaskell "test_haskell" { libraries = [ haskellPackages.acme-default ]; } ''
++      import Data.Default
++
++      int :: Int
++      int = def
++
++      main :: IO ()
++      main = case int of
++        18871 -> putStrLn $ id "success"
++        _ -> print "fail"
++    '';
++
++    js = writeJS "test_js" { libraries = [ nodePackages.semver ]; } ''
++      var semver = require('semver');
++
++      if (semver.valid('1.2.3')) {
++        console.log('success')
++      } else {
++        console.log('fail')
++      }
++    '';
++
++    perl = writePerl "test_perl" { libraries = [ perlPackages.boolean ]; } ''
++      use boolean;
++      print "success\n" if true;
++    '';
++
++    python2 = writePython2 "test_python2" { libraries = [ python2Packages.enum ]; } ''
++      from enum import Enum
++
++      class Test(Enum):
++          a = "success"
++
++      print Test.a
++    '';
++
++    python3 = writePython3 "test_python3" { libraries = [ python3Packages.pyyaml ]; } ''
++      import yaml
++
++      y = yaml.load("""
++        - test: success
++      """)
++      print(y[0]['test'])
++    '';
 +  };
 +
-+  # Like writeScriptBin but the first line is a shebang to dash
-+  writeDashBin = name:
-+    writeDash "/bin/${name}";
-+
-+  # writeHaskell takes a name, an attrset with libraries and haskell version (both optional)
-+  # and some haskell source code and returns an executable.
-+  #
-+  # Example:
-+  #   writeHaskell "missiles" { libraries = [ pkgs.haskellPackages.acme-missiles ]; } ''
-+  #     Import Acme.Missiles
-+  #
-+  #     main = launchMissiles
-+  #   '';
-+  writeHaskell = name: {
-+    libraries ? [],
-+    ghc ? pkgs.ghc
-+  }: text: pkgs.runCommand name {
-+    inherit text;
-+    passAsFile = [ "text" ];
-+  } ''
-+    cp $textPath ${name}.hs
-+    ${ghc.withPackages (_: libraries )}/bin/ghc ${name}.hs
-+    cp ${name} $out
-+  '';
-+
-+  # writeHaskellBin takes the same arguments as writeHaskell but outputs a directory (like writeScriptBin)
-+  writeHaskellBin = name: spec: text:
-+    pkgs.runCommand name {
-+    } ''
-+      mkdir -p $out/bin
-+      ln -s ${writeHaskell name spec text} $out/bin/${name}
++  writeTest = expectedValue: test:
++    writeDash "test-writers" ''
++      if test "$(${test})" != "${expectedValue}"; then
++        echo 'test ${test} failed'
++        exit 1
++      fi
 +    '';
 +
-+  # writeJS takes a name an attributeset with libraries and some JavaScript sourcecode and
-+  # returns an executable
-+  #
-+  # Example:
-+  #   writeJS "example" { libraries = [ pkgs.nodePackages.uglify-js ]; } ''
-+  #     var UglifyJS = require("uglify-js");
-+  #     var code = "function add(first, second) { return first + second; }";
-+  #     var result = UglifyJS.minify(code);
-+  #     console.log(result.code);
-+  #   ''
-+  writeJS = name: { libraries ? [] }: text:
-+  let
-+    node-env = pkgs.buildEnv {
-+      name = "node";
-+      paths = libraries;
-+      pathsToLink = [
-+        "/lib/node_modules"
-+      ];
-+    };
-+  in writeDash name ''
-+    export NODE_PATH=${node-env}/lib/node_modules
-+    exec ${pkgs.nodejs}/bin/node ${pkgs.writeText "js" text}
-+  '';
++in runCommand "test-writers" {
++  passthru = { inherit writeTest bin simple; };
++  meta.platforms = stdenv.lib.platforms.all;
++} ''
++  ${lib.concatMapStringsSep "\n" (test: writeTest "success" "${test}/bin/test_writers") (lib.attrValues bin)}
++  ${lib.concatMapStringsSep "\n" (test: writeTest "success" "${test}") (lib.attrValues simple)}
 +
-+  # writeJSBin takes the same arguments as writeJS but outputs a directory (like writeScriptBin)
-+  writeJSBin = name:
-+    writeJS "/bin/${name}";
++  echo 'nix-writers successfully tested' >&2
++  touch $out
++''
 +
-+  # writePerl takes a name an attributeset with libraries and some perl sourcecode and
-+  # returns an executable
-+  #
-+  # Example:
-+  #   writePerl "example" { libraries = [ pkgs.perlPackages.boolean ]; } ''
-+  #     use boolean;
-+  #     print "Howdy!\n" if true;
-+  #   ''
-+  writePerl = name: { libraries ? [] }:
-+  let
-+    perl-env = pkgs.buildEnv {
-+      name = "perl-environment";
-+      paths = libraries;
-+      pathsToLink = [
-+        "/lib/perl5/site_perl"
-+      ];
-+    };
-+  in
-+  makeScriptWriter {
-+    interpreter = "${pkgs.perl}/bin/perl -I ${perl-env}/lib/perl5/site_perl";
-+  } name;
-+
-+  # writePerlBin takes the same arguments as writePerl but outputs a directory (like writeScriptBin)
-+  writePerlBin = name:
-+    writePerl "/bin/${name}";
-+
-+  # writePython2 takes a name an attributeset with libraries and some python2 sourcecode and
-+  # returns an executable
-+  #
-+  # Example:
-+  # writePython2 "test_python2" { libraries = [ pkgs.python2Packages.enum ]; } ''
-+  #   from enum import Enum
-+  #
-+  #   class Test(Enum):
-+  #       a = "success"
-+  #
-+  #   print Test.a
-+  # ''
-+  writePython2 = name: { libraries ? [], flakeIgnore ? [] }:
-+  let
-+    py = pkgs.python2.withPackages (ps: libraries);
-+    ignoreAttribute = optionalString (flakeIgnore != []) "--ignore ${concatMapStringsSep "," escapeShellArg flakeIgnore}";
-+  in
-+  makeScriptWriter {
-+    interpreter = "${py}/bin/python";
-+    check = writeDash "python2check.sh" ''
-+      exec ${pkgs.python2Packages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
-+    '';
-+  } name;
-+
-+  # writePython2Bin takes the same arguments as writePython2 but outputs a directory (like writeScriptBin)
-+  writePython2Bin = name:
-+    writePython2 "/bin/${name}";
-+
-+  # writePython3 takes a name an attributeset with libraries and some python3 sourcecode and
-+  # returns an executable
-+  #
-+  # Example:
-+  # writePython3 "test_python3" { libraries = [ pkgs.python3Packages.pyyaml ]; } ''
-+  #   import yaml
-+  #
-+  #   y = yaml.load("""
-+  #     - test: success
-+  #   """)
-+  #   print(y[0]['test'])
-+  # ''
-+  writePython3 = name: { libraries ? [], flakeIgnore ? [] }:
-+  let
-+    py = pkgs.python3.withPackages (ps: libraries);
-+    ignoreAttribute = optionalString (flakeIgnore != []) "--ignore ${concatMapStringsSep "," escapeShellArg flakeIgnore}";
-+  in
-+  makeScriptWriter {
-+    interpreter = "${py}/bin/python";
-+    check = writeDash "python3check.sh" ''
-+      exec ${pkgs.python3Packages.flake8}/bin/flake8 --show-source ${ignoreAttribute} "$1"
-+    '';
-+  } name;
-+
-+  # writePython3Bin takes the same arguments as writePython3 but outputs a directory (like writeScriptBin)
-+  writePython3Bin = name:
-+    writePython3 "/bin/${name}";
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 782fb6d8dd89..656faf50610a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -408,6 +408,8 @@ with pkgs;
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 24948ce9aa4e..d95b2cc55225 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -31,4 +31,6 @@ with pkgs;
+   cross = callPackage ./cross {};
  
-   iconConvTools = callPackage ../build-support/icon-conv-tools {};
- 
-+  #package writers
-+  writers = callPackage ../build-support/writers {};
- 
-   ### TOOLS
- 
+   patch-shebangs = callPackage ./patch-shebangs {};
++
++  writers = callPackage ../build-support/writers/test.nix {};
+ }
