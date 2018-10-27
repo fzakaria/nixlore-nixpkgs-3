@@ -1,35 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] slurm: 18.08.1.1 -> 18.08.3.1, pyslurm: 20180908 -> 18.08.3
-Date: Sat, 27 Oct 2018 20:22:54 +0000
-Message-ID: <49309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] slurm: 18.08.1.1 -> 18.08.3.1
+Date: Sat, 27 Oct 2018 20:22:55 +0000
+Message-ID: <49309.patch.bba31d192dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <49309@nixpkgs.nixlore.dev>
+References: <49309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49309/commits/bba31d192dd8978bcdf619aadbcdabff84f6eb92
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update and slurm and and pyslurm 20180908 -> 18.08.3
-
-CC @veprbl
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-`nixos/tests/slurm.nix`
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/computing/slurm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49309
-base-commit: 59cd6234d48d66041d1a0a12266810f2692d0071
+diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
+index 44ae3b894d54..053fadc8af58 100644
+--- a/pkgs/servers/computing/slurm/default.nix
++++ b/pkgs/servers/computing/slurm/default.nix
+@@ -8,7 +8,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "slurm-${version}";
+-  version = "18.08.1.1";
++  version = "18.08.3.1";
+ 
+   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
+   # because the latter does not keep older releases.
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     repo = "slurm";
+     # The release tags use - instead of .
+     rev = "${builtins.replaceStrings ["."] ["-"] name}";
+-    sha256 = "1yndxi11vj0di3yf6ky78zcnffk6d3676gf5y7jn7vwxxmzm4h5k";
++    sha256 = "1dz5hgnlsld8b8vrbckk3mj7cqrv662wsp0s9z4x8wafygz3zx07";
+   };
+ 
+   outputs = [ "out" "dev" ];
