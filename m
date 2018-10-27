@@ -1,29 +1,36 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] get nix-writers into nixpkgs
-Date: Sat, 27 Oct 2018 17:45:33 +0000
-Message-ID: <49290.c433640986@nixpkgs.nixlore.dev>
-In-Reply-To: <49290@nixpkgs.nixlore.dev>
-References: <49290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.11.3 -> 1.11.4
+Date: Sat, 27 Oct 2018 17:46:07 +0000
+Message-ID: <49297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49290#issuecomment-433640986
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49297
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think something like this needs some good use cases to be included in full. Right now a lot of them seem like they have a pretty limited use case. I'd definitely be more comfortable with some getting included if it leads to less total code in Nixpkgs.
+###### Motivation for this change
+Kubernetes 1.11.4 contains various bugfixes and non-breaking features, which would be nice to get backported to 18.09.
 
-I had a similar try at something like ```writers.write``` in #43074. ```buildTree``` does I think the same thing so that these two are equivalent:
+ref: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#changelog-since-v1113
 
-```
-write "name" { "/etc/test" = { text = "hello world"; }; }
-```
+###### Things done
+Besides running applicable NixOS tests, kubernetes 1.11.4 has been tested on my company staging cluster running real workloads.
 
-```
-buildTree "name" {
-  "/etc/test" = writeText "test" "hello world";
-} {}
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So I think something like that is definitely useful.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49297
+base-commit: 76ec0982ae87f68dc9c88927b1aa6a842002ff98
