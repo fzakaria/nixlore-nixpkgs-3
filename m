@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.14.0 -> 2.15.1
-Date: Sat, 27 Oct 2018 09:42:03 +0000
-Message-ID: <49225.c433606297@nixpkgs.nixlore.dev>
-In-Reply-To: <49225@nixpkgs.nixlore.dev>
-References: <49225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdadm: use shared system-sendmail
+Date: Sat, 27 Oct 2018 09:43:44 +0000
+Message-ID: <49229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49225#issuecomment-433606297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49229
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49225&attempt_id=6cfb5422-64c1-40a0-958e-da6c24b9c783)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: arb
+Use system-sendmail introduced by (not-yet-merged) https://github.com/NixOS/nixpkgs/pull/49228. Thus this PR is based on it, and currently the overall diff includes lots of useless things. The last commit is the only one important here.
 
-Partial log (click to expand)
-```
+This shares more code across nixpkgs. Hopefully other packages will follow.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+Also noticed that mdadm currently had no maintainer, and added myself as one, so that someone feels responsible for future updates.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+###### Things done
 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49229
+base-commit: 50bb0afa7cec45221470f384690cd94000a4f408
