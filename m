@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] racket: 7.0 -> 7.1
-Date: Sat, 27 Oct 2018 12:34:32 +0000
-Message-ID: <49232.c433616598@nixpkgs.nixlore.dev>
-In-Reply-To: <49232@nixpkgs.nixlore.dev>
-References: <49232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal: fix "play" subcommand
+Date: Sat, 27 Oct 2018 12:35:31 +0000
+Message-ID: <49252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49232#issuecomment-433616598
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49252
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49232&attempt_id=4c3669e4-eb80-4b07-a342-4d1bf6b46e4d)
+Co-authored-by: Merlin Göttlinger <megoettlinger@gmail.com>
 
-Attempted: racket
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-raco setup: 2 rendering: <pkgs>/rackunit-doc/rackunit/scribblings/rackunit.scrbl
-raco setup: 1 rendering: <pkgs>/racket-doc/scribblings/raco/raco.scrbl
-raco setup: 2 rendering: <pkgs>/readline-doc/readline/readline.scrbl
-raco setup: 2 rendering: <pkgs>/redex-doc/redex/redex.scrbl
-raco setup: 1 rendering: <pkgs>/racket-index/scribblings/main/release.scrbl
-raco setup: 1 rendering: <pkgs>/sasl-doc/sasl.scrbl
-raco setup: 1 rendering: <pkgs>/racket-doc/scribblings/scheme/scheme.scrbl
-raco setup: 1 rendering: <pkgs>/scribble-doc/scribblings/scribble/scribble.scrbl
-building of '/nix/store/s4ia1gsz467x08q1mx6q6jwna99xr68v-racket-7.1.drv' timed out after 1800 seconds
-error: build of '/nix/store/s4ia1gsz467x08q1mx6q6jwna99xr68v-racket-7.1.drv' failed
-```
+Add dependencies needed by the Crystal web REPL
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49252
+base-commit: ad24d00e5f08d6137df2b41c07873f207d7dd3b1
