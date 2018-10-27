@@ -1,30 +1,31 @@
-From: "Michael Bishop" <michael.bishop@iohk.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libupnp: enable split outputs
-Date: Sat, 27 Oct 2018 17:11:34 +0000
-Message-ID: <49291.patch.112758e39d46@nixpkgs.nixlore.dev>
-In-Reply-To: <49291@nixpkgs.nixlore.dev>
-References: <49291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libqmatrixclient: 0.3.0.2 -> 0.4.0
+Date: Sat, 27 Oct 2018 17:11:51 +0000
+Message-ID: <49281.c433638263@nixpkgs.nixlore.dev>
+In-Reply-To: <49281@nixpkgs.nixlore.dev>
+References: <49281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49291/commits/112758e39d46f44b253bd43e337b1afcb9e9ea2a
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49281#issuecomment-433638263
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pupnp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49281&attempt_id=b1d270e3-1cba-43af-b926-ec619dc5c5c1)
 
-diff --git a/pkgs/development/libraries/pupnp/default.nix b/pkgs/development/libraries/pupnp/default.nix
-index 192659824d21..b5a01698e5e9 100644
---- a/pkgs/development/libraries/pupnp/default.nix
-+++ b/pkgs/development/libraries/pupnp/default.nix
-@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
-     rev = "release-${version}";
-     sha256 = "1daml02z4rs9cxls95p2v24jvwcsp43a0gqv06s84ay5yn6r47wx";
-   };
-+  outputs = [ "dev" "out" ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
- 
+Attempted: libqmatrixclient
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/lib/cmake/QMatrixClient/QMatrixClientTargets-release.cmake
+-- Installing: /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/lib/cmake/QMatrixClient/QMatrixClientConfig.cmake
+-- Installing: /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/lib/cmake/QMatrixClient/QMatrixClientConfigVersion.cmake
+-- Installing: /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/bin/qmc-example
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/lib  /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0/bin
+patching script interpreter paths in /nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0
+postPatchMkspecs
+/nix/store/306ap8hskfwks9wa8zn1mdq5vqnxmdz6-libqmatrixclient-0.4.0
+```
