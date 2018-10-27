@@ -1,15 +1,31 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.12 -> 8.0.13
-Date: Sat, 27 Oct 2018 10:39:57 +0000
-Message-ID: <49234.c433609751@nixpkgs.nixlore.dev>
+Date: Sat, 27 Oct 2018 10:40:11 +0000
+Message-ID: <49234.c433609765@nixpkgs.nixlore.dev>
 In-Reply-To: <49234@nixpkgs.nixlore.dev>
 References: <49234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433609751
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433609765
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build mysql-workbench
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=9e5e4385-388d-421f-8630-531fd5e3ea66)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: mysql-workbench
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
