@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Split pinentry flavours and enable udisks2 on install media again
-Date: Sat, 27 Oct 2018 15:53:29 +0000
-Message-ID: <49270.c433632140@nixpkgs.nixlore.dev>
-In-Reply-To: <49270@nixpkgs.nixlore.dev>
-References: <49270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsolv: 0.6.35 -> 0.7.0
+Date: Sat, 27 Oct 2018 15:54:35 +0000
+Message-ID: <49259.merged.1540655675@nixpkgs.nixlore.dev>
+In-Reply-To: <49259@nixpkgs.nixlore.dev>
+References: <49259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270#issuecomment-433632140
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49259
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an use case for having udisks2 in the installer anyway? The only user available is root and even if it weren't you'd have to use sudo anyway to run `nixos-install`.
-
-Pinentry closure size drop is of course nice regardless.
+Merged into master as 1f9f8075491ba5e167275973832d1a3cecf2e133.
