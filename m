@@ -1,15 +1,20 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: 2.1.402 -> 2.1.403
-Date: Sat, 27 Oct 2018 12:14:18 +0000
-Message-ID: <48879.merged.1540642458@nixpkgs.nixlore.dev>
-In-Reply-To: <48879@nixpkgs.nixlore.dev>
-References: <48879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sfml: 2.5.0 -> 2.5.1
+Date: Sat, 27 Oct 2018 12:15:00 +0000
+Message-ID: <48907.c433615345@nixpkgs.nixlore.dev>
+In-Reply-To: <48907@nixpkgs.nixlore.dev>
+References: <48907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48879
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48907#issuecomment-433615345
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4c02202cadcb6dc690a5bd3f5bf9101ffe7b0db.
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48907&attempt_id=132794cf-3a21-41c0-8f82-1232a1bf1833)
+
+Partial log (click to expand)
+```
+Merge failed
+```
