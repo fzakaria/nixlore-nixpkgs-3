@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Sat, 27 Oct 2018 10:12:56 +0000
-Message-ID: <49228.c433608146@nixpkgs.nixlore.dev>
-In-Reply-To: <49228@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loc: enable darwin build
+Date: Sat, 27 Oct 2018 10:16:28 +0000
+Message-ID: <49224.c433608386@nixpkgs.nixlore.dev>
+In-Reply-To: <49224@nixpkgs.nixlore.dev>
+References: <49224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#issuecomment-433608146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49224#issuecomment-433608386
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49228&attempt_id=f35babef-ccea-4575-9d7b-dc37938dea6b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49224&attempt_id=c6393699-b9ca-4f8c-b22d-63eb5cf83fb4)
 
-Attempted: tests.rss2email
+Attempted: loc
 
 Partial log (click to expand)
 ```
-server: exit status 1
-syncing
-server: running command: sync
-server: exit status 0
-test script finished in 19.56s
-cleaning up
-killing server (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/q22xxxa68p9hczzs3q1dmwb0is9g5fjy-vm-test-run-opensmtpd
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1
+shrinking /nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1/bin/loc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1/bin
+patching script interpreter paths in /nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1
+checking for references to /build in /nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1...
+/nix/store/xlrwh901xwf6n2isa3bpdlwm1ha6pjaz-loc-0.4.1
 ```
