@@ -1,15 +1,27 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.03] mosquitto: 1.4.14 ->1.5.3
-Date: Sat, 27 Oct 2018 22:23:33 +0000
-Message-ID: <49187.merged.1540679013@nixpkgs.nixlore.dev>
-In-Reply-To: <49187@nixpkgs.nixlore.dev>
-References: <49187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
+Date: Sat, 27 Oct 2018 22:25:43 +0000
+Message-ID: <49283.rc228728342@nixpkgs.nixlore.dev>
+In-Reply-To: <49283.patch.1b725def23dc@nixpkgs.nixlore.dev>
+References: <49283@nixpkgs.nixlore.dev> <49283.patch.1b725def23dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#discussion_r228728342
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.03 as 02fc3d36198868e2a86ba2e192842ebcbc238ca7.
+> diff --git a/nixos/modules/services/search/solr.nix b/nixos/modules/services/search/solr.nix
+> @@ -6,142 +6,107 @@ let
+> [...]
+> -
+> -in {
+> +in
+>  
+> +{
+>    options = {
+>      services.solr = {
+>        enable = mkOption {
+
+shoudln't this be using `mkEnable` instead?
