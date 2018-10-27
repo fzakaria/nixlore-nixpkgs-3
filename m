@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias (18.09)
-Date: Sat, 27 Oct 2018 21:45:28 +0000
-Message-ID: <49249.c433657508@nixpkgs.nixlore.dev>
-In-Reply-To: <49249@nixpkgs.nixlore.dev>
-References: <49249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Create ret
+Date: Sat, 27 Oct 2018 21:49:31 +0000
+Message-ID: <49286.c433657730@nixpkgs.nixlore.dev>
+In-Reply-To: <49286@nixpkgs.nixlore.dev>
+References: <49286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249#issuecomment-433657508
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49286#issuecomment-433657730
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49249&attempt_id=174e701f-79fb-414c-973f-456ad44b90f8)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: sage
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Hacktoberfest spam (https://hacktoberfest.digitalocean.com). See also e.g. https://github.com/NixOS/nixpkgs/pull/49278, https://github.com/NixOS/nixpkgs/pull/49223
