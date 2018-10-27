@@ -1,36 +1,36 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Mention new groups `kvm` and `render` in the release notes, fixes #49257
-Date: Sat, 27 Oct 2018 21:57:31 +0000
-Message-ID: <49314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release-notes for 18.09: fix missing entry
+Date: Sat, 27 Oct 2018 21:57:32 +0000
+Message-ID: <49314.patch.30d27920911c@nixpkgs.nixlore.dev>
+In-Reply-To: <49314@nixpkgs.nixlore.dev>
+References: <49314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49314/commits/30d27920911c728a8aefc26e636588627d0d2841
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #49257
-
-by adding a bullet point to the release notes mentioning the addition of the groups `kvm` and `render`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ - the addition of the groups kvm and render breaks the configuration of
+   users, which added them
 ---
+ nixos/doc/manual/release-notes/rl-1809.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49314
-base-commit: 2f9fc897eb305abee1206061a20f65c12243b0b4
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index 0ddf40acbfcc..8715a05f508b 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -637,6 +637,11 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+      anyways for clarity.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++        Groups <literal>kvm</literal> and <literal>render</literal> are introduced now, as systemd requires them.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
