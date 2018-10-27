@@ -1,34 +1,40 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "royneary" <royneary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sage: add sagemath alias
-Date: Sat, 27 Oct 2018 12:20:41 +0000
-Message-ID: <49249.patch.d9e7a831f852@nixpkgs.nixlore.dev>
-In-Reply-To: <49249@nixpkgs.nixlore.dev>
-References: <49249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nim: 0.18.0 -> 0.19.0
+Date: Sat, 27 Oct 2018 12:22:54 +0000
+Message-ID: <49250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249/commits/d9e7a831f85239dc0cff6a396c8bbbcdfd2ea47a
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49250
+X-GitHub-Login: royneary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sage is commonly referred to as sagemath (probably to improve
-searchability). Many other distors call their package sagemath.
+- remove sqlite as dependency (I don't see why it's needed)
+- run checkPhase after installPhase (at least one test assumes the
+standard library in ../lib relative to the nim binary)
+- the broken tests pass now or don't exist anymore
+- two of the tests requiring network access pass now without network access
+- the tests in manyloc do not download dependencies and are passing now
 
-(cherry picked from commit 80833d13feb586a5799bad5aacfb106fd3fbf0f1)
+###### Motivation for this change
+Update nim to 0.19.0.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bf8c74e30d4f..3e2f5f965229 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -235,6 +235,7 @@ mapAliases ({
-   s6Networking = s6-networking; # added 2018-07-23
-   s6LinuxUtils = s6-linux-utils; # added 2018-07-23
-   s6PortableUtils = s6-portable-utils; # added 2018-07-23
-+  sagemath = sage; # added 2018-10-27
-   sam = deadpixi-sam; # added 2018-04-25
-   samsungUnifiedLinuxDriver = samsung-unified-linux-driver; # added 2016-01-25
-   saneBackends = sane-backends; # added 2016-01-02
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49250
+base-commit: e310622999946e940096e68031388fcf06fed924
