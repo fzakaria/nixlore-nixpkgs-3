@@ -1,41 +1,33 @@
-From: "Christian Albrecht" <christian.albrecht@mayflower.de>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vagrant: do withLibvitr by default #49220
-Date: Sat, 27 Oct 2018 06:45:28 +0000
-Message-ID: <49220.patch.dbd81af2586a@nixpkgs.nixlore.dev>
-In-Reply-To: <49220@nixpkgs.nixlore.dev>
-References: <49220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.03] mosquitto: 1.4.14 ->1.5.3
+Date: Sat, 27 Oct 2018 06:48:31 +0000
+Message-ID: <49187.c433596508@nixpkgs.nixlore.dev>
+In-Reply-To: <49187@nixpkgs.nixlore.dev>
+References: <49187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220/commits/dbd81af2586a291e7ec43c856cf2303d28564c70
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187#issuecomment-433596508
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/vagrant/default.nix | 2 +-
- pkgs/top-level/all-packages.nix            | 1 -
- 2 files changed, 1 insertion(+), 2 deletions(-)
+18.09 was released on the 6th October. We usually try to do a month of
+additional support. There are still a few days to go. Even after that I
+will try to do some 18.03 work.
 
-diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
-index 2b77d5358196..74992560f3fc 100644
---- a/pkgs/development/tools/vagrant/default.nix
-+++ b/pkgs/development/tools/vagrant/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, writeText, withLibvirt ? false, libvirt, pkgconfig }:
-+{ lib, fetchurl, buildRubyGem, bundlerEnv, ruby, libarchive, writeText, withLibvirt ? true, libvirt, pkgconfig }:
- 
- let
-   # NOTE: bumping the version and updating the hash is insufficient;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97d9f9cd0910..1fdeed352907 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8956,7 +8956,6 @@ with pkgs;
-   universal-ctags = callPackage ../development/tools/misc/universal-ctags { };
- 
-   vagrant = callPackage ../development/tools/vagrant {};
--  vagrant-libvirt = self.vagrant.override { withLibvirt = true; };
- 
-   bashdb = callPackage ../development/tools/misc/bashdb { };
- 
+On Sat, 27 Oct 2018, 00:24 Silvan Mosberger, <notifications@github.com>
+wrote:
+
+> We're still doing backports to 18.03? I feel bad now because I just closed
+> another 18.03 backport PR because of that. Any reason we're still doing
+> this?
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/49187#issuecomment-433568433>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAm_dIcn85fkVJhA_314pozau3szTBhjks5uo5nJgaJpZM4X84Of>
+> .
+>
