@@ -1,25 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 18.09 incompatible with 18.03 ddclient configuration
-Date: Sat, 27 Oct 2018 13:10:55 +0000
-Message-ID: <49258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireshark: include headers in wireshark.dev, to support building wireshark plugins
+Date: Sat, 27 Oct 2018 13:11:35 +0000
+Message-ID: <49242.c433619041@nixpkgs.nixlore.dev>
+In-Reply-To: <49242@nixpkgs.nixlore.dev>
+References: <49242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49258
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49242#issuecomment-433619041
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-ddclient.domain option was changed to ddclient.domains, but instead of maintaining backwards compatibility the type was changed to a list of strings, which also was not in the release notes, which makes this a bug.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49242&attempt_id=a5a70fd0-b71c-474e-a05a-3407d2f72389)
 
-I don't see why the type was not simply changed to an or of a string and a list of strings in order to maintain compatibility. 
+Attempted: wireshark
 
-### Steps to reproduce
-Try to upgrade 18.03 with ddclient.domain = "foo.bar.com"; 
-
-## Technical details
-Any released 18.03 version.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49258
+Partial log (click to expand)
+```
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwscodecs.2.0.0.dylib: fixing dylib
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/Applications/Wireshark.app/Contents/Frameworks/libwsutil.9.0.0.dylib: fixing dylib
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/lib/libwireshark.11.1.4.dylib: fixing dylib
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/lib/libwiretap.8.0.4.dylib: fixing dylib
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/lib/libwscodecs.2.0.0.dylib: fixing dylib
+/nix/store/2fcp0qavk5dhvdsf5vaqwzfhw39f5rbs-wireshark-qt-2.6.4/lib/libwsutil.9.0.0.dylib: fixing dylib
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5dkpaal34svddsdmrrbnnhklsibl1vjz-wireshark-qt-2.6.4-dev/lib
+patching script interpreter paths in /nix/store/5dkpaal34svddsdmrrbnnhklsibl1vjz-wireshark-qt-2.6.4-dev
+postPatchMkspecs
+```
