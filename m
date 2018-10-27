@@ -1,31 +1,27 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] procps-ng: Split into multiple outputs
-Date: Sat, 27 Oct 2018 17:18:57 +0000
-Message-ID: <49294.patch.e936cf842115@nixpkgs.nixlore.dev>
-In-Reply-To: <49294@nixpkgs.nixlore.dev>
-References: <49294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Sat, 27 Oct 2018 17:19:44 +0000
+Message-ID: <49158.rc228720095@nixpkgs.nixlore.dev>
+In-Reply-To: <49158.rc228712235@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev> <49158.rc228712235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49294/commits/e936cf8421153e69d512722ba6ce62dfd2c08474
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r228720095
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/procps-ng/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -696,12 +696,16 @@ in {
+> [...]
+> +
+>    aiohttp = callPackage ../development/python-modules/aiohttp { };
+>  
+>    aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
+>  
+>    aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+>  
+> +  aiohttp_remotes = callPackage ../development/python-modules/aiohttp_remotes { };
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index 272812ccb588..9c6814385337 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0r84kwa5fl0sjdashcn4vh7hgfm7ahdcysig3mcjvpmkzi7p9g8h";
-   };
- 
-+  outputs = [ "out" "dev" "man" "doc" ];
-+
-   buildInputs = [ ncurses ]
-     ++ lib.optional withSystemd systemd;
-   nativeBuildInputs = [ pkgconfig ];
+I did initially, but the name on Pypi is with an underscore. The package only works if `pname` uses an underscore. Is it still right to use a dash for the attribute name even so?
