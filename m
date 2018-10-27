@@ -1,40 +1,36 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rstudio: 1.1.456 -> 1.1.463
-Date: Sat, 27 Oct 2018 21:56:34 +0000
-Message-ID: <49313.patch.34a5a4389092@nixpkgs.nixlore.dev>
-In-Reply-To: <49313@nixpkgs.nixlore.dev>
-References: <49313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mention new groups `kvm` and `render` in the release notes, fixes #49257
+Date: Sat, 27 Oct 2018 21:57:31 +0000
+Message-ID: <49314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49313/commits/34a5a4389092f7f96248062abd40876894f956a8
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49314
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/rstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 1a5c9d65583f..9d8c430630e5 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -6,7 +6,7 @@
- let
-   verMajor = "1";
-   verMinor = "1";
--  verPatch = "456";
-+  verPatch = "463";
-   version = "${verMajor}.${verMinor}.${verPatch}";
-   ginVer = "1.5";
-   gwtVer = "2.7.0";
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "rstudio";
-     repo = "rstudio";
-     rev = "v${version}";
--    sha256 = "0hv07qrbjwapbjrkddasglsgk0x5j7qal468i5rv77krsp09s4fz";
-+    sha256 = "014g984znsczzy1fyn9y1ly3rbsngryfs674lfgciz60mqnl8im6";
-   };
- 
-   # Hack RStudio to only use the input R.
+Fix #49257
+
+by adding a bullet point to the release notes mentioning the addition of the groups `kvm` and `render`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49314
+base-commit: 2f9fc897eb305abee1206061a20f65c12243b0b4
