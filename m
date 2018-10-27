@@ -1,34 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-review: 0.5.3 -> 0.6.0
-Date: Sat, 27 Oct 2018 17:09:59 +0000
-Message-ID: <49289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-review: 0.5.3 -> 0.6.0
+Date: Sat, 27 Oct 2018 17:10:00 +0000
+Message-ID: <49289.patch.42f17d8f1477@nixpkgs.nixlore.dev>
+In-Reply-To: <49289@nixpkgs.nixlore.dev>
+References: <49289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49289/commits/42f17d8f14773d045d95ad1ea8819293033ae7fb
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://discourse.nixos.org/t/nix-review-0-6/1281
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using ~`nix-shell -p nox --run "nox-review wip"`~ (nix-review)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix-review/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49289
-base-commit: 1381019e49b8403aaf10c9b3ecb80e138d7e304d
+diff --git a/pkgs/tools/package-management/nix-review/default.nix b/pkgs/tools/package-management/nix-review/default.nix
+index 126673ad9cc8..f761c69e0264 100644
+--- a/pkgs/tools/package-management/nix-review/default.nix
++++ b/pkgs/tools/package-management/nix-review/default.nix
+@@ -8,13 +8,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "nix-review";
+-  version = "0.5.3";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "nix-review";
+     rev = version;
+-    sha256 = "14ak0qfc5faamnp4fmrqmb1ikpv656nr830rja89yzc96s73337z";
++    sha256 = "1391fs33jlg1pnfxpfhvry4sb4p4hy8gjpipnnxm8483f12b49km";
+   };
+ 
+   makeWrapperArgs = [
