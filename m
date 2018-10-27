@@ -1,26 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 18.09 incompatible with existing gid of user kvm
-Date: Sat, 27 Oct 2018 13:06:10 +0000
-Message-ID: <49257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: clean up
+Date: Sat, 27 Oct 2018 13:06:26 +0000
+Message-ID: <49254.c433618702@nixpkgs.nixlore.dev>
+In-Reply-To: <49254@nixpkgs.nixlore.dev>
+References: <49254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49257
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49254#issuecomment-433618702
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I had defined a gid for user kvm. 18.09 likely introduces its own kvm user, which is incompatible and configuration fails as a result.  
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49254&attempt_id=e2b14bc7-e3b7-4bff-b284-81f124e6aee1)
 
-### Steps to reproduce
-Define in users.extraGroups a user `kvm with gid = 2000;` and  do `nixos-rebuild build`
+The following builds were skipped because they don't evaluate on x86_64-darwin: remmina
 
-This is a bug, because it is not in the release notes.
+Partial log (click to expand)
+```
 
-## Technical details
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-Not relevant (tried to switch to the nixos-18.09 release channel) from a 18.03 machine.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49257
+
+```
