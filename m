@@ -1,32 +1,34 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sage: add sagemath alias
-Date: Sat, 27 Oct 2018 12:19:47 +0000
-Message-ID: <49248.patch.80833d13feb5@nixpkgs.nixlore.dev>
-In-Reply-To: <49248@nixpkgs.nixlore.dev>
-References: <49248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sage: fix attrname, add sagemath alias (18.09)
+Date: Sat, 27 Oct 2018 12:20:39 +0000
+Message-ID: <49249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49248/commits/80833d13feb586a5799bad5aacfb106fd3fbf0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sage is commonly referred to as sagemath (probably to improve
-searchability). Many other distors call their package sagemath.
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4a8c4f1334d9..444028d2db0d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -250,6 +250,7 @@ mapAliases ({
-   s6Networking = s6-networking; # added 2018-07-23
-   s6LinuxUtils = s6-linux-utils; # added 2018-07-23
-   s6PortableUtils = s6-portable-utils; # added 2018-07-23
-+  sagemath = sage; # added 2018-10-27
-   sam = deadpixi-sam; # added 2018-04-25
-   samsungUnifiedLinuxDriver = samsung-unified-linux-driver; # added 2016-01-25
-   saneBackends = sane-backends; # added 2016-01-02
+Backport of #49248.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49249
+base-commit: c05b3655410bfa1a0d67854ca83dde14970f34dc
