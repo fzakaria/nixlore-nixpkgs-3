@@ -1,36 +1,21 @@
-From: "Timon Stampfli" <timon@timon.ch>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Openjpeg Patching CVE-2018-7648
-Date: Sat, 27 Oct 2018 13:34:15 +0000
-Message-ID: <49262.patch.59044a6b7c08@nixpkgs.nixlore.dev>
-In-Reply-To: <49262@nixpkgs.nixlore.dev>
-References: <49262@nixpkgs.nixlore.dev>
+Subject: Re: Plasma5 task manager is too slow
+Date: Sat, 27 Oct 2018 13:35:28 +0000
+Message-ID: <49162.c433620786@nixpkgs.nixlore.dev>
+In-Reply-To: <49162@nixpkgs.nixlore.dev>
+References: <49162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49262/commits/59044a6b7c08b4738cdfc969048af5e56363687b
-X-GitHub-Login: stammon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49162#issuecomment-433620786
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openjpeg/2.x.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+I opened https://bugs.kde.org/show_bug.cgi?id=400364.
 
-diff --git a/pkgs/development/libraries/openjpeg/2.x.nix b/pkgs/development/libraries/openjpeg/2.x.nix
-index d18c971dc112..a7253f55c8d5 100644
---- a/pkgs/development/libraries/openjpeg/2.x.nix
-+++ b/pkgs/development/libraries/openjpeg/2.x.nix
-@@ -5,4 +5,13 @@ callPackage ./generic.nix (args // rec {
-   branch = "2.3";
-   revision = "v${version}";
-   sha256 = "08plxrnfl33sn2vh5nwbsngyv6b1sfpplvx881crm1v1ai10m2lz";
-+
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2018-7648.patch";
-+      url = "https://github.com/uclouvain/openjpeg/commit/cc3824767bde397fedb8a1ae4786a222ba860c8d.patch";
-+      sha256 = "1j5nxmlgyfkxldk2f1ij6h850xw45q3b5brxqa04dxsfsv8cdj5j";
-+    })
-+  ];
- })
+Just because you cannot see a direct connection (neither can I), doesn't mean there is no connection. Reporting issues in this particular way by including the two communities increases the cache hit rate for other people that might have the same issue.
+
+Also, if you take the stance that NixOS is a full operating system (like FreeBSD) then it is a bug in NixOS. If you don't have this stance, then you are essentially saying that we just throw some components together and hope it sticks. Not sure whether there is a specific policy for this.  
+
+I read Slackware doesn't (or didn't) distribute Plasma5, because it was considered a broken system. One of the main contributors to Slackware made significant contributions to Plasma5 to improve its state, however. I hope this piece of context shows that there exist distributions that consider the complete user experience and are building a full *system*. Whether NixOS is such a system, I don't know. Currently, I see it more as an operating system toolkit than an operating system. What are your thoughts on this?
