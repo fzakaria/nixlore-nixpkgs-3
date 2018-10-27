@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql57: 5.7.23 -> 5.7.24
-Date: Sat, 27 Oct 2018 11:39:21 +0000
-Message-ID: <49221.c433613204@nixpkgs.nixlore.dev>
-In-Reply-To: <49221@nixpkgs.nixlore.dev>
-References: <49221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute: 4.18 -> 4.19
+Date: Sat, 27 Oct 2018 11:39:34 +0000
+Message-ID: <49202.c433613215@nixpkgs.nixlore.dev>
+In-Reply-To: <49202@nixpkgs.nixlore.dev>
+References: <49202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49221#issuecomment-433613204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49202#issuecomment-433613215
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49221&attempt_id=a3c9e406-e435-487e-9d0f-f4051c7fe2cf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49202&attempt_id=676d67c1-8392-4511-bbb6-5780f24ff686)
 
-Attempted: mysql57
+Attempted: iproute
 
 Partial log (click to expand)
 ```
-/nix/store/9wmxs4i7d8fifh7l32jkda8zm94mqgf3-mysql-5.7.24
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0/lib  /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0/sbin
+patching script interpreter paths in /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0
+checking for references to /build in /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0...
+moving /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0/sbin/* to /nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/ayc3l9zw6ak5hbwnfbnh4mc8s85jjgrb-iproute2-4.19.0-dev
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ayc3l9zw6ak5hbwnfbnh4mc8s85jjgrb-iproute2-4.19.0-dev
+checking for references to /build in /nix/store/ayc3l9zw6ak5hbwnfbnh4mc8s85jjgrb-iproute2-4.19.0-dev...
+/nix/store/1klyh90r5rza56nch436gq6vppgzzwdm-iproute2-4.19.0
 ```
