@@ -1,27 +1,56 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cppclean: init at 2018-05-12
-Date: Sat, 27 Oct 2018 16:40:13 +0000
-Message-ID: <49264.rc228718761@nixpkgs.nixlore.dev>
-In-Reply-To: <49264.patch.f7d9970df59d@nixpkgs.nixlore.dev>
-References: <49264@nixpkgs.nixlore.dev> <49264.patch.f7d9970df59d@nixpkgs.nixlore.dev>
+Subject: Running terraform in nix-shell is too slow
+Date: Sat, 27 Oct 2018 16:42:16 +0000
+Message-ID: <49285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264#discussion_r228718761
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49285
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cppclean/default.nix b/pkgs/development/tools/cppclean/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  checkPhase = ''
-> +    ./test.bash
-> +    '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Finds problems in C++ source that slow development of large code bases";
-> +    homepage    = https://github.com/myint/cppclean;
-> +    license     = "Apache-2.0";
+## Issue description
+Running terraform --version via nix-shell takes 4 seconds on state-of-the-art hardware (SSD) (after it has been downloaded and has run before). Can that be optimized to run about as as fast as it would when terraform would be installed as a `environment.systemPackages` entry?
 
-`license = licenses.asl20;`
+### Steps to reproduce
+```
+nix-shell --pure  ./terraformshell.nix -I nixpkgs=./nixpkgs
+warning: dumping very large path (> 256 MiB); this may run out of memory
+```
+terraformshell.nix:
+```
+let
+  pkgs = import <nixpkgs> {};
+
+  inherit (pkgs) stdenv;
+
+in stdenv.mkDerivation rec {
+  name = "terraform-environment";
+  buildInputs = with pkgs; [
+    nix-prefetch-git
+    git
+    nixops
+    (terraform_0_11.withPlugins (plugins: [
+      plugins.packet
+      plugins.local
+      plugins.aws
+      plugins.dns
+      plugins.rabbitmq
+    ]))
+ ];
+
+ NIX_PATH = "nixpkgs=${pkgs.path}";
+}
+```
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.git.c06f530 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49285
