@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Split pinentry flavours and enable udisks2 on install media again
-Date: Sat, 27 Oct 2018 15:47:19 +0000
-Message-ID: <49270.c433631670@nixpkgs.nixlore.dev>
-In-Reply-To: <49270@nixpkgs.nixlore.dev>
-References: <49270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias
+Date: Sat, 27 Oct 2018 15:48:44 +0000
+Message-ID: <49248.c433631777@nixpkgs.nixlore.dev>
+In-Reply-To: <49248@nixpkgs.nixlore.dev>
+References: <49248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270#issuecomment-433631670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49248#issuecomment-433631777
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49270&attempt_id=586af252-9a53-4cad-8f5c-fdcc3fdf1d00)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49248&attempt_id=99eb24ec-6c59-40f2-b78e-9984db1caf86)
 
-Attempted: gnupg, pinentry
+Attempted: sage
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/qih13s7bkzxli6y0m16dnrhdr5lr1rjz-pinentry-1.1.0-gnome3/bin
-patching script interpreter paths in /nix/store/qih13s7bkzxli6y0m16dnrhdr5lr1rjz-pinentry-1.1.0-gnome3
-checking for references to /build in /nix/store/qih13s7bkzxli6y0m16dnrhdr5lr1rjz-pinentry-1.1.0-gnome3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/8bs47idc4dbkk3ng9mffn978fy92wqk4-pinentry-1.1.0-emacs
-shrinking /nix/store/8bs47idc4dbkk3ng9mffn978fy92wqk4-pinentry-1.1.0-emacs/bin/pinentry-emacs
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8bs47idc4dbkk3ng9mffn978fy92wqk4-pinentry-1.1.0-emacs/bin
-patching script interpreter paths in /nix/store/8bs47idc4dbkk3ng9mffn978fy92wqk4-pinentry-1.1.0-emacs
-checking for references to /build in /nix/store/8bs47idc4dbkk3ng9mffn978fy92wqk4-pinentry-1.1.0-emacs...
-postPatchMkspecs
+    [15 tests, 0.14 s]
+sage -t --long /nix/store/6xy4ap0vkgcziy6nalbsj4hdmzbf8z0h-sage-src-8.4/src/sage/modular/abvar/cuspidal_subgroup.py
+    [66 tests, 0.86 s]
+sage -t --long /nix/store/6xy4ap0vkgcziy6nalbsj4hdmzbf8z0h-sage-src-8.4/src/sage/modular/abvar/homology.py
+    [95 tests, 1.01 s]
+sage -t --long /nix/store/6xy4ap0vkgcziy6nalbsj4hdmzbf8z0h-sage-src-8.4/src/sage/modular/abvar/finite_subgroup.py
+    [151 tests, 2.70 s]
+building of '/nix/store/g4xgxwnikmr8zshbyrpfm5yxdj7lmg2s-sage-tests-8.4.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/ciqdwj7m7gv9adlpzdnx89wr31f408fx-sage-8.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ciqdwj7m7gv9adlpzdnx89wr31f408fx-sage-8.4.drv' failed
 ```
