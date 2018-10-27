@@ -1,36 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] NixOS: use overlays when nixpkgs.pkgs is set
-Date: Sat, 27 Oct 2018 13:05:52 +0000
-Message-ID: <49256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pkgs.appendOverlays: Avoid unnecessary nixpkgs evaluation
+Date: Sat, 27 Oct 2018 13:05:53 +0000
+Message-ID: <49256.patch.889a5c35127e@nixpkgs.nixlore.dev>
+In-Reply-To: <49256@nixpkgs.nixlore.dev>
+References: <49256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256/commits/889a5c35127e4e6b2c722611dcaa9c802337446b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-In the current situation, when specifying `nixpkgs.pkgs` in NixOS, the `nixpkgs.overlays` option is ignored. Now that we have `pkgs.extend` since #47430, we can actually support the combination.
-
-It makes the `nixpkgs` options a bit more predictable and when `pkgs.nixosTest` #47684 is merged, this will enable project-specific NixOS tests to reuse `pkgs` while also supporting test machine-specific overlays.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/stage.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49256
-base-commit: 14a9365952fcac6214b78a3b1f553961ad2f0a69
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 37724a870a30..d270a6608a19 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -164,7 +164,9 @@ let
+     # preexisting overlays. Prefer to initialize with the right overlays
+     # in one go when calling Nixpkgs, for performance and simplicity.
+     appendOverlays = extraOverlays:
+-      import ./stage.nix (args // { overlays = args.overlays ++ extraOverlays; });
++      if extraOverlays == []
++      then self
++      else import ./stage.nix (args // { overlays = args.overlays ++ extraOverlays; });
+ 
+     # Extend the package set with a single overlay. This preserves
+     # preexisting overlays. Prefer to initialize with the right overlays
