@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.phonenumbers: 8.9.15 -> 8.9.16
-Date: Sat, 27 Oct 2018 13:01:30 +0000
-Message-ID: <49159.merged.1540645290@nixpkgs.nixlore.dev>
-In-Reply-To: <49159@nixpkgs.nixlore.dev>
-References: <49159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 27.0.0 -> 28.2.0
+Date: Sat, 27 Oct 2018 13:01:45 +0000
+Message-ID: <49253.c433618374@nixpkgs.nixlore.dev>
+In-Reply-To: <49253@nixpkgs.nixlore.dev>
+References: <49253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49159
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49253#issuecomment-433618374
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2da483c2395520ddb336842051faab1a194b05a6.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49253&attempt_id=a1323e9a-4203-4421-b9f7-dae1dfbd0240)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: mkvtoolnix
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
