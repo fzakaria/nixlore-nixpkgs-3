@@ -1,28 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remmina: clean up
-Date: Sat, 27 Oct 2018 16:33:36 +0000
-Message-ID: <49254.c433635239@nixpkgs.nixlore.dev>
-In-Reply-To: <49254@nixpkgs.nixlore.dev>
-References: <49254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.networkx: 2.1 -> 2.2
+Date: Sat, 27 Oct 2018 16:34:26 +0000
+Message-ID: <49280.c433635303@nixpkgs.nixlore.dev>
+In-Reply-To: <49280@nixpkgs.nixlore.dev>
+References: <49280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49254#issuecomment-433635239
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49280#issuecomment-433635303
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> libsecret is a library for storing and retrieving passwords and other secrets. It communicates with the "Secret Service" using D-Bus. gnome-keyring and ksecretservice are both implementations of a Secret Service. 
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49280&attempt_id=88594d72-1f3c-457b-b44d-b574c08a6e20)
 
-Clearly, it, too, needs to be made optional to make this usable without the rest of GNOME.
+Attempted: python2Packages.networkx, python3Packages.networkx
 
-The problem is that with that plugin enabled remmina will try to store all secrets using it which will fail if you don't run those services.
-
-Looking at the source, I think it needs the following now:
-
+Partial log (click to expand)
 ```
-preConfigure = optionalString (!gnomeSupport) ''
-  substituteInPlace CMakeLists.txt \
-    --replace "add_subdirectory(plugins/secret)" ""
-'';
+networkx.tests.test_relabel.TestRelabel.test_relabel_nodes_multidigraph ... ok
+networkx.tests.test_relabel.TestRelabel.test_relabel_nodes_multigraph ... ok
+networkx.tests.test_relabel.TestRelabel.test_relabel_nodes_orderedgraph ... ok
+networkx.tests.test_relabel.TestRelabel.test_relabel_selfloop ... ok
+networkx.tests.test_relabel.TestRelabel.test_relabel_toposort ... ok
+
+----------------------------------------------------------------------
+Ran 3219 tests in 223.151s
+
+OK (skipped=61)
 ```
