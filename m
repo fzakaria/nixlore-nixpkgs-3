@@ -1,15 +1,17 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libupnp: 1.8.3 -> 1.8.4
-Date: Sat, 27 Oct 2018 15:53:17 +0000
-Message-ID: <49268.merged.1540655597@nixpkgs.nixlore.dev>
-In-Reply-To: <49268@nixpkgs.nixlore.dev>
-References: <49268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Split pinentry flavours and enable udisks2 on install media again
+Date: Sat, 27 Oct 2018 15:53:29 +0000
+Message-ID: <49270.c433632140@nixpkgs.nixlore.dev>
+In-Reply-To: <49270@nixpkgs.nixlore.dev>
+References: <49270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49268
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270#issuecomment-433632140
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 154d026917ee8a0b5771900c80f11b40db8f3099.
+Is there an use case for having udisks2 in the installer anyway? The only user available is root and even if it weren't you'd have to use sudo anyway to run `nixos-install`.
+
+Pinentry closure size drop is of course nice regardless.
