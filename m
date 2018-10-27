@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Openjpeg Patching CVE-2018-7648
-Date: Sat, 27 Oct 2018 14:10:49 +0000
-Message-ID: <49262.c433623724@nixpkgs.nixlore.dev>
-In-Reply-To: <49262@nixpkgs.nixlore.dev>
-References: <49262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgcenter: init at 0.5.0
+Date: Sat, 27 Oct 2018 14:13:01 +0000
+Message-ID: <49267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49262#issuecomment-433623724
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49267
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49262&attempt_id=ad5ba593-1d13-4116-ba96-8a529e3e031b)
+###### Motivation for this change
 
-Attempted: openjpeg
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kdxjib64m6g4sgd0hwg36gh9par6lhmy-openjpeg-2.3.0/lib  /nix/store/kdxjib64m6g4sgd0hwg36gh9par6lhmy-openjpeg-2.3.0/bin
-patching script interpreter paths in /nix/store/kdxjib64m6g4sgd0hwg36gh9par6lhmy-openjpeg-2.3.0
-checking for references to /build in /nix/store/kdxjib64m6g4sgd0hwg36gh9par6lhmy-openjpeg-2.3.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/g57yijqrpv2lwq6qgrp9a2fiqip5593v-openjpeg-2.3.0-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g57yijqrpv2lwq6qgrp9a2fiqip5593v-openjpeg-2.3.0-dev/lib
-patching script interpreter paths in /nix/store/g57yijqrpv2lwq6qgrp9a2fiqip5593v-openjpeg-2.3.0-dev
-checking for references to /build in /nix/store/g57yijqrpv2lwq6qgrp9a2fiqip5593v-openjpeg-2.3.0-dev...
-/nix/store/kdxjib64m6g4sgd0hwg36gh9par6lhmy-openjpeg-2.3.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49267
+base-commit: 5f1bb369a95efd3803702a49c30f4b8e053c1d4d
