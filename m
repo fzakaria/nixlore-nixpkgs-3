@@ -1,16 +1,31 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2018_U5 -> 2018_U6
-Date: Sat, 27 Oct 2018 12:32:02 +0000
-Message-ID: <49245.c433616426@nixpkgs.nixlore.dev>
-In-Reply-To: <49245@nixpkgs.nixlore.dev>
-References: <49245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias
+Date: Sat, 27 Oct 2018 12:32:15 +0000
+Message-ID: <49248.c433616439@nixpkgs.nixlore.dev>
+In-Reply-To: <49248@nixpkgs.nixlore.dev>
+References: <49248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49245#issuecomment-433616426
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49248#issuecomment-433616439
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa The GitHub releases page ( https://github.com/01org/tbb/releases ) lists 2018_U6 as "latest release".
-I do not know that package very well, should I package the 2019_U1 instead?
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49248&attempt_id=4c83088c-6bdc-43b2-90d1-bc57ebf89724)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: sage
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
