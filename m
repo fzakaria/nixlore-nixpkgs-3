@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias (18.09)
-Date: Sat, 27 Oct 2018 23:07:40 +0000
-Message-ID: <49249.c433662637@nixpkgs.nixlore.dev>
-In-Reply-To: <49249@nixpkgs.nixlore.dev>
-References: <49249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: shrink runtime closure size by removing CONFIGURE_LINE
+Date: Sat, 27 Oct 2018 23:11:55 +0000
+Message-ID: <49315.c433662855@nixpkgs.nixlore.dev>
+In-Reply-To: <49315@nixpkgs.nixlore.dev>
+References: <49315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249#issuecomment-433662637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49315#issuecomment-433662855
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49249&attempt_id=fd380b95-3a3b-4475-87b9-32d6cb95475f)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49315&attempt_id=16ff1e88-4a4d-45fa-b88f-d5a81b085c49)
 
-Attempted: sage
+Attempted: vlc
 
 Partial log (click to expand)
 ```
-sage -t --long /nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/combinat/integer_lists/__init__.py
-    [0 tests, 0.00 s]
-sage -t --long /nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/combinat/integer_lists/invlex.pxd
-    [0 tests, 0.00 s]
-sage -t --long /nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/combinat/designs/group_divisible_designs.py
-    [30 tests, 0.68 s]
-sage -t --long /nix/store/9nix1fnsj56iqqcjavkar8gbjnic8djm-sage-src-8.3/src/sage/combinat/designs/difference_family.py
-building of '/nix/store/f62gd531wlccg8m9n4g5n1az7x31l98b-sage-tests-8.3.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/6n44ml2181cfqzam10dgk5q11xbd5v0h-sage-8.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/6n44ml2181cfqzam10dgk5q11xbd5v0h-sage-8.3.drv' failed
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin/lib
+patching script interpreter paths in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin
+checking for references to /build in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin...
+postPatchMkspecs
+fixQtModulePaths: Fixing module paths in `/nix/store/ljhnb0bzmv5kgnvhiq1l2d50qy48icms-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg_private.pri'...
+fixQtModulePaths: Fixing module paths in `/nix/store/ljhnb0bzmv5kgnvhiq1l2d50qy48icms-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg.pri'...
+postPatchMkspecs
+cannot build derivation '/nix/store/fjrlk6qgdby135ddfk8ynxlmwvvp55b4-vlc-3.0.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/fjrlk6qgdby135ddfk8ynxlmwvvp55b4-vlc-3.0.4.drv' failed
 ```
