@@ -1,34 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] qoauth: add licenes
-Date: Sat, 27 Oct 2018 14:00:13 +0000
-Message-ID: <49265.patch.4dc8e779f6ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] qrupdate: add meta data
+Date: Sat, 27 Oct 2018 14:00:14 +0000
+Message-ID: <49265.patch.ef5a7d4eb3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/4dc8e779f6ed204f1dfcd8f4eba3d73591fc8f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/ef5a7d4eb3e4d5f5dd994ef7437a3050d07f58f2
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qoauth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/qrupdate/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qoauth/default.nix b/pkgs/development/libraries/qoauth/default.nix
-index d09c0d9a6ce0..0d9ae21e87e3 100644
---- a/pkgs/development/libraries/qoauth/default.nix
-+++ b/pkgs/development/libraries/qoauth/default.nix
-@@ -21,9 +21,9 @@ stdenv.mkDerivation {
-   NIX_CFLAGS_COMPILE = [ "-I${qca2-qt5}/include/Qca-qt5/QtCrypto" ];
-   NIX_LDFLAGS = [ "-lqca-qt5" ];
+diff --git a/pkgs/development/libraries/qrupdate/default.nix b/pkgs/development/libraries/qrupdate/default.nix
+index c8b01c460803..85e45d3fad03 100644
+--- a/pkgs/development/libraries/qrupdate/default.nix
++++ b/pkgs/development/libraries/qrupdate/default.nix
+@@ -34,7 +34,10 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ gfortran openblas ];
  
 -  meta = {
+-    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
-     description = "Qt library for OAuth authentication";
-     inherit (qt5.qtbase.meta) platforms;
--    maintainers = [ ];
-+    license = licenses.lgpl21;
++    description = "Library for fast updating of qr and cholesky decompositions";
++    homepage = https://sourceforge.net/projects/qrupdate/;
++    license = licenses.gpl3;
++    platforms = platforms.unix;
    };
  }
