@@ -1,30 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] qtscriptgenerator: add license
-Date: Sat, 27 Oct 2018 14:00:17 +0000
-Message-ID: <49265.patch.b3a1eb18d3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] readline-5: add license
+Date: Sat, 27 Oct 2018 14:00:18 +0000
+Message-ID: <49265.patch.a515ac69aef3@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/b3a1eb18d3b0ab5ec5f952cbf571bac6ea3fd3db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/a515ac69aef392cbba422c21cd3616d046d76233
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qtscriptgenerator/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/readline/5.x.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/qtscriptgenerator/default.nix b/pkgs/development/libraries/qtscriptgenerator/default.nix
-index 040072cb463e..88591e880dee 100644
---- a/pkgs/development/libraries/qtscriptgenerator/default.nix
-+++ b/pkgs/development/libraries/qtscriptgenerator/default.nix
-@@ -43,6 +43,6 @@ stdenv.mkDerivation {
-     description = "QtScript bindings generator";
-     homepage = https://code.qt.io/cgit/qt-labs/qtscriptgenerator.git/;
-     inherit (qt4.meta) platforms;
--    maintainers = [ ];
-+    license = stdenv.lib.licenses.lgpl21;
+diff --git a/pkgs/development/libraries/readline/5.x.nix b/pkgs/development/libraries/readline/5.x.nix
+index 9e7c5c1d4e3b..84062408d45c 100644
+--- a/pkgs/development/libraries/readline/5.x.nix
++++ b/pkgs/development/libraries/readline/5.x.nix
+@@ -11,8 +11,10 @@ stdenv.mkDerivation {
+   propagatedBuildInputs = [ncurses];
+ 
+   patches = stdenv.lib.optional stdenv.isDarwin ./shobj-darwin.patch;
+-  meta = {
++
++  meta = with stdenv.lib; {
+     branch = "5";
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
++    license = licenses.gpl2;
    };
  }
