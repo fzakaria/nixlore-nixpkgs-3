@@ -1,68 +1,34 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 18.09 htop incompatible with NixOS 18.03
-Date: Sat, 27 Oct 2018 16:18:10 +0000
-Message-ID: <49279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.networkx: 2.1 -> 2.2
+Date: Sat, 27 Oct 2018 16:19:51 +0000
+Message-ID: <49280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49279
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49280
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-[An almost 3 year old issue seen when using nixpkgs on Fedora 23](
-https://github.com/NixOS/nixpkgs/issues/11631) has resurfaced on NixOS 18.09 in a release channel.
+A new networkx version is out and needs sage fixes.
 
-Not sure whether anyone else is hitting this, but I have seen it on multiple systems.
-```
-htop: loadlocale.c:129: _nl_intern_locale_data: Assertion `cnt < (sizeof (_nl_value_type_LC_TIME) / sizeof (_nl_value_type_LC_TIME[0]))' failed.
-Aborted
-```
-## Relevant system output
-```
- locale
-LANG=en_US.UTF-8
-LC_CTYPE="en_US.UTF-8"
-LC_NUMERIC="en_US.UTF-8"
-LC_TIME="en_US.UTF-8"
-LC_COLLATE="en_US.UTF-8"
-LC_MONETARY="en_US.UTF-8"
-LC_MESSAGES="en_US.UTF-8"
-LC_PAPER="en_US.UTF-8"
-LC_NAME="en_US.UTF-8"
-LC_ADDRESS="en_US.UTF-8"
-LC_TELEPHONE="en_US.UTF-8"
-LC_MEASUREMENT="en_US.UTF-8"
-LC_IDENTIFICATION="en_US.UTF-8"
-LC_ALL=
-```
-```
-env | grep LOCAL
-LOCALE_ARCHIVE=/run/current-system/sw/lib/locale/locale-archive
-```
-```
-file /run/current-system/sw/lib/locale/locale-archive
-/run/current-system/sw/lib/locale/locale-archive: locale archive 8848 strings
-```
-### Steps to reproduce
-Upgrade a system from 18.03 to 18.09 and even reboot and then login as `root` and run`htop` . I don't know about the specific conditions.
+###### Things done
 
-## More information
-https://unix.stackexchange.com/questions/444102/loadlocale-c-nl-intern-locale-data-assertion-error
-
-## Incomplete workaround
-
-`LANG=C htop`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.git.0919505 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49279
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49280
+base-commit: 9ac64e5bb65aeca34bef01e48fefaea186428bc1
