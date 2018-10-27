@@ -1,39 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] taglib-sharp: add license + homepage
-Date: Sat, 27 Oct 2018 14:00:23 +0000
-Message-ID: <49265.patch.873b4ed6264e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] taglib: add licenses
+Date: Sat, 27 Oct 2018 14:00:24 +0000
+Message-ID: <49265.patch.ab6cf6c57dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/873b4ed6264ec5c470e36052d8c0a8300cd7e859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/ab6cf6c57dcfa565206786896e47e4ef38a5eaf0
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/taglib-sharp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/taglib/1.9.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/taglib-sharp/default.nix b/pkgs/development/libraries/taglib-sharp/default.nix
-index 6da524c23390..86006806baa0 100644
---- a/pkgs/development/libraries/taglib-sharp/default.nix
-+++ b/pkgs/development/libraries/taglib-sharp/default.nix
-@@ -7,7 +7,6 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "mono";
-     repo = "taglib-sharp";
+diff --git a/pkgs/development/libraries/taglib/1.9.nix b/pkgs/development/libraries/taglib/1.9.nix
+index 1caa8a376fb1..99892a41fa42 100644
+--- a/pkgs/development/libraries/taglib/1.9.nix
++++ b/pkgs/development/libraries/taglib/1.9.nix
+@@ -15,9 +15,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = http://developer.kde.org/~wheeler/taglib.html;
+     repositories.git = git://github.com/taglib/taglib.git;
 -
-     rev = "taglib-sharp-${version}";
-     sha256 = "12pk4z6ag8w7kj6vzplrlasq5lwddxrww1w1ya5ivxrfki15h5cp";
-   };
-@@ -21,6 +20,8 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Library for reading and writing metadata in media files";
-+    homepage = https://github.com/mono/taglib-sharp;
-     platforms = platforms.linux;
-+    license = licenses.lgpl21;
+     description = "A library for reading and editing the meta-data of several popular audio formats";
+     inherit (cmake.meta) platforms;
+-    maintainers = [ ];
++    license = with stdenv.lib.licenses; [ lgpl21 mpl11 ];
    };
  }
