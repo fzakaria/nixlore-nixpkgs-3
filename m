@@ -1,33 +1,33 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@holidaycheck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gtest: Add pkgconfig support
-Date: Sat, 27 Oct 2018 20:46:35 +0000
-Message-ID: <49310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gtest: Add pkgconfig support
+Date: Sat, 27 Oct 2018 20:46:36 +0000
+Message-ID: <49310.patch.7fc03ce606a9@nixpkgs.nixlore.dev>
+In-Reply-To: <49310@nixpkgs.nixlore.dev>
+References: <49310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49310/commits/7fc03ce606a99304c272691d3bec99df57ba0c95
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Googletest generated some nice pkg-config files, which are cool for `pkg_check_modules` checks.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gtest/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49310
-base-commit: 15759508fa29ccb0fba33e0ee9e2c740f48b2849
+diff --git a/pkgs/development/libraries/gtest/default.nix b/pkgs/development/libraries/gtest/default.nix
+index 769cc1c768c9..ebaae85c74f1 100644
+--- a/pkgs/development/libraries/gtest/default.nix
++++ b/pkgs/development/libraries/gtest/default.nix
+@@ -19,8 +19,9 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    mkdir -p $out/lib
++    mkdir -p $out/lib/pkgconfig
+     cp -v googlemock/gtest/libgtest.a googlemock/gtest/libgtest_main.a googlemock/libgmock.a googlemock/libgmock_main.a $out/lib
++    cp -v googlemock/gtest/generated/gmock_main.pc googlemock/gtest/generated/gmock.pc googlemock/gtest/generated/gtest_main.pc googlemock/gtest/generated/gtest.pc $out/lib/pkgconfig
+     ln -s $out/lib/libgmock.a $out/lib/libgoogletest.a
+     mkdir -p $out/include
+     cp -v -r ../googlemock/include/gmock $out/include
