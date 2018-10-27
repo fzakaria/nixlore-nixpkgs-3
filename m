@@ -1,27 +1,15 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuset: init at 1.5.8
-Date: Sat, 27 Oct 2018 15:55:48 +0000
-Message-ID: <48765.rc228717507@nixpkgs.nixlore.dev>
-In-Reply-To: <48765.rc228717431@nixpkgs.nixlore.dev>
-References: <48765@nixpkgs.nixlore.dev> <48765.rc228717431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] znc: add configure options
+Date: Sat, 27 Oct 2018 16:04:07 +0000
+Message-ID: <48683.c433632980@nixpkgs.nixlore.dev>
+In-Reply-To: <48683@nixpkgs.nixlore.dev>
+References: <48683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765#discussion_r228717507
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48683#issuecomment-433632980
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  version = "1.5.8";
-> +
-> +  propagatedBuildInputs = [ ];
-> +
-> +  makeFlags = [ "prefix=$(out)" ];
-> +
-> +  src = fetchgit {
-> +    url = "${meta.homepage}.git";
-
-Not sure what's the benefit?
+@GrahamcOfBorg build znc zncModules
