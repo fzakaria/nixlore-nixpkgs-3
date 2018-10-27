@@ -1,37 +1,31 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlassian-jira: 7.12.1 -> 7.12.3
-Date: Sat, 27 Oct 2018 09:53:54 +0000
-Message-ID: <49233.patch.5be1827afeef@nixpkgs.nixlore.dev>
-In-Reply-To: <49233@nixpkgs.nixlore.dev>
-References: <49233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email module: init
+Date: Sat, 27 Oct 2018 09:57:30 +0000
+Message-ID: <49228.c433607209@nixpkgs.nixlore.dev>
+In-Reply-To: <49228@nixpkgs.nixlore.dev>
+References: <49228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49233/commits/5be1827afeefdaadd5e5f1ba18011bab5bfcd040
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#issuecomment-433607209
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50abe602b1ac61643b1fda36f7a6a6006108e748)
----
- pkgs/servers/atlassian/jira.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49228&attempt_id=a4d2eae2-dd33-44c1-aa54-699b7a082a79)
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 46a78e1c5bd5..b9c5951b0b29 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "7.12.1";
-+  version = "7.12.3";
- 
-   src = fetchurl {
-     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "0qk72dq53kk40m8rz7i3r45cgrka2s1682b8d3kzdmmhclnzbaym";
-+    sha256 = "0gna0pr8g78pahm4ci14742w40f0nwfn4hpm3iwbsiw2w6vziahv";
-   };
- 
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+Attempted: tests.rss2email
+
+Partial log (click to expand)
+```
+server: running command: systemctl --no-pager show "rss2email"
+server: exit status 0
+error: unit ‘rss2email’ is inactive and there are no pending jobs
+unit ‘rss2email’ is inactive and there are no pending jobs
+cleaning up
+killing server (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+builder for '/nix/store/kypkz206qi0lgq24x95aavbjbdqmikk1-vm-test-run-opensmtpd.drv' failed with exit code 255
+error: build of '/nix/store/kypkz206qi0lgq24x95aavbjbdqmikk1-vm-test-run-opensmtpd.drv' failed
+```
