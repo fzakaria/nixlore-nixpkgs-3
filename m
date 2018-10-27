@@ -1,36 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/19] graphite2: add license
-Date: Sat, 27 Oct 2018 14:00:19 +0000
-Message-ID: <49265.patch.070891ce4359@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/19] sofia-sip: add meta data
+Date: Sat, 27 Oct 2018 14:00:20 +0000
+Message-ID: <49265.patch.f32543dbbca1@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/070891ce4359003344c6cc33b302c57dea340242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/f32543dbbca15cb5d4493bf33894ec2471bdc6c5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/silgraphite/graphite2.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/sofia-sip/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
-index dc3f4a118f6d..f795dfef9e4c 100644
---- a/pkgs/development/libraries/silgraphite/graphite2.nix
-+++ b/pkgs/development/libraries/silgraphite/graphite2.nix
-@@ -18,9 +18,10 @@ stdenv.mkDerivation rec {
-   checkInputs = [ python ];
-   doCheck = false; # fails, probably missing something
+diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
+index 9fe88b771be7..ca2ff666b7a5 100644
+--- a/pkgs/development/libraries/sofia-sip/default.nix
++++ b/pkgs/development/libraries/sofia-sip/default.nix
+@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ glib openssl ];
+   nativeBuildInputs = [ pkgconfig ];
  
 -  meta = {
+-    platforms = stdenv.lib.platforms.linux;
 +  meta = with stdenv.lib; {
-     description = "An advanced font engine";
--    maintainers = [ stdenv.lib.maintainers.raskin ];
--    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ maintainers.raskin ];
-+    platforms = platforms.unix;
-+    license = licenses.lgpl21;
++    description = "Open-source SIP User-Agent library, compliant with the IETF RFC3261 specification";
++    homepage = http://sofia-sip.sourceforge.net/;
++    platforms = platforms.linux;
++    license = licenses.lgpl2;
    };
  }
