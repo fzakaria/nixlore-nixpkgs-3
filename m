@@ -1,10 +1,12 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "David Costa" <david@zarel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] splix: add missing printer models
-Date: Sat, 27 Oct 2018 14:02:07 +0000
-Message-ID: <49266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] splix: add missing printer models
+Date: Sat, 27 Oct 2018 14:02:08 +0000
+Message-ID: <49266.patch.20d7e954de35@nixpkgs.nixlore.dev>
+In-Reply-To: <49266@nixpkgs.nixlore.dev>
+References: <49266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49266/commits/20d7e954de35c474656ebbf940a82cc170eab952
 X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,19 @@ The PPD files were not picked up by the Makefile because they were
 in the wrong directory of the original source.
 
 Co-authored-by: Merlin Göttlinger <megoettlinger@gmail.com>
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/cups/drivers/splix/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49266
-base-commit: d9423ee4464e02fd90eb2ca6192017a00a0805bf
+diff --git a/pkgs/misc/cups/drivers/splix/default.nix b/pkgs/misc/cups/drivers/splix/default.nix
+index 9cb9aa3ec582..13b16077e4e9 100644
+--- a/pkgs/misc/cups/drivers/splix/default.nix
++++ b/pkgs/misc/cups/drivers/splix/default.nix
+@@ -31,6 +31,7 @@ in stdenv.mkDerivation {
+   };
+ 
+   postPatch = ''
++    cp *.ppd ppd/
+     substituteInPlace src/pstoqpdl.cpp \
+       --replace "RASTERDIR \"/\" RASTERTOQPDL" "\"$out/lib/cups/filter/rastertoqpdl\"" \
+       --replace "RASTERDIR" "\"${cups-filters}/lib/cups/filter\"" \
