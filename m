@@ -1,34 +1,47 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Michael Bishop" <michael.bishop@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireshark: include headers in wireshark.dev, to support building wireshark plugins
-Date: Sat, 27 Oct 2018 11:22:23 +0000
-Message-ID: <49242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: include headers in wireshark.dev, to support building wireshark plugins
+Date: Sat, 27 Oct 2018 11:22:24 +0000
+Message-ID: <49242.patch.1795ca14c365@nixpkgs.nixlore.dev>
+In-Reply-To: <49242@nixpkgs.nixlore.dev>
+References: <49242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49242/commits/1795ca14c36575b16ae4de92b8443fdd145d44ff
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-this allows building wireshark plugins via nix
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/sniffers/wireshark/default.nix         | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49242
-base-commit: 5bccc53a50cecbb01964d91355c929b690916994
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 753defb0b4f0..5d82b1174866 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -17,6 +17,7 @@ let
+ 
+ in stdenv.mkDerivation {
+   name = "wireshark-${variant}-${version}";
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+@@ -87,6 +88,16 @@ in stdenv.mkDerivation {
+       --replace "Exec=wireshark" "Exec=$out/bin/wireshark"
+ 
+     install -Dm644 ../image/wsicon.svg $out/share/icons/wireshark.svg
++    mkdir $dev/include/{epan/{wmem,ftypes,dfilter},wsutil,wiretap} -pv
++
++    cp config.h $dev/include/
++    cp ../ws_*.h $dev/include
++    cp ../epan/*.h $dev/include/epan/
++    cp ../epan/wmem/*.h $dev/include/epan/wmem/
++    cp ../epan/ftypes/*.h $dev/include/epan/ftypes/
++    cp ../epan/dfilter/*.h $dev/include/epan/dfilter/
++    cp ../wsutil/*.h $dev/include/wsutil/
++    cp ../wiretap/*.h $dev/include/wiretap
+   '';
+ 
+   enableParallelBuilding = true;
