@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "stammon" <stammon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nim: 0.18.0 -> 0.19.0
-Date: Sat, 27 Oct 2018 13:33:02 +0000
-Message-ID: <49250.c433620582@nixpkgs.nixlore.dev>
-In-Reply-To: <49250@nixpkgs.nixlore.dev>
-References: <49250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Openjpeg Patching CVE-2018-7648
+Date: Sat, 27 Oct 2018 13:34:14 +0000
+Message-ID: <49262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49250#issuecomment-433620582
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49262
+X-GitHub-Login: stammon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49250&attempt_id=f5a53b8e-3f48-4d59-8732-fe7d9a333d07)
+###### Motivation for this change
+- Openjpeg Patching CVE-2018-7648
 
-Attempted: nim
+###### Things done
+- Adding a patch to Openjpeg
 
-Partial log (click to expand)
-```
-PASS: cyclecollector C -d:release                                  (3.40048289 secs)
-PASS: cyclecollector C -d:release -d:useRealtimeGC                 (3.43674994 secs)
-PASS: cyclecollector C --gc:markAndSweep                           (2.61317205 secs)
-PASS: cyclecollector C -d:release --gc:markAndSweep                (2.97520089 secs)
-PASS: cyclecollector C --gc:boehm                                  (1.25764084 secs)
-PASS: cyclecollector C -d:release --gc:boehm                       (0.91316295 secs)
-/build/nim-0.19.0/tests/testament/tester html
-tests failed
-builder for '/nix/store/ci71mgmf37hb10k3pjyd5dblak95wy2i-nim-0.19.0.drv' failed with exit code 1
-error: build of '/nix/store/ci71mgmf37hb10k3pjyd5dblak95wy2i-nim-0.19.0.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49262
+base-commit: 4b6958173722075ec5c294936e1ab9e1376cb443
