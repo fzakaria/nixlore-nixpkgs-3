@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias (18.09)
-Date: Sat, 27 Oct 2018 22:12:11 +0000
-Message-ID: <49249.c433659203@nixpkgs.nixlore.dev>
-In-Reply-To: <49249@nixpkgs.nixlore.dev>
-References: <49249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.03] mosquitto: 1.4.14 ->1.5.3
+Date: Sat, 27 Oct 2018 22:23:33 +0000
+Message-ID: <49187.merged.1540679013@nixpkgs.nixlore.dev>
+In-Reply-To: <49187@nixpkgs.nixlore.dev>
+References: <49187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249#issuecomment-433659203
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49187
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49249&attempt_id=6e7bd06b-e966-44ef-9f04-f4f758858f64)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: R
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into release-18.03 as 02fc3d36198868e2a86ba2e192842ebcbc238ca7.
