@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sage: fix attrname, add sagemath alias (18.09)
-Date: Sat, 27 Oct 2018 22:07:11 +0000
-Message-ID: <49249.c433658888@nixpkgs.nixlore.dev>
-In-Reply-To: <49249@nixpkgs.nixlore.dev>
-References: <49249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unbound: 1.8.0 -> 1.8.1
+Date: Sat, 27 Oct 2018 22:07:14 +0000
+Message-ID: <49304.c433658892@nixpkgs.nixlore.dev>
+In-Reply-To: <49304@nixpkgs.nixlore.dev>
+References: <49304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49249#issuecomment-433658888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49304#issuecomment-433658892
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49249&attempt_id=58d0a669-89c8-4b3f-b9f3-40de733991f1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49304&attempt_id=d90920af-ae4d-41ba-bcdb-0556459592a0)
 
-Attempted: R
+Attempted: unbound
 
 Partial log (click to expand)
 ```
-/nix/store/hf8x5lcm2ldadrk1m05agfdshybvqfb5-R-3.5.1
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rkfaya399d8pi2n0myzzhpf3lrxl5f84-unbound-1.8.1-lib/lib
+patching script interpreter paths in /nix/store/rkfaya399d8pi2n0myzzhpf3lrxl5f84-unbound-1.8.1-lib
+checking for references to /build in /nix/store/rkfaya399d8pi2n0myzzhpf3lrxl5f84-unbound-1.8.1-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ik4157l61f6c5xj28hrxkppc1vfb3lyr-unbound-1.8.1-man
+gzipping man pages under /nix/store/ik4157l61f6c5xj28hrxkppc1vfb3lyr-unbound-1.8.1-man/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ik4157l61f6c5xj28hrxkppc1vfb3lyr-unbound-1.8.1-man
+checking for references to /build in /nix/store/ik4157l61f6c5xj28hrxkppc1vfb3lyr-unbound-1.8.1-man...
+/nix/store/8ihxhg47nn6dyi0d7zb4kj0608bfw077-unbound-1.8.1
 ```
