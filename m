@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: 1.2rc2 -> 1.2.0
-Date: Sat, 27 Oct 2018 19:42:18 +0000
-Message-ID: <49305.c433649667@nixpkgs.nixlore.dev>
-In-Reply-To: <49305@nixpkgs.nixlore.dev>
-References: <49305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uriparser: 0.8.6 -> 0.9.0
+Date: Sat, 27 Oct 2018 19:44:44 +0000
+Message-ID: <49306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49305#issuecomment-433649667
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49306
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49305&attempt_id=34d85f14-47a8-48c8-9234-783022a451cf)
+###### Motivation for this change
+Solves: #49274
 
-Attempted: speex
+###### Things done
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/vvd6byj4hxhdsmia7zqr6qmxc4ga43b3-speex-1.2.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev/lib
-patching script interpreter paths in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
-checking for references to /build in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
-checking for references to /build in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49306
+base-commit: 59cd6234d48d66041d1a0a12266810f2692d0071
