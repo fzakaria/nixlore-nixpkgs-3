@@ -1,36 +1,31 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsaLib: 1.1.6 -> 1.1.7
-Date: Sat, 27 Oct 2018 10:42:56 +0000
-Message-ID: <49235.patch.b7749ef93e28@nixpkgs.nixlore.dev>
-In-Reply-To: <49235@nixpkgs.nixlore.dev>
-References: <49235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.12 -> 8.0.13
+Date: Sat, 27 Oct 2018 10:46:24 +0000
+Message-ID: <49234.c433610136@nixpkgs.nixlore.dev>
+In-Reply-To: <49234@nixpkgs.nixlore.dev>
+References: <49234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49235/commits/b7749ef93e2865fdc70c00655a7914f42d19406a
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433610136
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/alsa-lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=587ff4f4-c1a4-4047-a517-eb866f3d8e79)
 
-diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
-index 41b43afc242c..3d4e57f88ddc 100644
---- a/pkgs/os-specific/linux/alsa-lib/default.nix
-+++ b/pkgs/os-specific/linux/alsa-lib/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "alsa-lib-1.1.6";
-+  name = "alsa-lib-1.1.7";
- 
-   src = fetchurl {
-     url = "mirror://alsa/lib/${name}.tar.bz2";
--    sha256 = "096pwrnhj36yndldvs2pj4r871zhcgisks0is78f1jkjn9sd4b2z";
-+    sha256 = "02fw7dw202mjid49w9ki3dsfcyvid5fj488561bdzcm3haw00q4x";
-   };
- 
-   patches = [
+The following builds were skipped because they don't evaluate on aarch64-linux: mysql-workbench
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
