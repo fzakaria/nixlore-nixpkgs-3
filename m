@@ -1,15 +1,32 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "darkdog555" <darkdog555@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan-swanctl: adapt options to strongswan-5.7.1
-Date: Sat, 27 Oct 2018 08:34:54 +0000
-Message-ID: <49197.merged.1540629294@nixpkgs.nixlore.dev>
-In-Reply-To: <49197@nixpkgs.nixlore.dev>
-References: <49197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update README.md
+Date: Sat, 27 Oct 2018 08:38:15 +0000
+Message-ID: <49223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49197
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49223
+X-GitHub-Login: darkdog555
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b381dd9ca53e9f22bb2b7276e061734aeb1c6e8.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49223
+base-commit: 0b381dd9ca53e9f22bb2b7276e061734aeb1c6e8
