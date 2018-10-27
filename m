@@ -1,30 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.12 -> 8.0.13
-Date: Sat, 27 Oct 2018 11:25:40 +0000
-Message-ID: <49234.c433612385@nixpkgs.nixlore.dev>
+Date: Sat, 27 Oct 2018 11:25:46 +0000
+Message-ID: <49234.c433612396@nixpkgs.nixlore.dev>
 In-Reply-To: <49234@nixpkgs.nixlore.dev>
 References: <49234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433612385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433612396
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=1c7c432a-a9e0-4dfd-96eb-695e3d290ec8)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=d27e612e-82b7-42da-b0b6-e22808c5f9ae)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mysql-workbench
+The following builds were skipped because they don't evaluate on aarch64-linux: mysql-workbench
 
 Partial log (click to expand)
 ```
 
 a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
+  { nixpkgs.config.allowUnfree = true; }
 in configuration.nix to override this.
 
 b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
+  { allowUnfree = true; }
 to ~/.config/nixpkgs/config.nix.
 
 
