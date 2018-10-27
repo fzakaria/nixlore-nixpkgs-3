@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.12 -> 8.0.13
-Date: Sat, 27 Oct 2018 11:11:31 +0000
-Message-ID: <49234.c433611534@nixpkgs.nixlore.dev>
-In-Reply-To: <49234@nixpkgs.nixlore.dev>
-References: <49234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [18.09] layered docker images
+Date: Sat, 27 Oct 2018 11:12:30 +0000
+Message-ID: <49240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433611534
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49240
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=01834f03-8601-42c8-a5ba-1ad20f7092ed)
+###### Motivation for this change
+This backports [layered docker images](https://grahamc.com/blog/nix-and-layered-docker-images) from master to 18.09, PR for master was #47411
 
-Attempted: mysql-workbench
+cc @grahamc
 
-Partial log (click to expand)
-```
-make[3]: Leaving directory '/build/rustc-1.30.0-src/build/x86_64-unknown-linux-gnu/llvm/build'
-make[3]: Entering directory '/build/rustc-1.30.0-src/build/x86_64-unknown-linux-gnu/llvm/build'
-[ 62%] Building CXX object lib/Target/X86/Utils/CMakeFiles/LLVMX86Utils.dir/X86ShuffleDecode.cpp.o
-[ 62%] Linking CXX static library ../../../libLLVMX86Utils.a
-building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s45nfy009nwq82bh7k6440z6q1ga7d82-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/vqhk2zgl0hiy6s1k22mnb54xjlzbxf55-hook.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/d7ra5f0sd5372am40i3a4xc669nil0kn-mysql-workbench-8.0.13.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/d7ra5f0sd5372am40i3a4xc669nil0kn-mysql-workbench-8.0.13.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49240
+base-commit: 73a4857dc0c19217603a8672354ff099acc7a334
