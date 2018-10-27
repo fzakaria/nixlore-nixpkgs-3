@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmatrixclient: 0.3.0.2 -> 0.4.0
-Date: Sat, 27 Oct 2018 16:51:25 +0000
-Message-ID: <49281.c433636695@nixpkgs.nixlore.dev>
-In-Reply-To: <49281@nixpkgs.nixlore.dev>
-References: <49281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: fix darwin build
+Date: Sat, 27 Oct 2018 16:54:37 +0000
+Message-ID: <49284.c433636939@nixpkgs.nixlore.dev>
+In-Reply-To: <49284@nixpkgs.nixlore.dev>
+References: <49284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49281#issuecomment-433636695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284#issuecomment-433636939
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49281&attempt_id=30d25572-9701-4955-bdbe-b422cc81004f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49284&attempt_id=f8fad9a5-b110-4550-a258-cb5453b025a4)
 
-Attempted: libqmatrixclient
+Attempted: watchexec
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0
-shrinking /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0/bin/qmc-example
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0/lib  /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0/bin
-patching script interpreter paths in /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0
-checking for references to /build in /nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0...
-postPatchMkspecs
-/nix/store/19hda3hk79ika22lsx468khxrzx4w5x4-libqmatrixclient-0.4.0
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ckvmilhbjjf91s98n249vqspnnffyxxh-watchexec-1.9.0/bin
+patching script interpreter paths in /nix/store/ckvmilhbjjf91s98n249vqspnnffyxxh-watchexec-1.9.0
+/nix/store/ckvmilhbjjf91s98n249vqspnnffyxxh-watchexec-1.9.0
 ```
