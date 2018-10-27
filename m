@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] watchexec: fix darwin build
-Date: Sat, 27 Oct 2018 17:20:16 +0000
-Message-ID: <49284.rc228720109@nixpkgs.nixlore.dev>
-In-Reply-To: <49284.patch.82365ebe0442@nixpkgs.nixlore.dev>
-References: <49284@nixpkgs.nixlore.dev> <49284.patch.82365ebe0442@nixpkgs.nixlore.dev>
+Date: Sat, 27 Oct 2018 17:22:17 +0000
+Message-ID: <49284.c433639133@nixpkgs.nixlore.dev>
+In-Reply-To: <49284@nixpkgs.nixlore.dev>
+References: <49284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284#discussion_r228720109
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284#issuecomment-433639133
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
-> @@ -13,11 +13,19 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "1li84kq9myaw0zwx69y72f3lx01s7i9p8yays4rwvl1ymr614y1l";
->  
-> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
-> +
-> +  # FIXME: Use impure version of CoreFoundation because of missing symbols.
-> +  #   Undefined symbols for architecture x86_64: "_CFURLResourceIsReachable"
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49284&attempt_id=591e1c0d-06d8-4f3c-889c-163c1ce3e947)
 
-@copumpkin seemed to think this was fixed in:
+Attempted: watchexec
 
-https://bugs.swift.org/plugins/servlet/mobile#issue/SR-3178
+Partial log (click to expand)
+```
+make[3]: Entering directory '/build/rustc-1.30.0-src/build/x86_64-unknown-linux-gnu/llvm/build'
+[ 63%] Building CXX object lib/Target/ARM/AsmParser/CMakeFiles/LLVMARMAsmParser.dir/ARMAsmParser.cpp.o
+[ 63%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMBaseRegisterInfo.cpp.o
+[ 63%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMCallLowering.cpp.o
+[ 63%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMCodeGenPrepare.cpp.o
+[ 64%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMConstantIslandPass.cpp.o
+building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/r3nliiq3kh42vcxxv9jf0b3ccnb71d72-watchexec-1.9.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/r3nliiq3kh42vcxxv9jf0b3ccnb71d72-watchexec-1.9.0.drv' failed
+```
