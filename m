@@ -1,95 +1,112 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/gnupg: add option for setting pinentry flavours
-Date: Sat, 27 Oct 2018 14:28:33 +0000
-Message-ID: <49270.patch.7c67829070db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] gnupg: disable gui/pinentry support by default
+Date: Sat, 27 Oct 2018 14:28:34 +0000
+Message-ID: <49270.patch.e91b0dcbddb4@nixpkgs.nixlore.dev>
 In-Reply-To: <49270@nixpkgs.nixlore.dev>
 References: <49270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270/commits/7c67829070dbf75972589bd9b828a383e029c4e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270/commits/e91b0dcbddb4bf8b0fdba1401ccacef9cf12aff6
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../installer/tools/nixos-generate-config.pl  |  6 +++-
- nixos/modules/programs/gnupg.nix              | 34 +++++++++++++++++++
- 2 files changed, 39 insertions(+), 1 deletion(-)
+This solves the dependency cycle in gcr alternatively so there won't be
+two gnupg store paths in a standard NixOS system which has udisks2 enabled
+by default.
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index b70faa380e54..776647f2c2ef 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -596,7 +596,11 @@ $bootLoaderConfig
-   # Some programs need SUID wrappers, can be configured further or are
-   # started in user sessions.
-   # programs.mtr.enable = true;
--  # programs.gnupg.agent = { enable = true; enableSSHSupport = true; };
-+  # programs.gnupg.agent = {
-+  #   enable = true;
-+  #   enableSSHSupport = true;
-+  #   flavour = "gtk2";
-+  # };
+NixOS users are expected to use the gpg-agent user service to pull in the
+appropriate pinentry flavour or install it on their systemPackages and set
+it in their local gnupg agent config instead.
+---
+ nixos/doc/manual/release-notes/rl-1903.xml | 10 ++++++++++
+ pkgs/desktops/gnome-3/core/gcr/default.nix |  6 ++----
+ pkgs/tools/security/gnupg/20.nix           |  2 +-
+ pkgs/tools/security/gnupg/22.nix           |  2 +-
+ pkgs/top-level/all-packages.nix            |  6 ++++--
+ 5 files changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 839d75b53bd1..0145f050b24d 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -137,6 +137,16 @@
+      make sure to update your configuration if you want to keep <literal>proglodyte-wasm</literal>
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      GnuPG is now built without support for a graphical passphrase entry
++      by default. Please enable the <literal>gpg-agent</literal> user service
++      via the NixOS option <literal>programs.gnupg.agent.enable</literal>.
++      Note that upstream recommends using <literal>gpg-agent</literal> and
++      will spawn a <literal>gpg-agent</literal> on the first invocation of
++      GnuPG anyway.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
-   # List services that you want to enable:
+diff --git a/pkgs/desktops/gnome-3/core/gcr/default.nix b/pkgs/desktops/gnome-3/core/gcr/default.nix
+index ea2883a5716a..4f19ee06ecf8 100644
+--- a/pkgs/desktops/gnome-3/core/gcr/default.nix
++++ b/pkgs/desktops/gnome-3/core/gcr/default.nix
+@@ -24,10 +24,8 @@ stdenv.mkDerivation rec {
  
-diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
-index addc9dcca87e..21a64dad9ac7 100644
---- a/nixos/modules/programs/gnupg.nix
-+++ b/nixos/modules/programs/gnupg.nix
-@@ -6,6 +6,19 @@ let
+   nativeBuildInputs = [ pkgconfig intltool gobjectIntrospection libxslt makeWrapper vala ];
  
-   cfg = config.programs.gnupg;
+-  buildInputs = let
+-    gpg = gnupg.override { guiSupport = false; }; # prevent build cycle with pinentry_gnome
+-  in [
+-    gpg libgcrypt libtasn1 dbus-glib pango gdk_pixbuf atk
++  buildInputs = [
++    gnupg libgcrypt libtasn1 dbus-glib pango gdk_pixbuf atk
+   ];
  
-+  xserverCfg = config.services.xserver;
-+
-+  defaultPinentryFlavour =
-+    if xserverCfg.desktopManager.gnome3.enable then
-+      "gnome3"
-+    else if xserverCfg.desktopManager.lxqt.enable
-+         || xserverCfg.desktopManager.plasma5.enable then
-+      "qt"
-+    else if xserverCfg.xserver.enable then
-+      "gtk2"
-+    else
-+      null;
-+
- in
+   propagatedBuildInputs = [ glib gtk p11-kit ];
+diff --git a/pkgs/tools/security/gnupg/20.nix b/pkgs/tools/security/gnupg/20.nix
+index 6ae2bbc436ed..6c4d7f320f3f 100644
+--- a/pkgs/tools/security/gnupg/20.nix
++++ b/pkgs/tools/security/gnupg/20.nix
+@@ -3,7 +3,7 @@
  
- {
-@@ -45,6 +58,17 @@ in
-       '';
-     };
+ # Each of the dependencies below are optional.
+ # Gnupg can be built without them at the cost of reduced functionality.
+-, pinentry ? null, guiSupport ? true
++, pinentry ? null, guiSupport ? false
+ , openldap ? null, bzip2 ? null, libusb ? null, curl ? null
+ }:
  
-+    agent.pinentryFlavour = mkOption {
-+      type = types.nullOr (types.enum pkgs.pinentry.flavours);
-+      example = "gtk2";
-+      description = ''
-+        Which pinentry interface to use. If not null, the path to the
-+        pinentry binary will be passed to gpg-agent via commandline and
-+        thus overrides the pinentry option in gpg-agent.conf in the user's
-+        home directory.
-+      '';
-+    };
-+
-     dirmngr.enable = mkOption {
-       type = types.bool;
-       default = false;
-@@ -55,6 +79,16 @@ in
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 06a06f5721c9..a6a7fadd53c7 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -3,7 +3,7 @@
+ 
+ # Each of the dependencies below are optional.
+ # Gnupg can be built without them at the cost of reduced functionality.
+-, pinentry ? null, guiSupport ? true
++, pinentry ? null, guiSupport ? false
+ , adns ? null, gnutls ? null, libusb ? null, openldap ? null
+ , readline ? null, zlib ? null, bzip2 ? null
+ }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 628a0ae1ae18..7b88a7a570c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2894,10 +2894,12 @@ with pkgs;
+   gnupg1compat = callPackage ../tools/security/gnupg/1compat.nix { };
+   gnupg1 = gnupg1compat;    # use config.packageOverrides if you prefer original gnupg1
+   gnupg20 = callPackage ../tools/security/gnupg/20.nix {
+-    pinentry = if stdenv.isDarwin then pinentry_mac else pinentry;
++    guiSupport = stdenv.isDarwin;
++    pinentry = if stdenv.isDarwin then pinentry_mac else pinentry_gtk2;
    };
+   gnupg22 = callPackage ../tools/security/gnupg/22.nix {
+-    pinentry = if stdenv.isDarwin then pinentry_mac else pinentry;
++    guiSupport = stdenv.isDarwin;
++    pinentry = if stdenv.isDarwin then pinentry_mac else pinentry_gtk2;
+   };
+   gnupg = gnupg22;
  
-   config = mkIf cfg.agent.enable {
-+    programs.gnupg.agent.pinentryFlavour = mkDefault defaultPinentryFlavour;
-+
-+    # This overrides the systemd user unit shipped with the gnupg package
-+    systemd.user.services.gpg-agent = mkIf (cfg.agent.pinentryFlavour != null) {
-+      serviceConfig.ExecStart = [ "" ''
-+        ${pkgs.gnupg}/bin/gpg-agent --supervised \
-+          --pinentry-program ${pkgs.pinentry.${cfg.agent.pinentryFlavour}}/bin/pinentry
-+      '' ];
-+    };
-+
-     systemd.user.sockets.gpg-agent = {
-       wantedBy = [ "sockets.target" ];
-     };
