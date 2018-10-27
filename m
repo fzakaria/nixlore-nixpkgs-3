@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-review: 0.5.3 -> 0.6.0
-Date: Sat, 27 Oct 2018 17:38:52 +0000
-Message-ID: <49289.c433640458@nixpkgs.nixlore.dev>
-In-Reply-To: <49289@nixpkgs.nixlore.dev>
-References: <49289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libressl_2_8: 2.8.1 -> 2.8.2
+Date: Sat, 27 Oct 2018 17:39:23 +0000
+Message-ID: <49293.c433640498@nixpkgs.nixlore.dev>
+In-Reply-To: <49293@nixpkgs.nixlore.dev>
+References: <49293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49289#issuecomment-433640458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49293#issuecomment-433640498
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49289&attempt_id=9d00db7b-faf8-4600-bfc3-73719361292a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49293&attempt_id=f581448c-4e7e-43f6-b532-67c9db8286bf)
 
-Attempted: nix-review
+Attempted: libressl_2_8
 
 Partial log (click to expand)
 ```
-$ git worktree prune
-$ git fetch --force https://github.com/NixOS/nixpkgs master:refs/nix-review/0 pull/1/head:refs/nix-review/1
-$ git worktree add ./.review/pr-1 hash1
-$ git merge --no-commit hash2
-Building in /build/nix-review-67ncsipy
-$ nix-shell --no-out-link --keep-going --max-jobs 64 --option build-use-sandbox true --run true --builders ssh://joerg@10.243.29.170 aarch64-linux -p pong3d
-https://github.com/NixOS/nixpkgs/pull/1
-$ nix-shell -p pong3d
-$ git worktree prune
-/nix/store/1an9ndwayqlgzabm3bm1rdim5x0cy0nq-nix-review-0.6.0
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wvw00pqh39i27f7nj4lqy64hm20ffm8y-libressl-2.8.2/lib
+patching script interpreter paths in /nix/store/wvw00pqh39i27f7nj4lqy64hm20ffm8y-libressl-2.8.2
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/8y0q2dfn43iall8y6r3vi5gs837in250-libressl-2.8.2-man
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+Moving /nix/store/m98k4kc6qapry8ib6915wd8c1kh2rryk-libressl-2.8.2-bin/bin/nc to /nix/store/g99zyfm4qplvxp9gz823c9p94dygsbk7-libressl-2.8.2-nc/bin/nc
+rmdir: failed to remove '/nix/store/m98k4kc6qapry8ib6915wd8c1kh2rryk-libressl-2.8.2-bin/bin': Directory not empty
+Moving /nix/store/8y0q2dfn43iall8y6r3vi5gs837in250-libressl-2.8.2-man/share/man/man1/nc.1 to /nix/store/g99zyfm4qplvxp9gz823c9p94dygsbk7-libressl-2.8.2-nc/share/man/man1/nc.1
+rmdir: failed to remove '/nix/store/8y0q2dfn43iall8y6r3vi5gs837in250-libressl-2.8.2-man/share/man/man1': Directory not empty
 ```
