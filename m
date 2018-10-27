@@ -1,31 +1,54 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vlc: shrink runtime closure size by removing CONFIGURE_LINE
-Date: Sat, 27 Oct 2018 23:11:55 +0000
-Message-ID: <49315.c433662855@nixpkgs.nixlore.dev>
-In-Reply-To: <49315@nixpkgs.nixlore.dev>
-References: <49315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualbox-image: increase disk to 50G
+Date: Sat, 27 Oct 2018 23:14:57 +0000
+Message-ID: <49317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49315#issuecomment-433662855
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49317
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49315&attempt_id=16ff1e88-4a4d-45fa-b88f-d5a81b085c49)
+###### Motivation for this change
 
-Attempted: vlc
+Follow-up to #46649 and #48151
+The official demo VM needs to offer more space for practical usage.
 
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin/lib
-patching script interpreter paths in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin
-checking for references to /build in /nix/store/wi65cy2pz8icl1y3qa5a3lvqinzqpkf7-qtsvg-5.11.1-bin...
-postPatchMkspecs
-fixQtModulePaths: Fixing module paths in `/nix/store/ljhnb0bzmv5kgnvhiq1l2d50qy48icms-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg_private.pri'...
-fixQtModulePaths: Fixing module paths in `/nix/store/ljhnb0bzmv5kgnvhiq1l2d50qy48icms-qtsvg-5.11.1-dev/mkspecs/modules/qt_lib_svg.pri'...
-postPatchMkspecs
-cannot build derivation '/nix/store/fjrlk6qgdby135ddfk8ynxlmwvvp55b4-vlc-3.0.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/fjrlk6qgdby135ddfk8ynxlmwvvp55b4-vlc-3.0.4.drv' failed
-```
+This PR extends the max possible disk size from 10GB to 50GB.
+The generated OVA size does not change and since the VM has dynamic provisioning it still takes the same size (around 4GB) the first time the VM is imported and launched.
+
+100GB breaks cptofs but 50GB is fine and benchmarks shows it takes the same time as building the demo VBox VM with a 10GB disk. See below.
+
+Also done:
++ enabled VM sound output (was muted by default)
++ set USB controller in USB2.0 mode (was in default USB1.1)
++ add manifest file in the OVA as it allows integrity checking on imports
+
+/cc @brainrape @bjornfor @matthewbauer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I've run many OVA builds over the last days using `time nix-build -I nixpkgs=. -A ova '<nixpkgs/nixos/release.nix>' --option max-silent-time 7200` for some basic benchmarking.
+TL;DR; --> with 10GB / 25GB / 50GB all builds took around 16minutes on my machine.
+
+I did one try with 100GB and I had to abort the build after more than one hour... `cptofs` was taking 100% of one core but was not going anywhere... I'm not able to troubleshoot cptofs so let's stick to 50GB for now. :smirk_cat:
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49317
+base-commit: ae3b4655a4a7d8692dab3ba46a40b7daabcb1208
