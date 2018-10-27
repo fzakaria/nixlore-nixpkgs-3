@@ -1,47 +1,56 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] nixos/../nixpkgs.nix: Add assertions to check pkgs' system
-Date: Sat, 27 Oct 2018 13:06:00 +0000
-Message-ID: <49256.patch.b682778366f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] NixOS: update config.nixpkgs.pkgs documentation
+Date: Sat, 27 Oct 2018 13:06:01 +0000
+Message-ID: <49256.patch.b60dccbf4f02@nixpkgs.nixlore.dev>
 In-Reply-To: <49256@nixpkgs.nixlore.dev>
 References: <49256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256/commits/b682778366f91bd3a2b5746cfc951ad429904f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256/commits/b60dccbf4f021596913ad595dc43a3dff9f44ad4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ nixos/modules/misc/nixpkgs.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index 461a3b68ed61..2bebbdcad94a 100644
+index 2bebbdcad94a..93fbf16841e5 100644
 --- a/nixos/modules/misc/nixpkgs.nix
 +++ b/nixos/modules/misc/nixpkgs.nix
-@@ -218,5 +218,24 @@ in
-     _module.args = {
-       pkgs = finalPkgs;
-     };
+@@ -75,11 +75,18 @@ in
+       type = pkgsType;
+       example = literalExample ''import <nixpkgs> {}'';
+       description = ''
+-        This is the evaluation of Nixpkgs that will be provided to
+-        all NixOS modules. Defining this option has the effect of
+-        ignoring the other options that would otherwise be used to
+-        evaluate Nixpkgs, because those are arguments to the default
+-        value. The default value imports the Nixpkgs source files
++        If set, the pkgs argument to all NixOS modules is the value of
++        this option, extended with <code>nixpkgs.overlays</code>, if
++        that is also set. Either <code>nixpkgs.crossSystem</code> or
++        <code>nixpkgs.localSystem</code> will be used in an assertion
++        to check that the NixOS and Nixpkgs architectures match. Any
++        other options in <code>nixpkgs.*</code>, notably <code>config</code>,
++        will be ignored.
 +
-+    assertions = [
-+      (
-+        let
-+          nixosExpectedSystem =
-+            if config.nixpkgs.crossSystem != null
-+            then config.nixpkgs.crossSystem.system
-+            else config.nixpkgs.localSystem.system;
-+          nixosOption =
-+            if config.nixpkgs.crossSystem != null
-+            then "nixpkgs.crossSystem"
-+            else "nixpkgs.localSystem";
-+          pkgsSystem = finalPkgs.stdenv.targetPlatform.system;
-+        in {
-+          assertion = nixosExpectedSystem == pkgsSystem;
-+          message = "The NixOS nixpkgs.pkgs option was set to a Nixpkgs invocation that compiles to target system ${pkgsSystem} but NixOS was configured for system ${nixosExpectedSystem} via NixOS option ${nixosOption}. The NixOS system settings must match the Nixpkgs target system.";
-+        }
-+      )
-+    ];
-   };
- }
++        If unset, the pkgs argument to all NixOS modules is determined
++        as shown in the default value for this option.
++
++        The default value imports the Nixpkgs source files
+         relative to the location of this NixOS module, because
+         NixOS and Nixpkgs are distributed together for consistency,
+         so the <code>nixos</code> in the default value is in fact a
+@@ -140,9 +147,6 @@ in
+         If <code>nixpkgs.pkgs</code> is set, overlays specified here
+         will be applied after the overlays that were already present
+         in <code>nixpkgs.pkgs</code>.
+-
+-        Note that other options such as <code>nixpkgs.config</code> will
+-        be ignored when <code>nixpkgs.pkgs</code> is set.
+       '';
+     };
+ 
