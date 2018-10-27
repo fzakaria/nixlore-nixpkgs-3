@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: 2018_U5 -> 2018_U6
-Date: Sat, 27 Oct 2018 12:29:49 +0000
-Message-ID: <49245.c433616258@nixpkgs.nixlore.dev>
-In-Reply-To: <49245@nixpkgs.nixlore.dev>
-References: <49245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: 0.80.3 -> 0.81.0
+Date: Sat, 27 Oct 2018 12:30:28 +0000
+Message-ID: <49251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49245#issuecomment-433616258
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49251
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49245&attempt_id=239c6c0b-bf8f-45bd-92aa-189ac8249a54)
+###### Motivation for this change
 
-Attempted: tbb
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6
-shrinking /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6/lib/libtbbmalloc_proxy.so.2
-shrinking /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6/lib/libtbbmalloc.so.2
-shrinking /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6/lib/libtbb.so.2
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6/lib
-patching script interpreter paths in /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6
-checking for references to /build in /nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6...
-/nix/store/42pd66aqc40w80j6vrxvd4vfis2qsj03-tbb-2018_U6
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49251
+base-commit: e310622999946e940096e68031388fcf06fed924
