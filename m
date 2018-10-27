@@ -1,29 +1,36 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] tidyp: add license
-Date: Sat, 27 Oct 2018 14:00:28 +0000
-Message-ID: <49265.patch.d513d6115fa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] xbase: add license
+Date: Sat, 27 Oct 2018 14:00:29 +0000
+Message-ID: <49265.patch.9aa4a78b9618@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/d513d6115fa6cbe257ba0600dc3601abc5b27b33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/9aa4a78b9618561e8b7e5dde3be4b125e84d5e2d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tidyp/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/libraries/xbase/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tidyp/default.nix b/pkgs/development/libraries/tidyp/default.nix
-index ba95da77b72c..51dabbd2beb7 100644
---- a/pkgs/development/libraries/tidyp/default.nix
-+++ b/pkgs/development/libraries/tidyp/default.nix
-@@ -15,5 +15,6 @@ stdenv.mkDerivation rec {
-     homepage = http://tidyp.com/;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ pSub ];
-+    license = licenses.bsd3;
+diff --git a/pkgs/development/libraries/xbase/default.nix b/pkgs/development/libraries/xbase/default.nix
+index 79f75abfd91c..3dd2cb5b874c 100644
+--- a/pkgs/development/libraries/xbase/default.nix
++++ b/pkgs/development/libraries/xbase/default.nix
+@@ -25,10 +25,10 @@ stdenv.mkDerivation {
+     })
+   ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://linux.techass.com/projects/xdb/;
+     description = "C++ class library formerly known as XDB";
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ ];
++    platforms = platforms.linux;
++    license = licenses.lgpl2;
    };
  }
