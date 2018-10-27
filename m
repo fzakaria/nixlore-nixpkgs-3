@@ -1,34 +1,43 @@
-From: "nimesha-nishadhi" <nimesha-nishadhi@users.noreply.github.com>
+From: "Nimesha Nishadhi" <39020370+nime123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Create ret
-Date: Sat, 27 Oct 2018 17:00:15 +0000
-Message-ID: <49286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Create ret
+Date: Sat, 27 Oct 2018 17:00:16 +0000
+Message-ID: <49286.patch.de0a6d4ace7d@nixpkgs.nixlore.dev>
+In-Reply-To: <49286@nixpkgs.nixlore.dev>
+References: <49286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49286/commits/de0a6d4ace7d63734b3d47b1dcc0d6a403a895b3
 X-GitHub-Login: nimesha-nishadhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 this is last
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ ret | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+ create mode 100644 ret
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49286
-base-commit: d6a15b09c788a1acf4b39ef6aecdb8b2757e3f1b
+diff --git a/ret b/ret
+new file mode 100644
+index 000000000000..9c968c87d3ff
+--- /dev/null
++++ b/ret
+@@ -0,0 +1,17 @@
++**/deps.nix linguist-generated
++**/node-packages.nix linguist-generated
++
++packages/applications/editors/emacs-modes/*-generated.nix linguist-generated
++packages/development/r-modules/*-packages.nix linguist-generated
++packages/development/haskell-modules/hackage-packages.nix linguist-generated
++packages/development/beam-modules/hex-packages.nix linguist-generated
++
++doc/** linguist-documentation
++doc/default.nix linguist-documentation=false
++
++nixos/doc/** linguist-documentation
++nixos/doc/default.nix linguist-documentation=false
++
++nixos/modules/module-list.nix merge=union
++# packages/top-level/all-packages.nix merge=union
++
