@@ -1,22 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: include headers in wireshark.dev, to support building wireshark plugins
-Date: Sat, 27 Oct 2018 11:58:45 +0000
-Message-ID: <49242.c433614370@nixpkgs.nixlore.dev>
-In-Reply-To: <49242@nixpkgs.nixlore.dev>
-References: <49242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unbound: 1.8.0 -> 1.8.1
+Date: Sat, 27 Oct 2018 12:05:17 +0000
+Message-ID: <49246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49242#issuecomment-433614370
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49246
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49242&attempt_id=172d7fb0-807b-490d-8b4e-2f20630cdfa1)
 
-Attempted: wireshark
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/zn6kk1h6q68m9qm4r26dspj1zrflkgm5-wireshark-qt-2.6.4
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49246
+base-commit: 4b45aa784e2933ac89334622c969870bd0f87650
