@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.aiohttp: 3.3.2 -> 3.4.4
-Date: Sat, 27 Oct 2018 12:31:32 +0000
-Message-ID: <49024.merged.1540643492@nixpkgs.nixlore.dev>
-In-Reply-To: <49024@nixpkgs.nixlore.dev>
-References: <49024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syslogng: 3.17.2 -> 3.18.1
+Date: Sat, 27 Oct 2018 12:47:21 +0000
+Message-ID: <48883.r169054421@nixpkgs.nixlore.dev>
+In-Reply-To: <48883@nixpkgs.nixlore.dev>
+References: <48883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49024
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48883#pullrequestreview-169054421
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8f1b833073e4d9ad758dc620fbb660051f144b2.
+Approved.
+
+nox-review ok
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
