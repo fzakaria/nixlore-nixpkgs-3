@@ -1,32 +1,55 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/networking: only add rpc only when building for glibc
-Date: Sat, 27 Oct 2018 21:38:49 +0000
-Message-ID: <49311.patch.2eca06511632@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/5]_nixos/system-path:_don=E2=80=99t_pull_in_glibc_dire?= =?utf-8?q?ctly?=
+Date: Sat, 27 Oct 2018 21:38:50 +0000
+Message-ID: <49311.patch.413ee24b0855@nixpkgs.nixlore.dev>
 In-Reply-To: <49311@nixpkgs.nixlore.dev>
 References: <49311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49311/commits/2eca06511632cb4f8b3c26eda753bc38910e8330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49311/commits/413ee24b0855ae85b2ad45b4645f9822e4c34db7
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-glibc needs /etc/rpc but apparently musl doesn’t.
----
- nixos/modules/config/networking.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+These binaries are provided by glibc, but we don’t want to pull them
+directly from glibc in case another libc is being used. Instead, we
+can use some indirect packages that will use whatever libc you are
+linking against:
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index c4dab8c34e3f..6f26e1642ac8 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -248,7 +248,7 @@ in
-         "resolv.conf".source = "${pkgs.systemd}/lib/systemd/resolv.conf";
-       } // optionalAttrs (config.services.resolved.enable && dnsmasqResolve) {
-         "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
--      } // optionalAttrs (!pkgs.stdenv.hostPlatform.isMusl) {
-+      } // optionalAttrs (pkgs.stdenv.hostPlatform.libc == "glibc") {
-         # /etc/rpc: RPC program numbers.
-         "rpc".source = pkgs.glibc.out + "/etc/rpc";
-       };
+- getent
+- getconf
+- ldd
+---
+ nixos/modules/config/system-path.nix                  | 4 +++-
+ nixos/modules/system/activation/activation-script.nix | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index c07e19bd03c4..50b212068816 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -19,7 +19,9 @@ let
+       pkgs.diffutils
+       pkgs.findutils
+       pkgs.gawk
+-      pkgs.glibc # for ldd, getent
++      pkgs.getent
++      pkgs.getconf
++      pkgs.ldd
+       pkgs.gnugrep
+       pkgs.gnupatch
+       pkgs.gnused
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index b1eaf0189562..0ed7c0f53eb9 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -21,7 +21,7 @@ let
+     [ coreutils
+       gnugrep
+       findutils
+-      glibc # needed for getent
++      getent
+       shadow
+       nettools # needed for hostname
+       utillinux # needed for mount and mountpoint
