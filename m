@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: include headers in wireshark.dev, to support building wireshark plugins
-Date: Sat, 27 Oct 2018 11:47:04 +0000
-Message-ID: <49242.c433613614@nixpkgs.nixlore.dev>
-In-Reply-To: <49242@nixpkgs.nixlore.dev>
-References: <49242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.12 -> 8.0.13
+Date: Sat, 27 Oct 2018 11:47:40 +0000
+Message-ID: <49234.c433613644@nixpkgs.nixlore.dev>
+In-Reply-To: <49234@nixpkgs.nixlore.dev>
+References: <49234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49242#issuecomment-433613614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49234#issuecomment-433613644
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49242&attempt_id=2b759aac-fe81-4f5d-9b0a-d47a70f49f41)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49234&attempt_id=fe03e330-c225-433d-8ee7-4ccadc879119)
 
-Attempted: wireshark
+Attempted: mysql-workbench
 
 Partial log (click to expand)
 ```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sr5p0pyrk93xh7w27npqni9w0r9clp7x-wireshark-qt-2.6.4/lib  /nix/store/sr5p0pyrk93xh7w27npqni9w0r9clp7x-wireshark-qt-2.6.4/bin
-patching script interpreter paths in /nix/store/sr5p0pyrk93xh7w27npqni9w0r9clp7x-wireshark-qt-2.6.4
-checking for references to /build in /nix/store/sr5p0pyrk93xh7w27npqni9w0r9clp7x-wireshark-qt-2.6.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/vv34a68i4zpcmijv4v8y20337kky78nd-wireshark-qt-2.6.4-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vv34a68i4zpcmijv4v8y20337kky78nd-wireshark-qt-2.6.4-dev/lib
-patching script interpreter paths in /nix/store/vv34a68i4zpcmijv4v8y20337kky78nd-wireshark-qt-2.6.4-dev
-checking for references to /build in /nix/store/vv34a68i4zpcmijv4v8y20337kky78nd-wireshark-qt-2.6.4-dev...
-postPatchMkspecs
+   Compiling proc_macro v0.0.0 (file:///build/rustc-1.30.0-src/src/libproc_macro)
+   Compiling syntax_ext v0.0.0 (file:///build/rustc-1.30.0-src/src/libsyntax_ext)
+   Compiling rustc_metadata_utils v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_metadata_utils)
+   Compiling rustc_mir v0.0.0 (file:///build/rustc-1.30.0-src/src/librustc_mir)
+building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/s45nfy009nwq82bh7k6440z6q1ga7d82-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vqhk2zgl0hiy6s1k22mnb54xjlzbxf55-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/d7ra5f0sd5372am40i3a4xc669nil0kn-mysql-workbench-8.0.13.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/d7ra5f0sd5372am40i3a4xc669nil0kn-mysql-workbench-8.0.13.drv' failed
 ```
