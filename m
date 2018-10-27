@@ -1,33 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Split pinentry flavours and enable udisks2 on install media again
-Date: Sat, 27 Oct 2018 21:27:05 +0000
-Message-ID: <49270.rc228727080@nixpkgs.nixlore.dev>
-In-Reply-To: <49270.patch.56e925efc9d2@nixpkgs.nixlore.dev>
-References: <49270@nixpkgs.nixlore.dev> <49270.patch.56e925efc9d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slurm: 18.08.1.1 -> 18.08.3.1, pyslurm: 20180908 -> 18.08.3
+Date: Sat, 27 Oct 2018 21:27:53 +0000
+Message-ID: <49309.merged.1540675673@nixpkgs.nixlore.dev>
+In-Reply-To: <49309@nixpkgs.nixlore.dev>
+References: <49309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49270#discussion_r228727080
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49309
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
-> @@ -16,13 +44,11 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ libgpgerror libassuan libcap libsecret gtk2 gcr ncurses qt ];
-> -
-> -  prePatch = ''
-> -    substituteInPlace pinentry/pinentry-curses.c --replace ncursesw ncurses
-> -  '';
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [ libgpgerror libassuan libcap libsecret ]
-> +    ++ flatten (flip map flavours (f: flavourInfo.${f}.buildInputs or []));
-
-Why not just
-
-```suggestion
-    ++ concatMap (f: flavourInfo.${f}.buildInputs or []) flavours;
-```
-
-Hopefully, there will not be multiple levels of nested lists.
+Merged into master as a3e367ff4bbe479eb269b31f1eaf28fd4c1158c3.
