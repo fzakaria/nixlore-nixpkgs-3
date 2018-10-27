@@ -1,31 +1,31 @@
-From: "Alex Leferry 2" <alexherbo2@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix higan typo
-Date: Sat, 27 Oct 2018 09:47:19 +0000
-Message-ID: <49231.patch.9a6e899d00cf@nixpkgs.nixlore.dev>
-In-Reply-To: <49231@nixpkgs.nixlore.dev>
-References: <49231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email module: init
+Date: Sat, 27 Oct 2018 09:48:41 +0000
+Message-ID: <49228.c433606700@nixpkgs.nixlore.dev>
+In-Reply-To: <49228@nixpkgs.nixlore.dev>
+References: <49228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49231/commits/9a6e899d00cf4fd190c2eeb28baac2a497e1760f
-X-GitHub-Login: alexherbo2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#issuecomment-433606700
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/higan/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49228&attempt_id=bd9a7b23-9ac9-45a5-bbcb-f44bc75a0013)
 
-diff --git a/pkgs/misc/emulators/higan/default.nix b/pkgs/misc/emulators/higan/default.nix
-index 18db78d82ad5..45b2f79146c1 100644
---- a/pkgs/misc/emulators/higan/default.nix
-+++ b/pkgs/misc/emulators/higan/default.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "An open-source, cycle-accurate Nintendo multi-system emulator";
-     longDescription = ''
--      Higan (formerly bsnes) is a multi-system game console emulator.
-+      higan (formerly bsnes) is a multi-system game console emulator.
-       It currently supports the following systems:
-         - Nintendo's Famicom, Super Famicom (with subsystems: 
-           Super Game Boy, BS-X Satellaview, Sufami Turbo); 
+Attempted: tests.rss2email
+
+Partial log (click to expand)
+```
+server: exit status 1
+syncing
+server: running command: sync
+server: exit status 0
+test script finished in 15.85s
+cleaning up
+killing server (pid 631)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/2nx6rhcksi6ccc9dyzfsnsjkqcsrqwl2-vm-test-run-opensmtpd
+```
