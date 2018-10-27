@@ -1,35 +1,38 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] xine-lib: add licenses
-Date: Sat, 27 Oct 2018 14:00:30 +0000
-Message-ID: <49265.patch.f59a7904589f@nixpkgs.nixlore.dev>
-In-Reply-To: <49265@nixpkgs.nixlore.dev>
-References: <49265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] splix: add missing printer models
+Date: Sat, 27 Oct 2018 14:02:07 +0000
+Message-ID: <49266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/f59a7904589f6ee46cedb46e18a3e31af58d06d0
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49266
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xine-lib/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Add support for ML-2160 ML-2165 ML-3310 ML-3310ND.
+The PPD files were not picked up by the Makefile because they were
+in the wrong directory of the original source.
 
-diff --git a/pkgs/development/libraries/xine-lib/default.nix b/pkgs/development/libraries/xine-lib/default.nix
-index 69b5b95e7613..d86dac050731 100644
---- a/pkgs/development/libraries/xine-lib/default.nix
-+++ b/pkgs/development/libraries/xine-lib/default.nix
-@@ -26,9 +26,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://www.xine-project.org/;
-     description = "A high-performance, portable and reusable multimedia playback engine";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-+    license = with licenses; [ gpl2 lgpl2 ];
-   };
- }
+Co-authored-by: Merlin Göttlinger <megoettlinger@gmail.com>
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49266
+base-commit: d9423ee4464e02fd90eb2ca6192017a00a0805bf
