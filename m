@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.8.0 -> 1.8.1
-Date: Sat, 27 Oct 2018 20:24:03 +0000
-Message-ID: <49304.c433652452@nixpkgs.nixlore.dev>
-In-Reply-To: <49304@nixpkgs.nixlore.dev>
-References: <49304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 18.08.1.1 -> 18.08.3.1
+Date: Sat, 27 Oct 2018 20:24:20 +0000
+Message-ID: <49137.c433652473@nixpkgs.nixlore.dev>
+In-Reply-To: <49137@nixpkgs.nixlore.dev>
+References: <49137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49304#issuecomment-433652452
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49137#issuecomment-433652473
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/49246
+Opened a fresh PR with the pySlurm update: https://github.com/NixOS/nixpkgs/pull/49309
