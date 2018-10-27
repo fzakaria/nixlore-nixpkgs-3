@@ -1,15 +1,15 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: abcde missing Perl dependencies
-Date: Thu, 25 Oct 2018 20:06:26 +0000
-Message-ID: <41789.c433187449@nixpkgs.nixlore.dev>
-In-Reply-To: <41789@nixpkgs.nixlore.dev>
-References: <41789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] udisks 2.1.6 -> 2.7.6
+Date: Sat, 27 Oct 2018 11:53:21 +0000
+Message-ID: <41723.c433613992@nixpkgs.nixlore.dev>
+In-Reply-To: <41723@nixpkgs.nixlore.dev>
+References: <41723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41789#issuecomment-433187449
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41723#issuecomment-433613992
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that this is working. :+1:
+Working on it right now to be able to enable udisks again.
