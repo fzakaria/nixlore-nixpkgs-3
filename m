@@ -1,31 +1,33 @@
-From: =?utf-8?q?Niklas_Th=C3=B6rne?= <notrupertthorne@gmail.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Updated according to review comments.
-Date: Sat, 27 Oct 2018 13:58:51 +0000
-Message-ID: <49264.patch.f7d9970df59d@nixpkgs.nixlore.dev>
-In-Reply-To: <49264@nixpkgs.nixlore.dev>
-References: <49264@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Add licenses
+Date: Sat, 27 Oct 2018 14:00:11 +0000
+Message-ID: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264/commits/f7d9970df59dc87859ef2f7cd85d3cdebdd83d51
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cppclean/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
 
-diff --git a/pkgs/development/tools/cppclean/default.nix b/pkgs/development/tools/cppclean/default.nix
-index 1a4595685114..96fe07a7799a 100644
---- a/pkgs/development/tools/cppclean/default.nix
-+++ b/pkgs/development/tools/cppclean/default.nix
-@@ -3,7 +3,7 @@
- with python3Packages;
- 
- buildPythonApplication rec {
--  name = "cppclean-${version}";
-+  name = "cppclean-unstable-${version}";
-   version = "2018-05-12";
- 
-   src = fetchFromGitHub {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49265
+base-commit: a3e367ff4bbe479eb269b31f1eaf28fd4c1158c3
