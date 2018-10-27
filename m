@@ -1,40 +1,31 @@
-From: "David Costa" <david@zarel.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crystal: fix "play" subcommand
-Date: Sat, 27 Oct 2018 12:35:32 +0000
-Message-ID: <49252.patch.473c890034e8@nixpkgs.nixlore.dev>
-In-Reply-To: <49252@nixpkgs.nixlore.dev>
-References: <49252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tbb: 2018_U5 -> 2018_U6
+Date: Sat, 27 Oct 2018 12:37:31 +0000
+Message-ID: <49245.c433616832@nixpkgs.nixlore.dev>
+In-Reply-To: <49245@nixpkgs.nixlore.dev>
+References: <49245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49252/commits/473c890034e8d25278a52157ce230b77c82f3116
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49245#issuecomment-433616832
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Merlin Göttlinger <megoettlinger@gmail.com>
----
- pkgs/development/compilers/crystal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49245&attempt_id=124b3e50-def2-4b01-a51a-99505ca02a9b)
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 0648a245a4c8..51cea9810bc9 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, fetchurl, makeWrapper
- , gmp, openssl, readline, tzdata, libxml2, libyaml
--, boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which }:
-+, boehmgc, libatomic_ops, pcre, libevent, libiconv, llvm, clang, which, zlib }:
- 
- let
-   binaryVersion = "0.26.0";
-@@ -57,7 +57,7 @@ let
- 
-     buildInputs = [
-       boehmgc libatomic_ops pcre libevent
--      llvm
-+      llvm zlib openssl
-     ] ++ stdenv.lib.optionals stdenv.isDarwin [
-       libiconv
-     ];
+Attempted: tbb
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6
+shrinking /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6/lib/libtbb.so.2
+shrinking /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6/lib/libtbbmalloc_proxy.so.2
+shrinking /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6/lib/libtbbmalloc.so.2
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6/lib
+patching script interpreter paths in /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6
+checking for references to /build in /nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6...
+/nix/store/r9xd6cj1sf59iab2m6d1vrkc16j45fgj-tbb-2018_U6
+```
