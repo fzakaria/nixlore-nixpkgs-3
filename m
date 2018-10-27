@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Sat, 27 Oct 2018 17:19:44 +0000
-Message-ID: <49158.rc228720095@nixpkgs.nixlore.dev>
-In-Reply-To: <49158.rc228712235@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev> <49158.rc228712235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] watchexec: fix darwin build
+Date: Sat, 27 Oct 2018 17:20:16 +0000
+Message-ID: <49284.rc228720109@nixpkgs.nixlore.dev>
+In-Reply-To: <49284.patch.82365ebe0442@nixpkgs.nixlore.dev>
+References: <49284@nixpkgs.nixlore.dev> <49284.patch.82365ebe0442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r228720095
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284#discussion_r228720109
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -696,12 +696,16 @@ in {
-> [...]
+> diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+> @@ -13,11 +13,19 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "1li84kq9myaw0zwx69y72f3lx01s7i9p8yays4rwvl1ymr614y1l";
+>  
+> +  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
 > +
->    aiohttp = callPackage ../development/python-modules/aiohttp { };
->  
->    aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
->  
->    aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
->  
-> +  aiohttp_remotes = callPackage ../development/python-modules/aiohttp_remotes { };
+> +  # FIXME: Use impure version of CoreFoundation because of missing symbols.
+> +  #   Undefined symbols for architecture x86_64: "_CFURLResourceIsReachable"
 
-I did initially, but the name on Pypi is with an underscore. The package only works if `pname` uses an underscore. Is it still right to use a dash for the attribute name even so?
+@copumpkin seemed to think this was fixed in:
+
+https://bugs.swift.org/plugins/servlet/mobile#issue/SR-3178
