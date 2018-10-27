@@ -1,15 +1,19 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.14.0 -> 2.15.1
-Date: Sat, 27 Oct 2018 10:36:51 +0000
-Message-ID: <49225.merged.1540636611@nixpkgs.nixlore.dev>
-In-Reply-To: <49225@nixpkgs.nixlore.dev>
-References: <49225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vivaldi: 2.0.1309.29-2 -> 2.1.1337.36-1; vivaldi-ffmpeg-codecs: 69.0.3497.73 -> 70.0.3538.77
+Date: Sat, 27 Oct 2018 10:37:55 +0000
+Message-ID: <49123.r169051148@nixpkgs.nixlore.dev>
+In-Reply-To: <49123@nixpkgs.nixlore.dev>
+References: <49123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49225
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49123#pullrequestreview-169051148
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7970a5a47589871de0fcb9055850fdd4d45adbd0.
+Approved.
+
+Works for me!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
