@@ -1,32 +1,65 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] watchexec: fix darwin build
-Date: Sat, 27 Oct 2018 16:37:02 +0000
-Message-ID: <49284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] watchexec: fix darwin build
+Date: Sat, 27 Oct 2018 16:37:03 +0000
+Message-ID: <49284.patch.82365ebe0442@nixpkgs.nixlore.dev>
+In-Reply-To: <49284@nixpkgs.nixlore.dev>
+References: <49284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49284/commits/82365ebe0442b9f90a233ed24c822861a26d08da
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/watchexec/default.nix | 12 ++++++++++--
+ pkgs/top-level/all-packages.nix       |  4 +++-
+ 2 files changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49284
-base-commit: f2b8262e053f6d2ab91cb9e5ead0496e3e4d3eab
+diff --git a/pkgs/tools/misc/watchexec/default.nix b/pkgs/tools/misc/watchexec/default.nix
+index e376568d3503..dd3eddf73954 100644
+--- a/pkgs/tools/misc/watchexec/default.nix
++++ b/pkgs/tools/misc/watchexec/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, rustPlatform, fetchFromGitHub }:
++{ stdenv, rustPlatform, fetchFromGitHub, CoreServices, CoreFoundation }:
+ 
+ rustPlatform.buildRustPackage rec {
+   name = "watchexec-${version}";
+@@ -13,11 +13,19 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "1li84kq9myaw0zwx69y72f3lx01s7i9p8yays4rwvl1ymr614y1l";
+ 
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ CoreServices ];
++
++  # FIXME: Use impure version of CoreFoundation because of missing symbols.
++  #   Undefined symbols for architecture x86_64: "_CFURLResourceIsReachable"
++  preConfigure = stdenv.lib.optionalString stdenv.isDarwin ''
++    export NIX_LDFLAGS="-F${CoreFoundation}/Library/Frameworks -framework CoreFoundation $NIX_LDFLAGS"
++  '';
++
+   meta = with stdenv.lib; {
+     description = "Executes commands in response to file modifications";
+     homepage = https://github.com/watchexec/watchexec;
+     license = with licenses; [ asl20 ];
+     maintainers = [ maintainers.michalrus ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 12665aa1754c..7483f80bbd74 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5942,7 +5942,9 @@ with pkgs;
+ 
+   wal_e = callPackage ../tools/backup/wal-e { };
+ 
+-  watchexec = callPackage ../tools/misc/watchexec { };
++  watchexec = callPackage ../tools/misc/watchexec {
++    inherit (darwin.apple_sdk.frameworks) CoreServices CoreFoundation;
++  };
+ 
+   watchman = callPackage ../development/tools/watchman {
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
