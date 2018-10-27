@@ -1,17 +1,15 @@
-From: "boomshroom" <boomshroom@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
-Date: Fri, 26 Oct 2018 23:19:16 +0000
-Message-ID: <48274.c433567662@nixpkgs.nixlore.dev>
-In-Reply-To: <48274@nixpkgs.nixlore.dev>
-References: <48274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Backport #46453
+Date: Sat, 27 Oct 2018 09:03:47 +0000
+Message-ID: <48155.merged.1540631027@nixpkgs.nixlore.dev>
+In-Reply-To: <48155@nixpkgs.nixlore.dev>
+References: <48155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#issuecomment-433567662
-X-GitHub-Login: boomshroom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48155
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:man_facepalming: 
-
-Now I'm just running into problems with not being able to find `./include.sh` even though its hash-bang is `/usr/bin/env bash`. I can even completely run the build inside a shell, but nix-build just doesn't want to work.
+Merged into release-18.09 as cbcd5aa08554175ca3883ec525a3687e255854ec.
