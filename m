@@ -1,32 +1,37 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] nixpkgs.overlays: Add note about nixpkgs.pkgs' treatment of other options
-Date: Sat, 27 Oct 2018 13:05:56 +0000
-Message-ID: <49256.patch.696a8bd2b575@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] release-notes/19.03: nixpkgs.pkgs and nixpkgs.overlays now combine
+Date: Sat, 27 Oct 2018 13:05:57 +0000
+Message-ID: <49256.patch.5341e145c3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <49256@nixpkgs.nixlore.dev>
 References: <49256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256/commits/696a8bd2b5750d5a0c67887cce0628f59dc26f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49256/commits/5341e145c3b685500e9881c118d583dffaa65012
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/nixpkgs.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/doc/manual/release-notes/rl-1903.xml | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
-index ee85f8c7ab96..81556c419bd7 100644
---- a/nixos/modules/misc/nixpkgs.nix
-+++ b/nixos/modules/misc/nixpkgs.nix
-@@ -140,6 +140,9 @@ in
-         If <code>nixpkgs.pkgs</code> is set, overlays specified here
-         will be applied after the overlays that were already present
-         in <code>nixpkgs.pkgs</code>.
-+
-+        Note that other options such as <code>nixpkgs.config</code> will
-+        be ignored when <code>nixpkgs.pkgs</code> is set.
-       '';
-     };
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 839d75b53bd1..9a24fb940623 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -137,6 +137,14 @@
+      make sure to update your configuration if you want to keep <literal>proglodyte-wasm</literal>
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     When the <literal>nixpkgs.pkgs</literal> option is set, NixOS will no
++     longer ignore the <literal>nixpkgs.overlays</literal> option. The old
++     behavior can be recovered by setting <literal>nixpkgs.overlays =
++     lib.mkForce [];</literal>.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
