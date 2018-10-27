@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql57: 5.7.23 -> 5.7.24
-Date: Sat, 27 Oct 2018 12:55:56 +0000
-Message-ID: <49221.c433617985@nixpkgs.nixlore.dev>
-In-Reply-To: <49221@nixpkgs.nixlore.dev>
-References: <49221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.litecoin: 0.16.2 -> 0.16.3
+Date: Sat, 27 Oct 2018 12:56:55 +0000
+Message-ID: <49247.c433618052@nixpkgs.nixlore.dev>
+In-Reply-To: <49247@nixpkgs.nixlore.dev>
+References: <49247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49221#issuecomment-433617985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49247#issuecomment-433618052
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49221&attempt_id=4cc99048-aa48-4e04-95df-dc46547560a5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49247&attempt_id=202300f1-1b5f-439e-b10a-942952f7ffc1)
 
-Attempted: mysql57
+Attempted: altcoins.litecoin
 
 Partial log (click to expand)
 ```
-                 from /build/mysql-5.7.24/sql/item_geofunc_buffer.cc:24:
-/nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/bits/unique_ptr.h:51:28: note: declared here
-   template<typename> class auto_ptr;
-                            ^~~~~~~~
-[ 73%] Building CXX object sql/CMakeFiles/sql.dir/item_geofunc_internal.cc.o
-[ 73%] Building CXX object sql/CMakeFiles/sql.dir/item_geofunc_relchecks.cc.o
-[ 73%] Building CXX object sql/CMakeFiles/sql.dir/item_geofunc_relchecks_bgwrap.cc.o
-[ 73%] Building CXX object sql/CMakeFiles/sql.dir/item_geofunc_setops.cc.o
-building of '/nix/store/vb1bnbj2zyk13y1yvhgy1m0mbap9bw5n-mysql-5.7.24.drv' timed out after 3600 seconds
-error: build of '/nix/store/vb1bnbj2zyk13y1yvhgy1m0mbap9bw5n-mysql-5.7.24.drv' failed
+shrinking /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/bin/litecoin-qt
+shrinking /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/bin/litecoin-cli
+shrinking /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/bin/litecoin-tx
+shrinking /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/lib/libbitcoinconsensus.so.0.0.0
+gzipping man pages under /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/lib  /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3/bin
+patching script interpreter paths in /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3
+checking for references to /build in /nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3...
+/nix/store/c5h83y8xds4a3d27qc7fcg1cgscwm30j-litecoin-0.16.3
 ```
