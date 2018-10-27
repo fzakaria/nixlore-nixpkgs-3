@@ -1,15 +1,15 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] RFC: hostapd: extend module to allow multiple APs.
-Date: Sat, 27 Oct 2018 20:03:18 +0000
-Message-ID: <49171.c433651062@nixpkgs.nixlore.dev>
-In-Reply-To: <49171@nixpkgs.nixlore.dev>
-References: <49171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: fix darwin build
+Date: Sat, 27 Oct 2018 20:15:23 +0000
+Message-ID: <49295.merged.1540671323@nixpkgs.nixlore.dev>
+In-Reply-To: <49295@nixpkgs.nixlore.dev>
+References: <49295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49171#issuecomment-433651062
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49295
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A thought: given that we are faced with a breaking change anyway, would it be worthwhile to add a `bridge` field to the submodule, and then have hostapd service unit `bindsTo` and `after` the bridge's device unit? I don't know if there is currently an actual dependency on that, but I think there should be.
+Merged into master as 59cd6234d48d66041d1a0a12266810f2692d0071.
