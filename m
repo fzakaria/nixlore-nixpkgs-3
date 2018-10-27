@@ -1,15 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] znc: add configure options
-Date: Sat, 27 Oct 2018 15:49:41 +0000
-Message-ID: <48683.c433631843@nixpkgs.nixlore.dev>
-In-Reply-To: <48683@nixpkgs.nixlore.dev>
-References: <48683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: init at 1.5.8
+Date: Sat, 27 Oct 2018 15:52:50 +0000
+Message-ID: <48765.rc228717431@nixpkgs.nixlore.dev>
+In-Reply-To: <48765.patch.094105efa10d@nixpkgs.nixlore.dev>
+References: <48765@nixpkgs.nixlore.dev> <48765.patch.094105efa10d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48683#issuecomment-433631843
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765#discussion_r228717431
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, fixed config.
+> diff --git a/pkgs/os-specific/linux/cpuset/default.nix b/pkgs/os-specific/linux/cpuset/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  version = "1.5.8";
+> +
+> +  propagatedBuildInputs = [ ];
+> +
+> +  makeFlags = [ "prefix=$(out)" ];
+> +
+> +  src = fetchgit {
+> +    url = "${meta.homepage}.git";
+
+Since this is a github project, use `fetchFromGitHub` instead.
