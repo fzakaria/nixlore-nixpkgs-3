@@ -1,16 +1,18 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups pppd file contains invalid path to samsung printer driver after garbage collection
-Date: Sat, 27 Oct 2018 17:25:16 +0000
-Message-ID: <48701.c433639391@nixpkgs.nixlore.dev>
-In-Reply-To: <48701@nixpkgs.nixlore.dev>
-References: <48701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] znc: add configure options
+Date: Sat, 27 Oct 2018 18:39:53 +0000
+Message-ID: <48683.c433645121@nixpkgs.nixlore.dev>
+In-Reply-To: <48683@nixpkgs.nixlore.dev>
+References: <48683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48701#issuecomment-433639391
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48683#issuecomment-433645121
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti If you have an ML-2165W could you please test this PR and let me know if the printer works with splix?
-https://github.com/NixOS/nixpkgs/pull/49266
+So what's happening is: if built with zlib then `znc-buildmod` will pass `-lz` but zlib is not in the include path. It fails with zlib but could have been another lib.
+Conclusion is we need `zncModules` build inputs to match `znc`'s because that is znc-buildmod expectations.
+
+I'll retry a bot build once the checks are green.
