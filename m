@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
-Date: Fri, 26 Oct 2018 22:36:53 +0000
-Message-ID: <26520.c433561263@nixpkgs.nixlore.dev>
-In-Reply-To: <26520@nixpkgs.nixlore.dev>
-References: <26520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lifelines: init at unstable-2019-05-07
+Date: Sat, 27 Oct 2018 09:37:09 +0000
+Message-ID: <26537.c433606013@nixpkgs.nixlore.dev>
+In-Reply-To: <26537@nixpkgs.nixlore.dev>
+References: <26537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-433561263
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26537#issuecomment-433606013
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If people have a hard time knowing that they can just use `systemd.*` directly to customize these options, then we should make better documentation for it. We shouldn't add duplicate options for increased visibility, this only increases evaluation time for no reason.
+I'm hoping an upstream release will be soon and I can use that.
