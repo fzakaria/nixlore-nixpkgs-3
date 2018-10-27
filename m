@@ -1,56 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Running terraform in nix-shell is too slow
-Date: Sat, 27 Oct 2018 16:42:16 +0000
-Message-ID: <49285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gron: 0.5.2 -> 0.6.0
+Date: Sat, 27 Oct 2018 16:42:17 +0000
+Message-ID: <49282.c433635984@nixpkgs.nixlore.dev>
+In-Reply-To: <49282@nixpkgs.nixlore.dev>
+References: <49282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49285
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49282#issuecomment-433635984
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Running terraform --version via nix-shell takes 4 seconds on state-of-the-art hardware (SSD) (after it has been downloaded and has run before). Can that be optimized to run about as as fast as it would when terraform would be installed as a `environment.systemPackages` entry?
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49282&attempt_id=51eeebec-9af3-4838-bfb6-03ff0fa2bdcd)
 
-### Steps to reproduce
+Attempted: gron
+
+Partial log (click to expand)
 ```
-nix-shell --pure  ./terraformshell.nix -I nixpkgs=./nixpkgs
-warning: dumping very large path (> 256 MiB); this may run out of memory
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin
+shrinking /nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin/bin/gron
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin/bin
+patching script interpreter paths in /nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin
+checking for references to /build in /nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+/nix/store/m89i11yw5i9ss1csmg0idmqr6rayy8kb-gron-0.6.0-bin
 ```
-terraformshell.nix:
-```
-let
-  pkgs = import <nixpkgs> {};
-
-  inherit (pkgs) stdenv;
-
-in stdenv.mkDerivation rec {
-  name = "terraform-environment";
-  buildInputs = with pkgs; [
-    nix-prefetch-git
-    git
-    nixops
-    (terraform_0_11.withPlugins (plugins: [
-      plugins.packet
-      plugins.local
-      plugins.aws
-      plugins.dns
-      plugins.rabbitmq
-    ]))
- ];
-
- NIX_PATH = "nixpkgs=${pkgs.path}";
-}
-```
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.git.c06f530 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49285
