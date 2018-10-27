@@ -1,36 +1,31 @@
-From: "qolii" <qoli@protonmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute: 4.18 -> 4.19
-Date: Sat, 27 Oct 2018 00:06:00 +0000
-Message-ID: <49202.patch.a5bdd719f2fa@nixpkgs.nixlore.dev>
-In-Reply-To: <49202@nixpkgs.nixlore.dev>
-References: <49202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.bokeh: 0.13.0 -> 1.0.0
+Date: Sat, 27 Oct 2018 00:16:19 +0000
+Message-ID: <49184.c433574455@nixpkgs.nixlore.dev>
+In-Reply-To: <49184@nixpkgs.nixlore.dev>
+References: <49184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49202/commits/a5bdd719f2fa8fc9ef2afd3a4e24f509c1d31af8
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49184#issuecomment-433574455
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iproute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49184&attempt_id=86df176c-63e2-40b6-9b77-523a511f30af)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index 8f81ec4918ed..4fd2b2a9124b 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "iproute2-${version}";
--  version = "4.18.0";
-+  version = "4.19.0";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
--    sha256 = "0ida5njr9nacg6ym3rjvl3cc9czw0hn4akhzbqf8f4zmjl6cgrm9";
-+    sha256 = "114rlb3bvrf7q6yr03mn1rj6gl7mrg0psvm2dx0qb2kxyjhmrv6r";
-   };
- 
-   preConfigure = ''
+Attempted: python36Packages.bokeh
+
+Partial log (click to expand)
+```
+    return self.values[slicer]
+  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    result = getitem(key)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 616.80 seconds
+builder for '/nix/store/k37vq3id2j6pmwr9dc64gghdk5yidw7x-python3.6-pandas-0.23.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/zqbs4vlplxdxrlvfcygxr4brcb665cp6-python3.6-bkcharts-0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/qd5q35n3c3db4zinabxvjnhmzp0dsad5-python3.6-bokeh-1.0.0.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/qd5q35n3c3db4zinabxvjnhmzp0dsad5-python3.6-bokeh-1.0.0.drv' failed
+```
