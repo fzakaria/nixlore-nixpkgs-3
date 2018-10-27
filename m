@@ -1,35 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] sofia-sip: add meta data
-Date: Sat, 27 Oct 2018 14:00:20 +0000
-Message-ID: <49265.patch.f32543dbbca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] t1lib: add meta data
+Date: Sat, 27 Oct 2018 14:00:21 +0000
+Message-ID: <49265.patch.6ab64b3db8f4@nixpkgs.nixlore.dev>
 In-Reply-To: <49265@nixpkgs.nixlore.dev>
 References: <49265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/f32543dbbca15cb5d4493bf33894ec2471bdc6c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49265/commits/6ab64b3db8f41c7d90c30929289a414441fe386f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sofia-sip/default.nix | 7 +++++--
+ pkgs/development/libraries/t1lib/default.nix | 7 +++++--
  1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/sofia-sip/default.nix b/pkgs/development/libraries/sofia-sip/default.nix
-index 9fe88b771be7..ca2ff666b7a5 100644
---- a/pkgs/development/libraries/sofia-sip/default.nix
-+++ b/pkgs/development/libraries/sofia-sip/default.nix
-@@ -11,7 +11,10 @@ stdenv.mkDerivation rec {
-   buildInputs = [ glib openssl ];
-   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/development/libraries/t1lib/default.nix b/pkgs/development/libraries/t1lib/default.nix
+index 8a76e886b4f6..b8e7518cd332 100644
+--- a/pkgs/development/libraries/t1lib/default.nix
++++ b/pkgs/development/libraries/t1lib/default.nix
+@@ -30,7 +30,10 @@ stdenv.mkDerivation {
+ 
+   postInstall = stdenv.lib.optional (!stdenv.isDarwin) "chmod +x $out/lib/*.so.*"; # ??
  
 -  meta = {
--    platforms = stdenv.lib.platforms.linux;
+-    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
-+    description = "Open-source SIP User-Agent library, compliant with the IETF RFC3261 specification";
-+    homepage = http://sofia-sip.sourceforge.net/;
-+    platforms = platforms.linux;
-+    license = licenses.lgpl2;
++    description = "A type 1 font rasterizer library for UNIX/X11";
++    homepage = http://www.t1lib.org/;
++    license = with licenses; [ gpl2 lgpl2 ];
++    platforms = platforms.unix;
    };
  }
