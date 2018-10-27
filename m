@@ -1,32 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaUtils: 1.1.6 -> 1.1.7
-Date: Sat, 27 Oct 2018 10:54:12 +0000
-Message-ID: <49237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaUtils: 1.1.6 -> 1.1.7
+Date: Sat, 27 Oct 2018 10:54:13 +0000
+Message-ID: <49237.patch.6c4bbec585ef@nixpkgs.nixlore.dev>
+In-Reply-To: <49237@nixpkgs.nixlore.dev>
+References: <49237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49237/commits/6c4bbec585efde9a09c9ccc98c436d343158f0b7
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` - to many to build on my local setup
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/alsa-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49237
-base-commit: 1200477131d5b81cb43a39664024306491784e9c
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index 60e3b9750d71..c9cf12912670 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "alsa-utils-${version}";
+-  version = "1.1.6";
++  version = "1.1.7";
+ 
+   src = fetchurl {
+     url = "mirror://alsa/utils/${name}.tar.bz2";
+-    sha256 = "0vnkyymgwj9rfdb11nvab30dnfrylmakdfildxl0y8mj836awp0m";
++    sha256 = "02jlw6a22j2rr7inggfgk2hzx3w0fjhvhs0dn1afpzdp9aspzchx";
+   };
+ 
+   patchPhase = ''
