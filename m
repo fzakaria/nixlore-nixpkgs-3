@@ -1,27 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easysnap: init at 2018-10-28
-Date: Sun, 28 Oct 2018 20:21:51 +0000
-Message-ID: <49347.rc228763454@nixpkgs.nixlore.dev>
-In-Reply-To: <49347.patch.df51c5ef808d@nixpkgs.nixlore.dev>
-References: <49347@nixpkgs.nixlore.dev> <49347.patch.df51c5ef808d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thonny: 3.0.1 -> 3.0.5
+Date: Sun, 28 Oct 2018 20:28:19 +0000
+Message-ID: <49303.merged.1540758499@nixpkgs.nixlore.dev>
+In-Reply-To: <49303@nixpkgs.nixlore.dev>
+References: <49303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49347#discussion_r228763454
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49303
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage    = https://github.com/sjau/easysnap;
-> +    description = "Customizable ZFS Snapshotting tool with zfs send/recv pulling";
-> +    license     = licenses.gpl3;
-> +    maintainers = with maintainers; [ "sjau" ];
-> +  };
-> +
-
-Please remove this empty line.
+Merged into master as 3354820e4025f2483d528178c84245bfba873fb3.
