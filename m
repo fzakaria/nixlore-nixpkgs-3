@@ -1,46 +1,34 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ranger: NameError: name 're' is not defined
-Date: Sun, 28 Oct 2018 21:57:19 +0000
-Message-ID: <49372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] defaultCrateOverrides: add serde_derive
+Date: Sun, 28 Oct 2018 21:58:04 +0000
+Message-ID: <49373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49372
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49373
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`ranger` crashes on start:
-```
-❯ ranger /mnt/stick/
-ranger version: ranger-master 1.9.1
-Python version: 3.6.6 (default, Jun 27 2018, 05:47:41) [GCC 7.3.0]
-Locale: en_US.UTF-8
-Traceback (most recent call last):
-  File "/nix/store/v4z90cjcbnyj584432d5fdr69n6dz5sg-ranger-1.9.1/lib/python3.6/site-packages/ranger/core/main.py", line 120, in main
-    load_settings(fm, args.clean)
-  File "/nix/store/v4z90cjcbnyj584432d5fdr69n6dz5sg-ranger-1.9.1/lib/python3.6/site-packages/ranger/core/main.py", line 350, in load_settings
-    import commands as commands_custom
-  File "/home/asymmetric/.config/ranger/commands.py", line 348, in <module>
-    class setlocal(set_):
-  File "/home/asymmetric/.config/ranger/commands.py", line 353, in setlocal
-    PATH_RE = re.compile(r'^\s*path="?(.*?)"?\s*$')
-NameError: name 're' is not defined
-ranger crashed. Please report this traceback at:
-https://github.com/ranger/ranger/issues
-```
-### Steps to reproduce
-```
-$ nix-shell -p ranger
-$ ranger
-```
-## Technical details
-```
-❯ nixos-version
-18.09.892.c06f5302f63 (Jellyfish)
-```
+hopefully fix macOS
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49372
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49373
+base-commit: 74854265b18092742b14dbab15a9c7daf87eef10
