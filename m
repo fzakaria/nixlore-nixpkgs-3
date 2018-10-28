@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.10.0
-Date: Sun, 28 Oct 2018 11:40:44 +0000
-Message-ID: <49331.c433697434@nixpkgs.nixlore.dev>
-In-Reply-To: <49331@nixpkgs.nixlore.dev>
-References: <49331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binutils: 2.30 -> 2.31.1
+Date: Sun, 28 Oct 2018 11:41:20 +0000
+Message-ID: <49324.c433697466@nixpkgs.nixlore.dev>
+In-Reply-To: <49324@nixpkgs.nixlore.dev>
+References: <49324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49331#issuecomment-433697434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49324#issuecomment-433697466
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49331&attempt_id=ab54d83c-db1f-44d1-bae9-4fcf012cde16)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49324&attempt_id=462020f1-347b-4ee1-9d0b-00e8f6568f2d)
 
-Attempted: pijul
+Attempted: binutils
 
 Partial log (click to expand)
 ```
-Running rustc --crate-name env_logger src/lib.rs --crate-type lib -C opt-level=3 -C codegen-units=1 -C metadata=72a90d6809 -C extra-filename=-72a90d6809 --cfg feature="regex" --cfg feature="default" --cfg feature="default" --out-dir target/lib --emit=dep-info,link -L dependency=target/deps --extern log=/nix/store/2847msvd83xpzy3c1zf1d77hdcbj7n88-rust_log-0.3.8/lib/liblog-a9505141d2.rlib --extern regex=/nix/store/j9lagay1i3zr90v35l3xlwwv0q59bfqk-rust_regex-0.2.2/lib/libregex-db298b5f49.rlib --extern regex=/nix/store/j9lagay1i3zr90v35l3xlwwv0q59bfqk-rust_regex-0.2.2/lib/libregex-db298b5f49.rlib --cap-lints allow --color always
-installing
-ls: cannot access 'target/bin': No such file or directory
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/i8sbwscl6bgqx14brk3ncc17dwlmp9qq-rust_env_logger-0.4.3
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i8sbwscl6bgqx14brk3ncc17dwlmp9qq-rust_env_logger-0.4.3/lib
-patching script interpreter paths in /nix/store/i8sbwscl6bgqx14brk3ncc17dwlmp9qq-rust_env_logger-0.4.3
-checking for references to /build in /nix/store/i8sbwscl6bgqx14brk3ncc17dwlmp9qq-rust_env_logger-0.4.3...
-/nix/store/spvpga9giv4nd2nm78rpp77dh2plriyl-pijul-0.10.0
+cannot build derivation '/nix/store/xj65ddn4wvyafiqdgmn7iflhh96g1hap-attr-2.4.47.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v22ps5mpdirm2ny69m0spb5qa881y4vh-bash-4.4-p23.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/v2rd4xp1a34sdrvq1hjqsqsxr7fbqzig-binutils-2.31.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/zmgbiqqisqpqii6z9y57i06hxi8z4jm2-pcre-8.42.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/m0hs71w1n14a8ipl06r596zc556fj5si-xz-5.2.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/l4amaxb657zfi4vxw4pbb9bcjqrzgrzy-acl-2.2.52.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/zwcir26iw8jfk58q288g4a18p8q8jg43-gnugrep-3.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/ip4jqn09vpyxyc1khd4qgfiysj8hrypy-coreutils-8.30.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/awbs9v7cgs2s5csiww4w804ghn1y47n4-binutils-wrapper-2.31.1.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/awbs9v7cgs2s5csiww4w804ghn1y47n4-binutils-wrapper-2.31.1.drv' failed
 ```
