@@ -1,25 +1,18 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce hardware/bladeRF module
-Date: Sun, 28 Oct 2018 19:07:21 +0000
-Message-ID: <47297.rc228760722@nixpkgs.nixlore.dev>
-In-Reply-To: <47297.rc228759647@nixpkgs.nixlore.dev>
-References: <47297@nixpkgs.nixlore.dev> <47297.rc228759647@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 47 (release-18.09)
+Date: Sun, 28 Oct 2018 19:15:59 +0000
+Message-ID: <47122.c433733208@nixpkgs.nixlore.dev>
+In-Reply-To: <47122@nixpkgs.nixlore.dev>
+References: <47122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47297#discussion_r228760722
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47122#issuecomment-433733208
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libbladeRF/default.nix b/pkgs/development/libraries/libbladeRF/default.nix
-> @@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
->    # Fixup shebang
->    prePatch = "patchShebangs host/utilities/bladeRF-cli/src/cmd/doc/generate.bash";
->  
-> +  # Fixes macos and freebsd compilation issue.
-> +  # This is fixed upstream but hasn't been released yet.
-> +  # https://github.com/Nuand/bladeRF/commit/0cb4ea888543b2dc75b876f7024e180854fbe9c3
-> +  patches = ./fix-OSX-and-FreeBSD-compilation-issue.patch;
+For jquery-ui there is an new release `1.12.1` which includes the [patch](https://github.com/jquery/jquery-ui/pull/1622) : 
+https://github.com/jquery/jquery-ui/compare/1-11-stable...1.12
 
-Makes sense. Fixed.
+How important is `nixos/lib/testing`?
