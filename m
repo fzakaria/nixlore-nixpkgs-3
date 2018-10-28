@@ -1,21 +1,31 @@
-From: "ookhoi" <ookhoi@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tmux: fix tmux sha256 hash
-Date: Sun, 28 Oct 2018 10:31:00 +0000
-Message-ID: <49327.c433692979@nixpkgs.nixlore.dev>
-In-Reply-To: <49327@nixpkgs.nixlore.dev>
-References: <49327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: 0.8.6 -> 0.9.0
+Date: Sun, 28 Oct 2018 10:31:32 +0000
+Message-ID: <49306.c433693013@nixpkgs.nixlore.dev>
+In-Reply-To: <49306@nixpkgs.nixlore.dev>
+References: <49306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327#issuecomment-433692979
-X-GitHub-Login: ookhoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49306#issuecomment-433693013
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ookhoi can you adjust the commit message to fit the format described in CONTRIBUTING.MD ?
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49306&attempt_id=f1e450ad-63cc-4eff-9f96-c2b298e6c9b8)
 
-Of course, is it correct now?
+Attempted: uriparser
 
-> I am a bit inclined to say we should switch to the got revision instead of tags..
-
-I'm affraid I do not understand but I suspect it will make the tmux fetch more robust. What should I change for that?
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/uriparser-0.9.0/doc'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0
+shrinking /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0/bin/uriparse
+shrinking /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0/lib/liburiparser.so.1.0.23
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0/lib  /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0/bin
+patching script interpreter paths in /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0
+checking for references to /build in /nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0...
+/nix/store/ssqysl0zz9ymccd3jj5ny2i4rimid994-uriparser-0.9.0
+```
