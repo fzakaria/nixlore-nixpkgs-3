@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
-Date: Sun, 28 Oct 2018 14:10:28 +0000
-Message-ID: <48274.rc228750138@nixpkgs.nixlore.dev>
-In-Reply-To: <48274.rc228742267@nixpkgs.nixlore.dev>
-References: <48274@nixpkgs.nixlore.dev> <48274.rc228742267@nixpkgs.nixlore.dev>
+Date: Sun, 28 Oct 2018 14:11:18 +0000
+Message-ID: <48274.rc228750173@nixpkgs.nixlore.dev>
+In-Reply-To: <48274.rc228742248@nixpkgs.nixlore.dev>
+References: <48274@nixpkgs.nixlore.dev> <48274.rc228742248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#discussion_r228750138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#discussion_r228750173
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      mkdir -p $out
 > -    cargo vendor $out | cargo-vendor-normalise > config
 > +    ${if flagNoMergeSources
-> +      then ''
-> +        cargo vendor --no-merge-sources $out > config
 
-We talked to the author of cargo-vendor and there is no guarantee that the output will stay the same after updating `cargo-vendor`. By having the script we can make sure it will or we can create workarounds.
+Would re-running cause `cargo-vendor` to download all dependencies twice? Otherwise this might be not a bad idea.
