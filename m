@@ -1,28 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mono46: add CVE-2018-1002208
-Date: Sun, 28 Oct 2018 21:36:15 +0000
-Message-ID: <49369.patch.99edb7accb4d@nixpkgs.nixlore.dev>
-In-Reply-To: <49369@nixpkgs.nixlore.dev>
-References: <49369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] standardnotes: init at 2.3.12
+Date: Sun, 28 Oct 2018 21:36:26 +0000
+Message-ID: <49370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49369/commits/99edb7accb4d8a7bf14c560f601136162be0a41a
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/mono/4.6.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Add [standardnotes](https://standardnotes.org/) to nixpkgs.
+Please note this is my first time doing a derivation, any review is welcome.
 
-diff --git a/pkgs/development/compilers/mono/4.6.nix b/pkgs/development/compilers/mono/4.6.nix
-index 2bba660b69cd..5ccdadc28787 100644
---- a/pkgs/development/compilers/mono/4.6.nix
-+++ b/pkgs/development/compilers/mono/4.6.nix
-@@ -5,4 +5,5 @@ callPackage ./generic.nix (rec {
-   version = "4.6.2.16";
-   sha256 = "190f7kcrm1y5x61s1xwdmjnwc3czsg50s3mml4xmix7byh3x2rc9";
-   enableParallelBuilding = false; # #32386, https://hydra.nixos.org/build/65617511
-+  meta.knownVulnerabilities = [ "CVE-2018-1002208" ];
- })
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49370
+base-commit: 92ad58a1bfa508ce4158033ad1a7ce63d4e641b3
