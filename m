@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.47.1 -> 0.49.2
-Date: Sun, 28 Oct 2018 19:01:46 +0000
-Message-ID: <49178.c433732056@nixpkgs.nixlore.dev>
-In-Reply-To: <49178@nixpkgs.nixlore.dev>
-References: <49178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filesystems: escape spaces in fstab with \040
+Date: Sun, 28 Oct 2018 19:05:45 +0000
+Message-ID: <49354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49178#issuecomment-433732056
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49178&attempt_id=4fba420d-6ba3-43ef-8baf-3df62e256ea3)
+###### Motivation for this change
+Fix for https://github.com/NixOS/nixpkgs/issues/29273
 
-Attempted: hugo
+###### Things done
 
-Partial log (click to expand)
-```
-Receiving objects: 100% (534/534), 5.68 MiB | 8.04 MiB/s, done.
-Resolving deltas: 100% (41/41), done.
-From https://go.googlesource.com/text
- * tag               v0.3.0     -> FETCH_HEAD
-Switched to a new branch 'fetchgit'
-removing `.git'...
-100 18.8M    0 18.8M    0     0  16.3M      0 --:--:--  0:00:01 --:--:-- 13.0M
-unpacking source archive /build/v0.49.2.tar.gz
-cannot build derivation '/nix/store/rr0blpsq8sg1l7hcvyrlxnpcagqk6gfd-hugo-0.49.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/rr0blpsq8sg1l7hcvyrlxnpcagqk6gfd-hugo-0.49.2.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49354
+base-commit: 34e1fa4a509fde351d4c9102ca766d92cfaebb51
