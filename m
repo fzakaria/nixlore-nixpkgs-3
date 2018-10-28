@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Update android sdk, add license config option and selectable build tools
-Date: Sun, 28 Oct 2018 21:13:55 +0000
-Message-ID: <48848.r169109880@nixpkgs.nixlore.dev>
-In-Reply-To: <48848@nixpkgs.nixlore.dev>
-References: <48848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: add custom options
+Date: Sun, 28 Oct 2018 22:34:38 +0000
+Message-ID: <48875.c433748228@nixpkgs.nixlore.dev>
+In-Reply-To: <48875@nixpkgs.nixlore.dev>
+References: <48875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48848#pullrequestreview-169109880
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48875#issuecomment-433748228
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+@GrahamcOfBorg test nginx
