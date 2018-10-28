@@ -1,33 +1,45 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filesystems: escape spaces in fstab with \040
-Date: Sun, 28 Oct 2018 19:05:45 +0000
-Message-ID: <49354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filesystems: escape spaces in fstab with \040
+Date: Sun, 28 Oct 2018 19:05:46 +0000
+Message-ID: <49354.patch.36d695f696e7@nixpkgs.nixlore.dev>
+In-Reply-To: <49354@nixpkgs.nixlore.dev>
+References: <49354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354/commits/36d695f696e73ff1be79b48e01df663eaac22e3b
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix for https://github.com/NixOS/nixpkgs/issues/29273
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/tasks/filesystems.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49354
-base-commit: 34e1fa4a509fde351d4c9102ca766d92cfaebb51
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index b3690fad1a6a..9e4057b50897 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -230,6 +230,8 @@ in
+       let
+         fsToSkipCheck = [ "none" "bindfs" "btrfs" "zfs" "tmpfs" "nfs" "vboxsf" "glusterfs" ];
+         skipCheck = fs: fs.noCheck || fs.device == "none" || builtins.elem fs.fsType fsToSkipCheck;
++        # https://wiki.archlinux.org/index.php/fstab#Filepath_spaces
++        escape = string: builtins.replaceStrings [ " " ] [ "\\040" ] string;
+       in ''
+         # This is a generated file.  Do not edit!
+         #
+@@ -238,10 +240,10 @@ in
+ 
+         # Filesystems.
+         ${concatMapStrings (fs:
+-            (if fs.device != null then fs.device
+-             else if fs.label != null then "/dev/disk/by-label/${fs.label}"
++            (if fs.device != null then escape fs.device
++             else if fs.label != null then "/dev/disk/by-label/${escape fs.label}"
+              else throw "No device specified for mount point ‘${fs.mountPoint}’.")
+-            + " " + fs.mountPoint
++            + " " + escape fs.mountPoint
+             + " " + fs.fsType
+             + " " + builtins.concatStringsSep "," fs.options
+             + " 0"
