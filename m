@@ -1,34 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] reason: 3.3.3 -> 3.3.7
-Date: Sun, 28 Oct 2018 09:47:44 +0000
-Message-ID: <49325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] reason: 3.3.3 -> 3.3.7
+Date: Sun, 28 Oct 2018 09:47:45 +0000
+Message-ID: <49325.patch.6798fec6ff68@nixpkgs.nixlore.dev>
+In-Reply-To: <49325@nixpkgs.nixlore.dev>
+References: <49325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49325/commits/6798fec6ff68dea3d1b3d48e80cef359c406d474
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update. Compatibility with recent `menhir`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/reason/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49325
-base-commit: 15759508fa29ccb0fba33e0ee9e2c740f48b2849
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index 81c935fc421f..8952e8a5c357 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ocaml${ocaml.version}-reason-${version}";
+-  version = "3.3.3";
++  version = "3.3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "reason";
+-    rev = "fefe5e4db3a54a7946c2220ee037dd2f407011c9";
+-    sha256 = "1x0dbacgq9pa36zgzwrc0gm14wbb6v27y9bf7wcwk55a1ck0am18";
++    rev = "4d20e5b535c29c5ef1283e65958b32996e449e5a";
++    sha256 = "0f3pb61wg58g8f3wcnp1h4gpmnwmp7bq0cnqdfwldmh9cs0dqyfk";
+   };
+ 
+   propagatedBuildInputs = [ menhir merlin_extend ppx_tools_versioned ];
