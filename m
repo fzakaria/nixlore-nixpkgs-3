@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "netixx" <netixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] overlay: doc update for self/super -> final/previous
-Date: Sat, 27 Oct 2018 09:23:13 +0000
-Message-ID: <30958.closed.1540632193@nixpkgs.nixlore.dev>
-In-Reply-To: <30958@nixpkgs.nixlore.dev>
-References: <30958@nixpkgs.nixlore.dev>
+Subject: Re: [NixOS] systemd-networkd-wait-online.service fails with bridge interfaces configured
+Date: Sun, 28 Oct 2018 20:32:05 +0000
+Message-ID: <30904.c433738846@nixpkgs.nixlore.dev>
+In-Reply-To: <30904@nixpkgs.nixlore.dev>
+References: <30904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/30958
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30904#issuecomment-433738846
+X-GitHub-Login: netixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing as support for IPv4 only networks is not a upstream priority at the moment.
