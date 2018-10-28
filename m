@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio 1.1.456 -> 1.1.463
-Date: Sun, 28 Oct 2018 00:22:53 +0000
-Message-ID: <49313.c433666017@nixpkgs.nixlore.dev>
-In-Reply-To: <49313@nixpkgs.nixlore.dev>
-References: <49313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: 1.5.0 -> 1.6.4
+Date: Sun, 28 Oct 2018 00:28:40 +0000
+Message-ID: <49307.c433666283@nixpkgs.nixlore.dev>
+In-Reply-To: <49307@nixpkgs.nixlore.dev>
+References: <49307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49313#issuecomment-433666017
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49307#issuecomment-433666283
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49313&attempt_id=b3cd58ce-2c8a-4b0f-b544-e5e3560dc8cd)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: rstudio
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build ahoviewer
