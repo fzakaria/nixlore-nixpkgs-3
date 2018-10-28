@@ -1,30 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Sun, 28 Oct 2018 21:44:55 +0000
-Message-ID: <49228.rc228766817@nixpkgs.nixlore.dev>
-In-Reply-To: <49228.patch.0483ce0eeeb7@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev> <49228.patch.0483ce0eeeb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cctools: bump to latest commit
+Date: Sun, 28 Oct 2018 21:45:22 +0000
+Message-ID: <49371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#discussion_r228766817
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49371
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -0,0 +1,226 @@
-> [...]
-> +            url = mkOption {
-> +              type = types.str;
-> +              description = "The URL at which to fetch the feed.";
-> +            };
-> +
-> +            to = mkOption {
-> +              type = with types; nullOr str;
-> +              default = null;
+Lots of our patches are no longer needed. This simplifies things a
+bunch. In addition, it now includes man pages.
 
-Along with the `config` change, you can then make these changes here:
-- Change the type to `str`
-- Remove the default value here
-- Set the default by doing `to = mkDefault cfg.to;` in the `config` section of the submodule.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49371
+base-commit: 6bad623c2ef8048d9cce2255cab4484d9c99d301
