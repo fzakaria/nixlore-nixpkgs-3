@@ -1,17 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools: bump to latest commit
-Date: Sun, 28 Oct 2018 22:47:43 +0000
-Message-ID: <49371.c433749614@nixpkgs.nixlore.dev>
-In-Reply-To: <49371@nixpkgs.nixlore.dev>
-References: <49371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono40: remove
+Date: Sun, 28 Oct 2018 22:47:47 +0000
+Message-ID: <49364.r169113755@nixpkgs.nixlore.dev>
+In-Reply-To: <49364@nixpkgs.nixlore.dev>
+References: <49364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49371#issuecomment-433749614
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49364#pullrequestreview-169113755
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, we'll need apple to release the new tools for that.
+Approved.
 
-https://github.com/tpoechtrager/cctools-port/issues/60
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
