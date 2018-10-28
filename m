@@ -1,27 +1,15 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easysnap: init at 2018-10-28
-Date: Sun, 28 Oct 2018 20:31:14 +0000
-Message-ID: <49347.rc228763872@nixpkgs.nixlore.dev>
-In-Reply-To: <49347.rc228763399@nixpkgs.nixlore.dev>
-References: <49347@nixpkgs.nixlore.dev> <49347.rc228763399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixdoc: init at 1.0.1
+Date: Sun, 28 Oct 2018 20:32:04 +0000
+Message-ID: <49353.c433738844@nixpkgs.nixlore.dev>
+In-Reply-To: <49353@nixpkgs.nixlore.dev>
+References: <49353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49347#discussion_r228763872
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49353#issuecomment-433738844
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp -n easysnap* $out/bin/
-> +
-> +    for i in $out/bin/*; do
-> +      substituteInPlace $i \
-
-It's bash and not zsh. And replaying every occurence is fine.
+@tazjin I was confused by the UI. It looked like your other pull request contained my commit already, but It was just a reference.
