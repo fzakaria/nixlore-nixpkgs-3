@@ -1,15 +1,27 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'staging' into binutils-2_31_1
-Date: Sun, 28 Oct 2018 09:07:52 +0000
-Message-ID: <49324.patch.1dbd1af6acd6@nixpkgs.nixlore.dev>
-In-Reply-To: <49324@nixpkgs.nixlore.dev>
-References: <49324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafix: init at 0.9.0
+Date: Sun, 28 Oct 2018 09:11:52 +0000
+Message-ID: <49056.rc228740492@nixpkgs.nixlore.dev>
+In-Reply-To: <49056.rc228740364@nixpkgs.nixlore.dev>
+References: <49056@nixpkgs.nixlore.dev> <49056.rc228740364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49324/commits/1dbd1af6acd6c9242e0eb1ddec3220d99e1b29f8
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49056#discussion_r228740492
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1dbd1af6acd6c9242e0eb1ddec3220d99e1b29f8 is a merge and has no patch of its own.]
+> diff --git a/pkgs/development/tools/scalafix/default.nix b/pkgs/development/tools/scalafix/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  checkPhase = ''
+> +    $out/bin/${baseName} --version | grep -q "${version}"
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Refactoring and linting tool for Scala";
+> +    homepage = https://scalacenter.github.io/scalafix/;
+> +    license = licenses.asl20;
+
+Yes you're completely right.
