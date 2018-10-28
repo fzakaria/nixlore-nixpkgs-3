@@ -1,27 +1,24 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Sun, 28 Oct 2018 16:55:56 +0000
-Message-ID: <48378.rc228756206@nixpkgs.nixlore.dev>
-In-Reply-To: <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev> <48378.patch.40c866e763e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: warn on rev archives, resolves #32999
+Date: Sun, 28 Oct 2018 17:13:13 +0000
+Message-ID: <48325.r169100873@nixpkgs.nixlore.dev>
+In-Reply-To: <48325@nixpkgs.nixlore.dev>
+References: <48325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#discussion_r228756206
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48325#pullrequestreview-169100873
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/switch-to-configuration.py b/nixos/modules/system/activation/switch-to-configuration.py
-> @@ -0,0 +1,612 @@
-> [...]
-> +    new = []
-> +    active_new = get_active_units()
-> +    for unit, state in active_new.items():
-> +        if state.state == 'failed':
-> +            failed.append(unit)
-> +        elif state.state == 'auto-restart':
-> +            # A unit in auto-restart state is a failure *if* it previously failed to start
-> +            lines = subprocess.check_output(['systemd@/bin/systemctl', 'show', unit])
+Approved.
 
-Should this be `@systemd@` instead of `systemd@`?
+Both `fetchzip` and `fetchFromGitThing` should continue to be usable in similar situations IMHO. That's not really an issue and it gives regular contributors some space for personal preferences.
+
+The real issue is not letting someone use `fetchurl` and I think the warning message here is clear enough and to the point.
+Basically saying "_fetchurl **no** -> fetchFromGitHub/Lab **yes**_"  leaves no room for confusion.
+
+The `fetchzip` alternative can still be mentioned later in a PR review process if relevant.
+
+Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
