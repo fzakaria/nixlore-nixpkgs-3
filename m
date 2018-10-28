@@ -1,16 +1,23 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: init at unstable-2018-10-27
-Date: Sun, 28 Oct 2018 04:37:12 +0000
-Message-ID: <48496.c433675854@nixpkgs.nixlore.dev>
-In-Reply-To: <48496@nixpkgs.nixlore.dev>
-References: <48496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildRustPackage: introduce --no-merge-sources
+Date: Sun, 28 Oct 2018 10:07:55 +0000
+Message-ID: <48274.rc228742248@nixpkgs.nixlore.dev>
+In-Reply-To: <48274.patch.170b18f38109@nixpkgs.nixlore.dev>
+References: <48274@nixpkgs.nixlore.dev> <48274.patch.170b18f38109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48496#issuecomment-433675854
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48274#discussion_r228742248
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iovisor/bpftrace#183 is merged so I have updated the source git revisions and retested.
-We can merge this now, thanks @volth.
+> diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+> @@ -42,7 +43,12 @@ stdenv.mkDerivation {
+>      ${cargoUpdateHook}
+>  
+>      mkdir -p $out
+> -    cargo vendor $out | cargo-vendor-normalise > config
+> +    ${if flagNoMergeSources
+
+Ideally this would not be a flag at all. Because it sounds to me like something we want to have by default.
