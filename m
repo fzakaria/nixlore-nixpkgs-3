@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into mono-cleanup
-Date: Sun, 28 Oct 2018 21:11:20 +0000
-Message-ID: <49364.patch.8dba09c1811a@nixpkgs.nixlore.dev>
-In-Reply-To: <49364@nixpkgs.nixlore.dev>
-References: <49364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installation-device: set GC initial heap size to 1MB
+Date: Sun, 28 Oct 2018 21:11:49 +0000
+Message-ID: <49326.r169109785@nixpkgs.nixlore.dev>
+In-Reply-To: <49326@nixpkgs.nixlore.dev>
+References: <49326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49364/commits/8dba09c1811a61d85c46f3e6063aa1484ffd89e6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49326#pullrequestreview-169109785
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8dba09c1811a61d85c46f3e6063aa1484ffd89e6 is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
