@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mono46: mark as insecure (CVE-2018-1002208)
-Date: Sun, 28 Oct 2018 21:56:34 +0000
-Message-ID: <49369.c433745179@nixpkgs.nixlore.dev>
-In-Reply-To: <49369@nixpkgs.nixlore.dev>
-References: <49369@nixpkgs.nixlore.dev>
+Subject: ranger: NameError: name 're' is not defined
+Date: Sun, 28 Oct 2018 21:57:19 +0000
+Message-ID: <49372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49369#issuecomment-433745179
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49372
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49369&attempt_id=3b1c163a-939b-42e0-870a-e47564d53f65)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: mono46
-
-Partial log (click to expand)
+`ranger` crashes on start:
 ```
-~/.config/nixpkgs/config.nix, like so:
-
-     {
-       permittedInsecurePackages = [
-         "mono-4.6.2.16"
-       ];
-     }
-
-
-
+❯ ranger /mnt/stick/
+ranger version: ranger-master 1.9.1
+Python version: 3.6.6 (default, Jun 27 2018, 05:47:41) [GCC 7.3.0]
+Locale: en_US.UTF-8
+Traceback (most recent call last):
+  File "/nix/store/v4z90cjcbnyj584432d5fdr69n6dz5sg-ranger-1.9.1/lib/python3.6/site-packages/ranger/core/main.py", line 120, in main
+    load_settings(fm, args.clean)
+  File "/nix/store/v4z90cjcbnyj584432d5fdr69n6dz5sg-ranger-1.9.1/lib/python3.6/site-packages/ranger/core/main.py", line 350, in load_settings
+    import commands as commands_custom
+  File "/home/asymmetric/.config/ranger/commands.py", line 348, in <module>
+    class setlocal(set_):
+  File "/home/asymmetric/.config/ranger/commands.py", line 353, in setlocal
+    PATH_RE = re.compile(r'^\s*path="?(.*?)"?\s*$')
+NameError: name 're' is not defined
+ranger crashed. Please report this traceback at:
+https://github.com/ranger/ranger/issues
 ```
+### Steps to reproduce
+```
+$ nix-shell -p ranger
+$ ranger
+```
+## Technical details
+```
+❯ nixos-version
+18.09.892.c06f5302f63 (Jellyfish)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49372
