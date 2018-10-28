@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Sun, 28 Oct 2018 13:51:57 +0000
-Message-ID: <49228.c433707076@nixpkgs.nixlore.dev>
-In-Reply-To: <49228@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "autobahn: 18.8.2 -> 18.9.2, txaio: 18.7.1 -> 18.8.1"
+Date: Sun, 28 Oct 2018 13:51:59 +0000
+Message-ID: <49345.merged.1540734719@nixpkgs.nixlore.dev>
+In-Reply-To: <49345@nixpkgs.nixlore.dev>
+References: <49345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#issuecomment-433707076
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49345
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49228&attempt_id=3febbb0c-62bc-493c-aa42-df8d590dc2b3)
-
-Attempted: tests.rss2email
-
-Partial log (click to expand)
-```
-server: exit status 1
-syncing
-server: running command: sync
-server: exit status 0
-test script finished in 185.39s
-cleaning up
-killing server (pid 600)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/d8izh96fa61d5qysdx2bqqh0zkg5fgg5-vm-test-run-opensmtpd
-```
+Merged into master as 503bcae31bc5208967cae31b22fa2eb8d50db5a5.
