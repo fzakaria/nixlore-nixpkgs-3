@@ -1,44 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdadm: 4.0 -> 4.1
-Date: Sun, 28 Oct 2018 10:53:27 +0000
-Message-ID: <49332.patch.e9309a83c176@nixpkgs.nixlore.dev>
-In-Reply-To: <49332@nixpkgs.nixlore.dev>
-References: <49332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remmina: clean up
+Date: Sun, 28 Oct 2018 10:53:57 +0000
+Message-ID: <49254.c433694504@nixpkgs.nixlore.dev>
+In-Reply-To: <49254@nixpkgs.nixlore.dev>
+References: <49254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49332/commits/e9309a83c17678c94b1e47991bb19365b6d45a21
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49254#issuecomment-433694504
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mdadm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49254&attempt_id=c961bacf-04d6-4fad-b595-ab6dab64912a)
 
-diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
-index 52a5f16bc52c..c6c5f8436902 100644
---- a/pkgs/os-specific/linux/mdadm/default.nix
-+++ b/pkgs/os-specific/linux/mdadm/default.nix
-@@ -14,11 +14,11 @@ let
-   '';
- in
- stdenv.mkDerivation rec {
--  name = "mdadm-4.0";
-+  name = "mdadm-4.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/raid/mdadm/${name}.tar.xz";
--    sha256 = "1ad3mma641946wn5lsllwf0lifw9lps34fv1nnkhyfpd9krffshx";
-+    sha256 = "0jjgjgqijpdp7ijh8slzzjjw690kydb1jjadf0x5ilq85628hxmb";
-   };
- 
-   # This is to avoid self-references, which causes the initrd to explode
-@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
-     description = "Programs for managing RAID arrays under Linux";
-     homepage = http://neil.brown.name/blog/mdadm;
-     license = licenses.gpl2;
-+    maintainers = with maintainers; [ ekleog ];
-     platforms = platforms.linux;
-   };
- }
+Attempted: remmina
+
+Partial log (click to expand)
+```
+[ 64%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMISelLowering.cpp.o
+[ 64%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/ARMInstrInfo.cpp.o
+building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/s45nfy009nwq82bh7k6440z6q1ga7d82-librsvg-2.42.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vqhk2zgl0hiy6s1k22mnb54xjlzbxf55-hook.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/payas4l8azg5lla3xk14cyp1vck9lf2a-icon-naming-utils-0.8.90.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/v31r6jjn5iang4gpw9bkbw91py43s308-adwaita-icon-theme-3.28.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/ihqyd787750aqv2l5yp93pqdl6676qnk-remmina-19.03pre-git.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/ihqyd787750aqv2l5yp93pqdl6676qnk-remmina-19.03pre-git.drv' failed
+```
