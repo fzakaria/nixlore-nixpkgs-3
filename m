@@ -1,31 +1,15 @@
-From: "Sander Hollaar" <git@humilis.net>
+From: "ookhoi" <ookhoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pin to upstream commit
-Date: Sun, 28 Oct 2018 09:59:22 +0000
-Message-ID: <49327.patch.12d95d64783e@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pin version to upstream commit
+Date: Sun, 28 Oct 2018 09:59:23 +0000
+Message-ID: <49327.patch.b7d0c4a76b32@nixpkgs.nixlore.dev>
 In-Reply-To: <49327@nixpkgs.nixlore.dev>
 References: <49327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327/commits/12d95d64783e14da70bbe3560f5e2d28c604ebc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327/commits/b7d0c4a76b329373122f1a83aec737e01270dac9
 X-GitHub-Login: ookhoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tmux/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/tmux/default.nix b/pkgs/tools/misc/tmux/default.nix
-index f83dee8ae2a6..2fb7e0bac6a5 100644
---- a/pkgs/tools/misc/tmux/default.nix
-+++ b/pkgs/tools/misc/tmux/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-     owner = "tmux";
-     repo = "tmux";
-     rev = version;
--    sha256 = "1fy87wvxn7r7jzqapvjisc1iizic3kxqk2lv83giqmw1y4g3s7rl";
-+    sha256 = "01918cb0170e07288d3aec624516e6470bf5b7fc";
-   };
- 
-   postPatch = ''
+[nixlore: commit b7d0c4a76b329373122f1a83aec737e01270dac9 is a merge and has no patch of its own.]
