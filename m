@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uriparser: 0.8.6 -> 0.9.0
-Date: Sun, 28 Oct 2018 16:28:32 +0000
-Message-ID: <49306.merged.1540744112@nixpkgs.nixlore.dev>
-In-Reply-To: <49306@nixpkgs.nixlore.dev>
-References: <49306@nixpkgs.nixlore.dev>
+Subject: Re: Please update uriparser to 0.9.0, includes security fixes
+Date: Sun, 28 Oct 2018 16:31:53 +0000
+Message-ID: <49274.c433720568@nixpkgs.nixlore.dev>
+In-Reply-To: <49274@nixpkgs.nixlore.dev>
+References: <49274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49306
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49274#issuecomment-433720568
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ab9e5c9fee704b5b4a49fa3100831b5e4b159c0.
+@hartwork PR is merged in master, you can close this issue now.
