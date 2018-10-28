@@ -1,15 +1,31 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlroots.examples: prefix example binaries
-Date: Sun, 28 Oct 2018 20:13:24 +0000
-Message-ID: <49078.merged.1540757604@nixpkgs.nixlore.dev>
-In-Reply-To: <49078@nixpkgs.nixlore.dev>
-References: <49078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easysnap: init at 2018-10-28
+Date: Sun, 28 Oct 2018 20:14:53 +0000
+Message-ID: <49347.rc228763241@nixpkgs.nixlore.dev>
+In-Reply-To: <49347.patch.df51c5ef808d@nixpkgs.nixlore.dev>
+References: <49347@nixpkgs.nixlore.dev> <49347.patch.df51c5ef808d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49078
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49347#discussion_r228763241
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ea2f0d1a037ea82e5bcff5d1d07102a03de47fb.
+> diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    done
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage    = https://github.com/sjau/easysnap;
+> +    description = "Customizable ZFS Snapshotting tool with zfs send/recv pulling";
+> +    license     = licenses.gpl3;
+> +    maintainers = with maintainers; [ "sjau" ];
+
+The maintainer shouldn't be a string.
+
+```suggestion
+    maintainers = with maintainers; [ sjau ];
+```
