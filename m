@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tmux: fix tmux sha256 hash
-Date: Sun, 28 Oct 2018 10:35:05 +0000
-Message-ID: <49327.c433693227@nixpkgs.nixlore.dev>
-In-Reply-To: <49327@nixpkgs.nixlore.dev>
-References: <49327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fmt: minor refactor
+Date: Sun, 28 Oct 2018 10:36:47 +0000
+Message-ID: <49329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327#issuecomment-433693227
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49329
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--check` succeeds for me both on this PR and on master; there's something I'm missing. :thinking:  EDIT: now it doesn't succeed on master.  I don't know... perhaps I did something wrong?
+Add separate build outputs, enable parallel building, fix platforms,
+adapt to styleguide.
+
+###### Motivation for this change
+
+I've packaged this library at the same instant of time by coincidence…
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49329
+base-commit: 07db5f1c8cccab5cdc40a3dca8bcea7881ccfb10
