@@ -1,15 +1,19 @@
-From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
-Date: Wed, 17 Oct 2018 20:57:10 +0000
-Message-ID: <19022.c430786992@nixpkgs.nixlore.dev>
-In-Reply-To: <19022@nixpkgs.nixlore.dev>
-References: <19022@nixpkgs.nixlore.dev>
+Subject: Re: Documentation for mkDerivation
+Date: Sun, 28 Oct 2018 04:00:12 +0000
+Message-ID: <18678.c433674496@nixpkgs.nixlore.dev>
+In-Reply-To: <18678@nixpkgs.nixlore.dev>
+References: <18678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-430786992
-X-GitHub-Login: mikael-andersson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18678#issuecomment-433674496
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baracoder, unfortunately, I am not running NixOS at the moment. I will probably do it again but not until a few months. I will try to report back when I get around to test it.
+Echoing the concerns introduced by `chris-martin`, it's still pretty difficult to get a sense of a full capabilities of `mkDerivation` even after reading the documentation linked at the top of [1]. 
+
+I'm willing to help write documentation for this, but so far I've been unable follow the code to the complete list of arguments. Can someone point me in the right direction? Thank you!
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/make-derivation.nix
