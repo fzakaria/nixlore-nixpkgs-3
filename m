@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: fix sha256 for 3.2.3
-Date: Sun, 28 Oct 2018 07:30:58 +0000
-Message-ID: <49322.c433683135@nixpkgs.nixlore.dev>
-In-Reply-To: <49322@nixpkgs.nixlore.dev>
-References: <49322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-deploy: 1.0.2 -> 1.0.3
+Date: Sun, 28 Oct 2018 07:42:23 +0000
+Message-ID: <49323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49322#issuecomment-433683135
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49323
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49322&attempt_id=bd7ca8b9-6f05-4434-86c8-a3903fcbc680)
+###### Motivation for this change
+Fixes https://github.com/awakesecurity/nix-deploy/issues/20
 
-Attempted: electrum
+###### Things done
+nix-build -A nix-deploy .
 
-Partial log (click to expand)
-```
-[ 63%] Building CXX object lib/Target/ARM/CMakeFiles/LLVMARMCodeGen.dir/A15SDOptimizer.cpp.o
-[ 63%] Building CXX object lib/Target/X86/CMakeFiles/LLVMX86CodeGen.dir/X86InstrFoldTables.cpp.o
-[ 63%] Building CXX object lib/Target/X86/CMakeFiles/LLVMX86CodeGen.dir/X86InstrInfo.cpp.o
-building of '/nix/store/j1yzzw5jg9dpxlrcp5mj8awfgh755byb-rustc-1.30.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/amvxhnkmn7szrbgp5k6zrd9nrms8i7cj-cargo-1.30.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/s45nfy009nwq82bh7k6440z6q1ga7d82-librsvg-2.42.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/37cpvjdlbdyqrakhpjkbdyyl33d7jy67-imagemagick-6.9.9-34.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/4j9x4ixdn8881shgzvas7zl342z76bhy-zbar-0.10.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0d5ksc31h6x8pqxwrjcr5vq12fq8nsg4-electrum-3.2.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/0d5ksc31h6x8pqxwrjcr5vq12fq8nsg4-electrum-3.2.3.drv' failed
-```
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49323
+base-commit: 9b111955ec6852a7f95b970fb79f7c5d7a95e24f
