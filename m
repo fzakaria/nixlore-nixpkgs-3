@@ -1,46 +1,143 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/slurm: add slurmdbd, run daemons as user
-Date: Sun, 28 Oct 2018 14:23:31 +0000
-Message-ID: <49348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/slurm: run ctld as user and fix spool dir
+Date: Sun, 28 Oct 2018 14:23:32 +0000
+Message-ID: <49348.patch.111d4eb090cd@nixpkgs.nixlore.dev>
+In-Reply-To: <49348@nixpkgs.nixlore.dev>
+References: <49348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49348/commits/111d4eb090cdd71b227701842dc67f3bc6dc5f44
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-One more step to bring Slurm to its full potential on NixOS. The major changes in this PR are to run the slurm controller as normal user (instead of root) and an extension of the module for the database daemon.
-
-The options `nodeName` and `partitionName` are now sets of strings instead of string, which reflects that there can be more than one entry for those options.
-
-The `slurmctld` dump all its files directly `/var/spool`. This has been fixed by setting the default `StateSaveLocation` to `/var/spool/slurmctld`.
-
-CC @veprbl @lsix
-
-###### Things done
-* Run `slurmctld` and `slurmdbd` as user 'slurm' by default (new option `services.slurm.user`).
-* Added service for `slurmdbd` (new options `services.slurm.dbdserver.[enable,dbdHost,extraConfig]`)
-* Add test for `slurmdbd` to `nixos/tests/slurm.nix`
-* Fix `StateSaveLocation` (new option `services.slurm.stateSaveLocation`)
-* Make  `nodeName` and `partitionName`  sets of strings
-* Document all incompatible changes in the release notes
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-`nixos/tests/slurm.nix` succeeds
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* run as user 'slurm' per default instead of root
+* add user/group slurm to ids.nix
+* fix default location for the state dir of slurmctld:
+  (/var/spool -> /var/spool/slurmctld)
+* Update release notes with the above changes
 ---
+ nixos/doc/manual/release-notes/rl-1903.xml    | 14 +++++++
+ nixos/modules/misc/ids.nix                    |  2 +
+ .../services/computing/slurm/slurm.nix        | 38 +++++++++++++++++++
+ 3 files changed, 54 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49348
-base-commit: a6fa5bd936a03b8453e75d4ac019b8faeabd0587
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index 9c07184613e4..4f3e632c3777 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -152,6 +152,20 @@
+      has been renamed to <varname>postgresql_9_6</varname>.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++      Slurm introduces the new option
++      <literal>services.slurm.stateSaveLocation</literal>,
++      which is now set to <literal>/var/spool/slurm</literal> by default
++      (instead of <literal>/var/spool</literal>).
++      Make sure to move all files to the new directory or to set the option accordingly.
++    </para>
++    <para>
++      The slurmctld now runs as user <literal>slurm</literal> instead of <literal>root</literal>.
++      If you want to keep slurmctld running as <literal>root</literal>, set
++      <literal>services.slurm.user = root</literal>.
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 5c30e512a1b3..a32e4fe3f7c8 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -331,6 +331,7 @@
+       zeronet = 304;
+       lirc = 305;
+       lidarr = 306;
++      slurm = 307;
+ 
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
+ 
+@@ -622,6 +623,7 @@
+       zeronet = 304;
+       lirc = 305;
+       lidarr = 306;
++      slurm = 307;
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+index 09174ed39f5e..9dbb6a4d0d93 100644
+--- a/nixos/modules/services/computing/slurm/slurm.nix
++++ b/nixos/modules/services/computing/slurm/slurm.nix
+@@ -6,9 +6,14 @@ let
+ 
+   cfg = config.services.slurm;
+   # configuration file can be generated by http://slurm.schedmd.com/configurator.html
++
++  defaultUser = "slurm";
++
+   configFile = pkgs.writeTextDir "slurm.conf"
+     ''
+       ClusterName=${cfg.clusterName}
++      StateSaveLocation=${cfg.stateSaveLocation}
++      SlurmUser=${cfg.user}
+       ${optionalString (cfg.controlMachine != null) ''controlMachine=${cfg.controlMachine}''}
+       ${optionalString (cfg.controlAddr != null) ''controlAddr=${cfg.controlAddr}''}
+       ${optionalString (cfg.nodeName != null) ''nodeName=${cfg.nodeName}''}
+@@ -159,6 +164,25 @@ in
+         '';
+       };
+ 
++      stateSaveLocation = mkOption {
++        type = types.str;
++        default = "/var/spool/slurmctld";
++        description = ''
++          Directory into which the Slurm controller, slurmctld, saves its state.
++        '';
++      };
++
++      user = mkOption {
++        type = types.str;
++        default = defaultUser;
++        description = ''
++          Set this option when you want to run the slurmctld daemon
++          as something else than the default slurm user "slurm".
++          Note that the UID of this user needs to be the same
++          on all nodes.
++        '';
++      };
++
+       extraConfig = mkOption {
+         default = "";
+         type = types.lines;
+@@ -226,6 +250,15 @@ in
+ 
+     services.munge.enable = mkDefault true;
+ 
++    # use a static uid as default to ensure it is the same on all nodes
++    users.users.slurm = mkIf (cfg.user == defaultUser) {
++      name = defaultUser;
++      group = "slurm";
++      uid = config.ids.uids.slurm;
++    };
++
++    users.groups.slurm.gid = config.ids.uids.slurm;
++
+     systemd.services.slurmd = mkIf (cfg.client.enable) {
+       path = with pkgs; [ wrappedSlurm coreutils ]
+         ++ lib.optional cfg.enableSrunX11 slurm-spank-x11;
+@@ -261,6 +294,11 @@ in
+         PIDFile = "/run/slurmctld.pid";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+       };
++
++      preStart = ''
++        mkdir -p ${cfg.stateSaveLocation}
++        chown -R ${cfg.user}:slurm ${cfg.stateSaveLocation}
++      '';
+     };
+ 
+   };
