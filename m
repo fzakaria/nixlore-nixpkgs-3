@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 47 (release-18.09)
-Date: Sun, 28 Oct 2018 18:25:39 +0000
-Message-ID: <47122.c433729202@nixpkgs.nixlore.dev>
-In-Reply-To: <47122@nixpkgs.nixlore.dev>
-References: <47122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce hardware/bladeRF module
+Date: Sun, 28 Oct 2018 18:27:37 +0000
+Message-ID: <47297.c433729376@nixpkgs.nixlore.dev>
+In-Reply-To: <47297@nixpkgs.nixlore.dev>
+References: <47297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47122#issuecomment-433729202
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47297#issuecomment-433729376
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus i've checked our release-18.09 channel for lua and the patch is included. (See [L23](https://github.com/NixOS/nixpkgs/blob/release-18.09/pkgs/development/interpreters/lua-5/5.1.nix#L23))
+@GrahamcOfBorg build libbladeRF
