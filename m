@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uriparser: 0.8.6 -> 0.9.0
-Date: Sun, 28 Oct 2018 10:28:16 +0000
-Message-ID: <49306.c433692827@nixpkgs.nixlore.dev>
-In-Reply-To: <49306@nixpkgs.nixlore.dev>
-References: <49306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tmux: fix tmux sha256 hash
+Date: Sun, 28 Oct 2018 10:29:05 +0000
+Message-ID: <49327.c433692860@nixpkgs.nixlore.dev>
+In-Reply-To: <49327@nixpkgs.nixlore.dev>
+References: <49327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49306#issuecomment-433692827
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327#issuecomment-433692860
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49306&attempt_id=ef824f4f-3feb-459f-a0ad-5cb2c8e79c96)
+I don't get any hash mismatches, both on linux and darwin.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: uriparser
-
-Partial log (click to expand)
 ```
+$ nix-build -A tmux.src --check
+checking outputs of '/nix/store/4glcwlmsrgwjr4lnjvaz9xmgmqc5ajgc-source.drv'...
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+trying https://github.com/tmux/tmux/archive/2.8.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   114    0   114    0     0    217      0 --:--:-- --:--:-- --:--:--   217
+100  622k    0  622k    0     0   364k      0 --:--:--  0:00:01 --:--:-- 1420k
+unpacking source archive /build/2.8.tar.gz
+/nix/store/ajlv30w3yzqsjsb6rrwrr8v478fgjf30-source
 ```
