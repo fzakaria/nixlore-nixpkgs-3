@@ -1,17 +1,19 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdadm: 4.0 -> 4.1
-Date: Sun, 28 Oct 2018 12:30:29 +0000
-Message-ID: <49332.c433701029@nixpkgs.nixlore.dev>
+Date: Sun, 28 Oct 2018 12:30:39 +0000
+Message-ID: <49332.c433701042@nixpkgs.nixlore.dev>
 In-Reply-To: <49332@nixpkgs.nixlore.dev>
 References: <49332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49332#issuecomment-433701029
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49332#issuecomment-433701042
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's try again the installer test
+Success on x86_64-linux
 
-@GrahamcOfBorg test installer
+Attempted: tests.installer
+
+No partial log is available.
