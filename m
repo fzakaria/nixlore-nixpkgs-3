@@ -1,43 +1,33 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] installation-device: set GC initial heap size to 1MB
-Date: Sun, 28 Oct 2018 10:23:48 +0000
-Message-ID: <49328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] installation-device: set GC initial heap size to 1MB
+Date: Sun, 28 Oct 2018 10:23:49 +0000
+Message-ID: <49328.patch.09740d840454@nixpkgs.nixlore.dev>
+In-Reply-To: <49328@nixpkgs.nixlore.dev>
+References: <49328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49328/commits/09740d840454b6f1ead37d7b8e9d7de7c7a626fc
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-100000 (100kB) is too aggressive (too low) and gets ignored by the GC after raising warnings
+100000 (100kB) is too aggressive (too low) and gets ignored by the GC
 Fixes #43339
-
-Backport of #49326
-/cc @samueldr as release manager
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/profiles/installation-device.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I had the same warning as in #43339 on a demo VM.
-After doing `export GC_INITIAL_HEAP_SIZE=1M` I could use `nix-channel --update` or `nixos-rebuild switch` without any GC warnings.
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49328
-base-commit: 76ec0982ae87f68dc9c88927b1aa6a842002ff98
+diff --git a/nixos/modules/profiles/installation-device.nix b/nixos/modules/profiles/installation-device.nix
+index ff4a23a18d06..43ce8feb4c4b 100644
+--- a/nixos/modules/profiles/installation-device.nix
++++ b/nixos/modules/profiles/installation-device.nix
+@@ -62,7 +62,7 @@ with lib;
+     # Tell the Nix evaluator to garbage collect more aggressively.
+     # This is desirable in memory-constrained environments that don't
+     # (yet) have swap set up.
+-    environment.variables.GC_INITIAL_HEAP_SIZE = "100000";
++    environment.variables.GC_INITIAL_HEAP_SIZE = "1M";
+ 
+     # Make the installer more likely to succeed in low memory
+     # environments.  The kernel's overcommit heustistics bite us
