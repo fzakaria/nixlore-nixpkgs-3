@@ -1,27 +1,34 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sun, 28 Oct 2018 00:52:26 +0000
-Message-ID: <49283.rc228730969@nixpkgs.nixlore.dev>
-In-Reply-To: <49283.rc228728342@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev> <49283.rc228728342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
+Date: Sun, 28 Oct 2018 00:52:54 +0000
+Message-ID: <49318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#discussion_r228730969
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/solr.nix b/nixos/modules/services/search/solr.nix
-> @@ -6,142 +6,107 @@ let
-> [...]
-> -
-> -in {
-> +in
->  
-> +{
->    options = {
->      services.solr = {
->        enable = mkOption {
+###### Motivation for this change
 
-I've never seen a service have .enable as mkEnable instead of mkOption. A quick search on github didn't show any instances either. Could you please elaborate possibly with a link to an example?
+Package update
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49318
+base-commit: 5fd8de8137debe653bacc642610a9f7c2260b16a
