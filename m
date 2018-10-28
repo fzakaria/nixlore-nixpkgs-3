@@ -1,30 +1,34 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "Mateusz Wykurz" <wykurz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add wykurz to maintainers
-Date: Sun, 28 Oct 2018 01:13:01 +0000
-Message-ID: <49319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add wykurz to maintainers
+Date: Sun, 28 Oct 2018 01:13:02 +0000
+Message-ID: <49319.patch.bb54c88eb741@nixpkgs.nixlore.dev>
+In-Reply-To: <49319@nixpkgs.nixlore.dev>
+References: <49319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49319/commits/bb54c88eb741e724bde213ab2174a9eee4e2a89a
 X-GitHub-Login: wykurz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add "wykurz" to maintainers. This change has been requested by @Infinisil as feedback for #48765 to separate adding a new package (cpusets) with adding a new maintainer. 
-
-###### Things done
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/49319
-base-commit: 5fd8de8137debe653bacc642610a9f7c2260b16a
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 08425d40b3d1..b6add449b9bf 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4623,6 +4623,11 @@
+     github = "wucke13";
+     name = "Wucke";
+   };
++  wykurz = {
++    email = "wykurz@gmail.com";
++    github = "wykurz";
++    name = "Mateusz Wykurz";
++  };
+   wyvie = {
+     email = "elijahrum@gmail.com";
+     github = "wyvie";
