@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binutils: 2.30 -> 2.31.1
-Date: Sun, 28 Oct 2018 11:41:20 +0000
-Message-ID: <49324.c433697466@nixpkgs.nixlore.dev>
-In-Reply-To: <49324@nixpkgs.nixlore.dev>
-References: <49324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.10.0
+Date: Sun, 28 Oct 2018 12:03:27 +0000
+Message-ID: <49331.c433698899@nixpkgs.nixlore.dev>
+In-Reply-To: <49331@nixpkgs.nixlore.dev>
+References: <49331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49324#issuecomment-433697466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49331#issuecomment-433698899
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49324&attempt_id=462020f1-347b-4ee1-9d0b-00e8f6568f2d)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49331&attempt_id=367bdc0e-5276-4651-a4b9-8d87b790d4b0)
 
-Attempted: binutils
+Attempted: pijul
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/xj65ddn4wvyafiqdgmn7iflhh96g1hap-attr-2.4.47.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/v22ps5mpdirm2ny69m0spb5qa881y4vh-bash-4.4-p23.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/v2rd4xp1a34sdrvq1hjqsqsxr7fbqzig-binutils-2.31.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/zmgbiqqisqpqii6z9y57i06hxi8z4jm2-pcre-8.42.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/m0hs71w1n14a8ipl06r596zc556fj5si-xz-5.2.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/l4amaxb657zfi4vxw4pbb9bcjqrzgrzy-acl-2.2.52.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/zwcir26iw8jfk58q288g4a18p8q8jg43-gnugrep-3.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ip4jqn09vpyxyc1khd4qgfiysj8hrypy-coreutils-8.30.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/awbs9v7cgs2s5csiww4w804ghn1y47n4-binutils-wrapper-2.31.1.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/awbs9v7cgs2s5csiww4w804ghn1y47n4-binutils-wrapper-2.31.1.drv' failed
+cannot build derivation '/nix/store/1s0kswy9caa8fllj6gpbdb2pgsr4da39-rust_serde_derive-1.0.18.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/y9bx530ci0xzs7744xazah5v0a4h01kl-rust_crates-io-0.11.0.drv': 27 dependencies couldn't be built
+cannot build derivation '/nix/store/255bl7fhn0i1dgw50c3grv16nv21yx17-rust_docopt-0.8.1.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/55bnasa7gf7ni4pwzp98hlnkhbkvrp4m-rust_git2-curl-0.7.0.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/nm8d7fl4i2c8w10r3qhzvki4d2xzbdxi-rust_ignore-0.2.2.drv': 18 dependencies couldn't be built
+cannot build derivation '/nix/store/r7bq8w0hfsw9z8bp5h9wiiqpzs0ncly8-rust_cargo-0.22.0.drv': 78 dependencies couldn't be built
+cannot build derivation '/nix/store/by2d4v9rzz0isiipf6qblc5v0175dmyn-rust_cargo-vendor-0.1.13.drv': 79 dependencies couldn't be built
+cannot build derivation '/nix/store/whc5gjmb86qiisswx1yaamnnvgvjidbn-pijul-0.10.0-vendor.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/jp0bl5j0li6cvi3vl573sm5qlw9xmsya-pijul-0.10.0.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/jp0bl5j0li6cvi3vl573sm5qlw9xmsya-pijul-0.10.0.drv' failed
 ```
