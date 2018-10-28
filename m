@@ -1,172 +1,61 @@
 From: "Pavol Rusnak" <stick@gk2.sk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.Pyro4: new package (at version 4.74)
-Date: Sun, 28 Oct 2018 17:09:19 +0000
-Message-ID: <49351.patch.e212399d448b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.Pyro remove package - Pyro4 should be used instead
+Date: Sun, 28 Oct 2018 17:09:20 +0000
+Message-ID: <49351.patch.b7201c5c69c8@nixpkgs.nixlore.dev>
 In-Reply-To: <49351@nixpkgs.nixlore.dev>
 References: <49351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49351/commits/e212399d448b47df5b74586801617bb21a95e8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49351/commits/b7201c5c69c8d341731d005c96a31eac466427e0
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-includes its dependency python.pkgs.serpent (at version 1.27)
 ---
- .../python-modules/pyro4/default.nix          | 46 +++++++++++++++++++
- .../python-modules/selectors34/default.nix    | 32 +++++++++++++
- .../python-modules/serpent/default.nix        | 34 ++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 4 files changed, 118 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyro4/default.nix
- create mode 100644 pkgs/development/python-modules/selectors34/default.nix
- create mode 100644 pkgs/development/python-modules/serpent/default.nix
+ .../python-modules/pyro/default.nix           | 22 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pyro/default.nix
 
-diff --git a/pkgs/development/python-modules/pyro4/default.nix b/pkgs/development/python-modules/pyro4/default.nix
-new file mode 100644
-index 000000000000..df8df2cb93ca
---- /dev/null
-+++ b/pkgs/development/python-modules/pyro4/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, lib
-+, python
-+, serpent
-+, dill
-+, cloudpickle
-+, msgpack
-+, isPy27
-+, isPy33
-+, selectors34
-+}:
-+
-+buildPythonPackage rec {
-+
-+  name = "${pname}-${version}";
-+  pname = "Pyro4";
-+  version = "4.74";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "89ed7b12c162e5124f322f992f9506c44f5e1a379926cf01ee73ef810d3bf75f";
-+  };
-+
-+  propagatedBuildInputs = [
-+    serpent
-+  ] ++ lib.optionals (isPy27 || isPy33) [ selectors34 ];
-+
-+  buildInputs = [
-+    dill
-+    cloudpickle
-+    msgpack
-+  ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} setup.py test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Distributed object middleware for Python (RPC)";
-+    homepage = https://github.com/irmen/Pyro4;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ prusnak ];
-+    };
-+}
-diff --git a/pkgs/development/python-modules/selectors34/default.nix b/pkgs/development/python-modules/selectors34/default.nix
-new file mode 100644
-index 000000000000..76f6232bafa7
---- /dev/null
-+++ b/pkgs/development/python-modules/selectors34/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, lib
-+, python
-+, six
-+}:
-+
-+buildPythonPackage rec {
-+
-+  name = "${pname}-${version}";
-+  pname = "selectors34";
-+  version = "1.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "09f5066337f8a76fb5233f267873f89a27a17c10bf79575954894bb71686451c";
-+  };
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} setup.py test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A backport of the selectors module from Python 3.4";
-+    homepage = https://github.com/berkerpeksag/selectors34;
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ prusnak ];
-+    };
-+}
-diff --git a/pkgs/development/python-modules/serpent/default.nix b/pkgs/development/python-modules/serpent/default.nix
-new file mode 100644
-index 000000000000..5ea59eb6a2a3
---- /dev/null
-+++ b/pkgs/development/python-modules/serpent/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, lib
-+, python
-+, isPy27
-+, isPy33
-+, enum34
-+}:
-+
-+buildPythonPackage rec {
-+
-+  name = "${pname}-${version}";
-+  pname = "serpent";
-+  version = "1.27";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "6f8dc4317fb5b5a9629b5e518846bc9fee374b8171533726dc68df52b36ee912";
-+  };
-+
-+  propagatedBuildInputs = lib.optionals (isPy27 || isPy33) [ enum34 ];
-+
-+  checkPhase = ''
-+    ${python.interpreter} setup.py test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A simple serialization library based on ast.literal_eval";
-+    homepage = https://github.com/irmen/Serpent;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ prusnak ];
-+    };
-+}
+diff --git a/pkgs/development/python-modules/pyro/default.nix b/pkgs/development/python-modules/pyro/default.nix
+deleted file mode 100644
+index 3a74a1fe6fa7..000000000000
+--- a/pkgs/development/python-modules/pyro/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ stdenv, fetchurl, buildPythonPackage, isPy3k }:
+-
+-buildPythonPackage rec {
+-  pname = "Pyro";
+-  version = "3.16";
+-  name = pname + "-" + version;
+-
+-  disabled = isPy3k;
+-
+-  src = fetchurl {
+-    url = "mirror://pypi/P/Pyro/${name}.tar.gz";
+-    sha256 = "1bed508453ef7a7556b51424a58101af2349b662baab7e7331c5cb85dbe7e578";
+-  };
+-
+-  meta = with stdenv.lib; {
+-    description = "Distributed object middleware for Python (IPC/RPC)";
+-    homepage = https://pythonhosted.org/Pyro/;
+-    license = licenses.mit;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ bjornfor ];
+-  };
+-}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 93aee66a567e..e999afe373d5 100644
+index e999afe373d5..c6c59eb31e99 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4684,6 +4684,12 @@ in {
+@@ -4682,8 +4682,6 @@ in {
  
-   Pyro = callPackage ../development/python-modules/pyro { };
+   PyStemmer = callPackage ../development/python-modules/pystemmer {};
  
-+  serpent = callPackage ../development/python-modules/serpent { };
-+
-+  selectors34 = callPackage ../development/python-modules/selectors34 { };
-+
-+  Pyro4 = callPackage ../development/python-modules/pyro4 { };
-+
-   pyrsistent = buildPythonPackage (rec {
-     name = "pyrsistent-0.11.12";
+-  Pyro = callPackage ../development/python-modules/pyro { };
+-
+   serpent = callPackage ../development/python-modules/serpent { };
  
+   selectors34 = callPackage ../development/python-modules/selectors34 { };
