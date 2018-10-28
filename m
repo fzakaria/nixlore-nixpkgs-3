@@ -1,19 +1,31 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add generated documentation for library functions
-Date: Sun, 28 Oct 2018 10:59:57 +0000
-Message-ID: <49275.c433694844@nixpkgs.nixlore.dev>
-In-Reply-To: <49275@nixpkgs.nixlore.dev>
-References: <49275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdadm: 4.0 -> 4.1
+Date: Sun, 28 Oct 2018 11:07:11 +0000
+Message-ID: <49332.c433695292@nixpkgs.nixlore.dev>
+In-Reply-To: <49332@nixpkgs.nixlore.dev>
+References: <49332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49275#issuecomment-433694844
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49332#issuecomment-433695292
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Eventually we'd like to do that, but as Graham mentioned the `nixdoc` tool currently depends on nightly Rust because one of the dependencies (the Nix parser, in fact) does.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49332&attempt_id=fe156a1b-0a99-4bfa-b34e-6bdc7f331286)
 
-The required features are going to stabilise not too far in the future, at which point we could add it to the automatic manual generation. An alternative approach is removing the use of unstable features from that lib and its dependencies, which @Mic92 has [started doing](https://gitlab.com/jD91mZM2/arenatree/merge_requests/1). 
+Attempted: mdadm
 
-Either way, for now just checking in the generated files already gets us quite far!
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1
+shrinking /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/sbin/mdmon
+shrinking /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/sbin/mdadm
+gzipping man pages under /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/lib  /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/sbin
+patching script interpreter paths in /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1
+checking for references to /build in /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1...
+moving /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/sbin/* to /nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1/bin
+/nix/store/45shkk7yicb4cskxk3lvmk045b6i21qr-mdadm-4.1
+```
