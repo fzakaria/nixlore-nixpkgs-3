@@ -1,19 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filesystems: escape spaces in fstab with \040
-Date: Sun, 28 Oct 2018 20:52:41 +0000
-Message-ID: <49354.rc228764736@nixpkgs.nixlore.dev>
-In-Reply-To: <49354.rc228761812@nixpkgs.nixlore.dev>
-References: <49354@nixpkgs.nixlore.dev> <49354.rc228761812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixdoc: init at 1.0.1
+Date: Sun, 28 Oct 2018 20:55:27 +0000
+Message-ID: <49358.c433740646@nixpkgs.nixlore.dev>
+In-Reply-To: <49358@nixpkgs.nixlore.dev>
+References: <49358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354#discussion_r228764736
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49358#issuecomment-433740646
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fstab.nix b/nixos/tests/fstab.nix
-> @@ -0,0 +1,48 @@
-> +import ./make-test.nix ({ pkgs, lib, ... }:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49358&attempt_id=3b0e50c8-83fa-45bc-a4ba-f91c67751dda)
 
-We already have a zfs test, if it was integrate there it might be ok. Otherwise we probably don't want to maintain both.
+Attempted: nixdoc
+
+Partial log (click to expand)
+```
+
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1
+shrinking /nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1/bin/nixdoc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1/bin
+patching script interpreter paths in /nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1
+checking for references to /build in /nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1...
+/nix/store/z6rkxf5726kv5c0n47w24hqnq9s9gr55-nixdoc-1.0.1
+```
