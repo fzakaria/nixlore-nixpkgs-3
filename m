@@ -1,34 +1,60 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma5: disable ocr tests
-Date: Sun, 28 Oct 2018 19:13:52 +0000
-Message-ID: <49355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma5: disable ocr tests
+Date: Sun, 28 Oct 2018 19:13:53 +0000
+Message-ID: <49355.patch.f974b979a5a9@nixpkgs.nixlore.dev>
+In-Reply-To: <49355@nixpkgs.nixlore.dev>
+References: <49355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49355/commits/f974b979a5a9d15bce4623713e0aab7ec08795b6
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is brittle and breaks the test. We already test this in sddm.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is brittle and breaks the test
 ---
+ nixos/tests/plasma5.nix | 21 +++++----------------
+ 1 file changed, 5 insertions(+), 16 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49355
-base-commit: 69498f7df18167a3448224c667c545d50e9b27e4
+diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+index eb705536827e..788c8719c8d2 100644
+--- a/nixos/tests/plasma5.nix
++++ b/nixos/tests/plasma5.nix
+@@ -26,31 +26,20 @@ import ./make-test.nix ({ pkgs, ...} :
+     services.xserver.displayManager.sddm.theme = "breeze-ocr-theme";
+     services.xserver.desktopManager.plasma5.enable = true;
+     services.xserver.desktopManager.default = "plasma5";
++    services.xserver.displayManager.sddm.autoLogin = {
++      enable = true;
++      user = "alice";
++    };
+     virtualisation.memorySize = 1024;
+     environment.systemPackages = [ sddm_theme ];
+-
+-    # fontconfig-penultimate-0.3.3 -> 0.3.4 broke OCR apparently, but no idea why.
+-    nixpkgs.config.packageOverrides = superPkgs: {
+-      fontconfig-penultimate = superPkgs.fontconfig-penultimate.override {
+-        version = "0.3.3";
+-        sha256 = "1z76jbkb0nhf4w7fy647yyayqr4q02fgk6w58k0yi700p0m3h4c9";
+-      };
+-    };
+   };
+ 
+-  enableOCR = true;
+-
+   testScript = { nodes, ... }: let
+     user = nodes.machine.config.users.users.alice;
+     xdo = "${pkgs.xdotool}/bin/xdotool";
+   in ''
+     startAll;
+-    # Wait for display manager to start
+-    $machine->waitForText(qr/${user.description}/);
+-    $machine->screenshot("sddm");
+-
+-    # Log in
+-    $machine->sendChars("${user.password}\n");
++    # wait for log in
+     $machine->waitForFile("/home/alice/.Xauthority");
+     $machine->succeed("xauth merge ~alice/.Xauthority");
+ 
