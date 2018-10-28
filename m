@@ -1,17 +1,21 @@
-From: "adz21c" <adz21c@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam won't install - cannot download libvulkan1.deb from any mirror
-Date: Sun, 28 Oct 2018 01:29:22 +0000
-Message-ID: <49048.c433668762@nixpkgs.nixlore.dev>
-In-Reply-To: <49048@nixpkgs.nixlore.dev>
-References: <49048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.isStorePath: fix `false` result when given a path object
+Date: Sun, 28 Oct 2018 09:46:43 +0000
+Message-ID: <48744.r169085238@nixpkgs.nixlore.dev>
+In-Reply-To: <48744@nixpkgs.nixlore.dev>
+References: <48744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49048#issuecomment-433668762
-X-GitHub-Login: adz21c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48744#pullrequestreview-169085238
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the steam runtime deb packages have changed. I think @abbradar is just running a mirror of the packages.
+Approved.
 
-I've just checked out release-18.09, ran update-runtime.py, and installed. I can log into steam and stream content from another computer.
+Judging from the duplicate test case, it seems that the intent was indeed to allow paths. Within nixpkgs, it is only used in `lib.types.package`.
+
+This looks like an improvement to me.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
