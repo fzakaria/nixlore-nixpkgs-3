@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.8.3 -> 1.8.4, drop included patch \o/
-Date: Sun, 28 Oct 2018 00:59:51 +0000
-Message-ID: <49177.c433667636@nixpkgs.nixlore.dev>
-In-Reply-To: <49177@nixpkgs.nixlore.dev>
-References: <49177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vlc: shrink runtime closure size by removing CONFIGURE_LINE
+Date: Sun, 28 Oct 2018 01:04:49 +0000
+Message-ID: <49315.c433667811@nixpkgs.nixlore.dev>
+In-Reply-To: <49315@nixpkgs.nixlore.dev>
+References: <49315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49177#issuecomment-433667636
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49315#issuecomment-433667811
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49177&attempt_id=1bbe44c8-0f63-4a74-bdb1-cc6765aa6f64)
+After a bit of digging, we can also shrink the closure size by patching some error messages that reference the Qt development headers. With the latest commit, we have:
 
-Attempted: libgcrypt
+```
+/nix/store/4dpp6igacx29yj9jz2cl9kkyhnbp0l5i-vlc-3.0.4	  652923328
+```
 
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rbp2sd02pxg5qa36724zyjg5n6vfg3gw-libgcrypt-1.8.4-dev/bin
-patching script interpreter paths in /nix/store/rbp2sd02pxg5qa36724zyjg5n6vfg3gw-libgcrypt-1.8.4-dev
-/nix/store/rbp2sd02pxg5qa36724zyjg5n6vfg3gw-libgcrypt-1.8.4-dev/bin/libgcrypt-config: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/rbp2sd02pxg5qa36724zyjg5n6vfg3gw-libgcrypt-1.8.4-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/7fps6qsz0338m5rgy9axwr6s11j0n399-libgcrypt-1.8.4-info
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/7fps6qsz0338m5rgy9axwr6s11j0n399-libgcrypt-1.8.4-info
-checking for references to /build in /nix/store/7fps6qsz0338m5rgy9axwr6s11j0n399-libgcrypt-1.8.4-info...
-/nix/store/w3kaircmfq2afwd7qwvp8qn5dqr74isk-libgcrypt-1.8.4
-```
+Or about 623MiB, which is just about half of the original size!
+
+@joachifm - The build times appears to time out, but I can confirm that it works locally on NixOS 18.09 - the build (including the new commit) succeeds and VLC starts successfully.
