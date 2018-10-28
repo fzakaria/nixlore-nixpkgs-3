@@ -1,15 +1,17 @@
-From: "wykurz" <wykurz@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuset: init at 1.5.8
-Date: Sun, 28 Oct 2018 16:01:44 +0000
-Message-ID: <48765.c433718084@nixpkgs.nixlore.dev>
-In-Reply-To: <48765@nixpkgs.nixlore.dev>
-References: <48765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add port type
+Date: Sun, 28 Oct 2018 16:50:44 +0000
+Message-ID: <48687.c433721909@nixpkgs.nixlore.dev>
+In-Reply-To: <48687@nixpkgs.nixlore.dev>
+References: <48687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765#issuecomment-433718084
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48687#issuecomment-433721909
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil updated with requested changes. Also updated the PR description and title.
+:+1:
+
+Have come across services that incorrectly set their port type to `int`. Using this type for all services will be harder to merge. I'd rather have this merged and have a separate PR (or PRs) to fix the types in the different services.
