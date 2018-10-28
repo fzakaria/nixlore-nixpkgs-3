@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio 1.1.456 -> 1.1.463
-Date: Sun, 28 Oct 2018 00:30:04 +0000
-Message-ID: <49313.c433666339@nixpkgs.nixlore.dev>
-In-Reply-To: <49313@nixpkgs.nixlore.dev>
-References: <49313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: 1.5.0 -> 1.6.4
+Date: Sun, 28 Oct 2018 00:38:45 +0000
+Message-ID: <49307.c433666717@nixpkgs.nixlore.dev>
+In-Reply-To: <49307@nixpkgs.nixlore.dev>
+References: <49307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49313#issuecomment-433666339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49307#issuecomment-433666717
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49313&attempt_id=3331d3c9-d31d-41a4-8a11-9e40f5429f76)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49307&attempt_id=80635b4e-1f38-43ba-bae3-80ec9f579108)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: rstudio
+Attempted: ahoviewer
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2/lib/gstreamer-1.0/libgstapetag.so
+shrinking /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2/lib/gstreamer-1.0/libgstalphacolor.so
+shrinking /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2/lib/gstreamer-1.0/libgstalpha.so
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2/lib
+patching script interpreter paths in /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2
+checking for references to /build in /nix/store/59gak3piajf93nlinjmwgy4qr2p8s2c9-gst-plugins-good-1.14.2...
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+cannot build derivation '/nix/store/hkzgz28kcmkaz1lsl71r3d35my509m2r-ahoviewer-1.6.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/hkzgz28kcmkaz1lsl71r3d35my509m2r-ahoviewer-1.6.4.drv' failed
 ```
