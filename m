@@ -1,20 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening a shell with a python library should display a big warning
-Date: Mon, 29 Oct 2018 16:26:30 +0000
-Message-ID: <49396.c433978134@nixpkgs.nixlore.dev>
-In-Reply-To: <49396@nixpkgs.nixlore.dev>
-References: <49396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
+Date: Mon, 29 Oct 2018 16:29:09 +0000
+Message-ID: <49403.c433979183@nixpkgs.nixlore.dev>
+In-Reply-To: <49403@nixpkgs.nixlore.dev>
+References: <49403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49396#issuecomment-433978134
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-433979183
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the prior discussion:
-
-- #64
-- https://bugs.python.org/issue2375
-- #29496
-- https://nixos.org/nix-dev/2016-November/022059.html
+@xeji true, I haven't thought about them. Do we have some intermediate path that we can go without pulling in all those dependencies for all the tests? When iterating on things like libc, systemd, … it is a bit annoying to rebuild gtk, pulseaudio, and a few other packages.
