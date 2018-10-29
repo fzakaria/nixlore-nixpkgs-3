@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapian: 1.4.7 -> 1.4.8, drop included patch
-Date: Mon, 29 Oct 2018 13:48:39 +0000
-Message-ID: <49394.c433916163@nixpkgs.nixlore.dev>
-In-Reply-To: <49394@nixpkgs.nixlore.dev>
-References: <49394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email module: init
+Date: Mon, 29 Oct 2018 13:50:19 +0000
+Message-ID: <49228.rc228931910@nixpkgs.nixlore.dev>
+In-Reply-To: <49228.rc228766338@nixpkgs.nixlore.dev>
+References: <49228@nixpkgs.nixlore.dev> <49228.rc228766338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49394#issuecomment-433916163
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#discussion_r228931910
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49394&attempt_id=ceabe0a2-427f-446f-8b4c-a1308d854607)
+> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
+> @@ -0,0 +1,226 @@
+> [...]
+> +      };
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.rss2email;
+> +        defaultText = "pkgs.rss2email";
+> +        description = "The rss2email package to use.";
+> +      };
 
-Attempted: xapian
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/mxqwsqbs6s125zpyjpdwrw810kmdg5vr-xapian-1.4.8-man
-gzipping man pages under /nix/store/mxqwsqbs6s125zpyjpdwrw810kmdg5vr-xapian-1.4.8-man/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/mxqwsqbs6s125zpyjpdwrw810kmdg5vr-xapian-1.4.8-man
-checking for references to /build in /nix/store/mxqwsqbs6s125zpyjpdwrw810kmdg5vr-xapian-1.4.8-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5h33n18cgccaq2sll64k96rbircvfgqx-xapian-1.4.8-doc
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/5h33n18cgccaq2sll64k96rbircvfgqx-xapian-1.4.8-doc
-checking for references to /build in /nix/store/5h33n18cgccaq2sll64k96rbircvfgqx-xapian-1.4.8-doc...
-/nix/store/a6hrxng30iz9v7wx65z8s0yjp16zsr48-xapian-1.4.8
-```
+Well… I'm not of the same opinion, thinking that 600 options is basically nothing compared to the one-option-per-upstream-option vs. one-option-per-upstream-file, but let's agree to disagree :) I'm removing this option, as the usual behavior in NixOS appears to be not to have the `package` option.
