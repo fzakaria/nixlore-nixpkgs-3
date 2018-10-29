@@ -1,32 +1,31 @@
-From: "edizuslu" <edizuslu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update lib/base-small.nix
-Date: Mon, 29 Oct 2018 17:33:42 +0000
-Message-ID: <49410.c434004816@nixpkgs.nixlore.dev>
-In-Reply-To: <49410@nixpkgs.nixlore.dev>
-References: <49410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
+Date: Mon, 29 Oct 2018 17:35:31 +0000
+Message-ID: <49070.c434005534@nixpkgs.nixlore.dev>
+In-Reply-To: <49070@nixpkgs.nixlore.dev>
+References: <49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49410#issuecomment-434004816
-X-GitHub-Login: edizuslu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-434005534
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I did it just open pull request for
-https://hacktoberfest.digitalocean.com/
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49070&attempt_id=5005df25-3801-4bfe-b178-7017a4737347)
 
-Joachim F. <notifications@github.com>, 29 Eki 2018 Pzt, 20:31 tarihinde
-şunu yazdı:
+Attempted: python36Packages.dlib
 
-> This appears to be taken from
-> https://github.com/bjornfor/nixos-config/blob/master/cfg/base-small.nix.
-> I'd say this is invalid, like the other recent invalid PRs.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/49410#issuecomment-434001988>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AibtKXxRGb6bZBHw8Q2mdE8D_dlJlXgyks5upztwgaJpZM4X_ouT>
-> .
->
+Partial log (click to expand)
+```
+tools/python/test/test_point.py ...                                      [ 43%]
+tools/python/test/test_range.py .....                                    [ 50%]
+tools/python/test/test_rgb_pixel.py .                                    [ 52%]
+tools/python/test/test_sparse_vector.py ....                             [ 57%]
+tools/python/test/test_svm_c_trainer.py ............                     [ 74%]
+tools/python/test/test_vector.py ..................                      [100%]
+
+===================== 66 passed, 5 skipped in 1.99 seconds =====================
+pytestcachePhase
+/nix/store/0vkm30ys10rvjsn4ax3ar2x176pbi094-python3.6-dlib-19.16
+```
