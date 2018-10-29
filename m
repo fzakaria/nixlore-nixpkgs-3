@@ -1,15 +1,23 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
-Date: Mon, 29 Oct 2018 11:06:36 +0000
-Message-ID: <49318.c433871186@nixpkgs.nixlore.dev>
-In-Reply-To: <49318@nixpkgs.nixlore.dev>
-References: <49318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
+Date: Mon, 29 Oct 2018 11:07:23 +0000
+Message-ID: <49079.c433871390@nixpkgs.nixlore.dev>
+In-Reply-To: <49079@nixpkgs.nixlore.dev>
+References: <49079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-433871186
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#issuecomment-433871390
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainer @peterhoeg
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49079&attempt_id=150db581-716d-4b36-99a1-685811198a97)
+
+Attempted: bb, libmikmod
+
+Partial log (click to expand)
+```
+/nix/store/45yhpr2wnr3fcyffhs7b5gkvigycmns1-bb-1.3rc1
+/nix/store/9dsrmcq9yagxxlvg2yxzi6yd9la6hg4m-libmikmod-3.3.11.1
+```
