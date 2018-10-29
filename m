@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Mon, 29 Oct 2018 12:32:03 +0000
-Message-ID: <49158.c433892590@nixpkgs.nixlore.dev>
-In-Reply-To: <49158@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Mon, 29 Oct 2018 12:39:40 +0000
+Message-ID: <49384.c433894741@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-433892590
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-433894741
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All addressed, I think. Opened https://github.com/decentfox/aioh2/pull/18 to fix the non-deterministic test issue upstream, but I think for now we should just skip `checkPhase` for that package.
+I am not sure if this related to the delayed channel update but it seems hydra had a huge backlog of build jobs. It seem like it is still building a nixpkgs:trunk version from 4 days ago (https://hydra.nixos.org/jobset/nixpkgs/trunk/evals?page=2).
