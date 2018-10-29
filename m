@@ -1,21 +1,34 @@
-From: "tazjin" <tazjin@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add generated documentation for library functions
-Date: Mon, 29 Oct 2018 11:29:50 +0000
-Message-ID: <49275.c433877123@nixpkgs.nixlore.dev>
-In-Reply-To: <49275@nixpkgs.nixlore.dev>
-References: <49275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tribler: 7.0.2 -> 7.1.2
+Date: Mon, 29 Oct 2018 11:32:50 +0000
+Message-ID: <49386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49275#issuecomment-433877123
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49386
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> One maybe long-term project is to fix the code examples with absolute function names
+###### Motivation for this change
 
-You mean by actually updating the doc comments to look like that, or via some spooky rewriting?
+Version bump.
 
-> Also, what is the status of splitting the input with the output, for testable doc comments?
+###### Things done
 
-It depends on me writing a proper parser for the doc comments. Currently it's a somewhat advanced string-splitter that works well with the existing format, but it should be a bit more flexible. I'll probably start looking into it this evening.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49386
+base-commit: 99aff820e72beeb93e0e983eb87cde9259a5056a
