@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] upower: 0.99.7 -> 0.99.9, lock down service
-Date: Mon, 29 Oct 2018 13:37:19 +0000
-Message-ID: <49395.c433912410@nixpkgs.nixlore.dev>
-In-Reply-To: <49395@nixpkgs.nixlore.dev>
-References: <49395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Mon, 29 Oct 2018 13:39:21 +0000
+Message-ID: <49158.rc228927665@nixpkgs.nixlore.dev>
+In-Reply-To: <49158.rc228919364@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev> <49158.rc228919364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395#issuecomment-433912410
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r228927665
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49395&attempt_id=684ea545-57ca-445a-b5dd-fca074eb948a)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13208,6 +13208,10 @@ with pkgs;
+>  
+>    dex-oidc = callPackage ../servers/dex { };
+>  
+> +  doh-proxy = callPackage ../servers/dns/doh-proxy {
+> +    pythonPackages = python3Packages;
 
-Attempted: upower
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9
-shrinking /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/libexec/upowerd
-shrinking /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/bin/upower
-shrinking /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/lib/libupower-glib.so.3.0.1
-gzipping man pages under /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/lib  /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/libexec  /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9/bin
-patching script interpreter paths in /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9
-checking for references to /build in /nix/store/sa36wlyjnbcd77ff2a568nk64sawgr0m-upower-0.99.9...
-```
+Really? Every other time I’ve looked at this sort of thing in Nixpkgs (Go, for example), this has been encouraged, because it means the package doesn’t have to care what version the rest of nixpkgs is using.
