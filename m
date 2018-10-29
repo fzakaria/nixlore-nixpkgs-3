@@ -1,33 +1,44 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] epgstation: init at 1.7.4
-Date: Mon, 29 Oct 2018 17:40:43 +0000
-Message-ID: <49413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] epgstation: init at 1.7.4
+Date: Mon, 29 Oct 2018 17:40:44 +0000
+Message-ID: <49413.patch.b75887a4b1c3@nixpkgs.nixlore.dev>
+In-Reply-To: <49413@nixpkgs.nixlore.dev>
+References: <49413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49413/commits/b75887a4b1c35d3689888fe104066be204d2767b
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-EPGStation is a DVR software for ISDB television. This depends on #48740.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/video/epgstation/default.nix |   84 +
+ .../video/epgstation/epgstation.1             |   52 +
+ .../applications/video/epgstation/generate.sh |   28 +
+ .../video/epgstation/package.json             |  101 +
+ .../use-mysql-over-domain-socket.patch        |   17 +
+ pkgs/development/node-packages/default.nix    |    8 +
+ .../node-packages/node-packages.json          |    1 +
+ .../node-packages/node-packages.nix           | 4768 ++++++++++++-----
+ pkgs/top-level/all-packages.nix               |    2 +
+ 9 files changed, 3663 insertions(+), 1398 deletions(-)
+ create mode 100644 pkgs/applications/video/epgstation/default.nix
+ create mode 100644 pkgs/applications/video/epgstation/epgstation.1
+ create mode 100755 pkgs/applications/video/epgstation/generate.sh
+ create mode 100644 pkgs/applications/video/epgstation/package.json
+ create mode 100644 pkgs/applications/video/epgstation/use-mysql-over-domain-socket.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49413
-base-commit: 5e0112b7ef581053fcd15a44aa9f104b8df186e2
+[nixlore: this patch is 316152 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/video/epgstation/default.nix b/pkgs/applications/video/epgstation/default.nix
+diff --git a/pkgs/applications/video/epgstation/epgstation.1 b/pkgs/applications/video/epgstation/epgstation.1
+diff --git a/pkgs/applications/video/epgstation/generate.sh b/pkgs/applications/video/epgstation/generate.sh
+diff --git a/pkgs/applications/video/epgstation/package.json b/pkgs/applications/video/epgstation/package.json
+diff --git a/pkgs/applications/video/epgstation/use-mysql-over-domain-socket.patch b/pkgs/applications/video/epgstation/use-mysql-over-domain-socket.patch
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/b75887a4b1c35d3689888fe104066be204d2767b.patch
