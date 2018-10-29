@@ -1,24 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.2 -> 18.2.3
-Date: Mon, 29 Oct 2018 17:16:12 +0000
-Message-ID: <48733.c433997771@nixpkgs.nixlore.dev>
-In-Reply-To: <48733@nixpkgs.nixlore.dev>
-References: <48733@nixpkgs.nixlore.dev>
+Subject: Re: Rstudio qt error
+Date: Mon, 29 Oct 2018 18:05:15 +0000
+Message-ID: <48826.c434017488@nixpkgs.nixlore.dev>
+In-Reply-To: <48826@nixpkgs.nixlore.dev>
+References: <48826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-433997771
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48826#issuecomment-434017488
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 29 Oct 2018 09:55:58 -0700, David McFarland <notifications@github.com> wrote:
-> @dtzWill @vcunat This looks good to me.  The darwin failure is unrelated.  Any concerns with merging this?
+yeah, I was obviously wrong with this idea, sorry! I fixed this in some packages where a component was missing and could be added manually into `QT_PLUGIN_PATH`, I guess I'm missing something here as your expression works perfectly fine for me.
 
-Sounds good to me!
-
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/48733#issuecomment-433988764Non-text part: text/html
+Does `rstudio` itself work, when invoking `./result/bin/rstudio` from `nix-build -A rstudio`?
