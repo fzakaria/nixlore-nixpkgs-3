@@ -1,12 +1,12 @@
 From: "Vincent Ambo" <mail@tazj.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib/strings: Update documentation comments for doc generation
-Date: Mon, 29 Oct 2018 09:49:53 +0000
-Message-ID: <49383.patch.0560caa57893@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib/lists: Update documentation comments for doc generation
+Date: Mon, 29 Oct 2018 09:49:54 +0000
+Message-ID: <49383.patch.65f50a9bb01a@nixpkgs.nixlore.dev>
 In-Reply-To: <49383@nixpkgs.nixlore.dev>
 References: <49383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49383/commits/0560caa57893a3c8dd11aeece110672c720c9496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49383/commits/65f50a9bb01a6e2041db1a4e41449e8ea0436adc
 X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,477 +15,475 @@ Content-Transfer-Encoding: 8bit
 Updates documentation comments with extra information for nixdoc[1]
 compatibility.
 
-Some documentation strings have additionally been reworded for
-clarity.
-
-"Faux types" are added where applicable, but some functions do things
-that are not trivially representable in the type notation used so they
-were ignored for this purpose.
-
 [1]: https://github.com/tazjin/nixdoc
 ---
- lib/strings.nix | 204 ++++++++++++++++++++++++++++++++++++------------
- 1 file changed, 153 insertions(+), 51 deletions(-)
+ lib/lists.nix | 184 +++++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 136 insertions(+), 48 deletions(-)
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index 0c4095bb55cd..d6e449552ec4 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -12,6 +12,8 @@ rec {
- 
-   /* Concatenate a list of strings.
- 
-+    Type: concatStrings :: [string] -> string
+diff --git a/lib/lists.nix b/lib/lists.nix
+index 9ecd8f220038..be541427c247 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -1,4 +1,5 @@
+ # General list operations.
 +
-      Example:
-        concatStrings ["foo" "bar"]
-        => "foobar"
-@@ -20,15 +22,19 @@ rec {
+ { lib }:
+ with lib.trivial;
+ let
+@@ -8,21 +9,23 @@ rec {
  
-   /* Map a function over a list and concatenate the resulting strings.
+   inherit (builtins) head tail length isList elemAt concatLists filter elem genList;
  
-+    Type: concatMapStrings :: (a -> string) -> [a] -> string
+-  /*  Create a list consisting of a single element.  `singleton x' is
+-      sometimes more convenient with respect to indentation than `[x]'
++  /*  Create a list consisting of a single element.  `singleton x` is
++      sometimes more convenient with respect to indentation than `[x]`
+       when x spans multiple lines.
+ 
++      Type: singleton :: a -> [a]
 +
-      Example:
-        concatMapStrings (x: "a" + x) ["foo" "bar"]
-        => "afooabar"
+       Example:
+         singleton "foo"
+         => [ "foo" ]
    */
-   concatMapStrings = f: list: concatStrings (map f list);
+   singleton = x: [x];
  
--  /* Like `concatMapStrings' except that the f functions also gets the
-+  /* Like `concatMapStrings` except that the f functions also gets the
-      position as a parameter.
- 
-+     Type: concatImapStrings :: (int -> a -> string) -> [a] -> string
+-  /* “right fold” a binary function `op' between successive elements of
+-     `list' with `nul' as the starting value, i.e.,
+-     `foldr op nul [x_1 x_2 ... x_n] == op x_1 (op x_2 ... (op x_n nul))'.
+-     Type:
+-       foldr :: (a -> b -> b) -> b -> [a] -> b
++  /* “right fold” a binary function `op` between successive elements of
++     `list` with `nul' as the starting value, i.e.,
++     `foldr op nul [x_1 x_2 ... x_n] == op x_1 (op x_2 ... (op x_n nul))`.
 +
++     Type: foldr :: (a -> b -> b) -> b -> [a] -> b
+ 
       Example:
-        concatImapStrings (pos: x: "${toString pos}-${x}") ["foo" "bar"]
-        => "1-foo2-bar"
-@@ -37,17 +43,25 @@ rec {
+        concat = foldr (a: b: a + b) "z"
+@@ -42,16 +45,15 @@ rec {
+         else op (elemAt list n) (fold' (n + 1));
+     in fold' 0;
  
-   /* Place an element between each element of a list
+-  /* `fold' is an alias of `foldr' for historic reasons */
++  /* `fold` is an alias of `foldr` for historic reasons */
+   # FIXME(Profpatsch): deprecate?
+   fold = foldr;
  
-+     Type: intersperse :: a -> [a] -> [a]
+ 
+-  /* “left fold”, like `foldr', but from the left:
++  /* “left fold”, like `foldr`, but from the left:
+      `foldl op nul [x_1 x_2 ... x_n] == op (... (op (op nul x_1) x_2) ... x_n)`.
+ 
+-     Type:
+-       foldl :: (b -> a -> b) -> b -> [a] -> b
++     Type: foldl :: (b -> a -> b) -> b -> [a] -> b
+ 
+      Example:
+        lconcat = foldl (a: b: a + b) "z"
+@@ -70,16 +72,20 @@ rec {
+         else op (foldl' (n - 1)) (elemAt list n);
+     in foldl' (length list - 1);
+ 
+-  /* Strict version of `foldl'.
++  /* Strict version of `foldl`.
+ 
+      The difference is that evaluation is forced upon access. Usually used
+      with small whole results (in contract with lazily-generated list or large
+      lists where only a part is consumed.)
 +
-      Example:
-        intersperse "/" ["usr" "local" "bin"]
-        => ["usr" "/" "local" "/" "bin"].
++     Type: foldl' :: (b -> a -> b) -> b -> [a] -> b
    */
--  intersperse = separator: list:
-+  intersperse =
-+    # Separator to add between elements
-+    separator:
+   foldl' = builtins.foldl' or foldl;
+ 
+   /* Map with index starting from 0
+ 
++     Type: imap0 :: (int -> a -> b) -> [a] -> [b]
++
+      Example:
+        imap0 (i: v: "${v}-${toString i}") ["a" "b"]
+        => [ "a-0" "b-1" ]
+@@ -88,6 +94,8 @@ rec {
+ 
+   /* Map with index starting from 1
+ 
++     Type: imap1 :: (int -> a -> b) -> [a] -> [b]
++
+      Example:
+        imap1 (i: v: "${v}-${toString i}") ["a" "b"]
+        => [ "a-1" "b-2" ]
+@@ -96,6 +104,8 @@ rec {
+ 
+   /* Map and concatenate the result.
+ 
++     Type: concatMap :: (a -> [b]) -> [a] -> [b]
++
+      Example:
+        concatMap (x: [x] ++ ["z"]) ["a" "b"]
+        => [ "a" "z" "b" "z" ]
+@@ -118,15 +128,21 @@ rec {
+ 
+   /* Remove elements equal to 'e' from a list.  Useful for buildInputs.
+ 
++     Type: remove :: a -> [a] -> [a]
++
+      Example:
+        remove 3 [ 1 3 4 3 ]
+        => [ 1 4 ]
+   */
+-  remove = e: filter (x: x != e);
++  remove =
++    # Element to remove from the list
++    e: filter (x: x != e);
+ 
+   /* Find the sole element in the list matching the specified
+-     predicate, returns `default' if no such element exists, or
+-     `multiple' if there are multiple matching elements.
++     predicate, returns `default` if no such element exists, or
++     `multiple` if there are multiple matching elements.
++
++     Type: findSingle :: (a -> bool) -> a -> a -> [a] -> a
+ 
+      Example:
+        findSingle (x: x == 3) "none" "multiple" [ 1 3 3 ]
+@@ -136,14 +152,24 @@ rec {
+        findSingle (x: x == 3) "none" "multiple" [ 1 9 ]
+        => "none"
+   */
+-  findSingle = pred: default: multiple: list:
++  findSingle =
++    # Predicate
++    pred:
++    # Default value to return if element was not found.
++    default:
++    # Default value to return if more than one element was found
++    multiple:
 +    # Input list
 +    list:
-     if list == [] || length list == 1
-     then list
-     else tail (lib.concatMap (x: [separator x]) list);
+     let found = filter pred list; len = length found;
+     in if len == 0 then default
+       else if len != 1 then multiple
+       else head found;
  
-   /* Concatenate a list of strings with a separator between each element
+   /* Find the first element in the list matching the specified
+-     predicate or returns `default' if no such element exists.
++     predicate or return `default` if no such element exists.
++
++     Type: findFirst :: (a -> bool) -> a -> [a] -> a
  
-+     Type: concatStringsSep :: string -> [string] -> string
+      Example:
+        findFirst (x: x > 3) 7 [ 1 6 4 ]
+@@ -151,12 +177,20 @@ rec {
+        findFirst (x: x > 9) 7 [ 1 6 4 ]
+        => 7
+   */
+-  findFirst = pred: default: list:
++  findFirst =
++    # Predicate
++    pred:
++    # Default value to return
++    default:
++    # Input list
++    list:
+     let found = filter pred list;
+     in if found == [] then default else head found;
+ 
+-  /* Return true iff function `pred' returns true for at least element
+-     of `list'.
++  /* Return true if function `pred` returns true for at least one
++     element of `list`.
++
++     Type: any :: (a -> bool) -> [a] -> bool
+ 
+      Example:
+        any isString [ 1 "a" { } ]
+@@ -166,8 +200,10 @@ rec {
+   */
+   any = builtins.any or (pred: foldr (x: y: if pred x then true else y) false);
+ 
+-  /* Return true iff function `pred' returns true for all elements of
+-     `list'.
++  /* Return true if function `pred` returns true for all elements of
++     `list`.
++
++     Type: all :: (a -> bool) -> [a] -> bool
+ 
+      Example:
+        all (x: x < 3) [ 1 2 ]
+@@ -177,19 +213,25 @@ rec {
+   */
+   all = builtins.all or (pred: foldr (x: y: if pred x then y else false) true);
+ 
+-  /* Count how many times function `pred' returns true for the elements
+-     of `list'.
++  /* Count how many elements of `list` match the supplied predicate
++     function.
++
++     Type: count :: (a -> bool) -> [a] -> int
+ 
+      Example:
+        count (x: x == 3) [ 3 2 3 4 6 ]
+        => 2
+   */
+-  count = pred: foldl' (c: x: if pred x then c + 1 else c) 0;
++  count =
++    # Predicate
++    pred: foldl' (c: x: if pred x then c + 1 else c) 0;
+ 
+   /* Return a singleton list or an empty list, depending on a boolean
+      value.  Useful when building lists with optional elements
+      (e.g. `++ optional (system == "i686-linux") flashplayer').
+ 
++     Type: optional :: bool -> a -> [a]
 +
       Example:
-         concatStringsSep "/" ["usr" "local" "bin"]
-         => "usr/local/bin"
-@@ -55,43 +69,77 @@ rec {
-   concatStringsSep = builtins.concatStringsSep or (separator: list:
-     concatStrings (intersperse separator list));
+        optional true "foo"
+        => [ "foo" ]
+@@ -200,13 +242,19 @@ rec {
  
--  /* First maps over the list and then concatenates it.
-+  /* Maps a function over a list of strings and then concatenates the
-+     result with the specified separator interspersed between
-+     elements.
-+
-+     Type: concatMapStringsSep :: string -> (string -> string) -> [string] -> string
+   /* Return a list or an empty list, depending on a boolean value.
  
-      Example:
-         concatMapStringsSep "-" (x: toUpper x)  ["foo" "bar" "baz"]
-         => "FOO-BAR-BAZ"
-   */
--  concatMapStringsSep = sep: f: list: concatStringsSep sep (map f list);
-+  concatMapStringsSep =
-+    # Separator to add between elements
-+    sep:
-+    # Function to map over the list
-+    f:
-+    # List of input strings
-+    list: concatStringsSep sep (map f list);
- 
--  /* First imaps over the list and then concatenates it.
-+  /* Same as `concatMapStringsSep`, but the mapping function
-+     additionally receives the position of its argument.
- 
--     Example:
-+     Type: concatMapStringsSep :: string -> (int -> string -> string) -> [string] -> string
- 
-+     Example:
-        concatImapStringsSep "-" (pos: x: toString (x / pos)) [ 6 6 6 ]
-        => "6-3-2"
-   */
--  concatImapStringsSep = sep: f: list: concatStringsSep sep (lib.imap1 f list);
-+  concatImapStringsSep =
-+    # Separator to add between elements
-+    sep:
-+    # Function that receives elements and their positions
-+    f:
-+    # List of input strings
-+    list: concatStringsSep sep (lib.imap1 f list);
- 
--  /* Construct a Unix-style search path consisting of each `subDir"
--     directory of the given list of packages.
-+  /* Construct a Unix-style, colon-separated search path consisting of
-+     the given `subDir` appended to each of the given paths.
-+
-+     Type: makeSearchPath :: string -> [string] -> string
- 
-      Example:
-        makeSearchPath "bin" ["/root" "/usr" "/usr/local"]
-        => "/root/bin:/usr/bin:/usr/local/bin"
--       makeSearchPath "bin" ["/"]
--       => "//bin"
-+       makeSearchPath "bin" [""]
-+       => "/bin"
-   */
--  makeSearchPath = subDir: packages:
--    concatStringsSep ":" (map (path: path + "/" + subDir) (builtins.filter (x: x != null) packages));
-+  makeSearchPath =
-+    # Directory name to append
-+    subDir:
-+    # List of base paths
-+    paths:
-+    concatStringsSep ":" (map (path: path + "/" + subDir) (builtins.filter (x: x != null) paths));
-+
-+  /* Construct a Unix-style search path by appending the given
-+     `subDir` to the specified `output` of each of the packages. If no
-+     output by the given name is found, fallback to `.out` and then to
-+     the default.
- 
--  /* Construct a Unix-style search path, using given package output.
--     If no output is found, fallback to `.out` and then to the default.
-+     Type: string -> string -> [package] -> string
- 
-      Example:
-        makeSearchPathOutput "dev" "bin" [ pkgs.openssl pkgs.zlib ]
-        => "/nix/store/9rz8gxhzf8sw4kf2j2f1grr49w8zx5vj-openssl-1.0.1r-dev/bin:/nix/store/wwh7mhwh269sfjkm6k5665b5kgp7jrk2-zlib-1.2.8/bin"
-   */
--  makeSearchPathOutput = output: subDir: pkgs: makeSearchPath subDir (map (lib.getOutput output) pkgs);
-+  makeSearchPathOutput =
-+    # Package output to use
-+    output:
-+    # Directory name to append
-+    subDir:
-+    # List of packages
-+    pkgs: makeSearchPath subDir (map (lib.getOutput output) pkgs);
- 
-   /* Construct a library search path (such as RPATH) containing the
-      libraries for a set of packages
-@@ -117,13 +165,12 @@ rec {
- 
-   /* Construct a perl search path (such as $PERL5LIB)
- 
--     FIXME(zimbatm): this should be moved in perl-specific code
--
-      Example:
-        pkgs = import <nixpkgs> { }
-        makePerlPath [ pkgs.perlPackages.libnet ]
-        => "/nix/store/n0m1fk9c960d8wlrs62sncnadygqqc6y-perl-Net-SMTP-1.25/lib/perl5/site_perl"
-   */
-+  # FIXME(zimbatm): this should be moved in perl-specific code
-   makePerlPath = makeSearchPathOutput "lib" "lib/perl5/site_perl";
- 
-   /* Construct a perl search path recursively including all dependencies (such as $PERL5LIB)
-@@ -138,34 +185,51 @@ rec {
-   /* Depending on the boolean `cond', return either the given string
-      or the empty string. Useful to concatenate against a bigger string.
- 
-+     Type: optionalString :: bool -> string -> string
++     Type: optionals :: bool -> [a] -> [a]
 +
       Example:
-        optionalString true "some-string"
-        => "some-string"
-        optionalString false "some-string"
-        => ""
+        optionals true [ 2 3 ]
+        => [ 2 3 ]
+        optionals false [ 2 3 ]
+        => [ ]
    */
--  optionalString = cond: string: if cond then string else "";
-+  optionalString =
+-  optionals = cond: elems: if cond then elems else [];
++  optionals =
 +    # Condition
 +    cond:
-+    # String to return if condition is true
-+    string: if cond then string else "";
++    # List to return if condition is true
++    elems: if cond then elems else [];
  
-   /* Determine whether a string has given prefix.
  
-+     Type: hasPrefix :: string -> string -> bool
+   /* If argument is a list, return it; else, wrap it in a singleton
+@@ -223,20 +271,28 @@ rec {
+ 
+   /* Return a list of integers from `first' up to and including `last'.
+ 
++     Type: range :: int -> int -> [int]
 +
       Example:
-        hasPrefix "foo" "foobar"
-        => true
-        hasPrefix "foo" "barfoo"
-        => false
-   */
--  hasPrefix = pref: str:
--    substring 0 (stringLength pref) str == pref;
-+  hasPrefix =
-+    # Prefix to check for
-+    pref:
-+    # Input string
-+    str: substring 0 (stringLength pref) str == pref;
- 
-   /* Determine whether a string has given suffix.
- 
-+     Type: hasSuffix :: string -> string -> bool
-+
-      Example:
-        hasSuffix "foo" "foobar"
-        => false
-        hasSuffix "foo" "barfoo"
-        => true
-   */
--  hasSuffix = suffix: content:
-+  hasSuffix =
-+    # Suffix to check for
-+    suffix:
-+    # Input string
-+    content:
-     let
-       lenContent = stringLength content;
-       lenSuffix = stringLength suffix;
-@@ -180,6 +244,8 @@ rec {
-      Also note that Nix treats strings as a list of bytes and thus doesn't
-      handle unicode.
- 
-+     Type: stringtoCharacters :: string -> [string]
-+
-      Example:
-        stringToCharacters ""
+        range 2 4
+        => [ 2 3 4 ]
+        range 3 2
         => [ ]
-@@ -194,18 +260,25 @@ rec {
-   /* Manipulate a string character by character and replace them by
-      strings before concatenating the results.
+   */
+-  range = first: last:
++  range =
++    # First integer in the range
++    first:
++    # Last integer in the range
++    last:
+     if first > last then
+       []
+     else
+       genList (n: first + n) (last - first + 1);
  
-+     Type: stringAsChars :: (string -> string) -> string -> string
+-  /* Splits the elements of a list in two lists, `right' and
+-     `wrong', depending on the evaluation of a predicate.
++  /* Splits the elements of a list in two lists, `right` and
++     `wrong`, depending on the evaluation of a predicate.
++
++     Type: (a -> bool) -> [a] -> { right :: [a], wrong :: [a] }
+ 
+      Example:
+        partition (x: x > 2) [ 5 1 2 3 4 ]
+@@ -252,7 +308,7 @@ rec {
+   /* Splits the elements of a list into many lists, using the return value of a predicate.
+      Predicate should return a string which becomes keys of attrset `groupBy' returns.
+ 
+-     `groupBy'' allows to customise the combining function and initial value
++     `groupBy'` allows to customise the combining function and initial value
+ 
+      Example:
+        groupBy (x: boolToString (x > 2)) [ 5 1 2 3 4 ]
+@@ -268,10 +324,6 @@ rec {
+             xfce  = [ { name = "xfce";  script = "xfce4-session &"; } ];
+           }
+ 
+-
+-     groupBy' allows to customise the combining function and initial value
+-
+-     Example:
+        groupBy' builtins.add 0 (x: boolToString (x > 2)) [ 5 1 2 3 4 ]
+        => { true = 12; false = 3; }
+   */
+@@ -289,17 +341,27 @@ rec {
+      the merging stops at the shortest. How both lists are merged is defined
+      by the first argument.
+ 
++     Type: zipListsWith :: (a -> b -> c) -> [a] -> [b] -> [c]
 +
       Example:
-        stringAsChars (x: if x == "a" then "i" else x) "nax"
-        => "nix"
+        zipListsWith (a: b: a + b) ["h" "l"] ["e" "o"]
+        => ["he" "lo"]
    */
--  stringAsChars = f: s:
--    concatStrings (
-+  stringAsChars =
-+    # Function to map over each individual character
+-  zipListsWith = f: fst: snd:
++  zipListsWith =
++    # Function to zip elements of both lists
 +    f:
-+    # Input string
-+    s: concatStrings (
-       map f (stringToCharacters s)
-     );
++    # First list
++    fst:
++    # Second list
++    snd:
+     genList
+       (n: f (elemAt fst n) (elemAt snd n)) (min (length fst) (length snd));
  
--  /* Escape occurrence of the elements of ‘list’ in ‘string’ by
-+  /* Escape occurrence of the elements of `list` in `string` by
-      prefixing it with a backslash.
+   /* Merges two lists of the same size together. If the sizes aren't the same
+      the merging stops at the shortest.
  
-+     Type: escape :: [string] -> string -> string
++     Type: zipLists :: [a] -> [b] -> [{ fst :: a, snd :: b}]
 +
       Example:
-        escape ["(" ")"] "(foo)"
-        => "\\(foo\\)"
-@@ -214,6 +287,8 @@ rec {
+        zipLists [ 1 2 ] [ "a" "b" ]
+        => [ { fst = 1; snd = "a"; } { fst = 2; snd = "b"; } ]
+@@ -308,6 +370,8 @@ rec {
  
-   /* Quote string to be used safely within the Bourne shell.
+   /* Reverse the order of the elements of a list.
  
-+     Type: escapeShellArg :: string -> string
++     Type: reverseList :: [a] -> [a]
 +
       Example:
-        escapeShellArg "esc'ape\nme"
-        => "'esc'\\''ape\nme'"
-@@ -222,6 +297,8 @@ rec {
  
-   /* Quote all arguments to be safely passed to the Bourne shell.
+        reverseList [ "b" "o" "j" ]
+@@ -321,8 +385,7 @@ rec {
+      `before a b == true` means that `b` depends on `a` (there's an
+      edge from `b` to `a`).
  
-+     Type: escapeShellArgs :: [string] -> string
-+
-      Example:
-        escapeShellArgs ["one" "two three" "four'five"]
-        => "'one' 'two three' 'four'\\''five'"
-@@ -230,13 +307,15 @@ rec {
+-     Examples:
+-
++     Example:
+          listDfs true hasPrefix [ "/home/user" "other" "/" "/home" ]
+            == { minimal = "/";                  # minimal element
+                 visited = [ "/home/user" ];     # seen elements (in reverse order)
+@@ -336,7 +399,6 @@ rec {
+                 rest    = [ "/home" "other" ];  # everything else
  
-   /* Turn a string into a Nix expression representing that string
- 
-+     Type: string -> string
-+
-      Example:
-        escapeNixString "hello\${}\n"
-        => "\"hello\\\${}\\n\""
-   */
-   escapeNixString = s: escape ["$"] (builtins.toJSON s);
- 
--  /* Obsolete - use replaceStrings instead. */
-+  # Obsolete - use replaceStrings instead.
-   replaceChars = builtins.replaceStrings or (
-     del: new: s:
+    */
+-
+   listDfs = stopOnCycles: before: list:
      let
-@@ -256,6 +335,8 @@ rec {
+       dfs' = us: visited: rest:
+@@ -361,7 +423,7 @@ rec {
+      `before a b == true` means that `b` should be after `a`
+      in the result.
  
-   /* Converts an ASCII string to lower-case.
+-     Examples:
++     Example:
  
-+     Type: toLower :: string -> string
-+
-      Example:
-        toLower "HOME"
-        => "home"
-@@ -264,6 +345,8 @@ rec {
+          toposort hasPrefix [ "/home/user" "other" "/" "/home" ]
+            == { result = [ "/" "/home" "/home/user" "other" ]; }
+@@ -376,7 +438,6 @@ rec {
+          toposort (a: b: a < b) [ 3 2 1 ] == { result = [ 1 2 3 ]; }
  
-   /* Converts an ASCII string to upper-case.
- 
-+     Type: toUpper :: string -> string
-+
-      Example:
-        toUpper "home"
-        => "HOME"
-@@ -273,7 +356,7 @@ rec {
-   /* Appends string context from another string.  This is an implementation
-      detail of Nix.
- 
--     Strings in Nix carry an invisible `context' which is a list of strings
-+     Strings in Nix carry an invisible `context` which is a list of strings
-      representing store paths.  If the string is later used in a derivation
-      attribute, the derivation will properly populate the inputDrvs and
-      inputSrcs.
-@@ -319,8 +402,9 @@ rec {
-     in
-       recurse 0 0;
- 
--  /* Return the suffix of the second argument if the first argument matches
--     its prefix.
-+  /* Return a string without the specified prefix, if the prefix matches.
-+
-+     Type: string -> string -> string
- 
-      Example:
-        removePrefix "foo." "foo.bar.baz"
-@@ -328,18 +412,23 @@ rec {
-        removePrefix "xxx" "foo.bar.baz"
-        => "foo.bar.baz"
-   */
--  removePrefix = pre: s:
-+  removePrefix =
-+    # Prefix to remove if it matches
-+    prefix:
-+    # Input string
-+    str:
+    */
+-
+   toposort = before: list:
      let
--      preLen = stringLength pre;
--      sLen = stringLength s;
-+      preLen = stringLength prefix;
-+      sLen = stringLength str;
-     in
--      if hasPrefix pre s then
--        substring preLen (sLen - preLen) s
-+      if hasPrefix prefix str then
-+        substring preLen (sLen - preLen) str
-       else
--        s;
-+        str;
+       dfsthis = listDfs true before list;
+@@ -467,26 +528,38 @@ rec {
+ 
+   /* Return the first (at most) N elements of a list.
+ 
++     Type: take :: int -> [a] -> [a]
 +
-+  /* Return a string without the specified suffix, if the suffix matches.
- 
--  /* Return the prefix of the second argument if the first argument matches
--     its suffix.
-+     Type: string -> string -> string
- 
       Example:
-        removeSuffix "front" "homefront"
-@@ -347,17 +436,21 @@ rec {
-        removeSuffix "xxx" "homefront"
-        => "homefront"
+        take 2 [ "a" "b" "c" "d" ]
+        => [ "a" "b" ]
+        take 2 [ ]
+        => [ ]
    */
--  removeSuffix = suf: s:
-+  removeSuffix =
-+    # Suffix to remove if it matches
-+    suffix:
-+    # Input string
-+    str:
-     let
--      sufLen = stringLength suf;
--      sLen = stringLength s;
-+      sufLen = stringLength suffix;
-+      sLen = stringLength str;
-     in
--      if sufLen <= sLen && suf == substring (sLen - sufLen) sufLen s then
--        substring 0 (sLen - sufLen) s
-+      if sufLen <= sLen && suffix == substring (sLen - sufLen) sufLen str then
-+        substring 0 (sLen - sufLen) str
-       else
--        s;
-+        str;
+-  take = count: sublist 0 count;
++  take =
++    # Number of elements to take
++    count: sublist 0 count;
  
--  /* Return true iff string v1 denotes a version older than v2.
-+  /* Return true if string v1 denotes a version older than v2.
+   /* Remove the first (at most) N elements of a list.
  
++     Type: drop :: int -> [a] -> [a]
++
       Example:
-        versionOlder "1.1" "1.2"
-@@ -367,7 +460,7 @@ rec {
+        drop 2 [ "a" "b" "c" "d" ]
+        => [ "c" "d" ]
+        drop 2 [ ]
+        => [ ]
    */
-   versionOlder = v1: v2: builtins.compareVersions v2 v1 == 1;
+-  drop = count: list: sublist count (length list) list;
++  drop =
++    # Number of elements to drop
++    count:
++    # Input list
++    list: sublist count (length list) list;
++
++  /* Return a list consisting of at most `count` elements of `list`,
++     starting at index `start`.
  
--  /* Return true iff string v1 denotes a version equal to or newer than v2.
-+  /* Return true if string v1 denotes a version equal to or newer than v2.
+-  /* Return a list consisting of at most ‘count’ elements of ‘list’,
+-     starting at index ‘start’.
++     Type: sublist :: int -> int -> [a] -> [a]
  
       Example:
-        versionAtLeast "1.1" "1.0"
-@@ -459,6 +552,11 @@ rec {
-   /* Create a fixed width string with additional prefix to match
-      required width.
- 
-+     This function will fail if the input string is longer than the
-+     requested length.
-+
-+     Type: fixedWidthString :: int -> string -> string
-+
-      Example:
-        fixedWidthString 5 "0" (toString 15)
-        => "00015"
-@@ -506,8 +604,9 @@ rec {
-     && builtins.substring 0 1 (toString x) == "/"
-     && dirOf x == builtins.storeDir;
- 
--  /* Convert string to int
--     Obviously, it is a bit hacky to use fromJSON that way.
-+  /* Parse a string string as an int.
-+
-+     Type: string -> int
- 
-      Example:
-        toInt "1337"
-@@ -517,17 +616,18 @@ rec {
-        toInt "3.14"
-        => error: floating point JSON numbers are not supported
+        sublist 1 3 [ "a" "b" "c" "d" "e" ]
+@@ -494,7 +567,13 @@ rec {
+        sublist 1 3 [ ]
+        => [ ]
    */
-+  # Obviously, it is a bit hacky to use fromJSON this way.
-   toInt = str:
-     let may_be_int = builtins.fromJSON str; in
-     if builtins.isInt may_be_int
-     then may_be_int
-     else throw "Could not convert ${str} to int.";
+-  sublist = start: count: list:
++  sublist =
++    # Index at which to start the sublist
++    start:
++    # Number of elements to take
++    count:
++    # Input list
++    list:
+     let len = length list; in
+     genList
+       (n: elemAt list (n + start))
+@@ -504,6 +583,10 @@ rec {
  
--  /* Read a list of paths from `file', relative to the `rootPath'. Lines
--     beginning with `#' are treated as comments and ignored. Whitespace
--     is significant.
-+  /* Read a list of paths from `file`, relative to the `rootPath`.
-+     Lines beginning with `#` are treated as comments and ignored.
-+     Whitespace is significant.
+   /* Return the last element of a list.
  
--     NOTE: this function is not performant and should be avoided
-+     NOTE: This function is not performant and should be avoided.
- 
-      Example:
-        readPathsFromFile /prefix
-@@ -549,6 +649,8 @@ rec {
- 
-   /* Read the contents of a file removing the trailing \n
- 
-+     Type: fileContents :: path -> string
++     This function throws an error if the list is empty.
++
++     Type: last :: [a] -> a
 +
       Example:
-        $ echo "1.0" > ./version
+        last [ 1 2 3 ]
+        => 3
+@@ -512,7 +595,11 @@ rec {
+     assert lib.assertMsg (list != []) "lists.last: list must not be empty!";
+     elemAt list (length list - 1);
  
+-  /* Return all elements but the last
++  /* Return all elements but the last.
++
++     This function throws an error if the list is empty.
++
++     Type: init :: [a] -> [a]
+ 
+      Example:
+        init [ 1 2 3 ]
+@@ -523,7 +610,7 @@ rec {
+     take (length list - 1) list;
+ 
+ 
+-  /* return the image of the cross product of some lists by a function
++  /* Return the image of the cross product of some lists by a function.
+ 
+     Example:
+       crossLists (x:y: "${toString x}${toString y}") [[1 2] [3 4]]
+@@ -534,8 +621,9 @@ rec {
+ 
+   /* Remove duplicate elements from the list. O(n^2) complexity.
+ 
+-     Example:
++     Type: unique :: [a] -> [a]
+ 
++     Example:
+        unique [ 3 2 3 4 ]
+        => [ 3 2 4 ]
+    */
