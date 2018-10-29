@@ -1,33 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: provide repstopdf
-Date: Mon, 29 Oct 2018 18:37:51 +0000
-Message-ID: <49416.c434030241@nixpkgs.nixlore.dev>
-In-Reply-To: <49416@nixpkgs.nixlore.dev>
-References: <49416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
+Date: Mon, 29 Oct 2018 18:39:19 +0000
+Message-ID: <49403.c434030747@nixpkgs.nixlore.dev>
+In-Reply-To: <49403@nixpkgs.nixlore.dev>
+References: <49403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416#issuecomment-434030241
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-434030747
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49416&attempt_id=999dd465-b2b7-40e7-be27-95c9e476c83e)
+> Do we have some intermediate path that we can go without pulling in all those dependencies for all the tests?
 
-Attempted: texlive.combined.scheme-minimal
-
-The following builds were skipped because they don't evaluate on aarch64-linux: texlive.combined.scheme-full
-
-Partial log (click to expand)
-```
-'/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018/bin/fmtutil-sys' -> '/nix/store/inkiad0nm0764a9dvk22yshdcj3rcn11-texlive-tetex-3.0/scripts/texlive/fmtutil-sys.sh'
-'/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018/bin/fmtutil-user' -> '/nix/store/inkiad0nm0764a9dvk22yshdcj3rcn11-texlive-tetex-3.0/scripts/texlive/fmtutil-user.sh'
-'/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018/bin/rungs' -> '/nix/store/qhmxgxmcajhdvwiy1l1nb46wg22sijmz-texlive-texlive-scripts-2018/scripts/texlive/rungs.tlu'
-'/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018/bin/updmap-sys' -> '/nix/store/inkiad0nm0764a9dvk22yshdcj3rcn11-texlive-tetex-3.0/scripts/texlive/updmap-sys.sh'
-'/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018/bin/updmap-user' -> '/nix/store/inkiad0nm0764a9dvk22yshdcj3rcn11-texlive-tetex-3.0/scripts/texlive/updmap-user.sh'
-Wrapping './bin/fmtutil-user' and patching shebang '/bin/sh'
-Wrapping './bin/rungs' and patching shebang '/usr/bin/env texlua'
-Wrapping './bin/simpdftex' and patching shebang '/bin/sh'
-Wrapping './bin/updmap-user' and patching shebang '/bin/sh'
-/nix/store/yyx6x9h8xdhzxxnr114s14sxph2l7h29-texlive-combined-minimal-2018
-```
+I'm not sure there is. Maybe it's better to have two variants `qemu_test_minimal` (the minimum needed to run the automated tests on Hydra) and `qemu_test` (for `nixos-build-vms` and developing/building nixos tests. But that would require some refactoring.
