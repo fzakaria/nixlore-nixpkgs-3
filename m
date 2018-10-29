@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoviewer: 1.5.0 -> 1.6.4
-Date: Mon, 29 Oct 2018 10:54:22 +0000
-Message-ID: <49307.c433867709@nixpkgs.nixlore.dev>
-In-Reply-To: <49307@nixpkgs.nixlore.dev>
-References: <49307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
+Date: Mon, 29 Oct 2018 10:54:24 +0000
+Message-ID: <49079.rc228878263@nixpkgs.nixlore.dev>
+In-Reply-To: <49079.rc228251672@nixpkgs.nixlore.dev>
+References: <49079@nixpkgs.nixlore.dev> <49079.rc228251672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49307#issuecomment-433867709
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#discussion_r228878263
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49307&attempt_id=99c743a8-2eb4-46f3-97dc-0232343f5f59)
+> diff --git a/pkgs/development/libraries/libmikmod/default.nix b/pkgs/development/libraries/libmikmod/default.nix
+> @@ -11,10 +11,10 @@ in stdenv.mkDerivation rec {
+> [...]
+>    buildInputs = [ texinfo ]
+> -    ++ optionals stdenv.isLinux [ alsaLib libpulseaudio ]
+> -    ++ optional stdenv.isDarwin CoreAudio;
+> +    ++ optional stdenv.isLinux alsaLib;
+>    propagatedBuildInputs =
+> -    optional stdenv.isLinux libpulseaudio;
+> +    optional stdenv.isLinux libpulseaudio
+> +    ++ optional stdenv.isDarwin CoreAudio;
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: ahoviewer
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+👍 Dropped that commit.
