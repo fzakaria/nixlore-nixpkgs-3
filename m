@@ -1,12 +1,12 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/darkhttpd: module to enable darkhttpd
-Date: Mon, 29 Oct 2018 02:57:22 +0000
-Message-ID: <48036.rc228785263@nixpkgs.nixlore.dev>
+Date: Mon, 29 Oct 2018 03:03:46 +0000
+Message-ID: <48036.rc228786155@nixpkgs.nixlore.dev>
 In-Reply-To: <48036.rc228682735@nixpkgs.nixlore.dev>
 References: <48036@nixpkgs.nixlore.dev> <48036.rc228682735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48036#discussion_r228785263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48036#discussion_r228786155
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      default = 80;
 > +      type = int;
 
-Any particular reason other than shaving off 2 bytes?
+6 bytes.... :man_facepalming:
