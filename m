@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: 1.2rc2 -> 1.2.0
-Date: Mon, 29 Oct 2018 16:05:39 +0000
-Message-ID: <49305.c433969857@nixpkgs.nixlore.dev>
-In-Reply-To: <49305@nixpkgs.nixlore.dev>
-References: <49305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
+Date: Mon, 29 Oct 2018 16:09:21 +0000
+Message-ID: <49403.c433971250@nixpkgs.nixlore.dev>
+In-Reply-To: <49403@nixpkgs.nixlore.dev>
+References: <49403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49305#issuecomment-433969857
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-433971250
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49305&attempt_id=66679c6c-0b5e-4f99-80b2-47ac2e61d78f)
+This removes the possibility to log in to testing machines interactively `nix-build some-test.nix -A driver` and then running `result/bin/nixos-test-driver` or `result/bin/nixos-run-vms`, which I think is a crucial feature for developing and debugging nixos tests. 
 
-Attempted: speex
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev/lib
-patching script interpreter paths in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
-checking for references to /build in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
-checking for references to /build in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc...
-/nix/store/vvd6byj4hxhdsmia7zqr6qmxc4ga43b3-speex-1.2.0
-```
+It also breaks `nixos-build-vms` which uses `qemu_test` by default because the resulting VMs are headless and non-interactive.
