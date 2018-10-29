@@ -1,63 +1,62 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libosmium: init at 2.14.2
-Date: Mon, 29 Oct 2018 23:15:52 +0000
-Message-ID: <49429.patch.78dbe6954362@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] osmium-tool: init at 1.9.1
+Date: Mon, 29 Oct 2018 23:15:53 +0000
+Message-ID: <49429.patch.295cae7f1c8a@nixpkgs.nixlore.dev>
 In-Reply-To: <49429@nixpkgs.nixlore.dev>
 References: <49429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429/commits/78dbe695436200b0d6ffd5f85f372411700afb6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429/commits/295cae7f1c8a609116acb0637178b829e116500b
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libosmium/default.nix           | 24 +++++++++++++++++++
+ .../applications/misc/osmium-tool/default.nix | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/libraries/libosmium/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/misc/osmium-tool/default.nix
 
-diff --git a/pkgs/development/libraries/libosmium/default.nix b/pkgs/development/libraries/libosmium/default.nix
+diff --git a/pkgs/applications/misc/osmium-tool/default.nix b/pkgs/applications/misc/osmium-tool/default.nix
 new file mode 100644
-index 000000000000..e889a3cb275c
+index 000000000000..36e58cf5070b
 --- /dev/null
-+++ b/pkgs/development/libraries/libosmium/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, cmake, protozero, expat, zlib, bzip2, boost }:
++++ b/pkgs/applications/misc/osmium-tool/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchFromGitHub, cmake, libosmium, protozero, boost, bzip2, zlib, expat }:
 +
 +stdenv.mkDerivation rec {
-+  name = "libosmium-${version}";
-+  version = "2.14.2";
++  name = "osmium-tool-${version}";
++  version = "1.9.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "osmcode";
-+    repo = "libosmium";
++    repo = "osmium-tool";
 +    rev = "v${version}";
-+    sha256 = "123ri1l0a2b9fljgpwsl7z2w4i3kmgxz79d4ns9z4mwbp8sw0250";
++    sha256 = "1cwabjbrdpqbi2gl7448sgniiwwa73avi9l6pnvh4r0jia2wi5wk";
 +  };
 +
 +  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ protozero zlib bzip2 expat boost ];
-+
++  buildInputs = [ libosmium protozero boost bzip2 zlib expat ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Fast and flexible C++ library for working with OpenStreetMap data";
-+    homepage = "https://osmcode.org/libosmium/";
-+    license = licenses.boost;
++    description = "Multipurpose command line tool for working with OpenStreetMap data based on the Osmium library";
++    homepage = "https://osmcode.org/osmium-tool/";
++    license = with licenses; [ gpl3 mit bsd3 ];
 +    maintainers = with maintainers; [ das-g ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 01e40a995b37..f2d735497e36 100644
+index f2d735497e36..031104880162 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10976,6 +10976,8 @@ with pkgs;
+@@ -18267,6 +18267,8 @@ with pkgs;
  
-   libosip_3 = callPackage ../development/libraries/osip/3.nix {};
+   osmctools = callPackage ../applications/misc/osmctools { };
  
-+  libosmium = callPackage ../development/libraries/libosmium { };
++  osmium-tool = callPackage ../applications/misc/osmium-tool { };
 +
-   libosmocore = callPackage ../applications/misc/libosmocore { };
+   owamp = callPackage ../applications/networking/owamp { };
  
-   libosmpbf = callPackage ../development/libraries/libosmpbf {};
+   vivaldi = callPackage ../applications/networking/browsers/vivaldi {};
