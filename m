@@ -1,76 +1,109 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] pythonPackages.cairosvg1: init at 1.0.22
-Date: Mon, 29 Oct 2018 16:40:14 +0000
-Message-ID: <49409.patch.cfaf696a7b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] pythonPackages.thumbor: run tests
+Date: Mon, 29 Oct 2018 16:40:15 +0000
+Message-ID: <49409.patch.336f11c3b16a@nixpkgs.nixlore.dev>
 In-Reply-To: <49409@nixpkgs.nixlore.dev>
 References: <49409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/cfaf696a7b5679c67682d8b8eddf73fd848e7187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/336f11c3b16a037aedd8b7201b794d7edc18a3ab
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cairosvg/1_x.nix           | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/cairosvg/1_x.nix
+ .../python-modules/thumbor/default.nix        | 56 +++++++++++++++----
+ 1 file changed, 44 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cairosvg/1_x.nix b/pkgs/development/python-modules/cairosvg/1_x.nix
-new file mode 100644
-index 000000000000..b6d40a5fdb70
---- /dev/null
-+++ b/pkgs/development/python-modules/cairosvg/1_x.nix
-@@ -0,0 +1,37 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, cairocffi, nose, fontconfig
-+, cssselect2, defusedxml, pillow, tinycss2 }:
-+
-+# CairoSVG 2.x dropped support for Python 2 so offer CairoSVG 1.x as an
-+# alternative
-+buildPythonPackage rec {
-+  pname = "CairoSVG";
-+  version = "1.0.22";
-+
-+  # PyPI doesn't include tests so use GitHub
+diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
+index ec33a5020d47..4ab443afbff4 100644
+--- a/pkgs/development/python-modules/thumbor/default.nix
++++ b/pkgs/development/python-modules/thumbor/default.nix
+@@ -1,6 +1,8 @@
+-{ buildPythonPackage, tornado, pycrypto, pycurl, pytz
+-, pillow, derpconf, python_magic, pexif, libthumbor, opencv, webcolors
+-, piexif, futures, statsd, thumborPexif, fetchPypi, isPy3k, lib
++{ buildPythonPackage, python, tornado, pycrypto, pycurl, pytz
++, pillow, derpconf, python_magic, libthumbor, webcolors
++, piexif, futures, statsd, thumborPexif, fetchFromGitHub, isPy3k, lib
++, mock, raven, nose, yanc, remotecv, pyssim, cairosvg1, preggy, opencv3
++, pkgs, coreutils
+ }:
+ 
+ buildPythonPackage rec {
+@@ -9,16 +11,38 @@ buildPythonPackage rec {
+ 
+   disabled = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1icfnzwzi5lvnh576n7v3r819jaw15ph9ja2w3fwg5z9qs40xvl8";
++  # Tests aren't included in PyPI tarball so use GitHub instead
 +  src = fetchFromGitHub {
-+    owner = "Kozea";
++    owner = pname;
 +    repo = pname;
 +    rev = version;
-+    sha256 = "15z0cag5s79ghhrlgs5xc9ayvzzdr3v8151vf6k819f1drsfjfxl";
-+  };
-+
-+  propagatedBuildInputs = [ cairocffi ];
-+
-+  checkInputs = [ nose fontconfig cssselect2 defusedxml pillow tinycss2 ];
-+
-+  # Almost all tests just fail. Not sure how to fix them.
-+  doCheck = false;
-+
-+  # checkInputs = [ nose fontconfig cssselect2 defusedxml pillow tinycss2 ];
-+
-+  # checkPhase = ''
-+  #   FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf nosetests .
-+  # '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://cairosvg.org;
-+    license = licenses.lgpl3;
-+    description = "SVG converter based on Cairo";
-+    maintainers = with maintainers; [ jluttine ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b55c18734b01..d1153e449b30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1140,6 +1140,8 @@ in {
++    sha256 = "1ys5ymwbvgh2ir85g9nyrzzf8vgi16j6pzzi53b0rgjx0kwlmnxg";
+   };
  
-   cairocffi = callPackage ../development/python-modules/cairocffi {};
+   postPatch = ''
+     substituteInPlace "setup.py" \
+       --replace '"argparse",' "" ${lib.optionalString isPy3k ''--replace '"futures",' ""''}
++    substituteInPlace "tests/test_utils.py" \
++      --replace "/bin/ls" "${coreutils}/bin/ls"
++    substituteInPlace "tests/detectors/test_face_detector.py" \
++      --replace "./thumbor" "$out/lib/${python.libPrefix}/site-packages/thumbor"
++    substituteInPlace "tests/detectors/test_glasses_detector.py" \
++      --replace "./thumbor" "$out/lib/${python.libPrefix}/site-packages/thumbor"
+   '';
  
-+  cairosvg1 = callPackage ../development/python-modules/cairosvg/1_x.nix {};
++  checkInputs = [
++    nose
++    pyssim
++    preggy
++    mock
++    yanc
++    remotecv
++    cairosvg1
++    raven
++    pkgs.redis
++    pkgs.glibcLocales
++  ];
 +
-   cairosvg = callPackage ../development/python-modules/cairosvg {};
+   propagatedBuildInputs = [
+     tornado
+     pycrypto
+@@ -27,18 +51,26 @@ buildPythonPackage rec {
+     pillow
+     derpconf
+     python_magic
+-    pexif
+     libthumbor
+-    opencv
++    opencv3
+     webcolors
+     piexif
+     statsd
++    pkgs.exiftool
++    pkgs.libjpeg
++    pkgs.ffmpeg
++    pkgs.gifsicle
+   ] ++ lib.optionals (!isPy3k) [ futures thumborPexif ];
  
-   carrot = callPackage ../development/python-modules/carrot {};
+-  # disabled due to too many impure tests and issues with native modules in
+-  # the pure testing environment. See https://github.com/NixOS/nixpkgs/pull/37147
+-  # for further reference.
+-  doCheck = false;
++  # Remove the source tree before running nosetests because otherwise nosetests
++  # uses that instead of the installed package. Is there some other way to
++  # achieve this?
++  checkPhase = ''
++    redis-server --port 6668 --requirepass hey_you &
++    rm -r thumbor
++    export LC_ALL="en_US.UTF-8"
++    nosetests -v --with-yanc -s tests/
++  '';
+ 
+   meta = with lib; {
+     description = "A smart imaging service";
