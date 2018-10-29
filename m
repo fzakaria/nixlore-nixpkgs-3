@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opening a shell with a python library should display a big warning
-Date: Mon, 29 Oct 2018 17:25:06 +0000
-Message-ID: <49396.closed.1540833906@nixpkgs.nixlore.dev>
-In-Reply-To: <49396@nixpkgs.nixlore.dev>
-References: <49396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update lib/base-small.nix
+Date: Mon, 29 Oct 2018 17:26:52 +0000
+Message-ID: <49410.c434001988@nixpkgs.nixlore.dev>
+In-Reply-To: <49410@nixpkgs.nixlore.dev>
+References: <49410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49396
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49410#issuecomment-434001988
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This appears to be taken from https://github.com/bjornfor/nixos-config/blob/master/cfg/base-small.nix. I'd say this is invalid, like the other recent invalid PRs.
