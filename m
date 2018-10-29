@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
-Date: Mon, 29 Oct 2018 10:58:35 +0000
-Message-ID: <49318.c433868936@nixpkgs.nixlore.dev>
-In-Reply-To: <49318@nixpkgs.nixlore.dev>
-References: <49318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ahoviewer: 1.5.0 -> 1.6.4
+Date: Mon, 29 Oct 2018 10:59:47 +0000
+Message-ID: <49307.c433869279@nixpkgs.nixlore.dev>
+In-Reply-To: <49307@nixpkgs.nixlore.dev>
+References: <49307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-433868936
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49307#issuecomment-433869279
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build quaternion
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49307&attempt_id=8e0c16d3-c0b8-4d10-a5ef-1895f965eaec)
+
+Attempted: ahoviewer
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4
+shrinking /nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4/bin/.ahoviewer-wrapped
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4/bin
+patching script interpreter paths in /nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4
+checking for references to /build in /nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4...
+/nix/store/skzpvdi8149fdvp90ghizi8dg4mydrga-ahoviewer-1.6.4
+```
