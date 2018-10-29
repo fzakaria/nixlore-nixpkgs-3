@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pijul: 0.8.0 -> 0.10.0
-Date: Mon, 29 Oct 2018 07:48:58 +0000
-Message-ID: <49331.merged.1540799338@nixpkgs.nixlore.dev>
-In-Reply-To: <49331@nixpkgs.nixlore.dev>
-References: <49331@nixpkgs.nixlore.dev>
+Subject: Re: ranger: NameError: name 're' is not defined
+Date: Mon, 29 Oct 2018 08:01:06 +0000
+Message-ID: <49372.c433819229@nixpkgs.nixlore.dev>
+In-Reply-To: <49372@nixpkgs.nixlore.dev>
+References: <49372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49331
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49372#issuecomment-433819229
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36ff6dcbb2cb5d168030984303772028e0efcdb3.
+I suspect that your local ranger config, in `commands.py`, does not have an `import re` statement
