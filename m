@@ -1,37 +1,46 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: enable libdrm
-Date: Mon, 29 Oct 2018 12:26:10 +0000
-Message-ID: <49389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: enable libdrm
+Date: Mon, 29 Oct 2018 12:26:11 +0000
+Message-ID: <49389.patch.b79dc80b2f57@nixpkgs.nixlore.dev>
+In-Reply-To: <49389@nixpkgs.nixlore.dev>
+References: <49389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49389/commits/b79dc80b2f57db784589deb773feb097f14b2e3a
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enables more hardware acceleration paths, particular screen capturey scenarios that need access to to libdrm.
-
-Discovered via: https://github.com/atomnuker/wlstream/issues/3, `printf`-debugging and guess work with the derivation.
-
-I can't guarantee every version of ffmpeg was tested, but I looked up the version the flag was added and it fixed all the copies of ffmpeg that my systems build.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49389
-base-commit: 5adfcb951a1243aa777e1371ef2cb6a03be46ff7
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 7c3b3447d613..d11ef732a01f 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, perl, texinfo, yasm
+ , alsaLib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
+-, libssh, libtheora, libva, libvorbis, libvpx, lzma, libpulseaudio, soxr
++, libssh, libtheora, libva, libdrm, libvorbis, libvpx, lzma, libpulseaudio, soxr
+ , x264, x265, xvidcore, zlib, libopus, speex
+ , openglSupport ? false, libGLU_combined ? null
+ # Build options
+@@ -130,6 +130,7 @@ stdenv.mkDerivation rec {
+       "--enable-libtheora"
+       (ifMinVer "2.1" "--enable-libssh")
+       (ifMinVer "0.6" (enableFeature vaapiSupport "vaapi"))
++      (ifMinVer "3.4" (enableFeature vaapiSupport "libdrm"))
+       "--enable-vdpau"
+       "--enable-libvorbis"
+       (ifMinVer "0.6" (enableFeature vpxSupport "libvpx"))
+@@ -165,6 +166,7 @@ stdenv.mkDerivation rec {
+     ++ optional vpxSupport libvpx
+     ++ optionals (!isDarwin && !isAarch32) [ libpulseaudio ] # Need to be fixed on Darwin and ARM
+     ++ optional ((isLinux || isFreeBSD) && !isAarch32) libva
++    ++ optional ((isLinux || isFreeBSD) && !isAarch32) libdrm
+     ++ optional isLinux alsaLib
+     ++ optionals isDarwin darwinFrameworks
+     ++ optional vdpauSupport libvdpau
