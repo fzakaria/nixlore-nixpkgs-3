@@ -1,33 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Mon, 29 Oct 2018 12:55:22 +0000
-Message-ID: <49158.c433899246@nixpkgs.nixlore.dev>
-In-Reply-To: <49158@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmime3: 3.2.0 -> 3.2.1, enable tests, now uses libidn2
+Date: Mon, 29 Oct 2018 12:58:46 +0000
+Message-ID: <49390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-433899246
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49390
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=2da151a7-5985-4a5e-bd39-fdef1eff02d7)
+NEWS:
 
-Attempted: python2.pkgs.aioh2, python3.pkgs.aioh2, python3.pkgs.aiohttp-remotes, python2.pkgs.priority, python3.pkgs.priority, doh-proxy
+https://raw.githubusercontent.com/jstedfast/gmime/87405143bb870a6977b7170706a04d747341b425/NEWS
 
-The following builds were skipped because they don't evaluate on x86_64-linux: python2.pkgs.aiohttp-remotes
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-wrapping `/nix/store/a50p07fgx3xs5705r3sz0r0f7pj69vz8-python3.6-doh-proxy-0.0.8/bin/doh-httpproxy'...
-wrapping `/nix/store/a50p07fgx3xs5705r3sz0r0f7pj69vz8-python3.6-doh-proxy-0.0.8/bin/doh-client'...
-wrapping `/nix/store/a50p07fgx3xs5705r3sz0r0f7pj69vz8-python3.6-doh-proxy-0.0.8/bin/doh-stub'...
-wrapping `/nix/store/a50p07fgx3xs5705r3sz0r0f7pj69vz8-python3.6-doh-proxy-0.0.8/bin/doh-proxy'...
-/nix/store/a9waqkbgppv00riz2jwb40njmrmhw5vm-python2.7-aioh2-0.2.2
-/nix/store/05nj60mv1qkpbhpf9xs3iaz8dpky1dwj-python3.6-aioh2-0.2.2
-/nix/store/qls43k40mib56rbxlmhyp95m0l7naa0i-python3.6-aiohttp_remotes-0.1.2
-/nix/store/31b3rdh9rzzp1kqxkbh0a882wr9p1d7q-python2.7-priority-1.3.0
-/nix/store/9lzfbxbzm74w5axxchpl8yk9skg40lf3-python3.6-priority-1.3.0
-/nix/store/a50p07fgx3xs5705r3sz0r0f7pj69vz8-python3.6-doh-proxy-0.0.8
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49390
+base-commit: 69931e1eeee1d64dcd623517b63104b85da8f697
