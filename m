@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: include "options" directory in "data" output
-Date: Mon, 29 Oct 2018 19:16:19 +0000
-Message-ID: <49408.c434043234@nixpkgs.nixlore.dev>
-In-Reply-To: <49408@nixpkgs.nixlore.dev>
-References: <49408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] steam: refactor steam-runtime
+Date: Mon, 29 Oct 2018 19:17:58 +0000
+Message-ID: <49420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49408#issuecomment-434043234
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49420
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49408&attempt_id=8a5742e0-cbbd-4c8f-ac66-e0acabf21287)
+#### Overview of changes:
 
-Attempted: gitea
+- Use JSON instead of Nix for runtime-generated. The fetching of sources
+  is done in runtime.nix.
+- runtime-generated now only specifies a path within the steamrt mirror,
+  instead of the full url.
+- Automatically update the version (date) of steam-runtime.
+- Add a version to steam-runtime-wrapped.
+- Remove runtime-mirror.nix. There was no reference anywhere in nixpkgs.
 
-Partial log (click to expand)
-```
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/cmd/compile/internal/gc/main.go:628 +0x25cc fp=0x400056bf20 sp=0x400056b890 pc=0x5ee20c
-main.main()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/cmd/compile/main.go:51 +0x8c fp=0x400056bf90 sp=0x400056bf20 pc=0x6e655c
-runtime.main()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/runtime/proc.go:201 +0x204 fp=0x400056bfd0 sp=0x400056bf90 pc=0x39614
-runtime.goexit()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/runtime/asm_arm64.s:1114 +0x4 fp=0x400056bfd0 sp=0x400056bfd0 pc=0x61f34
-code.gitea.io/gitea/vendor/github.com/RoaringBitmap/roaring
-builder for '/nix/store/x63gclfvhydpn6dhmbrzzcyf2in5l00y-gitea-1.5.2.drv' failed with exit code 46
-error: build of '/nix/store/x63gclfvhydpn6dhmbrzzcyf2in5l00y-gitea-1.5.2.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49420
+base-commit: 48daad824eed1fd3c9b310581b9e9dbad8b391c4
