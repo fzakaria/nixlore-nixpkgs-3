@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoviewer: 1.5.0 -> 1.6.4
-Date: Mon, 29 Oct 2018 10:55:31 +0000
-Message-ID: <49307.c433868036@nixpkgs.nixlore.dev>
-In-Reply-To: <49307@nixpkgs.nixlore.dev>
-References: <49307@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Mon, 29 Oct 2018 10:56:48 +0000
+Message-ID: <49384.c433868413@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49307#issuecomment-433868036
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-433868413
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49307&attempt_id=c3c614d8-6e89-4f0d-a403-a8442d699271)
+> 3. packet-epyc-1
 
-Attempted: ahoviewer
+I its frequency is likely to be because it just gets the jobs much more often
 
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4
-shrinking /nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4/bin/.ahoviewer-wrapped
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4/bin
-patching script interpreter paths in /nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4
-checking for references to /build in /nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4...
-/nix/store/nmjarm33rksk7nhabygpzpx9z9cgly4r-ahoviewer-1.6.4
-```
+
+> I also notice that error is occurring much, much more frequently after the new VM backdoor was added.
+
+@domenkozar @dezgeg Can you maybe help me convince myself this is just me being superstitious? :-) It's a little difficult to go through the older failures and see if this is really true, and I don't quite understand the actual changes in the test instrumentation.
