@@ -1,34 +1,46 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tribler: 7.0.2 -> 7.1.2
-Date: Mon, 29 Oct 2018 11:32:50 +0000
-Message-ID: <49386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tribler: 7.0.2 -> 7.1.2
+Date: Mon, 29 Oct 2018 11:32:51 +0000
+Message-ID: <49386.patch.aca290652475@nixpkgs.nixlore.dev>
+In-Reply-To: <49386@nixpkgs.nixlore.dev>
+References: <49386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49386/commits/aca290652475f21c6abb7f20736249835cc92f89
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/p2p/tribler/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49386
-base-commit: 99aff820e72beeb93e0e983eb87cde9259a5056a
+diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
+index 77ca7afe871e..29ec8158099c 100644
+--- a/pkgs/applications/networking/p2p/tribler/default.nix
++++ b/pkgs/applications/networking/p2p/tribler/default.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tribler-${version}";
+-  version = "7.0.2";
++  version = "7.1.2";
+ 
+   src = fetchurl {
+-    url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.xz";
+-    sha256 = "1p0d0l0sa0nrnbyx2gg50nklkljwvl581i9w3z5qbkfzc7jsdy42";
++    url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.gz";
++    sha256 = "1ayzqx4358qlx56hsnsn5s8xl6mzdb6nw4kwsalmp86dw6vmmis8";
+   };
+ 
+   buildInputs = [
+@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
+     pythonPackages.psutil
+     pythonPackages.meliae
+     pythonPackages.sip
++    pythonPackages.pillow
++    pythonPackages.networkx
+   ];
+ 
+   postPatch = ''
