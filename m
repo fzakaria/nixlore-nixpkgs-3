@@ -1,19 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dockerPreloader: preload docker images
-Date: Mon, 29 Oct 2018 09:51:49 +0000
-Message-ID: <49379.c433849128@nixpkgs.nixlore.dev>
-In-Reply-To: <49379@nixpkgs.nixlore.dev>
-References: <49379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add generated documentation for library functions
+Date: Mon, 29 Oct 2018 09:53:45 +0000
+Message-ID: <49275.c433849720@nixpkgs.nixlore.dev>
+In-Reply-To: <49275@nixpkgs.nixlore.dev>
+References: <49275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49379#issuecomment-433849128
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49275#issuecomment-433849720
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux
-
-Attempted: tests.docker-preloader
-
-No partial log is available.
+Changes to Nix-files have been removed from this PR, they are now in #49383.
