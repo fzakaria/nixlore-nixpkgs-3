@@ -1,40 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.hypothesis: 3.79.3 -> 3.81.0
-Date: Mon, 29 Oct 2018 13:03:42 +0000
-Message-ID: <49393.patch.ec1f65bb1b58@nixpkgs.nixlore.dev>
-In-Reply-To: <49393@nixpkgs.nixlore.dev>
-References: <49393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xapian: 1.4.7 -> 1.4.8, drop included patch
+Date: Mon, 29 Oct 2018 13:05:30 +0000
+Message-ID: <49394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49393/commits/ec1f65bb1b58026aadaa31ca597ce953839fb1b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49394
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [X] Tested with various notmuch-based clients used daily :)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index 71eced5c7eeb..ccd1e9921201 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
-   # pytz fake_factory django numpy pytest
-   # If you need these, you can just add them to your environment.
- 
--  version = "3.79.3";
-+  version = "3.81.0";
-   pname = "hypothesis";
- 
-   # Use github tarballs that includes tests
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "HypothesisWorks";
-     repo = "hypothesis-python";
-     rev = "hypothesis-python-${version}";
--    sha256 = "1ay0kwh5315scv7yz9xxrr7shynyx6flgplc1qzbz3j21cyx3yn7";
-+    sha256 = "0ffrw5wylifig8dd4llf43v9f87i2h3s5kq8qddzcd3g3j3aaryp";
-   };
- 
-   postUnpack = "sourceRoot=$sourceRoot/hypothesis-python";
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49394
+base-commit: e8df5045cac40f9919e7b14d356308ace53a947e
