@@ -1,24 +1,31 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add generated documentation for library functions
-Date: Mon, 29 Oct 2018 08:55:49 +0000
-Message-ID: <49275.c433832744@nixpkgs.nixlore.dev>
-In-Reply-To: <49275@nixpkgs.nixlore.dev>
-References: <49275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
+Date: Mon, 29 Oct 2018 08:56:01 +0000
+Message-ID: <49283.rc228839778@nixpkgs.nixlore.dev>
+In-Reply-To: <49283.patch.1b725def23dc@nixpkgs.nixlore.dev>
+References: <49283@nixpkgs.nixlore.dev> <49283.patch.1b725def23dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49275#issuecomment-433832744
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#discussion_r228839778
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think about this strategy for merging:
+> diff --git a/nixos/tests/solr.nix b/nixos/tests/solr.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    };
+> +
+> +  testScript = ''
+> +    startAll;
+> +
+> +    $machine->waitForUnit('solr.service');
+> +    $machine->waitForOpenPort('8983');
+> +    $machine->succeed('curl --fail http://localhost:8983/solr/');
 
-1. split this in to two PRs: one for the .nix file updates, and one for the generated docs
-2.  backport the .nix updates to 18.09
-3. create a new PR for docs generation for master
-4. create a new PR for docs generation for 18.09 (generated separately, I think?)
+Is there anything more "useful" that we can do to see if the servicd actually works?
 
-Ideally the "update generated docs" step would be a make target in the Makefile, not called by default.
+Can we try to write / read/ delete / ... data?
 
-Before merging the generated docs, I'd like to do a rendered display for people to look at.
+(Note: I never used solr. I just got into this by a bad decision :wink:)
