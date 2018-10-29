@@ -1,33 +1,32 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] make-derivation: add check that the name is consistent with pname and version
-Date: Mon, 29 Oct 2018 14:00:51 +0000
-Message-ID: <49398.patch.2962f94fec19@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] make-derivation: use `?` instead of `builtins.hasAttr`
+Date: Mon, 29 Oct 2018 14:00:52 +0000
+Message-ID: <49398.patch.5be927db1424@nixpkgs.nixlore.dev>
 In-Reply-To: <49398@nixpkgs.nixlore.dev>
 References: <49398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398/commits/2962f94fec198cd378471e2b6acc89d0af6ae226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398/commits/5be927db142448207c6a1d0c6e58ac5eb2af1fc5
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As suggested by @edolstra
 ---
- pkgs/stdenv/generic/make-derivation.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/stdenv/generic/make-derivation.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index dcf73a38a1d7..6f31e09b1251 100644
+index 6f31e09b1251..9f6fee937101 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -82,6 +82,10 @@ rec {
+@@ -12,7 +12,7 @@ rec {
+   # * https://nixos.org/nix/manual/#ssec-derivation
+   #   Explanation about derivations in general
+   mkDerivation =
+-    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
++    { name ? if attrs ? pname && attrs ? version
+         then "${attrs.pname}-${attrs.version}"
+         else ""
  
-     , ... } @ attrs:
- 
-+    # Check that the name is consistent with pname and version:
-+    assert lib.lists.all (name: builtins.hasAttr name attrs) ["name" "pname" "version"]
-+      -> lib.strings.hasSuffix "${attrs.pname}-${attrs.version}" attrs.name;
-+
-     let
-       # TODO(@oxij, @Ericson2314): This is here to keep the old semantics, remove when
-       # no package has `doCheck = true`.
