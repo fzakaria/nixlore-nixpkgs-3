@@ -1,38 +1,48 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] notejot: 1.4.5 -> 1.4.7
-Date: Mon, 29 Oct 2018 18:50:29 +0000
-Message-ID: <49417.patch.a9288f1d95b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] hashit: 0.2.0 -> 1.0.0
+Date: Mon, 29 Oct 2018 18:50:30 +0000
+Message-ID: <49417.patch.8bf705658adb@nixpkgs.nixlore.dev>
 In-Reply-To: <49417@nixpkgs.nixlore.dev>
 References: <49417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/a9288f1d95b660d12f33fc51aac1ad7d29fb9915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/8bf705658adbca74a7dbcc804ef5249cc14574ee
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/notejot/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/hashit/default.nix | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
-index 59ba45e6f376..09c49135ca1c 100644
---- a/pkgs/applications/misc/notejot/default.nix
-+++ b/pkgs/applications/misc/notejot/default.nix
-@@ -1,9 +1,9 @@
--{ stdenv, fetchFromGitHub, vala, pkgconfig, meson, ninja, python3, granite
-+{ stdenv, fetchFromGitHub, vala_0_40, pkgconfig, meson, ninja, python3, granite
- , gtk3, gnome3, gtksourceview, json-glib, gobjectIntrospection, wrapGAppsHook }:
+diff --git a/pkgs/tools/misc/hashit/default.nix b/pkgs/tools/misc/hashit/default.nix
+index 69d73aafff92..46e460db354f 100644
+--- a/pkgs/tools/misc/hashit/default.nix
++++ b/pkgs/tools/misc/hashit/default.nix
+@@ -1,8 +1,8 @@
+-{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, cmake, vala, python3, gnome3, gtk3, granite, gobjectIntrospection, wrapGAppsHook }:
++{ stdenv, fetchFromGitHub, meson, ninja, pkgconfig, cmake, vala_0_40, python3, gnome3, gtk3, granite, gobjectIntrospection, desktop-file-utils, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   pname = "notejot";
--  version = "1.4.5";
-+  version = "1.4.7";
+   pname = "hashit";
+-  version = "0.2.0";
++  version = "1.0.0";
  
    name = "${pname}-${version}";
  
-@@ -20,11 +20,12 @@ stdenv.mkDerivation rec {
+@@ -10,30 +10,37 @@ stdenv.mkDerivation rec {
+     owner = "artemanufrij";
+     repo = pname;
+     rev = version;
+-    sha256 = "1d2g7cm7hhs354waidak9xkhhcvqlwnsl9d0bar9p82gfnpjdg7v";
++    sha256 = "1ba38qmwdk7vkarsxqn89irbymzx52gbks4isx0klg880xm2z4dv";
+   };
+ 
+   nativeBuildInputs = [
++    desktop-file-utils
+     gobjectIntrospection
+     meson
      ninja
      pkgconfig
      python3
@@ -43,16 +53,22 @@ index 59ba45e6f376..09c49135ca1c 100644
  
    buildInputs = [
 +    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
-     gnome3.libgee
++    gnome3.libgee
      granite
      gtk3
-@@ -39,9 +40,9 @@ stdenv.mkDerivation rec {
+-    gnome3.libgee
+   ];
  
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
    meta = with stdenv.lib; {
-     description = "Stupidly-simple sticky notes applet";
--    homepage    = https://github.com/lainsce/notejot;
+     description = "A simple app for checking usual checksums";
+-    homepage    = https://github.com/artemanufrij/hashit;
 -    license     = licenses.gpl2Plus;
-+    homepage = https://github.com/lainsce/notejot;
++    homepage = https://github.com/artemanufrij/hashit;
 +    license = licenses.gpl2Plus;
      maintainers = with maintainers; [ worldofpeace ];
 -    platforms   = platforms.linux;
