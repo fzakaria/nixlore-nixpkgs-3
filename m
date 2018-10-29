@@ -1,15 +1,16 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-qt: init at 0.18.1.4
-Date: Mon, 29 Oct 2018 15:18:06 +0000
-Message-ID: <46760.c433950701@nixpkgs.nixlore.dev>
-In-Reply-To: <46760@nixpkgs.nixlore.dev>
-References: <46760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dockerTools: use closureInfo to load hashes and closure sizes into the Nix DB
+Date: Mon, 29 Oct 2018 17:53:52 +0000
+Message-ID: <46592.c434012931@nixpkgs.nixlore.dev>
+In-Reply-To: <46592@nixpkgs.nixlore.dev>
+References: <46592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46760#issuecomment-433950701
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46592#issuecomment-434012931
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase and resolve merge conflict. You can also try `enableParallelBuilding = true;` here to speed up the build. Also I think it would make sense to use the same version of `boost` as for `particl-core` (if that works).
+I close this PR in favor of #49414.
+Note we can now rely on Nix2.0 because it is the default since 2 releases.
