@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmime3: 3.2.0 -> 3.2.1, enable tests, now uses libidn2
-Date: Mon, 29 Oct 2018 13:13:31 +0000
-Message-ID: <49390.c433904633@nixpkgs.nixlore.dev>
-In-Reply-To: <49390@nixpkgs.nixlore.dev>
-References: <49390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] upower: 0.99.7 -> 0.99.9, lock down service
+Date: Mon, 29 Oct 2018 13:14:52 +0000
+Message-ID: <49395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49390#issuecomment-433904633
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49390&attempt_id=44ad6e9e-e38d-43d0-a1aa-7dc1ce73eb7e)
+Replaces earlier PR, still uses release tarballs uploaded to gitlab
+(so not problematic gitlab auto-generated ones, but awkward URL+less official looking)
 
-Attempted: gmime3
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+  - [X] Works on my machine (https://blog.codinghorror.com/content/images/uploads/2007/03/6a0120a85dcdae970b0128776ff992970c-pi.png)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-Patching '/nix/store/fnac1zqs0pgvc9jp6z2rhwjm2rz15fg4-gmime-3.2.1-dev/lib/pkgconfig/gmime-3.0.pc' includedir to output /nix/store/fnac1zqs0pgvc9jp6z2rhwjm2rz15fg4-gmime-3.2.1-dev
-Moving /nix/store/rc8bb3llz78sspjv1pw8lk4ac89klbps-gmime-3.2.1/share/gir-1.0 to /nix/store/fnac1zqs0pgvc9jp6z2rhwjm2rz15fg4-gmime-3.2.1-dev/share/gir-1.0
-Removing empty /nix/store/rc8bb3llz78sspjv1pw8lk4ac89klbps-gmime-3.2.1/share/ and (possibly) its parents
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rc8bb3llz78sspjv1pw8lk4ac89klbps-gmime-3.2.1/lib
-/nix/store/rc8bb3llz78sspjv1pw8lk4ac89klbps-gmime-3.2.1
-patching script interpreter paths in /nix/store/rc8bb3llz78sspjv1pw8lk4ac89klbps-gmime-3.2.1
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fnac1zqs0pgvc9jp6z2rhwjm2rz15fg4-gmime-3.2.1-dev/lib
-patching script interpreter paths in /nix/store/fnac1zqs0pgvc9jp6z2rhwjm2rz15fg4-gmime-3.2.1-dev
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49395
+base-commit: e8df5045cac40f9919e7b14d356308ace53a947e
