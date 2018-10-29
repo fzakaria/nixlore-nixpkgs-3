@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 3.4.0 -> 3.6.2
-Date: Mon, 29 Oct 2018 00:42:52 +0000
-Message-ID: <49222.merged.1540773772@nixpkgs.nixlore.dev>
-In-Reply-To: <49222@nixpkgs.nixlore.dev>
-References: <49222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filesystems: escape spaces in fstab with \040
+Date: Mon, 29 Oct 2018 00:47:03 +0000
+Message-ID: <49354.rc228774850@nixpkgs.nixlore.dev>
+In-Reply-To: <49354.patch.36d695f696e7@nixpkgs.nixlore.dev>
+References: <49354@nixpkgs.nixlore.dev> <49354.patch.36d695f696e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49222
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354#discussion_r228774850
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56d2af6e9819b0688f9dd4b89841bc0d4f70df14.
+> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+> @@ -238,10 +240,10 @@ in
+>  
+>          # Filesystems.
+>          ${concatMapStrings (fs:
+> -            (if fs.device != null then fs.device
+> +            (if fs.device != null then escape fs.device
+>               else if fs.label != null then "/dev/disk/by-label/${fs.label}"
+
+@volth thanks for finding that.
