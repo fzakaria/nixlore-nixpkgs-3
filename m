@@ -1,34 +1,61 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] add maintainer das-g
-Date: Mon, 29 Oct 2018 23:15:50 +0000
-Message-ID: <49429.patch.0982b78ddecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] protozero: init at 1.6.3
+Date: Mon, 29 Oct 2018 23:15:51 +0000
+Message-ID: <49429.patch.95a1054a48a2@nixpkgs.nixlore.dev>
 In-Reply-To: <49429@nixpkgs.nixlore.dev>
 References: <49429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429/commits/0982b78ddecdb89aedd77d658616d32a4b14dd73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429/commits/95a1054a48a26ed4a5de8730d1ccb8c21fd6d3df
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../libraries/protozero/default.nix           | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/libraries/protozero/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 22ea07b9f118..63769cc60809 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -947,6 +947,11 @@
-     github = "danielfullmer";
-     name = "Daniel Fullmer";
-   };
-+  das-g = {
-+    email = "nixpkgs@raphael.dasgupta.ch";
-+    github = "das-g";
-+    name = "Raphael Das Gupta";
+diff --git a/pkgs/development/libraries/protozero/default.nix b/pkgs/development/libraries/protozero/default.nix
+new file mode 100644
+index 000000000000..c2d8f5e74c90
+--- /dev/null
++++ b/pkgs/development/libraries/protozero/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchFromGitHub, cmake }:
++
++stdenv.mkDerivation rec {
++  name = "protozero-${version}";
++  version = "1.6.3";
++
++  src = fetchFromGitHub {
++    owner = "mapbox";
++    repo = "protozero";
++    rev = "v${version}";
++    sha256 = "0lalk6hp7hqfn4fhhl2zb214idwm4y8dj32vi383arckzmsryhiw";
 +  };
-   das_j = {
-     email = "janne@hess.ooo";
-     github = "dasJ";
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with stdenv.lib; {
++    description = "Minimalistic protocol buffer decoder and encoder in C++";
++    homepage = "https://github.com/mapbox/protozero";
++    license = with licenses; [ bsd2 asl20 ];
++    maintainers = with maintainers; [ das-g ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc12e6b0c7e5..01e40a995b37 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11772,6 +11772,8 @@ with pkgs;
+ 
+   protobufc = callPackage ../development/libraries/protobufc/1.3.nix { };
+ 
++  protozero = callPackage ../development/libraries/protozero { };
++
+   flatbuffers = callPackage ../development/libraries/flatbuffers { };
+ 
+   gnupth = callPackage ../development/libraries/pth { };
