@@ -1,71 +1,64 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] pythonPackages.pyssim: init at 0.4
-Date: Mon, 29 Oct 2018 16:40:11 +0000
-Message-ID: <49409.patch.866be59b208e@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] pythonPackages.preggy: init at 1.4.2
+Date: Mon, 29 Oct 2018 16:40:12 +0000
+Message-ID: <49409.patch.c6bd5294aa8d@nixpkgs.nixlore.dev>
 In-Reply-To: <49409@nixpkgs.nixlore.dev>
 References: <49409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/866be59b208ea213b52b64773934cfbd0bb83460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/c6bd5294aa8d72a0cb76a414283e741150a169a3
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyssim/default.nix         | 32 +++++++++++++++++++
+ .../python-modules/preggy/default.nix         | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyssim/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/preggy/default.nix
 
-diff --git a/pkgs/development/python-modules/pyssim/default.nix b/pkgs/development/python-modules/pyssim/default.nix
+diff --git a/pkgs/development/python-modules/preggy/default.nix b/pkgs/development/python-modules/preggy/default.nix
 new file mode 100644
-index 000000000000..38dddda9b2e5
+index 000000000000..b88366de88fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyssim/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, numpy, scipy, pillow }:
++++ b/pkgs/development/python-modules/preggy/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchPypi, six, unidecode, nose, yanc }:
 +
 +buildPythonPackage rec {
-+  pname = "pyssim";
-+  version = "0.4";
++  pname = "preggy";
++  version = "1.4.2";
 +
-+  propagatedBuildInputs = [ numpy scipy pillow ];
++  propagatedBuildInputs = [ six unidecode ];
++  checkInputs = [ nose yanc ];
 +
-+  # PyPI tarball doesn't contain test images so let's use GitHub
-+  src = fetchFromGitHub {
-+    owner = "jterrace";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0rnj3xdhma1fc0fg0jjsdy74ar0hgr3w8kygbnijqjdms7m3asqm";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0g4ifjh01dkmdzs4621ahk8hpkngid1xxhl51jvzy4h4li4590hw";
 +  };
 +
-+  # Tests are copied from .travis.yml
 +  checkPhase = ''
-+    $out/bin/pyssim test-images/test1-1.png test-images/test1-1.png | grep 1
-+    $out/bin/pyssim test-images/test1-1.png test-images/test1-2.png | grep 0.998
-+    $out/bin/pyssim test-images/test1-1.png "test-images/*" | grep -E " 1| 0.998| 0.672| 0.648" | wc -l | grep 4
-+    $out/bin/pyssim --cw --width 128 --height 128 test-images/test1-1.png test-images/test1-1.png | grep 1
-+    $out/bin/pyssim --cw --width 128 --height 128 test-images/test3-orig.jpg test-images/test3-rot.jpg | grep 0.938
++    nosetests .
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Module for computing Structured Similarity Image Metric (SSIM) in Python";
-+    homepage = https://github.com/jterrace/pyssim;
++    description = "Assertion library for Python";
++    homepage = http://heynemann.github.io/preggy/;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jluttine ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a270d971d39..4a2d2c4c4290 100644
+index 4a2d2c4c4290..7def4851e7ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -611,6 +611,8 @@ in {
-     slurm = pkgs.slurm;
-   };
+@@ -4847,6 +4847,8 @@ in {
  
-+  pyssim = callPackage ../development/python-modules/pyssim { };
+   packaging = callPackage ../development/python-modules/packaging { };
+ 
++  preggy = callPackage ../development/python-modules/preggy { };
 +
-   pystache = callPackage ../development/python-modules/pystache { };
+   pytoml = callPackage ../development/python-modules/pytoml { };
  
-   pytesseract = callPackage ../development/python-modules/pytesseract { };
+   pypandoc = callPackage ../development/python-modules/pypandoc { };
