@@ -1,74 +1,66 @@
 From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] pythonPackages.nose-focus: init at 0.1.3
-Date: Mon, 29 Oct 2018 16:40:08 +0000
-Message-ID: <49409.patch.0f81ac7737ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] pythonPackages.yanc: init at 0.3.3
+Date: Mon, 29 Oct 2018 16:40:09 +0000
+Message-ID: <49409.patch.5d2ac2cd0674@nixpkgs.nixlore.dev>
 In-Reply-To: <49409@nixpkgs.nixlore.dev>
 References: <49409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/0f81ac7737ba0de7a65fb3578942534544cab2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/5d2ac2cd0674987e416202464076d5af3af30418
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nose-focus/default.nix     | 35 +++++++++++++++++++
+ .../python-modules/yanc/default.nix           | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/nose-focus/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/yanc/default.nix
 
-diff --git a/pkgs/development/python-modules/nose-focus/default.nix b/pkgs/development/python-modules/nose-focus/default.nix
+diff --git a/pkgs/development/python-modules/yanc/default.nix b/pkgs/development/python-modules/yanc/default.nix
 new file mode 100644
-index 000000000000..ef86a35b3041
+index 000000000000..690b110fc93a
 --- /dev/null
-+++ b/pkgs/development/python-modules/nose-focus/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, six, nose, nose-of-yeti
-+, nose-pattern-exclude, which }:
++++ b/pkgs/development/python-modules/yanc/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "nose-focus";
-+  version = "0.1.3";
++  pname = "yanc";
++  version = "0.3.3";
 +
-+  propagatedBuildInputs = [ six ];
++  # Tests fail on Python>=3.5. See: https://github.com/0compute/yanc/issues/10
++  disabled = !(pythonOlder "3.5");
 +
-+  checkInputs = [ nose nose-of-yeti nose-pattern-exclude which ];
++  checkInputs = [ nose ];
 +
-+  # PyPI doesn't contain tests so let's use GitHub. See:
-+  # https://github.com/delfick/nose-focus/issues/4
-+  #
-+  # However, the versions aren't tagged on GitHub so need to use a manually
-+  # checked revision. See: https://github.com/delfick/nose-focus/issues/5
-+  src = fetchFromGitHub {
-+    owner = "delfick";
-+    repo = pname;
-+    rev = "4dac785ba07ed6e1df61b0fe2854685eef3bd115";
-+    sha256 = "0gpd4j4433dc5ifh31w08c3bx862md0qm1ix6aam1rz4ayxpq51f";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0z35bkk9phs40lf5061k1plhjdl5fskm0dmdikrsqi1bjihnxp8w";
 +  };
 +
 +  checkPhase = ''
-+    patchShebangs test.sh
-+    ./test.sh
++    nosetests .
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Decorator and plugin to make nose focus on specific tests";
-+    homepage = https://nose-focus.readthedocs.io/en/latest/;
-+    license = licenses.wtfpl;
++    description = "Yet another nose colorer";
++    homepage = https://github.com/0compute/yanc;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ jluttine ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 699864f0f487..771fd095a5bf 100644
+index 771fd095a5bf..e3c8ddcab17a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3066,6 +3066,8 @@ in {
+@@ -4849,6 +4849,8 @@ in {
  
-   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
+   yamllint = callPackage ../development/python-modules/yamllint { };
  
-+  nose-focus = callPackage ../development/python-modules/nose-focus { };
++  yanc = callPackage ../development/python-modules/yanc { };
 +
-   nose2 = callPackage ../development/python-modules/nose2 { };
+   yarl = callPackage ../development/python-modules/yarl { };
  
-   nose-cover3 = callPackage ../development/python-modules/nose-cover3 { };
+   suseapi = callPackage ../development/python-modules/suseapi { };
