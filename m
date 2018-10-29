@@ -1,27 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.trueskill: init at 0.4.5
-Date: Mon, 29 Oct 2018 22:22:52 +0000
-Message-ID: <49342.rc229119980@nixpkgs.nixlore.dev>
-In-Reply-To: <49342.rc228886085@nixpkgs.nixlore.dev>
-References: <49342@nixpkgs.nixlore.dev> <49342.rc228886085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make-system-tarball.sh: double quote to prevent globbing and word splitting.
+Date: Mon, 29 Oct 2018 22:24:01 +0000
+Message-ID: <49427.rc229120249@nixpkgs.nixlore.dev>
+In-Reply-To: <49427.patch.450c8ea19614@nixpkgs.nixlore.dev>
+References: <49427@nixpkgs.nixlore.dev> <49427.patch.450c8ea19614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49342#discussion_r229119980
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49427#discussion_r229120249
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trueskill/default.nix b/pkgs/development/python-modules/trueskill/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
+> @@ -35,26 +35,26 @@ done
 > [...]
-> +  ];
-> +
-> +  # Can't build distribute #49340
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "The video game rating system";
-> +    homepage = "https://trueskill.org";
+> -        ln -s $object ./$symlink
+> +        mkdir -p $(dirname ./"$symlink")
+> +        ln -s "$object" ./"$symlink"
+>      fi
+>  done
+> 
+> -$extraCommands
+> +"$extraCommands"
 
-The preferred seems to be quotes urls, #46378
+The others look good but I think this one needs to be left unquoted. For instance this script fails in bash:
+
+```
+> extraCommands='echo 1'
+> "$extraCommands"
+test.sh: line 3: echo 1: command not found
+```
+
+Because it thinks echo 1 is a path name.
