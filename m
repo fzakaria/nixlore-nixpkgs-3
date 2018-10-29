@@ -1,35 +1,31 @@
-From: "Ignat Loskutov" <ignat.loskutov@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] drop the obsolete '--disable-thp' option
-Date: Mon, 29 Oct 2018 00:23:05 +0000
-Message-ID: <49374.patch.1c7d246d8189@nixpkgs.nixlore.dev>
-In-Reply-To: <49374@nixpkgs.nixlore.dev>
-References: <49374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nim: 0.18.0 -> 0.19.0
+Date: Mon, 29 Oct 2018 00:25:08 +0000
+Message-ID: <49250.c433756613@nixpkgs.nixlore.dev>
+In-Reply-To: <49250@nixpkgs.nixlore.dev>
+References: <49250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49374/commits/1c7d246d8189144e3100036571efcd975040342e
-X-GitHub-Login: loskutov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49250#issuecomment-433756613
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jemalloc/common.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49250&attempt_id=d6ac7fc0-364f-4a9c-bce4-e0e12c4cbdd5)
 
-diff --git a/pkgs/development/libraries/jemalloc/common.nix b/pkgs/development/libraries/jemalloc/common.nix
-index d8866ae3ff89..593f4411f19f 100644
---- a/pkgs/development/libraries/jemalloc/common.nix
-+++ b/pkgs/development/libraries/jemalloc/common.nix
-@@ -12,11 +12,7 @@ stdenv.mkDerivation (rec {
-   # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
-   # then stops downstream builds (mariadb in particular) from detecting it. This
-   # option should remove the prefix and give us a working jemalloc.
--  configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix="
--                   # jemalloc is unable to correctly detect transparent hugepage support on
--                   # ARM (https://github.com/jemalloc/jemalloc/issues/526), and the default
--                   # kernel ARMv6/7 kernel does not enable it, so we explicitly disable support
--                   ++ stdenv.lib.optional stdenv.isAarch32 "--disable-thp";
-+  configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix=";
-   doCheck = true;
- 
-   enableParallelBuilding = true;
+Attempted: nim
+
+Partial log (click to expand)
+```
+[Warning] No file found that matches: finish.exe
+[Warning] No file found that matches: tools\start.bat
+[Warning] No file found that matches: bin/makelink.exe
+[Warning] No file found that matches: bin/7zG.exe
+[Warning] No file found that matches: bin/*.dll
+sh ./install.sh /nix/store/d0k8kpyydj1fdg08khcq4ipjlkzqqb6w-nim-0.19.0
+Nim build detected
+copying files...
+installation successful
+/nix/store/d0k8kpyydj1fdg08khcq4ipjlkzqqb6w-nim-0.19.0
+```
