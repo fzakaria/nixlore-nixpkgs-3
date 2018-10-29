@@ -1,27 +1,32 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "rakeshub4" <rakeshub4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] standardnotes: init at 2.3.12
-Date: Mon, 29 Oct 2018 19:55:32 +0000
-Message-ID: <49370.rc229075130@nixpkgs.nixlore.dev>
-In-Reply-To: <49370.rc228896912@nixpkgs.nixlore.dev>
-References: <49370@nixpkgs.nixlore.dev> <49370.rc228896912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update maintainer-list
+Date: Mon, 29 Oct 2018 19:56:02 +0000
+Message-ID: <49421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370#discussion_r229075130
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49421
+X-GitHub-Login: rakeshub4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/standardnotes/standardNotes.nix b/pkgs/applications/editors/standardnotes/standardNotes.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  buildInputs = [ appimage-run  ];
-> +
-> +  phases = " installPhase";
-> +
-> +   installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp $src $out/standardNotes.AppImage
-> +    echo "#!usr/bin/env bash" > $out/bin/standardnotes
+###### Motivation for this change
 
-Thank you for the info!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49421
+base-commit: 3aec5309642afd882f1e842c7ed3933f8a6bc9a4
