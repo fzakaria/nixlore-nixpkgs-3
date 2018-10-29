@@ -1,27 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Mon, 29 Oct 2018 10:11:20 +0000
-Message-ID: <49283.rc228864671@nixpkgs.nixlore.dev>
-In-Reply-To: <49283.rc228728342@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev> <49283.rc228728342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: update package set
+Date: Mon, 29 Oct 2018 10:18:41 +0000
+Message-ID: <49188.c433857418@nixpkgs.nixlore.dev>
+In-Reply-To: <49188@nixpkgs.nixlore.dev>
+References: <49188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#discussion_r228864671
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49188#issuecomment-433857418
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/solr.nix b/nixos/modules/services/search/solr.nix
-> @@ -6,142 +6,107 @@ let
-> [...]
-> -
-> -in {
-> +in
->  
-> +{
->    options = {
->      services.solr = {
->        enable = mkOption {
+???
 
-Ah cool I hadn't noticed that one before. Sounds good.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/r.section.md#testing-if-the-nix-expression-could-be-evaluated
