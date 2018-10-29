@@ -1,55 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/upower: lockdown service using upstream settings
-Date: Mon, 29 Oct 2018 13:14:55 +0000
-Message-ID: <49395.patch.d7e4c49ffc4c@nixpkgs.nixlore.dev>
-In-Reply-To: <49395@nixpkgs.nixlore.dev>
-References: <49395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Mon, 29 Oct 2018 13:14:57 +0000
+Message-ID: <49158.c433905126@nixpkgs.nixlore.dev>
+In-Reply-To: <49158@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395/commits/d7e4c49ffc4c3879bc2edb287f0758c17b0e00e3
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-433905126
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/upower.nix | 26 ++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=10c8dc1e-b4a7-487f-bd5b-3c008d1be164)
 
-diff --git a/nixos/modules/services/hardware/upower.nix b/nixos/modules/services/hardware/upower.nix
-index 2198842a4511..1da47349c077 100644
---- a/nixos/modules/services/hardware/upower.nix
-+++ b/nixos/modules/services/hardware/upower.nix
-@@ -56,6 +56,32 @@ in
-           { Type = "dbus";
-             BusName = "org.freedesktop.UPower";
-             ExecStart = "@${cfg.package}/libexec/upowerd upowerd";
-+            Restart = "on-failure";
-+            # Upstream lockdown:
-+            # Filesystem lockdown
-+            ProtectSystem = "strict";
-+            # Needed by keyboard backlight support
-+            ProtectKernelTunables = false;
-+            ProtectControlGroups = true;
-+            ReadWritePaths = "/var/lib/upower";
-+            ProtectHome = true;
-+            PrivateTmp = true;
-+
-+            # Network
-+            # PrivateNetwork=true would block udev's netlink socket
-+            RestrictAddressFamilies = "AF_UNIX AF_NETLINK";
-+
-+            # Execute Mappings
-+            MemoryDenyWriteExecute = true;
-+
-+            # Modules
-+            ProtectKernelModules = true;
-+
-+            # Real-time
-+            RestrictRealtime = true;
-+
-+            # Privilege escalation
-+            NoNewPrivileges = true;
-           };
-       };
- 
+Attempted: doh-proxy
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/lib  /nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/bin
+patching script interpreter paths in /nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8
+checking for references to /build in /nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8...
+wrapping `/nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/bin/doh-stub'...
+wrapping `/nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/bin/doh-proxy'...
+wrapping `/nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/bin/doh-httpproxy'...
+wrapping `/nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8/bin/doh-client'...
+/nix/store/iw4205gxsqwk984ahhjg7l1c6c02v6g9-doh-proxy-0.0.8
+```
