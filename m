@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImageWithNixDb: simplifications and switch to closure info
-Date: Mon, 29 Oct 2018 17:53:29 +0000
-Message-ID: <49414.c434012768@nixpkgs.nixlore.dev>
-In-Reply-To: <49414@nixpkgs.nixlore.dev>
-References: <49414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytest: 3.9.2 -> 3.9.3
+Date: Mon, 29 Oct 2018 17:54:11 +0000
+Message-ID: <49412.c434013056@nixpkgs.nixlore.dev>
+In-Reply-To: <49412@nixpkgs.nixlore.dev>
+References: <49412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49414#issuecomment-434012768
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49412#issuecomment-434013056
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49414&attempt_id=fd5e6627-d179-4f68-a85e-f710a51c64b0)
+Okay! Then please close the hypothesis one as well if you haven't already :).
 
-Attempted: tests.docker-tools
+Noted re:sending PR's on these, just didn't want to sit on them
+"selfishly" ;).
 
-Partial log (click to expand)
-```
-syncing
-docker: running command: sync
-docker# [   90.731468] dhcpcd[764]: veth628c80a: removing interface
-docker: exit status 0
-test script finished in 92.21s
-cleaning up
-killing docker (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/8pwfayhwizmspxiiqiq55r3ww37a72ry-vm-test-run-docker-tools
-```
+Don't know these fixed a particular issue I had, but wanted to try
+anyway to see if they might.
+
+Thanks, sorry for the unhelpful PR's!
+
+On Mon, 29 Oct 2018 10:45:23 -0700, Frederik Rietdijk <notifications@github.com> wrote:
+> Closed #49412.
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/49412#event-1932963328Non-text part: text/html
