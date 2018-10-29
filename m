@@ -1,34 +1,23 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] R: update CRAN package set to snapshot 2018-10-28
-Date: Mon, 29 Oct 2018 23:26:48 +0000
-Message-ID: <49430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] R: update CRAN package set to snapshot 2018-10-28
+Date: Mon, 29 Oct 2018 23:26:49 +0000
+Message-ID: <49430.patch.c66506039a9f@nixpkgs.nixlore.dev>
+In-Reply-To: <49430@nixpkgs.nixlore.dev>
+References: <49430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49430/commits/c66506039a9fba20c54482a7cd5d3e419d8f50f2
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I wanted to pick up some new R packages that were added since the last snapshot in July. Never done this before, please let me know if I'm missing some test procedure.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/cran-packages.nix | 4860 ++++++++++--------
+ 1 file changed, 2703 insertions(+), 2157 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49430
-base-commit: 2be286436c960513691edaae1429525a15325787
+[nixlore: this patch is 2046904 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/c66506039a9fba20c54482a7cd5d3e419d8f50f2.patch
