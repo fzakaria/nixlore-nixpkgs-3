@@ -1,31 +1,39 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_14/18]_opentx:_don=E2=80=99t_use_nano?=
-Date: Mon, 29 Oct 2018 18:50:39 +0000
-Message-ID: <49417.patch.836cbf6a5ca4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_15/18]_axoloti:_don=E2=80=99t_hardode_paths?=
+Date: Mon, 29 Oct 2018 18:50:40 +0000
+Message-ID: <49417.patch.5df22e343d17@nixpkgs.nixlore.dev>
 In-Reply-To: <49417@nixpkgs.nixlore.dev>
 References: <49417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/836cbf6a5ca44fd18219c7ea80550d0e38a66f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/5df22e343d17213cf986653f5d730f738f9cac71
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vanilla newlib doesn’t install nano.
+Some of these paths are not in gcc-arm-embedded (instead binutils-arm-embedded).
 ---
- pkgs/applications/misc/opentx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/audio/axoloti/default.nix | 9 ---------
+ 1 file changed, 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/opentx/default.nix b/pkgs/applications/misc/opentx/default.nix
-index 0aecc43d1e53..95a2f2b940c2 100644
---- a/pkgs/applications/misc/opentx/default.nix
-+++ b/pkgs/applications/misc/opentx/default.nix
-@@ -42,6 +42,7 @@ in stdenv.mkDerivation {
-     # XXX I would prefer to include these here, though we will need to file a bug upstream to get that changed.
-     #"-DDFU_UTIL_PATH=${dfu-util}/bin/dfu-util"
-     #"-DAVRDUDE_PATH=${avrdude}/bin/avrdude"
-+    "-DNANO=OFF"
-   ];
+diff --git a/pkgs/applications/audio/axoloti/default.nix b/pkgs/applications/audio/axoloti/default.nix
+index 3c3198e17348..e3f1b6acf874 100644
+--- a/pkgs/applications/audio/axoloti/default.nix
++++ b/pkgs/applications/audio/axoloti/default.nix
+@@ -40,15 +40,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace "chibios/os/various/shell.c" \
+       --replace "#ifdef __DATE__" "#if 0"
  
-   meta = with stdenv.lib; {
+-    # Hardcode full path to compiler tools
+-    for f in "firmware/Makefile.patch" \
+-             "firmware/Makefile" \
+-             "firmware/flasher/Makefile" \
+-             "firmware/mounter/Makefile"; do
+-      substituteInPlace "$f" \
+-        --replace "arm-none-eabi-" "${gcc-arm-embedded}/bin/arm-none-eabi-"
+-    done
+-
+     # Hardcode path to "make"
+     for f in "firmware/compile_firmware_linux.sh" \
+              "firmware/compile_patch_linux.sh"; do
