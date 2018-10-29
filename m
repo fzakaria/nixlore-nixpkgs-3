@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speex: 1.2rc2 -> 1.2.0
-Date: Mon, 29 Oct 2018 16:05:08 +0000
-Message-ID: <49305.c433969646@nixpkgs.nixlore.dev>
-In-Reply-To: <49305@nixpkgs.nixlore.dev>
-References: <49305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick7: 7.0.8-12 -> 7.0.8-14
+Date: Mon, 29 Oct 2018 16:05:31 +0000
+Message-ID: <49298.c433969810@nixpkgs.nixlore.dev>
+In-Reply-To: <49298@nixpkgs.nixlore.dev>
+References: <49298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49305#issuecomment-433969646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49298#issuecomment-433969810
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49305&attempt_id=d4257f29-0119-44ba-a62f-6bee6f7b0ee8)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49298&attempt_id=cc19a613-d24c-49b3-b100-a8d79bfc47db)
 
-Attempted: speex
+Attempted: imagemagick7
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/g70mblgkpb90qy76gzk5z6203dnqzdz8-help2man-1.47.7.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/asqhz9s1gfdzfgy9dyn5vhcwvfysdj20-libssh2-1.8.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/6rk49vhx8qgxb74pj3xdrk0xh49117j0-nghttp2-1.34.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/vzmw1sfvx0nj8gprq3z1ljab13lcshyn-curl-7.61.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/w9r4hz652hkxhhgbjm99dzvpjkizi2x5-libtool-2.4.6.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/cysjhfm5wf8qv7b62qj9yk9y2cwg8fkl-hook.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/pqb0y1s80dnlsihdqyf29scv8kppwicz-speex-1.2.0.tar.gz.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/22f4ihlp1j0dwr49x0ysdvnn0qsq4f9r-speexdsp-1.2rc3.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/2c2swlainbi2vbsqbwqkj09lbpj3zpbc-speex-1.2.0.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/2c2swlainbi2vbsqbwqkj09lbpj3zpbc-speex-1.2.0.drv' failed
+[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/EHPersonalities.cpp.o
+[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/GlobalsModRef.cpp.o
+[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/IVUsers.cpp.o
+[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/IndirectCallPromotionAnalysis.cpp.o
+[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/InlineCost.cpp.o
+building of '/nix/store/c6y5nyc90yyf6grcyp6basd2xz54afmy-rustc-1.30.0.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/qsi7vnllifj610ni78z3hs6j7rh3wibf-cargo-1.30.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/dc6jzyhmx8j0amvrh73bspinry77sjn8-librsvg-2.42.4.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/9l92dn23khpm604i7cmvp14pwynip0dz-imagemagick-7.0.8-14.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/9l92dn23khpm604i7cmvp14pwynip0dz-imagemagick-7.0.8-14.drv' failed
 ```
