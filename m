@@ -1,19 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/networking: do not copy /etc/rpc on non-glibc systems
-Date: Mon, 29 Oct 2018 15:14:42 +0000
-Message-ID: <49311.c433949237@nixpkgs.nixlore.dev>
-In-Reply-To: <49311@nixpkgs.nixlore.dev>
-References: <49311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick7: 7.0.8-12 -> 7.0.8-14
+Date: Mon, 29 Oct 2018 15:14:46 +0000
+Message-ID: <49298.c433949266@nixpkgs.nixlore.dev>
+In-Reply-To: <49298@nixpkgs.nixlore.dev>
+References: <49298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49311#issuecomment-433949237
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49298#issuecomment-433949266
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those commits I pushed might not be helpful if so definitely feel free to drop them.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49298&attempt_id=7f77b1f8-061c-43ab-8fb2-e801de43a984)
 
-> Although currently AFAIK NFS doesn't work w/musl (since we upgraded it), but that shouldn't be especially hard to fix. The major blocker for many things is librsvg -> rust, which mostly needs someone to create+host a musl-based rust bootstrap tarball -- possibly starting with those available in various musl-based distributions, and applying and fixes to rust that may be needed (not sure which these are for latest versions).
+Attempted: imagemagick7_light, imagemagick7Big, vapoursynth
 
-This should just effect native built Musl though right? The cross built stuff should be able to cross compile librsvg (someone was working on cross support for rust recently). Not to completely discourage the effort of getting Rust-based Musl bootstrap but it can become a maintenance burden over time. We have a couple of self-hosted compilers in Nixpkgs now and I'm hoping we can find a better solution than making double bootstrap tools for each one.
+Partial log (click to expand)
+```
+/nix/store/1a0qlinkzr6q1i16rl5v5cawzihih43j-imagemagick-7.0.8-14/lib/libMagickCore-7.Q16HDRI.6.dylib: fixing dylib
+/nix/store/1a0qlinkzr6q1i16rl5v5cawzihih43j-imagemagick-7.0.8-14/lib/libMagickWand-7.Q16HDRI.6.dylib: fixing dylib
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev/lib  /nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev/bin
+patching script interpreter paths in /nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev
+/nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev/bin/Magick++-config: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+/nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev/bin/MagickCore-config: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+/nix/store/46qf0mn335ij2s9npcwb2q3byvaqqk02-imagemagick-7.0.8-14-dev/bin/MagickWand-config: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/xdd5nn1ywbslr43qxm66k8xp6wdg3idl-imagemagick-7.0.8-14-doc
+```
