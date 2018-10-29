@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: give details on test failure
-Date: Mon, 29 Oct 2018 09:37:17 +0000
-Message-ID: <49378.c433844736@nixpkgs.nixlore.dev>
-In-Reply-To: <49378@nixpkgs.nixlore.dev>
-References: <49378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dockerPreloader: preload docker images
+Date: Mon, 29 Oct 2018 09:41:57 +0000
+Message-ID: <49379.c433846127@nixpkgs.nixlore.dev>
+In-Reply-To: <49379@nixpkgs.nixlore.dev>
+References: <49379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49378#issuecomment-433844736
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49379#issuecomment-433846127
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49378&attempt_id=3859d1cb-7b58-4d07-9993-c5757e55905b)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: R
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg test docker-preloader
