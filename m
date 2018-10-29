@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia 396 Drivers
-Date: Sat, 27 Oct 2018 19:45:20 +0000
-Message-ID: <44461.closed.1540669520@nixpkgs.nixlore.dev>
-In-Reply-To: <44461@nixpkgs.nixlore.dev>
-References: <44461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] make-derivation: install all outputs
+Date: Mon, 29 Oct 2018 00:07:42 +0000
+Message-ID: <44168.c433755333@nixpkgs.nixlore.dev>
+In-Reply-To: <44168@nixpkgs.nixlore.dev>
+References: <44168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44461
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44168#issuecomment-433755333
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #35884 for now.
