@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.gevent-websocket: 0.9.3 -> 0.10.1
-Date: Mon, 29 Oct 2018 11:28:47 +0000
-Message-ID: <49010.c433876863@nixpkgs.nixlore.dev>
+Date: Mon, 29 Oct 2018 11:29:06 +0000
+Message-ID: <49010.c433876943@nixpkgs.nixlore.dev>
 In-Reply-To: <49010@nixpkgs.nixlore.dev>
 References: <49010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49010#issuecomment-433876863
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49010#issuecomment-433876943
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.gevent-socketio
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49010&attempt_id=339b983c-92c2-49ee-8076-91e04f3e445f)
+
+Attempted: python27Packages.gevent-socketio
+
+Partial log (click to expand)
+```
+rootdir: /build/gevent-socketio-0.3.6, inifile:
+collected 49 items
+
+tests/test_namespace.py ...................                              [ 38%]
+tests/test_packet.py ......................                              [ 83%]
+tests/test_socket.py ........                                            [100%]
+
+========================== 49 passed in 0.26 seconds ===========================
+pytestcachePhase
+/nix/store/z72m0zs3xr4hwlhjknbxzgnr36h3m7bs-python2.7-gevent-socketio-0.3.6
+```
