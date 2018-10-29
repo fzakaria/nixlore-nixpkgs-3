@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: give details on test failure
-Date: Mon, 29 Oct 2018 10:05:18 +0000
-Message-ID: <49378.c433853321@nixpkgs.nixlore.dev>
-In-Reply-To: <49378@nixpkgs.nixlore.dev>
-References: <49378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
+Date: Mon, 29 Oct 2018 10:08:43 +0000
+Message-ID: <49283.rc228863772@nixpkgs.nixlore.dev>
+In-Reply-To: <49283.rc228839778@nixpkgs.nixlore.dev>
+References: <49283@nixpkgs.nixlore.dev> <49283.rc228839778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49378#issuecomment-433853321
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#discussion_r228863772
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49378&attempt_id=132dd341-6d77-4375-952c-85b308f8dadb)
+> diff --git a/nixos/tests/solr.nix b/nixos/tests/solr.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    };
+> +
+> +  testScript = ''
+> +    startAll;
+> +
+> +    $machine->waitForUnit('solr.service');
+> +    $machine->waitForOpenPort('8983');
+> +    $machine->succeed('curl --fail http://localhost:8983/solr/');
 
-Attempted: R
-
-Partial log (click to expand)
-```
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/6v87yanvfg2l45scqm2x71q8npwmk372-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-```
+Yeah I think we can do all that. I'm going to ask my colleague at work today as he actually has some experience with Solr.
