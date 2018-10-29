@@ -1,56 +1,28 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmime3: 3.2.0 -> 3.2.1, enable tests, now uses libidn2
-Date: Mon, 29 Oct 2018 12:58:47 +0000
-Message-ID: <49390.patch.763f164efd0f@nixpkgs.nixlore.dev>
-In-Reply-To: <49390@nixpkgs.nixlore.dev>
-References: <49390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: 7.1.0 -> 7.2.0
+Date: Mon, 29 Oct 2018 13:00:31 +0000
+Message-ID: <49391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49390/commits/763f164efd0f57cec4896fac633c2e3bcf83b663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49391
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NEWS:
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-https://raw.githubusercontent.com/jstedfast/gmime/87405143bb870a6977b7170706a04d747341b425/NEWS
 ---
- pkgs/development/libraries/gmime/3.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
-index 65c99610a5c7..63d00f1dd1a7 100644
---- a/pkgs/development/libraries/gmime/3.nix
-+++ b/pkgs/development/libraries/gmime/3.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchurl, pkgconfig, glib, zlib, gnupg, gpgme, libidn, gobjectIntrospection }:
-+{ stdenv, fetchurl, pkgconfig, glib, zlib, gnupg, gpgme, libidn2, libunistring, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
--  version = "3.2.0";
-+  version = "3.2.1";
-   name = "gmime-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gmime/3.2/${name}.tar.xz";
--    sha256 = "1q6palbpf6lh6bvy9ly26q5apl5k0z0r4mvl6zzqh90rz4rn1v3m";
-+    sha256 = "0q65nalxzpyjg37gdlpj9v6028wp0qx47z96q0ff6znw217nzzjn";
-   };
- 
-   outputs = [ "out" "dev" ];
- 
--  buildInputs = [ gobjectIntrospection zlib gpgme libidn ];
-+  buildInputs = [ gobjectIntrospection zlib gpgme libidn2 libunistring ];
-   nativeBuildInputs = [ pkgconfig ];
-   propagatedBuildInputs = [ glib ];
-   configureFlags = [ "--enable-introspection=yes" ];
-@@ -23,6 +23,8 @@ stdenv.mkDerivation rec {
- 
-   checkInputs = [ gnupg ];
- 
-+  doCheck = true;
-+
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49391
+base-commit: e8df5045cac40f9919e7b14d356308ace53a947e
