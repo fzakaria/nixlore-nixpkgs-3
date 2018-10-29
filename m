@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudio: 1.1.456 -> 1.1.463
-Date: Mon, 29 Oct 2018 18:29:10 +0000
-Message-ID: <49397.c434027196@nixpkgs.nixlore.dev>
-In-Reply-To: <49397@nixpkgs.nixlore.dev>
-References: <49397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
+Date: Mon, 29 Oct 2018 18:29:21 +0000
+Message-ID: <49070.c434027272@nixpkgs.nixlore.dev>
+In-Reply-To: <49070@nixpkgs.nixlore.dev>
+References: <49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49397#issuecomment-434027196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-434027272
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49397&attempt_id=7ebe5a44-1eee-4909-b750-76fd980cf1cf)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49070&attempt_id=1eb02649-76d0-4893-8adf-c25106bab8bb)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rstudio
+Attempted: python36Packages.dlib
 
 Partial log (click to expand)
 ```
+tools/python/test/test_point.py ...                                      [ 43%]
+tools/python/test/test_range.py .....                                    [ 50%]
+tools/python/test/test_rgb_pixel.py .                                    [ 52%]
+tools/python/test/test_sparse_vector.py ....                             [ 57%]
+tools/python/test/test_svm_c_trainer.py ............                     [ 74%]
+tools/python/test/test_vector.py ..................                      [100%]
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+===================== 66 passed, 5 skipped in 3.21 seconds =====================
+pytestcachePhase
+/nix/store/7xing55bz8kzfr0ar9rv7r1gm2sri8mh-python3.6-dlib-19.16
 ```
