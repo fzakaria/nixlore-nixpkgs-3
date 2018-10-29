@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python27Packages.gevent-websocket: 0.9.3 -> 0.10.1
-Date: Mon, 29 Oct 2018 11:23:14 +0000
-Message-ID: <49010.c433875446@nixpkgs.nixlore.dev>
+Date: Mon, 29 Oct 2018 11:23:45 +0000
+Message-ID: <49010.c433875569@nixpkgs.nixlore.dev>
 In-Reply-To: <49010@nixpkgs.nixlore.dev>
 References: <49010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49010#issuecomment-433875446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49010#issuecomment-433875569
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49010&attempt_id=d3833955-c84a-4009-9392-fa1a9c2ffd9a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49010&attempt_id=8bd96427-95b7-40bf-a468-c48e59e12dfa)
 
 Attempted: python27Packages.gevent-websocket
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/p7b9sbbg90f9whz6qk8k0mz4spfd9ij2-python2.7-gevent-websocket-0.10.1
+/nix/store/xwfcagxbwb6n7i4jxxn6zrpx70y2rsqn-python2.7-gevent-websocket-0.10.1
 ```
