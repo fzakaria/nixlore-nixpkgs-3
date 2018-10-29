@@ -1,15 +1,15 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ranger: NameError: name 're' is not defined
-Date: Mon, 29 Oct 2018 08:01:06 +0000
-Message-ID: <49372.c433819229@nixpkgs.nixlore.dev>
-In-Reply-To: <49372@nixpkgs.nixlore.dev>
-References: <49372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualgl-lib: fix broken startup script
+Date: Mon, 29 Oct 2018 08:07:09 +0000
+Message-ID: <49185.c433820489@nixpkgs.nixlore.dev>
+In-Reply-To: <49185@nixpkgs.nixlore.dev>
+References: <49185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49372#issuecomment-433819229
-X-GitHub-Login: jethrokuan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49185#issuecomment-433820489
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect that your local ranger config, in `commands.py`, does not have an `import re` statement
+This fix also needs a backport to 18.09
