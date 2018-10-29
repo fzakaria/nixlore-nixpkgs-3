@@ -1,17 +1,23 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS AMI executes user data on restart
-Date: Mon, 29 Oct 2018 01:45:29 +0000
-Message-ID: <41826.c433764402@nixpkgs.nixlore.dev>
-In-Reply-To: <41826@nixpkgs.nixlore.dev>
-References: <41826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
+Date: Mon, 29 Oct 2018 12:11:45 +0000
+Message-ID: <41627.rc228899894@nixpkgs.nixlore.dev>
+In-Reply-To: <41627.rc193755323@nixpkgs.nixlore.dev>
+References: <41627@nixpkgs.nixlore.dev> <41627.rc193755323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41826#issuecomment-433764402
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#discussion_r228899894
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It caused me some big problems as I assumed this wouldn't happen.
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -12,7 +12,9 @@ rec {
+>    # * https://nixos.org/nix/manual/#ssec-derivation
+>    #   Explanation about derivations in general
+>    mkDerivation =
+> -    { name ? ""
+> +    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
 
-INDEED
+This should be `attrs ? pname && attrs ? version`.
