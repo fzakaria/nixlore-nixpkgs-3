@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: provide repstopdf
+Subject: Re: [PATCH 0/1] dmrconfig: 2018-10-20 -> 2018-10-29
 Date: Mon, 29 Oct 2018 19:15:00 +0000
-Message-ID: <49416.c434042826@nixpkgs.nixlore.dev>
-In-Reply-To: <49416@nixpkgs.nixlore.dev>
-References: <49416@nixpkgs.nixlore.dev>
+Message-ID: <49419.c434042822@nixpkgs.nixlore.dev>
+In-Reply-To: <49419@nixpkgs.nixlore.dev>
+References: <49419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416#issuecomment-434042826
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49419#issuecomment-434042822
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat so was https://github.com/NixOS/nixpkgs/commit/7aa140488aa3e3c3557cafa1bda0ad8f3bad5aef ever applied to `master`?
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49419&attempt_id=263ec961-2784-441a-8a87-8023ce8ded42)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: dmrconfig
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
