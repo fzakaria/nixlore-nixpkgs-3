@@ -1,19 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cctools: bump to latest commit
-Date: Mon, 29 Oct 2018 19:32:46 +0000
-Message-ID: <49371.c434048449@nixpkgs.nixlore.dev>
-In-Reply-To: <49371@nixpkgs.nixlore.dev>
-References: <49371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: provide repstopdf
+Date: Mon, 29 Oct 2018 19:33:18 +0000
+Message-ID: <49416.c434048600@nixpkgs.nixlore.dev>
+In-Reply-To: <49416@nixpkgs.nixlore.dev>
+References: <49416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49371#issuecomment-434048449
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416#issuecomment-434048600
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops! I thought we fixed that one. Have you seen this:
-
-https://github.com/tpoechtrager/apple-libtapi
-
-?
+Actually, the 7aa140488aa3e3c3557cafa1bda0ad8f3bad5aef doesn't enable restricted mode as well.
