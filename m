@@ -1,36 +1,34 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
-Date: Mon, 29 Oct 2018 23:15:49 +0000
-Message-ID: <49429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] add maintainer das-g
+Date: Mon, 29 Oct 2018 23:15:50 +0000
+Message-ID: <49429.patch.0982b78ddecd@nixpkgs.nixlore.dev>
+In-Reply-To: <49429@nixpkgs.nixlore.dev>
+References: <49429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429/commits/0982b78ddecdb89aedd77d658616d32a4b14dd73
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'd like to use the osmium CLI tool for analyzing OpenStreetMap data or for preprocessing it for use in other analyzing software.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix run nixpkgs.nox -c nox-review wip --against origin/master`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Note that the various [optional dependencies of libosmium](https://osmcode.org/libosmium/manual.html#extra-dependencies) aren't supported by this PR, yet.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49429
-base-commit: 4e8bed52ceeea609c4aa74148b56cdbc3dd06833
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 22ea07b9f118..63769cc60809 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -947,6 +947,11 @@
+     github = "danielfullmer";
+     name = "Daniel Fullmer";
+   };
++  das-g = {
++    email = "nixpkgs@raphael.dasgupta.ch";
++    github = "das-g";
++    name = "Raphael Das Gupta";
++  };
+   das_j = {
+     email = "janne@hess.ooo";
+     github = "dasJ";
