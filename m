@@ -1,24 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filesystems: escape spaces in fstab with \040
-Date: Mon, 29 Oct 2018 00:47:03 +0000
-Message-ID: <49354.rc228774850@nixpkgs.nixlore.dev>
-In-Reply-To: <49354.patch.36d695f696e7@nixpkgs.nixlore.dev>
-References: <49354@nixpkgs.nixlore.dev> <49354.patch.36d695f696e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRubyGem: Provide manpages for Ruby gems
+Date: Mon, 29 Oct 2018 00:48:02 +0000
+Message-ID: <49334.c433758521@nixpkgs.nixlore.dev>
+In-Reply-To: <49334@nixpkgs.nixlore.dev>
+References: <49334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49354#discussion_r228774850
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49334#issuecomment-433758521
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-> @@ -238,10 +240,10 @@ in
->  
->          # Filesystems.
->          ${concatMapStrings (fs:
-> -            (if fs.device != null then fs.device
-> +            (if fs.device != null then escape fs.device
->               else if fs.label != null then "/dev/disk/by-label/${fs.label}"
-
-@volth thanks for finding that.
+this is great, thanks!
