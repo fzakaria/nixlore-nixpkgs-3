@@ -1,37 +1,57 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive: provide repstopdf
-Date: Mon, 29 Oct 2018 18:35:07 +0000
-Message-ID: <49416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: provide repstopdf
+Date: Mon, 29 Oct 2018 18:35:08 +0000
+Message-ID: <49416.patch.20643a78073e@nixpkgs.nixlore.dev>
+In-Reply-To: <49416@nixpkgs.nixlore.dev>
+References: <49416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416/commits/20643a78073ecd95e960317c6b7488ba0febbf06
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~It is just a symlink to epstopdf. epstopdf will enable restricted mode
-if exectuted as repstopdf.~~ Usually repstopdf is just a symlink to epstopdf. This will not work with our tricky wrappers. A care must be taken to ensure that restricted mode gets enabled.
-
-###### Motivation for this change
-
-Fix #49405
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+repstopdf is supposed to be a symlink to epstopdf. Then epstopdf looks
+at "$0" to detect when restricted mode needs to be enabled.  Unfortunately
+our wrapper will drop all intermediate symlinks, which messes up "$0".
+Restricted mode appears to be a security feature, so a test is
+introduced to verify that the wrapper works as expected.
 ---
+ .../tools/typesetting/tex/texlive/combine.nix | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49416
-base-commit: 3947b88389d8d9cc938035b21eb1ee9d1f23b6a6
+diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+index f76b71ced3cf..ea2926748198 100644
+--- a/pkgs/tools/typesetting/tex/texlive/combine.nix
++++ b/pkgs/tools/typesetting/tex/texlive/combine.nix
+@@ -218,8 +218,29 @@ in buildEnv {
+         ln -sv "$(realpath $s)" "$out/bin/$tName" # wrapped below
+       done
+     )
++  '' +
++    # A hacky way to provide repstopdf
++    #  * Copy is done to have a correct "$0" so that epstopdf enables the restricted mode
++    #  * ./bin/repstopdf needs to be a symlink to be processed by wrapBin
++  ''
++    if [[ -e ./bin/epstopdf ]]; then
++      cp $(realpath ./bin/epstopdf) ./share/texmf/scripts/repstopdf
++      ln -s "$out"/share/texmf/scripts/repstopdf ./bin/repstopdf
++    fi
++  '' +
++    # finish up the wrappers
++  ''
+     rm "$out"/bin/*-sys
+     wrapBin
++  '' +
++    # Perform a small test to verify that the restricted mode get enabled when
++    # needed (detected by checking if it disallows --gscmd)
++  ''
++    if [[ -e ./bin/epstopdf ]]; then
++      echo "Testing restricted mode for {,r}epstopdf"
++      ! (epstopdf --gscmd echo /dev/null 2>&1 || true) | grep forbidden
++      (repstopdf --gscmd echo /dev/null 2>&1 || true) | grep forbidden
++    fi
+   '' +
+   # TODO: a context trigger https://www.preining.info/blog/2015/06/debian-tex-live-2015-the-new-layout/
+     # http://wiki.contextgarden.net/ConTeXt_Standalone#Unix-like_platforms_.28Linux.2FMacOS_X.2FFreeBSD.2FSolaris.29
