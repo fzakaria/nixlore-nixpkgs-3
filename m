@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tuxinaut" <tuxinaut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: provide repstopdf
-Date: Mon, 29 Oct 2018 21:10:30 +0000
-Message-ID: <49416.c434081469@nixpkgs.nixlore.dev>
-In-Reply-To: <49416@nixpkgs.nixlore.dev>
-References: <49416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-plugins/iceberg: init at 2018-10-18
+Date: Mon, 29 Oct 2018 21:12:47 +0000
+Message-ID: <49425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416#issuecomment-434081469
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49425
+X-GitHub-Login: tuxinaut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49416&attempt_id=53f11ba9-484d-4ffb-be54-49d4b098bcd7)
+###### Motivation for this change
 
-Attempted: texlive.combined.scheme-minimal, texlive.combined.scheme-full
+Adds https://github.com/cocopon/iceberg.vim to vim-plugins, Iceberg is a well-designed, eye-friendly, dark blue color scheme for Vim and Neovim.
 
-Partial log (click to expand)
-```
-resolvers       | caching | preparing 'files' for '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf'
-resolvers       | caching | category 'files', cachename '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf' saved in '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.lua'
-system          | lua | compiling '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.lua' into '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.luc'
-system          | lua | dumping '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.lua' into '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.luc' stripped
-resolvers       | caching | 'files' compiled to '/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018/share/texmf-var/luatex-cache/context/f919750633122078d706dd10f1cfd39b/trees/9c756dd6623eb3f13654b00758862d89.luc'
-mtxrun          |
-mtxrun          | elapsed lua time: 5.267 seconds
+Just added a single line to _pkgs/misc/vim-plugins/vim-plugin-names_ and ran the `update.py` script
 
-/nix/store/90vg6k4c6ddxllhivwq6pdmh9142b41w-texlive-combined-minimal-2018
-/nix/store/cb7iq5iiqhyhpvpll8gwaz0qyg80yzg5-texlive-combined-full-2018
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49425
+base-commit: 3947b88389d8d9cc938035b21eb1ee9d1f23b6a6
