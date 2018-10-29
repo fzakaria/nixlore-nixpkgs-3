@@ -1,34 +1,53 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add cudnn7.3 over cuda9.0 and make tensorflow use it
-Date: Mon, 29 Oct 2018 09:36:17 +0000
-Message-ID: <49381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cudnn: add 7.3.1 (over cuda 9.0)
+Date: Mon, 29 Oct 2018 09:36:18 +0000
+Message-ID: <49381.patch.74fa8bdb911f@nixpkgs.nixlore.dev>
+In-Reply-To: <49381@nixpkgs.nixlore.dev>
+References: <49381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49381/commits/74fa8bdb911f0a3c7627a05487c153729f8047e9
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tensorflow over cuda is currently broken because it depends on an incompatible version of cudnn.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this version is required by tensorflow binaries
 ---
+ .../libraries/science/math/cudnn/default.nix           | 10 ++++++++++
+ pkgs/top-level/all-packages.nix                        |  3 ++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49381
-base-commit: 641ef3ab237b0467c4aa7778d7c3095be671d95f
+diff --git a/pkgs/development/libraries/science/math/cudnn/default.nix b/pkgs/development/libraries/science/math/cudnn/default.nix
+index c89e9e4296cf..8e811685e34e 100644
+--- a/pkgs/development/libraries/science/math/cudnn/default.nix
++++ b/pkgs/development/libraries/science/math/cudnn/default.nix
+@@ -50,4 +50,14 @@ in
+     srcName = "cudnn-${cudatoolkit.majorVersion}-linux-x64-v7.tgz";
+     sha256 = "1rfmdd2v47p83fm3sfyvik31gci0q17qs6kjng6mvcsd6akmvb8y";
+   };
++
++  cudnn_7_3_cudatoolkit_9_0 = generic rec {
++    version = "7.3.1.20";
++    cudatoolkit = cudatoolkit_9_0;
++    srcName = "cudnn-${cudatoolkit.majorVersion}-linux-x64-v${version}.tgz";
++    sha256 = "15miqnyp8i204y8ay7qf0fyhz51i4rxa1fa3y3lfd9v36v6q0ygw"; # Download won't work
++    # This version must be downloaded from nvidia manually. Use then nix-prefetch-url file:<absolute-path>
++  };
++
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 57f65c28deb2..0b2f1cab235a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2065,7 +2065,8 @@ with pkgs;
+     cudnn6_cudatoolkit_8
+     cudnn_cudatoolkit_8
+     cudnn_cudatoolkit_9
+-    cudnn_cudatoolkit_9_0;
++    cudnn_cudatoolkit_9_0
++    cudnn_7_3_cudatoolkit_9_0;
+ 
+   cudnn = cudnn_cudatoolkit_9;
+ 
