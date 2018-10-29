@@ -1,32 +1,72 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: 11.4.0 -> 11.4.3
-Date: Mon, 29 Oct 2018 18:50:32 +0000
-Message-ID: <49418@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] spice-up: 1.3.2 -> 1.6.0
+Date: Mon, 29 Oct 2018 18:50:33 +0000
+Message-ID: <49417.patch.144c7267dd47@nixpkgs.nixlore.dev>
+In-Reply-To: <49417@nixpkgs.nixlore.dev>
+References: <49417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49418
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/144c7267dd4708bc141fc0c81e3670fc62bfb26a
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- N/A Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/spice-up/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49418
-base-commit: 075e4883e0abea400aecb886e6244a6c2acf7bd8
+diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
+index 520510698e3c..3141223d7283 100644
+--- a/pkgs/applications/office/spice-up/default.nix
++++ b/pkgs/applications/office/spice-up/default.nix
+@@ -12,25 +12,27 @@
+ , ninja
+ , libgudev
+ , libevdev
+-, vala
++, libsoup
++, vala_0_40
+ , wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+   name = "spice-up-${version}";
+-  version = "1.3.2";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Philip-Scott";
+     repo = "Spice-up";
+     rev = version;
+-    sha256 = "087cdi7na93pgz7vf046h94v5ydvpiccpwhllq85ix8g4pa5rp85";
++    sha256 = "1qb1hlw7g581dmgg5mh832ixjkcgqm3lqzj6xma2cz8wdncwwjaq";
+   };
++
+   USER = "nix-build-user";
+ 
+   nativeBuildInputs = [
+     pkgconfig
+     wrapGAppsHook
+-    vala
++    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
+     cmake
+     ninja
+     gettext
+@@ -38,12 +40,14 @@ stdenv.mkDerivation rec {
+     gobjectIntrospection # For setup hook
+   ];
+   buildInputs = [
+-    gtk3
+-    granite
++    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
+     gnome3.libgee
++    granite
++    gtk3
+     json-glib
+-    libgudev
+     libevdev
++    libgudev
++    libsoup
+   ];
+ 
+   meta = with stdenv.lib; {
