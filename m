@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Mon, 29 Oct 2018 14:57:59 +0000
-Message-ID: <49228.c433942601@nixpkgs.nixlore.dev>
-In-Reply-To: <49228@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] tmux: fix tmux sha256 hash
+Date: Mon, 29 Oct 2018 14:58:10 +0000
+Message-ID: <49327.c433942675@nixpkgs.nixlore.dev>
+In-Reply-To: <49327@nixpkgs.nixlore.dev>
+References: <49327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#issuecomment-433942601
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327#issuecomment-433942675
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49228&attempt_id=3d80f199-a082-4601-8a81-d85398467556)
+Strange that we seem to get different results. On my local linux machine the new hash looks correct:
 
-Attempted: tests.rss2email
-
-Partial log (click to expand)
 ```
-server: exit status 1
-syncing
-server: running command: sync
-server: exit status 0
-test script finished in 22.29s
-cleaning up
-killing server (pid 631)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/ilhpsdz8yn6a2lkwi9ywg50cy7hrxi49-vm-test-run-opensmtpd
+$ nix-prefetch-url https://github.com/tmux/tmux/archive/2.8.tar.gz --unpack
+unpacking...
+path is '/nix/store/vffvjc24xxvjywpqmcsns7lfin7wr68q-2.8.tar.gz'
+1fy87wvxn7r7jzqapvjisc1iizic3kxqk2lv83giqmw1y4g3s7rl
 ```
