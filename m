@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: give details on test failure
-Date: Mon, 29 Oct 2018 09:34:17 +0000
-Message-ID: <49378.c433843835@nixpkgs.nixlore.dev>
-In-Reply-To: <49378@nixpkgs.nixlore.dev>
-References: <49378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: patch missing udev option
+Date: Mon, 29 Oct 2018 09:36:06 +0000
+Message-ID: <49367.c433844379@nixpkgs.nixlore.dev>
+In-Reply-To: <49367@nixpkgs.nixlore.dev>
+References: <49367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49378#issuecomment-433843835
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-433844379
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thats hard in a non-reproducible case like https://github.com/NixOS/nixpkgs/pull/49249. And either way it is easier if you don't have to hunt for the log (R doesn't make it quite obvious where the actual logs can be found).
-
-That said I had to add the `failureHook` anyways to debug #49249 so I just made this PR to save the trouble next time. If you don't think its necessary/don't like it I'm not that invested and I'm fine with this being closed.
+@nyanloutre Oh actually I saw the indication for it having some ACL stuff, but didn't look into what it was. I'll look into it this evening when I have access to my gaming pc.
