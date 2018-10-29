@@ -1,35 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add generated documentation for library functions
-Date: Mon, 29 Oct 2018 11:13:21 +0000
-Message-ID: <49275.c433872983@nixpkgs.nixlore.dev>
-In-Reply-To: <49275@nixpkgs.nixlore.dev>
-References: <49275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Mon, 29 Oct 2018 11:13:27 +0000
+Message-ID: <49158.rc228884049@nixpkgs.nixlore.dev>
+In-Reply-To: <49158.rc228712235@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev> <49158.rc228712235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49275#issuecomment-433872983
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r228884049
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on making it an appendix. One maybe long-term project is to fix the code examples with absolute function names, so
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -696,12 +696,16 @@ in {
+> [...]
+> +
+>    aiohttp = callPackage ../development/python-modules/aiohttp { };
+>  
+>    aiohttp-cors = callPackage ../development/python-modules/aiohttp/cors.nix { };
+>  
+>    aiohttp-jinja2 = callPackage ../development/python-modules/aiohttp-jinja2 { };
+>  
+> +  aiohttp_remotes = callPackage ../development/python-modules/aiohttp_remotes { };
 
-```
-mod 11 10
-=> 1
-mod 1 10
-=> 1
-```
-
-becomes
-
-```
-lib.trivial.mod 11 10
-=> 1
-lib.trivial.mod 1 10
-=> 1
-```
-
-this might be part of a larger effort to improve the examples, though, like adding titles and splitting shared examples in to two?
-
-Also, what is the status of splitting the input with the output, for testable doc comments?
+Yes it is: https://nixos.org/nixpkgs/manual/#contributing-guidelines
