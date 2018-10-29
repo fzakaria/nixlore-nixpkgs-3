@@ -1,27 +1,15 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] standardnotes: init at 2.3.12
-Date: Mon, 29 Oct 2018 08:47:18 +0000
-Message-ID: <49370.rc228837300@nixpkgs.nixlore.dev>
-In-Reply-To: <49370.rc228835557@nixpkgs.nixlore.dev>
-References: <49370@nixpkgs.nixlore.dev> <49370.rc228835557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: fix darwin build
+Date: Mon, 29 Oct 2018 08:51:29 +0000
+Message-ID: <49226.c433831544@nixpkgs.nixlore.dev>
+In-Reply-To: <49226@nixpkgs.nixlore.dev>
+References: <49226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370#discussion_r228837300
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49226#issuecomment-433831544
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/standardnotes/standardNotes.nix b/pkgs/applications/editors/standardnotes/standardNotes.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +   '';
-> +
-> +
-> +  meta = {
-> +    description = "File Manager and User Shell for the GNU Project";
-> +    homepage = https://standardnotes.org;
-> +    license = "AGPL3.0";
-> +    maintainers = [ stdenv.lib.maintainers.mgregoire ];
-
-Indeed, thank you!
+Hmm, that's unexpected I tested firefox on linux with the rust update. What's the error?
