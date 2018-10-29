@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "XA21X" <XA21X@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sievelib: init at 1.1.1
-Date: Mon, 29 Oct 2018 12:41:45 +0000
-Message-ID: <48817.c433895322@nixpkgs.nixlore.dev>
-In-Reply-To: <48817@nixpkgs.nixlore.dev>
-References: <48817@nixpkgs.nixlore.dev>
+Subject: Re: Docker does not cooperate with Networkd
+Date: Mon, 29 Oct 2018 12:44:25 +0000
+Message-ID: <48981.c433896090@nixpkgs.nixlore.dev>
+In-Reply-To: <48981@nixpkgs.nixlore.dev>
+References: <48981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48817#issuecomment-433895322
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48981#issuecomment-433896090
+X-GitHub-Login: XA21X
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it looks great to me. I don't have permissions to merge PRs. @FRidh would be the one to do that.
+Just switched to networkd to avoid #44972 and encountered this instead :(
