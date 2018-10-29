@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bb: add Darwin compatibility
-Date: Mon, 29 Oct 2018 10:59:48 +0000
-Message-ID: <49079.c433869282@nixpkgs.nixlore.dev>
-In-Reply-To: <49079@nixpkgs.nixlore.dev>
-References: <49079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update library function "docstrings" for nixdoc generation
+Date: Mon, 29 Oct 2018 11:00:03 +0000
+Message-ID: <49383.merged.1540810803@nixpkgs.nixlore.dev>
+In-Reply-To: <49383@nixpkgs.nixlore.dev>
+References: <49383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49079#issuecomment-433869282
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49383
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build bb
+Merged into master as 0c5d9e5c5261ef66da47579d1f99747502a57843.
