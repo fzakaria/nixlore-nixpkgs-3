@@ -1,27 +1,16 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/darkhttpd: module to enable darkhttpd
-Date: Mon, 29 Oct 2018 22:54:26 +0000
-Message-ID: <48036.rc229126611@nixpkgs.nixlore.dev>
-In-Reply-To: <48036.rc228851466@nixpkgs.nixlore.dev>
-References: <48036@nixpkgs.nixlore.dev> <48036.rc228851466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptables: 1.6.2 -> 1.8.0
+Date: Mon, 29 Oct 2018 23:13:25 +0000
+Message-ID: <47780.c434114853@nixpkgs.nixlore.dev>
+In-Reply-To: <47780@nixpkgs.nixlore.dev>
+References: <47780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48036#discussion_r229126611
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47780#issuecomment-434114853
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/darkhttpd.nix b/nixos/modules/services/web-servers/darkhttpd.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +        Address to listen on.
-> +        Pass `all` to listen on all interfaces.
-> +      '';
-> +    };
-> +
-> +    package = mkOption {
-> +      default = pkgs.darkhttpd;
-> +      type = package;
-
-Also https://github.com/NixOS/nixpkgs/pull/49228#discussion_r228859491
+Let's build some important packages that directly depend on iptables:
+@grahamcofborg build systemd networkmanager libvirt strongswan docker
