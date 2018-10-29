@@ -1,33 +1,31 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Mon, 29 Oct 2018 13:36:44 +0000
-Message-ID: <49228.rc228926593@nixpkgs.nixlore.dev>
-In-Reply-To: <49228.rc228766700@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev> <49228.rc228766700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upower: 0.99.7 -> 0.99.9, lock down service
+Date: Mon, 29 Oct 2018 13:37:11 +0000
+Message-ID: <49395.c433912369@nixpkgs.nixlore.dev>
+In-Reply-To: <49395@nixpkgs.nixlore.dev>
+References: <49395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#discussion_r228926593
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395#issuecomment-433912369
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -0,0 +1,226 @@
-> [...]
-> +            css = builtins.replaceStrings ["\n"] [""] '''
-> +              body {
-> +                font: 15pt Arial;
-> +              }
-> +            ''';
-> +          }
-> +        '';
-> +        default = default-config;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49395&attempt_id=6cedcab0-7433-4d16-814c-761372290e1d)
 
-I can confirm that the program uses its defaults internally without issues, thanks! Didn't think of this.
+Attempted: upower
 
-BTW, the merging-with-default behavior was handled before with `DEFAULT = default-config // cfg.configuration // { to = cfg.to; };`, which took `default-config`.
-
-I'm still fixing the type as you advised so that the user can define parts of the option at different places. :)
-
-I'm taking `default-config` and making it into a `literalExample`, so that the user has an idea of what they can use :)
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9
+shrinking /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/bin/upower
+shrinking /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/libexec/upowerd
+shrinking /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/lib/libupower-glib.so.3.0.1
+gzipping man pages under /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/lib  /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/libexec  /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9/bin
+patching script interpreter paths in /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9
+checking for references to /build in /nix/store/14bsip6847shn9jr7g4v9kz8xz5ry4pn-upower-0.99.9...
+```
