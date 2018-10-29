@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
-Date: Mon, 29 Oct 2018 18:13:28 +0000
-Message-ID: <49070.c434020690@nixpkgs.nixlore.dev>
+Date: Mon, 29 Oct 2018 18:13:33 +0000
+Message-ID: <49070.c434020735@nixpkgs.nixlore.dev>
 In-Reply-To: <49070@nixpkgs.nixlore.dev>
 References: <49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-434020690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-434020735
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49070&attempt_id=25baedcc-ec1e-431c-8083-de975a4ed68d)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49070&attempt_id=719b9494-b7aa-4df8-a692-d3e4f08e07b9)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: python36Packages.dlib
+Attempted: python36Packages.dlib
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/0vkm30ys10rvjsn4ax3ar2x176pbi094-python3.6-dlib-19.16
 ```
