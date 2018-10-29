@@ -2,26 +2,26 @@ From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python.pkgs.Pyro4: new package (at version 4.74)
 Date: Mon, 29 Oct 2018 10:43:43 +0000
-Message-ID: <49351.c433864623@nixpkgs.nixlore.dev>
+Message-ID: <49351.c433864632@nixpkgs.nixlore.dev>
 In-Reply-To: <49351@nixpkgs.nixlore.dev>
 References: <49351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49351#issuecomment-433864623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49351#issuecomment-433864632
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49351&attempt_id=b721f2e6-e01b-4d60-8b3b-20247b66ee3a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49351&attempt_id=6bf4201c-1640-411f-b9d4-3400732ab8da)
 
 Attempted: python27Packages.Pyro4, python27Packages.selectors34, python27Packages.serpent, python36Packages.Pyro4, python36Packages.selectors34, python36Packages.serpent
 
 Partial log (click to expand)
 ```
-/nix/store/pl41q6pf182ll59mrrh37f1bkxajc5j1-python2.7-Pyro4-4.74
-/nix/store/1mv39fb5il2niy3cmy30m1hbq7zjd8i7-python2.7-selectors34-1.2
-/nix/store/k0i876nqp7cmc9fpksjr7vkcmkghkhpy-python2.7-serpent-1.27
-/nix/store/galjkq1d3a5rhk6yzgc6hs3lhkhva08n-python3.6-Pyro4-4.74
-/nix/store/aikn1i903w0z56crfi5fi8k9bkwkvhij-python3.6-selectors34-1.2
-/nix/store/f53qwczfkfdp1jkxnjp14fgyb47ppzd6-python3.6-serpent-1.27
+/nix/store/icvgpyq309zykrkp3nih83jvy7c7k0cv-python2.7-Pyro4-4.74
+/nix/store/1wc222wkq49cvhm9wcxi4x9hs8k8v4nk-python2.7-selectors34-1.2
+/nix/store/x7iv52g79mf416mxzr9mg753a6arid4p-python2.7-serpent-1.27
+/nix/store/40sk73fz6vl9wpc6i8j0gwkjijxsn6lp-python3.6-Pyro4-4.74
+/nix/store/ldf44wgvkym8mnrnxga1l3kd1g1y8nvn-python3.6-selectors34-1.2
+/nix/store/nj2hy1afx6gcfh5smh1jvix5ykqjisa5-python3.6-serpent-1.27
 ```
