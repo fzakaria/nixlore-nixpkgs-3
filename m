@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick7: 7.0.8-12 -> 7.0.8-14
-Date: Mon, 29 Oct 2018 16:05:31 +0000
-Message-ID: <49298.c433969810@nixpkgs.nixlore.dev>
-In-Reply-To: <49298@nixpkgs.nixlore.dev>
-References: <49298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speex: 1.2rc2 -> 1.2.0
+Date: Mon, 29 Oct 2018 16:05:39 +0000
+Message-ID: <49305.c433969857@nixpkgs.nixlore.dev>
+In-Reply-To: <49305@nixpkgs.nixlore.dev>
+References: <49305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49298#issuecomment-433969810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49305#issuecomment-433969857
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49298&attempt_id=cc19a613-d24c-49b3-b100-a8d79bfc47db)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49305&attempt_id=66679c6c-0b5e-4f99-80b2-47ac2e61d78f)
 
-Attempted: imagemagick7
+Attempted: speex
 
 Partial log (click to expand)
 ```
-[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/EHPersonalities.cpp.o
-[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/GlobalsModRef.cpp.o
-[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/IVUsers.cpp.o
-[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/IndirectCallPromotionAnalysis.cpp.o
-[ 31%] Building CXX object lib/Analysis/CMakeFiles/LLVMAnalysis.dir/InlineCost.cpp.o
-building of '/nix/store/c6y5nyc90yyf6grcyp6basd2xz54afmy-rustc-1.30.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/qsi7vnllifj610ni78z3hs6j7rh3wibf-cargo-1.30.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dc6jzyhmx8j0amvrh73bspinry77sjn8-librsvg-2.42.4.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/9l92dn23khpm604i7cmvp14pwynip0dz-imagemagick-7.0.8-14.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/9l92dn23khpm604i7cmvp14pwynip0dz-imagemagick-7.0.8-14.drv' failed
+shrinking RPATHs of ELF executables and libraries in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev/lib
+patching script interpreter paths in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev
+checking for references to /build in /nix/store/56xj6s8c3015ig01nm4l4374n0rb42vd-speex-1.2.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc
+checking for references to /build in /nix/store/s14pa3cnx30r2hp73dzgbinyfpbmazdk-speex-1.2.0-doc...
+/nix/store/vvd6byj4hxhdsmia7zqr6qmxc4ga43b3-speex-1.2.0
 ```
