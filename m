@@ -1,17 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
-Date: Mon, 29 Oct 2018 16:09:21 +0000
-Message-ID: <49403.c433971250@nixpkgs.nixlore.dev>
-In-Reply-To: <49403@nixpkgs.nixlore.dev>
-References: <49403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.dlib: 19.13 -> 19.16
+Date: Mon, 29 Oct 2018 16:09:27 +0000
+Message-ID: <49070.c433971287@nixpkgs.nixlore.dev>
+In-Reply-To: <49070@nixpkgs.nixlore.dev>
+References: <49070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-433971250
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49070#issuecomment-433971287
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This removes the possibility to log in to testing machines interactively `nix-build some-test.nix -A driver` and then running `result/bin/nixos-test-driver` or `result/bin/nixos-run-vms`, which I think is a crucial feature for developing and debugging nixos tests. 
-
-It also breaks `nixos-build-vms` which uses `qemu_test` by default because the resulting VMs are headless and non-interactive.
+adding `--no USE_AVX_INSTRUCTIONS` fixes the issue btw. Will push the change to @r-ryantm's branch later to see if borg succeeds then as well
