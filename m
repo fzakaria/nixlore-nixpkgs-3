@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rstudio qt error
-Date: Mon, 29 Oct 2018 21:12:32 +0000
-Message-ID: <48826.c434082058@nixpkgs.nixlore.dev>
-In-Reply-To: <48826@nixpkgs.nixlore.dev>
-References: <48826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python36Packages.django_classytags: 0.6.1 -> 0.8.0
+Date: Mon, 29 Oct 2018 22:47:19 +0000
+Message-ID: <49003.c434109076@nixpkgs.nixlore.dev>
+In-Reply-To: <49003@nixpkgs.nixlore.dev>
+References: <49003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48826#issuecomment-434082058
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49003#issuecomment-434109076
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-that’s certainly good to know, at least the basic functionality is available.
-
-Although I couldn’t reproduce it yet, I suspect a bug in the expression which breaks overrides in certain cases. I’ll have a deeper look at the expression tomorrow and report back:)
+checked and clarified why tests need to be disabled
