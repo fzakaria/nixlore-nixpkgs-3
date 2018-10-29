@@ -1,27 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.trueskill: init at 0.4.5
-Date: Mon, 29 Oct 2018 11:21:46 +0000
-Message-ID: <49342.rc228886238@nixpkgs.nixlore.dev>
-In-Reply-To: <49342.patch.4278088c4c88@nixpkgs.nixlore.dev>
-References: <49342@nixpkgs.nixlore.dev> <49342.patch.4278088c4c88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefoxPackages.tor-browser: 8.0.2 -> 8.0.3
+Date: Mon, 29 Oct 2018 11:21:51 +0000
+Message-ID: <49173.c433875086@nixpkgs.nixlore.dev>
+In-Reply-To: <49173@nixpkgs.nixlore.dev>
+References: <49173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49342#discussion_r228886238
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49173#issuecomment-433875086
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/trueskill/default.nix b/pkgs/development/python-modules/trueskill/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  buildInputs = [
-> +    six
-> +  ];
-> +
-> +  # Can't build distribute #49340
-> +  doCheck = false;
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49173&attempt_id=9ccf9b74-02a7-416b-b303-9a421208adb1)
 
-What is that comment supposed to mean?
+Attempted: firefoxPackages.tor-browser
+
+Partial log (click to expand)
+```
+shrinking /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3/lib/firefox/libssl3.so
+shrinking /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3/lib/firefox/libsoftokn3.so
+shrinking /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3/lib/firefox/pingsender
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3/lib  /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3/bin
+patching script interpreter paths in /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3
+checking for references to /build in /nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3...
+running install tests
+Mozilla Firefox 60.3.0
+/nix/store/xr7yg67061alr7dyjy5rmwjxkh29907p-tor-browser-unwrapped-8.0.3
+```
