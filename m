@@ -1,27 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.Pyro4: new package (at version 4.74)
-Date: Mon, 29 Oct 2018 10:43:43 +0000
-Message-ID: <49351.c433864632@nixpkgs.nixlore.dev>
-In-Reply-To: <49351@nixpkgs.nixlore.dev>
-References: <49351@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Mon, 29 Oct 2018 10:43:49 +0000
+Message-ID: <49384.c433864660@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49351#issuecomment-433864632
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-433864660
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49351&attempt_id=6bf4201c-1640-411f-b9d4-3400732ab8da)
+The current failures seem strongly correlated with:
 
-Attempted: python27Packages.Pyro4, python27Packages.selectors34, python27Packages.serpent, python36Packages.Pyro4, python36Packages.selectors34, python36Packages.serpent
+1) being "installer" tests (/rebooting internally)
+2) timed out waiting for the VM to connect (300 sec timeout)
+3) packet-epyc-1
 
-Partial log (click to expand)
-```
-/nix/store/icvgpyq309zykrkp3nih83jvy7c7k0cv-python2.7-Pyro4-4.74
-/nix/store/1wc222wkq49cvhm9wcxi4x9hs8k8v4nk-python2.7-selectors34-1.2
-/nix/store/x7iv52g79mf416mxzr9mg753a6arid4p-python2.7-serpent-1.27
-/nix/store/40sk73fz6vl9wpc6i8j0gwkjijxsn6lp-python3.6-Pyro4-4.74
-/nix/store/ldf44wgvkym8mnrnxga1l3kd1g1y8nvn-python3.6-selectors34-1.2
-/nix/store/nj2hy1afx6gcfh5smh1jvix5ykqjisa5-python3.6-serpent-1.27
-```
+They occur on release-18.09 as well, subjectively it looks like the same frequency of failures.
+
+I also notice that error is occurring much, much more frequently after the new VM backdoor was added. I am not sure whether there *is* any correlation though, but maybe someone could proofread those changes.
+
+I am unable to reproduce the failure locally unless I reduce the timeout to 5 seconds (from 300!)
+The dmesg spam appears to suggest that the VMs tend to spend nowhere near as long (usually 30 seconds, still a factor of 10 off) starting up.
+
+I personally don't feel that it's really a load/timeout issue, but the only idea I have for testing it out is to actually increase the timeout in `nixos/lib/test-driver/Machine.pm` to something obscene.
