@@ -1,21 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Disallow references to nativeBuildInputs
-Date: Mon, 29 Oct 2018 18:50:25 +0000
-Message-ID: <49417@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] haskellPackages.cabal-helper: Jailbreak restrictive bounds. [Fixes #45515]
+Date: Mon, 29 Oct 2018 18:50:26 +0000
+Message-ID: <49417.patch.2ebc3034d3cc@nixpkgs.nixlore.dev>
+In-Reply-To: <49417@nixpkgs.nixlore.dev>
+References: <49417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417/commits/2ebc3034d3cc9d98478074a9d1d2f1ab6b2658fb
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Someone at NixCon asked why we don't disallow references to GCC by default. I thought that was a good idea but realized it could be generalized to disallowing any native build input from appearing in the outputs. With strictDeps separation of native & non-native inputs, this is pretty straightforward and pretty generalizable.
-
-If your package does need for instance "gcc" in the output (for instance a wrapper around gcc), you just need to also list it in buildInputs & it will no longer be in disallowed references.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/49417
-base-commit: 86cee9771b9c2da600a9d2eab95422252be46d43
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index e05f19609ea3..f792332ded3f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1159,4 +1159,7 @@ self: super: {
+   # https://github.com/danfran/cabal-macosx/issues/13
+   cabal-macosx = dontCheck super.cabal-macosx;
+ 
++  # https://github.com/DanielG/cabal-helper/issues/59
++  cabal-helper = doJailbreak super.cabal-helper;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
