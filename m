@@ -1,34 +1,33 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Implement rfc0035: default `name` from `pname`
-Date: Mon, 29 Oct 2018 14:00:48 +0000
-Message-ID: <49398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] make-derivation: use pname-version as default name if both are present
+Date: Mon, 29 Oct 2018 14:00:49 +0000
+Message-ID: <49398.patch.efca8b4b97ca@nixpkgs.nixlore.dev>
+In-Reply-To: <49398@nixpkgs.nixlore.dev>
+References: <49398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398/commits/efca8b4b97cab7653cc369973fb6267d160c494a
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Implements https://github.com/NixOS/rfcs/pull/35
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/make-derivation.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49398
-base-commit: 9f8828286212d8ce7b0fb3578c5f209c434dc60a
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index e06faed30a1e..8fd58c3cbe91 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -12,7 +12,9 @@ rec {
+   # * https://nixos.org/nix/manual/#ssec-derivation
+   #   Explanation about derivations in general
+   mkDerivation =
+-    { name ? ""
++    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
++        then "${attrs.pname}-${attrs.version}"
++        else ""
+ 
+     # These types of dependencies are all exhaustively documented in
+     # the "Specifying Dependencies" section of the "Standard
