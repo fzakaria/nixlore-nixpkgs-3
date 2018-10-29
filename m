@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] qemu_test: disable features that are not needed for tests (closure 641 -> 335.3M)
-Date: Mon, 29 Oct 2018 16:16:37 +0000
-Message-ID: <49403.c433974097@nixpkgs.nixlore.dev>
-In-Reply-To: <49403@nixpkgs.nixlore.dev>
-References: <49403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
+Date: Mon, 29 Oct 2018 16:16:39 +0000
+Message-ID: <49402.c433974119@nixpkgs.nixlore.dev>
+In-Reply-To: <49402@nixpkgs.nixlore.dev>
+References: <49402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49403#issuecomment-433974097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402#issuecomment-433974119
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49403&attempt_id=3877d7b4-8058-4a2e-a320-e7e8035efa31)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49402&attempt_id=b948024c-3a79-4428-8b19-240d7ef7865d)
 
-Attempted: qemu_test
+Attempted: mesa
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/bj6xlpiqcsf1ds5225fczhxyrriyqi47-qemu-host-cpu-only-for-vm-tests-3.0.0
-checking for references to /build in /nix/store/bj6xlpiqcsf1ds5225fczhxyrriyqi47-qemu-host-cpu-only-for-vm-tests-3.0.0...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-/nix/store/bj6xlpiqcsf1ds5225fczhxyrriyqi47-qemu-host-cpu-only-for-vm-tests-3.0.0
+[ 81%] Building CXX object tools/llvm-dwp/CMakeFiles/llvm-dwp.dir/llvm-dwp.cpp.o
+[ 81%] Building CXX object tools/llvm-cov/CMakeFiles/llvm-cov.dir/SourceCoverageViewHTML.cpp.o
+[ 81%] Linking CXX executable ../../bin/llvm-dis
+[ 81%] Built target llvm-dis
+Scanning dependencies of target llvm-exegesis
+[ 81%] Building CXX object tools/llvm-exegesis/CMakeFiles/llvm-exegesis.dir/llvm-exegesis.cpp.o
+[ 81%] Linking CXX executable ../../bin/llvm-dwarfdump
+building of '/nix/store/4sr7h8y8qx109f1hnm73blxd7nhhrfxw-llvm-7.0.0.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/bfnnlly2dbsnipss189l1kyfadym3m2x-mesa-noglu-18.2.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bfnnlly2dbsnipss189l1kyfadym3m2x-mesa-noglu-18.2.2.drv' failed
 ```
