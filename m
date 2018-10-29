@@ -1,15 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easysnap: init at 2018-10-28
-Date: Mon, 29 Oct 2018 19:28:40 +0000
-Message-ID: <49347.reopened.1540841320@nixpkgs.nixlore.dev>
-In-Reply-To: <49347@nixpkgs.nixlore.dev>
-References: <49347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: refactor steam-runtime
+Date: Mon, 29 Oct 2018 19:29:58 +0000
+Message-ID: <49420.c434047625@nixpkgs.nixlore.dev>
+In-Reply-To: <49420@nixpkgs.nixlore.dev>
+References: <49420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49347
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49420#issuecomment-434047625
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49420&attempt_id=f0c41bab-b90f-4069-9497-cb3d042852b4)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: steam
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
