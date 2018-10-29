@@ -1,54 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] pythonPackages.pyres: ensure that redis 2.10.6 is used
-Date: Mon, 29 Oct 2018 16:40:17 +0000
-Message-ID: <49409.patch.e2a6e8b8ffe7@nixpkgs.nixlore.dev>
-In-Reply-To: <49409@nixpkgs.nixlore.dev>
-References: <49409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
+Date: Mon, 29 Oct 2018 16:41:17 +0000
+Message-ID: <49402.c433984028@nixpkgs.nixlore.dev>
+In-Reply-To: <49402@nixpkgs.nixlore.dev>
+References: <49402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409/commits/e2a6e8b8ffe78d908a65c15a559f9d172b891c80
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402#issuecomment-433984028
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's requirements.txt wrongly suggests that redis==3.x is support
-(missing upper-bound constraint), but the tests break due to API
-incompatibilities.
----
- .../python-modules/pyres/default.nix          | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49402&attempt_id=5b69a3ad-3ee4-451c-96c8-3d8dc6c72f5a)
 
-diff --git a/pkgs/development/python-modules/pyres/default.nix b/pkgs/development/python-modules/pyres/default.nix
-index 111e05066d6b..2ea6043c4279 100644
---- a/pkgs/development/python-modules/pyres/default.nix
-+++ b/pkgs/development/python-modules/pyres/default.nix
-@@ -1,11 +1,26 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, simplejson, redis, setproctitle, nose, pkgs }:
-+{ stdenv, fetchPypi, buildPythonPackage, fetchFromGitHub, simplejson, redis, setproctitle, nose, pkgs }:
-+
-+let
-+
-+  # the requirements of `pyres` support Redis 3.x (due to a missing upper-bound),
-+  # but it doesn't support Redis 3.x.
-+  redis' = redis.overridePythonAttrs (old: rec {
-+    pname = "redis";
-+    version = "2.10.6";
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "03vcgklykny0g0wpvqmy8p6azi2s078317wgb2xjv5m2rs9sjb52";
-+    };
-+  });
-+
-+in
- 
- buildPythonPackage rec {
-   pname = "pyres";
-   version = "1.5";
- 
-   # ps is used in Worker.worker_pids method
--  propagatedBuildInputs = [ simplejson setproctitle redis pkgs.ps ];
-+  propagatedBuildInputs = [ simplejson setproctitle redis' pkgs.ps ];
-   checkInputs = [ nose pkgs.redis ];
- 
-   # PyPI tarball doesn't contain tests so let's use GitHub
+Attempted: mesa
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/k91wcafyi3khzkacnd2v0yd620adds90-mesa-noglu-18.2.2-drivers/lib
+patching script interpreter paths in /nix/store/k91wcafyi3khzkacnd2v0yd620adds90-mesa-noglu-18.2.2-drivers
+checking for references to /build in /nix/store/k91wcafyi3khzkacnd2v0yd620adds90-mesa-noglu-18.2.2-drivers...
+shrinking RPATHs of ELF executables and libraries in /nix/store/lqi8kbgqcbnb3mgdxaskn8iih9g2blxr-mesa-noglu-18.2.2-osmesa
+shrinking /nix/store/lqi8kbgqcbnb3mgdxaskn8iih9g2blxr-mesa-noglu-18.2.2-osmesa/lib/libOSMesa.so.8.0.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lqi8kbgqcbnb3mgdxaskn8iih9g2blxr-mesa-noglu-18.2.2-osmesa/lib
+patching script interpreter paths in /nix/store/lqi8kbgqcbnb3mgdxaskn8iih9g2blxr-mesa-noglu-18.2.2-osmesa
+checking for references to /build in /nix/store/lqi8kbgqcbnb3mgdxaskn8iih9g2blxr-mesa-noglu-18.2.2-osmesa...
+/nix/store/0xkrw68haw0v6h8xjyw0117aji5ij9ga-mesa-noglu-18.2.2
+```
