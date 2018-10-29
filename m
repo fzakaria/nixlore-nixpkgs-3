@@ -1,46 +1,31 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tribler: 7.0.2 -> 7.1.2
-Date: Mon, 29 Oct 2018 11:32:51 +0000
-Message-ID: <49386.patch.aca290652475@nixpkgs.nixlore.dev>
-In-Reply-To: <49386@nixpkgs.nixlore.dev>
-References: <49386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
+Date: Mon, 29 Oct 2018 11:43:03 +0000
+Message-ID: <49318.c433880264@nixpkgs.nixlore.dev>
+In-Reply-To: <49318@nixpkgs.nixlore.dev>
+References: <49318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49386/commits/aca290652475f21c6abb7f20736249835cc92f89
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-433880264
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/tribler/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49318&attempt_id=cf0e6ee7-10b7-46c6-9ba3-8a22b52ae83b)
 
-diff --git a/pkgs/applications/networking/p2p/tribler/default.nix b/pkgs/applications/networking/p2p/tribler/default.nix
-index 77ca7afe871e..29ec8158099c 100644
---- a/pkgs/applications/networking/p2p/tribler/default.nix
-+++ b/pkgs/applications/networking/p2p/tribler/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "tribler-${version}";
--  version = "7.0.2";
-+  version = "7.1.2";
- 
-   src = fetchurl {
--    url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.xz";
--    sha256 = "1p0d0l0sa0nrnbyx2gg50nklkljwvl581i9w3z5qbkfzc7jsdy42";
-+    url = "https://github.com/Tribler/tribler/releases/download/v${version}/Tribler-v${version}.tar.gz";
-+    sha256 = "1ayzqx4358qlx56hsnsn5s8xl6mzdb6nw4kwsalmp86dw6vmmis8";
-   };
- 
-   buildInputs = [
-@@ -41,6 +41,8 @@ stdenv.mkDerivation rec {
-     pythonPackages.psutil
-     pythonPackages.meliae
-     pythonPackages.sip
-+    pythonPackages.pillow
-+    pythonPackages.networkx
-   ];
- 
-   postPatch = ''
+Attempted: quaternion
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3/bin/quaternion.app/Contents
+-- Installing: /nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3/bin/quaternion.app/Contents/Info.plist
+-- Installing: /nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3/bin/quaternion.app/Contents/MacOS
+-- Installing: /nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3/bin/quaternion.app/Contents/MacOS/quaternion
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/2da86dc8y15d8ahlxkig42vc8yx85565-quaternion-0.0.9.3
+```
