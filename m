@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] [cpan2nix] perlPackages.TestMockClass: cleanup
-Date: Tue, 30 Oct 2018 07:55:05 +0000
-Message-ID: <49439.patch.605a6e745658@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] [cpan2nix] perlPackages.TestPodLinkCheck: cleanup
+Date: Tue, 30 Oct 2018 07:55:06 +0000
+Message-ID: <49439.patch.613bf8cc0a31@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/605a6e745658ca620e2b89c52aed967fdd6c90c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/613bf8cc0a3195f5c1ff65bc3bd47180de477b20
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index e3dd6b2d4e51..d94f5adaffaf 100644
+index d94f5adaffaf..34e2ec75da0a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14572,14 +14572,14 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -14781,14 +14781,14 @@ let self = _self // overrides; _self = with self; {
+     propagatedBuildInputs = [ PodCoverage ];
    };
  
--  TestMockClass = buildPerlPackage {
-+  TestMockClass = buildPerlModule {
-     name = "Test-Mock-Class-0.0303";
+-  TestPodLinkCheck = buildPerlPackage rec {
++  TestPodLinkCheck = buildPerlModule rec {
+     name = "Test-Pod-LinkCheck-0.008";
      src = fetchurl {
-       url = mirror://cpan/authors/id/D/DE/DEXTER/Test-Mock-Class-0.0303.tar.gz;
-       sha256 = "00pkfqcz7b34q1mvx15k46sbxs22zcrvrbv15rnbn2na57z54bnd";
+       url = "mirror://cpan/authors/id/A/AP/APOCAL/${name}.tar.gz";
+       sha256 = "2bfe771173c38b69eeb089504e3f76511b8e45e6a9e6dac3e616e400ea67bcf0";
      };
--    buildInputs = [ ClassInspector TestUnitLite ];
--    propagatedBuildInputs = [ ExceptionBase FatalException Moose namespaceclean TestAssert ];
-+    buildInputs = [ ClassInspector TestAssert TestUnitLite ];
-+    propagatedBuildInputs = [ FatalException Moose namespaceclean ];
-     meta = with stdenv.lib; {
-       description = "Simulating other classes";
-       license = licenses.lgpl2Plus;
+-    buildInputs = [ ModuleBuildTiny ];
+-    propagatedBuildInputs = [ CaptureTiny Moose TestPod podlinkcheck ];
++    buildInputs = [ ModuleBuildTiny TestPod ];
++    propagatedBuildInputs = [ CaptureTiny Moose podlinkcheck ];
+     meta = {
+       homepage = http://search.cpan.org/dist/Test-Pod-LinkCheck/;
+       description = "Tests POD for invalid links";
