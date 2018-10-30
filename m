@@ -1,48 +1,48 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] pythonPakcages.twitter-common-collections: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:17 +0000
-Message-ID: <49434.patch.0d041c02ef01@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] pythonPackages.twitter-common-confluence: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:18 +0000
+Message-ID: <49434.patch.1497dff563d3@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/0d041c02ef01fbe100d11484f739cd8b4761f235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/1497dff563d327d3815075cdefdfafd7708acdd7
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../twitter-common-collections/default.nix    | 25 +++++++++++++++++++
+ .../twitter-common-confluence/default.nix     | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 20 +--------------
  2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/twitter-common-collections/default.nix
+ create mode 100644 pkgs/development/python-modules/twitter-common-confluence/default.nix
 
-diff --git a/pkgs/development/python-modules/twitter-common-collections/default.nix b/pkgs/development/python-modules/twitter-common-collections/default.nix
+diff --git a/pkgs/development/python-modules/twitter-common-confluence/default.nix b/pkgs/development/python-modules/twitter-common-confluence/default.nix
 new file mode 100644
-index 000000000000..b2d6054aa258
+index 000000000000..53605baa3d5f
 --- /dev/null
-+++ b/pkgs/development/python-modules/twitter-common-collections/default.nix
++++ b/pkgs/development/python-modules/twitter-common-confluence/default.nix
 @@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, twitter-common-lang
++, twitter-common-log
 +}:
 +
 +buildPythonPackage rec {
-+  pname   = "twitter.common.collections";
++  pname   = "twitter.common.confluence";
 +  version = "0.3.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0wf8ks6y2kalx2inzayq0w4kh3kg25daik1ac7r6y79i03fslsc5";
++    sha256 = "1i2fjn23cmms81f1fhvvkg6hgzqpw07dlqg3ydz6cqv2glw7zq26";
 +  };
 +
-+  propagatedBuildInputs = [ twitter-common-lang ];
++  propagatedBuildInputs = [ twitter-common-log ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Twitter's common collections";
++    description = "Twitter's API to the confluence wiki";
 +    homepage    = "https://twitter.github.io/commons/";
 +    license     = licenses.asl20;
 +    maintainers = with maintainers; [ copumpkin ];
@@ -50,33 +50,33 @@ index 000000000000..b2d6054aa258
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ce0ad9cfbc8f..b2e624e18088 100644
+index b2e624e18088..0559ee7f8558 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4013,25 +4013,7 @@ in {
+@@ -4015,25 +4015,7 @@ in {
  
-   twitter = callPackage ../development/python-modules/twitter { };
+   twitter-common-collections = callPackage ../development/python-modules/twitter-common-collections { };
  
--  twitter-common-collections = buildPythonPackage rec {
--    pname   = "twitter.common.collections";
+-  twitter-common-confluence = buildPythonPackage rec {
+-    pname   = "twitter.common.confluence";
 -    version = "0.3.9";
 -    name    = "${pname}-${version}";
 -
 -    src = self.fetchPypi {
 -      inherit pname version;
--      sha256 = "0wf8ks6y2kalx2inzayq0w4kh3kg25daik1ac7r6y79i03fslsc5";
+-      sha256 = "1i2fjn23cmms81f1fhvvkg6hgzqpw07dlqg3ydz6cqv2glw7zq26";
 -    };
 -
--    propagatedBuildInputs = with self; [ twitter-common-lang ];
+-    propagatedBuildInputs = with self; [ twitter-common-log ];
 -
 -    meta = {
--      description = "Twitter's common collections";
+-      description = "Twitter's API to the confluence wiki";
 -      homepage    = "https://twitter.github.io/commons/";
 -      license     = licenses.asl20;
 -      maintainers = with maintainers; [ copumpkin ];
 -    };
 -  };
-+  twitter-common-collections = callPackage ../development/python-modules/twitter-common-collections { };
++  twitter-common-confluence = callPackage ../development/python-modules/twitter-common-confluence { };
  
-   twitter-common-confluence = buildPythonPackage rec {
-     pname   = "twitter.common.confluence";
+   twitter-common-dirutil = buildPythonPackage rec {
+     pname   = "twitter.common.dirutil";
