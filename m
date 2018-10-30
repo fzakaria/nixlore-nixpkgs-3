@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bison: 3.1 -> 3.2.1
+Subject: [PATCH 0/1] nixos/libvirtd: utilize onShutdown option
 Date: Tue, 30 Oct 2018 18:59:46 +0000
-Message-ID: <49454.c434428290@nixpkgs.nixlore.dev>
-In-Reply-To: <49454@nixpkgs.nixlore.dev>
-References: <49454@nixpkgs.nixlore.dev>
+Message-ID: <49480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49454#issuecomment-434428290
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49480
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49454&attempt_id=41bb14d5-1fc2-4d5f-9721-8f95e79470e3)
+###### Motivation for this change
+`services.virtualisation.libvirtd.onShutdown` was previously unused. While suspending a domain on host shutdown is the default, this commit makes it so domains can be shut down, also.
 
-Attempted: nixUnstable
+`libvirt-guests.service` runs `${pkgs.libvirt}/libexec/libvirt-guests.sh stop` on host shutdown, which decides the appropriate on-shutdown action via `ON_SHUTDOWN=${ON_SHUTDOWN:-suspend}`.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/8rygwbw3rs6gg0b8rlxcm0f8lk6vs7f1-configd-osx-10.8.5.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/lg1mvbs1sbix9s0mzcb8axbbp5s92rvg-python-2.7.15.drv': 14 dependencies couldn't be built
-cannot build derivation '/nix/store/akzd1s66m9an4ggdr8wmfrldj5lii13n-libxml2-2.9.8.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/drrlz3jdffwbp39dj7n0vg34db1i775z-libarchive-3.3.2.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/n2c6zxfncpmkcq5akpfy197bkzcax7zk-libxslt-1.1.32.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/xmq327phgw2c26mdf9zng2h0ijg04mnb-cmake-3.12.1.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/yn5ncbw0256ds27czbdmfb4lbdsb8yxr-aws-sdk-cpp-1.6.20.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/qdpwyvr9dal3ks3ycmw0apzss2vfjcld-brotli-1.0.7.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/72bmc199xx8r5yl3asg7b69v0v8iydq8-nix-2.1pre6377_954d1f4d.drv': 21 dependencies couldn't be built
-error: build of '/nix/store/72bmc199xx8r5yl3asg7b69v0v8iydq8-nix-2.1pre6377_954d1f4d.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49480
+base-commit: 1881e8e7e4aca72b1f70421b51e537d605f52f20
