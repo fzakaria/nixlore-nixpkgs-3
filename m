@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [cpan2nix] perlPackages.TestRunCmdLine: cleanup
-Date: Tue, 30 Oct 2018 07:55:26 +0000
-Message-ID: <49439.patch.30de075e7029@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [cpan2nix] perlPackages.MooseXDaemonize: cleanup
+Date: Tue, 30 Oct 2018 07:55:27 +0000
+Message-ID: <49439.patch.a5b0fafe67b5@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/30de075e702904de2256d742e0b587b6a576b85c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a5b0fafe67b56017b8189db273f0fc75b8cd6484
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7452daf24302..938dd2cca4a8 100644
+index 938dd2cca4a8..cce46e9dfe3a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14901,14 +14901,14 @@ let self = _self // overrides; _self = with self; {
+@@ -10035,14 +10035,14 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
--  TestRunCmdLine = buildPerlPackage rec {
-+  TestRunCmdLine = buildPerlModule rec {
-     name = "Test-Run-CmdLine-0.0131";
+-  MooseXDaemonize = buildPerlPackage rec {
++  MooseXDaemonize = buildPerlModule rec {
+     name = "MooseX-Daemonize-0.21";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-       sha256 = "cceeeecd3f4b2f1d2929f3ada351c1ade23a8ac73ef0486dc6e9605ebcdaef18";
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+       sha256 = "111f391221d00f8b09cdcc6c806ab114324cf7f529d12f627fb97d054da42225";
      };
--    buildInputs = [ ModuleBuild TestTrap ];
--    propagatedBuildInputs = [ Moose MooseXGetopt TestRun UNIVERSALrequire YAMLLibYAML ];
-+    buildInputs = [ TestRun TestTrap ];
-+    propagatedBuildInputs = [ MooseXGetopt UNIVERSALrequire YAMLLibYAML ];
+-    buildInputs = [ DevelCheckOS ModuleBuildTiny Moose TestFatal ];
+-    propagatedBuildInputs = [ Moose MooseXGetopt MooseXTypesPathClass SubExporter namespaceautoclean ];
++    buildInputs = [ DevelCheckOS ModuleBuildTiny TestFatal ];
++    propagatedBuildInputs = [ MooseXGetopt MooseXTypesPathClass ];
      meta = {
-       homepage = http://web-cpan.berlios.de/modules/Test-Run/;
-       description = "Analyze tests from the command line using Test::Run";
+       homepage = https://github.com/moose/MooseX-Daemonize;
+       description = "Role for daemonizing your Moose based application";
