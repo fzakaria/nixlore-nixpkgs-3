@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "janisozaur" <janisozaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: cannot download libvulkan1.deb from any mirror
-Date: Tue, 30 Oct 2018 20:20:29 +0000
-Message-ID: <49485.closed.1540930829@nixpkgs.nixlore.dev>
-In-Reply-To: <49485@nixpkgs.nixlore.dev>
-References: <49485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Compare to `None` using identity `is` operator
+Date: Tue, 30 Oct 2018 20:25:39 +0000
+Message-ID: <49486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49485
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49486
+X-GitHub-Login: janisozaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is a trivial change that replaces `==` operator with `is` operator, following PEP 8 guideline:
+
+> Comparisons to singletons like None should always be done with is or is not, never the equality operators.
+
+https://legacy.python.org/dev/peps/pep-0008/#programming-recommendations
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49486
+base-commit: c3a1c0008baf467886806cd00430de7a9fe89d06
