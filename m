@@ -1,37 +1,50 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "WilliButz" <wbutz@cyberfnord.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] linux: 4.4.152 -> 4.4.153
-Date: Tue, 30 Oct 2018 07:25:12 +0000
-Message-ID: <49437.patch.561866ab17b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] grafana: 5.1.4 -> 5.2.3
+Date: Tue, 30 Oct 2018 07:25:13 +0000
+Message-ID: <49437.patch.edd63e05d1e3@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/561866ab17b6b51ec2aa59f8dbd229f9848b1385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/edd63e05d1e37ed3fb9623aca25c874014d9778c
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5147ac77ed1767e14a67d4b6aeb017b3b0e325ec)
----
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+includes fix for CVE-2018-558213
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 84e04b82e16a..a4433cc434c5 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+(cherry picked from commit c847fbb54eec529556ab0c9816ff6da50e462554)
+---
+ pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 5e3d118b2f3d..ce8257f5263f 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
  
- buildLinux (args // rec {
--  version = "4.4.152";
-+  version = "4.4.153";
-   extraMeta.branch = "4.4";
+ buildGoPackage rec {
+-  version = "5.1.4";
++  version = "5.2.3";
+   name = "grafana-${version}";
+   goPackagePath = "github.com/grafana/grafana";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1jyky74cbaz76x5bpkgw3d45kim3y8brnjp854qkx8462s4pdvhv";
-+    sha256 = "00jlajwbq7w5cxzzaa5mib5qvihqab3ysfq401b71ji2bi8ma8qg";
+@@ -9,12 +9,12 @@ buildGoPackage rec {
+     rev = "v${version}";
+     owner = "grafana";
+     repo = "grafana";
+-    sha256 = "09bpijjm7cm4p5ci04ihq55fy5zwpdcld791vdpk6m91ixpab2zc";
++    sha256 = "08ws8kpqxl0rihw8xa93285gal6f6c3imymdi9iif13vsn458hiw";
    };
- } // (args.argsOverride or {}))
+ 
+   srcStatic = fetchurl {
+-    url = "https://grafana-releases.s3.amazonaws.com/release/grafana-${version}.linux-x64.tar.gz";
+-    sha256 = "0ygfq4my3bdqs942l31w0695a6rwyrwq7jr23g0vgaqadamgbgkg";
++    url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
++    sha256 = "098xrzq7wkizww9552bk8cn300336y51qfzf1fkfwrn1fqf9nswl";
+   };
+ 
+   preBuild = "export GOPATH=$GOPATH:$NIX_BUILD_TOP/go/src/${goPackagePath}/Godeps/_workspace";
