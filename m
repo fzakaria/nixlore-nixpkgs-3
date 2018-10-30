@@ -1,21 +1,32 @@
-From: "patrl" <patrl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-ssb: add build dependency
-Date: Tue, 30 Oct 2018 17:49:08 +0000
-Message-ID: <49473.c434403369@nixpkgs.nixlore.dev>
-In-Reply-To: <49473@nixpkgs.nixlore.dev>
-References: <49473@nixpkgs.nixlore.dev>
+Subject: cross compilation of clang (or llvmPackages*.tools) fails to evaluate
+Date: Tue, 30 Oct 2018 17:56:25 +0000
+Message-ID: <49475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49473#issuecomment-434403369
-X-GitHub-Login: patrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49475
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cryptix yeah, the git-ssb issue had occurred to me. Naively I thought that what we want is a git fetcher for nix that supports the ssb protocol, which itself would need to be built on top of git-ssb.
+## Issue description
 
-I'm also interested in how we should package scuttlebot modules. The current situation isn't ideal, since if the version of `node` on the path doesn't match the version used to built scuttlebot, then modules installed via `sbot module.install` won't work. Maybe we should open a new issue to discuss this?
+Evaluation complains that `llvmPackages` attribute doesn't exist in `targetPackages`.
 
-For reference, the implementation details for the built-in fetchers can be found [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L194). Looks like implementing a fetcher for git-ssb shouldn't be too complicated. Ultimately, it would also be nice to have a fetcher for the dat protocol. It looks like there's already a fetcher for ipfs, although I haven't tried it.
+Indeed, investigating with `nix repl` suggests `targetPackages` only contains `stdenv`.
 
-EDIT: Nevermind, after reading up on ssb-npm, I see what the issue is. It's going to be a real pain integrating this into the nix infrastructure.
+### Steps to reproduce
+
+* `$ nix build -f channel:nixos-unstable pkgsCross.musl64.clang`
+
+OR
+
+`$ nix build -f channel:nixos-unstable pkgsCross.aarch64-multiplatform.clang`
+
+and so on.
+
+FWIW occurs when directly setting `crossSystem` instead of using convenience `pkgsCross`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49475
