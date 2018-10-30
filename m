@@ -1,42 +1,44 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] [cpan2nix] perlPackages.XMLRSS: 1.57 -> 1.60
-Date: Tue, 30 Oct 2018 07:55:14 +0000
-Message-ID: <49439.patch.36d805ad8c1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] [cpan2nix] perlPackages.DateTimeFormatFlexible: 0.26 -> 0.30
+Date: Tue, 30 Oct 2018 07:55:15 +0000
+Message-ID: <49439.patch.2d38436299d2@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/36d805ad8c1c6b6f384656b5283bed658c6018df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/2d38436299d231f45781f4fdaf2c9ee80f3ad667
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/top-level/perl-packages.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 65edd089ff56..482760be4627 100644
+index 482760be4627..0fcf895c94c5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16897,14 +16897,13 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -3603,16 +3603,17 @@ let self = _self // overrides; _self = with self; {
    };
  
--  XMLRSS = buildPerlPackage {
--    name = "XML-RSS-1.57";
-+  XMLRSS = buildPerlModule {
-+    name = "XML-RSS-1.60";
+   DateTimeFormatFlexible = buildPerlPackage {
+-    name = "DateTime-Format-Flexible-0.26";
++    name = "DateTime-Format-Flexible-0.30";
      src = fetchurl {
--      url = mirror://cpan/authors/id/S/SH/SHLOMIF/XML-RSS-1.57.tar.gz;
--      sha256 = "c540a1aa7445bf611635537015590575c90c2b07c19529537677a4bcf3a4e6ae";
-+      url = mirror://cpan/authors/id/S/SH/SHLOMIF/XML-RSS-1.60.tar.gz;
-+      sha256 = "4b3359878bb1a2bc06dae7ed17b00143a2b89c814b8b12f6e2780f35b1528677";
+-      url = mirror://cpan/authors/id/T/TH/THINC/DateTime-Format-Flexible-0.26.tar.gz;
+-      sha256 = "436efbc5e87cc385112e1c44336427fea32df670caf2b7d6dbb7a113ac6e693d";
++      url = mirror://cpan/authors/id/T/TH/THINC/DateTime-Format-Flexible-0.30.tar.gz;
++      sha256 = "e7974e0492d7801682b400dd8e9a6fbfd8a56602942883cd7867a2008734cca4";
      };
--    buildInputs = [ TestManifest ];
--    propagatedBuildInputs = [ DateTime DateTimeFormatMail DateTimeFormatW3CDTF HTMLParser XMLParser ];
-+    propagatedBuildInputs = [ DateTimeFormatMail DateTimeFormatW3CDTF XMLParser ];
+-    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder DateTimeTimeZone ListMoreUtils ModulePluggable TestMockTime ];
++    propagatedBuildInputs = [ DateTimeFormatBuilder ListMoreUtils ModulePluggable ];
      meta = {
-       homepage = http://perl-rss.sourceforge.net/;
-       description = "Creates and updates RSS files";
+       description = "Flexibly parse strings and turn them into DateTime objects";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
++    buildInputs = [ TestException TestMockTime TestNoWarnings ];
+   };
+ 
+   DateTimeFormatHTTP = buildPerlModule rec {
