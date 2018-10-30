@@ -1,43 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] [cpan2nix] perlPackages.HTMLFormHandler: 0.40057 -> 0.40068
-Date: Tue, 30 Oct 2018 07:55:58 +0000
-Message-ID: <49439.patch.c77cdf610455@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] [cpan2nix] perlPackages.Connector: 1.22 -> 1.26
+Date: Tue, 30 Oct 2018 07:55:59 +0000
+Message-ID: <49439.patch.1074ad5f7483@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/c77cdf6104557ee1a81c23e33733119115cc36cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/1074ad5f74832c5ada5d2ce39fb223c60d56f902
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 81b7393ca082..b5478163f949 100644
+index b5478163f949..abc776856bcc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6904,15 +6904,15 @@ let self = _self // overrides; _self = with self; {
+@@ -2573,12 +2573,12 @@ let self = _self // overrides; _self = with self; {
    };
  
-   HTMLFormHandler = buildPerlPackage {
--    name = "HTML-FormHandler-0.40057";
-+    name = "HTML-FormHandler-0.40068";
+   Connector = buildPerlPackage rec {
+-    name = "Connector-1.22";
++    name = "Connector-1.26";
      src = fetchurl {
--      url = mirror://cpan/authors/id/G/GS/GSHANK/HTML-FormHandler-0.40057.tar.gz;
--      sha256 = "1hn9shhbsi4pdp396ia2hky3i0imnxgwvhy57gp0jjhy5qyvafvm";
-+      url = mirror://cpan/authors/id/G/GS/GSHANK/HTML-FormHandler-0.40068.tar.gz;
-+      sha256 = "09z8rpb3avdd8984rm6j6gd2igbzjz9rc0ycig654mqjlgfphyzb";
+       url = "mirror://cpan/authors/id/M/MR/MRSCOTTY/${name}.tar.gz";
+-      sha256 = "aa178d1865817ad2dea5c79645c8e6420ca2cfb951f20c98b5154307de219016";
++      sha256 = "9852c2b43a8201996530deb1d3aa7fda18abe1ce24c80fbdebd7981cd2f05c45";
      };
-     # a single test is failing on perl 5.20
-     doCheck = false;
--    buildInputs = [ FileShareDirInstall PadWalker TestDifferences TestException TestMemoryCycle ];
--    propagatedBuildInputs = [ ClassLoad DataClone DateTime DateTimeFormatStrptime EmailValid FileShareDir HTMLTree JSON ListAllUtils Moose MooseXGetopt MooseXTypes MooseXTypesCommon MooseXTypesLoadableClass SubExporter SubName TryTiny aliased namespaceautoclean ];
-+    buildInputs = [ FileShareDirInstall PadWalker TestDifferences TestException TestMemoryCycle TestWarn ];
-+    propagatedBuildInputs = [ CryptBlowfish CryptCBC DataClone DateTimeFormatStrptime EmailValid HTMLTree JSONMaybeXS MooseXGetopt MooseXTypesCommon MooseXTypesLoadableClass aliased ];
-     meta = {
-       description = "HTML forms using Moose";
-       maintainers = with maintainers; [ ];
+-    buildInputs = [ ConfigMerge ConfigStd ConfigVersioned CryptSSLeay DBDSQLite DBI IOSocketSSL LWPProtocolhttps LWPUserAgent TemplateToolkit YAML ];
++    buildInputs = [ ConfigMerge ConfigStd ConfigVersioned DBDSQLite DBI ProcSafeExec TemplateToolkit YAML ];
+     propagatedBuildInputs = [ LogLog4perl Moose ];
+     prePatch = ''
+       # Attempts to use network.
