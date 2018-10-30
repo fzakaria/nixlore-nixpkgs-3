@@ -1,28 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cppclean: init at 2018-05-12
-Date: Tue, 30 Oct 2018 12:59:17 +0000
-Message-ID: <49264.rc229294218@nixpkgs.nixlore.dev>
-In-Reply-To: <49264.patch.f7d9970df59d@nixpkgs.nixlore.dev>
-References: <49264@nixpkgs.nixlore.dev> <49264.patch.f7d9970df59d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Tue, 30 Oct 2018 13:01:22 +0000
+Message-ID: <49158.rc229294899@nixpkgs.nixlore.dev>
+In-Reply-To: <49158.patch.cd1ff3beded0@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev> <49158.patch.cd1ff3beded0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264#discussion_r229294218
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r229294899
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/cppclean/default.nix b/pkgs/development/tools/cppclean/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, lib, fetchFromGitHub, python3Packages }:
+> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +    sha256 = "43c3f7e1c5ba27f29fb4dbde5d43b900b5b5fc7e37bf7e35e6eaedabaec4a3fc";
+> +  };
 > +
-> +with python3Packages;
+> +  propagatedBuildInputs = [ aiohttp ];
 > +
-> +buildPythonApplication rec {
-> +  name = "cppclean-${version}";
+> +  # Tests not included in PyPI tarball.
+> +  # https://github.com/aio-libs/aiohttp-remotes/pull/57
+> +  doCheck = false;
 
-Missed it the first time, but since we are fetching a non-release commit, [guidelines](https://nixos.org/nixpkgs/manual/#sec-package-naming) would recommend:
-```nix
-  name = "cppclean-unstable-${version}";
-  version = "2018-05-12";
-```
+It seems like I was wrong and tests are already included. So please add an appropriate `checkPhase`.
