@@ -1,12 +1,12 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] postgresql95: 9.5.13 -> 9.5.14
-Date: Tue, 30 Oct 2018 07:24:05 +0000
-Message-ID: <49437.patch.050f59cd1197@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] postgresql94: 9.4.18 -> 9.4.19
+Date: Tue, 30 Oct 2018 07:24:06 +0000
+Message-ID: <49437.patch.e2eda22927c2@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/050f59cd1197d5fef371abc198897c141d1a7c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/e2eda22927c25f2135a33a8ec29d5e6ad4401563
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 Fixes CVE-2018-10915 & CVE-2018-10925
 
-Release notes: https://www.postgresql.org/docs/current/static/release-9-5-14.html
+Release notes: https://www.postgresql.org/docs/current/static/release-9-4-19.html
 
-(cherry picked from commit 98d8db4c3235342f766f2480c6994c3e4277361f)
+(cherry picked from commit 2abb00e24968b3ee912fa09dd3281570787ae475)
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index dab9aac7da51..55da7cc9502c 100644
+index 55da7cc9502c..dbd4fae51fdf 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -105,9 +105,9 @@ in {
+@@ -99,9 +99,9 @@ in {
+   };
+ 
+   postgresql94 = common {
+-    version = "9.4.18";
++    version = "9.4.19";
+     psqlSchema = "9.4";
+-    sha256 = "1h64yjyrlz3ppsp9k6sm4jihg6n9i7mqhkx4p0hymqzmnbr3g0s2";
++    sha256 = "12qn9h47rkn4k41gdbxkkvg0pff43k1113jmhc83f19adc1nnxq3";
    };
  
    postgresql95 = common {
--    version = "9.5.13";
-+    version = "9.5.14";
-     psqlSchema = "9.5";
--    sha256 = "1vm55q9apja6lg672m9xl1zq3iwv2zwnn0d0qr003zan1dmbh22l";
-+    sha256 = "0k8s62h6qd9p3xlx315j5irniskqsnx1nz4ir5r1yhqp07mdab1y";
-   };
- 
-   postgresql96 = common {
