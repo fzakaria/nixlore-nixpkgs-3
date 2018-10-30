@@ -1,17 +1,31 @@
-From: "c00w" <c00w@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64: Upgrading fails with "The bootloader cannot find the proper kernel image."
-Date: Tue, 30 Oct 2018 02:43:01 +0000
-Message-ID: <49399.c434151698@nixpkgs.nixlore.dev>
-In-Reply-To: <49399@nixpkgs.nixlore.dev>
-References: <49399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matcha: 2018-10-21 -> 2018-10-30
+Date: Tue, 30 Oct 2018 02:46:54 +0000
+Message-ID: <49433.c434152377@nixpkgs.nixlore.dev>
+In-Reply-To: <49433@nixpkgs.nixlore.dev>
+References: <49433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49399#issuecomment-434151698
-X-GitHub-Login: c00w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49433#issuecomment-434152377
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huzzah - I poked around a bit and I think the issue is with the 4.19 kernel. I forced my kernel from kernelPacakges_lastest to kernelpackages_4_18 and it appears to work correctly.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49433&attempt_id=75c4ab2f-994a-41ec-ba11-cbc4f1006c94)
 
-I was also able to reproduce by building the sd-image-aarch64.nix installer with my systems nixos. I'll see if it is reproducible at head.
+Attempted: matcha
+
+Partial log (click to expand)
+```
+   Installing Matcha-dark-sea ...
+   Installing Matcha-dark-aliz ...
+   Installing Matcha-dark-azul ...
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/w5631hfhr70vd1caj9fh18qrhbldbbgw-matcha-2018-10-30
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/w5631hfhr70vd1caj9fh18qrhbldbbgw-matcha-2018-10-30
+checking for references to /build in /nix/store/w5631hfhr70vd1caj9fh18qrhbldbbgw-matcha-2018-10-30...
+/nix/store/w5631hfhr70vd1caj9fh18qrhbldbbgw-matcha-2018-10-30
+```
