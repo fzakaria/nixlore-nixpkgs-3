@@ -1,32 +1,59 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rambox: fix crash when downloading files to disk
-Date: Tue, 30 Oct 2018 11:43:07 +0000
-Message-ID: <49450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rambox: fix crash when native filesystem dialogs are created
+Date: Tue, 30 Oct 2018 11:43:08 +0000
+Message-ID: <49450.patch.ac8acb283c63@nixpkgs.nixlore.dev>
+In-Reply-To: <49450@nixpkgs.nixlore.dev>
+References: <49450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49450/commits/ac8acb283c6380d01e6a9d6722ccebb4cdddaa9c
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/rambox/default.nix     | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49450
-base-commit: be08e693726a892a8916462bd1cc26c34f932091
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index 7c630e522afe..46157c2a35f3 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, newScope, makeWrapper, electron, xdg_utils, makeDesktopItem
++{ stdenv, newScope, makeWrapper
++, wrapGAppsHook, gnome3, glib
++, electron, xdg_utils, makeDesktopItem
+ , auth0ClientID ? "0spuNKfIGeLAQ_Iki9t3fGxbfJl3k8SU"
+ , auth0Domain ? "nixpkgs.auth0.com" }:
+ 
+@@ -26,16 +28,25 @@ with self;
+ stdenv.mkDerivation {
+   name = "rambox-${rambox-bare.version}";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper wrapGAppsHook ];
+ 
++  buildInputs = [ glib gnome3.gsettings_desktop_schemas ];
+   unpackPhase = ":";
+ 
++  dontWrapGApps = true; # we only want $gappsWrapperArgs here
++
+   installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/applications
++    ln -s ${desktopItem}/share/applications/* $out/share/applications
++    runHook postInstall
++  '';
++
++  postFixup = ''
+     makeWrapper ${electron}/bin/electron $out/bin/rambox \
+       --add-flags "${rambox-bare} --without-update" \
++      "''${gappsWrapperArgs[@]}" \
+       --prefix PATH : ${xdg_utils}/bin
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
+   '';
+ 
+   inherit (rambox-bare.meta // {
