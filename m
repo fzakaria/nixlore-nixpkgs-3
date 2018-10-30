@@ -1,46 +1,37 @@
-From: "Shreyansh Khajanchi" <shreyansh_k@live.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] hugo: apply upstream patch to call rst2html directly on Nix
-Date: Tue, 30 Oct 2018 16:49:09 +0000
-Message-ID: <49472.patch.f8847fc82466@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] linux: 4.9.133 -> 4.9.134
+Date: Tue, 30 Oct 2018 16:49:10 +0000
+Message-ID: <49472.patch.a3e4021cdad7@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/f8847fc824664abcfa247a5b1ab78b877870f945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/a3e4021cdad7bfad5a3e6ff1775fa1c15b60c97c
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initially, rst2html was called via the python interpreter which would
-fail if the script was wrapped in a launcher as on NixOS.
-
-(cherry picked from commit d4f88f1d0c8b3d80f2b1b9a15a6cb91786be8076)
+(cherry picked from commit ab8ff7c07c7f90fa0a5969c21d0c5611924fac48)
 ---
- pkgs/applications/misc/hugo/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index a6a489492e31..c353a779b646 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index cdf7000fba89..2810652aab67 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
- buildGoPackage rec {
-   name = "hugo-${version}";
-@@ -13,6 +13,13 @@ buildGoPackage rec {
-     sha256 = "0n27vyg66jfx4lwswsmdlybly8c9gy5rk7yhy7wzs3rwzlqv1jzj";
+ buildLinux (args // rec {
+-  version = "4.9.133";
++  version = "4.9.134";
+   extraMeta.branch = "4.9";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0qv5n8vipkqcd0hpf5l41h023n46rgja39h895phlcxs4p00ywsk";
++    sha256 = "0xvsk5q4w4sa3vk0rhckxn7faj12rvmfpwn08m4qf7024b8yiyvd";
    };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/gohugoio/hugo/commit/b137ad4dbd6d14d0a9af68c044aaee61f2c87fe5.diff";
-+      sha256 = "0w1gpg11idqywqcpwzvx4xabn02kk8y4jmyz4h67mc3yh2dhq3ll";
-+    })
-+  ];
-+
-   goDeps = ./deps.nix;
- 
-   buildFlags = "-tags extended";
+ } // (args.argsOverride or {}))
