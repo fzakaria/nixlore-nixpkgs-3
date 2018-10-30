@@ -1,41 +1,43 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] [cpan2nix] perlPackages.MooseXParamsValidate: 0.18 -> 0.21
-Date: Tue, 30 Oct 2018 07:54:41 +0000
-Message-ID: <49439.patch.dece738cbb31@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] [cpan2nix] perlPackages.MooseXRoleParameterized: 1.02 -> 1.10
+Date: Tue, 30 Oct 2018 07:54:42 +0000
+Message-ID: <49439.patch.8193e303c112@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/dece738cbb31159fe673b177574a686e6765283a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/8193e303c1128effab32b8c3551cd7293286cce9
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bb36b4176be4..85b256d5b7fb 100644
+index 85b256d5b7fb..d946c5477fab 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10183,13 +10183,13 @@ let self = _self // overrides; _self = with self; {
+@@ -10196,14 +10196,14 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
-   MooseXParamsValidate = buildPerlPackage {
--    name = "MooseX-Params-Validate-0.18";
-+    name = "MooseX-Params-Validate-0.21";
+-  MooseXRoleParameterized = buildPerlPackage {
+-    name = "MooseX-Role-Parameterized-1.02";
++  MooseXRoleParameterized = buildPerlModule {
++    name = "MooseX-Role-Parameterized-1.10";
      src = fetchurl {
--      url = mirror://cpan/authors/id/D/DR/DROLSKY/MooseX-Params-Validate-0.18.tar.gz;
--      sha256 = "02yim0lmr7p2nzswy97d5ylbs4ksmgklqq350p119i2611x7ai0k";
-+      url = mirror://cpan/authors/id/D/DR/DROLSKY/MooseX-Params-Validate-0.21.tar.gz;
-+      sha256 = "1n9ry6gnskkp9ir6s7d5jirn3mh14ydgpmwqz6wcp6d9md358ac8";
+-      url = mirror://cpan/authors/id/S/SA/SARTAK/MooseX-Role-Parameterized-1.02.tar.gz;
+-      sha256 = "089czh2pipvdajjy4rxlix0y20ilp3ldbzi0vs68b7k6k9q3mqdk";
++      url = mirror://cpan/authors/id/E/ET/ETHER/MooseX-Role-Parameterized-1.10.tar.gz;
++      sha256 = "0plx25n80mv9qwhix52z79md0qil616nbcryk2f4216kghpw2ij8";
      };
--    buildInputs = [ Moose TestFatal ];
--    propagatedBuildInputs = [ DevelCaller Moose ParamsValidate SubExporter ];
-+    buildInputs = [ TestFatal ];
-+    propagatedBuildInputs = [ DevelCaller Moose ParamsValidate ];
+-    buildInputs = [ TestFatal TestMoose ];
+-    propagatedBuildInputs = [ Moose ];
++    buildInputs = [ CPANMetaCheck ModuleBuildTiny MooseXRoleWithOverloading TestFatal TestRequires ];
++    propagatedBuildInputs = [ Moose namespaceautoclean ];
      meta = {
-       description = "An extension of Params::Validate using Moose's types";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       homepage = https://github.com/sartak/MooseX-Role-Parameterized/tree;
+       description = "Roles with composition parameters";
