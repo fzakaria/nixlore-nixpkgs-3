@@ -1,39 +1,41 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] [cpan2nix] perlPackages.PlackMiddlewareDebug: 0.16 -> 0.17
-Date: Tue, 30 Oct 2018 07:55:54 +0000
-Message-ID: <49439.patch.b4ae5e1b3905@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] [cpan2nix] perlPackages.TestWWWMechanizePSGI: 0.35 -> 0.38
+Date: Tue, 30 Oct 2018 07:55:55 +0000
+Message-ID: <49439.patch.a3074a48fd99@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/b4ae5e1b39051f8f5b12b238c1333d5030646fd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a3074a48fd996b5824914d1682518447e267c055
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9ae41237d2cc..d1d154fd4041 100644
+index d1d154fd4041..f0e450f52f83 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11826,13 +11826,13 @@ let self = _self // overrides; _self = with self; {
+@@ -15372,13 +15372,13 @@ let self = _self // overrides; _self = with self; {
    };
  
-   PlackMiddlewareDebug = buildPerlModule rec {
--    name = "Plack-Middleware-Debug-0.16";
-+    name = "Plack-Middleware-Debug-0.17";
+   TestWWWMechanizePSGI = buildPerlPackage {
+-    name = "Test-WWW-Mechanize-PSGI-0.35";
++    name = "Test-WWW-Mechanize-PSGI-0.38";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
--      sha256 = "e1e4ff6e9b246fe67547ebac8a3e83d4ae77873f889d1f63411c21c8c6bf96d5";
-+      sha256 = "a30b62f1bb94e641f7b60b5ea5335e140c553b4131ec4003b56db37f47617a26";
+-      url = mirror://cpan/authors/id/L/LB/LBROCARD/Test-WWW-Mechanize-PSGI-0.35.tar.gz;
+-      sha256 = "1hih8s49zf38bisvhnhzrrj0zwyiivkrbs7nmmdqm1qqy27wv7pc";
++      url = mirror://cpan/authors/id/O/OA/OALDERS/Test-WWW-Mechanize-PSGI-0.38.tar.gz;
++      sha256 = "0fsh2i05kf1kfavv2r9kmnjl7qlyqrd11ikc0qcqzzxsqzzjkg9r";
      };
-     buildInputs = [ ModuleBuildTiny TestRequires ];
--    propagatedBuildInputs = [ ClassMethodModifiers DataDump FileShareDir Plack TextMicroTemplate ];
-+    propagatedBuildInputs = [ ClassMethodModifiers DataDump DataDumperConcise Plack TextMicroTemplate ];
+-    buildInputs = [ TestPod CGI ];
+-    propagatedBuildInputs = [ Plack TestWWWMechanize TryTiny ];
++    buildInputs = [ CGI TestLongString TestWWWMechanize ];
++    propagatedBuildInputs = [ Plack ];
      meta = {
-       homepage = https://github.com/miyagawa/Plack-Middleware-Debug;
-       description = "Display information about the current request/response";
+       description = "Test PSGI programs using WWW::Mechanize";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
