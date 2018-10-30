@@ -1,37 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] [cpan2nix] perlPackages.FormValidatorSimple: cleanup
-Date: Tue, 30 Oct 2018 07:55:39 +0000
-Message-ID: <49439.patch.c7d2a6b4561e@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] [cpan2nix] perlPackages.MooseXAppCmd: cleanup
+Date: Tue, 30 Oct 2018 07:55:40 +0000
+Message-ID: <49439.patch.352c2357ba31@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/c7d2a6b4561e3b18b30e5f022af04b69761b50d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/352c2357ba31aa326e862354e665bacfc7a11851
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8828f00c451f..aeee343cc7b3 100644
+index aeee343cc7b3..9a0128421912 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6213,12 +6213,13 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/L/LY/LYOKATO/${name}.tar.gz";
-       sha256 = "fc3a63dc54b962d74586070176adaf5be869f09b561bb30f5fd32ef531792666";
-     };
--    propagatedBuildInputs = [ CGI ClassAccessor ClassDataAccessor ClassDataInheritable ClassInspector DateCalc DateTimeFormatStrptime EmailValid EmailValidLoose ListMoreUtils MailTools TieIxHash UNIVERSALrequire YAML ];
-+    propagatedBuildInputs = [ ClassAccessor ClassDataAccessor DateCalc DateTimeFormatStrptime EmailValidLoose ListMoreUtils TieIxHash UNIVERSALrequire YAML ];
-     meta = {
-       description = "Validation with simple chains of constraints";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-       maintainers = [ maintainers.rycee ];
-     };
-+    buildInputs = [ CGI ];
+@@ -9849,14 +9849,14 @@ let self = _self // overrides; _self = with self; {
+     propagatedBuildInputs = [ Moose ];
    };
  
-   FreezeThaw = buildPerlPackage {
+-  MooseXAppCmd = buildPerlPackage rec {
++  MooseXAppCmd = buildPerlModule rec {
+     name = "MooseX-App-Cmd-0.32";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+       sha256 = "2e3bbf7283a4bee72d91d26eb204436030992bbe55cbd35ec33a546f16f973ff";
+     };
+     buildInputs = [ ModuleBuildTiny MooseXConfigFromFile TestOutput YAML ];
+-    propagatedBuildInputs = [ AppCmd GetoptLongDescriptive Moose MooseXGetopt MooseXNonMoose namespaceautoclean ];
++    propagatedBuildInputs = [ AppCmd MooseXGetopt MooseXNonMoose ];
+     meta = {
+       homepage = https://github.com/moose/MooseX-App-Cmd;
+       description = "Mashes up MooseX::Getopt and App::Cmd";
