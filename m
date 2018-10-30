@@ -1,50 +1,51 @@
-From: "Milan Svoboda" <milan.svoboda@centrum.cz>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] wings: fix runtime failure. (#48681)
-Date: Tue, 30 Oct 2018 16:49:20 +0000
-Message-ID: <49472.patch.9779809e0509@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] treewide: fix allowAliases = false evaluation problems
+Date: Tue, 30 Oct 2018 16:49:21 +0000
+Message-ID: <49472.patch.b02c65ab30ed@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/9779809e0509f4e31280c986cf8c0dbc6f832737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/b02c65ab30edbbe699402307f8f63bd024ff3076
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erlang/OTP 18 [erts-7.3.1.4] [source] [64-bit] [async-threads:10] [hipe] [kernel-poll:false]
+(cherry picked from commit 856fbc8dba947221788841de414bba7a391de4ed)
 
-Eshell V7.3.1.4  (abort with ^G)
-1>
-=ERROR REPORT==== 18-Oct-2018::21:29:53 ===
-beam/beam_load.c(1189): Error loading module sdl:
-  mandatory chunk of type 'Atom' not found
+ Conflicts:
+	pkgs/os-specific/linux/roccat-tools/default.nix
 
-=ERROR REPORT==== 18-Oct-2018::21:29:53 ===
-Loading of /nix/store/qalvdrzjqqm3a8nsavjbhfiv1pzhw82k-esdl-1.3.1/lib/erlang/lib/esdl-1.3.1/ebin/sdl.beam failed: badfile
-
-=ERROR REPORT==== 18-Oct-2018::21:29:53 ===
-Error in process <0.35.0> with exit value:
-{undef,[{sdl,init,[1048608],[]},
-        {wings_init,init,0,[{file,"wings_init.erl"},{line,28}]},
-        {wings,init,1,[{file,"wings.erl"},{line,105}]}]}
-
-Fatal internal error - log written to /home/milan/wings_crash.dump
-
-(cherry picked from commit 43fc3bbb62ec90aec5e7929aba3e11290a520bfe)
+File isn't in release-18.09
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/editors/flpsed/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix              | 5 -----
+ 2 files changed, 1 insertion(+), 6 deletions(-)
 
+diff --git a/pkgs/applications/editors/flpsed/default.nix b/pkgs/applications/editors/flpsed/default.nix
+index 1c40b509bfe4..104206a14913 100644
+--- a/pkgs/applications/editors/flpsed/default.nix
++++ b/pkgs/applications/editors/flpsed/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fltk13, ghostscript, xlibs }:
++{ stdenv, fetchurl, fltk13, ghostscript }:
+ 
+ stdenv.mkDerivation rec {
+   name = "flpsed-${version}";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac98f9daa57e..aaeea03591ea 100644
+index ac98f9daa57e..7209c08141d7 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19206,6 +19206,7 @@ with pkgs;
-   winswitch = callPackage ../tools/X11/winswitch { };
+@@ -21963,11 +21963,6 @@ with pkgs;
+     callPackage ../applications/networking/cluster/terraform-providers {}
+   );
  
-   wings = callPackage ../applications/graphics/wings {
-+    esdl = esdl.override { erlang = erlangR18; };
-     erlang = erlangR18;
-   };
+-  terraform-provider-libvirt = callPackage ../applications/networking/cluster/terraform-provider-libvirt {};
+-
+-  terraform-provider-ibm = callPackage ../applications/networking/cluster/terraform-provider-ibm {};
+-
+-
+   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
  
+   terraform-landscape = callPackage ../applications/networking/cluster/terraform-landscape {};
