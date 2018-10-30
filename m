@@ -1,105 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pythonPackages.unittest2: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:25 +0000
-Message-ID: <49434.patch.a81adf0398d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] pythonPackages.uritemplate_py: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:26 +0000
+Message-ID: <49434.patch.a9b2e725490d@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/a81adf0398d3515ce1cd90ab1b73eddbb2b864b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/a9b2e725490d7859c9bf2a1b57641f734fba0b1a
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unittest2/default.nix      | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +--------------
- 2 files changed, 39 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/unittest2/default.nix
+ .../python-modules/uritemplate_py/default.nix | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 ++--------------
+ 2 files changed, 24 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/uritemplate_py/default.nix
 
-diff --git a/pkgs/development/python-modules/unittest2/default.nix b/pkgs/development/python-modules/unittest2/default.nix
+diff --git a/pkgs/development/python-modules/uritemplate_py/default.nix b/pkgs/development/python-modules/uritemplate_py/default.nix
 new file mode 100644
-index 000000000000..85ca7157e12c
+index 000000000000..2fd76926d2d1
 --- /dev/null
-+++ b/pkgs/development/python-modules/unittest2/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/uritemplate_py/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, traceback2
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.1.0";
-+  pname = "unittest2";
++  pname = "uritemplate.py";
++  version = "3.0.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y855kmx7a8rnf81d3lh5lyxai1908xjp0laf4glwa4c8472m212";
++    sha256 = "1k5zvc5fyyrgv33mi3p86a9jn5n0pqffs9cviz92fw6q1kf7zvmr";
 +  };
 +
-+  propagatedBuildInputs = [ six traceback2 ];
-+
-+  # # 1.0.0 and up create a circle dependency with traceback2/pbr
-+  doCheck = false;
-+
-+  postPatch = ''
-+    # argparse is needed for python < 2.7, which we do not support anymore.
-+    substituteInPlace setup.py --replace "argparse" ""
-+
-+    # # fixes a transient error when collecting tests, see https://bugs.launchpad.net/python-neutronclient/+bug/1508547
-+    sed -i '510i\        return None, False' unittest2/loader.py
-+    # https://github.com/pypa/packaging/pull/36
-+    sed -i 's/version=VERSION/version=str(VERSION)/' setup.py
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "A backport of the new features added to the unittest testing framework";
-+    homepage = https://pypi.python.org/pypi/unittest2;
-+    license = licenses.bsd0;
++    homepage = https://github.com/uri-templates/uritemplate-py;
++    description = "Python implementation of URI Template";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ pSub ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 991fdd313579..3ce0758943ef 100644
+index 3ce0758943ef..5b4a41c059ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4045,35 +4045,7 @@ in {
+@@ -4047,24 +4047,9 @@ in {
  
-   unicodecsv = callPackage ../development/python-modules/unicodecsv { };
+   unittest2 = callPackage ../development/python-modules/unittest2 { };
  
--  unittest2 = buildPythonPackage rec {
--    version = "1.1.0";
--    name = "unittest2-${version}";
+-    unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
++  unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+ 
+-    uritemplate_py = buildPythonPackage rec {
+-    name = "uritemplate.py-${version}";
+-    version = "3.0.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/u/unittest2/unittest2-${version}.tar.gz";
--      sha256 = "0y855kmx7a8rnf81d3lh5lyxai1908xjp0laf4glwa4c8472m212";
+-      url = "mirror://pypi/u/uritemplate.py/${name}.tar.gz";
+-      sha256 = "1k5zvc5fyyrgv33mi3p86a9jn5n0pqffs9cviz92fw6q1kf7zvmr";
 -    };
 -
--    # # 1.0.0 and up create a circle dependency with traceback2/pbr
--    doCheck = false;
--
--    postPatch = ''
--      # argparse is needed for python < 2.7, which we do not support anymore.
--      substituteInPlace setup.py --replace "argparse" ""
--
--      # # fixes a transient error when collecting tests, see https://bugs.launchpad.net/python-neutronclient/+bug/1508547
--      sed -i '510i\        return None, False' unittest2/loader.py
--      # https://github.com/pypa/packaging/pull/36
--      sed -i 's/version=VERSION/version=str(VERSION)/' setup.py
--    '';
--
--    propagatedBuildInputs = with self; [ six traceback2 ];
--
--    meta = {
--      description = "A backport of the new features added to the unittest testing framework";
--      homepage = https://pypi.python.org/pypi/unittest2;
+-    meta = with stdenv.lib; {
+-      homepage = https://github.com/uri-templates/uritemplate-py;
+-      description = "Python implementation of URI Template";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ pSub ];
 -    };
 -  };
-+  unittest2 = callPackage ../development/python-modules/unittest2 { };
++  uritemplate_py = callPackage ../development/python-modules/uritemplate_py { };
  
-     unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+   uritools = callPackage ../development/python-modules/uritools { };
  
