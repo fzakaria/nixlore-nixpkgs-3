@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bamf: 0.5.3 -> 2018-02-07, fix build
-Date: Tue, 30 Oct 2018 17:05:59 +0000
-Message-ID: <49468.rc229399797@nixpkgs.nixlore.dev>
-In-Reply-To: <49468.rc229390348@nixpkgs.nixlore.dev>
-References: <49468@nixpkgs.nixlore.dev> <49468.rc229390348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Tue, 30 Oct 2018 17:15:04 +0000
+Message-ID: <49158.rc229403445@nixpkgs.nixlore.dev>
+In-Reply-To: <49158.rc229294899@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev> <49158.rc229294899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49468#discussion_r229399797
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r229403445
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
-> @@ -1,54 +1,66 @@
+> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +    gtk-doc
-> +    libtool
-> +    pkgconfig
->      vala
-> +    which
->      # Tests
-> -    xorgserver
-> +    python2
+> +    sha256 = "43c3f7e1c5ba27f29fb4dbde5d43b900b5b5fc7e37bf7e35e6eaedabaec4a3fc";
+> +  };
+> +
+> +  propagatedBuildInputs = [ aiohttp ];
+> +
+> +  # Tests not included in PyPI tarball.
+> +  # https://github.com/aio-libs/aiohttp-remotes/pull/57
+> +  doCheck = false;
 
-Hmm, we only fixed libxml2 :-/ https://github.com/NixOS/nixpkgs/pull/48609
+Fixed :) Needed to add another `checkInput`, and use a different test deprecation fix patch.
