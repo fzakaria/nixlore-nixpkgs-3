@@ -1,44 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vaapiIntel: bump to 2.2.0, don't force using matching version w/libva
-Date: Tue, 30 Oct 2018 22:34:09 +0000
-Message-ID: <49493.patch.ae2f9509bd63@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] intel-gpu-tools: add 'peg' dep for overlay
+Date: Tue, 30 Oct 2018 22:34:10 +0000
+Message-ID: <49493.patch.bd54a288b325@nixpkgs.nixlore.dev>
 In-Reply-To: <49493@nixpkgs.nixlore.dev>
 References: <49493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493/commits/ae2f9509bd63a86471b311828443e2232d33de57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493/commits/bd54a288b325509ac642d143ca30a8657fc1a968
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there was a 2.3.0 we would use that, but there isn't and only
-version requirement mentioned is libva >= 1.1.0 .
-
-(they also test against libva git in the travis.yml, FWIW)
-
-https://github.com/intel/intel-vaapi-driver/releases/tag/2.2.0
 ---
- pkgs/development/libraries/vaapi-intel/default.nix | 4 ++--
+ pkgs/development/tools/misc/intel-gpu-tools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/vaapi-intel/default.nix b/pkgs/development/libraries/vaapi-intel/default.nix
-index ba763e334905..70ee61aecd3b 100644
---- a/pkgs/development/libraries/vaapi-intel/default.nix
-+++ b/pkgs/development/libraries/vaapi-intel/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/tools/misc/intel-gpu-tools/default.nix b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+index a1b358807c4e..a8f358ab55b4 100644
+--- a/pkgs/development/tools/misc/intel-gpu-tools/default.nix
++++ b/pkgs/development/tools/misc/intel-gpu-tools/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, pkgconfig, libdrm, libpciaccess, cairo, dri2proto, udev
+ , libX11, libXext, libXv, libXrandr, glib, bison, libunwind, python3, kmod
+-, procps, utilmacros, gnome2, openssl }:
++, procps, utilmacros, gnome2, openssl, peg }:
  
  stdenv.mkDerivation rec {
-   name = "intel-vaapi-driver-${version}";
--  inherit (libva) version;
-+  version = "2.2.0"; # generally try to match libva version, but not required
+   name = "intel-gpu-tools-${version}";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig utilmacros ];
+   buildInputs = [ libdrm libpciaccess cairo dri2proto udev libX11 kmod
+     libXext libXv libXrandr glib bison libunwind python3 procps
+-    gnome2.gtkdoc openssl ];
++    gnome2.gtkdoc openssl peg ];
  
-   src = fetchFromGitHub {
-     owner  = "intel";
-     repo   = "intel-vaapi-driver";
-     rev    = version;
--    sha256 = "15ag4al9h6b8f8sw1zpighyhsmr5qfqp1882q7r3gsh5g4cnj763";
-+    sha256 = "1z8iqnswias2gph61yzyal53456y71ff98f21cs17hw4qjfkwa6k";
-   };
- 
-   patchPhase = ''
+   preConfigure = ''
+     ./autogen.sh
