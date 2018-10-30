@@ -1,37 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pygit2: drop pycparser now, no longer needed at any version apparently
-Date: Tue, 30 Oct 2018 22:36:07 +0000
-Message-ID: <49494.patch.4c089b1689d1@nixpkgs.nixlore.dev>
-In-Reply-To: <49494@nixpkgs.nixlore.dev>
-References: <49494@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbolt: cleanup
+Date: Tue, 30 Oct 2018 22:36:54 +0000
+Message-ID: <49495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49494/commits/4c089b1689d1b1c21c5690f6195d70bd139db7e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49495
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygit2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* Use placeholder to simplify, as comments request
+* categorize inputs appropriately
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index 23d90ebce2ad..2334e4a3431b 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildPythonPackage, fetchPypi, fetchpatch, isPyPy, libgit2_0_27, six, cffi, pycparser }:
-+{ stdenv, lib, buildPythonPackage, fetchPypi, fetchpatch, isPyPy, libgit2_0_27, six, cffi }:
- 
- buildPythonPackage rec {
-   pname = "pygit2";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     sha256 = "18x1fpmywhjjr4lvakwmy34zpxfqi8pqqj48g1wcib39lh3s7l4f";
-   }) ];
- 
--  propagatedBuildInputs = [ libgit2_0_27 six pycparser ] ++ lib.optional (!isPyPy) cffi;
-+  propagatedBuildInputs = [ libgit2_0_27 six ] ++ lib.optional (!isPyPy) cffi;
- 
-   preCheck = ''
-     # disable tests that require networking
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49495
+base-commit: 5e5e57c5728722450091160b2b0dbf53a311b230
