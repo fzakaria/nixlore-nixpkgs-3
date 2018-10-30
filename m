@@ -1,38 +1,48 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [cpan2nix] perlPackages.DateTimeFormatMySQL: cleanup
-Date: Tue, 30 Oct 2018 07:55:00 +0000
-Message-ID: <49439.patch.669fbb43dd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [cpan2nix] perlPackages.DateTimeFormatPg: 0.16008 -> 0.16013
+Date: Tue, 30 Oct 2018 07:55:01 +0000
+Message-ID: <49439.patch.597979858fa0@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/669fbb43dd5674c0d514e3d2d96ab5d1e3364428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/597979858fa0fec8e868cf307bf14b802935be9f
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 2ee2437d4653..22f8c7ae7b25 100644
+index 22f8c7ae7b25..292a20216116 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3683,13 +3683,13 @@ let self = _self // overrides; _self = with self; {
+@@ -3697,19 +3697,20 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
--  DateTimeFormatMySQL = buildPerlPackage rec {
-+  DateTimeFormatMySQL = buildPerlModule rec {
-     name = "DateTime-Format-MySQL-0.06";
+-  DateTimeFormatPg = buildPerlPackage {
+-    name = "DateTime-Format-Pg-0.16008";
++  DateTimeFormatPg = buildPerlModule {
++    name = "DateTime-Format-Pg-0.16013";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/X/XM/XMIKEW/${name}.tar.gz";
-       sha256 = "07cgz60gxvrv7xqvngyll60pa8cx93h3jyx9kc9wdkn95qbd864q";
+-      url = mirror://cpan/authors/id/D/DM/DMAKI/DateTime-Format-Pg-0.16008.tar.gz;
+-      sha256 = "0mvh4wp54vh7mnhfd2lndzjfikjify98vaav6vwbraxlhjvwyn3x";
++      url = mirror://cpan/authors/id/D/DM/DMAKI/DateTime-Format-Pg-0.16013.tar.gz;
++      sha256 = "16siw0f3a0ilzv5fnfas5s9n92drjy271yf6qvmmpm0vwnjjx1kz";
      };
--    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder ModuleBuild ];
+-    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder DateTimeTimeZone ];
 +    propagatedBuildInputs = [ DateTimeFormatBuilder ];
      meta = {
-       description = "Parse and format MySQL dates and times";
+       description = "Parse and format PostgreSQL dates and times";
        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       maintainers = with maintainers; [ ];
+       platforms   = stdenv.lib.platforms.unix;
+     };
++    buildInputs = [ ModuleBuildTiny ];
+   };
+ 
+   DateTimeFormatStrptime = buildPerlPackage rec {
