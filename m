@@ -1,15 +1,27 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
-Date: Tue, 30 Oct 2018 09:56:33 +0000
-Message-ID: <48664.c434238392@nixpkgs.nixlore.dev>
-In-Reply-To: <48664@nixpkgs.nixlore.dev>
-References: <48664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jwm-settings-manager: init at 2018-10-19
+Date: Tue, 30 Oct 2018 10:51:03 +0000
+Message-ID: <48873.rc229258037@nixpkgs.nixlore.dev>
+In-Reply-To: <48873.rc229233116@nixpkgs.nixlore.dev>
+References: <48873@nixpkgs.nixlore.dev> <48873.rc229233116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-434238392
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48873#discussion_r229258037
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before I merge it, could you add a note in `nixos/doc/manual/release-notes/rl-1903.xml` to mention the attribute name changes? I think it is worthed to mention it in the release notes.
+> diff --git a/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix b/pkgs/applications/window-managers/jwm/jwm-settings-manager.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    libXpm
+> +    libGL
+> +    fltk
+> +    hicolor-icon-theme
+> +    which
+
+Yes, `which` is used at runtime to locate optional executables.
