@@ -1,55 +1,39 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] monero: 0.12.3.0 -> 0.13.0.2
-Date: Tue, 30 Oct 2018 16:49:02 +0000
-Message-ID: <49472.patch.6dda50f24220@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] xmr-stak: 2.4.7 -> 2.5.0
+Date: Tue, 30 Oct 2018 16:49:03 +0000
+Message-ID: <49472.patch.b183e85a77a1@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/6dda50f2422061529c52f49ca36a23f0a1d494fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/b183e85a77a178c936898fa0f6cf05daff98bb82
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 028164ef057119ee37c99bcb98224672441d2d81)
+(cherry picked from commit 6dc4ae5eb237b709dcb1b637b6b3a733fdc1f616)
 ---
- pkgs/applications/altcoins/monero/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/xmr-stak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
-index a4a884707a98..2b396c4b938d 100644
---- a/pkgs/applications/altcoins/monero/default.nix
-+++ b/pkgs/applications/altcoins/monero/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchgit
- , cmake, pkgconfig, git
- , boost, miniupnpc, openssl, unbound, cppzmq
--, zeromq, pcsclite, readline
-+, zeromq, pcsclite, readline, libsodium
- , CoreData, IOKit, PCSC
- }:
+diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
+index b98d10efdee1..877a25fe662e 100644
+--- a/pkgs/applications/misc/xmr-stak/default.nix
++++ b/pkgs/applications/misc/xmr-stak/default.nix
+@@ -12,13 +12,13 @@ in
  
-@@ -11,12 +11,12 @@ with stdenv.lib;
+ stdenv'.mkDerivation rec {
+   name = "xmr-stak-${version}";
+-  version = "2.4.7";
++  version = "2.5.0";
  
- stdenv.mkDerivation rec {
-   name    = "monero-${version}";
--  version = "0.12.3.0";
-+  version = "0.13.0.2";
- 
-   src = fetchgit {
-     url    = "https://github.com/monero-project/monero.git";
-     rev    = "v${version}";
--    sha256 = "1609k1qn9xx37a92ai36rajds9cmdjlkqyka95hks5xjr3l5ca8i";
-+    sha256 = "078iw76ajvaj08rgnx3c13pnq8fxah1z9wwyz54fcnj2349sjbf5";
+   src = fetchFromGitHub {
+     owner = "fireice-uk";
+     repo = "xmr-stak";
+     rev = "${version}";
+-    sha256 = "072gapchmd05ir5ygrvbgdhpjhm7pdjyl61n1ykxzvnvi81z6817";
++    sha256 = "1qls0rai9c1cszcqqqmhcdvcsmm23w1jxzlq2b035apkz7ywbxjl";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig git ];
-@@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     boost miniupnpc openssl unbound
-     cppzmq zeromq pcsclite readline
-+    libsodium
-   ] ++ optionals stdenv.isDarwin [ IOKit CoreData PCSC ];
- 
-   cmakeFlags = [
+   NIX_CFLAGS_COMPILE = "-O3";
