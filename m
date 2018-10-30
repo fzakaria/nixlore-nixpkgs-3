@@ -1,17 +1,34 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbpst: init at unstable-2018-01-11
-Date: Tue, 30 Oct 2018 14:33:45 +0000
-Message-ID: <49459.c434325086@nixpkgs.nixlore.dev>
-In-Reply-To: <49459@nixpkgs.nixlore.dev>
-References: <49459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pkgs.nixos: Add example to inline documentation
+Date: Tue, 30 Oct 2018 14:33:49 +0000
+Message-ID: <49462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49459#issuecomment-434325086
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49462
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> should a package from latest master HEAD be versioned with a "-git" suffix instead of a short hash?
+###### Motivation for this change
 
-I'd say you should use the date of the last commit. However, only 11 commits have been made to master since this release, so can't we just use 1.4.1?
+Usage of the NixOS function may not be obvious; in particular getting things out that are not already in `system.build`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49462
+base-commit: 9f8828286212d8ce7b0fb3578c5f209c434dc60a
