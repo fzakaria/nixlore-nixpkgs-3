@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "CarlosMChica" <CarlosMChica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [18.09] Backport signal-desktop
-Date: Tue, 30 Oct 2018 19:39:32 +0000
-Message-ID: <49482.c434440935@nixpkgs.nixlore.dev>
-In-Reply-To: <49482@nixpkgs.nixlore.dev>
-References: <49482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beancount: fix build
+Date: Tue, 30 Oct 2018 19:41:18 +0000
+Message-ID: <49484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49482#issuecomment-434440935
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49484
+X-GitHub-Login: CarlosMChica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49482&attempt_id=f40f2a09-2f6c-4f6c-aa2f-98d1634b30b7)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: signal-desktop
+Fix https://github.com/NixOS/nixpkgs/issues/49483
+###### Things done
 
-Partial log (click to expand)
-```
+Add pytest to the `propagatedBuildInputs`
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+I am not sure this is the right fix but it fixes building the pkg.
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
+---
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49484
+base-commit: 26fa9d2b5191d34fa8760b5efc8a3d25a2d34542
