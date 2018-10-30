@@ -1,39 +1,46 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Shreyansh Khajanchi" <shreyansh_k@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.pytest: pathlib2 is only required for python<3.6
-Date: Tue, 30 Oct 2018 16:49:08 +0000
-Message-ID: <49472.patch.09195057114a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] hugo: apply upstream patch to call rst2html directly on Nix
+Date: Tue, 30 Oct 2018 16:49:09 +0000
+Message-ID: <49472.patch.f8847fc82466@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/09195057114a0a8d112c847a9a8f52957420857d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/f8847fc824664abcfa247a5b1ab78b877870f945
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0f26db59aded16119624dc520271390a08c2a07d)
----
- pkgs/development/python-modules/pytest/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Initially, rst2html was called via the python interpreter which would
+fail if the script was wrapped in a launcher as on NixOS.
 
-diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-index 3770f62f1a5b..4273ae9363d3 100644
---- a/pkgs/development/python-modules/pytest/default.nix
-+++ b/pkgs/development/python-modules/pytest/default.nix
+(cherry picked from commit d4f88f1d0c8b3d80f2b1b9a15a6cb91786be8076)
+---
+ pkgs/applications/misc/hugo/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
+index a6a489492e31..c353a779b646 100644
+--- a/pkgs/applications/misc/hugo/default.nix
++++ b/pkgs/applications/misc/hugo/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, buildPythonPackage, fetchPypi, attrs, hypothesis, py
-+{ stdenv, buildPythonPackage, pythonOlder, fetchPypi, attrs, hypothesis, py
- , setuptools_scm, setuptools, six, pluggy, funcsigs, isPy3k, more-itertools
- , atomicwrites, mock, writeText, pathlib2
- }:
-@@ -19,7 +19,8 @@ buildPythonPackage rec {
-   checkInputs = [ hypothesis mock ];
-   buildInputs = [ setuptools_scm ];
-   propagatedBuildInputs = [ attrs py setuptools six pluggy more-itertools atomicwrites]
--    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs pathlib2 ];
-+    ++ stdenv.lib.optionals (!isPy3k) [ funcsigs ]
-+    ++ stdenv.lib.optionals (pythonOlder "3.6") [ pathlib2 ];
+-{ stdenv, buildGoPackage, fetchFromGitHub }:
++{ stdenv, buildGoPackage, fetchFromGitHub, fetchpatch }:
  
-   checkPhase = ''
-     runHook preCheck
+ buildGoPackage rec {
+   name = "hugo-${version}";
+@@ -13,6 +13,13 @@ buildGoPackage rec {
+     sha256 = "0n27vyg66jfx4lwswsmdlybly8c9gy5rk7yhy7wzs3rwzlqv1jzj";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/gohugoio/hugo/commit/b137ad4dbd6d14d0a9af68c044aaee61f2c87fe5.diff";
++      sha256 = "0w1gpg11idqywqcpwzvx4xabn02kk8y4jmyz4h67mc3yh2dhq3ll";
++    })
++  ];
++
+   goDeps = ./deps.nix;
+ 
+   buildFlags = "-tags extended";
