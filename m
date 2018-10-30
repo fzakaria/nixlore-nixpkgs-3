@@ -1,88 +1,76 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] pythonPackages.scales: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:38 +0000
-Message-ID: <49434.patch.af9b13436beb@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] pythonPackages.sexpdata: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:39 +0000
+Message-ID: <49434.patch.97c89d95d7a9@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/af9b13436beb6ee9eeea4c34b5ef020a0c36adca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/97c89d95d7a979a7f687fe9984ed1892538eca14
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/scales/default.nix         | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-------------
- 2 files changed, 30 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/scales/default.nix
+ .../python-modules/sexpdata/default.nix       | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +------------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sexpdata/default.nix
 
-diff --git a/pkgs/development/python-modules/scales/default.nix b/pkgs/development/python-modules/scales/default.nix
+diff --git a/pkgs/development/python-modules/sexpdata/default.nix b/pkgs/development/python-modules/sexpdata/default.nix
 new file mode 100644
-index 000000000000..4fb169b15584
+index 000000000000..97bb5b35b197
 --- /dev/null
-+++ b/pkgs/development/python-modules/scales/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/sexpdata/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scales";
-+  version = "1.0.9";
++  pname = "sexpdata";
++  version = "0.0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
++    sha256 = "eb696bc66b35def5fb356de09481447dff4e9a3ed926823134e1d0f35eade428";
 +  };
 +
-+  checkInputs = [ nose ];
-+  propagatedBuildInputs = [ six ];
-+
-+  # No tests included
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Stats for Python processes";
-+    homepage = https://www.github.com/Cue/scales;
-+    license = licenses.asl20;
++    description = "S-expression parser for Python";
++    homepage = "https://github.com/tkf/sexpdata";
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bc433c996977..10f397b047d5 100644
+index 10f397b047d5..30ebd93b25f2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3823,27 +3823,7 @@ in {
+@@ -3831,21 +3831,7 @@ in {
  
-   sandboxlib = callPackage ../development/python-modules/sandboxlib { };
+   semantic-version = callPackage ../development/python-modules/semantic-version { };
  
--  scales = buildPythonPackage rec {
--    name = "scales-${version}";
--    version = "1.0.9";
--
+-  sexpdata = buildPythonPackage rec {
+-    name = "sexpdata-0.0.2";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/scales/${name}.tar.gz";
--      sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
+-      url = "mirror://pypi/s/sexpdata/${name}.tar.gz";
+-      sha256 = "eb696bc66b35def5fb356de09481447dff4e9a3ed926823134e1d0f35eade428";
 -    };
 -
--    buildInputs = with self; optionals doCheck [ nose ];
--    # No tests included
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ six ];
--
 -    meta = {
--      description = "Stats for Python processes";
--      homepage = https://www.github.com/Cue/scales;
--      license = licenses.asl20;
+-      description = "S-expression parser for Python";
+-      homepage = "https://github.com/tkf/sexpdata";
 -    };
 -  };
-+  scales = callPackage ../development/python-modules/scales { };
+-
++  sexpdata = callPackage ../development/python-modules/sexpdata { };
  
-   secp256k1 = callPackage ../development/python-modules/secp256k1 {
-     inherit (pkgs) secp256k1 pkgconfig;
+   sh = buildPythonPackage rec {
+     name = "sh-1.11";
