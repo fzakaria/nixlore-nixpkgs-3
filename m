@@ -1,74 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.terminaltables: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:04 +0000
-Message-ID: <49434.patch.9ed9014ab59a@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.testscenarios: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:05 +0000
+Message-ID: <49434.patch.8a9d7350d8bf@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/9ed9014ab59a907adcf337da7e0d3d6c1335d09b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/8a9d7350d8bfc0c89816ba76b7473c473ec119f0
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/terminaltables/default.nix | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-------------
- 2 files changed, 22 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/terminaltables/default.nix
+ .../python-modules/testscenarios/default.nix  | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-------------
+ 2 files changed, 25 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/testscenarios/default.nix
 
-diff --git a/pkgs/development/python-modules/terminaltables/default.nix b/pkgs/development/python-modules/terminaltables/default.nix
+diff --git a/pkgs/development/python-modules/testscenarios/default.nix b/pkgs/development/python-modules/testscenarios/default.nix
 new file mode 100644
-index 000000000000..bb6961f77ecf
+index 000000000000..61e2ce5a81e9
 --- /dev/null
-+++ b/pkgs/development/python-modules/terminaltables/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/testscenarios/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, testtools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "terminaltables";
-+  version = "3.1.0";
++  pname = "testscenarios";
++  version = "0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "f3eb0eb92e3833972ac36796293ca0906e998dc3be91fbe1f8615b331b853b81";
++    sha256 = "1671jvrvqlmbnc42j7pc5y6vc37q44aiwrq0zic652pxyy2fxvjg";
 +  };
 +
++  propagatedBuildInputs = [ testtools ];
++
 +  meta = with stdenv.lib; {
-+    description = "Display simple tables in terminals";
-+    homepage = "https://github.com/Robpol86/terminaltables";
-+    license = licenses.mit;
++    description = "A pyunit extension for dependency injection";
++    homepage = https://pypi.python.org/pypi/testscenarios;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c7eec91c11e3..8f18de8d29ab 100644
+index 8f18de8d29ab..75d37d4eef18 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3945,21 +3945,7 @@ in {
+@@ -3947,23 +3947,7 @@ in {
  
-   terminado = callPackage ../development/python-modules/terminado { };
+   terminaltables = callPackage ../development/python-modules/terminaltables { };
  
--  terminaltables = buildPythonPackage rec {
--    name = "terminaltables-${version}";
--    version = "3.1.0";
+-  testscenarios = buildPythonPackage rec {
+-    name = "testscenarios-${version}";
+-    version = "0.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/terminaltables/${name}.tar.gz";
--      sha256 = "f3eb0eb92e3833972ac36796293ca0906e998dc3be91fbe1f8615b331b853b81";
+-      url = "mirror://pypi/t/testscenarios/${name}.tar.gz";
+-      sha256 = "1671jvrvqlmbnc42j7pc5y6vc37q44aiwrq0zic652pxyy2fxvjg";
 -    };
 -
+-    propagatedBuildInputs = with self; [ testtools ];
+-
 -    meta = {
--      description = "Display simple tables in terminals";
--      homepage = "https://github.com/Robpol86/terminaltables";
--      license = licenses.mit;
+-      description = "A pyunit extension for dependency injection";
+-      homepage = https://pypi.python.org/pypi/testscenarios;
+-      license = licenses.asl20;
 -    };
 -  };
-+  terminaltables = callPackage ../development/python-modules/terminaltables { };
++  testscenarios = callPackage ../development/python-modules/testscenarios { };
  
-   testscenarios = buildPythonPackage rec {
-     name = "testscenarios-${version}";
+   testpath = buildPythonPackage rec {
+     pname = "testpath";
