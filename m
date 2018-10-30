@@ -1,41 +1,41 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] pythonPackages.django: 1.11.15 -> 1.11.16
-Date: Tue, 30 Oct 2018 16:48:22 +0000
-Message-ID: <49472.patch.7d19c136e943@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] pythonPackages.django_2_1: 2.0.8 -> 2.0.9
+Date: Tue, 30 Oct 2018 16:48:23 +0000
+Message-ID: <49472.patch.145076a41f5c@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/7d19c136e943daf42dbd0b30659ac099d8469365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/145076a41f5c4d327a10b033ddf6fc05b6db0275
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.djangoproject.com/en/1.11/releases/1.11.16/
+See https://docs.djangoproject.com/en/2.0/releases/2.0.9/
 
-(cherry picked from commit 95a040f9b65ab3624a4d9a82c0fa07b6655f4790)
+(cherry picked from commit cd902644bfae044449de721bedae938119e68534)
 ---
- pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ pkgs/development/python-modules/django/2_0.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
-index ba65297dbb9c..c8c9267265d9 100644
---- a/pkgs/development/python-modules/django/1_11.nix
-+++ b/pkgs/development/python-modules/django/1_11.nix
+diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
+index 0bfe43a20e18..bf04f5e61197 100644
+--- a/pkgs/development/python-modules/django/2_0.nix
++++ b/pkgs/development/python-modules/django/2_0.nix
 @@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
    pname = "Django";
--  version = "1.11.15";
-+  version = "1.11.16";
+-  version = "2.0.8";
++  version = "2.0.9";
  
-   disabled = pythonOlder "2.7";
+   disabled = !isPy3k;
  
-   src = fetchurl {
-     url = "http://www.djangoproject.com/m/releases/1.11/${pname}-${version}.tar.gz";
--    sha256 = "0h2sl02x2mxr3rl3dy750pzm5kvmx77116fys8rrgw164kc3b0mi";
-+    sha256 = "14apywfi8mfy50xh07cagp24kx9mlqfzfq4f60klz90ng328q9i9";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "12z3b9v0zl7w9bm5sl7dpkk5w35ypalizfmnaj9jac41k8vfmbk8";
++    sha256 = "0sgx548zp5xf8dajiamdskbrphssiyajhgbw8iza6b68mda4bnfn";
    };
  
    patches = stdenv.lib.optionals withGdal [
