@@ -1,77 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pythonPackages.waitress: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:37 +0000
-Message-ID: <49434.patch.88c225d45a96@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] pythonPackages.web: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:38 +0000
+Message-ID: <49434.patch.e273fa73ed56@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/88c225d45a96318bb5f225a0e020f4d260969002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/e273fa73ed566e721db1c776bd29d3e3268d7534
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/waitress/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +------------
- 2 files changed, 25 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/waitress/default.nix
+ .../python-modules/web/default.nix            | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +--------------
+ 2 files changed, 29 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/web/default.nix
 
-diff --git a/pkgs/development/python-modules/waitress/default.nix b/pkgs/development/python-modules/waitress/default.nix
+diff --git a/pkgs/development/python-modules/web/default.nix b/pkgs/development/python-modules/web/default.nix
 new file mode 100644
-index 000000000000..2c1536a7d8a3
+index 000000000000..86c9d435f1e0
 --- /dev/null
-+++ b/pkgs/development/python-modules/waitress/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/web/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "waitress";
-+  version = "1.0.2";
++  version = "0.37";
++  pname = "web.py";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0pw6yyxi348r2xpq3ykqnf7gwi881azv2422d2ixb0xi5jws2ky7";
++    sha256 = "748c7e99ad9e36f62ea19f7965eb7dd7860b530e8f563ed60ce3e53e7409a550";
 +  };
 +
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+     homepage = https://github.com/Pylons/waitress;
-+     description = "Waitress WSGI server";
-+     license = licenses.zpl20;
-+     maintainers = with maintainers; [ garbas domenkozar ];
++    description = "Makes web apps";
++    longDescription = ''
++      Think about the ideal way to write a web app.
++      Write the code to make it happen.
++    '';
++    homepage = "http://webpy.org/";
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [ layus ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 74796882a81f..6d8287257cce 100644
+index 6d8287257cce..5b91c80b50fe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4095,21 +4095,7 @@ in {
+@@ -4113,27 +4113,7 @@ in {
  
-   vultr = callPackage ../development/python-modules/vultr { };
+   wcwidth = callPackage ../development/python-modules/wcwidth { };
  
--  waitress = buildPythonPackage rec {
--    name = "waitress-1.0.2";
+-  web = buildPythonPackage rec {
+-    version = "0.37";
+-    name = "web.py-${version}";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/w/waitress/${name}.tar.gz";
--      sha256 = "0pw6yyxi348r2xpq3ykqnf7gwi881azv2422d2ixb0xi5jws2ky7";
+-      url = "mirror://pypi/w/web.py/web.py-${version}.tar.gz";
+-      sha256 = "748c7e99ad9e36f62ea19f7965eb7dd7860b530e8f563ed60ce3e53e7409a550";
 -    };
--
--    doCheck = false;
 -
 -    meta = {
--       maintainers = with maintainers; [ garbas domenkozar ];
--       platforms = platforms.all;
+-      description = "Makes web apps";
+-      longDescription = ''
+-        Think about the ideal way to write a web app.
+-        Write the code to make it happen.
+-      '';
+-      homepage = "http://webpy.org/";
+-      license = licenses.publicDomain;
+-      maintainers = with maintainers; [ layus ];
 -    };
 -  };
-+  waitress = callPackage ../development/python-modules/waitress { };
++  web = callPackage ../development/python-modules/web { };
  
-   waitress-django = callPackage ../development/python-modules/waitress-django { };
- 
+   webob = buildPythonPackage rec {
+     pname = "WebOb";
