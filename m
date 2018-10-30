@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "CarlosMChica" <CarlosMChica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steam: refactor steam-runtime
-Date: Tue, 30 Oct 2018 20:14:58 +0000
-Message-ID: <49420.c434452865@nixpkgs.nixlore.dev>
-In-Reply-To: <49420@nixpkgs.nixlore.dev>
-References: <49420@nixpkgs.nixlore.dev>
+Subject: Re: beancount fails to build since updated to 3.1.6
+Date: Tue, 30 Oct 2018 20:19:34 +0000
+Message-ID: <49483.c434454407@nixpkgs.nixlore.dev>
+In-Reply-To: <49483@nixpkgs.nixlore.dev>
+References: <49483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49420#issuecomment-434452865
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49483#issuecomment-434454407
+X-GitHub-Login: CarlosMChica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @hrdinka @abbradar
+Fixed with https://github.com/NixOS/nixpkgs/commit/fe30cce533f38ff44af8f884a4594cc3155d96d4
