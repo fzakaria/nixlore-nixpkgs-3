@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "lionello" <lionello@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: warn if new release is out
-Date: Wed, 10 Oct 2018 13:19:44 +0000
-Message-ID: <20182.c428568196@nixpkgs.nixlore.dev>
-In-Reply-To: <20182@nixpkgs.nixlore.dev>
-References: <20182@nixpkgs.nixlore.dev>
+Subject: Re: passwordless (sshAgentAuth) sudo does not work
+Date: Tue, 30 Oct 2018 02:09:02 +0000
+Message-ID: <20088.c434145857@nixpkgs.nixlore.dev>
+In-Reply-To: <20088@nixpkgs.nixlore.dev>
+References: <20088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20182#issuecomment-428568196
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20088#issuecomment-434145857
+X-GitHub-Login: lionello
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has some overlap with https://github.com/NixOS/nixpkgs/pull/23590.
+Me too! This message at least got me to double check my local agent setup!
