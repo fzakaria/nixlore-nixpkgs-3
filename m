@@ -1,17 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Disallow references to nativeBuildInputs
-Date: Tue, 30 Oct 2018 02:08:36 +0000
-Message-ID: <49417.c434145804@nixpkgs.nixlore.dev>
-In-Reply-To: <49417@nixpkgs.nixlore.dev>
-References: <49417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepin-gtk-theme: 17.10.8 -> 17.10.9
+Date: Tue, 30 Oct 2018 02:28:08 +0000
+Message-ID: <49432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417#issuecomment-434145804
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49432
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I support this idea, but it seems nix has problems with disallowed references and multiple outputs derivations: NixOS/nix#2310
+###### Motivation for this change
 
-That only appears to happen with disallowedRequisites.
+Update to version 17.10.9.
+
+[CHANGELOG](https://github.com/linuxdeepin/deepin-gtk-theme/blob/master/CHANGELOG.md)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49432
+base-commit: 2f9fc897eb305abee1206061a20f65c12243b0b4
