@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfxr-qt: init at 1.2.0
-Date: Tue, 30 Oct 2018 13:08:49 +0000
-Message-ID: <49451.c434293942@nixpkgs.nixlore.dev>
-In-Reply-To: <49451@nixpkgs.nixlore.dev>
-References: <49451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
+Date: Tue, 30 Oct 2018 13:09:00 +0000
+Message-ID: <49455.c434293993@nixpkgs.nixlore.dev>
+In-Reply-To: <49455@nixpkgs.nixlore.dev>
+References: <49455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49451#issuecomment-434293942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434293993
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49451&attempt_id=2d34082a-2880-4a44-9c81-c0dfa0a0a128)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49455&attempt_id=382a9e41-a3b8-4ab2-9210-3779bcbb4385)
 
-Attempted: sfxr-qt
+Attempted: gcc6
 
 Partial log (click to expand)
 ```
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+no configure script, doing nothing
+installing
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
-shrinking /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin/sfxr-qt
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin
-patching script interpreter paths in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
-checking for references to /build in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/06r8w6rjgqnciwppa23k37yilk8qjd7w-gcc-wrapper-6.5.0
+patching script interpreter paths in /nix/store/06r8w6rjgqnciwppa23k37yilk8qjd7w-gcc-wrapper-6.5.0
+checking for references to /build in /nix/store/06r8w6rjgqnciwppa23k37yilk8qjd7w-gcc-wrapper-6.5.0...
+/nix/store/06r8w6rjgqnciwppa23k37yilk8qjd7w-gcc-wrapper-6.5.0
 ```
