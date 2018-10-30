@@ -1,40 +1,31 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] sshfs: 3.3.2 -> 3.4.0
-Date: Tue, 30 Oct 2018 07:24:37 +0000
-Message-ID: <49437.patch.3f272db5ee7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] sshfs-fuse: add license
+Date: Tue, 30 Oct 2018 07:24:38 +0000
+Message-ID: <49437.patch.6d8fea6668b9@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/3f272db5ee7e3f91e69505cf6895b2a02adc3464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/6d8fea6668b98dbed2e0c0bb9c5d7edebc417341
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0f9175d03c30c1fef056679e98f0044d20fc41f)
+(cherry picked from commit 4622596d636c4d53995fbe73bd06f002447111ff)
 ---
- pkgs/tools/filesystems/sshfs-fuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/sshfs-fuse/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/filesystems/sshfs-fuse/default.nix b/pkgs/tools/filesystems/sshfs-fuse/default.nix
-index 6f2fb68775df..e9325e9b18d5 100644
+index e9325e9b18d5..1e208183af9b 100644
 --- a/pkgs/tools/filesystems/sshfs-fuse/default.nix
 +++ b/pkgs/tools/filesystems/sshfs-fuse/default.nix
-@@ -5,14 +5,14 @@
- let
-   inherit (stdenv.lib) optional;
- in stdenv.mkDerivation rec {
--  version = "3.3.2";
-+  version = "3.4.0";
-   name = "sshfs-fuse-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "libfuse";
-     repo = "sshfs";
-     rev = "sshfs-${version}";
--    sha256 = "01nrdprkqynk20yw6zdn6w8xv4hdw47g5d0v5qvfw0wls2kmadyr";
-+    sha256 = "1mbhjgw6797bln579pfwmn79gs8isnv57z431lbfw7j8xkh75awl";
+@@ -31,6 +31,7 @@ in stdenv.mkDerivation rec {
+     inherit (src.meta) homepage;
+     description = "FUSE-based filesystem that allows remote filesystems to be mounted over SSH";
+     platforms = platforms.linux;
++    license = licenses.gpl2;
+     maintainers = with maintainers; [ primeos ];
    };
- 
-   nativeBuildInputs = [ meson pkgconfig ninja docutils ];
+ }
