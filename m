@@ -1,37 +1,111 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <github@leo.gaspard.ninja>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] nheko: mark as insecure (#48281)
-Date: Tue, 30 Oct 2018 16:47:47 +0000
-Message-ID: <49472.patch.14bb2f42bf7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] nixpkgs docs: finish up mapAttrsRecursive
+Date: Tue, 30 Oct 2018 16:47:48 +0000
+Message-ID: <49472.patch.45dbf83bbc4d@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/14bb2f42bf7a74bd3ef3a17f7039d9e88e3ada4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/45dbf83bbc4d5aa4f4868f8e34c6c62b74f151dd
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is no longer maintained and includes potential security
-vulnerabilities (a use-after-free and several crashes) that are known
-and not fixed in the version present in nixpkgs. They don't look too bad
-judging from the trigger vectors mentioned in the changelog, but with
-the project going unmaintained one of them becoming a security
-vulnerability would likely not be noticed.
-
-(cherry picked from commit ad992cbde10879455a5359ceb17937fc57cf2fc9)
+(cherry picked from commit e7549b96ad013da56e990440bb58986683d80d7c)
 ---
- .../applications/networking/instant-messengers/nheko/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ doc/functions/library/attrsets.xml | 82 ++++++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 6716305df8b5..55db35598931 100644
---- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-@@ -70,5 +70,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ ekleog fpletz ];
-     platforms = platforms.unix;
-     license = licenses.gpl3Plus;
-+    knownVulnerabilities = [ "No longer maintained" ];
-   };
- }
+diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
+index 6f23e267bab2..5d8182cc6097 100644
+--- a/doc/functions/library/attrsets.xml
++++ b/doc/functions/library/attrsets.xml
+@@ -966,5 +966,87 @@ lib.attrsets.mapAttrsToList (name: value: "${name}=${value}")
+    itself to attribute sets. Also, the first argument of the argument function
+    is a <emphasis>list</emphasis> of the names of the containing attributes.
+   </para>
++
++  <variablelist>
++   <varlistentry>
++    <term>
++     <varname>f</varname>
++    </term>
++    <listitem>
++     <para>
++      <literal>[ String ] -> Any -> Any</literal>
++     </para>
++     <para>
++      Given a list of attribute names and value, return a new value.
++     </para>
++     <variablelist>
++      <varlistentry>
++       <term>
++        <varname>name_path</varname>
++       </term>
++       <listitem>
++        <para>
++         The list of attribute names to this value.
++        </para>
++        <para>
++         For example, the <varname>name_path</varname> for the
++         <literal>example</literal> string in the attribute set <literal>{ foo
++         = { bar = "example"; }; }</literal> is <literal>[ "foo" "bar"
++         ]</literal>.
++        </para>
++       </listitem>
++      </varlistentry>
++      <varlistentry>
++       <term>
++        <varname>value</varname>
++       </term>
++       <listitem>
++        <para>
++         The attribute's value.
++        </para>
++       </listitem>
++      </varlistentry>
++     </variablelist>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>set</varname>
++    </term>
++    <listitem>
++     <para>
++      The attribute set to recursively map over.
++     </para>
++    </listitem>
++   </varlistentry>
++  </variablelist>
++
++  <example xml:id="function-library-lib.attrsets.mapAttrsRecursive-example">
++   <title>A contrived example of using <function>lib.attrsets.mapAttrsRecursive</function></title>
++<programlisting><![CDATA[
++mapAttrsRecursive
++  (path: value: concatStringsSep "-" (path ++ [value]))
++  {
++    n = {
++      a = "A";
++      m = {
++        b = "B";
++        c = "C";
++      };
++    };
++    d = "D";
++  }
++=> {
++     n = {
++       a = "n-a-A";
++       m = {
++         b = "n-m-b-B";
++         c = "n-m-c-C";
++       };
++     };
++     d = "d-D";
++   }
++    ]]></programlisting>
++  </example>
+  </section>
+ </section>
