@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lc0: init at 0.18.0-rc1
-Date: Tue, 30 Oct 2018 16:38:51 +0000
-Message-ID: <47392.c434376508@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 16:39:18 +0000
+Message-ID: <47392.c434376684@nixpkgs.nixlore.dev>
 In-Reply-To: <47392@nixpkgs.nixlore.dev>
 References: <47392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392#issuecomment-434376508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392#issuecomment-434376684
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47392&attempt_id=3e2cb2c2-7f68-467c-8010-ff6af5a02a29)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47392&attempt_id=fc9bfd8d-80da-42f4-be48-d620e7111f90)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: lc0
+The following builds were skipped because they don't evaluate on x86_64-linux: lc0
 
 Partial log (click to expand)
 ```
