@@ -1,77 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackages.twitter-common-options: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:22 +0000
-Message-ID: <49434.patch.6ee690466c4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pythonPackages.umalqurra: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:23 +0000
+Message-ID: <49434.patch.3af94ba30eda@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/6ee690466c4c9de3e76cd4b242cb6d11f3942925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/3af94ba30eda7fc050655d14c6e9c16ece77ec5b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../twitter-common-options/default.nix        | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +--------------
- 2 files changed, 23 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/twitter-common-options/default.nix
+ .../python-modules/umalqurra/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +---------------
+ 2 files changed, 27 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/umalqurra/default.nix
 
-diff --git a/pkgs/development/python-modules/twitter-common-options/default.nix b/pkgs/development/python-modules/twitter-common-options/default.nix
+diff --git a/pkgs/development/python-modules/umalqurra/default.nix b/pkgs/development/python-modules/umalqurra/default.nix
 new file mode 100644
-index 000000000000..36b18403fab5
+index 000000000000..a41921a9d8cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/twitter-common-options/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/umalqurra/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname   = "twitter.common.options";
-+  version = "0.3.9";
++  pname = "umalqurra";
++  version = "0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0d1czag5mcxg0vcnlklspl2dvdab9kmznsycj04d3vggi158ljrd";
++    sha256 = "719f6a36f908ada1c29dae0d934dd0f1e1f6e3305784edbec23ad719397de678";
 +  };
 +
++  # No tests included
++  doCheck = false;
++
++  # See for license
++  # https://github.com/tytkal/python-hijiri-ummalqura/issues/4
 +  meta = with stdenv.lib; {
-+    description = "Twitter's optparse wrapper";
-+    homepage    = "https://twitter.github.io/commons/";
-+    license     = licenses.asl20;
-+    maintainers = with maintainers; [ copumpkin ];
++    description = "Date Api that support Hijri Umalqurra calendar";
++    homepage = https://github.com/tytkal/python-hijiri-ummalqura;
++    license = with licenses; [ publicDomain ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ca2da24ca73..c81dc75713e9 100644
+index c81dc75713e9..9f0f49d44b41 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4023,23 +4023,7 @@ in {
+@@ -4039,27 +4039,7 @@ in {
  
-   twitter-common-log = callPackage ../development/python-modules/twitter-common-log { };
+   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
  
--  twitter-common-options = buildPythonPackage rec {
--    pname   = "twitter.common.options";
--    version = "0.3.9";
--    name    = "${pname}-${version}";
+-  umalqurra = buildPythonPackage rec {
+-    name = "umalqurra-${version}";
+-    version = "0.2";
 -
--    src = self.fetchPypi {
--      inherit pname version;
--      sha256 = "0d1czag5mcxg0vcnlklspl2dvdab9kmznsycj04d3vggi158ljrd";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/u/umalqurra/umalqurra-0.2.tar.gz";
+-      sha256 = "719f6a36f908ada1c29dae0d934dd0f1e1f6e3305784edbec23ad719397de678";
 -    };
 -
+-    # No tests included
+-    doCheck = false;
+-
+-    # See for license
+-    # https://github.com/tytkal/python-hijiri-ummalqura/issues/4
 -    meta = {
--      description = "Twitter's optparse wrapper";
--      homepage    = "https://twitter.github.io/commons/";
--      license     = licenses.asl20;
--      maintainers = with maintainers; [ copumpkin ];
+-      description = "Date Api that support Hijri Umalqurra calendar";
+-      homepage = https://github.com/tytkal/python-hijiri-ummalqura;
+-      license = with licenses; [ publicDomain ];
 -    };
+-
 -  };
-+  twitter-common-options = callPackage ../development/python-modules/twitter-common-options { };
++  umalqurra = callPackage ../development/python-modules/umalqurra { };
  
-   twine = callPackage ../development/python-modules/twine { };
+   umemcache = callPackage ../development/python-modules/umemcache {};
  
