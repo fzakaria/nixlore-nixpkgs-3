@@ -1,83 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] pythonPackages.sandboxlib: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:37 +0000
-Message-ID: <49434.patch.f6944a991a40@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] pythonPackages.scales: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:38 +0000
+Message-ID: <49434.patch.af9b13436beb@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/f6944a991a409ee3411ef6e18dedc6d729524f4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/af9b13436beb6ee9eeea4c34b5ef020a0c36adca
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sandboxlib/default.nix     | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 27 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/sandboxlib/default.nix
+ .../python-modules/scales/default.nix         | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 2 files changed, 30 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/scales/default.nix
 
-diff --git a/pkgs/development/python-modules/sandboxlib/default.nix b/pkgs/development/python-modules/sandboxlib/default.nix
+diff --git a/pkgs/development/python-modules/scales/default.nix b/pkgs/development/python-modules/scales/default.nix
 new file mode 100644
-index 000000000000..1a3511dab977
+index 000000000000..4fb169b15584
 --- /dev/null
-+++ b/pkgs/development/python-modules/sandboxlib/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/scales/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pbr
-+, isPy3k
++, nose
++, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sandboxlib";
-+  version = "0.31";
-+  disabled = isPy3k;
++  pname = "scales";
++  version = "1.0.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0csj8hbpylqdkxcpqkcfs73dfvdqkyj23axi8m9drqdi4dhxb41h";
++    sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
 +  };
 +
-+  buildInputs = [ pbr ];
++  checkInputs = [ nose ];
++  propagatedBuildInputs = [ six ];
++
++  # No tests included
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Sandboxing Library for Python";
-+    homepage = https://pypi.python.org/pypi/sandboxlib/0.3.1;
-+    license = licenses.gpl2;
++    description = "Stats for Python processes";
++    homepage = https://www.github.com/Cue/scales;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 796ed9a4cb1a..bc433c996977 100644
+index bc433c996977..10f397b047d5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3821,25 +3821,7 @@ in {
+@@ -3823,27 +3823,7 @@ in {
  
-   semantic = callPackage ../development/python-modules/semantic { };
+   sandboxlib = callPackage ../development/python-modules/sandboxlib { };
  
--  sandboxlib = buildPythonPackage rec {
--    name = "sandboxlib-${version}";
--    version = "0.31";
--
--    disabled = isPy3k;
--
--    buildInputs = [ self.pbr ];
+-  scales = buildPythonPackage rec {
+-    name = "scales-${version}";
+-    version = "1.0.9";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/sandboxlib/sandboxlib-0.3.1.tar.gz";
--      sha256 = "0csj8hbpylqdkxcpqkcfs73dfvdqkyj23axi8m9drqdi4dhxb41h";
+-      url = "mirror://pypi/s/scales/${name}.tar.gz";
+-      sha256 = "8b6930f7d4bf115192290b44c757af5e254e3fcfcb75ff9a51f5c96a404e2753";
 -    };
 -
+-    buildInputs = with self; optionals doCheck [ nose ];
+-    # No tests included
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [ six ];
+-
 -    meta = {
--      description = "Sandboxing Library for Python";
--      homepage = https://pypi.python.org/pypi/sandboxlib/0.3.1;
--      license = licenses.gpl2;
+-      description = "Stats for Python processes";
+-      homepage = https://www.github.com/Cue/scales;
+-      license = licenses.asl20;
 -    };
 -  };
-+  sandboxlib = callPackage ../development/python-modules/sandboxlib { };
++  scales = callPackage ../development/python-modules/scales { };
  
-   scales = buildPythonPackage rec {
-     name = "scales-${version}";
+   secp256k1 = callPackage ../development/python-modules/secp256k1 {
+     inherit (pkgs) secp256k1 pkgconfig;
