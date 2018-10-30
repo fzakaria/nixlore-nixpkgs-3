@@ -1,31 +1,31 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bitlbee: use purple-2 as purple_plugin_path
-Date: Tue, 30 Oct 2018 08:05:22 +0000
-Message-ID: <49440.patch.9b2121bb7ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <49440@nixpkgs.nixlore.dev>
-References: <49440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: enable libdrm
+Date: Tue, 30 Oct 2018 08:05:27 +0000
+Message-ID: <49389.c434206909@nixpkgs.nixlore.dev>
+In-Reply-To: <49389@nixpkgs.nixlore.dev>
+References: <49389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49440/commits/9b2121bb7ce2f82b06587e58303a7e7fbc3579e6
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49389#issuecomment-434206909
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/bitlbee.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49389&attempt_id=8047f259-c15e-49d3-a3e5-abdad66c599a)
 
-diff --git a/nixos/modules/services/networking/bitlbee.nix b/nixos/modules/services/networking/bitlbee.nix
-index 46e3b7457610..274b36171608 100644
---- a/nixos/modules/services/networking/bitlbee.nix
-+++ b/nixos/modules/services/networking/bitlbee.nix
-@@ -33,7 +33,7 @@ let
- 
-   purple_plugin_path =
-     lib.concatMapStringsSep ":"
--      (plugin: "${plugin}/lib/pidgin/")
-+      (plugin: "${plugin}/lib/pidgin/:${plugin}/lib/purple-2/")
-       cfg.libpurple_plugins
-     ;
- 
+Attempted: ffmpeg
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/y41w4fqklrwjmk27bm2apbkcrvzhj8gn-ffmpeg-3.4.4-man
+gzipping man pages under /nix/store/y41w4fqklrwjmk27bm2apbkcrvzhj8gn-ffmpeg-3.4.4-man/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/y41w4fqklrwjmk27bm2apbkcrvzhj8gn-ffmpeg-3.4.4-man
+checking for references to /build in /nix/store/y41w4fqklrwjmk27bm2apbkcrvzhj8gn-ffmpeg-3.4.4-man...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+Moving /nix/store/rz4y5wpkdk26a9ziivp3ki0q5j8g9513-ffmpeg-3.4.4/bin to /nix/store/sfnjr6h3vq15ldgc8d8ljfr8carvdgfk-ffmpeg-3.4.4-bin/bin
+rmdir: failed to remove '/nix/store/rz4y5wpkdk26a9ziivp3ki0q5j8g9513-ffmpeg-3.4.4': Directory not empty
+Moving /nix/store/rz4y5wpkdk26a9ziivp3ki0q5j8g9513-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/28dxy0f9fjhcysjbf27niznh7kq1i6dh-ffmpeg-3.4.4-doc/share/ffmpeg/examples
+rmdir: failed to remove '/nix/store/rz4y5wpkdk26a9ziivp3ki0q5j8g9513-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
+```
