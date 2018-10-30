@@ -1,139 +1,137 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Let the user override dfVersion in dwarf-fortress-full
-Date: Tue, 30 Oct 2018 16:48:29 +0000
-Message-ID: <49472.patch.aa12b850568a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Therapist needs to depend on the DF version, since it uses its MD5
+Date: Tue, 30 Oct 2018 16:48:30 +0000
+Message-ID: <49472.patch.99b1a44ab3e6@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/aa12b850568a03742fe33de71eb3a4ac2c31060f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/99b1a44ab3e66dfdac76676fbe31fb240d8e7e12
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7a5521537a1715ac7f7f5e420cef865304383b82)
+(cherry picked from commit fe847fcc929b824596aa049b08f06c8af9519a68)
 ---
- pkgs/games/dwarf-fortress/default.nix   | 47 +++++++++++++++++++------
- pkgs/games/dwarf-fortress/lazy-pack.nix | 17 ++++++---
- 2 files changed, 50 insertions(+), 14 deletions(-)
+ pkgs/games/dwarf-fortress/default.nix         | 36 +++++++++----------
+ pkgs/games/dwarf-fortress/lazy-pack.nix       |  3 +-
+ pkgs/games/dwarf-fortress/wrapper/default.nix |  3 +-
+ 3 files changed, 22 insertions(+), 20 deletions(-)
 
 diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index 87bcc44b8156..1ee33fb27f36 100644
+index 1ee33fb27f36..88a6d72bc485 100644
 --- a/pkgs/games/dwarf-fortress/default.nix
 +++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -6,26 +6,48 @@
- #
- # If this is your first time here, you should probably install the dwarf-fortress-full package,
- # for instance with:
--# `environment.systemPackages = [ pkgs.dwarf-fortress-packages.dwarf-fortress-full ];`
-+#
-+# environment.systemPackages = [ pkgs.dwarf-fortress-packages.dwarf-fortress-full ];
- #
- # You can adjust its settings by using override, or compile your own package by
--# using the other packages here. Take a look at lazy-pack.nix to get an idea of
--# how.
-+# using the other packages here.
-+#
-+# For example, you can enable the FPS indicator, disable the intro, pick a
-+# theme other than phoebus (the default for dwarf-fortress-full), _and_ use
-+# an older version with something like:
-+#
-+# environment.systemPackages = [
-+#   (pkgs.dwarf-fortress-packages.dwarf-fortress-full.override {
-+#      dfVersion = "0.44.11";
-+#      theme = "cla";
-+#      enableIntro = false;
-+#      enableFPS = true;
-+#   })
-+# ]
-+#
-+# Take a look at lazy-pack.nix to see all the other options.
- #
- # You will find the configuration files in ~/.local/share/df_linux/data/init. If
- # you un-symlink them and edit, then the scripts will avoid overwriting your
- # changes on later launches, but consider extending the wrapper with your
- # desired options instead.
--#
--# Although both dfhack and dwarf therapist are included in the lazy pack, you
--# can only use one at a time. DFHack does have therapist-like features, so this
--# may or may not be a problem.
-+
-+with lib;
+@@ -64,10 +64,18 @@ let
  
- let
-   callPackage = pkgs.newScope self;
- 
-+  # The latest Dwarf Fortress version. Maintainers: when a new version comes
-+  # out, ensure that (unfuck|dfhack|twbt) are all up to date before changing
-+  # this.
-+  latestVersion = "0.44.12";
+         dfhack = callPackage ./dfhack {
+           inherit (pkgs.perlPackages) XMLLibXML XMLLibXSLT;
+-          inherit dfVersion;
+-          inherit twbt;
++          inherit dfVersion twbt;
+           stdenv = gccStdenv;
+         };
 +
-+  # Converts a version to a package name.
-+  versionToName = version: "dwarf-fortress_${lib.replaceStrings ["."] ["_"] version}";
-+
-+  # A map of names to each Dwarf Fortress package we know about.
-   df-games = lib.listToAttrs (map (dfVersion: {
--    name = "dwarf-fortress_${lib.replaceStrings ["."] ["_"] dfVersion}"; 
-+    name = versionToName dfVersion;
-     value =
-       let
-         # I can't believe this syntax works. Spikes of Nix code indeed...
-@@ -59,9 +81,14 @@ let
++        dwarf-therapist = callPackage ./dwarf-therapist/wrapper.nix {
++          inherit dwarf-fortress;
++          dwarf-therapist = pkgs.qt5.callPackage ./dwarf-therapist {
++            texlive = pkgs.texlive.combine {
++              inherit (pkgs.texlive) scheme-basic float caption wrapfig adjmulticol sidecap preprint enumitem;
++            };
++          };
++        };
+       in
+       callPackage ./wrapper {
+         inherit (self) themes;
+@@ -76,41 +84,33 @@ let
+         dwarf-fortress-unfuck = dwarf-fortress-unfuck;
+         twbt = twbt;
+         dfhack = dfhack;
++        dwarf-therapist = dwarf-therapist;
+       };
+   }) (lib.attrNames self.df-hashes));
  
    self = rec {
      df-hashes = builtins.fromJSON (builtins.readFile ./game.json);
--    dwarf-fortress = df-games.dwarf-fortress_0_44_12;
+-    
++
++    # Aliases for the latest Dwarf Fortress and the selected Therapist install
+     dwarf-fortress = getAttr (versionToName latestVersion) df-games;
++    dwarf-therapist = dwarf-fortress.dwarf-therapist;
++    dwarf-fortress-original = dwarf-fortress.dwarf-fortress;
+ 
+     dwarf-fortress-full = callPackage ./lazy-pack.nix {
+-      inherit versionToName;
+-      inherit latestVersion;
+-      inherit df-games;
++      inherit df-games versionToName latestVersion;
+     };
+-
 +    
-+    dwarf-fortress = getAttr (versionToName latestVersion) df-games;
- 
--    dwarf-fortress-full = callPackage ./lazy-pack.nix { };
-+    dwarf-fortress-full = callPackage ./lazy-pack.nix {
-+      inherit versionToName;
-+      inherit latestVersion;
-+      inherit df-games;
-+    };
- 
      soundSense = callPackage ./soundsense.nix { };
  
+-    dwarf-therapist = callPackage ./dwarf-therapist/wrapper.nix {
+-      inherit (dwarf-fortress) dwarf-fortress;
+-      dwarf-therapist = pkgs.qt5.callPackage ./dwarf-therapist {
+-        texlive = pkgs.texlive.combine {
+-          inherit (pkgs.texlive) scheme-basic float caption wrapfig adjmulticol sidecap preprint enumitem;
+-        };
+-      };
+-    };
+-
+     legends-browser = callPackage ./legends-browser {};
+ 
+     themes = recurseIntoAttrs (callPackage ./themes {
+       stdenv = stdenvNoCC;
+     });
+ 
+-    # aliases
++    # Theme aliases
+     phoebus-theme = themes.phoebus;
+     cla-theme = themes.cla;
+-    dwarf-fortress-original = dwarf-fortress.dwarf-fortress;
+   };
+ 
+ in self // df-games
 diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
-index ca7ae4024289..a05ea49ce814 100644
+index a05ea49ce814..3a81dcc9c931 100644
 --- a/pkgs/games/dwarf-fortress/lazy-pack.nix
 +++ b/pkgs/games/dwarf-fortress/lazy-pack.nix
-@@ -1,8 +1,9 @@
--{ stdenvNoCC, lib, buildEnv
--, dwarf-fortress, themes
-+{ stdenvNoCC, lib, buildEnv, callPackage
-+, df-games, themes, latestVersion, versionToName
-+, dfVersion ? latestVersion
-   # This package should, at any given time, provide an opinionated "optimal"
-   # DF experience. It's the equivalent of the Lazy Newbie Pack, that is, and
--  # should contain every utility available.
-+  # should contain every utility available unless you disable them.
- , enableDFHack ? stdenvNoCC.isLinux
+@@ -8,7 +8,7 @@
  , enableTWBT ? enableDFHack
  , enableSoundSense ? true
-@@ -16,6 +17,14 @@
- , enableFPS ? false
- }:
- 
-+with lib;
-+
-+let
-+  dfGame = versionToName dfVersion;
-+  dwarf-fortress = if hasAttr dfGame df-games
-+                   then getAttr dfGame df-games
-+                   else throw "Unknown Dwarf Fortress version: ${dfVersion}";
-+in
+ , enableStoneSense ? true
+-, enableDwarfTherapist ? true, dwarf-therapist
++, enableDwarfTherapist ? true
+ , enableLegendsBrowser ? true, legends-browser
+ , theme ? themes.phoebus
+ # General config options:
+@@ -24,6 +24,7 @@ let
+   dwarf-fortress = if hasAttr dfGame df-games
+                    then getAttr dfGame df-games
+                    else throw "Unknown Dwarf Fortress version: ${dfVersion}";
++  dwarf-therapist = dwarf-fortress.dwarf-therapist;
+ in
  buildEnv {
    name = "dwarf-fortress-full";
-   paths = [
-@@ -28,7 +37,7 @@ buildEnv {
+diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+index 33523270b19d..8d9f06ffe143 100644
+--- a/pkgs/games/dwarf-fortress/wrapper/default.nix
++++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, buildEnv, substituteAll
+ , dwarf-fortress, dwarf-fortress-unfuck
++, dwarf-therapist
+ , enableDFHack ? false, dfhack
+ , enableSoundSense ? false, soundSense, jdk
+ , enableStoneSense ? false
+@@ -89,7 +90,7 @@ stdenv.mkDerivation rec {
+   runDFHack = ./dfhack.in;
+   runSoundSense = ./soundSense.in;
  
-   meta = with stdenvNoCC.lib; {
-     description = "An opinionated wrapper for Dwarf Fortress";
--    maintainers = with maintainers; [ Baughn ];
-+    maintainers = with maintainers; [ Baughn numinit ];
-     license = licenses.mit;
-     platforms = platforms.all;
-     homepage = https://github.com/NixOS/nixpkgs/;
+-  passthru = { inherit dwarf-fortress; };
++  passthru = { inherit dwarf-fortress dwarf-therapist; };
+ 
+   buildCommand = ''
+     mkdir -p $out/bin
