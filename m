@@ -1,15 +1,47 @@
-From: "botnick" <botnick@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge pull request #48469 from Lassulus/df-18.09
-Date: Tue, 30 Oct 2018 16:48:37 +0000
-Message-ID: <49472.patch.c15e342304a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] gitea: 1.5.1 -> 1.5.2
+Date: Tue, 30 Oct 2018 16:48:38 +0000
+Message-ID: <49472.patch.38f5b076d77c@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/c15e342304a098f75a8ebf2c0b58c2040df725a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/38f5b076d77ce204a237a5dc9238c3586e607707
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c15e342304a098f75a8ebf2c0b58c2040df725a3 is a merge and has no patch of its own.]
+(cherry picked from commit 0a5c7cf512fcefb4b337186f0aee69ae8dd1df2c)
+---
+ .../version-management/gitea/default.nix             | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index c6eb563155f6..58cfa1862604 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -7,13 +7,21 @@ with stdenv.lib;
+ 
+ buildGoPackage rec {
+   name = "gitea-${version}";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     rev = "v${version}";
+-    sha256 = "06h6v9py35mm0xk9l8xrq02vvr5vzl15gfbw9qqvpn8kiamkn53r";
++    sha256 = "168pbndlh7c148p8wzkd39kd7idiba9zw7v0alp9zqcqzzayaydj";
++    # Required to generate the same checksum on MacOS due to unicode encoding differences
++    # More information: https://github.com/NixOS/nixpkgs/pull/48128
++    extraPostFetch = ''
++      rm -rf $out/integrations
++      rm -rf $out/vendor/github.com/Unknown/cae/tz/testdata
++      rm -rf $out/vendor/github.com/Unknown/cae/zip/testdata
++      rm -rf $out/vendor/gopkg.in/macaron.v1/fixtures
++    '';
+   };
+ 
+   patches = [ ./static-root-path.patch ];
