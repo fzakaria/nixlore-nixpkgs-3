@@ -1,23 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross compilation of clang (or llvmPackages*.tools) fails to evaluate
-Date: Tue, 30 Oct 2018 18:49:42 +0000
-Message-ID: <49475.c434424860@nixpkgs.nixlore.dev>
-In-Reply-To: <49475@nixpkgs.nixlore.dev>
-References: <49475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/slurm: add slurmdbd, run daemons as user
+Date: Tue, 30 Oct 2018 18:51:53 +0000
+Message-ID: <49348.rc229441192@nixpkgs.nixlore.dev>
+In-Reply-To: <49348.rc229436455@nixpkgs.nixlore.dev>
+References: <49348@nixpkgs.nixlore.dev> <49348.rc229436455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49475#issuecomment-434424860
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49348#discussion_r229441192
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Goes back before 18.09 branch
-* `clangStdenv` and `llvm` work -- as does `llvmPackages{,_N}.{llvm,stdenv,libcxx}`
-* `llvmPackages*.tools` does not
+> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+> @@ -220,12 +276,22 @@ in
+> [...]
+>      environment.systemPackages = [ wrappedSlurm ];
+>  
+>      services.munge.enable = mkDefault true;
+>  
+> +    # use a static uid as default to ensure it is the same on all nodes
+> +    users.users.slurm = mkIf (cfg.user == defaultUser) {
+> +      name = defaultUser;
+> +      group = "slurm";
 
-Hmm this may be known and possibly mentioned but I forgot...?  If nothing else it'd be good to improve this error so it's clearer to new folk or those who forget things ;).
-
---------
-
-git bisect says 6e7e22da70850e18d7949b95b215c011b9afda70 is "first bad commit", FWIW.
+Yep, sorry. fixed. The test succeeds again.
