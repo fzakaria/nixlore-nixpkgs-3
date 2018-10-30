@@ -1,42 +1,50 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] stdenv-bootstrap-tools: update unpack to use $reexportedLibrariesFile
-Date: Tue, 30 Oct 2018 07:24:57 +0000
-Message-ID: <49437.patch.a58e00af9389@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Libsystem: remove version symbols
+Date: Tue, 30 Oct 2018 07:24:58 +0000
+Message-ID: <49437.patch.8b70b52d67d8@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/a58e00af938965c5f1152102c664095d77238e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/8b70b52d67d81e1f7bdb9fdb8c2224586eb9ec58
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5024e4aa39d6d2ddfe52ee481f7a1f728d5b8d1e)
----
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+These no longer exist on 10.14
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index 6fc9d7f0c101..66c5f419f2f6 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -178,6 +178,9 @@ in rec {
-   unpack = stdenv.mkDerivation (bootstrapFiles // {
-     name = "unpack";
- 
-+    reexportedLibrariesFile =
-+      ../../os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries;
-+
-     # This is by necessity a near-duplicate of unpack-bootstrap-tools.sh. If we refer to it directly,
-     # we can't make any changes to it due to our testing stdenv depending on it. Think of this as the
-     # unpack-bootstrap-tools.sh for the next round of bootstrap tools.
-@@ -209,7 +212,7 @@ in rec {
-         $out/lib/system/libsystem_kernel.dylib
- 
-       # TODO: this logic basically duplicates similar logic in the Libsystem expression. Deduplicate them!
--      libs=$(otool -arch x86_64 -L /usr/lib/libSystem.dylib | tail -n +3 | awk '{ print $1 }')
-+      libs=$(cat $reexportedLibrariesFile | grep -v '^#')
- 
-       for i in $libs; do
-         if [ "$i" != "/usr/lib/system/libsystem_kernel.dylib" ] && [ "$i" != "/usr/lib/system/libsystem_c.dylib" ]; then
+Fixes #42719
+
+(cherry picked from commit 54f901d346b9df7f4506926160f0f378f0a79129)
+---
+ .../darwin/apple-source-releases/Libsystem/system_c_symbols     | 2 --
+ .../apple-source-releases/Libsystem/system_kernel_symbols       | 2 --
+ 2 files changed, 4 deletions(-)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
+index e298ae47f72d..4d83c5cfe9bd 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_c_symbols
+@@ -51,8 +51,6 @@ ___bt_setcur
+ ___bt_split
+ ___bt_sync
+ ___buf_free
+-___cVersionNumber
+-___cVersionString
+ ___call_hash
+ ___cleanup
+ ___cmp_D2A
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
+index 000af8ad7b74..4d1a1f521b06 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/system_kernel_symbols
+@@ -57,8 +57,6 @@ ___ioctl
+ ___iopolicysys
+ ___kdebug_trace
+ ___kdebug_trace64
+-___kernelVersionNumber
+-___kernelVersionString
+ ___kill
+ ___lchown
+ ___libkernel_init
