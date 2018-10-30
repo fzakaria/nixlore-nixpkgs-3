@@ -1,79 +1,107 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonPackages.websockify: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:40 +0000
-Message-ID: <49434.patch.1d10b0c74ae6@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pythonPackages.webtest: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:41 +0000
+Message-ID: <49434.patch.86c06938cbfe@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/1d10b0c74ae6d274325f872d507b81dffe6d979b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/86c06938cbfe2a98ffb501cad99ef56903dfb592
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/websockify/default.nix     | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-------------
- 2 files changed, 25 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/websockify/default.nix
+ .../python-modules/webtest/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 33 +----------------
+ 2 files changed, 38 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/development/python-modules/webtest/default.nix
 
-diff --git a/pkgs/development/python-modules/websockify/default.nix b/pkgs/development/python-modules/websockify/default.nix
+diff --git a/pkgs/development/python-modules/webtest/default.nix b/pkgs/development/python-modules/webtest/default.nix
 new file mode 100644
-index 000000000000..326e8faa6147
+index 000000000000..d3dd321cb03a
 --- /dev/null
-+++ b/pkgs/development/python-modules/websockify/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/webtest/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, numpy
++, nose
++, webob
++, six
++, beautifulsoup4
++, waitress
++, mock
++, pyquery
++, wsgiproxy2
++, PasteDeploy
++, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.7.0";
-+  pname = "websockify";
++  version = "2.0.20";
++  pname = "webtest";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1v6pmamjprv2x55fvbdaml26ppxdw8v6xz8p0sav3368ajwwgcqc";
++    sha256 = "0bv0qhdjakdsdgj4sk21gnpp8xp8bga4x03p6gjb83ihrsb7n4xv";
 +  };
 +
-+  propagatedBuildInputs = [ numpy ];
++  preConfigure = ''
++    substituteInPlace setup.py --replace "nose<1.3.0" "nose"
++  '';
++
++  propagatedBuildInputs = [ nose webob six beautifulsoup4 waitress mock pyquery wsgiproxy2 PasteDeploy coverage ];
 +
 +  meta = with stdenv.lib; {
-+    description = "WebSockets support for any application/server";
-+    homepage = https://github.com/kanaka/websockify;
-+    license = licenses.lgpl3;
++    description = "Helper to test WSGI applications";
++    homepage = http://webtest.readthedocs.org/en/latest/;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 937896f2e90b..b57656a5a4a5 100644
+index b57656a5a4a5..5ea09977f1c3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4117,23 +4117,7 @@ in {
+@@ -4119,38 +4119,7 @@ in {
  
-   webob = callPackage ../development/python-modules/webob { };
+   websockify = callPackage ../development/python-modules/websockify { };
  
--  websockify = buildPythonPackage rec {
--    version = "0.7.0";
--    name = "websockify-${version}";
+-  webtest = buildPythonPackage rec {
+-    version = "2.0.20";
+-    name = "webtest-${version}";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/w/websockify/websockify-${version}.tar.gz";
--      sha256 = "1v6pmamjprv2x55fvbdaml26ppxdw8v6xz8p0sav3368ajwwgcqc";
+-      url = "mirror://pypi/W/WebTest/WebTest-${version}.tar.gz";
+-      sha256 = "0bv0qhdjakdsdgj4sk21gnpp8xp8bga4x03p6gjb83ihrsb7n4xv";
 -    };
 -
--    propagatedBuildInputs = with self; [ numpy ];
+-    preConfigure = ''
+-      substituteInPlace setup.py --replace "nose<1.3.0" "nose"
+-    '';
+-
+-    propagatedBuildInputs = with self; [
+-      nose
+-      webob
+-      six
+-      beautifulsoup4
+-      waitress
+-      mock
+-      pyquery
+-      wsgiproxy2
+-      PasteDeploy
+-      coverage
+-    ];
 -
 -    meta = {
--      description = "WebSockets support for any application/server";
--      homepage = https://github.com/kanaka/websockify;
+-      description = "Helper to test WSGI applications";
+-      homepage = http://webtest.readthedocs.org/en/latest/;
+-      platforms = platforms.all;
 -    };
 -  };
--
-+  websockify = callPackage ../development/python-modules/websockify { };
++  webtest = callPackage ../development/python-modules/webtest { };
  
-   webtest = buildPythonPackage rec {
-     version = "2.0.20";
+   werkzeug = callPackage ../development/python-modules/werkzeug { };
+ 
