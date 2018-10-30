@@ -1,85 +1,86 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pythonPackages.python-statsd: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:56 +0000
-Message-ID: <49434.patch.265b0c85ac54@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pythonPackages.stompclient: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:57 +0000
+Message-ID: <49434.patch.21226f859c5a@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/265b0c85ac5472698d6c26560623ee768cb9cbbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/21226f859c5a1191871e094aa824e28affa37e08
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python_statsd/default.nix  | 28 +++++++++++++++++++
+ .../python-modules/stompclient/default.nix    | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 20 +------------
- 2 files changed, 29 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/python_statsd/default.nix
+ 2 files changed, 30 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/stompclient/default.nix
 
-diff --git a/pkgs/development/python-modules/python_statsd/default.nix b/pkgs/development/python-modules/python_statsd/default.nix
+diff --git a/pkgs/development/python-modules/stompclient/default.nix b/pkgs/development/python-modules/stompclient/default.nix
 new file mode 100644
-index 000000000000..744894212c71
+index 000000000000..1efcd6a65005
 --- /dev/null
-+++ b/pkgs/development/python-modules/python_statsd/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/stompclient/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, isPy3k
 +, mock
 +, nose
-+, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-statsd";
-+  version = "1.6.0";
-+  disabled = isPy3k;  # next release will be py3k compatible
++  pname = "stompclient";
++  version = "0.3.2";
++  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "3d2fc153e0d894aa9983531ef47d20d75bd4ee9fd0e46a9d82f452dde58a0a71";
++    sha256 = "95a4e98dd0bba348714439ea11a25ee8a74acb8953f95a683924b5bf2a527e4e";
 +  };
 +
-+  buildInputs = [ mock nose coverage ];
++  buildInputs = [ mock nose ];
++
++  # XXX: Ran 0 tests in 0.217s
 +
 +  meta = with stdenv.lib; {
-+    description = "A client for Etsy's node-js statsd server";
-+    homepage = https://github.com/WoLpH/python-statsd;
-+    license = licenses.bsd3;
++    description = "Lightweight and extensible STOMP messaging client";
++    homepage = https://bitbucket.org/hozn/stompclient;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a38f60d28263..62da7064f448 100644
+index 62da7064f448..20b0d1ddaf02 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3912,25 +3912,7 @@ in {
+@@ -3914,25 +3914,7 @@ in {
  
-   statsmodels = callPackage ../development/python-modules/statsmodels { };
+   python_statsd = callPackage ../development/python-modules/python_statsd { };
  
--  python_statsd = buildPythonPackage rec {
--    name = "python-statsd-${version}";
--    version = "1.6.0";
--    disabled = isPy3k;  # next release will be py3k compatible
+-  stompclient = buildPythonPackage (rec {
+-    name = "stompclient-0.3.2";
+-    disabled = isPy3k;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-statsd/${name}.tar.gz";
--      sha256 = "3d2fc153e0d894aa9983531ef47d20d75bd4ee9fd0e46a9d82f452dde58a0a71";
+-      url = "mirror://pypi/s/stompclient/${name}.tar.gz";
+-      sha256 = "95a4e98dd0bba348714439ea11a25ee8a74acb8953f95a683924b5bf2a527e4e";
 -    };
 -
--    buildInputs = with self; [ mock nose coverage ];
+-    buildInputs = with self; [ mock nose ];
+-
+-    # XXX: Ran 0 tests in 0.217s
 -
 -    meta = {
--      description = "A client for Etsy's node-js statsd server";
--      homepage = https://github.com/WoLpH/python-statsd;
--      license = licenses.bsd3;
+-      description = "Lightweight and extensible STOMP messaging client";
+-      homepage = https://bitbucket.org/hozn/stompclient;
+-      license = licenses.asl20;
 -    };
--  };
--
-+  python_statsd = callPackage ../development/python-modules/python_statsd { };
+-  });
++  stompclient = callPackage ../development/python-modules/stompclient { };
  
-   stompclient = buildPythonPackage (rec {
-     name = "stompclient-0.3.2";
+   subdownloader = buildPythonPackage rec {
+     version = "2.0.18";
