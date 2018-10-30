@@ -1,119 +1,139 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Fix dfhack's Dwarf Fortress MD5 in the correct environment
-Date: Tue, 30 Oct 2018 16:48:28 +0000
-Message-ID: <49472.patch.5f563479b26f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Let the user override dfVersion in dwarf-fortress-full
+Date: Tue, 30 Oct 2018 16:48:29 +0000
+Message-ID: <49472.patch.aa12b850568a@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/5f563479b26f1c3ebfcacea69485a9d6ed782e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/aa12b850568a03742fe33de71eb3a4ac2c31060f
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f14d3b4795c173f5ff353031b8d32afab7090ab9)
+(cherry picked from commit 7a5521537a1715ac7f7f5e420cef865304383b82)
 ---
- .../dwarf-therapist/wrapper.nix               | 18 ++++---
- pkgs/games/dwarf-fortress/wrapper/default.nix | 54 +++++++++++--------
- 2 files changed, 45 insertions(+), 27 deletions(-)
+ pkgs/games/dwarf-fortress/default.nix   | 47 +++++++++++++++++++------
+ pkgs/games/dwarf-fortress/lazy-pack.nix | 17 ++++++---
+ 2 files changed, 50 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-index f86ef4bea7ab..6e3a13692a72 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-@@ -30,11 +30,17 @@ in symlinkJoin {
-     # Fix up memory layouts
-     rm -rf $out/share/dwarftherapist/memory_layouts/linux
-     mkdir -p $out/share/dwarftherapist/memory_layouts/linux
--    origmd5=$(cat "${dwarf-fortress}/hash.md5.orig" | cut -c1-8)
--    patchedmd5=$(cat "${dwarf-fortress}/hash.md5" | cut -c1-8)
--    substitute \
--      ${dwarf-therapist}/share/dwarftherapist/memory_layouts/${inifile} \
--      $out/share/dwarftherapist/memory_layouts/${inifile} \
--      --replace "$origmd5" "$patchedmd5"
-+    orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig" | cut -c1-8)
-+    patched_md5=$(cat "${dwarf-fortress}/hash.md5" | cut -c1-8)
-+    input_file="${dwarf-therapist}/share/dwarftherapist/memory_layouts/${inifile}"
-+    output_file="$out/share/dwarftherapist/memory_layouts/${inifile}"
+diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
+index 87bcc44b8156..1ee33fb27f36 100644
+--- a/pkgs/games/dwarf-fortress/default.nix
++++ b/pkgs/games/dwarf-fortress/default.nix
+@@ -6,26 +6,48 @@
+ #
+ # If this is your first time here, you should probably install the dwarf-fortress-full package,
+ # for instance with:
+-# `environment.systemPackages = [ pkgs.dwarf-fortress-packages.dwarf-fortress-full ];`
++#
++# environment.systemPackages = [ pkgs.dwarf-fortress-packages.dwarf-fortress-full ];
+ #
+ # You can adjust its settings by using override, or compile your own package by
+-# using the other packages here. Take a look at lazy-pack.nix to get an idea of
+-# how.
++# using the other packages here.
++#
++# For example, you can enable the FPS indicator, disable the intro, pick a
++# theme other than phoebus (the default for dwarf-fortress-full), _and_ use
++# an older version with something like:
++#
++# environment.systemPackages = [
++#   (pkgs.dwarf-fortress-packages.dwarf-fortress-full.override {
++#      dfVersion = "0.44.11";
++#      theme = "cla";
++#      enableIntro = false;
++#      enableFPS = true;
++#   })
++# ]
++#
++# Take a look at lazy-pack.nix to see all the other options.
+ #
+ # You will find the configuration files in ~/.local/share/df_linux/data/init. If
+ # you un-symlink them and edit, then the scripts will avoid overwriting your
+ # changes on later launches, but consider extending the wrapper with your
+ # desired options instead.
+-#
+-# Although both dfhack and dwarf therapist are included in the lazy pack, you
+-# can only use one at a time. DFHack does have therapist-like features, so this
+-# may or may not be a problem.
 +
-+    echo "[Dwarf Therapist Wrapper] Fixing Dwarf Fortress MD5 prefix:"
-+    echo "  Input:   $input_file"
-+    echo "  Search:  $orig_md5"
-+    echo "  Output:  $output_file"
-+    echo "  Replace: $patched_md5"
-+
-+    substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
-   '';
- }
-diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-index 105143916d10..33523270b19d 100644
---- a/pkgs/games/dwarf-fortress/wrapper/default.nix
-+++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
-@@ -37,6 +37,39 @@ let
++with lib;
  
-     paths = themePkg ++ pkgs;
-     pathsToLink = [ "/" "/hack" "/hack/scripts" ];
-+
-+    postBuild = ''
-+      # De-symlink init.txt
-+      cp $out/data/init/init.txt init.txt
-+      rm -f $out/data/init/init.txt
-+      mv init.txt $out/data/init/init.txt
-+    '' + lib.optionalString enableDFHack ''
-+      # De-symlink symbols.xml
-+      rm $out/hack/symbols.xml
-+
-+      # Patch the MD5
-+      orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig")
-+      patched_md5=$(cat "${dwarf-fortress}/hash.md5")
-+      input_file="${dfhack_}/hack/symbols.xml"
-+      output_file="$out/hack/symbols.xml"
-+
-+      echo "[DFHack Wrapper] Fixing Dwarf Fortress MD5:"
-+      echo "  Input:   $input_file"
-+      echo "  Search:  $orig_md5"
-+      echo "  Output:  $output_file"
-+      echo "  Replace: $patched_md5"
-+
-+      substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
-+    '' + lib.optionalString enableTWBT ''
-+      substituteInPlace $out/data/init/init.txt \
-+        --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
-+    '' + ''
-+      substituteInPlace $out/data/init/init.txt \
-+        --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
-+        --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
-+        --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]'
-+    '';
-+
-     ignoreCollisions = true;
-   };
- in
-@@ -78,26 +111,5 @@ stdenv.mkDerivation rec {
-     chmod 755 $out/bin/soundsense
-   '';
+ let
+   callPackage = pkgs.newScope self;
  
--  postBuild = ''
--    # De-symlink init.txt
--    cp $out/data/init/init.txt init.txt
--    rm $out/data/init/init.txt
--    mv init.txt $out/data/init/init.txt
--  '' + lib.optionalString enableDFHack ''
--    rm $out/hack/symbols.xml
--    echo "[$out/hack/symbols.xml] $(cat ${dwarf-fortress}/hash.md5.orig) => $(cat ${dwarf-fortress}/hash.md5)"
--    substitute ${dfhack_}/hack/symbols.xml $out/hack/symbols.xml \
--      --replace $(cat ${dwarf-fortress}/hash.md5.orig) \
--                $(cat ${dwarf-fortress}/hash.md5)
--  '' + lib.optionalString enableTWBT ''
--    substituteInPlace $out/data/init/init.txt \
--      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
--  '' + ''
--    substituteInPlace $out/data/init/init.txt \
--      --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
--      --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
--      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]'
--  '';
--
-   preferLocalBuild = true;
- }
++  # The latest Dwarf Fortress version. Maintainers: when a new version comes
++  # out, ensure that (unfuck|dfhack|twbt) are all up to date before changing
++  # this.
++  latestVersion = "0.44.12";
++
++  # Converts a version to a package name.
++  versionToName = version: "dwarf-fortress_${lib.replaceStrings ["."] ["_"] version}";
++
++  # A map of names to each Dwarf Fortress package we know about.
+   df-games = lib.listToAttrs (map (dfVersion: {
+-    name = "dwarf-fortress_${lib.replaceStrings ["."] ["_"] dfVersion}"; 
++    name = versionToName dfVersion;
+     value =
+       let
+         # I can't believe this syntax works. Spikes of Nix code indeed...
+@@ -59,9 +81,14 @@ let
+ 
+   self = rec {
+     df-hashes = builtins.fromJSON (builtins.readFile ./game.json);
+-    dwarf-fortress = df-games.dwarf-fortress_0_44_12;
++    
++    dwarf-fortress = getAttr (versionToName latestVersion) df-games;
+ 
+-    dwarf-fortress-full = callPackage ./lazy-pack.nix { };
++    dwarf-fortress-full = callPackage ./lazy-pack.nix {
++      inherit versionToName;
++      inherit latestVersion;
++      inherit df-games;
++    };
+ 
+     soundSense = callPackage ./soundsense.nix { };
+ 
+diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
+index ca7ae4024289..a05ea49ce814 100644
+--- a/pkgs/games/dwarf-fortress/lazy-pack.nix
++++ b/pkgs/games/dwarf-fortress/lazy-pack.nix
+@@ -1,8 +1,9 @@
+-{ stdenvNoCC, lib, buildEnv
+-, dwarf-fortress, themes
++{ stdenvNoCC, lib, buildEnv, callPackage
++, df-games, themes, latestVersion, versionToName
++, dfVersion ? latestVersion
+   # This package should, at any given time, provide an opinionated "optimal"
+   # DF experience. It's the equivalent of the Lazy Newbie Pack, that is, and
+-  # should contain every utility available.
++  # should contain every utility available unless you disable them.
+ , enableDFHack ? stdenvNoCC.isLinux
+ , enableTWBT ? enableDFHack
+ , enableSoundSense ? true
+@@ -16,6 +17,14 @@
+ , enableFPS ? false
+ }:
+ 
++with lib;
++
++let
++  dfGame = versionToName dfVersion;
++  dwarf-fortress = if hasAttr dfGame df-games
++                   then getAttr dfGame df-games
++                   else throw "Unknown Dwarf Fortress version: ${dfVersion}";
++in
+ buildEnv {
+   name = "dwarf-fortress-full";
+   paths = [
+@@ -28,7 +37,7 @@ buildEnv {
+ 
+   meta = with stdenvNoCC.lib; {
+     description = "An opinionated wrapper for Dwarf Fortress";
+-    maintainers = with maintainers; [ Baughn ];
++    maintainers = with maintainers; [ Baughn numinit ];
+     license = licenses.mit;
+     platforms = platforms.all;
+     homepage = https://github.com/NixOS/nixpkgs/;
