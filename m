@@ -1,33 +1,40 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] [cpan2nix] perlPackages.FinanceQuote: cleanup
-Date: Tue, 30 Oct 2018 07:55:21 +0000
-Message-ID: <49439.patch.3d2324edafc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] [cpan2nix] perlPackages.MooseXRunnable: cleanup
+Date: Tue, 30 Oct 2018 07:55:22 +0000
+Message-ID: <49439.patch.e0f34d548c5c@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/3d2324edafc8b062a177b4c8dda04692b3c01a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/e0f34d548c5c6f31029b234186f1e404150138df
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index db66e6d6d26b..5ad3bb21ed25 100644
+index 5ad3bb21ed25..72166dcf0153 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6150,9 +6150,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/E/EC/ECOCODE/${name}.tar.gz";
-       sha256 = "0gzbq85738f299jaw4nj3ljnka380j2y6yspmyl71rgfypqjvbr7";
+@@ -10223,14 +10223,14 @@ let self = _self // overrides; _self = with self; {
      };
--    propagatedBuildInputs = [
--      CGI CryptSSLeay HTMLTableExtract HTMLTree HTTPMessage LWP LWPProtocolHttps MozillaCA
--      DateCalc DateTime JSON ];
-+    propagatedBuildInputs = [ CGI DateTime HTMLTableExtract JSON LWPProtocolHttps ];
-     meta = with stdenv.lib; {
-       homepage = http://finance-quote.sourceforge.net/;
-       description = "Get stock and mutual fund quotes from various exchanges";
+   };
+ 
+-  MooseXRunnable = buildPerlPackage rec {
++  MooseXRunnable = buildPerlModule rec {
+     name = "MooseX-Runnable-0.10";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+       sha256 = "40d8fd1b5524ae965965a1f144d7a0a0c850594c524402b2319b24d5c4af1199";
+     };
+-    buildInputs = [ ModuleBuildTiny MooseXGetopt TestFatal TestSimple TestTableDriven ];
+-    propagatedBuildInputs = [ ClassLoad ListSomeUtils Moose MooseXTypes MooseXTypesPathTiny ParamsUtil PathTiny namespaceautoclean ];
++    buildInputs = [ ModuleBuildTiny TestFatal TestSimple13 TestTableDriven ];
++    propagatedBuildInputs = [ ListSomeUtils MooseXTypesPathTiny ];
+     meta = {
+       homepage = https://github.com/moose/MooseX-Runnable;
+       description = "Tag a class as a runnable application";
