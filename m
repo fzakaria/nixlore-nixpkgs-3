@@ -1,107 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bamf: 0.5.3 -> 2018-02-07, fix build
-Date: Tue, 30 Oct 2018 15:25:18 +0000
-Message-ID: <49468.patch.3358e256b129@nixpkgs.nixlore.dev>
-In-Reply-To: <49468@nixpkgs.nixlore.dev>
-References: <49468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmime3: 3.2.0 -> 3.2.1, enable tests, now uses libidn2
+Date: Tue, 30 Oct 2018 15:27:50 +0000
+Message-ID: <49390.c434347163@nixpkgs.nixlore.dev>
+In-Reply-To: <49390@nixpkgs.nixlore.dev>
+References: <49390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49468/commits/3358e256b1291ccc07a28d2f1dd0609ffce0cca0
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49390#issuecomment-434347163
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically this is 0.5.4 but it's unreleased
----
- pkgs/development/libraries/bamf/default.nix | 46 +++++++++++++--------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49390&attempt_id=f7d5e1d5-d2a4-4351-b6c3-2565cbd22953)
 
-diff --git a/pkgs/development/libraries/bamf/default.nix b/pkgs/development/libraries/bamf/default.nix
-index 0a2badea7cbf..3fcdbca34f5f 100644
---- a/pkgs/development/libraries/bamf/default.nix
-+++ b/pkgs/development/libraries/bamf/default.nix
-@@ -1,54 +1,66 @@
--{ stdenv, fetchurl, libgtop, libwnck3, glib, vala, pkgconfig
--, libstartup_notification, gobjectIntrospection, gtk-doc
-+{ stdenv, autoconf, automake, libtool, gnome3, which, fetchgit, libgtop, libwnck3, glib, vala, pkgconfig
-+, libstartup_notification, gobjectIntrospection, gtk-doc, docbook_xsl
- , xorgserver, dbus, python2 }:
- 
- stdenv.mkDerivation rec {
--  pname = "bamf";
--  version = "0.5.3";
--  name = "${pname}-${version}";
-+  name = "bamf-2018-02-07";
- 
-   outputs = [ "out" "dev" "devdoc" ];
- 
--  src = fetchurl {
--    url = "https://launchpad.net/${pname}/0.5/${version}/+download/${name}.tar.gz";
--    sha256 = "051vib8ndp09ph5bfwkgmzda94varzjafwxf6lqx7z1s8rd7n39l";
-+  src = fetchgit {
-+    url = https://git.launchpad.net/~unity-team/bamf;
-+    rev = "0.5.3+18.04.20180207.2-0ubuntu1";
-+    sha256 = "0hvbgzi0mzzzvcamd9mi1ykbk2l6zxffspyk5fpik8bij56nhzym";
-   };
- 
-   nativeBuildInputs = [
--    pkgconfig
--    gtk-doc
-+    autoconf
-+    automake
-+    docbook_xsl
-+    gnome3.gnome-common
-     gobjectIntrospection
-+    gtk-doc
-+    libtool
-+    pkgconfig
-     vala
-+    which
-     # Tests
--    xorgserver
-+    python2
-+    python2.pkgs.libxslt
-+    python2.pkgs.libxml2
-     dbus
--    (python2.withPackages (pkgs: with pkgs; [ libxslt libxml2 ]))
-+    xorgserver
-   ];
- 
-   buildInputs = [
-+    glib
-     libgtop
--    libwnck3
-     libstartup_notification
--    glib
-+    libwnck3
-   ];
- 
-   # Fix hard-coded path
-   # https://bugs.launchpad.net/bamf/+bug/1780557
-   postPatch = ''
--    substituteInPlace data/Makefile.in \
-+    substituteInPlace data/Makefile.am \
-       --replace '/usr/lib/systemd/user' '@prefix@/lib/systemd/user'
-   '';
- 
-   configureFlags = [
-     "--enable-headless-tests"
-+    "--enable-gtk-doc"
-   ];
- 
-   # fix paths
-   makeFlags = [
--    "INTROSPECTION_GIRDIR=$(dev)/share/gir-1.0/"
--    "INTROSPECTION_TYPELIBDIR=$(out)/lib/girepository-1.0"
-+    "INTROSPECTION_GIRDIR=${placeholder ''dev''}/share/gir-1.0/"
-+    "INTROSPECTION_TYPELIBDIR=${placeholder ''out''}/lib/girepository-1.0"
-   ];
- 
-+  preConfigure = ''
-+    ./autogen.sh
-+  '';
-+
-   # TODO: Requires /etc/machine-id
-   doCheck = false;
- 
+Attempted: notmuch, astroid
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14
+shrinking /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14/bin/..astroid-wrapped-wrapped
+shrinking /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14/lib/astroid/web-extensions/libtvextension.so
+gzipping man pages under /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14/lib  /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14/bin
+patching script interpreter paths in /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14
+checking for references to /build in /nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14...
+/nix/store/5ns6hkkkm5gkqb470g701562sj8r7w5j-notmuch-0.28
+/nix/store/bl64ddh8g99mbmw6cs07b0bs7hwxr8ak-astroid-0.14
+```
