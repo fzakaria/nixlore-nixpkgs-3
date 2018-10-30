@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Siva2308" <Siva2308@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regextester: 0.1.7 -> 1.0.1
-Date: Tue, 30 Oct 2018 05:21:32 +0000
-Message-ID: <49431.rc229178920@nixpkgs.nixlore.dev>
-In-Reply-To: <49431.patch.7cbf1e764816@nixpkgs.nixlore.dev>
-References: <49431@nixpkgs.nixlore.dev> <49431.patch.7cbf1e764816@nixpkgs.nixlore.dev>
+Subject: Is there any option to fix CVE-2017-12629 without upgrading the elastic search in my project
+Date: Tue, 30 Oct 2018 06:52:39 +0000
+Message-ID: <49435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49431#discussion_r229178920
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49435
+X-GitHub-Login: Siva2308
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/regextester/default.nix b/pkgs/applications/misc/regextester/default.nix
-> @@ -6,44 +6,47 @@
-> [...]
-> +    vala
-> +    wrapGAppsHook
->    ];
->    buildInputs = [
->      gtk3
->      granite
-> +    gnome3.defaultIconTheme
-> +    gnome3.glib
+## Issue description
+I have elastic search 5.6.9 in my application which uses lucene 6.6.1 which has CVE-2017-12629 I could not upgrade elastic search to 6.x due to various reasons.
 
-Just use top-level glib.
+How can I solve the problem without upgrading the elastic search
+
+We tried to use the lucene 6.6.2 jars instead of 6.6.1 in our elasticsearch dependencies.
+But the elastic search server startup has failed with the version check and there are other dependencies on the lucene version in es code.
+
+I need a way to solve this problem without upgrading the elastic search version
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49435
