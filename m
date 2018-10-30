@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [18.09] Backport signal-desktop
-Date: Tue, 30 Oct 2018 19:46:40 +0000
-Message-ID: <49482.merged.1540928800@nixpkgs.nixlore.dev>
-In-Reply-To: <49482@nixpkgs.nixlore.dev>
-References: <49482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount: fix build
+Date: Tue, 30 Oct 2018 19:46:45 +0000
+Message-ID: <49484.c434443278@nixpkgs.nixlore.dev>
+In-Reply-To: <49484@nixpkgs.nixlore.dev>
+References: <49484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49482
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49484#issuecomment-434443278
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 75836e72fd0a33e845de6d233ae8eb0551562171.
+It's unlikely it needs to be added to `propagatedBuildInputs`. Typically it's only a test dependency, and thus `checkInputs` is where it would be.
