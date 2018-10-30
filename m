@@ -1,31 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] [cpan2nix] perlPackages.ArrayFIFO: cleanup
-Date: Tue, 30 Oct 2018 07:54:58 +0000
-Message-ID: <49439.patch.67770649417b@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] [cpan2nix] perlPackages.DateTimeFormatISO8601: cleanup
+Date: Tue, 30 Oct 2018 07:54:59 +0000
+Message-ID: <49439.patch.206800d90a00@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/67770649417b9c1732dbbbe96b08e188812ed468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/206800d90a00dff8931134bf83ab7e09ef2b57f8
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index aa756c9a0945..30d7a10d2e13 100644
+index 30d7a10d2e13..2ee2437d4653 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -441,7 +441,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/D/DB/DBURKE/${name}.tar.gz";
-       sha256 = "8082b7ca456d02c7c862ba409cbd62a9cafdb8c5832f5d7fb1d37ba8698ee5b1";
+@@ -3641,13 +3641,13 @@ let self = _self // overrides; _self = with self; {
      };
--    buildInputs = [ TestSpec ];
-+    buildInputs = [ TestDeep TestSpec TestTrap ];
-     propagatedBuildInputs = [ Moose namespaceautoclean ];
+   };
+ 
+-  DateTimeFormatISO8601 = buildPerlPackage {
++  DateTimeFormatISO8601 = buildPerlModule {
+     name = "DateTime-Format-ISO8601-0.08";
+     src = fetchurl {
+       url = mirror://cpan/authors/id/J/JH/JHOBLITT/DateTime-Format-ISO8601-0.08.tar.gz;
+       sha256 = "1syccqd5jlwms8v78ksnf68xijzl97jky5vbwhnyhxi5gvgfx8xk";
+     };
+-    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder ModuleBuild ];
++    propagatedBuildInputs = [ DateTimeFormatBuilder ];
      meta = {
-       homepage = https://github.com/dwburke/perl-Array-FIFO;
+       description = "Parses ISO8601 formats";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
