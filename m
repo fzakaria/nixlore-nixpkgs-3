@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pijul: 0.8 -> 0.10
-Date: Mon, 29 Oct 2018 10:15:41 +0000
-Message-ID: <39317.closed.1540808141@nixpkgs.nixlore.dev>
-In-Reply-To: <39317@nixpkgs.nixlore.dev>
-References: <39317@nixpkgs.nixlore.dev>
+Subject: Re: Remove legacy cross compilation stuff
+Date: Tue, 30 Oct 2018 18:54:16 +0000
+Message-ID: <39087.closed.1540925656@nixpkgs.nixlore.dev>
+In-Reply-To: <39087@nixpkgs.nixlore.dev>
+References: <39087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/39317
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39087
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
