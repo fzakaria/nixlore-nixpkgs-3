@@ -1,32 +1,15 @@
 From: "Malith97" <Malith97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Release 18.03
-Date: Tue, 30 Oct 2018 07:24:00 +0000
-Message-ID: <49437@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #45094 from andir/18.03/libmspack
+Date: Tue, 30 Oct 2018 07:24:01 +0000
+Message-ID: <49437.patch.6589daeca21f@nixpkgs.nixlore.dev>
+In-Reply-To: <49437@nixpkgs.nixlore.dev>
+References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/6589daeca21f526f6f82fc3e0174a754f24bc3c8
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49437
-base-commit: 2f9fc897eb305abee1206061a20f65c12243b0b4
+[nixlore: commit 6589daeca21f526f6f82fc3e0174a754f24bc3c8 is a merge and has no patch of its own.]
