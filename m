@@ -1,41 +1,58 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] resilio-sync: 2.5.12 -> 2.6.0
-Date: Tue, 30 Oct 2018 07:24:34 +0000
-Message-ID: <49437.patch.f45cefe91a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] krb5: add linux keyring support
+Date: Tue, 30 Oct 2018 07:24:35 +0000
+Message-ID: <49437.patch.e57844239dff@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/f45cefe91a87e0c407754e10ece27b61dc43a400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/e57844239dff738a283c6ffcc19d194db77ee266
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://help.resilio.com/hc/en-us/articles/206216855-Sync-2-x-change-log
-(cherry picked from commit 6eb4d6fbd2003e0707ed0fc1ac637a5559742236)
----
- pkgs/applications/networking/resilio-sync/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This requires some minor hoop-hopping because it's involved in the
+Linux bootstrap, but it's nothing too complicated.
 
-diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
-index 46de1d532dd4..0db18e77bfa6 100644
---- a/pkgs/applications/networking/resilio-sync/default.nix
-+++ b/pkgs/applications/networking/resilio-sync/default.nix
-@@ -9,13 +9,13 @@ let
+Fixes #43289
+
+(cherry picked from commit a5b5536e2a720aeb559f10ff8f50b1ca7f36725a)
+---
+ pkgs/development/libraries/kerberos/krb5.nix | 3 ++-
+ pkgs/top-level/all-packages.nix              | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index 98073b7bbdc4..0b7801b0376e 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, perl, yacc, bootstrap_cmds
+-, openssl, openldap, libedit
++, openssl, openldap, libedit, keyutils
  
- in stdenv.mkDerivation rec {
-   name = "resilio-sync-${version}";
--  version = "2.5.12";
-+  version = "2.6.0";
+ # Extra Arguments
+ , type ? ""
+@@ -34,6 +34,7 @@ stdenv.mkDerivation rec {
+     # Provides the mig command used by the build scripts
+     ++ optional stdenv.isDarwin bootstrap_cmds;
+   buildInputs = [ openssl ]
++    ++ optionals (stdenv.hostPlatform.isLinux) [ keyutils ]
+     ++ optionals (!libOnly) [ openldap libedit ];
  
-   src = fetchurl {
-     url = "https://download-cdn.resilio.com/${version}/linux-${arch}/resilio-sync_${arch}.tar.gz";
-     sha256 = {
--      "x86_64-linux" = "176gf5704wh22kqig8n0gg83048w71grw7h37k2qvxjaf4vypnc7";
--      "i686-linux"   = "15m2s2cqrkpb7ladbwimbs9agqb4ww9jr4gf0ifjwzm2grv5ffnh";
-+      "x86_64-linux" = "0041axi9carspkfaxvyirfvsa29zz55al01x90nh93nzxvpvywsz";
-+      "i686-linux"   = "1ar36lp4f6a1z9i82g3gpak4q4ny09faqxdd59q1pvfzq25ypdhs";
-     }.${stdenv.system};
-   };
+   preConfigure = "cd ./src";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a97e14270ca9..b9e34f7f6a1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13604,7 +13604,8 @@ with pkgs;
+       '';
+     };
+ 
+-  keyutils = callPackage ../os-specific/linux/keyutils { };
++  # Using fetchurlBoot because this is used by kerberos (on Linux), which curl depends on
++  keyutils = callPackage ../os-specific/linux/keyutils { fetchurl = fetchurlBoot; };
+ 
+   libselinux = callPackage ../os-specific/linux/libselinux { };
  
