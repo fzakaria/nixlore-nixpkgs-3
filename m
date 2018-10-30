@@ -1,17 +1,34 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 50 (release-18.09)
-Date: Tue, 30 Oct 2018 22:22:22 +0000
-Message-ID: <49464.c434491634@nixpkgs.nixlore.dev>
-In-Reply-To: <49464@nixpkgs.nixlore.dev>
-References: <49464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] display-manager: allow executable background
+Date: Tue, 30 Oct 2018 22:23:54 +0000
+Message-ID: <49492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49464#issuecomment-434491634
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49492
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone is feeling lucky here is how I currently pull it into my system configurations: https://gist.github.com/andir/0d7d88692275447351c7c6a0c33a6f51#file-systemd_test-nix
+###### Motivation for this change
+I use Nitrogen to set my wallpaper.
 
-Testers and feedback welcome :-)
+###### Things done
+If ~/.background-image is executable, run it to set background image. In my case, a bash script that runs `nitrogen --restore`.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49492
+base-commit: 5e5e57c5728722450091160b2b0dbf53a311b230
