@@ -1,78 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] pythonPackages.zope_event: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:53 +0000
-Message-ID: <49434.patch.dbf529eea16b@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] pythonPackages.zope_exceptions: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:54 +0000
+Message-ID: <49434.patch.4a51ac687687@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/dbf529eea16b5ab238a1a7442eebee6dbf4ee0bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/4a51ac6876874538ce451c4183dc9779388017fd
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope_event/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 23 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_event/default.nix
+ .../zope_exceptions/default.nix               | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 29 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zope_exceptions/default.nix
 
-diff --git a/pkgs/development/python-modules/zope_event/default.nix b/pkgs/development/python-modules/zope_event/default.nix
+diff --git a/pkgs/development/python-modules/zope_exceptions/default.nix b/pkgs/development/python-modules/zope_exceptions/default.nix
 new file mode 100644
-index 000000000000..490d2e48c14a
+index 000000000000..3afb936d48f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_event/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/zope_exceptions/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, zope_interface
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope.event";
-+  version = "4.0.3";
++  pname = "zope.exceptions";
++  version = "4.0.8";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1w858k9kmgzfj36h65kp27m9slrmykvi5cjq6c119xqnaz5gdzgm";
++    sha256 = "0zwxaaa66sqxg5k7zcrvs0fbg9ym1njnxnr28dfmchzhwjvwnfzl";
 +  };
 +
++  propagatedBuildInputs = [ zope_interface ];
++
++  # circular deps
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "An event publishing system";
-+    homepage = https://pypi.python.org/pypi/zope.event;
++    description = "Exception interfaces and implementations";
++    homepage = https://pypi.python.org/pypi/zope.exceptions;
 +    license = licenses.zpl20;
 +    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e6e54fca8a51..287a75a20430 100644
+index 287a75a20430..a278a0144d2c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4192,24 +4192,9 @@ in {
+@@ -4196,28 +4196,7 @@ in {
  
-   zope_contenttype = callPackage ../development/python-modules/zope_contenttype { };
+   zope_event = callPackage ../development/python-modules/zope_event { };
  
--  zope_event = buildPythonPackage rec {
--    name = "zope.event-${version}";
--    version = "4.0.3";
+-  zope_exceptions = buildPythonPackage rec {
+-     name = "zope.exceptions-${version}";
+-     version = "4.0.8";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zope.event/${name}.tar.gz";
--      sha256 = "1w858k9kmgzfj36h65kp27m9slrmykvi5cjq6c119xqnaz5gdzgm";
--    };
+-     src = pkgs.fetchurl {
+-       url = "mirror://pypi/z/zope.exceptions/${name}.tar.gz";
+-       sha256 = "0zwxaaa66sqxg5k7zcrvs0fbg9ym1njnxnr28dfmchzhwjvwnfzl";
+-     };
 -
--    meta = {
--      description = "An event publishing system";
--      homepage = https://pypi.python.org/pypi/zope.event;
--      license = licenses.zpl20;
--      maintainers = with maintainers; [ goibhniu ];
--    };
--  };
-   zope_dottedname = callPackage ../development/python-modules/zope_dottedname { };
+-     propagatedBuildInputs = with self; [ zope_interface ];
+-
+-     # circular deps
+-     doCheck = false;
+-
+-     meta = {
+-       description = "Exception interfaces and implementations";
+-       homepage = https://pypi.python.org/pypi/zope.exceptions;
+-       license = licenses.zpl20;
+-       maintainers = with maintainers; [ goibhniu ];
+-     };
+-   };
+-
++  zope_exceptions = callPackage ../development/python-modules/zope_exceptions { };
  
-+  zope_event = callPackage ../development/python-modules/zope_event { };
- 
-   zope_exceptions = buildPythonPackage rec {
-      name = "zope.exceptions-${version}";
+   zope_filerepresentation = buildPythonPackage rec {
+     name = "zope.filerepresentation-3.6.1";
