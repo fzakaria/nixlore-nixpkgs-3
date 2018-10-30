@@ -1,79 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pythonPAckages.zope_size: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:55:02 +0000
-Message-ID: <49434.patch.125ade65248b@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] pythonPackages.zope_testing: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:55:03 +0000
+Message-ID: <49434.patch.2c5ff5ea3f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/125ade65248b214e113772f6225a4d68064da303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/2c5ff5ea3f9b1d6e01da09c24fa388f8cd438e87
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope_size/default.nix      | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-----------
- 2 files changed, 27 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_size/default.nix
+ .../python-modules/zope_testing/default.nix   | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 2 files changed, 31 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zope_testing/default.nix
 
-diff --git a/pkgs/development/python-modules/zope_size/default.nix b/pkgs/development/python-modules/zope_size/default.nix
+diff --git a/pkgs/development/python-modules/zope_testing/default.nix b/pkgs/development/python-modules/zope_testing/default.nix
 new file mode 100644
-index 000000000000..8be9a04ae3fa
+index 000000000000..4e28113a8a1a
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_size/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/zope_testing/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, zope_i18nmessageid
++, isPyPy
 +, zope_interface
++, zope_exceptions
++, zope_location
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope.size";
-+  version = "3.5.0";
++  pname = "zope.testing";
++  version = "4.6.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "006xfkhvmypwd3ww9gbba4zly7n9w30bpp1h74d53la7l7fiqk2f";
++    sha256 = "1vvxhjmzl7vw2i1akfj1xbggwn36270ym7f2ic9xwbaswfw1ap56";
 +  };
 +
-+  propagatedBuildInputs = [ zope_i18nmessageid zope_interface ];
++  doCheck = !isPyPy;
++
++  propagatedBuildInputs = [ zope_interface zope_exceptions zope_location ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/zopefoundation/zope.size;
-+    description = "Interfaces and simple adapter that give the size of an object";
++    description = "Zope testing helpers";
++    homepage =  http://pypi.python.org/pypi/zope.testing;
 +    license = licenses.zpl20;
 +    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7d63feaef4c..f93072a80a9f 100644
+index f93072a80a9f..8909d575f6b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4212,21 +4212,7 @@ in {
+@@ -4214,27 +4214,7 @@ in {
  
-   zope_schema = callPackage ../development/python-modules/zope_schema { };
+   zope_size = callPackage ../development/python-modules/zope_size { };
  
--  zope_size = buildPythonPackage rec {
--    name = "zope.size-3.5.0";
+-  zope_testing = buildPythonPackage rec {
+-    name = "zope.testing-${version}";
+-    version = "4.6.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zope.size/${name}.tar.gz";
--      sha256 = "006xfkhvmypwd3ww9gbba4zly7n9w30bpp1h74d53la7l7fiqk2f";
+-      url = "mirror://pypi/z/zope.testing/${name}.tar.gz";
+-      sha256 = "1vvxhjmzl7vw2i1akfj1xbggwn36270ym7f2ic9xwbaswfw1ap56";
 -    };
 -
--    propagatedBuildInputs = with self; [ zope_i18nmessageid zope_interface ];
+-    doCheck = !isPyPy;
+-
+-    propagatedBuildInputs = with self; [ zope_interface zope_exceptions zope_location ];
 -
 -    meta = {
--        maintainers = with maintainers; [ goibhniu ];
+-      description = "Zope testing helpers";
+-      homepage =  http://pypi.python.org/pypi/zope.testing;
+-      license = licenses.zpl20;
+-      maintainers = with maintainers; [ goibhniu ];
 -    };
 -  };
 -
-+  zope_size = callPackage ../development/python-modules/zope_size { };
++  zope_testing = callPackage ../development/python-modules/zope_testing { };
  
-   zope_testing = buildPythonPackage rec {
-     name = "zope.testing-${version}";
+   zope_testrunner = callPackage ../development/python-modules/zope_testrunner { };
+ 
