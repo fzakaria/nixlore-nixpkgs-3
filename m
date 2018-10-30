@@ -1,41 +1,41 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPackages.django_2_1: 2.0.8 -> 2.0.9
-Date: Tue, 30 Oct 2018 16:48:23 +0000
-Message-ID: <49472.patch.145076a41f5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pythonPackages.django_2_1: 2.1.1 -> 2.1.2
+Date: Tue, 30 Oct 2018 16:48:24 +0000
+Message-ID: <49472.patch.c6494972c10b@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/145076a41f5c4d327a10b033ddf6fc05b6db0275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/c6494972c10b4f6e1d34414e7a726fce991461d2
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.djangoproject.com/en/2.0/releases/2.0.9/
+See https://docs.djangoproject.com/en/2.1/releases/2.1.2/
 
-(cherry picked from commit cd902644bfae044449de721bedae938119e68534)
+(cherry picked from commit 50ad0f2cc79a68b2db9d4403eacbd311eedfe38e)
 ---
- pkgs/development/python-modules/django/2_0.nix | 4 ++--
+ pkgs/development/python-modules/django/2_1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django/2_0.nix b/pkgs/development/python-modules/django/2_0.nix
-index 0bfe43a20e18..bf04f5e61197 100644
---- a/pkgs/development/python-modules/django/2_0.nix
-+++ b/pkgs/development/python-modules/django/2_0.nix
+diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
+index f63822f363ab..f79a7c49ca9b 100644
+--- a/pkgs/development/python-modules/django/2_1.nix
++++ b/pkgs/development/python-modules/django/2_1.nix
 @@ -6,13 +6,13 @@
  
  buildPythonPackage rec {
    pname = "Django";
--  version = "2.0.8";
-+  version = "2.0.9";
+-  version = "2.1";
++  version = "2.1.2";
  
    disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "12z3b9v0zl7w9bm5sl7dpkk5w35ypalizfmnaj9jac41k8vfmbk8";
-+    sha256 = "0sgx548zp5xf8dajiamdskbrphssiyajhgbw8iza6b68mda4bnfn";
+-    sha256 = "0dv184lgp7scq8cr4422rrvkd8npyiqww0zw50ygcim5smw6093z";
++    sha256 = "0ibbs76pzy8zd47yviljrp1s66fmbf5b62fixayaznj7pdzavg7g";
    };
  
    patches = stdenv.lib.optionals withGdal [
