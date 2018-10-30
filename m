@@ -1,41 +1,40 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] [cpan2nix] perlPackages.CatalystPluginStaticSimple: 0.33 -> 0.36
-Date: Tue, 30 Oct 2018 07:56:09 +0000
-Message-ID: <49439.patch.3be5c11fb0f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] [cpan2nix] perlPackages.CatalystActionREST: 1.20 -> 1.21
+Date: Tue, 30 Oct 2018 07:56:10 +0000
+Message-ID: <49439.patch.98f1de8a5077@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/3be5c11fb0f85e2921c2192b5890eb4b51b2f650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/98f1de8a5077e5fdb76461649a3357d0685075b8
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7e50354ed169..a26f74898323 100644
+index a26f74898323..aef9c53516b2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1624,14 +1624,13 @@ let self = _self // overrides; _self = with self; {
+@@ -1172,13 +1172,13 @@ let self = _self // overrides; _self = with self; {
    };
  
-   CatalystPluginStaticSimple = buildPerlPackage rec {
--    name = "Catalyst-Plugin-Static-Simple-0.33";
-+    name = "Catalyst-Plugin-Static-Simple-0.36";
+   CatalystActionREST = buildPerlPackage rec {
+-    name = "Catalyst-Action-REST-1.20";
++    name = "Catalyst-Action-REST-1.21";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JJ/JJNAPIORK/${name}.tar.gz";
--      sha256 = "1h8f12bhzh0ssq9gs8r9g3hqn8zn2k0q944vc1vm8j81bns16msy";
-+      url = mirror://cpan/authors/id/I/IL/ILMARI/Catalyst-Plugin-Static-Simple-0.36.tar.gz;
-+      sha256 = "0m4l627p2fvzr4i6sgdxhdvsx4wpa6qmaibsbxlg5x5yjs7k7drn";
+-      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Action-REST-1.20.tar.gz;
+-      sha256 = "c0470541ec0016b837db3186ed77915813c8b856b941db89b86db8602e31ead6";
++      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Action-REST-1.21.tar.gz;
++      sha256 = "ccf81bba5200d3a0ad6901f923af173a3d4416618aea08a6938baaffdef4cb20";
      };
-     patches = [ ../development/perl-modules/catalyst-plugin-static-simple-etag.patch ];
--    propagatedBuildInputs = [ CatalystRuntime MIMETypes Moose MooseXTypes
--      namespaceautoclean ];
-+    propagatedBuildInputs = [ CatalystRuntime MIMETypes ];
+     buildInputs = [ TestRequires ];
+-    propagatedBuildInputs = [ CatalystRuntime ClassInspector JSONMaybeXS MROCompat ModulePluggable Moose ParamsValidate URIFind namespaceautoclean ];
++    propagatedBuildInputs = [ CatalystRuntime URIFind ];
      meta = {
-       description = "Make serving static pages painless";
+       description = "Automated REST Method Dispatching";
        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
