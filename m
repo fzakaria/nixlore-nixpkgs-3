@@ -1,61 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] nixos/weechat: add setuid wrapper for `screen' to ensure true multiuser capabilities
-Date: Tue, 30 Oct 2018 16:48:57 +0000
-Message-ID: <49472.patch.bfb61a770929@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] clementine: add gst_plugins to buildInputs so setup hooks work
+Date: Tue, 30 Oct 2018 16:48:58 +0000
+Message-ID: <49472.patch.41905d631f06@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/bfb61a770929668ee22848ce578f8d0ca4738536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/41905d631f06592ef1e56dd5c2cd9ec8c157e39e
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously you either had to set the setuid bit yourself or workaround
-`isSystemUser = true` (for a loginable shell) to access the weechat
-screen.
+when the build was refactored in ef5e212d, this was lost.  a4ba8c65
+got most of it back, but missed the addition of gst_plugins to
+buildInputs.
 
-`programs.screen` shouldn't do this by default to avoid taking too much
-assumptions about the setup, however `services.weechat` explicitly
-requires tihs.
+fixes #39960
 
-See #45728
-
-(cherry picked from commit 018573b7579b4212d7001bf6f0e9b31e1bdadb14)
+(cherry picked from commit 6fcee4e1dde50336a7f1874dc63ec8e52b6254d9)
+Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
- nixos/modules/services/misc/weechat.nix | 4 +++-
- nixos/modules/services/misc/weechat.xml | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/clementine/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/weechat.nix b/nixos/modules/services/misc/weechat.nix
-index 1fcfb440485d..c6ff540ea12f 100644
---- a/nixos/modules/services/misc/weechat.nix
-+++ b/nixos/modules/services/misc/weechat.nix
-@@ -46,10 +46,12 @@ in
-         Group = "weechat";
-         RemainAfterExit = "yes";
-       };
--      script = "exec ${pkgs.screen}/bin/screen -Dm -S ${cfg.sessionName} ${cfg.binary}";
-+      script = "exec ${config.security.wrapperDir}/screen -Dm -S ${cfg.sessionName} ${cfg.binary}";
-       wantedBy = [ "multi-user.target" ];
-       wants = [ "network.target" ];
-     };
-+
-+    security.wrappers.screen.source = "${pkgs.screen}/bin/screen";
-   };
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+index 611828753e46..a28125d24d4f 100644
+--- a/pkgs/applications/audio/clementine/default.nix
++++ b/pkgs/applications/audio/clementine/default.nix
+@@ -69,7 +69,8 @@ let
+     name = "clementine-free-${version}";
+     inherit src patches nativeBuildInputs postPatch;
  
-   meta.doc = ./weechat.xml;
-diff --git a/nixos/modules/services/misc/weechat.xml b/nixos/modules/services/misc/weechat.xml
-index 9c9ee0448c92..b7f755bbc5c7 100644
---- a/nixos/modules/services/misc/weechat.xml
-+++ b/nixos/modules/services/misc/weechat.xml
-@@ -54,7 +54,7 @@
- </programlisting>
-    Now, the session can be re-attached like this:
- <programlisting>
--screen -r weechat-screen
-+screen -x weechat/weechat-screen
- </programlisting>
-   </para>
+-    buildInputs = buildInputs ++ [ makeWrapper ];
++    # gst_plugins needed for setup-hooks
++    buildInputs = buildInputs ++ [ makeWrapper gst_plugins ];
  
+     cmakeFlags = [ "-DUSE_SYSTEM_PROJECTM=ON" ];
+ 
+@@ -101,7 +102,7 @@ let
+       ./clementine-spotify-blob.patch
+     ];
+ 
+-    buildInputs = buildInputs ++ [ libspotify makeWrapper gst_plugins ];
++    buildInputs = buildInputs ++ [ libspotify makeWrapper ];
+     # Only build and install the Spotify blob
+     preBuild = ''
+       cd ext/clementine-spotifyblob
