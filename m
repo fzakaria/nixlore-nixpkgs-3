@@ -1,43 +1,40 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] esniper: fix mismatched 'src' attribute
-Date: Tue, 30 Oct 2018 07:25:24 +0000
-Message-ID: <49437.patch.a960b87ac212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_085/100]_gnome3.geary:_0.12.3_=E2=86=92_0.12.4?=
+Date: Tue, 30 Oct 2018 07:25:25 +0000
+Message-ID: <49437.patch.000c7800a103@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/a960b87ac212635efd8e2171aa4e24649f8a488a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/000c7800a1030a61677b64e9edb1670d3d940194
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4a64a7aef55d8a21b0d1f0769559d7860e82f789)
+(cherry picked from commit 810111616b841de6a8fbb4bea82e183818fe9830)
 ---
- pkgs/applications/networking/esniper/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/desktops/gnome-3/misc/geary/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/esniper/default.nix b/pkgs/applications/networking/esniper/default.nix
-index a7d10adc0a75..ca4d8f2f49fe 100644
---- a/pkgs/applications/networking/esniper/default.nix
-+++ b/pkgs/applications/networking/esniper/default.nix
-@@ -1,14 +1,12 @@
--{ stdenv, fetchFromGitHub, openssl, curl, coreutils, gawk, bash, which }:
-+{ stdenv, fetchurl, openssl, curl, coreutils, gawk, bash, which }:
+diff --git a/pkgs/desktops/gnome-3/misc/geary/default.nix b/pkgs/desktops/gnome-3/misc/geary/default.nix
+index 93106e409767..aab14ff18c41 100644
+--- a/pkgs/desktops/gnome-3/misc/geary/default.nix
++++ b/pkgs/desktops/gnome-3/misc/geary/default.nix
+@@ -6,14 +6,14 @@
  
+ let
+   pname = "geary";
+-  version = "0.12.3";
++  version = "0.12.4";
+ in
  stdenv.mkDerivation rec {
-   name = "esniper-2.35.0";
+   name = "${pname}-${version}";
  
--  src = fetchFromGitHub {
--    owner = "yhfudev";
--    repo = "esniper";
--    rev = "c95140d376db3c991300a7462e6c172b0ccf3eb5";
--    sha256 = "1dfb5hmcrvm3yg9ask362c6s5ylxs21szw23dm737a94br37j890";
--  };
-+   src = fetchurl {
-+     url    = "mirror://sourceforge/esniper/${stdenv.lib.replaceStrings ["."] ["-"] name}.tgz";
-+     sha256 = "04iwjb42lw90c03125bjdpnm0fp78dmwf2j35r7mah0nwcrlagd9";
-+   };
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "18zzjzs075zja00xpnyvjrrdzm54icdhfw4ywhpr6rqfcpnzifw7";
++    sha256 = "01ykhkjfkprvh9kp4rzrl6xs2pqibiw44ckvqsn5cs3xy2rlq8mm";
+   };
  
-   buildInputs = [ openssl curl ];
- 
+   nativeBuildInputs = [ vala_0_38 intltool pkgconfig wrapGAppsHook cmake ninja desktop-file-utils gnome-doc-utils gobjectIntrospection ];
