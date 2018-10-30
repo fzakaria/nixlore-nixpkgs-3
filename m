@@ -1,41 +1,72 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackages.django_2_1: 2.1.1 -> 2.1.2
-Date: Tue, 30 Oct 2018 16:48:24 +0000
-Message-ID: <49472.patch.c6494972c10b@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] release-notes/18-09: add licenses marked as unfree
+Date: Tue, 30 Oct 2018 16:48:25 +0000
+Message-ID: <49472.patch.3b65a51174d7@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/c6494972c10b4f6e1d34414e7a726fce991461d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/3b65a51174d7ddf0e2ead8320c26b58984496c2f
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.djangoproject.com/en/2.1/releases/2.1.2/
-
-(cherry picked from commit 50ad0f2cc79a68b2db9d4403eacbd311eedfe38e)
+(cherry picked from commit 2a2c99673bca1d30d53c530787a10a7d1c5b1de6)
 ---
- pkgs/development/python-modules/django/2_1.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-1809.xml | 42 ++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/pkgs/development/python-modules/django/2_1.nix b/pkgs/development/python-modules/django/2_1.nix
-index f63822f363ab..f79a7c49ca9b 100644
---- a/pkgs/development/python-modules/django/2_1.nix
-+++ b/pkgs/development/python-modules/django/2_1.nix
-@@ -6,13 +6,13 @@
+diff --git a/nixos/doc/manual/release-notes/rl-1809.xml b/nixos/doc/manual/release-notes/rl-1809.xml
+index c5521735428b..0ddf40acbfcc 100644
+--- a/nixos/doc/manual/release-notes/rl-1809.xml
++++ b/nixos/doc/manual/release-notes/rl-1809.xml
+@@ -475,6 +475,48 @@ $ nix-instantiate -E '(import &lt;nixpkgsunstable&gt; {}).gitFull'
+   </para>
  
- buildPythonPackage rec {
-   pname = "Django";
--  version = "2.1";
-+  version = "2.1.2";
- 
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0dv184lgp7scq8cr4422rrvkd8npyiqww0zw50ygcim5smw6093z";
-+    sha256 = "0ibbs76pzy8zd47yviljrp1s66fmbf5b62fixayaznj7pdzavg7g";
-   };
- 
-   patches = stdenv.lib.optionals withGdal [
+   <itemizedlist>
++   <listitem>
++    <para>
++     Some licenses that were incorrectly not marked as unfree now are. This is
++     the case for:
++     <itemizedlist>
++      <listitem>
++       <para>
++        cc-by-nc-sa-20: Creative Commons Attribution Non Commercial Share Alike
++        2.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-25: Creative Commons Attribution Non Commercial Share Alike
++        2.5
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-30: Creative Commons Attribution Non Commercial Share Alike
++        3.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nc-sa-40: Creative Commons Attribution Non Commercial Share Alike
++        4.0
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        cc-by-nd-30: Creative Commons Attribution-No Derivative Works v3.00
++       </para>
++      </listitem>
++      <listitem>
++       <para>
++        msrla: Microsoft Research License Agreement
++       </para>
++      </listitem>
++     </itemizedlist>
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      The deprecated <varname>services.cassandra</varname> module has seen a
