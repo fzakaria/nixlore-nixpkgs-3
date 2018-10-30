@@ -1,104 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.zfec: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:47 +0000
-Message-ID: <49434.patch.e21e72109fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] pythonPackages.zope_broken: refactor move to python-mdoules
+Date: Tue, 30 Oct 2018 04:54:48 +0000
+Message-ID: <49434.patch.3bd097d4d9c9@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/e21e72109fb1f2d2344432a827e826936847ccf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/3bd097d4d9c92b33bb25ccbb5b66ca1b3c8d3a65
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zfec/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +--------------
- 2 files changed, 38 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/zfec/default.nix
+ .../python-modules/zope_broken/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-----------
+ 2 files changed, 27 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zope_broken/default.nix
 
-diff --git a/pkgs/development/python-modules/zfec/default.nix b/pkgs/development/python-modules/zfec/default.nix
+diff --git a/pkgs/development/python-modules/zope_broken/default.nix b/pkgs/development/python-modules/zope_broken/default.nix
 new file mode 100644
-index 000000000000..b2e5b939f429
+index 000000000000..df3a2053ebf8
 --- /dev/null
-+++ b/pkgs/development/python-modules/zfec/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/zope_broken/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, setuptoolsDarcs
-+, pyutil
-+, argparse
-+, isPyPy
++, zope_interface
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zfec";
-+  version = "1.4.24";
-+  disabled = isPyPy;
++  pname = "zope.broken";
++  version = "3.6.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1ks94zlpy7n8sb8380gf90gx85qy0p9073wi1wngg6mccxp9xsg3";
++    extension = "zip";
++    sha256 = "b9b8776002da4f7b6b12dfcce77eb642ae62b39586dbf60e1d9bdc992c9f2999";
 +  };
 +
-+  buildInputs = [ setuptoolsDarcs ];
-+  propagatedBuildInputs = [ pyutil argparse ];
++  buildInputs = [ zope_interface ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://allmydata.org/trac/zfec;
-+    description = "Zfec, a fast erasure codec which can be used with the command-line, C, Python, or Haskell";
-+    longDescription = ''
-+      Fast, portable, programmable erasure coding a.k.a. "forward
-+      error correction": the generation of redundant blocks of
-+      information such that if some blocks are lost then the
-+      original data can be recovered from the remaining blocks. The
-+      zfec package includes command-line tools, C API, Python API,
-+      and Haskell API.
-+    '';
-+    license = licenses.gpl2Plus;
++    homepage = http://pypi.python.org/pypi/zope.broken;
++    description = "Zope Broken Object Interfaces";
++    license = licenses.zpl20;
++    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ff979fa82583..b1026b67b558 100644
+index b1026b67b558..3234124cc598 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4168,35 +4168,7 @@ in {
+@@ -4184,21 +4184,7 @@ in {
  
-   zdaemon = callPackage ../development/python-modules/zdaemon { };
+   zetup = callPackage ../development/python-modules/zetup { };
  
--  zfec = buildPythonPackage (rec {
--    name = "zfec-1.4.24";
--    disabled = isPyPy;
+-  zope_broken = buildPythonPackage rec {
+-    name = "zope.broken-3.6.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zfec/${name}.tar.gz";
--      sha256 = "1ks94zlpy7n8sb8380gf90gx85qy0p9073wi1wngg6mccxp9xsg3";
+-      url = "mirror://pypi/z/zope.broken/${name}.zip";
+-      sha256 = "b9b8776002da4f7b6b12dfcce77eb642ae62b39586dbf60e1d9bdc992c9f2999";
 -    };
 -
--    buildInputs = with self; [ setuptoolsDarcs ];
--    propagatedBuildInputs = with self; [ pyutil argparse ];
+-    buildInputs = with self; [ zope_interface ];
 -
 -    meta = {
--      homepage = http://allmydata.org/trac/zfec;
--
--      description = "Zfec, a fast erasure codec which can be used with the command-line, C, Python, or Haskell";
--
--      longDescription = ''
--        Fast, portable, programmable erasure coding a.k.a. "forward
--        error correction": the generation of redundant blocks of
--        information such that if some blocks are lost then the
--        original data can be recovered from the remaining blocks. The
--        zfec package includes command-line tools, C API, Python API,
--        and Haskell API.
--      '';
--
--      license = licenses.gpl2Plus;
+-        maintainers = with maintainers; [ goibhniu ];
 -    };
--  });
-+  zfec = callPackage ../development/python-modules/zfec { };
+-  };
+-
++  zope_broken = callPackage ../development/python-modules/zope_broken { };
  
-   zipstream = callPackage ../development/python-modules/zipstream { };
- 
+   zope_component = buildPythonPackage rec {
+     name = "zope.component-4.2.1";
