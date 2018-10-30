@@ -1,40 +1,43 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] [cpan2nix] perlPackages.TestPodLinkCheck: cleanup
-Date: Tue, 30 Oct 2018 07:55:06 +0000
-Message-ID: <49439.patch.613bf8cc0a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] [cpan2nix] perlPackages.MooseAutobox: 0.15 -> 0.16
+Date: Tue, 30 Oct 2018 07:55:07 +0000
+Message-ID: <49439.patch.b3fcea487995@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/613bf8cc0a3195f5c1ff65bc3bd47180de477b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/b3fcea4879954ea27fbb998b485d19bfd15ef97f
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d94f5adaffaf..34e2ec75da0a 100644
+index 34e2ec75da0a..1435af01f200 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14781,14 +14781,14 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [ PodCoverage ];
+@@ -9795,14 +9795,14 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
--  TestPodLinkCheck = buildPerlPackage rec {
-+  TestPodLinkCheck = buildPerlModule rec {
-     name = "Test-Pod-LinkCheck-0.008";
+-  MooseAutobox = buildPerlPackage {
+-    name = "Moose-Autobox-0.15";
++  MooseAutobox = buildPerlModule {
++    name = "Moose-Autobox-0.16";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/A/AP/APOCAL/${name}.tar.gz";
-       sha256 = "2bfe771173c38b69eeb089504e3f76511b8e45e6a9e6dac3e616e400ea67bcf0";
+-      url = mirror://cpan/authors/id/R/RJ/RJBS/Moose-Autobox-0.15.tar.gz;
+-      sha256 = "0xcayrfm08dqas1mq8lnf8nxkvzdgcmv6xs5lqah17bxqxgznrl9";
++      url = mirror://cpan/authors/id/E/ET/ETHER/Moose-Autobox-0.16.tar.gz;
++      sha256 = "0mbhd0p7gf6qdhaylldl0ahq59zghs0vd5n1iqcbfkj8ryj1sh4j";
      };
--    buildInputs = [ ModuleBuildTiny ];
--    propagatedBuildInputs = [ CaptureTiny Moose TestPod podlinkcheck ];
-+    buildInputs = [ ModuleBuildTiny TestPod ];
-+    propagatedBuildInputs = [ CaptureTiny Moose podlinkcheck ];
+-    buildInputs = [ TestException ];
+-    propagatedBuildInputs = [ Moose SyntaxKeywordJunction autobox ];
++    buildInputs = [ ModuleBuildTiny TestException ];
++    propagatedBuildInputs = [ ListMoreUtils Moose SyntaxKeywordJunction autobox namespaceautoclean ];
      meta = {
-       homepage = http://search.cpan.org/dist/Test-Pod-LinkCheck/;
-       description = "Tests POD for invalid links";
+       description = "Autoboxed wrappers for Native Perl datatypes";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
