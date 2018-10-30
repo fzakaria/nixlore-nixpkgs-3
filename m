@@ -1,49 +1,46 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] libssh: 0.7.5 -> 0.7.6
-Date: Tue, 30 Oct 2018 16:48:47 +0000
-Message-ID: <49472.patch.4a748215d151@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] terraform-providers.libvirt: fix plugin output (#48577)
+Date: Tue, 30 Oct 2018 16:48:48 +0000
+Message-ID: <49472.patch.68c70cfe9e6e@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/4a748215d151112bdf30d88ef0c93074c8bb1565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/68c70cfe9e6ef55542b59356c99f93510b90a659
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2018-10933:
+Terraform depends on this binary name format to detect the provider
+version.
 
-libssh versions 0.6 and above have an authentication bypass
-vulnerability in the server code. By presenting the server an
-SSH2_MSG_USERAUTH_SUCCESS message in place of the
-SSH2_MSG_USERAUTH_REQUEST message which the server would expect to
-initiate authentication, the attacker could successfully authentciate
-without any credentials.
-
-Source:
-https://www.libssh.org/2018/10/16/libssh-0-8-4-and-0-7-6-security-and-bugfix-release/
-(cherry picked from commit eca462813d7586063deb5c9989ae9bcef29f9495)
+(cherry picked from commit 7786575c6c0e1b010d46ad00b14d0bb5bf08d7d2)
 ---
- pkgs/development/libraries/libssh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cluster/terraform-providers/libvirt/default.nix         | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libssh/default.nix b/pkgs/development/libraries/libssh/default.nix
-index 9b5c3d530ebf..1ec15e88f13d 100644
---- a/pkgs/development/libraries/libssh/default.nix
-+++ b/pkgs/development/libraries/libssh/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, fetchpatch, pkgconfig, cmake, zlib, openssl, libsodium }:
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+index 2beceddc7fba..d24a5780315d 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/libvirt/default.nix
+@@ -3,7 +3,7 @@
+ # USAGE:
+ # install the following package globally or in nix-shell:
+ #
+-#   (terraform.withPlugins (old: [terraform-provider-libvirt]))
++#   (terraform.withPlugins (p: [p.libvirt]))
+ #
+ # configuration.nix:
+ #
+@@ -36,6 +36,10 @@ buildGoPackage rec {
+   # and wrapped to terraform via deecb4c1aab780047d79978c636eeb879dd68630
+   propagatedBuildInputs = [ cdrtools ];
  
- stdenv.mkDerivation rec {
--  name = "libssh-0.7.5";
-+  name = "libssh-0.7.6";
- 
-   src = fetchurl {
--    url = "https://red.libssh.org/attachments/download/218/${name}.tar.xz";
--    sha256 = "15bh6dm9c50ndddzh3gqcgw7axp3ghrspjpkb1z3dr90vkanvs2l";
-+    url = "https://www.libssh.org/files/0.7/libssh-0.7.6.tar.xz";
-+    sha256 = "14hhdpn2hflywsi9d5bz2pfjxqkyi07znjij89cpakr7b4w7sq0x";
-   };
- 
-   patches = [
++  # Terraform allow checking the provider versions, but this breaks
++  # if the versions are not provided via file paths.
++  postBuild = "mv go/bin/terraform-provider-libvirt{,_v${version}}";
++
+   meta = with stdenv.lib; {
+     homepage = https://github.com/dmacvicar/terraform-provider-libvirt;
+     description = "Terraform provider for libvirt";
