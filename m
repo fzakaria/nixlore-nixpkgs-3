@@ -1,75 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pythonPackages.sphinx_pypi_upload: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:52 +0000
-Message-ID: <49434.patch.c878599aab1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] pythonPackages.Pweave: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:53 +0000
+Message-ID: <49434.patch.e186e5a5edd5@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/c878599aab1ee38230ae12ce387891ee17f873cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/e186e5a5edd5d3d6ae1249e1e4ac5332e229a0ae
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx_pypi_upload/default.nix            | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +--------------
- 2 files changed, 22 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/sphinx_pypi_upload/default.nix
+ .../python-modules/pweave/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 31 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pweave/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx_pypi_upload/default.nix b/pkgs/development/python-modules/sphinx_pypi_upload/default.nix
+diff --git a/pkgs/development/python-modules/pweave/default.nix b/pkgs/development/python-modules/pweave/default.nix
 new file mode 100644
-index 000000000000..52590817c71b
+index 000000000000..980a1df6d05b
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx_pypi_upload/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/pweave/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, mock
++, matplotlib
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "Sphinx-PyPI-upload";
-+  version = "0.2.1";
++  pname = "Pweave";
++  version = "0.25";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "5f919a47ce7a7e6028dba809de81ae1297ac192347cf6fc54efca919d4865159";
++    sha256 = "1isqjz66c7vxdaqfwpkspki9p4054dsfx7pznwz28ik634hnj3qw";
 +  };
 +
++  buildInputs = [ mock pkgs.glibcLocales ];
++  propagatedBuildInputs = [ matplotlib ];
++
++  # fails due to trying to run CSS as test
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Setuptools command for uploading Sphinx documentation to PyPI";
-+    homepage = https://bitbucket.org/jezdez/sphinx-pypi-upload/;
-+    license = licenses.bsd0;
++    description = "Scientific reports with embedded python computations with reST, LaTeX or markdown";
++    homepage = http://mpastell.com/pweave/ ;
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d3acc17aaed1..024290d04340 100644
+index 024290d04340..d5de9b31551c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3894,22 +3894,7 @@ in {
+@@ -3900,29 +3900,7 @@ in {
  
-   sphinx-jinja = callPackage ../development/python-modules/sphinx-jinja { };
+   spotipy = callPackage ../development/python-modules/spotipy { };
  
--  sphinx_pypi_upload = buildPythonPackage (rec {
--    name = "Sphinx-PyPI-upload-0.2.1";
+-  Pweave = buildPythonPackage (rec {
+-    name = "Pweave-0.25";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/S/Sphinx-PyPI-upload/${name}.tar.gz";
--      sha256 = "5f919a47ce7a7e6028dba809de81ae1297ac192347cf6fc54efca919d4865159";
+-      url = "https://pypi.python.org/packages/f6/2f/e9735b04747ae5ef29d64e0b215fb0e11f1c89826097ac17342efebbbb84/Pweave-0.25.tar.gz";
+-      sha256 = "1isqjz66c7vxdaqfwpkspki9p4054dsfx7pznwz28ik634hnj3qw";
 -    };
+-
+-    buildInputs = with self; [ mock pkgs.glibcLocales ];
+-
+-    propagatedBuildInputs = with self; [
+-      matplotlib
+-    ];
+-
+-    # fails due to trying to run CSS as test
+-    doCheck = false;
 -
 -    meta = {
--      description = "Setuptools command for uploading Sphinx documentation to PyPI";
--
--      homepage = https://bitbucket.org/jezdez/sphinx-pypi-upload/;
--
--      license = "BSD";
+-      description = "Scientific reports with embedded python computations with reST, LaTeX or markdown";
+-      homepage = http://mpastell.com/pweave/ ;
+-      license = licenses.bsd3;
 -    };
 -  });
-+  sphinx_pypi_upload = callPackage ../development/python-modules/sphinx_pypi_upload { };
++  Pweave = callPackage ../development/python-modules/pweave { };
  
-   splinter = callPackage ../development/python-modules/splinter { };
+   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
  
