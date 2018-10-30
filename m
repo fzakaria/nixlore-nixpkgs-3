@@ -1,33 +1,32 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] [cpan2nix] perlPackages.PlackTestExternalServer: cleanup
-Date: Tue, 30 Oct 2018 07:55:50 +0000
-Message-ID: <49439.patch.c2ea483a2f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] [cpan2nix] perlPackages.ConfigVersioned: cleanup
+Date: Tue, 30 Oct 2018 07:55:51 +0000
+Message-ID: <49439.patch.ea4d59d0cd80@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/c2ea483a2f52925d568d02159f2322db7f6aa7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/ea4d59d0cd80bdd35146c027510490c12335af99
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 46424fe2faae..ee24f83a0cdd 100644
+index ee24f83a0cdd..4b2c47f1cca5 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -11901,8 +11901,8 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-       sha256 = "5baf5c57fe0c06412deec9c5abe7952ab8a04f8c47b4bbd8e9e9982268903ed0";
+@@ -2564,8 +2564,7 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/M/MR/MRSCOTTY/Config-Versioned-1.01.tar.gz;
+       sha256 = "bc9a4ae3738bd89f86a07bca673627ca3c92ba969737cd6dbc7ab7ad17cd2348";
      };
--    buildInputs = [ HTTPMessage Plack TestTCP ];
--    propagatedBuildInputs = [ LWP URI ];
-+    buildInputs = [ Plack TestSharedFork TestTCP ];
-+    propagatedBuildInputs = [ LWP ];
+-    buildInputs = [ DateTime PathClass ];
+-    propagatedBuildInputs = [ ConfigStd GitPurePerl Moose ];
++    propagatedBuildInputs = [ ConfigStd GitPurePerl ];
+     doCheck = false;
      meta = {
-       homepage = https://github.com/perl-catalyst/Plack-Test-ExternalServer;
-       description = "Run HTTP tests on external live servers";
+       description = "Simple, versioned access to configuration data";
