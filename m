@@ -1,38 +1,45 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] atlassian-jira: 7.11.2 -> 7.12.0
-Date: Tue, 30 Oct 2018 07:25:20 +0000
-Message-ID: <49437.patch.7c40ff549568@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] wireshark: 2.4.7 -> 2.4.9 (security)
+Date: Tue, 30 Oct 2018 07:25:21 +0000
+Message-ID: <49437.patch.9527b016e7a3@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/7c40ff549568d8ce9e6cf257fa6f51f3ee35e212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/9527b016e7a34857bf77d920f7e2846efe642b10
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2f042dfd8edf67d3096ff3294ff9050890ecfdd)
-(cherry picked from commit 1c461d7eb7d27396a3a20e38d048546bf3f11379)
+https://www.wireshark.org/docs/relnotes/wireshark-2.4.8.html
+https://www.wireshark.org/docs/relnotes/wireshark-2.4.9.html
+
+I briefly tested capturing some traffic via the GUI.
+master uses 2.6.x already; /cc #45796.
 ---
- pkgs/servers/atlassian/jira.nix | 4 ++--
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/atlassian/jira.nix b/pkgs/servers/atlassian/jira.nix
-index 39ad50d9de42..1bff3ad379dd 100644
---- a/pkgs/servers/atlassian/jira.nix
-+++ b/pkgs/servers/atlassian/jira.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index ca5b36108c15..d58a87e8169f 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -12,7 +12,7 @@ assert withQt  -> !withGtk && qt5  != null;
+ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   name = "atlassian-jira-${version}";
--  version = "7.11.2";
-+  version = "7.12.0";
+ let
+-  version = "2.4.7";
++  version = "2.4.9";
+   variant = if withGtk then "gtk" else if withQt then "qt" else "cli";
+ 
+ in stdenv.mkDerivation {
+@@ -20,7 +20,7 @@ in stdenv.mkDerivation {
  
    src = fetchurl {
-     url = "https://downloads.atlassian.com/software/jira/downloads/atlassian-jira-software-${version}.tar.gz";
--    sha256 = "12bqjnjf7aanypawdydd9k23s22rba32rbjwahiw8i98bhgi6d2x";
-+    sha256 = "0kpsgq54xs43rwhg9zwh869jl64ywhb4fcyp5sq1zd19y5cqfnkn";
+     url = "http://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "0i2ggkkx7fphsk7kv9kygsf5pcaf4vgnqgi8mj1rrf2gfdl3rjsy";
++    sha256 = "1qrkqrm96gj3wah42qj62axgdzin8cwiscpcwbq3d596cm3g5i33";
    };
  
-   phases = [ "unpackPhase" "buildPhase" "installPhase" "fixupPhase" ];
+   cmakeFlags = [
