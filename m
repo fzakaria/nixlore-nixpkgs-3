@@ -1,79 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.testscenarios: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:05 +0000
-Message-ID: <49434.patch.8a9d7350d8bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.testpath: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:06 +0000
+Message-ID: <49434.patch.f8e0efb139bc@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/8a9d7350d8bfc0c89816ba76b7473c473ec119f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/f8e0efb139bca25a422a5e08e57f2819a43dea9b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/testscenarios/default.nix  | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-------------
- 2 files changed, 25 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/testscenarios/default.nix
+ .../python-modules/testpath/default.nix       | 22 ++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +------------------
+ 2 files changed, 23 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/testpath/default.nix
 
-diff --git a/pkgs/development/python-modules/testscenarios/default.nix b/pkgs/development/python-modules/testscenarios/default.nix
+diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
 new file mode 100644
-index 000000000000..61e2ce5a81e9
+index 000000000000..cda5abda5292
 --- /dev/null
-+++ b/pkgs/development/python-modules/testscenarios/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/testpath/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, testtools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "testscenarios";
-+  version = "0.4";
++  pname = "testpath";
++  version = "0.3";
++  format = "wheel";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1671jvrvqlmbnc42j7pc5y6vc37q44aiwrq0zic652pxyy2fxvjg";
++    inherit pname version format;
++    sha256 = "f16b2cb3b03e1ada4fb0200b265a4446f92f3ba4b9d88ace34f51c54ab6d294e";
 +  };
 +
-+  propagatedBuildInputs = [ testtools ];
-+
 +  meta = with stdenv.lib; {
-+    description = "A pyunit extension for dependency injection";
-+    homepage = https://pypi.python.org/pypi/testscenarios;
-+    license = licenses.asl20;
++    description = "Test utilities for code working with files and commands";
++    license = licenses.mit;
++    homepage = https://github.com/jupyter/testpath;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f18de8d29ab..75d37d4eef18 100644
+index 75d37d4eef18..923a2d8db60d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3947,23 +3947,7 @@ in {
+@@ -3949,34 +3949,7 @@ in {
  
-   terminaltables = callPackage ../development/python-modules/terminaltables { };
+   testscenarios = callPackage ../development/python-modules/testscenarios { };
  
--  testscenarios = buildPythonPackage rec {
--    name = "testscenarios-${version}";
--    version = "0.4";
+-  testpath = buildPythonPackage rec {
+-    pname = "testpath";
+-    version = "0.3";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/testscenarios/${name}.tar.gz";
--      sha256 = "1671jvrvqlmbnc42j7pc5y6vc37q44aiwrq0zic652pxyy2fxvjg";
+-    #format = "flit";
+-    #src = pkgs.fetchFromGitHub {
+-    #  owner = "jupyter";
+-    #  repo = pname;
+-    #  rev = "${version}";
+-    #  sha256 = "1ghzmkrsrk9xrj42pjsq5gl7v3g2v0ji0xy0xzzxp5aizd3wrvl9";
+-    #};
+-    #doCheck = true;
+-    #checkPhase = ''
+-    #  ${python.interpreter} -m unittest discover
+-    #'';
+-    format = "wheel";
+-    src = fetchPypi {
+-      inherit pname version format;
+-      sha256 = "f16b2cb3b03e1ada4fb0200b265a4446f92f3ba4b9d88ace34f51c54ab6d294e";
 -    };
--
--    propagatedBuildInputs = with self; [ testtools ];
 -
 -    meta = {
--      description = "A pyunit extension for dependency injection";
--      homepage = https://pypi.python.org/pypi/testscenarios;
--      license = licenses.asl20;
+-      description = "Test utilities for code working with files and commands";
+-      license = licenses.mit;
+-      homepage = https://github.com/jupyter/testpath;
 -    };
 -  };
-+  testscenarios = callPackage ../development/python-modules/testscenarios { };
++  testpath = callPackage ../development/python-modules/testpath { };
  
-   testpath = buildPythonPackage rec {
-     pname = "testpath";
+   testrepository = buildPythonPackage rec {
+     name = "testrepository-${version}";
