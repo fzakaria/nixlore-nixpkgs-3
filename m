@@ -1,77 +1,106 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] pythonPackages.sh: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:40 +0000
-Message-ID: <49434.patch.43584c316130@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] pythonPackages.sipsimple: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:41 +0000
+Message-ID: <49434.patch.ab08ef1f4d00@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/43584c316130f85572480c72fdbc26856d00a68c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/ab08ef1f4d00239ee1c556d1d13708b336835a4e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/sh/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +-------------
- 2 files changed, 24 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/sh/default.nix
+ .../python-modules/sipsimple/default.nix      | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +------------
+ 2 files changed, 42 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sipsimple/default.nix
 
-diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
+diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
 new file mode 100644
-index 000000000000..f2997b016071
+index 000000000000..1df36dcf5d0a
 --- /dev/null
-+++ b/pkgs/development/python-modules/sh/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/sipsimple/default.nix
+@@ -0,0 +1,41 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchdarcs
++, isPy3k
++, pkgs
++, cython
++, dnspython
++, dateutil
++, xcaplib
++, msrplib
++, lxml
++, python-otr
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sh";
-+  version = "1.11";
++  pname = "sipsimple";
++  version = "3.1.1";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "590fb9b84abf8b1f560df92d73d87965f1e85c6b8330f8a5f6b336b36f0559a4";
++  src = fetchdarcs {
++    url = http://devel.ag-projects.com/repositories/python-sipsimple;
++    rev = "release-${version}";
++    sha256 = "0jdilm11f5aahxrzrkxrfx9sgjgkbla1r0wayc5dzd2wmjrdjyrg";
 +  };
 +
-+  doCheck = false;
++  preConfigure = ''
++    chmod +x ./deps/pjsip/configure ./deps/pjsip/aconfigure
++  '';
++
++  nativeBuildInputs = [ pkgs.pkgconfig ];
++  buildInputs = with pkgs; [ alsaLib ffmpeg libv4l sqlite libvpx ];
++  propagatedBuildInputs = [ cython pkgs.openssl dnspython dateutil xcaplib msrplib lxml python-otr ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Python subprocess interface";
-+    homepage = https://pypi.python.org/pypi/sh/;
-+    license = licenses.mit;
++    description = "SIP SIMPLE implementation for Python";
++    homepage = http://sipsimpleclient.org/;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ pSub ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 30ebd93b25f2..66f4724daa18 100644
+index 66f4724daa18..8a428be33be5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3833,22 +3833,7 @@ in {
+@@ -3835,33 +3835,7 @@ in {
  
-   sexpdata = callPackage ../development/python-modules/sexpdata { };
+   sh = callPackage ../development/python-modules/sh { };
  
--  sh = buildPythonPackage rec {
--    name = "sh-1.11";
+-  sipsimple = buildPythonPackage rec {
+-    name = "sipsimple-${version}";
+-    version = "3.1.1";
+-    disabled = isPy3k;
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/sh/${name}.tar.gz";
--      sha256 = "590fb9b84abf8b1f560df92d73d87965f1e85c6b8330f8a5f6b336b36f0559a4";
+-    src = pkgs.fetchdarcs {
+-      url = http://devel.ag-projects.com/repositories/python-sipsimple;
+-      rev = "release-${version}";
+-      sha256 = "0jdilm11f5aahxrzrkxrfx9sgjgkbla1r0wayc5dzd2wmjrdjyrg";
 -    };
 -
--    doCheck = false;
+-    preConfigure = ''
+-      chmod +x ./deps/pjsip/configure ./deps/pjsip/aconfigure
+-    '';
+-
+-    nativeBuildInputs = [ pkgs.pkgconfig ];
+-    buildInputs = with pkgs; [ alsaLib ffmpeg libv4l sqlite libvpx ];
+-    propagatedBuildInputs = with self; [ cython pkgs.openssl dnspython dateutil xcaplib msrplib lxml python-otr ];
 -
 -    meta = {
--      description = "Python subprocess interface";
--      homepage = https://pypi.python.org/pypi/sh/;
+-      description = "SIP SIMPLE implementation for Python";
+-      homepage = http://sipsimpleclient.org/;
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ pSub ];
 -    };
 -  };
 -
-+  sh = callPackage ../development/python-modules/sh { };
++  sipsimple = callPackage ../development/python-modules/sipsimple { };
  
-   sipsimple = buildPythonPackage rec {
-     name = "sipsimple-${version}";
+   six = callPackage ../development/python-modules/six { };
+ 
