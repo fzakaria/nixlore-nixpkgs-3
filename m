@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libva{,-utils}: 2.1.0 -> 2.3.0, bump vaapiIntel to 2.2.0 since no 2.3.0
-Date: Tue, 30 Oct 2018 22:56:03 +0000
-Message-ID: <49493.c434499802@nixpkgs.nixlore.dev>
-In-Reply-To: <49493@nixpkgs.nixlore.dev>
-References: <49493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libgit2: bump for bug fixes as well as security fixes
+Date: Tue, 30 Oct 2018 23:00:05 +0000
+Message-ID: <49494.c434500882@nixpkgs.nixlore.dev>
+In-Reply-To: <49494@nixpkgs.nixlore.dev>
+References: <49494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493#issuecomment-434499802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49494#issuecomment-434500882
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49493&attempt_id=c4f89efe-9c3a-4602-854b-c28d39c3c00d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49494&attempt_id=472d8602-0f02-4c68-8d8e-945ae1e2d7af)
 
-Attempted: libva, libva-utils
-
-The following builds were skipped because they don't evaluate on aarch64-linux: intel-gpu-tools, vaapiIntel
+Attempted: libgit2
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/mpeg2vaenc
-shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/avcenc
-shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/loadjpeg
-shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/mpeg2vldemo
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin
-patching script interpreter paths in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0
-checking for references to /build in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0...
-/nix/store/znr8fig2gwl4k15kw7zlrbq6q77gi4w2-libva-2.3.0-dev
-/nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0
+-- Installing: /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8/include/git2/refdb.h
+-- Installing: /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8/include/git2.h
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8
+shrinking /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8/lib/libgit2.so.0.26.8
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8/lib
+patching script interpreter paths in /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8
+checking for references to /build in /nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8...
+/nix/store/3mwxdbrvarn4qmk0cjqs0akffy9vylmx-libgit2-0.26.8
 ```
