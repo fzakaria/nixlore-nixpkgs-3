@@ -1,49 +1,41 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] clementine: add gst_plugins to buildInputs so setup hooks work
-Date: Tue, 30 Oct 2018 16:48:58 +0000
-Message-ID: <49472.patch.41905d631f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] sbt: 1.2.4 -> 1.2.6
+Date: Tue, 30 Oct 2018 16:48:59 +0000
+Message-ID: <49472.patch.81f5c2698a87@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/41905d631f06592ef1e56dd5c2cd9ec8c157e39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/81f5c2698a87c65b4970c69d472960c574ea0db4
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when the build was refactored in ef5e212d, this was lost.  a4ba8c65
-got most of it back, but missed the addition of gst_plugins to
-buildInputs.
-
-fixes #39960
-
-(cherry picked from commit 6fcee4e1dde50336a7f1874dc63ec8e52b6254d9)
-Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
+(cherry picked from commit b2dabdc697b760b3c95056c2dd8dc2771ef93a12)
 ---
- pkgs/applications/audio/clementine/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
-index 611828753e46..a28125d24d4f 100644
---- a/pkgs/applications/audio/clementine/default.nix
-+++ b/pkgs/applications/audio/clementine/default.nix
-@@ -69,7 +69,8 @@ let
-     name = "clementine-free-${version}";
-     inherit src patches nativeBuildInputs postPatch;
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 60f342db12aa..dce19a1d8395 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -2,7 +2,7 @@
  
--    buildInputs = buildInputs ++ [ makeWrapper ];
-+    # gst_plugins needed for setup-hooks
-+    buildInputs = buildInputs ++ [ makeWrapper gst_plugins ];
+ stdenv.mkDerivation rec {
+   name = "sbt-${version}";
+-  version = "1.2.4";
++  version = "1.2.6";
  
-     cmakeFlags = [ "-DUSE_SYSTEM_PROJECTM=ON" ];
- 
-@@ -101,7 +102,7 @@ let
-       ./clementine-spotify-blob.patch
+   src = fetchurl {
+     urls = [
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
+       "https://cocl.us/sbt-${version}.tgz"
      ];
+-    sha256 = "06zv1mm4rhl0h6qa7m4w5lbwjcyqp43r183q36q9zlyip965mnrn";
++    sha256 = "1nv8r3j2vhp38qbb123n86wfhb6mvwz7vgrrsjp344zg211psncn";
+   };
  
--    buildInputs = buildInputs ++ [ libspotify makeWrapper gst_plugins ];
-+    buildInputs = buildInputs ++ [ libspotify makeWrapper ];
-     # Only build and install the Spotify blob
-     preBuild = ''
-       cd ext/clementine-spotifyblob
+   patchPhase = ''
