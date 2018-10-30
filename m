@@ -1,40 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [cpan2nix] perlPackages.VMEC2SecurityCredentialCache: cleanup
-Date: Tue, 30 Oct 2018 07:55:44 +0000
-Message-ID: <49439.patch.78856df15b90@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] [cpan2nix] perlPackages.GitPurePerl: cleanup
+Date: Tue, 30 Oct 2018 07:55:45 +0000
+Message-ID: <49439.patch.5507d742fdfb@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/78856df15b90a217d5dfc8dc09490ca6d98aead5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/5507d742fdfbe8618cd875cd428304b50c741af2
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dependencies:
-perlPackages.VMEC2: 1.28 -> 1.25
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 69a120ca8c2b..f9feaf1889dd 100644
+index f9feaf1889dd..49cce3d9431c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16513,12 +16513,12 @@ let self = _self // overrides; _self = with self; {
-   };
- 
-   VMEC2 = buildPerlModule rec {
--    name = "VM-EC2-1.28";
-+    name = "VM-EC2-1.25";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/L/LD/LDS/${name}.tar.gz";
--      sha256 = "b2b6b31745c57431fca0efb9b9d0b8f168d6081755e048fd9d6c4469bd108acd";
-+      sha256 = "cc8002965e3a4919527a85a84100cfc3703165a449ade29e95f4e31889fbd9ad";
+@@ -6343,7 +6343,7 @@ let self = _self // overrides; _self = with self; {
+       sha256 = "987c74366cc4c37ee084050f985fa254359c89c12507f5b8bfc6607de538d5a8";
      };
--    propagatedBuildInputs = [ AnyEventCacheDNS AnyEventHTTP JSON StringApprox XMLSimple ];
-+    propagatedBuildInputs = [ AnyEventHTTP JSON StringApprox XMLSimple ];
+     buildInputs = [ Testutf8 ];
+-    propagatedBuildInputs = [ ArchiveExtract ConfigGitLike DataStreamBulk DateTime FileFindRule IODigest Moose MooseXStrictConstructor MooseXTypesPathClass namespaceautoclean ];
++    propagatedBuildInputs = [ ArchiveExtract ConfigGitLike DataStreamBulk DateTime FileFindRule IODigest MooseXStrictConstructor MooseXTypesPathClass ];
+     doCheck = false;
      meta = {
-       description = "Perl interface to Amazon EC2, Virtual Private Cloud, Elastic Load Balancing, Autoscaling, and Relational Database services";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       description = "A Pure Perl interface to Git repositories";
