@@ -1,43 +1,42 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] Libsystem: remove libsystem_network.dylib from reexport list
-Date: Tue, 30 Oct 2018 07:24:56 +0000
-Message-ID: <49437.patch.c61bc6af096b@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] stdenv-bootstrap-tools: update unpack to use $reexportedLibrariesFile
+Date: Tue, 30 Oct 2018 07:24:57 +0000
+Message-ID: <49437.patch.a58e00af9389@nixpkgs.nixlore.dev>
 In-Reply-To: <49437@nixpkgs.nixlore.dev>
 References: <49437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/c61bc6af096b0e15696ca7470107813c65019778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49437/commits/a58e00af938965c5f1152102c664095d77238e90
 X-GitHub-Login: Malith97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #42719
-
-(cherry picked from commit 52b8b68e8235f496e6bb972ae36e30bd8946a633)
+(cherry picked from commit 5024e4aa39d6d2ddfe52ee481f7a1f728d5b8d1e)
 ---
- .../apple-source-releases/Libsystem/reexported_libraries      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
-index 494426eba6dc..edc2e759a29e 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 6fc9d7f0c101..66c5f419f2f6 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -178,6 +178,9 @@ in rec {
+   unpack = stdenv.mkDerivation (bootstrapFiles // {
+     name = "unpack";
  
- /usr/lib/system/libsystem_configuration.dylib
- /usr/lib/system/libsystem_coreservices.dylib
--# /usr/lib/system/libsystem_coretls.dylib # Removed in 10.13
-+# /usr/lib/system/libsystem_coretls.dylib  # Removed in 10.13
- /usr/lib/system/libsystem_dnssd.dylib
- /usr/lib/system/libsystem_info.dylib
++    reexportedLibrariesFile =
++      ../../os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries;
++
+     # This is by necessity a near-duplicate of unpack-bootstrap-tools.sh. If we refer to it directly,
+     # we can't make any changes to it due to our testing stdenv depending on it. Think of this as the
+     # unpack-bootstrap-tools.sh for the next round of bootstrap tools.
+@@ -209,7 +212,7 @@ in rec {
+         $out/lib/system/libsystem_kernel.dylib
  
-@@ -28,7 +28,7 @@
+       # TODO: this logic basically duplicates similar logic in the Libsystem expression. Deduplicate them!
+-      libs=$(otool -arch x86_64 -L /usr/lib/libSystem.dylib | tail -n +3 | awk '{ print $1 }')
++      libs=$(cat $reexportedLibrariesFile | grep -v '^#')
  
- /usr/lib/system/libsystem_m.dylib
- /usr/lib/system/libsystem_malloc.dylib
--/usr/lib/system/libsystem_network.dylib
-+# /usr/lib/system/libsystem_network.dylib  # Removed in 10.14
- /usr/lib/system/libsystem_networkextension.dylib
- /usr/lib/system/libsystem_notify.dylib
- /usr/lib/system/libsystem_platform.dylib
+       for i in $libs; do
+         if [ "$i" != "/usr/lib/system/libsystem_kernel.dylib" ] && [ "$i" != "/usr/lib/system/libsystem_c.dylib" ]; then
