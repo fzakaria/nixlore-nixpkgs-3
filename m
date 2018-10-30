@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Tue, 30 Oct 2018 12:59:15 +0000
-Message-ID: <48814.c434291171@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] postgresql_11: init at 11.0
+Date: Tue, 30 Oct 2018 13:09:13 +0000
+Message-ID: <48664.c434294058@nixpkgs.nixlore.dev>
+In-Reply-To: <48664@nixpkgs.nixlore.dev>
+References: <48664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-434291171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48664#issuecomment-434294058
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently building this locally, I'll try to reproduce it :)
+Looks like you have re-introduced the JIT related commit (the one that compiles everything with clang instead of gcc)
