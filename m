@@ -1,35 +1,34 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Tmplt" <tmplt@dragons.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: utilize onShutdown option
-Date: Tue, 30 Oct 2018 18:59:46 +0000
-Message-ID: <49480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: utilize onShutdown option
+Date: Tue, 30 Oct 2018 18:59:47 +0000
+Message-ID: <49480.patch.911b7dab177b@nixpkgs.nixlore.dev>
+In-Reply-To: <49480@nixpkgs.nixlore.dev>
+References: <49480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49480/commits/911b7dab177b4c7e4751778c6ba7b9a3b29cb4af
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`services.virtualisation.libvirtd.onShutdown` was previously unused. While suspending a domain on host shutdown is the default, this commit makes it so domains can be shut down, also.
-
-`libvirt-guests.service` runs `${pkgs.libvirt}/libexec/libvirt-guests.sh stop` on host shutdown, which decides the appropriate on-shutdown action via `ON_SHUTDOWN=${ON_SHUTDOWN:-suspend}`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`services.virtualisation.libvirtd.onShutdown` was previously unused.
+While suspending a domain on host shutdown is the default, this commit
+makes it so domains can be shut down, also.
 ---
+ nixos/modules/virtualisation/libvirtd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49480
-base-commit: 1881e8e7e4aca72b1f70421b51e537d605f52f20
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 3e38662f5b0f..f4d7af1664af 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -196,6 +196,8 @@ in {
+       wantedBy = [ "multi-user.target" ];
+       path = with pkgs; [ coreutils libvirt gawk ];
+       restartIfChanged = false;
++
++      environment.ON_SHUTDOWN = "${cfg.onShutdown}";
+     };
+ 
+     systemd.sockets.virtlogd = {
