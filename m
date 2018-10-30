@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: enable libdrm
-Date: Tue, 30 Oct 2018 08:15:47 +0000
-Message-ID: <49389.c434209474@nixpkgs.nixlore.dev>
-In-Reply-To: <49389@nixpkgs.nixlore.dev>
-References: <49389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] NixOS tests: Wait for shell for 10x longer (50m)
+Date: Tue, 30 Oct 2018 08:16:06 +0000
+Message-ID: <49441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49389#issuecomment-434209474
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49441
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49389&attempt_id=4b77f91c-d20e-49e6-8f10-6afeb2b79d2b)
+###### Motivation for this change
+#49384
 
-Attempted: ffmpeg
+This increases the timeout waiting for the shell to the virtual machine to connect by 10 times, to 50 minutes, in order to investigate the failures that frequently plague and block our tested set, especially the tests that have a restart incorporated (installer.*)
 
-Partial log (click to expand)
-```
-find: '/nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc': No such file or directory
-find: '/nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc': No such file or directory
-find: '/nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc': No such file or directory
-find: '/nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc': No such file or directory
-find: '/nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc': No such file or directory
-Moving /nix/store/1ic3j8dfyjz2r6l3r87l175dfyxqjc4s-ffmpeg-3.4.4/bin to /nix/store/3ih551cmhi8pbbfxydaxb91cn9jd9pm0-ffmpeg-3.4.4-bin/bin
-rmdir: failed to remove '/nix/store/1ic3j8dfyjz2r6l3r87l175dfyxqjc4s-ffmpeg-3.4.4': Directory not empty
-Moving /nix/store/1ic3j8dfyjz2r6l3r87l175dfyxqjc4s-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/pfn0n6jjcf4f5wpa3rpvflsffdczpjb1-ffmpeg-3.4.4-doc/share/ffmpeg/examples
-rmdir: failed to remove '/nix/store/1ic3j8dfyjz2r6l3r87l175dfyxqjc4s-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
-/nix/store/3ih551cmhi8pbbfxydaxb91cn9jd9pm0-ffmpeg-3.4.4-bin
-```
+I have very low confidence that this is the actual issue, so it is mostly intended as a check. I find it more likely that the shell will never connect, even though the machine has finished booting, and that somehow we recently (~last month) introduced a single change that caused this, or caused this to occur much more frequently.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49441
+base-commit: 5c1c90a9ada2e5967f30f68d5b5d8802a542aad6
