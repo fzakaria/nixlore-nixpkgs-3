@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sfxr-qt: init at 1.2.0
-Date: Tue, 30 Oct 2018 12:14:52 +0000
-Message-ID: <49451.c434277156@nixpkgs.nixlore.dev>
-In-Reply-To: <49451@nixpkgs.nixlore.dev>
-References: <49451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sympy: 1.2 -> 1.3
+Date: Tue, 30 Oct 2018 12:15:32 +0000
+Message-ID: <49452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49451#issuecomment-434277156
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49452
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49451&attempt_id=373a6d25-aad0-448b-bf3a-0f463c95d2e3)
+###### Motivation for this change
 
-Attempted: sfxr-qt
+sympy upgrade.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
-shrinking /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin/sfxr-qt
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin
-patching script interpreter paths in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
-checking for references to /build in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49452
+base-commit: d23d25ebbba59c34127c50817b396425c229d0b7
