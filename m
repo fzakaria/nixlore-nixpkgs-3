@@ -1,17 +1,26 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] binutils: 2.30 -> 2.31.1
-Date: Tue, 30 Oct 2018 15:03:28 +0000
-Message-ID: <49324.c434337187@nixpkgs.nixlore.dev>
-In-Reply-To: <49324@nixpkgs.nixlore.dev>
-References: <49324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] standardnotes: init at 2.3.12
+Date: Tue, 30 Oct 2018 15:05:20 +0000
+Message-ID: <49370.rc229345705@nixpkgs.nixlore.dev>
+In-Reply-To: <49370.rc229102097@nixpkgs.nixlore.dev>
+References: <49370@nixpkgs.nixlore.dev> <49370.rc229102097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49324#issuecomment-434337187
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370#discussion_r229345705
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some CVEs are apparently fixed, but I haven't looked how severe they are.
+> diff --git a/pkgs/applications/editors/standardnotes/standardNotes.nix b/pkgs/applications/editors/standardnotes/standardNotes.nix
+> @@ -0,0 +1,31 @@
+> +{stdenv, appimage-run}:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "2.3.11";
+> +  name = "standardNotes-${version}";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/standardnotes/desktop/releases/download/v${version}/standard-notes-${version}-x86_64.AppImage";
 
-See #47122, #47121, #42882, #41748, #40765, and #38993 for candidates. Needs to be reviewed.
+Just added support to i386, thanks for the review.
