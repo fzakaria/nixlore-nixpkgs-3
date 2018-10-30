@@ -1,24 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "gmarmstrong" <gmarmstrong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
-Date: Tue, 30 Oct 2018 13:05:06 +0000
-Message-ID: <49455.c434292838@nixpkgs.nixlore.dev>
-In-Reply-To: <49455@nixpkgs.nixlore.dev>
-References: <49455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clustergit: init at 2018-04-18
+Date: Tue, 30 Oct 2018 13:06:21 +0000
+Message-ID: <49457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434292838
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49457
+X-GitHub-Login: gmarmstrong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49455&attempt_id=5e74bd17-26d4-4247-9731-432e2c68a618)
+###### Motivation for this change
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pkgsMusl.gcc6
+Add the [`clustergit`](https://github.com/mnagel/clustergit) command-line utility (a tool for running Git commands on multiple repositories at once) to the available packages.
 
-Partial log (click to expand)
-```
-Cannot nix-instantiate `pkgsMusl.gcc6' because:
-error: Musl libc only supports Linux systems.
+###### Things done
 
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49457
+base-commit: 863a795281203d8c53281ce5196030528cb94e5a
