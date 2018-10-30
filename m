@@ -1,40 +1,43 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] [cpan2nix] perlPackages.MooseXTypesDateTimeMoreCoercions: cleanup
-Date: Tue, 30 Oct 2018 07:55:57 +0000
-Message-ID: <49439.patch.91bbeada6851@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] [cpan2nix] perlPackages.HTMLFormHandler: 0.40057 -> 0.40068
+Date: Tue, 30 Oct 2018 07:55:58 +0000
+Message-ID: <49439.patch.c77cdf610455@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/91bbeada6851ba6e0c5e5f87579f25bfb38fc438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/c77cdf6104557ee1a81c23e33733119115cc36cb
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index cd61e9731836..81b7393ca082 100644
+index 81b7393ca082..b5478163f949 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10460,14 +10460,14 @@ let self = _self // overrides; _self = with self; {
-     };
+@@ -6904,15 +6904,15 @@ let self = _self // overrides; _self = with self; {
    };
  
--  MooseXTypesDateTimeMoreCoercions = buildPerlPackage rec {
-+  MooseXTypesDateTimeMoreCoercions = buildPerlModule rec {
-     name = "MooseX-Types-DateTime-MoreCoercions-0.15";
+   HTMLFormHandler = buildPerlPackage {
+-    name = "HTML-FormHandler-0.40057";
++    name = "HTML-FormHandler-0.40068";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-       sha256 = "21bb3a597719888edb6ceaa132418d5cf92ecb92a50cce37b94259a55e0e3796";
+-      url = mirror://cpan/authors/id/G/GS/GSHANK/HTML-FormHandler-0.40057.tar.gz;
+-      sha256 = "1hn9shhbsi4pdp396ia2hky3i0imnxgwvhy57gp0jjhy5qyvafvm";
++      url = mirror://cpan/authors/id/G/GS/GSHANK/HTML-FormHandler-0.40068.tar.gz;
++      sha256 = "09z8rpb3avdd8984rm6j6gd2igbzjz9rc0ycig654mqjlgfphyzb";
      };
--    buildInputs = [ ModuleBuildTiny TestFatal TestSimple ];
--    propagatedBuildInputs = [ DateTime DateTimeXEasy Moose MooseXTypes MooseXTypesDateTime TimeDurationParse namespaceclean self."if" ];
-+    buildInputs = [ ModuleBuildTiny TestFatal TestSimple13 ];
-+    propagatedBuildInputs = [ DateTimeXEasy MooseXTypesDateTime TimeDurationParse ];
+     # a single test is failing on perl 5.20
+     doCheck = false;
+-    buildInputs = [ FileShareDirInstall PadWalker TestDifferences TestException TestMemoryCycle ];
+-    propagatedBuildInputs = [ ClassLoad DataClone DateTime DateTimeFormatStrptime EmailValid FileShareDir HTMLTree JSON ListAllUtils Moose MooseXGetopt MooseXTypes MooseXTypesCommon MooseXTypesLoadableClass SubExporter SubName TryTiny aliased namespaceautoclean ];
++    buildInputs = [ FileShareDirInstall PadWalker TestDifferences TestException TestMemoryCycle TestWarn ];
++    propagatedBuildInputs = [ CryptBlowfish CryptCBC DataClone DateTimeFormatStrptime EmailValid HTMLTree JSONMaybeXS MooseXGetopt MooseXTypesCommon MooseXTypesLoadableClass aliased ];
      meta = {
-       homepage = https://github.com/moose/MooseX-Types-DateTime-MoreCoercions;
-       description = "Extensions to MooseX::Types::DateTime";
+       description = "HTML forms using Moose";
+       maintainers = with maintainers; [ ];
