@@ -1,79 +1,135 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nixpkgs docs: document zipAttrs
-Date: Tue, 30 Oct 2018 16:47:57 +0000
-Message-ID: <49472.patch.16826210578f@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] nixpkgs docs: document recursivelyUpdateUntil
+Date: Tue, 30 Oct 2018 16:47:58 +0000
+Message-ID: <49472.patch.c30b39cfb1b1@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/16826210578fc3aaf2e36abdee8e0bac2e21fa44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/c30b39cfb1b1b4852495f23b6a78e6a17494b9c0
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77140a9075ea651c060fcb91a7a5da832e3a1e68)
+(cherry picked from commit c100a456b1da162ea010e5880cded268aa68cec6)
 ---
- doc/functions/library/attrsets.xml | 45 +++++++++++++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+ doc/functions/library/attrsets.xml | 108 +++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
 diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index da73e02e0561..a719b7958458 100644
+index a719b7958458..a6fa2ea0e295 100644
 --- a/doc/functions/library/attrsets.xml
 +++ b/doc/functions/library/attrsets.xml
-@@ -1452,7 +1452,8 @@ lib.attrsets.zipAttrsWithNames
- 
-   <para>
-    Merge sets of attributes and use the function <varname>f</varname> to merge
--   attribute values. Similar to <xref
-+   attribute values. Similar to
-+   <xref
-    linkend="function-library-lib.attrsets.zipAttrsWithNames" /> where
-    all key names are passed for <varname>names</varname>.
-   </para>
-@@ -1520,4 +1521,46 @@ lib.attrsets.zipAttrsWith
+@@ -1563,4 +1563,112 @@ lib.attrsets.zipAttrs
       ]]></programlisting>
    </example>
   </section>
 +
-+ <section xml:id="function-library-lib.attrsets.zipAttrs">
-+  <title><function>lib.attrsets.zipAttrs</function></title>
++ <section xml:id="function-library-lib.attrsets.recursiveUpdateUntil">
++  <title><function>lib.attrsets.recursiveUpdateUntil</function></title>
 +
-+  <subtitle><literal>zipAttrsWith :: [ AttrSet ] -> AttrSet</literal>
++  <subtitle><literal>recursiveUpdateUntil :: ( [ String ] -> AttrSet -> AttrSet -> Bool ) -> AttrSet -> AttrSet -> AttrSet</literal>
 +  </subtitle>
 +
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.zipAttrs" />
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.recursiveUpdateUntil" />
 +
 +  <para>
-+   Merge sets of attributes and combine each attribute value in to a list.
-+   Similar to <xref linkend="function-library-lib.attrsets.zipAttrsWith" />
-+   where the merge function returns a list of all values.
++   Does the same as the update operator <literal>//</literal> except that
++   attributes are merged until the given predicate is verified. The predicate
++   should accept 3 arguments which are the path to reach the attribute, a part
++   of the first attribute set and a part of the second attribute set. When the
++   predicate is verified, the value of the first attribute set is replaced by
++   the value of the second attribute set.
 +  </para>
 +
 +  <variablelist>
 +   <varlistentry>
 +    <term>
-+     <varname>sets</varname>
++     <varname>pred</varname>
 +    </term>
 +    <listitem>
 +     <para>
-+      A list of attribute sets to zip together.
++      <literal>[ String ] -> AttrSet -> AttrSet -> Bool</literal>
++     </para>
++     <variablelist>
++      <varlistentry>
++       <term>
++        <varname>path</varname>
++       </term>
++       <listitem>
++        <para>
++         The path to the values in the left and right hand sides.
++        </para>
++       </listitem>
++      </varlistentry>
++      <varlistentry>
++       <term>
++        <varname>l</varname>
++       </term>
++       <listitem>
++        <para>
++         The left hand side value.
++        </para>
++       </listitem>
++      </varlistentry>
++      <varlistentry>
++       <term>
++        <varname>r</varname>
++       </term>
++       <listitem>
++        <para>
++         The right hand side value.
++        </para>
++       </listitem>
++      </varlistentry>
++     </variablelist>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>lhs</varname>
++    </term>
++    <listitem>
++     <para>
++      The left hand attribute set of the merge.
++     </para>
++    </listitem>
++   </varlistentry>
++   <varlistentry>
++    <term>
++     <varname>rhs</varname>
++    </term>
++    <listitem>
++     <para>
++      The right hand attribute set of the merge.
 +     </para>
 +    </listitem>
 +   </varlistentry>
 +  </variablelist>
 +
-+  <example xml:id="function-library-lib.attrsets.zipAttrs-example">
-+   <title>Combining a list of attribute sets</title>
++  <example xml:id="function-library-lib.attrsets.recursiveUpdateUntil-example">
++   <title>Recursively merging two attribute sets</title>
 +<programlisting><![CDATA[
-+lib.attrsets.zipAttrs
-+  [
-+    { a = 1; b = 1; c = 1; }
-+    { a = 10; }
-+    { b = 100; }
-+    { c = 1000; }
-+  ]
-+=> { a = [ 1 10 ]; b = [ 1 100 ]; c = [ 1 1000 ]; }
++lib.attrsets.recursiveUpdateUntil (path: l: r: path == ["foo"])
++  {
++    # first attribute set
++    foo.bar = 1;
++    foo.baz = 2;
++    bar = 3;
++  }
++  {
++    #second attribute set
++    foo.bar = 1;
++    foo.quz = 2;
++    baz = 4;
++  }
++=> {
++  foo.bar = 1; # 'foo.*' from the second set
++  foo.quz = 2; #
++  bar = 3;     # 'bar' from the first set
++  baz = 4;     # 'baz' from the second set
++}
 +     ]]></programlisting>
 +  </example>
 + </section>
