@@ -1,36 +1,89 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Finish moving all python packages -> python-modules
-Date: Tue, 30 Oct 2018 04:53:23 +0000
-Message-ID: <49434@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.tilestache: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:24 +0000
+Message-ID: <49434.patch.e063c490b42b@nixpkgs.nixlore.dev>
+In-Reply-To: <49434@nixpkgs.nixlore.dev>
+References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/e063c490b42b96604e84375593af50fd81cf67ca
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-All have been tested to build and is ready for merge.
-
-Strictly moving package to python-modules. Did not attempt to upgrade package unless it added python 3 support or was broken. Also converted fetch... to fetchPypi to make future upgrades easier. All packages have been tested in sandbox mode to build properly.
-
-Finally done moving all python package to python-modules! Should help with automation and merge conflicts with updating python modules.
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tilestache/default.nix     | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +------------
+ 2 files changed, 32 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tilestache/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49434
-base-commit: f1c3b4fc934bcd7e10914fc523b9c507a98d8f2a
+diff --git a/pkgs/development/python-modules/tilestache/default.nix b/pkgs/development/python-modules/tilestache/default.nix
+new file mode 100644
+index 000000000000..0b919cb9c6d3
+--- /dev/null
++++ b/pkgs/development/python-modules/tilestache/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, modestmaps
++, pillow
++, pycairo
++, python-mapnik
++, simplejson
++, werkzeug
++, isPy27
++}:
++
++buildPythonPackage rec {
++  pname = "tilestache";
++  version = "1.50.1";
++  disabled = !isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1z1j35pz77lhhjdn69sq5rmz62b5m444507d8zjnp0in5xqaj6rj";
++  };
++
++  propagatedBuildInputs = [ modestmaps pillow pycairo python-mapnik simplejson werkzeug ];
++
++  meta = with stdenv.lib; {
++    description = "A tile server for rendered geographic data";
++    homepage = http://tilestache.org;
++    license = licenses.bsd3;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b11cbfd59c82..cb9142bb3c01 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3784,26 +3784,7 @@ in {
+ 
+   tidylib = callPackage ../development/python-modules/pytidylib { };
+ 
+-  tilestache = self.buildPythonPackage rec {
+-    name = "tilestache-${version}";
+-    version = "1.50.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/T/TileStache/TileStache-${version}.tar.gz";
+-      sha256 = "1z1j35pz77lhhjdn69sq5rmz62b5m444507d8zjnp0in5xqaj6rj";
+-    };
+-
+-    disabled = !isPy27;
+-
+-    propagatedBuildInputs = with self;
+-      [ modestmaps pillow pycairo python-mapnik simplejson werkzeug ];
+-
+-    meta = {
+-      description = "A tile server for rendered geographic data";
+-      homepage = http://tilestache.org;
+-      license = licenses.bsd3;
+-    };
+-  };
++  tilestache = callPackage ../development/python-modules/tilestache { };
+ 
+   timelib = buildPythonPackage rec {
+     name = "timelib-0.2.4";
