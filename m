@@ -1,28 +1,28 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pythonPackages.zope_contenttype: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:51 +0000
-Message-ID: <49434.patch.f50579106a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pythonPackages.zope_dottedname: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:52 +0000
+Message-ID: <49434.patch.69e943ba3ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/f50579106a03550a241f98087b3a34659b8f7eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/69e943ba3ef0dc9f4ea2bc704e8a7a2415f468f9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../zope_contenttype/default.nix              | 22 +++++++++++++++++++
+ .../zope_dottedname/default.nix               | 22 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            | 14 +-----------
  2 files changed, 23 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_contenttype/default.nix
+ create mode 100644 pkgs/development/python-modules/zope_dottedname/default.nix
 
-diff --git a/pkgs/development/python-modules/zope_contenttype/default.nix b/pkgs/development/python-modules/zope_contenttype/default.nix
+diff --git a/pkgs/development/python-modules/zope_dottedname/default.nix b/pkgs/development/python-modules/zope_dottedname/default.nix
 new file mode 100644
-index 000000000000..67c5a9866880
+index 000000000000..8d5ef91b983f
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_contenttype/default.nix
++++ b/pkgs/development/python-modules/zope_dottedname/default.nix
 @@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
@@ -30,44 +30,51 @@ index 000000000000..67c5a9866880
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope.contenttype";
-+  version = "4.0.1";
++  pname = "zope.dottedname";
++  version = "3.4.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "9decc7531ad6925057f1a667ac0ef9d658577a92b0b48dafa7daa97b78a02bbb";
++    sha256 = "331d801d98e539fa6c5d50c3835ecc144c429667f483281505de53fc771e6bf5";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/zopefoundation/zope.contenttype;
-+    description = "A utility module for content-type (MIME type) handling";
++    homepage = http://pypi.python.org/pypi/zope.dottedname;
++    description = "Resolver for Python dotted names";
 +    license = licenses.zpl20;
 +    maintainers = with maintainers; [ goibhniu ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 269e18ed1740..e590dbba6039 100644
+index e590dbba6039..e6e54fca8a51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4190,19 +4190,7 @@ in {
+@@ -4192,19 +4192,6 @@ in {
  
-   zope_configuration = callPackage ../development/python-modules/zope_configuration { };
+   zope_contenttype = callPackage ../development/python-modules/zope_contenttype { };
  
--  zope_contenttype = buildPythonPackage rec {
--    name = "zope.contenttype-4.0.1";
+-  zope_dottedname = buildPythonPackage rec {
+-    name = "zope.dottedname-3.4.6";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zope.contenttype/${name}.tar.gz";
--      sha256 = "9decc7531ad6925057f1a667ac0ef9d658577a92b0b48dafa7daa97b78a02bbb";
+-      url = "mirror://pypi/z/zope.dottedname/${name}.tar.gz";
+-      sha256 = "331d801d98e539fa6c5d50c3835ecc144c429667f483281505de53fc771e6bf5";
 -    };
--
 -    meta = {
 -        maintainers = with maintainers; [ goibhniu ];
 -    };
 -  };
 -
-+  zope_contenttype = callPackage ../development/python-modules/zope_contenttype { };
+-
+   zope_event = buildPythonPackage rec {
+     name = "zope.event-${version}";
+     version = "4.0.3";
+@@ -4221,6 +4208,7 @@ in {
+       maintainers = with maintainers; [ goibhniu ];
+     };
+   };
++  zope_dottedname = callPackage ../development/python-modules/zope_dottedname { };
  
-   zope_dottedname = buildPythonPackage rec {
-     name = "zope.dottedname-3.4.6";
+ 
+   zope_exceptions = buildPythonPackage rec {
