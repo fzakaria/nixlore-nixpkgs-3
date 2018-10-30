@@ -1,34 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sympy: 1.2 -> 1.3
-Date: Tue, 30 Oct 2018 12:15:32 +0000
-Message-ID: <49452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sympy: 1.2 -> 1.3
+Date: Tue, 30 Oct 2018 12:15:33 +0000
+Message-ID: <49452.patch.1dd7443c935e@nixpkgs.nixlore.dev>
+In-Reply-To: <49452@nixpkgs.nixlore.dev>
+References: <49452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49452/commits/1dd7443c935eb3c91b0b7201ca68a6e4e0bdf1b0
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-sympy upgrade.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sympy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49452
-base-commit: d23d25ebbba59c34127c50817b396425c229d0b7
+diff --git a/pkgs/development/python-modules/sympy/default.nix b/pkgs/development/python-modules/sympy/default.nix
+index fb702e046a48..1bf7511d2bb9 100644
+--- a/pkgs/development/python-modules/sympy/default.nix
++++ b/pkgs/development/python-modules/sympy/default.nix
+@@ -8,11 +8,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "sympy";
+-  version = "1.2"; # Upgrades may break sage. Please test.
++  version = "1.3"; # Upgrades may break sage. Please test or ping @timokau.
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0pr2v7dl51ngch1cfs423qsb472l9ys1m8m7vrhhh99fsxqa0v18";
++    sha256 = "0m0vhyv15zszn19mk5xq3py4iijjbr7f3fpy1s57b8q7c9arncg1";
+   };
+ 
+   checkInputs = [ glibcLocales ];
