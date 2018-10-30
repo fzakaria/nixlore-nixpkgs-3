@@ -1,40 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [cpan2nix] perlPackages.TestRunPluginTrimDisplayedFilenames: cleanup
-Date: Tue, 30 Oct 2018 07:55:32 +0000
-Message-ID: <49439.patch.8971acdee1d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [cpan2nix] perlPackages.NetCoverArtArchive: cleanup
+Date: Tue, 30 Oct 2018 07:55:33 +0000
+Message-ID: <49439.patch.1b476372c882@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/8971acdee1d9bed759fe9b449383a734e13ffaf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/1b476372c882ee2dc83931ab65e96d228378b07f
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 454b9eec1b7f..a28e3a942c8f 100644
+index a28e3a942c8f..e14ba29ac4ab 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14979,14 +14979,14 @@ let self = _self // overrides; _self = with self; {
+@@ -10775,7 +10775,7 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/C/CY/CYCLES/Net-CoverArtArchive-1.02.tar.gz;
+       sha256 = "1lfx8lrjgb3s11fcm243jp5sghngd9svkgmg7xmssmj34q4f49ap";
      };
-   };
- 
--  TestRunPluginTrimDisplayedFilenames = buildPerlPackage rec {
-+  TestRunPluginTrimDisplayedFilenames = buildPerlModule rec {
-     name = "Test-Run-Plugin-TrimDisplayedFilenames-0.0125";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-       sha256 = "2255bc5cb6ab65ee4dfff3bcdf007fb74785ff3bb439a9cef5052c66d80424a5";
-     };
--    buildInputs = [ ModuleBuild TestTrap YAMLLibYAML ];
--    propagatedBuildInputs = [ MROCompat Moose TestRun TestRunCmdLine ];
-+    buildInputs = [ TestRun TestRunCmdLine TestTrap YAMLLibYAML ];
-+    propagatedBuildInputs = [ Moose ];
+-    buildInputs = [ FileFindRule TryTiny ];
++    buildInputs = [ FileFindRule ];
+     propagatedBuildInputs = [ JSONAny LWP Moose namespaceautoclean ];
      meta = {
-       homepage = http://web-cpan.shlomifish.org/modules/Test-Run/;
-       description = "Trim the first components";
+       homepage = https://github.com/metabrainz/CoverArtArchive;
