@@ -1,31 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cypari2: 1.3.1 -> 2.0.1
-Date: Tue, 30 Oct 2018 11:59:54 +0000
-Message-ID: <49446.c434273241@nixpkgs.nixlore.dev>
-In-Reply-To: <49446@nixpkgs.nixlore.dev>
-References: <49446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfxr-qt: init at 1.2.0
+Date: Tue, 30 Oct 2018 12:01:03 +0000
+Message-ID: <49451.c434273571@nixpkgs.nixlore.dev>
+In-Reply-To: <49451@nixpkgs.nixlore.dev>
+References: <49451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49446#issuecomment-434273241
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49451#issuecomment-434273571
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pytest` update in bea4b361a0e3a21b1e9a69d56f1ebd16fb38a296 broke the `checkPhase` of `python2.pkgs.entrypoints` (not `python3`). Apparently there was some warning added and the tests count warnings:
-```
-=================================== FAILURES ===================================
-___________________________________ test_bad ___________________________________
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49451&attempt_id=923f148a-d911-4e31-aa65-0cc89a40368a)
 
-    def test_bad():
-        bad_path = [osp.join(samples_dir, 'packages3')]
-    
-        with warnings.catch_warnings(record=True) as w:
-            group = entrypoints.get_group_named('entrypoints.test1', bad_path)
-    
-        assert 'bad' not in group
->       assert len(w) == 1
-E       assert 2 == 1
-E        +  where 2 = len([<warnings.WarningMessage object at 0x7ffff17852d0>, <warnings.WarningMessage object at 0x7ffff1766f10>])
+Attempted: sfxr-qt
+
+Partial log (click to expand)
 ```
-Should be harmless.
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
+shrinking /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin/sfxr-qt
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0/bin
+patching script interpreter paths in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
+checking for references to /build in /nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0...
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/nmdfqqq2wdp5d4x2xh2r4dq2lzn6lh89-sfxr-qt-1.2.0
+```
