@@ -1,45 +1,49 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.twitter-common-lang: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:20 +0000
-Message-ID: <49434.patch.18c7709d1d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] pythonPakcages.twitter-common-log: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:21 +0000
+Message-ID: <49434.patch.91bf06221fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/18c7709d1d0f34151125f8e7c632973c90ee3a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/91bf06221fa7959901a0b0ccaf810fc643325725
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../twitter-common-lang/default.nix           | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +--------------
- 2 files changed, 23 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/twitter-common-lang/default.nix
+ .../twitter-common-log/default.nix            | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/twitter-common-log/default.nix
 
-diff --git a/pkgs/development/python-modules/twitter-common-lang/default.nix b/pkgs/development/python-modules/twitter-common-lang/default.nix
+diff --git a/pkgs/development/python-modules/twitter-common-log/default.nix b/pkgs/development/python-modules/twitter-common-log/default.nix
 new file mode 100644
-index 000000000000..3541dacce4e5
+index 000000000000..e3e1f2859dae
 --- /dev/null
-+++ b/pkgs/development/python-modules/twitter-common-lang/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/twitter-common-log/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, twitter-common-options
++, twitter-common-dirutil
 +}:
 +
 +buildPythonPackage rec {
-+  pname   = "twitter.common.lang";
++  pname   = "twitter.common.log";
 +  version = "0.3.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1l8fmnsrx7hgg3ivslg588rnl9n1gfjn2w6224fr8rs7zmkd5lan";
++    sha256 = "1bdzbxx2bxwpf57xaxfz1nblzgfvhlidz8xqd7s84c62r3prh02v";
 +  };
 +
++  propagatedBuildInputs = [ twitter-common-options twitter-common-dirutil ];
++
 +  meta = with stdenv.lib; {
-+    description = "Twitter's 2.x / 3.x compatibility swiss-army knife";
++    description = "Twitter's common logging library";
 +    homepage    = "https://twitter.github.io/commons/";
 +    license     = licenses.asl20;
 +    maintainers = with maintainers; [ copumpkin ];
@@ -47,31 +51,33 @@ index 000000000000..3541dacce4e5
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ce4b953e801..7eec0a12758e 100644
+index 7eec0a12758e..0ca2da24ca73 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4019,23 +4019,7 @@ in {
+@@ -4021,25 +4021,7 @@ in {
  
-   twitter-common-dirutil = callPackage ../development/python-modules/twitter-common-dirutil { };
+   twitter-common-lang = callPackage ../development/python-modules/twitter-common-lang { };
  
--  twitter-common-lang = buildPythonPackage rec {
--    pname   = "twitter.common.lang";
+-  twitter-common-log = buildPythonPackage rec {
+-    pname   = "twitter.common.log";
 -    version = "0.3.9";
 -    name    = "${pname}-${version}";
 -
 -    src = self.fetchPypi {
 -      inherit pname version;
--      sha256 = "1l8fmnsrx7hgg3ivslg588rnl9n1gfjn2w6224fr8rs7zmkd5lan";
+-      sha256 = "1bdzbxx2bxwpf57xaxfz1nblzgfvhlidz8xqd7s84c62r3prh02v";
 -    };
 -
+-    propagatedBuildInputs = with self; [ twitter-common-options twitter-common-dirutil ];
+-
 -    meta = {
--      description = "Twitter's 2.x / 3.x compatibility swiss-army knife";
+-      description = "Twitter's common logging library";
 -      homepage    = "https://twitter.github.io/commons/";
 -      license     = licenses.asl20;
 -      maintainers = with maintainers; [ copumpkin ];
 -    };
 -  };
-+  twitter-common-lang = callPackage ../development/python-modules/twitter-common-lang { };
++  twitter-common-log = callPackage ../development/python-modules/twitter-common-log { };
  
-   twitter-common-log = buildPythonPackage rec {
-     pname   = "twitter.common.log";
+   twitter-common-options = buildPythonPackage rec {
+     pname   = "twitter.common.options";
