@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
-Date: Tue, 30 Oct 2018 16:42:21 +0000
-Message-ID: <49467.rc229387648@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 16:42:50 +0000
+Message-ID: <49467.rc229387827@nixpkgs.nixlore.dev>
 In-Reply-To: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
 References: <49467@nixpkgs.nixlore.dev> <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229387648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229387827
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
 > @@ -0,0 +1,35 @@
 > [...]
+> +  src = fetchFromGitHub {
 > +    owner = "Arkq";
 > +    repo = "cmusfm";
 > +    rev = "${version}";
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +  # building
 > +  configureFlags = "--enable-libnotify";
-> +  autoreconfPhase = "autoreconf --install";
 
-Why is the default value not enough?
+Flags should be list: https://github.com/NixOS/nixpkgs/pull/44423
