@@ -1,89 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pythonPackages.semantic: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:36 +0000
-Message-ID: <49434.patch.77df3ef7a730@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] pythonPackages.sandboxlib: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:37 +0000
+Message-ID: <49434.patch.f6944a991a40@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/77df3ef7a730bd4727e938665c4bedb42108be2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/f6944a991a409ee3411ef6e18dedc6d729524f4d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/semantic/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-------------
- 2 files changed, 31 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/semantic/default.nix
+ .../python-modules/sandboxlib/default.nix     | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sandboxlib/default.nix
 
-diff --git a/pkgs/development/python-modules/semantic/default.nix b/pkgs/development/python-modules/semantic/default.nix
+diff --git a/pkgs/development/python-modules/sandboxlib/default.nix b/pkgs/development/python-modules/sandboxlib/default.nix
 new file mode 100644
-index 000000000000..b5855fbb143d
+index 000000000000..1a3511dab977
 --- /dev/null
-+++ b/pkgs/development/python-modules/semantic/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/sandboxlib/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, pbr
 +, isPy3k
-+, quantities
-+, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "semantic";
-+  version = "1.0.3";
++  pname = "sandboxlib";
++  version = "0.31";
 +  disabled = isPy3k;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "bbc47dad03dddb1ba5895612fdfa1e43cfb3c497534976cebacd4f3684b505b4";
++    sha256 = "0csj8hbpylqdkxcpqkcfs73dfvdqkyj23axi8m9drqdi4dhxb41h";
 +  };
 +
-+  propagatedBuildInputs = [ quantities numpy ];
-+
-+  # strange setuptools error (can not import semantic.test)
-+  doCheck = false;
++  buildInputs = [ pbr ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Common Natural Language Processing Tasks for Python";
-+    homepage = https://github.com/crm416/semantic;
-+    license = licenses.mit;
++    description = "Sandboxing Library for Python";
++    homepage = https://pypi.python.org/pypi/sandboxlib/0.3.1;
++    license = licenses.gpl2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d12855a23047..796ed9a4cb1a 100644
+index 796ed9a4cb1a..bc433c996977 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3819,27 +3819,7 @@ in {
+@@ -3821,25 +3821,7 @@ in {
  
-   secretstorage = callPackage ../development/python-modules/secretstorage { };
+   semantic = callPackage ../development/python-modules/semantic { };
  
--  semantic = buildPythonPackage rec {
--    name = "semantic-1.0.3";
+-  sandboxlib = buildPythonPackage rec {
+-    name = "sandboxlib-${version}";
+-    version = "0.31";
 -
 -    disabled = isPy3k;
 -
--    propagatedBuildInputs = with self; [ quantities numpy ];
+-    buildInputs = [ self.pbr ];
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/semantic/semantic-1.0.3.tar.gz";
--      sha256 = "bbc47dad03dddb1ba5895612fdfa1e43cfb3c497534976cebacd4f3684b505b4";
+-      url = "mirror://pypi/s/sandboxlib/sandboxlib-0.3.1.tar.gz";
+-      sha256 = "0csj8hbpylqdkxcpqkcfs73dfvdqkyj23axi8m9drqdi4dhxb41h";
 -    };
 -
--    # strange setuptools error (can not import semantic.test)
--    doCheck = false;
--
--    meta = with pkgs.stdenv.lib; {
--      description = "Common Natural Language Processing Tasks for Python";
--      homepage = https://github.com/crm416/semantic;
--      license = licenses.mit;
+-    meta = {
+-      description = "Sandboxing Library for Python";
+-      homepage = https://pypi.python.org/pypi/sandboxlib/0.3.1;
+-      license = licenses.gpl2;
 -    };
 -  };
-+  semantic = callPackage ../development/python-modules/semantic { };
++  sandboxlib = callPackage ../development/python-modules/sandboxlib { };
  
-   sandboxlib = buildPythonPackage rec {
-     name = "sandboxlib-${version}";
+   scales = buildPythonPackage rec {
+     name = "scales-${version}";
