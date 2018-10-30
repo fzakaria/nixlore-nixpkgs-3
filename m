@@ -1,33 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] [cpan2nix] perlPackages.Starman: cleanup
-Date: Tue, 30 Oct 2018 07:55:53 +0000
-Message-ID: <49439.patch.2104a08c5ca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] [cpan2nix] perlPackages.PlackMiddlewareDebug: 0.16 -> 0.17
+Date: Tue, 30 Oct 2018 07:55:54 +0000
+Message-ID: <49439.patch.b4ae5e1b3905@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/2104a08c5ca41cfd20112b38c48057ffcd99c210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/b4ae5e1b39051f8f5b12b238c1333d5030646fd8
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7bc370542b3c..9ae41237d2cc 100644
+index 9ae41237d2cc..d1d154fd4041 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13187,8 +13187,8 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/Starman-${version}.tar.gz";
-       sha256 = "1sbb5rb3vs82rlh1fjkgkcmj5pj62b4y9si4ihh45sl9m8c2qxx5";
+@@ -11826,13 +11826,13 @@ let self = _self // overrides; _self = with self; {
+   };
+ 
+   PlackMiddlewareDebug = buildPerlModule rec {
+-    name = "Plack-Middleware-Debug-0.16";
++    name = "Plack-Middleware-Debug-0.17";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/M/MI/MIYAGAWA/${name}.tar.gz";
+-      sha256 = "e1e4ff6e9b246fe67547ebac8a3e83d4ae77873f889d1f63411c21c8c6bf96d5";
++      sha256 = "a30b62f1bb94e641f7b60b5ea5335e140c553b4131ec4003b56db37f47617a26";
      };
--    buildInputs = [ LWP ModuleBuildTiny TestRequires ];
--    propagatedBuildInputs = [ DataDump HTTPDate HTTPMessage HTTPParserXS NetServer Plack TestTCP ];
-+    buildInputs = [ LWP ModuleBuildTiny TestRequires TestTCP ];
-+    propagatedBuildInputs = [ DataDump HTTPParserXS NetServer Plack ];
-     doCheck = false; # binds to various TCP ports
+     buildInputs = [ ModuleBuildTiny TestRequires ];
+-    propagatedBuildInputs = [ ClassMethodModifiers DataDump FileShareDir Plack TextMicroTemplate ];
++    propagatedBuildInputs = [ ClassMethodModifiers DataDump DataDumperConcise Plack TextMicroTemplate ];
      meta = {
-       inherit version;
+       homepage = https://github.com/miyagawa/Plack-Middleware-Debug;
+       description = "Display information about the current request/response";
