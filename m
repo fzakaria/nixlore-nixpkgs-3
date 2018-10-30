@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] buildRustPackage: fix regex for separating lib and bin
-Date: Tue, 30 Oct 2018 23:31:29 +0000
-Message-ID: <49474.c434508580@nixpkgs.nixlore.dev>
-In-Reply-To: <49474@nixpkgs.nixlore.dev>
-References: <49474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
+Date: Tue, 30 Oct 2018 23:38:55 +0000
+Message-ID: <49455.c434510146@nixpkgs.nixlore.dev>
+In-Reply-To: <49455@nixpkgs.nixlore.dev>
+References: <49455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49474#issuecomment-434508580
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434510146
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this was already backported in 5647e9ae4ea3c918807d4e4fa3bee566a48c2f47, see also https://github.com/NixOS/nixpkgs/pull/48020#issuecomment-430151673.
+Not sure who to ask for review, letting github choose O:).  But this LGTM, any objections?
