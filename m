@@ -1,34 +1,29 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Add self as maintainer
-Date: Tue, 30 Oct 2018 16:09:00 +0000
-Message-ID: <49469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dhparams module: add self as maintainer
+Date: Tue, 30 Oct 2018 16:09:01 +0000
+Message-ID: <49469.patch.888034f6cac0@nixpkgs.nixlore.dev>
+In-Reply-To: <49469@nixpkgs.nixlore.dev>
+References: <49469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49469/commits/888034f6cac0e63ca72ef495ce9a77fb33939ae9
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I've been told that setting `meta.maintainers` on modules was a good thing so that people know who to poke. Here it is. I've also noticed while going through my PR history that I had forgotten to add myself as maintainer for `global-platform-pro`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/dhparams.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49469
-base-commit: 1873e39acfdde68249314e757de6e35c0667812f
+diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
+index e2b84c3e3b38..62a499ea624d 100644
+--- a/nixos/modules/security/dhparams.nix
++++ b/nixos/modules/security/dhparams.nix
+@@ -170,4 +170,6 @@ in {
+       '';
+     }) cfg.params;
+   };
++
++  meta.maintainers = with lib.maintainers; [ ekleog ];
+ }
