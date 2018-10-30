@@ -1,30 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] global-platform-pro: add self as maintainer
-Date: Tue, 30 Oct 2018 16:09:05 +0000
-Message-ID: <49469.patch.e54079133e27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add self as maintainer
+Date: Tue, 30 Oct 2018 16:24:24 +0000
+Message-ID: <49469.c434370701@nixpkgs.nixlore.dev>
 In-Reply-To: <49469@nixpkgs.nixlore.dev>
 References: <49469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49469/commits/e54079133e27567262349a648852ec8f8aa2a0fc
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49469#issuecomment-434370701
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/global-platform-pro/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49469&attempt_id=ed7f4b26-2c59-4e2f-b05d-3c5f688cbd52)
 
-diff --git a/pkgs/development/tools/global-platform-pro/default.nix b/pkgs/development/tools/global-platform-pro/default.nix
-index ab32216de80d..9841e7900cd5 100644
---- a/pkgs/development/tools/global-platform-pro/default.nix
-+++ b/pkgs/development/tools/global-platform-pro/default.nix
-@@ -62,6 +62,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = https://github.com/martinpaljak/GlobalPlatformPro;
-     license = with licenses; [ lgpl3 ];
-+    maintainers = with maintainers; [ ekleog ];
-     platforms = platforms.all;
-   };
- }
+The following builds were skipped because they don't evaluate on aarch64-linux: global-platform-pro
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
