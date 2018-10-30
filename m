@@ -1,41 +1,34 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Use stdenv.mkDerivation for Therapist wrapper
-Date: Tue, 30 Oct 2018 16:48:32 +0000
-Message-ID: <49472.patch.982080d18ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Update twbt to 6.54
+Date: Tue, 30 Oct 2018 16:48:33 +0000
+Message-ID: <49472.patch.0f3b98a39cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/982080d18ba12d3adfaf0b9f003f7dfbe4ccc285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/0f3b98a39cf7f196084e5881923a6569ce996109
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f1013d87576f89d391670e17725a897204a6cb9)
+(cherry picked from commit 2cd2571edd0fef223e65d9039059871e3ab61d1c)
 ---
- pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/games/dwarf-fortress/twbt/twbt.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-index 6e3a13692a72..071ab2af0c5c 100644
---- a/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-+++ b/pkgs/games/dwarf-fortress/dwarf-therapist/wrapper.nix
-@@ -5,7 +5,9 @@ let
-     "linux32" else "linux64";
-   inifile = "linux/v0.${dwarf-fortress.baseVersion}.${dwarf-fortress.patchVersion}_${platformSlug}.ini";
- 
--in symlinkJoin {
-+in
-+  
-+stdenv.mkDerivation rec {
-   name = "dwarf-therapist-${dwarf-therapist.version}";
-   
-   wrapper = ./dwarf-therapist.in;
-@@ -43,4 +45,6 @@ in symlinkJoin {
- 
-     substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
-   '';
-+
-+  preferLocalBuild = true;
+diff --git a/pkgs/games/dwarf-fortress/twbt/twbt.json b/pkgs/games/dwarf-fortress/twbt/twbt.json
+index b455ff017fcd..f7de1c14e6b6 100644
+--- a/pkgs/games/dwarf-fortress/twbt/twbt.json
++++ b/pkgs/games/dwarf-fortress/twbt/twbt.json
+@@ -25,8 +25,8 @@
+     "prerelease": true
+   },
+   "0.44.12": {
+-    "twbtRelease": "6.53",
+-    "sha256": "05qc9x4zm0pamwg7j12j0084dq2sj7825fhd3l0wxfinphzk3was",
++    "twbtRelease": "6.54",
++    "sha256": "10gfd6vv0vk4v1r5hjbz7vf1zqys06dsad695gysc7fbcik2dakh",
+     "prerelease": false
+   }
  }
