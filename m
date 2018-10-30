@@ -1,40 +1,33 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] [cpan2nix] perlPackages.MooseXTypesDateTime: cleanup
-Date: Tue, 30 Oct 2018 07:55:36 +0000
-Message-ID: <49439.patch.a018f1204377@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] [cpan2nix] perlPackages.DateTimeXEasy: cleanup
+Date: Tue, 30 Oct 2018 07:55:37 +0000
+Message-ID: <49439.patch.f8cb2f718ee7@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a018f1204377307708c375c8274d223257b11431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/f8cb2f718ee75901c85baf012bb0010c4f571148
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index daa0f7a06866..5aa3184e41e0 100644
+index 5aa3184e41e0..a21ac02b86b6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10356,14 +10356,14 @@ let self = _self // overrides; _self = with self; {
+@@ -3818,8 +3818,8 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/R/RO/ROKR/DateTimeX-Easy-0.089.tar.gz;
+       sha256 = "17e6d202e7ac6049523048e97bb8f195e3c79208570da1504f4313584e487a79";
      };
-   };
- 
--  MooseXTypesDateTime = buildPerlPackage rec {
-+  MooseXTypesDateTime = buildPerlModule rec {
-     name = "MooseX-Types-DateTime-0.13";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-       sha256 = "b89fa26636f6a17eaa3868b4514340472b68bbdc2161a1d79a22a1bf5b1d39c6";
-     };
--    buildInputs = [ ModuleBuildTiny Moose TestFatal TestSimple ];
--    propagatedBuildInputs = [ DateTime DateTimeLocale DateTimeTimeZone Moose MooseXTypes namespaceclean self."if" ];
-+    buildInputs = [ ModuleBuildTiny TestFatal TestSimple13 ];
-+    propagatedBuildInputs = [ DateTime MooseXTypes ];
+-    buildInputs = [ TestMost ModuleBuild ];
+-    propagatedBuildInputs = [ DateTime DateTimeFormatFlexible DateTimeFormatICal DateTimeFormatNatural TimeDate ];
++    buildInputs = [ TestMost ];
++    propagatedBuildInputs = [ DateTimeFormatFlexible DateTimeFormatICal DateTimeFormatNatural TimeDate ];
+     doCheck = false;
      meta = {
-       homepage = https://github.com/moose/MooseX-Types-DateTime;
-       description = "DateTime related constraints and coercions for Moose";
+       description = "Parse a date/time string using the best method available";
