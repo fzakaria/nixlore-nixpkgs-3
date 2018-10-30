@@ -1,87 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] pythonPackages.web: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:38 +0000
-Message-ID: <49434.patch.e273fa73ed56@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] pythonPackges.webob: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:39 +0000
+Message-ID: <49434.patch.0e1a1d0bd9f7@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/e273fa73ed566e721db1c776bd29d3e3268d7534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/0e1a1d0bd9f7288e651b152f31f2e91c6c353545
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/web/default.nix            | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +--------------
- 2 files changed, 29 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/web/default.nix
+ .../python-modules/webob/default.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +--------------
+ 2 files changed, 26 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/webob/default.nix
 
-diff --git a/pkgs/development/python-modules/web/default.nix b/pkgs/development/python-modules/web/default.nix
+diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
 new file mode 100644
-index 000000000000..86c9d435f1e0
+index 000000000000..1271ac3483d7
 --- /dev/null
-+++ b/pkgs/development/python-modules/web/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/webob/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, nose
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.37";
-+  pname = "web.py";
-+  disabled = isPy3k;
++  pname = "WebOb";
++  version = "1.7.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "748c7e99ad9e36f62ea19f7965eb7dd7860b530e8f563ed60ce3e53e7409a550";
++    sha256 = "10vjp2rvqiyvw157fk3sy7yds1gknzw97z4gk0qv1raskx5s2p76";
 +  };
 +
++  propagatedBuildInputs = [ nose pytest ];
++
 +  meta = with stdenv.lib; {
-+    description = "Makes web apps";
-+    longDescription = ''
-+      Think about the ideal way to write a web app.
-+      Write the code to make it happen.
-+    '';
-+    homepage = "http://webpy.org/";
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ layus ];
++    description = "WSGI request and response object";
++    homepage = http://pythonpaste.org/webob/;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d8287257cce..5b91c80b50fe 100644
+index 5b91c80b50fe..937896f2e90b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4113,27 +4113,7 @@ in {
+@@ -4115,25 +4115,7 @@ in {
  
-   wcwidth = callPackage ../development/python-modules/wcwidth { };
+   web = callPackage ../development/python-modules/web { };
  
--  web = buildPythonPackage rec {
--    version = "0.37";
--    name = "web.py-${version}";
--    disabled = isPy3k;
+-  webob = buildPythonPackage rec {
+-    pname = "WebOb";
+-    version = "1.7.3";
+-    name = "${pname}-${version}";
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/w/web.py/web.py-${version}.tar.gz";
--      sha256 = "748c7e99ad9e36f62ea19f7965eb7dd7860b530e8f563ed60ce3e53e7409a550";
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "10vjp2rvqiyvw157fk3sy7yds1gknzw97z4gk0qv1raskx5s2p76";
 -    };
+-
+-    propagatedBuildInputs = with self; [ nose pytest ];
 -
 -    meta = {
--      description = "Makes web apps";
--      longDescription = ''
--        Think about the ideal way to write a web app.
--        Write the code to make it happen.
--      '';
--      homepage = "http://webpy.org/";
--      license = licenses.publicDomain;
--      maintainers = with maintainers; [ layus ];
+-      description = "WSGI request and response object";
+-      homepage = http://pythonpaste.org/webob/;
+-      platforms = platforms.all;
 -    };
 -  };
-+  web = callPackage ../development/python-modules/web { };
+-
++  webob = callPackage ../development/python-modules/webob { };
  
-   webob = buildPythonPackage rec {
-     pname = "WebOb";
+   websockify = buildPythonPackage rec {
+     version = "0.7.0";
