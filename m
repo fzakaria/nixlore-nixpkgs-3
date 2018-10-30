@@ -1,36 +1,33 @@
-From: "Ali Abrar" <aliabrar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce4-terminal: add missing gsettings schema dependency
-Date: Tue, 30 Oct 2018 22:55:53 +0000
-Message-ID: <49496.patch.bbc3cb31e832@nixpkgs.nixlore.dev>
-In-Reply-To: <49496@nixpkgs.nixlore.dev>
-References: <49496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libva{,-utils}: 2.1.0 -> 2.3.0, bump vaapiIntel to 2.2.0 since no 2.3.0
+Date: Tue, 30 Oct 2018 22:56:03 +0000
+Message-ID: <49493.c434499802@nixpkgs.nixlore.dev>
+In-Reply-To: <49493@nixpkgs.nixlore.dev>
+References: <49493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49496/commits/bbc3cb31e8328cfbf7ce7f5d8db6cfbd63f9cc79
-X-GitHub-Login: ali-abrar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493#issuecomment-434499802
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce4-13/xfce4-terminal/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49493&attempt_id=c4f89efe-9c3a-4602-854b-c28d39c3c00d)
 
-diff --git a/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix b/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix
-index 5ee6e338ea4b..6bc88ee76611 100644
---- a/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix
-+++ b/pkgs/desktops/xfce4-13/xfce4-terminal/default.nix
-@@ -1,4 +1,4 @@
--{ mkXfceDerivation, gtk3, libxfce4ui, vte }:
-+{ mkXfceDerivation, gtk3, libxfce4ui, wrapGAppsHook, vte }:
- 
- mkXfceDerivation rec {
-   category = "apps";
-@@ -8,6 +8,7 @@ mkXfceDerivation rec {
-   sha256 = "1s1dq560icg602jjb2ja58x7hxg4ikp3jrrf74v3qgi0ir950k2y";
- 
-   buildInputs = [ gtk3 libxfce4ui vte ];
-+  nativeBuildInputs = [ wrapGAppsHook ];
- 
-   meta = {
-     description = "A modern terminal emulator";
+Attempted: libva, libva-utils
+
+The following builds were skipped because they don't evaluate on aarch64-linux: intel-gpu-tools, vaapiIntel
+
+Partial log (click to expand)
+```
+shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/mpeg2vaenc
+shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/avcenc
+shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/loadjpeg
+shrinking /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin/mpeg2vldemo
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0/bin
+patching script interpreter paths in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0
+checking for references to /build in /nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0...
+/nix/store/znr8fig2gwl4k15kw7zlrbq6q77gi4w2-libva-2.3.0-dev
+/nix/store/m5warnmbdjaifk176hb59x4yz6r6vrph-libva-utils-2.3.0
+```
