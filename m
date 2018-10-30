@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] [cpan2nix] perlPackages.MouseXConfigFromFile: cleanup
-Date: Tue, 30 Oct 2018 07:54:57 +0000
-Message-ID: <49439.patch.09b526a0f689@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] [cpan2nix] perlPackages.ArrayFIFO: cleanup
+Date: Tue, 30 Oct 2018 07:54:58 +0000
+Message-ID: <49439.patch.67770649417b@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/09b526a0f68922beea73471ddad38bbd48604e70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/67770649417b9c1732dbbbe96b08e188812ed468
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 59ea46c1ca35..aa756c9a0945 100644
+index aa756c9a0945..30d7a10d2e13 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9942,7 +9942,7 @@ let self = _self // overrides; _self = with self; {
-       sha256 = "921b31cb13fc1f982a602f8e23815b7add23a224257e43790e287504ce879534";
+@@ -441,7 +441,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/D/DB/DBURKE/${name}.tar.gz";
+       sha256 = "8082b7ca456d02c7c862ba409cbd62a9cafdb8c5832f5d7fb1d37ba8698ee5b1";
      };
-     buildInputs = [ TestUseAllModules ];
--    propagatedBuildInputs = [ Mouse MouseXTypesPathClass ];
-+    propagatedBuildInputs = [ MouseXTypesPathClass ];
+-    buildInputs = [ TestSpec ];
++    buildInputs = [ TestDeep TestSpec TestTrap ];
+     propagatedBuildInputs = [ Moose namespaceautoclean ];
      meta = {
-       description = "An abstract Mouse role for setting attributes from a configfile";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+       homepage = https://github.com/dwburke/perl-Array-FIFO;
