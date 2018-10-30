@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.memory_profiler: add plotting dependency, enable checks
-Date: Tue, 30 Oct 2018 10:52:09 +0000
-Message-ID: <49447.c434254895@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 10:53:03 +0000
+Message-ID: <49447.c434255162@nixpkgs.nixlore.dev>
 In-Reply-To: <49447@nixpkgs.nixlore.dev>
 References: <49447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49447#issuecomment-434254895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49447#issuecomment-434255162
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49447&attempt_id=0280548a-1933-4f0d-a770-d417ee9420a1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49447&attempt_id=d0688f7f-77b3-4413-aa2c-d8995bb9246a)
 
 Attempted: python2Packages.memory_profiler, python3Packages.memory_profiler
 
@@ -26,6 +26,6 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/x23dzkfa619979wb6cr4bad6wh7fvx7l-python2.7-memory_profiler-0.54.0
-/nix/store/mhwwlm3gg6hc3lzsxkhdq0slwfvg9i2p-python3.6-memory_profiler-0.54.0
+/nix/store/ap4mg1d89wwmgxi1nakdaq8ircqp4c7d-python2.7-memory_profiler-0.54.0
+/nix/store/dfqjq3n4rxcrpikiypq5ah8bmzlnnyw2-python3.6-memory_profiler-0.54.0
 ```
