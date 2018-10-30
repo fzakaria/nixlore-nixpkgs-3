@@ -1,39 +1,54 @@
-From: =?utf-8?q?=E9=9A=A0=E5=B2=90=E5=A5=88?= <okinan@chiru.no>
+From: "clefru" <clemens@endorphin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] bcachefs-tools: 2018-08-22 -> 2018-10-12
-Date: Tue, 30 Oct 2018 16:48:53 +0000
-Message-ID: <49472.patch.5f4617cfeadd@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Fix hostapd's place in systemd dependency tree. (#45464)
+Date: Tue, 30 Oct 2018 16:48:54 +0000
+Message-ID: <49472.patch.20ebe73f9147@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/5f4617cfeadd65c7328dd6a44d70ce5f79a4cfa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/20ebe73f9147d1918efc8806c29135d8217cce0b
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c4a7a86fd26a45c44c258181f7e2d977071b95a)
+* nat/bind/dhcp.service:
+  Remove. Those services have nothing to do with a link-level service.
+
+* sys-subsystem-net-devices-${if}.device:
+  Add as BindsTo dependency as this will make hostapd stop when the
+  device is unplugged.
+
+* network-link-${if}.service:
+  Add hostapd as dependency for this service via requiredBy clause,
+  so that the network link is only considered to be established
+  only after hostapd has started.
+
+* network.target:
+  Remove this from wantedBy clause as this is already implied from
+  dependencies stacked above hostapd. And if it's not implied than
+  starting hostapd is not required for this particular network
+  configuration.
+
+(cherry picked from commit 725fcdef3f675e96e591377ff9776c72edb13c60)
 ---
- pkgs/tools/filesystems/bcachefs-tools/default.nix | 6 +++---
+ nixos/modules/services/networking/hostapd.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-index ee1ee2e61789..75737e2da7fc 100644
---- a/pkgs/tools/filesystems/bcachefs-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -2,12 +2,12 @@
- , liburcu, zlib, libaio, zstd, lz4 }:
+diff --git a/nixos/modules/services/networking/hostapd.nix b/nixos/modules/services/networking/hostapd.nix
+index 3af0441a89d8..9f74e4963296 100644
+--- a/nixos/modules/services/networking/hostapd.nix
++++ b/nixos/modules/services/networking/hostapd.nix
+@@ -157,9 +157,9 @@ in
+       { description = "hostapd wireless AP";
  
- stdenv.mkDerivation rec {
--  name = "bcachefs-tools-unstable-2018-08-22";
-+  name = "bcachefs-tools-unstable-2018-10-12";
+         path = [ pkgs.hostapd ];
+-        wantedBy = [ "network.target" ];
+-
+-        after = [ "${cfg.interface}-cfg.service" "nat.service" "bind.service" "dhcpd.service" "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        after = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        bindsTo = [ "sys-subsystem-net-devices-${cfg.interface}.device" ];
++        requiredBy = [ "network-link-${cfg.interface}.service" ];
  
-   src = fetchgit {
-     url = "https://evilpiepirate.org/git/bcachefs-tools.git";
--    rev = "ebf97e8e01a8e76ff4bec23f29106430852c3081";
--    sha256 = "0f2ycin0gmi1a4fm7qln0c10zn451gljfbc2piy1fm768xqqrmld";
-+    rev = "55fbb25501330038e1714905b9ddeb25d875c11c";
-+    sha256 = "0cwzbyf133jc0fkc8nmjcvv3wmglqhyxda1hh10hgxrbq5vm39wx";
-   };
- 
-   enableParallelBuilding = true;
+         serviceConfig =
+           { ExecStart = "${pkgs.hostapd}/bin/hostapd ${configFile}";
