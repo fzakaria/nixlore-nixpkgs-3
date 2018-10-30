@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
-Date: Tue, 30 Oct 2018 13:14:16 +0000
-Message-ID: <49455.c434295590@nixpkgs.nixlore.dev>
-In-Reply-To: <49455@nixpkgs.nixlore.dev>
-References: <49455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.entrypoints: fix python2 build
+Date: Tue, 30 Oct 2018 13:14:39 +0000
+Message-ID: <49458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434295590
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49458
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49455&attempt_id=44354556-b0f6-4306-aece-f03a12dbd287)
+###### Motivation for this change
 
-Attempted: gcc6
+The recent pytest upgrade in bea4b361a0e3a21b1e9a69d56f1ebd16fb38a296
+broke the test suite.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/25nxzwm07qm3bcp2qpkvs9p4kb719pqp-libmpc-1.1.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/8mv0bvn7m8mjap5ijhhn1mia5znw13lh-openssl-1.0.2p.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/xzhpz9w0fxbim1cpj3jjcnb1fz16hpdx-texinfo-6.5.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/2x173qiz1pbhl90khmkjm3gy7f0g68pb-libssh2-1.8.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/a6wx9bwk4m7rdqr9m2hrkkx3nk5ywxp1-nghttp2-1.34.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/8ii8025g2krqb3k80p7n1cyxrhqpk3yi-curl-7.61.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/vg0i4mfarqc8c61crp5sgl6fapfy14g6-gcc-6.5.0.tar.xz.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/g08ab3v970fazbywnfh7dfp6mnwb50xa-gcc-6.5.0.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/4ll70fpy3ahxyf8yv4r2gkcm37pllcm3-gcc-wrapper-6.5.0.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/4ll70fpy3ahxyf8yv4r2gkcm37pllcm3-gcc-wrapper-6.5.0.drv' failed
-```
+Originally part of #49446, but since it seems like that'll take a while its probably better to push this fix now.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49458
+base-commit: bea4b361a0e3a21b1e9a69d56f1ebd16fb38a296
