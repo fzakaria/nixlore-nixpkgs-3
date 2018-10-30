@@ -1,34 +1,51 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [18.09] lxd 3.0.0 -> 3.0.2
-Date: Tue, 30 Oct 2018 21:21:37 +0000
-Message-ID: <49491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sqlite-replication: initialize at 3.24.0+replication3
+Date: Tue, 30 Oct 2018 21:21:38 +0000
+Message-ID: <49491.patch.1bbe592f5b4f@nixpkgs.nixlore.dev>
+In-Reply-To: <49491@nixpkgs.nixlore.dev>
+References: <49491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49491/commits/1bbe592f5b4f0f9945359f138fd651bddce0e4da
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a backport for LXD 3.0.2, I had to test it before creating the PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit bf39304e533fe6a7823bf521d7f393d611801256)
 ---
+ pkgs/top-level/all-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49491
-base-commit: bdfaa0a4d8265c135b58c21d507a3cddb7e8e3ff
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63fdb37aa055..7ac76aa879e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12146,6 +12146,27 @@ with pkgs;
+ 
+   sqlite-jdbc = callPackage ../servers/sql/sqlite/jdbc { };
+ 
++  sqlite-replication = sqlite.overrideAttrs (oldAttrs: rec {
++    name = "sqlite-${version}";
++    version = "3.24.0+replication3";
++    src = pkgs.fetchFromGitHub {
++      owner = "CanonicalLtd";
++      repo = "sqlite";
++      rev = "version-${version}";
++      sha256 = "19557b7aick1pxk0gw013cf5jy42i7539qn1ziza8dzy16a6zs8b";
++    };
++    nativeBuildInputs = [ pkgs.tcl ];
++    configureFlags = oldAttrs.configureFlags ++ [
++      "--enable-replication"
++      "--disable-amalgamation"
++      "--disable-tcl"
++    ];
++    preConfigure = ''
++      echo "D 2018-08-01T13:22:18" > manifest
++      echo -n "c94dbda1a570c1ab180e7694afd3cc7116268c06" > manifest.uuid
++    '';
++  });
++
+   sqlcipher = lowPrio (callPackage ../development/libraries/sqlcipher {
+     readline = null;
+     ncurses = null;
