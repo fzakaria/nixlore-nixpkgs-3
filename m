@@ -1,41 +1,68 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] sbt: 1.2.4 -> 1.2.6
-Date: Tue, 30 Oct 2018 16:48:59 +0000
-Message-ID: <49472.patch.81f5c2698a87@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] monero: 0.12.0.0 -> 0.12.3.0
+Date: Tue, 30 Oct 2018 16:49:00 +0000
+Message-ID: <49472.patch.f430eaafcbb5@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/81f5c2698a87c65b4970c69d472960c574ea0db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/f430eaafcbb5a9ed6a20208a113da7ed24494d85
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2dabdc697b760b3c95056c2dd8dc2771ef93a12)
+(cherry picked from commit 90ab6c8400c5c68e32113441e8dc4166dae50e98)
 ---
- pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/monero/default.nix | 21 ++++++-------------
+ 1 file changed, 6 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
-index 60f342db12aa..dce19a1d8395 100644
---- a/pkgs/development/tools/build-managers/sbt/default.nix
-+++ b/pkgs/development/tools/build-managers/sbt/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/altcoins/monero/default.nix b/pkgs/applications/altcoins/monero/default.nix
+index cbba1ecba145..a4a884707a98 100644
+--- a/pkgs/applications/altcoins/monero/default.nix
++++ b/pkgs/applications/altcoins/monero/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch
++{ stdenv, fetchgit
+ , cmake, pkgconfig, git
+ , boost, miniupnpc, openssl, unbound, cppzmq
+ , zeromq, pcsclite, readline
+@@ -11,25 +11,16 @@ with stdenv.lib;
  
  stdenv.mkDerivation rec {
-   name = "sbt-${version}";
--  version = "1.2.4";
-+  version = "1.2.6";
+   name    = "monero-${version}";
+-  version = "0.12.0.0";
++  version = "0.12.3.0";
  
-   src = fetchurl {
-     urls = [
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-       "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz"
-       "https://cocl.us/sbt-${version}.tgz"
-     ];
--    sha256 = "06zv1mm4rhl0h6qa7m4w5lbwjcyqp43r183q36q9zlyip965mnrn";
-+    sha256 = "1nv8r3j2vhp38qbb123n86wfhb6mvwz7vgrrsjp344zg211psncn";
+-  src = fetchFromGitHub {
+-    owner  = "monero-project";
+-    repo   = "monero";
++  src = fetchgit {
++    url    = "https://github.com/monero-project/monero.git";
+     rev    = "v${version}";
+-    sha256 = "1lc9mkrl1m8mdbvj88y8y5rv44vinxf7dyv221ndmw5c5gs5zfgk";
++    sha256 = "1609k1qn9xx37a92ai36rajds9cmdjlkqyka95hks5xjr3l5ca8i";
    };
  
-   patchPhase = ''
+   nativeBuildInputs = [ cmake pkgconfig git ];
+ 
+-  patches = [
+-    # fix daemon crash, remove with 0.12.1.0 update
+-    (fetchpatch {
+-      url    = "https://github.com/monero-project/monero/commit/08343ab.diff";
+-      sha256 = "0f1snrl2mk2czwk1ysympzr8ismjx39fcqgy13276vcmw0cfqi83";
+-    })
+-  ];
+-
+   buildInputs = [
+     boost miniupnpc openssl unbound
+     cppzmq zeromq pcsclite readline
+@@ -39,7 +30,7 @@ stdenv.mkDerivation rec {
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DBUILD_GUI_DEPS=ON"
+     "-DReadline_ROOT_DIR=${readline.dev}"
+-  ];
++  ] ++ optional stdenv.isDarwin "-DBoost_USE_MULTITHREADED=OFF";
+ 
+   hardeningDisable = [ "fortify" ];
+ 
