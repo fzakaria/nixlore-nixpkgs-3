@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/salt: restart on config changes
-Date: Tue, 30 Oct 2018 15:40:57 +0000
-Message-ID: <48499.merged.1540914057@nixpkgs.nixlore.dev>
-In-Reply-To: <48499@nixpkgs.nixlore.dev>
-References: <48499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.atomman: init at 1.2.3
+Date: Tue, 30 Oct 2018 17:43:31 +0000
+Message-ID: <48183.c434401348@nixpkgs.nixlore.dev>
+In-Reply-To: <48183@nixpkgs.nixlore.dev>
+References: <48183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48499
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183#issuecomment-434401348
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7ec025032610b8477cfdb614e39c189337089f.
+@dotlambda fixed merge conflict. I will create a new PR later to include tests if atomman adds them.
