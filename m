@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Tue, 30 Oct 2018 13:42:48 +0000
-Message-ID: <49158.rc229309688@nixpkgs.nixlore.dev>
-In-Reply-To: <49158.rc229294899@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev> <49158.rc229294899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomachine-client: init at 6.3.6_1
+Date: Tue, 30 Oct 2018 13:43:26 +0000
+Message-ID: <49352.rc229309960@nixpkgs.nixlore.dev>
+In-Reply-To: <49352.patch.06acfb853fb6@nixpkgs.nixlore.dev>
+References: <49352@nixpkgs.nixlore.dev> <49352.patch.06acfb853fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r229309688
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49352#discussion_r229309960
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
-> @@ -0,0 +1,24 @@
+> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
+> @@ -0,0 +1,90 @@
 > [...]
-> +    sha256 = "43c3f7e1c5ba27f29fb4dbde5d43b900b5b5fc7e37bf7e35e6eaedabaec4a3fc";
-> +  };
+> +    '';
+> +  
+> +    dontStrip = true;
 > +
-> +  propagatedBuildInputs = [ aiohttp ];
-> +
-> +  # Tests not included in PyPI tarball.
-> +  # https://github.com/aio-libs/aiohttp-remotes/pull/57
-> +  doCheck = false;
+> +    meta = with stdenv.lib; {
+> +      description = "NoMachine remote desktop client (nxplayer)";
+> +      homepage = https://www.nomachine.com/;
+> +      license = licenses.nomachine6;
 
-You can use `fetchpatch` to apply that patch.
+see my comment above re: license definition
