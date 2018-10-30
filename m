@@ -1,48 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Tue, 30 Oct 2018 13:16:28 +0000
-Message-ID: <49158.rc229299804@nixpkgs.nixlore.dev>
-In-Reply-To: <49158.rc229294899@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev> <49158.rc229294899@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 13:16:58 +0000
+Message-ID: <49158.c434296506@nixpkgs.nixlore.dev>
+In-Reply-To: <49158@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#discussion_r229299804
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-434296506
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohttp-remotes/default.nix b/pkgs/development/python-modules/aiohttp-remotes/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    sha256 = "43c3f7e1c5ba27f29fb4dbde5d43b900b5b5fc7e37bf7e35e6eaedabaec4a3fc";
-> +  };
-> +
-> +  propagatedBuildInputs = [ aiohttp ];
-> +
-> +  # Tests not included in PyPI tarball.
-> +  # https://github.com/aio-libs/aiohttp-remotes/pull/57
-> +  doCheck = false;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=bfd476fb-670c-4af6-8c89-ffb9b458bb5e)
 
-48 tests fail like this:
+Attempted: doh-proxy
 
+Partial log (click to expand)
 ```
-file /private/var/folders/fr/ch_phzr9785fp_c4dkgh7cc80000gp/T/tmp.My4OXIGFwV/aiohttp_remotes-0.1.2/tests/test_x_forwarded.py, line 176
-  async def test_x_forwarded_strict_too_many_for(test_client):
-      async def handler(request):
-          return web.Response()
-
-      app = web.Application()
-      app.router.add_get('/', handler)
-      await _setup(app, XForwardedStrict([['127.0.0.1']]))
-      cl = await test_client(app)
-      resp = await cl.get('/',
-                          headers={'X-Forwarded-For':
-                                   '10.10.10.10, 11.11.11.11'})
-      assert resp.status == 400
-E       fixture 'test_client' not found
->       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, cov, doctest_namespace, monkeypatch, pytestconfig, record_property, record_xml_attribute, record_xml_property, recwarn, tmpdir, tmpdir_factory
->       use 'pytest --fixtures [testpath]' for help on them.
+shrinking RPATHs of ELF executables and libraries in /nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/lib  /nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/bin
+patching script interpreter paths in /nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8
+checking for references to /build in /nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8...
+wrapping `/nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/bin/doh-proxy'...
+wrapping `/nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/bin/doh-client'...
+wrapping `/nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/bin/doh-httpproxy'...
+wrapping `/nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8/bin/doh-stub'...
+/nix/store/s3cfp19frill1plzx1mcjrjgwqmniamd-doh-proxy-0.0.8
 ```
-
-I suspect this was fixed by https://github.com/aio-libs/aiohttp-remotes/commit/cbaac2cad60be2ada2688a662cce40bbd6dd0dd0, which has not yet made it into a release.
