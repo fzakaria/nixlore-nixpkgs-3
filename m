@@ -1,75 +1,33 @@
-From: "CharlesHD" <charleshdespointes@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmusfm: init at 2018-10-11
-Date: Tue, 30 Oct 2018 15:11:00 +0000
-Message-ID: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
-In-Reply-To: <49467@nixpkgs.nixlore.dev>
-References: <49467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualgl-lib: fix broken startup script
+Date: Tue, 30 Oct 2018 15:14:53 +0000
+Message-ID: <49185.c434341702@nixpkgs.nixlore.dev>
+In-Reply-To: <49185@nixpkgs.nixlore.dev>
+References: <49185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467/commits/c8c77476dc32afd42b6ac511c9895db7d93b1bc9
-X-GitHub-Login: CharlesHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49185#issuecomment-434341702
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cmusfm/default.nix | 36 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/audio/cmusfm/default.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49185&attempt_id=46a0f90d-da58-43b6-aaed-bd578fbd0d80)
 
-diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
-new file mode 100644
-index 000000000000..e528e9699a73
---- /dev/null
-+++ b/pkgs/applications/audio/cmusfm/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, curl, libnotify, gdk_pixbuf }:
-+
-+stdenv.mkDerivation rec {
-+  version = "2018-10-11";
-+  name = "cmusfm-unstable-${version}";
-+  src = fetchFromGitHub {
-+    owner = "Arkq";
-+    repo = "cmusfm";
-+    rev = "ad2fd0aad3f4f1a25add1b8c2f179e8859885873";
-+    sha256 = "0wpwdwgyrp64nvwc6shy0n387p31j6aw6cnmfi9x2y1jhl5hbv6b";
-+  };
-+  # building
-+  configureFlags = [ "--enable-libnotify" ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+  buildInputs = [ curl libnotify gdk_pixbuf ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Last.fm and Libre.fm standalone scrobbler for the cmus music player";
-+    longDescription = ''
-+      Features:
-+      + Listening now notification support
-+      + Off-line played track cache for later submission
-+      + POSIX ERE-based file name parser
-+      + Desktop notification support (optionally)
-+      + Customizable scrobbling service
-+      + Small memory footprint
-+      Configuration:
-+      + run `cmusfm init` to generate configuration file under ~/.config/cmus/cmusfm.conf
-+      + Inside cmus run `:set status_display_program=cmusfm` to set up cmusfm
-+    '';
-+    homepage = https://github.com/Arkq/cmusfm/;
-+    maintainers = with stdenv.lib.maintainers; [ CharlesHD ];
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f98bf64fdf7b..455620eedb17 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16052,6 +16052,8 @@ with pkgs;
-     pulseaudioSupport = config.pulseaudio or false;
-   };
- 
-+  cmusfm = callPackage ../applications/audio/cmusfm { };
-+
-   cni = callPackage ../applications/networking/cluster/cni {};
-   cni-plugins = callPackage ../applications/networking/cluster/cni/plugins.nix {};
- 
+Attempted: virtualgl
+
+The following builds were skipped because they don't evaluate on x86_64-linux: bumblebee
+
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/lib  /nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin
+patching script interpreter paths in /nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2
+/nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin/vglserver_config: interpreter directive changed from "/bin/sh" to "/nix/store/9141n7v9la8kk8flzsnkzsvqlsd8wxia-bash-4.4-p23/bin/sh"
+/nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin/vglgenkey: interpreter directive changed from "/bin/sh" to "/nix/store/9141n7v9la8kk8flzsnkzsvqlsd8wxia-bash-4.4-p23/bin/sh"
+/nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin/vglrun: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/9141n7v9la8kk8flzsnkzsvqlsd8wxia-bash-4.4-p23/bin/bash"
+/nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin/vgllogin: interpreter directive changed from "/bin/sh" to "/nix/store/9141n7v9la8kk8flzsnkzsvqlsd8wxia-bash-4.4-p23/bin/sh"
+/nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2/bin/vglconnect: interpreter directive changed from "/bin/sh" to "/nix/store/9141n7v9la8kk8flzsnkzsvqlsd8wxia-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/i4qxmp8zagklbrwa3g9c5qc9vxr1j092-virtualgl-lib-2.5.2...
+building '/nix/store/2m3d17mimkrfvdmjyamvbbz5wh64c3lk-virtualgl-2.5.2.drv'...
+/nix/store/n37jmykx5dfds9sjaynqx7n3c5b98lq3-virtualgl-2.5.2
+```
