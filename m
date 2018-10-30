@@ -1,41 +1,44 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] dbeaver: 5.2.1 -> 5.2.2 (#48442)
-Date: Tue, 30 Oct 2018 16:48:19 +0000
-Message-ID: <49472.patch.c06f5302f63a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] haskellPackages.shell-conduit: fix build
+Date: Tue, 30 Oct 2018 16:48:20 +0000
+Message-ID: <49472.patch.2334e37f5ae0@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/c06f5302f63af92c9ba0e10401f366e0c7bd7d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/2334e37f5ae0be9d490701a9d57ee667d3e57b88
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 22c12da8aa6e12e6c92f687dff4b47660bc1b6ee)
+(cherry picked from commit 096be6d9418e6ead24db1a56738d8a3086c298c5)
+Reason: the package is broken in NixOS stable.
 ---
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 681ee5b0bece..412a2e9d4fd0 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.2.1";
-+  version = "5.2.2";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0zm320cdpypv2s58gcg89mdkir9xpz1824dscfqkmahx89g1ma81";
-+    sha256 = "1rrj0c7ksvv9irsz9hb4ip30qgmzps4dy1nj4vl8mzzf389xa43n";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 4dc82d02b4b3..18b7784de441 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -103,18 +103,12 @@ self: super: {
    };
  
-   installPhase = ''
+   # Fix test trying to access /home directory
+-  shell-conduit = (overrideCabal super.shell-conduit (drv: {
++  shell-conduit = overrideCabal super.shell-conduit (drv: {
+     postPatch = "sed -i s/home/tmp/ test/Spec.hs";
+ 
+     # the tests for shell-conduit on Darwin illegitimatey assume non-GNU echo
+     # see: https://github.com/psibi/shell-conduit/issues/12
+     doCheck = !pkgs.stdenv.isDarwin;
+-  })).overrideScope (self: super: {
+-    # shell-conduit doesn't build with conduit 1.3
+-    # see https://github.com/psibi/shell-conduit/issues/15
+-    conduit = self.conduit_1_2_13_1;
+-    conduit-extra = self.conduit-extra_1_2_3_2;
+-    resourcet = self.resourcet_1_1_11;
+   });
+ 
+   # https://github.com/froozen/kademlia/issues/2
