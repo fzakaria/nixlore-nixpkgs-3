@@ -1,34 +1,31 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update nodejs-10_x to 10.13.0
-Date: Tue, 30 Oct 2018 12:21:43 +0000
-Message-ID: <49453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs-10_x: 10.12.0 -> 10.13.0
+Date: Tue, 30 Oct 2018 12:21:44 +0000
+Message-ID: <49453.patch.3751ae66f8a0@nixpkgs.nixlore.dev>
+In-Reply-To: <49453@nixpkgs.nixlore.dev>
+References: <49453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49453/commits/3751ae66f8a02a99336b795a9f642333a7bfe08d
 X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Release Notes](https://nodejs.org/en/blog/release/v10.13.0/)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/nodejs/v10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49453
-base-commit: d23d25ebbba59c34127c50817b396425c229d0b7
+diff --git a/pkgs/development/web/nodejs/v10.nix b/pkgs/development/web/nodejs/v10.nix
+index 471808980082..5d49128193d8 100644
+--- a/pkgs/development/web/nodejs/v10.nix
++++ b/pkgs/development/web/nodejs/v10.nix
+@@ -5,6 +5,6 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "10.12.0";
+-    sha256 = "1r0aqcxafha13ks8586x77n77zi88db259cpaix0y1ivdh6qkkfr";
++    version = "10.13.0";
++    sha256 = "0hg6z89lczjs4cc8ljqqdy4h1n5ccwclniyyj2651yr81imck04d";
+   }
