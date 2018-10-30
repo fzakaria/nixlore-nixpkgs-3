@@ -1,50 +1,66 @@
 From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sqlite-replication: initialize at 3.24.0+replication3
-Date: Tue, 30 Oct 2018 21:21:38 +0000
-Message-ID: <49491.patch.1bbe592f5b4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] dqlite: initialize at 0.2.4
+Date: Tue, 30 Oct 2018 21:21:39 +0000
+Message-ID: <49491.patch.94ffbb5a4a77@nixpkgs.nixlore.dev>
 In-Reply-To: <49491@nixpkgs.nixlore.dev>
 References: <49491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49491/commits/1bbe592f5b4f0f9945359f138fd651bddce0e4da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49491/commits/94ffbb5a4a775df410a3456a1f293c9505146483
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bf39304e533fe6a7823bf521d7f393d611801256)
+(cherry picked from commit 891277e6a9d659d4a270e3b36fc838098720f1de)
 ---
- pkgs/top-level/all-packages.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/development/libraries/dqlite/default.nix | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/libraries/dqlite/default.nix
 
+diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
+new file mode 100644
+index 000000000000..8cc7a0bba62e
+--- /dev/null
++++ b/pkgs/development/libraries/dqlite/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libuv, sqlite-replication }:
++
++with stdenv.lib;
++
++stdenv.mkDerivation rec {
++  name = "dqlite-${version}";
++  version = "0.2.4";
++
++  src = fetchFromGitHub {
++    owner = "CanonicalLtd";
++    repo = "dqlite";
++    rev = "v${version}";
++    sha256 = "03dikhjppraagyvjx4zbp7f5jfg74jivighxkwrbzrcy0g8pmcvd";
++  };
++
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++
++  buildInputs = [ libuv sqlite-replication ];
++
++  meta = {
++    description = "Expose a SQLite database over the network and replicate it across a cluster of peers";
++    homepage = https://github.com/CanonicalLtd/dqlite/;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ joko ];
++    platforms = platforms.unix;
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 63fdb37aa055..7ac76aa879e5 100644
+index 7ac76aa879e5..59e49b61cb56 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12146,6 +12146,27 @@ with pkgs;
+@@ -12167,6 +12167,8 @@ with pkgs;
+     '';
+   });
  
-   sqlite-jdbc = callPackage ../servers/sql/sqlite/jdbc { };
- 
-+  sqlite-replication = sqlite.overrideAttrs (oldAttrs: rec {
-+    name = "sqlite-${version}";
-+    version = "3.24.0+replication3";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "CanonicalLtd";
-+      repo = "sqlite";
-+      rev = "version-${version}";
-+      sha256 = "19557b7aick1pxk0gw013cf5jy42i7539qn1ziza8dzy16a6zs8b";
-+    };
-+    nativeBuildInputs = [ pkgs.tcl ];
-+    configureFlags = oldAttrs.configureFlags ++ [
-+      "--enable-replication"
-+      "--disable-amalgamation"
-+      "--disable-tcl"
-+    ];
-+    preConfigure = ''
-+      echo "D 2018-08-01T13:22:18" > manifest
-+      echo -n "c94dbda1a570c1ab180e7694afd3cc7116268c06" > manifest.uuid
-+    '';
-+  });
++  dqlite = callPackage ../development/libraries/dqlite { };
 +
    sqlcipher = lowPrio (callPackage ../development/libraries/sqlcipher {
      readline = null;
