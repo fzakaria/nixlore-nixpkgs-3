@@ -1,71 +1,54 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] nixpkgs docs: document isDerivation
-Date: Tue, 30 Oct 2018 16:47:51 +0000
-Message-ID: <49472.patch.1280a227f3ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixpkgs docs: document toDerivation
+Date: Tue, 30 Oct 2018 16:47:52 +0000
+Message-ID: <49472.patch.3736fcdc64a2@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/1280a227f3cef980757ad3a9bb092031126e9842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/3736fcdc64a2775a8f191acfbb3c2411117e1611
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f85a4ba9c30434f9e0a2e2a57489543304d29f42)
+(cherry picked from commit c547c3fe8262270ab8ddf129ec2bb8ebd4a38766)
 ---
- doc/functions/library/attrsets.xml | 43 ++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+ doc/functions/library/attrsets.xml | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
 diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index 78d05589aa8f..f671c5f4e4be 100644
+index f671c5f4e4be..222b4a882917 100644
 --- a/doc/functions/library/attrsets.xml
 +++ b/doc/functions/library/attrsets.xml
-@@ -1231,4 +1231,47 @@ lib.attrsets.genAttrs [ "foo" "bar" ] (name: "x_${name}")
+@@ -1274,4 +1274,30 @@ lib.attrsets.isDerivation "foobar"
       ]]></programlisting>
    </example>
   </section>
 +
-+ <section xml:id="function-library-lib.attrsets.isDerivation">
-+  <title><function>lib.attrsets.isDerivation</function></title>
++ <section xml:id="function-library-lib.attrsets.toDerivation">
++  <title><function>lib.attrsets.toDerivation</function></title>
 +
-+  <subtitle><literal>isDerivation :: Any -> Bool</literal>
++  <subtitle><literal>toDerivation :: Path -> Derivation</literal>
 +  </subtitle>
 +
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.isDerivation" />
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.toDerivation" />
 +
 +  <para>
-+   Check whether the argument is a derivation. Any set with <code>{ type =
-+   "derivation"; }</code> counts as a derivation.
++   Converts a store path to a fake derivation.
 +  </para>
 +
 +  <variablelist>
 +   <varlistentry>
 +    <term>
-+     <varname>value</varname>
++     <varname>path</varname>
 +    </term>
 +    <listitem>
 +     <para>
-+      The value which is possibly a derivation.
++      A store path to convert to a derivation.
 +     </para>
 +    </listitem>
 +   </varlistentry>
 +  </variablelist>
-+
-+  <example xml:id="function-library-lib.attrsets.isDerivation-example-true">
-+   <title>A package is a derivation</title>
-+<programlisting><![CDATA[
-+lib.attrsets.isDerivation (import <nixpkgs> {}).ruby
-+=> true
-+     ]]></programlisting>
-+  </example>
-+
-+  <example xml:id="function-library-lib.attrsets.isDerivation-example-false">
-+   <title>Anything else is not a derivation</title>
-+<programlisting><![CDATA[
-+lib.attrsets.isDerivation "foobar"
-+=> false
-+     ]]></programlisting>
-+  </example>
 + </section>
  </section>
