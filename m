@@ -1,79 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] pythonPackages.sorl_thumbnail: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:44 +0000
-Message-ID: <49434.patch.b8ba7b8cdda7@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] pythonPackages.sphinx_rtd_theme: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:45 +0000
+Message-ID: <49434.patch.43f44c87a820@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/b8ba7b8cdda7d53a2d21be3a0d232cba7b2e881b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/43f44c87a820ef7011a4349f79a5cca0fecd7b35
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sorl_thumbnail/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-------------
- 2 files changed, 25 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/sorl_thumbnail/default.nix
+ .../sphinx_rtd_theme/default.nix              | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 23 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sphinx_rtd_theme/default.nix
 
-diff --git a/pkgs/development/python-modules/sorl_thumbnail/default.nix b/pkgs/development/python-modules/sorl_thumbnail/default.nix
+diff --git a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
 new file mode 100644
-index 000000000000..a580f80f281e
+index 000000000000..69845d10c35e
 --- /dev/null
-+++ b/pkgs/development/python-modules/sorl_thumbnail/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sorl-thumbnail";
-+  version = "11.12";
++  pname = "sphinx_rtd_theme";
++  version = "0.2.5b2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "050b9kzbx7jvs3qwfxxshhis090hk128maasy8pi5wss6nx5kyw4";
++    sha256 = "0grf16fi4g0p3dfh11b1624ic34iqkjhf5i1g6hvsh4nlm0ll00q";
 +  };
 +
-+  # Disabled due to an improper configuration error when tested against django. This looks like something broken in the test cases for sorl.
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    homepage = http://sorl-thumbnail.readthedocs.org/en/latest/;
-+    description = "Thumbnails for Django";
++    description = "ReadTheDocs.org theme for Sphinx";
++    homepage = https://github.com/snide/sphinx_rtd_theme/;
 +    license = licenses.bsd3;
++    platforms = platforms.unix;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51e41287d592..929cff3e987f 100644
+index 929cff3e987f..85b8f3993f92 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3845,23 +3845,7 @@ in {
+@@ -3870,21 +3870,7 @@ in {
  
-   sockjs-tornado = callPackage ../development/python-modules/sockjs-tornado { };
+   hieroglyph = callPackage ../development/python-modules/hieroglyph { };
  
--  sorl_thumbnail = buildPythonPackage rec {
--    name = "sorl-thumbnail-11.12";
+-  sphinx_rtd_theme = buildPythonPackage (rec {
+-    name = "sphinx_rtd_theme-0.2.5b2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/sorl-thumbnail/${name}.tar.gz";
--      sha256 = "050b9kzbx7jvs3qwfxxshhis090hk128maasy8pi5wss6nx5kyw4";
+-      url = "mirror://pypi/s/sphinx_rtd_theme/${name}.tar.gz";
+-      sha256 = "0grf16fi4g0p3dfh11b1624ic34iqkjhf5i1g6hvsh4nlm0ll00q";
 -    };
--
--    # Disabled due to an improper configuration error when tested against django. This looks like something broken in the test cases for sorl.
--    doCheck = false;
 -
 -    meta = {
--      homepage = http://sorl-thumbnail.readthedocs.org/en/latest/;
--      description = "Thumbnails for Django";
+-      description = "ReadTheDocs.org theme for Sphinx";
+-      homepage = https://github.com/snide/sphinx_rtd_theme/;
 -      license = licenses.bsd3;
+-      platforms = platforms.unix;
 -    };
--  };
-+  sorl_thumbnail = callPackage ../development/python-modules/sorl_thumbnail { };
+-  });
++  sphinx_rtd_theme = callPackage ../development/python-modules/sphinx_rtd_theme { };
  
-   supervisor = callPackage ../development/python-modules/supervisor {};
+   guzzle_sphinx_theme = callPackage ../development/python-modules/guzzle_sphinx_theme { };
  
