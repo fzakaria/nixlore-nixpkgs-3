@@ -1,44 +1,33 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] [cpan2nix] perlPackages.DateTimeFormatFlexible: 0.26 -> 0.30
-Date: Tue, 30 Oct 2018 07:55:15 +0000
-Message-ID: <49439.patch.2d38436299d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] [cpan2nix] perlPackages.MooseXHasOptions: cleanup
+Date: Tue, 30 Oct 2018 07:55:16 +0000
+Message-ID: <49439.patch.75285b29e011@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/2d38436299d231f45781f4fdaf2c9ee80f3ad667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/75285b29e0110d44ce5b9e3ddb0d8f2aaef60b36
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 482760be4627..0fcf895c94c5 100644
+index 0fcf895c94c5..4e5a2ef014b6 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3603,16 +3603,17 @@ let self = _self // overrides; _self = with self; {
-   };
- 
-   DateTimeFormatFlexible = buildPerlPackage {
--    name = "DateTime-Format-Flexible-0.26";
-+    name = "DateTime-Format-Flexible-0.30";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/T/TH/THINC/DateTime-Format-Flexible-0.26.tar.gz;
--      sha256 = "436efbc5e87cc385112e1c44336427fea32df670caf2b7d6dbb7a113ac6e693d";
-+      url = mirror://cpan/authors/id/T/TH/THINC/DateTime-Format-Flexible-0.30.tar.gz;
-+      sha256 = "e7974e0492d7801682b400dd8e9a6fbfd8a56602942883cd7867a2008734cca4";
+@@ -10075,8 +10075,8 @@ let self = _self // overrides; _self = with self; {
+       url = mirror://cpan/authors/id/P/PS/PSHANGOV/MooseX-Has-Options-0.003.tar.gz;
+       sha256 = "07c21cf8ed500b272020ff8da19f194728bb414e0012a2f0cc54ef2ef6222a68";
      };
--    propagatedBuildInputs = [ DateTime DateTimeFormatBuilder DateTimeTimeZone ListMoreUtils ModulePluggable TestMockTime ];
-+    propagatedBuildInputs = [ DateTimeFormatBuilder ListMoreUtils ModulePluggable ];
+-    buildInputs = [ Moose TestMost namespaceautoclean ];
+-    propagatedBuildInputs = [ ClassLoad ListMoreUtils PackageStash StringRewritePrefix ];
++    buildInputs = [ Moose TestDeep TestDifferences TestException TestMost TestWarn namespaceautoclean ];
++    propagatedBuildInputs = [ ClassLoad ListMoreUtils StringRewritePrefix ];
      meta = {
-       description = "Flexibly parse strings and turn them into DateTime objects";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-+    buildInputs = [ TestException TestMockTime TestNoWarnings ];
-   };
- 
-   DateTimeFormatHTTP = buildPerlModule rec {
+       homepage = https://github.com/pshangov/moosex-has-options;
+       description = "Succinct options for Moose";
