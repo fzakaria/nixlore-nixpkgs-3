@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbolt: cleanup
-Date: Tue, 30 Oct 2018 22:55:13 +0000
-Message-ID: <49495.c434499590@nixpkgs.nixlore.dev>
-In-Reply-To: <49495@nixpkgs.nixlore.dev>
-References: <49495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-terminal: add missing gsettings schema dependency
+Date: Tue, 30 Oct 2018 22:55:52 +0000
+Message-ID: <49496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49495#issuecomment-434499590
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49496
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49495&attempt_id=68814dbd-48f9-473d-9833-01161270d5cb)
+###### Motivation for this change
+Currently, if you open xfce4-terminal, open "Preferences" and close the preferences window, all your xfce4-terminals will crash with the error:
+`GLib-GIO-ERROR **: 18:49:55.854: No GSettings schemas are installed on the system`
 
-Attempted: thunderbolt
+This fixes that error.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/bin/tbtadm
-shrinking /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/bin/tbtacl-write
-gzipping man pages under /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/bin
-patching script interpreter paths in /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3
-/nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/bin/tbtacl: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3/bin/tbtxdomain: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3...
-/nix/store/hjbpvfhn9cm5wybay8fykw3ma42w5jwp-thunderbolt-0.9.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49496
+base-commit: 5e5e57c5728722450091160b2b0dbf53a311b230
