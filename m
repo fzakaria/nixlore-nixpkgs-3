@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] [cpan2nix] perlPackages.TestRunPluginBreakOnFailure: cleanup
-Date: Tue, 30 Oct 2018 07:55:29 +0000
-Message-ID: <49439.patch.3594e94913e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] [cpan2nix] perlPackages.TestRunPluginColorFileVerdicts: cleanup
+Date: Tue, 30 Oct 2018 07:55:30 +0000
+Message-ID: <49439.patch.a21e83904c82@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/3594e94913e7d58a78cbd4b9bb88afd47c06cf20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a21e83904c82ca0bd24f261651f4c8aea6530fde
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7c5ec96e2b63..cae28e6f0826 100644
+index cae28e6f0826..cdb0b180ac69 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14931,14 +14931,14 @@ let self = _self // overrides; _self = with self; {
+@@ -14946,14 +14946,14 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
--  TestRunPluginBreakOnFailure = buildPerlPackage rec {
-+  TestRunPluginBreakOnFailure = buildPerlModule rec {
-     name = "Test-Run-Plugin-BreakOnFailure-v0.0.5";
+-  TestRunPluginColorFileVerdicts = buildPerlPackage rec {
++  TestRunPluginColorFileVerdicts = buildPerlModule rec {
+     name = "Test-Run-Plugin-ColorFileVerdicts-0.0124";
      src = fetchurl {
        url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-       sha256 = "e422eb64a2fa6ae59837312e37ab88d68b4945148eb436a3774faed5074f0430";
+       sha256 = "0418f03abe241f5a3c2a2ab3dd2679d11eee42c9e1f5b5a6ea80d9e238374302";
      };
--    buildInputs = [ ModuleBuild TestTrap YAMLLibYAML ];
--    propagatedBuildInputs = [ MROCompat Moose TestRun TestRunCmdLine ];
-+    buildInputs = [ TestRun TestRunCmdLine TestTrap YAMLLibYAML ];
+-    buildInputs = [ ModuleBuild ];
+-    propagatedBuildInputs = [ MROCompat Moose TestRun TestRunCmdLine ] ++ moreInputs;
++    buildInputs = [ TestRun TestRunCmdLine TestTrap ];
 +    propagatedBuildInputs = [ Moose ];
+     moreInputs = [ TestTrap ]; # Added because tests were failing without it
+     doCheck=true;
      meta = {
-       homepage = http://web-cpan.shlomifish.org/modules/Test-Run/;
-       description = "Stop processing the entire test suite";
