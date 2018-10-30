@@ -1,40 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] [cpan2nix] perlPackages.CatalystActionREST: 1.20 -> 1.21
-Date: Tue, 30 Oct 2018 07:56:10 +0000
-Message-ID: <49439.patch.98f1de8a5077@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] [cpan2nix] perlPackages.CatalystPluginStatusMessage: cleanup
+Date: Tue, 30 Oct 2018 07:56:11 +0000
+Message-ID: <49439.patch.72452b731d13@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/98f1de8a5077e5fdb76461649a3357d0685075b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/72452b731d138b7363f873d7580e3934afa8c136
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a26f74898323..aef9c53516b2 100644
+index aef9c53516b2..97c68a697239 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1172,13 +1172,13 @@ let self = _self // overrides; _self = with self; {
-   };
- 
-   CatalystActionREST = buildPerlPackage rec {
--    name = "Catalyst-Action-REST-1.20";
-+    name = "Catalyst-Action-REST-1.21";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Action-REST-1.20.tar.gz;
--      sha256 = "c0470541ec0016b837db3186ed77915813c8b856b941db89b86db8602e31ead6";
-+      url = mirror://cpan/authors/id/J/JJ/JJNAPIORK/Catalyst-Action-REST-1.21.tar.gz;
-+      sha256 = "ccf81bba5200d3a0ad6901f923af173a3d4416618aea08a6938baaffdef4cb20";
+@@ -1643,7 +1643,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/H/HK/HKCLARK/${name}.tar.gz";
+       sha256 = "649c894ab16f9f48ada8f9cc599a7ecbb8891ab3761ff6fd510520c6de407c1f";
      };
-     buildInputs = [ TestRequires ];
--    propagatedBuildInputs = [ CatalystRuntime ClassInspector JSONMaybeXS MROCompat ModulePluggable Moose ParamsValidate URIFind namespaceautoclean ];
-+    propagatedBuildInputs = [ CatalystRuntime URIFind ];
+-    propagatedBuildInputs = [ CatalystRuntime SubName strictures ];
++    propagatedBuildInputs = [ CatalystRuntime strictures ];
      meta = {
-       description = "Automated REST Method Dispatching";
+       description = "Handle passing of status messages between screens of a web application";
        license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
