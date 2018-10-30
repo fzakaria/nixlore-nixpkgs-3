@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bamf: 0.5.3 -> 2018-02-07, fix build
-Date: Tue, 30 Oct 2018 19:08:12 +0000
-Message-ID: <49468.merged.1540926492@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 19:08:20 +0000
+Message-ID: <49468.c434431133@nixpkgs.nixlore.dev>
 In-Reply-To: <49468@nixpkgs.nixlore.dev>
 References: <49468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49468#issuecomment-434431133
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92fcce46412f54d451c834e7fc383a06c5a2936e.
+Thanks for taking care of this.
