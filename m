@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.cypari2: 1.3.1 -> 2.0.1
-Date: Tue, 30 Oct 2018 12:22:48 +0000
-Message-ID: <49446.c434279351@nixpkgs.nixlore.dev>
-In-Reply-To: <49446@nixpkgs.nixlore.dev>
-References: <49446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Tue, 30 Oct 2018 12:23:17 +0000
+Message-ID: <49158.c434279478@nixpkgs.nixlore.dev>
+In-Reply-To: <49158@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49446#issuecomment-434279351
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-434279478
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Issue is https://github.com/systemd/systemd/issues/9883, fixed by https://github.com/systemd/systemd/pull/9885. Should probably open a separate PR for the meson upgrade.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=34e70390-ff15-4f62-a6e4-e76334b06b2e)
+
+Attempted: python2.pkgs.aioh2, python3.pkgs.aioh2, python3.pkgs.aiohttp-remotes, python2.pkgs.priority, python3.pkgs.priority, doh-proxy
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/k9d09bcfa9g8f70a3ar44naiy9sdb4ac-doh-proxy-0.0.8/bin/doh-client'...
+wrapping `/nix/store/k9d09bcfa9g8f70a3ar44naiy9sdb4ac-doh-proxy-0.0.8/bin/doh-httpproxy'...
+wrapping `/nix/store/k9d09bcfa9g8f70a3ar44naiy9sdb4ac-doh-proxy-0.0.8/bin/doh-proxy'...
+wrapping `/nix/store/k9d09bcfa9g8f70a3ar44naiy9sdb4ac-doh-proxy-0.0.8/bin/doh-stub'...
+/nix/store/z2dm1zyd9a9djxbqzif7qbd20k1qir4k-python2.7-aioh2-0.2.2
+/nix/store/k24ay9yqpkk3k9cdang1idpy2ly03ivk-python3.6-aioh2-0.2.2
+/nix/store/g6ydw8rbjrnjpb077mslyhw2wazbalz6-python3.6-aiohttp_remotes-0.1.2
+/nix/store/1kvymgbgxvysyf42gqrq2qymfcasczsl-python2.7-priority-1.3.0
+/nix/store/d19pl7k6x9sggvi43i49i7qqi4rhkz7h-python3.6-priority-1.3.0
+/nix/store/k9d09bcfa9g8f70a3ar44naiy9sdb4ac-doh-proxy-0.0.8
+```
