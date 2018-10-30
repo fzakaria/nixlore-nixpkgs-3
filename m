@@ -1,99 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pythonPackages.clint: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:32 +0000
-Message-ID: <49434.patch.28d2a28d954c@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] pythonPackages.argh: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:33 +0000
+Message-ID: <49434.patch.27648d41f0df@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/28d2a28d954c5811ba5ce023c91bb2b4dd856730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/27648d41f0df77a2d4b2e97e62b9c907380ebe52
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/clint/default.nix          | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +----------
- 2 files changed, 40 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/clint/default.nix
+ .../python-modules/argh/default.nix           | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +----------
+ 2 files changed, 34 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/argh/default.nix
 
-diff --git a/pkgs/development/python-modules/clint/default.nix b/pkgs/development/python-modules/clint/default.nix
+diff --git a/pkgs/development/python-modules/argh/default.nix b/pkgs/development/python-modules/argh/default.nix
 new file mode 100644
-index 000000000000..602ab00b0849
+index 000000000000..04508b3cc1e8
 --- /dev/null
-+++ b/pkgs/development/python-modules/clint/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/argh/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, python
++, pytest
++, py
 +, mock
-+, blessings
-+, nose
-+, nose_progressive
-+, pillow
-+, args
 +, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "clint";
-+  version = "0.5.1";
++  pname = "argh";
++  version = "0.26.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1an5lkkqk1zha47198p42ji3m94xmzx1a03dn7866m87n4r4q8h5";
++    sha256 = "1nqham81ihffc9xmw85dz3rg3v90rw7h0dp3dy0bh3qkp4n499q6";
 +  };
 +
-+  LC_ALL="en_US.UTF-8";
++  buildInputs = [ pytest py mock pkgs.glibcLocales ];
 +
 +  checkPhase = ''
-+    ${python.interpreter} test_clint.py
++    export LANG="en_US.UTF-8"
++    py.test
 +  '';
 +
-+  buildInputs = [ mock nose nose_progressive pkgs.glibcLocales ];
-+  propagatedBuildInputs = [ pillow blessings args ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/kennethreitz/clint;
-+    description = "Python Command Line Interface Tools";
-+    license = licenses.isc;
++    homepage = http://github.com/neithere/argh/;
++    description = "An unobtrusive argparse wrapper with natural syntax";
++    license = licenses.lgpl2;
 +    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8efc89298afb..20e41b371021 100644
+index 20e41b371021..5bea3b04787d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3809,28 +3809,7 @@ in {
+@@ -3811,25 +3811,7 @@ in {
  
-   pilkit = callPackage ../development/python-modules/pilkit { };
+   clint = callPackage ../development/python-modules/clint { };
  
--  clint = buildPythonPackage rec {
--    name = "clint-0.5.1";
+-  argh = buildPythonPackage rec {
+-    name = "argh-0.26.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/clint/${name}.tar.gz";
--      sha256 = "1an5lkkqk1zha47198p42ji3m94xmzx1a03dn7866m87n4r4q8h5";
+-      url = "mirror://pypi/a/argh/${name}.tar.gz";
+-      sha256 = "1nqham81ihffc9xmw85dz3rg3v90rw7h0dp3dy0bh3qkp4n499q6";
 -    };
 -
--
--    LC_ALL="en_US.UTF-8";
--
 -    checkPhase = ''
--      ${python.interpreter} test_clint.py
+-      export LANG="en_US.UTF-8"
+-      py.test
 -    '';
 -
--    buildInputs = with self; [ mock blessings nose nose_progressive pkgs.glibcLocales ];
--    propagatedBuildInputs = with self; [ pillow blessings args ];
+-    buildInputs = with self; [ pytest py mock pkgs.glibcLocales ];
 -
 -    meta = {
 -      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
-+  clint = callPackage ../development/python-modules/clint { };
++  argh = callPackage ../development/python-modules/argh { };
  
-   argh = buildPythonPackage rec {
-     name = "argh-0.26.1";
+   nose_progressive = buildPythonPackage rec {
+     name = "nose-progressive-1.5.1";
