@@ -1,33 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jemalloc: 5.0.1 -> 5.1.0
-Date: Tue, 30 Oct 2018 22:35:01 +0000
-Message-ID: <49374.c434494582@nixpkgs.nixlore.dev>
-In-Reply-To: <49374@nixpkgs.nixlore.dev>
-References: <49374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] libgit2: bump for bug fixes as well as security fixes
+Date: Tue, 30 Oct 2018 22:36:03 +0000
+Message-ID: <49494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49374#issuecomment-434494582
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49494
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49374&attempt_id=44e4f411-bbe6-4d70-82c5-f446bf8489de)
+Bump pygit2 as well, not tested beyond building.
 
-Attempted: neovim, mariadb
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rsyslog
+---
 
-Partial log (click to expand)
-```
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmariadb.3.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmysqld.19.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmariadb.3.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmysqld.19.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmariadb.3.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmysqld.19.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmariadb.3.dylib: fixing dylib
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17/lib/libmysqld.19.dylib: fixing dylib
-/nix/store/c4x0bya7ralwyvvb0f23gndrfdnigc3f-neovim-0.3.1
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49494
+base-commit: 5e5e57c5728722450091160b2b0dbf53a311b230
