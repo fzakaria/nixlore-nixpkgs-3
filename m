@@ -1,72 +1,52 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixpkgs docs: document mapAttrsRecursiveCond
-Date: Tue, 30 Oct 2018 16:47:49 +0000
-Message-ID: <49472.patch.27b549342b3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nixpkgs docs: document genAttrs
+Date: Tue, 30 Oct 2018 16:47:50 +0000
+Message-ID: <49472.patch.16c53e041bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/27b549342b3d22e69294238a8ab40730133315e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/16c53e041bc6f0f55fc00f4c959d677bc978cf20
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d664b8f5e3aeff8d6cf826d103bca342a7cf81c2)
+(cherry picked from commit ef05e1057b91647b7c2662437fd658e8b0286e80)
 ---
- doc/functions/library/attrsets.xml | 123 +++++++++++++++++++++++++++++
- 1 file changed, 123 insertions(+)
+ doc/functions/library/attrsets.xml | 59 ++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
 
 diff --git a/doc/functions/library/attrsets.xml b/doc/functions/library/attrsets.xml
-index 5d8182cc6097..7a8ce95fd030 100644
+index 7a8ce95fd030..78d05589aa8f 100644
 --- a/doc/functions/library/attrsets.xml
 +++ b/doc/functions/library/attrsets.xml
-@@ -1049,4 +1049,127 @@ mapAttrsRecursive
-     ]]></programlisting>
+@@ -1172,4 +1172,63 @@ lib.attrsets.mapAttrsRecursiveCond
    </example>
   </section>
+ 
++ <section xml:id="function-library-lib.attrsets.genAttrs">
++  <title><function>lib.attrsets.genAttrs</function></title>
 +
-+ <section xml:id="function-library-lib.attrsets.mapAttrsRecursiveCond">
-+  <title><function>lib.attrsets.mapAttrsRecursiveCond</function></title>
-+
-+  <subtitle><literal>mapAttrsRecursiveCond :: (AttrSet -> Bool) -> ([ String ] -> Any -> Any) -> AttrSet -> AttrSet</literal>
++  <subtitle><literal>genAttrs :: [ String ] -> (String -> Any) -> AttrSet</literal>
 +  </subtitle>
 +
-+  <xi:include href="./locations.xml" xpointer="lib.attrsets.mapAttrsRecursiveCond" />
++  <xi:include href="./locations.xml" xpointer="lib.attrsets.genAttrs" />
 +
 +  <para>
-+   Like <function>mapAttrsRecursive</function>, but it takes an additional
-+   predicate function that tells it whether to recursive into an attribute set.
-+   If it returns false, <function>mapAttrsRecursiveCond</function> does not
-+   recurse, but does apply the map function. It is returns true, it does
-+   recurse, and does not apply the map function.
++   Generate an attribute set by mapping a function over a list of attribute
++   names.
 +  </para>
 +
 +  <variablelist>
 +   <varlistentry>
 +    <term>
-+     <varname>cond</varname>
++     <varname>names</varname>
 +    </term>
 +    <listitem>
 +     <para>
-+      <literal>(AttrSet -> Bool)</literal>
++      Names of values in the resulting attribute set.
 +     </para>
-+     <para>
-+      Determine if <function>mapAttrsRecursive</function> should recurse deeper
-+      in to the attribute set.
-+     </para>
-+     <variablelist>
-+      <varlistentry>
-+       <term>
-+        <varname>attributeset</varname>
-+       </term>
-+       <listitem>
-+        <para>
-+         An attribute set.
-+        </para>
-+       </listitem>
-+      </varlistentry>
-+     </variablelist>
 +    </listitem>
 +   </varlistentry>
 +   <varlistentry>
@@ -75,77 +55,33 @@ index 5d8182cc6097..7a8ce95fd030 100644
 +    </term>
 +    <listitem>
 +     <para>
-+      <literal>[ String ] -> Any -> Any</literal>
++      <literal>String -> Any</literal>
 +     </para>
 +     <para>
-+      Given a list of attribute names and value, return a new value.
++      Takes the name of the attribute and return the attribute's value.
 +     </para>
 +     <variablelist>
 +      <varlistentry>
 +       <term>
-+        <varname>name_path</varname>
++        <varname>name</varname>
 +       </term>
 +       <listitem>
 +        <para>
-+         The list of attribute names to this value.
-+        </para>
-+        <para>
-+         For example, the <varname>name_path</varname> for the
-+         <literal>example</literal> string in the attribute set <literal>{ foo
-+         = { bar = "example"; }; }</literal> is <literal>[ "foo" "bar"
-+         ]</literal>.
-+        </para>
-+       </listitem>
-+      </varlistentry>
-+      <varlistentry>
-+       <term>
-+        <varname>value</varname>
-+       </term>
-+       <listitem>
-+        <para>
-+         The attribute's value.
++         The name of the attribute to generate a value for.
 +        </para>
 +       </listitem>
 +      </varlistentry>
 +     </variablelist>
 +    </listitem>
 +   </varlistentry>
-+   <varlistentry>
-+    <term>
-+     <varname>set</varname>
-+    </term>
-+    <listitem>
-+     <para>
-+      The attribute set to recursively map over.
-+     </para>
-+    </listitem>
-+   </varlistentry>
 +  </variablelist>
 +
-+  <example xml:id="function-library-lib.attrsets.mapAttrsRecursiveCond-example">
-+   <title>Only convert attribute values to JSON if the containing attribute set is marked for recursion</title>
++  <example xml:id="function-library-lib.attrsets.genAttrs-example">
++   <title>Generate an attrset based on names only</title>
 +<programlisting><![CDATA[
-+lib.attrsets.mapAttrsRecursiveCond
-+  ({ recurse ? false, ... }: recurse)
-+  (name: value: builtins.toJSON value)
-+  {
-+    dorecur = {
-+      recurse = true;
-+      hello = "there";
-+    };
-+    dontrecur = {
-+      converted-to- = "json";
-+    };
-+  }
-+=> {
-+     dorecur = {
-+       hello = "\"there\"";
-+       recurse = "true";
-+     };
-+     dontrecur = "{\"converted-to\":\"json\"}";
-+   }
-+    ]]></programlisting>
++lib.attrsets.genAttrs [ "foo" "bar" ] (name: "x_${name}")
++=> { foo = "x_foo"; bar = "x_bar"; }
++     ]]></programlisting>
 +  </example>
 + </section>
-+
  </section>
