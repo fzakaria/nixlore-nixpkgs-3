@@ -1,27 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zstd: init at 1.3.5.1
-Date: Tue, 30 Oct 2018 12:20:15 +0000
-Message-ID: <49339.rc229283172@nixpkgs.nixlore.dev>
-In-Reply-To: <49339.rc228885862@nixpkgs.nixlore.dev>
-References: <49339@nixpkgs.nixlore.dev> <49339.rc228885862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update nodejs-10_x to 10.13.0
+Date: Tue, 30 Oct 2018 12:21:43 +0000
+Message-ID: <49453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49339#discussion_r229283172
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49453
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zstd/default.nix b/pkgs/development/python-modules/zstd/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0d1ixayncfvikxckj78kr11l1h83zid04b7xfhf18ji8ykqz6fy0";
-> +  };
-> +
-> +  # No such file or directory: 'tests'
-> +  doCheck = false;
+###### Motivation for this change
 
-That's exactly what I meant. You can stick to `fetchPypi` now (it's even preferrable because then we can auto-upgrade).
+[Release Notes](https://nodejs.org/en/blog/release/v10.13.0/)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49453
+base-commit: d23d25ebbba59c34127c50817b396425c229d0b7
