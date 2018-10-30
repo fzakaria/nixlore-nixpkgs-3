@@ -1,95 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] pythonPackges.pilkit: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:31 +0000
-Message-ID: <49434.patch.60222bc31b11@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] pythonPackages.clint: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:32 +0000
+Message-ID: <49434.patch.28d2a28d954c@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/60222bc31b116f07ce69b5b7ed5c2d2676b0bb5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/28d2a28d954c5811ba5ce023c91bb2b4dd856730
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pilkit/default.nix         | 36 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------
- 2 files changed, 37 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/pilkit/default.nix
+ .../python-modules/clint/default.nix          | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +----------
+ 2 files changed, 40 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/clint/default.nix
 
-diff --git a/pkgs/development/python-modules/pilkit/default.nix b/pkgs/development/python-modules/pilkit/default.nix
+diff --git a/pkgs/development/python-modules/clint/default.nix b/pkgs/development/python-modules/clint/default.nix
 new file mode 100644
-index 000000000000..eab44b3724a2
+index 000000000000..602ab00b0849
 --- /dev/null
-+++ b/pkgs/development/python-modules/pilkit/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/development/python-modules/clint/default.nix
+@@ -0,0 +1,39 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pillow
-+, nose_progressive
-+, nose
++, python
 +, mock
 +, blessings
++, nose
++, nose_progressive
++, pillow
++, args
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pilkit";
-+  version = "1.1.4";
++  pname = "clint";
++  version = "0.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "e00585f5466654ea2cdbf7decef9862cb00e16fd363017fa7ef6623a16b0d2c7";
++    sha256 = "1an5lkkqk1zha47198p42ji3m94xmzx1a03dn7866m87n4r4q8h5";
 +  };
 +
-+  preConfigure = ''
-+    substituteInPlace setup.py --replace 'nose==1.2.1' 'nose'
++  LC_ALL="en_US.UTF-8";
++
++  checkPhase = ''
++    ${python.interpreter} test_clint.py
 +  '';
 +
-+  # tests fail, see https://github.com/matthewwithanm/pilkit/issues/9
-+  doCheck = false;
-+
-+  buildInputs = [ pillow nose_progressive nose mock blessings ];
++  buildInputs = [ mock nose nose_progressive pkgs.glibcLocales ];
++  propagatedBuildInputs = [ pillow blessings args ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/matthewwithanm/pilkit/;
-+    description = "A collection of utilities and processors for the Python Imaging Libary";
-+    license = licenses.bsd0;
++    homepage = https://github.com/kennethreitz/clint;
++    description = "Python Command Line Interface Tools";
++    license = licenses.isc;
 +    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33168a0b93dd..8efc89298afb 100644
+index 8efc89298afb..20e41b371021 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3807,27 +3807,7 @@ in {
+@@ -3809,28 +3809,7 @@ in {
  
-   sympy = callPackage ../development/python-modules/sympy { };
+   pilkit = callPackage ../development/python-modules/pilkit { };
  
--  pilkit = buildPythonPackage rec {
--    name = "pilkit-1.1.4";
+-  clint = buildPythonPackage rec {
+-    name = "clint-0.5.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pilkit/${name}.tar.gz";
--      sha256 = "e00585f5466654ea2cdbf7decef9862cb00e16fd363017fa7ef6623a16b0d2c7";
+-      url = "mirror://pypi/c/clint/${name}.tar.gz";
+-      sha256 = "1an5lkkqk1zha47198p42ji3m94xmzx1a03dn7866m87n4r4q8h5";
 -    };
 -
--    preConfigure = ''
--      substituteInPlace setup.py --replace 'nose==1.2.1' 'nose'
+-
+-    LC_ALL="en_US.UTF-8";
+-
+-    checkPhase = ''
+-      ${python.interpreter} test_clint.py
 -    '';
 -
--    # tests fail, see https://github.com/matthewwithanm/pilkit/issues/9
--    doCheck = false;
--
--    buildInputs = with self; [ pillow nose_progressive nose mock blessings ];
+-    buildInputs = with self; [ mock blessings nose nose_progressive pkgs.glibcLocales ];
+-    propagatedBuildInputs = with self; [ pillow blessings args ];
 -
 -    meta = {
 -      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
-+  pilkit = callPackage ../development/python-modules/pilkit { };
++  clint = callPackage ../development/python-modules/clint { };
  
-   clint = buildPythonPackage rec {
-     name = "clint-0.5.1";
+   argh = buildPythonPackage rec {
+     name = "argh-0.26.1";
