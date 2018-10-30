@@ -1,39 +1,58 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] xmr-stak: 2.4.7 -> 2.5.0
-Date: Tue, 30 Oct 2018 16:49:03 +0000
-Message-ID: <49472.patch.b183e85a77a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] monero-gui: 0.12.3.0 -> 0.13.0.2
+Date: Tue, 30 Oct 2018 16:49:04 +0000
+Message-ID: <49472.patch.fae2c59469fb@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/b183e85a77a178c936898fa0f6cf05daff98bb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/fae2c59469fb6938e2b2e0cc7636e5db000f183b
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6dc4ae5eb237b709dcb1b637b6b3a733fdc1f616)
+(cherry picked from commit 8e15e9c45235f015bb7cfbb634fd5f91a03acbb2)
 ---
- pkgs/applications/misc/xmr-stak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/monero-gui/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
-index b98d10efdee1..877a25fe662e 100644
---- a/pkgs/applications/misc/xmr-stak/default.nix
-+++ b/pkgs/applications/misc/xmr-stak/default.nix
-@@ -12,13 +12,13 @@ in
+diff --git a/pkgs/applications/altcoins/monero-gui/default.nix b/pkgs/applications/altcoins/monero-gui/default.nix
+index 49b8db51bcc8..c26df670930b 100644
+--- a/pkgs/applications/altcoins/monero-gui/default.nix
++++ b/pkgs/applications/altcoins/monero-gui/default.nix
+@@ -5,20 +5,20 @@
+ , qtlocation, qtquickcontrols2, qtwebchannel
+ , qtwebengine, qtx11extras, qtxmlpatterns
+ , monero, unbound, readline, boost, libunwind
+-, pcsclite, zeromq, cppzmq, pkgconfig
++, libsodium, pcsclite, zeromq, cppzmq, pkgconfig
+ }:
  
- stdenv'.mkDerivation rec {
-   name = "xmr-stak-${version}";
--  version = "2.4.7";
-+  version = "2.5.0";
+ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "monero-gui-${version}";
+-  version = "0.12.3.0";
++  version = "0.13.0.2";
  
    src = fetchFromGitHub {
-     owner = "fireice-uk";
-     repo = "xmr-stak";
-     rev = "${version}";
--    sha256 = "072gapchmd05ir5ygrvbgdhpjhm7pdjyl61n1ykxzvnvi81z6817";
-+    sha256 = "1qls0rai9c1cszcqqqmhcdvcsmm23w1jxzlq2b035apkz7ywbxjl";
+     owner  = "monero-project";
+     repo   = "monero-gui";
+     rev    = "v${version}";
+-    sha256 = "1ry0455cgirkc6n46qnlv5p49axjllil78xmx6469nbp3a2r3z7i";
++    sha256 = "02419rqi3zfy6yjyw3b3gvkbxh2ypdfpijiiklc7lyblb9nnjr68";
    };
  
-   NIX_CFLAGS_COMPILE = "-O3";
+   nativeBuildInputs = [ qmake pkgconfig ];
+@@ -28,8 +28,8 @@ stdenv.mkDerivation rec {
+     qtdeclarative qtlocation qtquickcontrols2
+     qtwebchannel qtwebengine qtx11extras
+     qtxmlpatterns monero unbound readline
+-    boost libunwind pcsclite zeromq cppzmq
+-    makeWrapper
++    boost libunwind libsodium pcsclite zeromq
++    cppzmq makeWrapper
+   ];
+ 
+   patches = [
