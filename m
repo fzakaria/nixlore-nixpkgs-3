@@ -1,78 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] pythonPackages.sphinxcontrib_newsfeed: refactor move to ypthon-modules
-Date: Tue, 30 Oct 2018 04:53:49 +0000
-Message-ID: <49434.patch.b92275305346@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] pythonPackages.sphinxcontrib_plantuml: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:50 +0000
+Message-ID: <49434.patch.44713571fc1c@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/b92275305346ea38f8253a1f71ffb30054a8864a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/44713571fc1cf57973dcbb248fe395441c87c321
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinxcontrib_newsfeed/default.nix        | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 25 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
+ .../sphinxcontrib_plantuml/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +------------
+ 2 files changed, 29 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix b/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
 new file mode 100644
-index 000000000000..2dfaf7dbc143
+index 000000000000..3b9119d6651d
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib_newsfeed/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, sphinx
++, plantuml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinxcontrib-newsfeed";
-+  version = "0.1.4";
++  pname = "sphinxcontrib-plantuml";
++  version = "0.7";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1d7gam3mn8v4in4p16yn3v10vps7nnaz6ilw99j4klij39dqd37p";
++    sha256 = "011yprqf41dcm1824zgk2w8vi9115286pmli6apwhlrsxc6b6cwv";
 +  };
 +
-+  propagatedBuildInputs = [ sphinx ];
++  # No tests included.
++  doCheck = false;
++
++  propagatedBuildInputs = [ sphinx plantuml ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Extension for adding a simple Blog, News or Announcements section to a Sphinx website";
-+    homepage = https://bitbucket.org/prometheus/sphinxcontrib-newsfeed;
-+    license = licenses.bsd2;
++    description = "Provides a Sphinx domain for embedding UML diagram with PlantUML";
++    homepage = https://bitbucket.org/birkenfeld/sphinx-contrib;
++    license = with licenses; [ bsd2 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2baf62af4fe4..19999b9fb82a 100644
+index 19999b9fb82a..4f006f0f5565 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3886,22 +3886,7 @@ in {
+@@ -3888,25 +3888,7 @@ in {
  
-   sphinx-navtree = callPackage ../development/python-modules/sphinx-navtree {};
+   sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
  
--  sphinxcontrib_newsfeed = buildPythonPackage (rec {
--    name = "sphinxcontrib-newsfeed-${version}";
--    version = "0.1.4";
+-  sphinxcontrib_plantuml = buildPythonPackage (rec {
+-    name = "sphinxcontrib-plantuml-0.7";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/sphinxcontrib-newsfeed/${name}.tar.gz";
--      sha256 = "1d7gam3mn8v4in4p16yn3v10vps7nnaz6ilw99j4klij39dqd37p";
+-      url = "mirror://pypi/s/sphinxcontrib-plantuml/${name}.tar.gz";
+-      sha256 = "011yprqf41dcm1824zgk2w8vi9115286pmli6apwhlrsxc6b6cwv";
 -    };
 -
--    propagatedBuildInputs = with self; [sphinx];
+-    # No tests included.
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [sphinx plantuml];
 -
 -    meta = {
--      description = "Extension for adding a simple Blog, News or Announcements section to a Sphinx website";
--      homepage = https://bitbucket.org/prometheus/sphinxcontrib-newsfeed;
--      license = licenses.bsd2;
+-      description = "Provides a Sphinx domain for embedding UML diagram with PlantUML";
+-      homepage = https://bitbucket.org/birkenfeld/sphinx-contrib;
+-      license = with licenses; [ bsd2 ];
 -    };
 -  });
-+  sphinxcontrib_newsfeed = callPackage ../development/python-modules/sphinxcontrib_newsfeed { };
++  sphinxcontrib_plantuml = callPackage ../development/python-modules/sphinxcontrib_plantuml { };
  
-   sphinxcontrib_plantuml = buildPythonPackage (rec {
-     name = "sphinxcontrib-plantuml-0.7";
+   sphinxcontrib-spelling = buildPythonPackage (rec {
+     name = "${pname}-${version}";
