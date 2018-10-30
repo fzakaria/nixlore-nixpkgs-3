@@ -1,21 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tomcat: add purifyOnStart option
-Date: Mon, 29 Oct 2018 23:05:12 +0000
-Message-ID: <44303.c434113107@nixpkgs.nixlore.dev>
-In-Reply-To: <44303@nixpkgs.nixlore.dev>
-References: <44303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
+Date: Tue, 30 Oct 2018 12:43:56 +0000
+Message-ID: <44439.c434285785@nixpkgs.nixlore.dev>
+In-Reply-To: <44439@nixpkgs.nixlore.dev>
+References: <44439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44303#issuecomment-434113107
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-434285785
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pvgoran yes, you can remove everything. Those who don't want this behavior should remove `purifyOnStart = true;` declaration.
-EDIT: maybe leave logs?
+Absent any reply from @Ericson2314 about whether `builtins.currentSystem` is correctly used here and given it can certainly be fixed after the fact if it is not, I added a TODO item, squashed and rebased on `master`.
 
-@7c6f434c 
-> Is there a need to add an option to extend the whitelist?
+I have tested that `nix-build . -A opensmtpd.meta.tests -A dovecot.meta.tests` correctly passes, as well as that the manual builds and displays correctly.
 
-Don't think so. Tomcat is pretty much stabilized software, which hasn't changed conceptually for ages.
+Given the absence of unresolved issues, I think this is ready to move forward :)
