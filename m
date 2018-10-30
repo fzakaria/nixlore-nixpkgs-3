@@ -1,80 +1,85 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPackages.transmissionrpc: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:13 +0000
-Message-ID: <49434.patch.48cf32e573be@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackages.eggdeps: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:14 +0000
+Message-ID: <49434.patch.3a9d15d951a2@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/48cf32e573bec5ac0af908ff8aa3a11d3b715413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/3a9d15d951a2a0bef2d53b069d1e027089c4ffef
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../transmissionrpc/default.nix               | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +--------------
- 2 files changed, 25 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/transmissionrpc/default.nix
+ .../python-modules/eggdeps/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +------------
+ 2 files changed, 29 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/eggdeps/default.nix
 
-diff --git a/pkgs/development/python-modules/transmissionrpc/default.nix b/pkgs/development/python-modules/transmissionrpc/default.nix
+diff --git a/pkgs/development/python-modules/eggdeps/default.nix b/pkgs/development/python-modules/eggdeps/default.nix
 new file mode 100644
-index 000000000000..932045b6502d
+index 000000000000..0622bd41d237
 --- /dev/null
-+++ b/pkgs/development/python-modules/transmissionrpc/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/eggdeps/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
++, zope_interface
++, zope_testing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "transmissionrpc";
-+  version = "0.11";
++  pname = "eggdeps";
++  version = "0.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "ec43b460f9fde2faedbfa6d663ef495b3fd69df855a135eebe8f8a741c0dde60";
++    sha256 = "a99de5e4652865224daab09b2e2574a4f7c1d0d9a267048f9836aa914a2caf3a";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ zope_interface zope_testing ];
++
++  # tests fail, see http://hydra.nixos.org/build/4316603/log/raw
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Python implementation of the Transmission bittorent client RPC protocol";
-+    homepage = https://pypi.python.org/pypi/transmissionrpc/;
-+    license = licenses.mit;
++    description = "A tool which computes a dependency graph between active Python eggs";
++    homepage = http://thomas-lotze.de/en/software/eggdeps/;
++    license = licenses.zpl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae6844a1072c..348d073ed365 100644
+index 348d073ed365..71bb5a31889a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3999,24 +3999,7 @@ in {
+@@ -4001,25 +4001,7 @@ in {
  
-   transaction = callPackage ../development/python-modules/transaction { };
+   transmissionrpc = callPackage ../development/python-modules/transmissionrpc { };
  
+-  eggdeps  = buildPythonPackage rec {
+-     name = "eggdeps-${version}";
+-     version = "0.4";
 -
--  transmissionrpc = buildPythonPackage rec {
--    name = "transmissionrpc-${version}";
--    version = "0.11";
+-     src = pkgs.fetchurl {
+-       url = "mirror://pypi/t/tl.eggdeps/tl.${name}.tar.gz";
+-       sha256 = "a99de5e4652865224daab09b2e2574a4f7c1d0d9a267048f9836aa914a2caf3a";
+-     };
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/transmissionrpc/${name}.tar.gz";
--      sha256 = "ec43b460f9fde2faedbfa6d663ef495b3fd69df855a135eebe8f8a741c0dde60";
--    };
+-     # tests fail, see http://hydra.nixos.org/build/4316603/log/raw
+-     doCheck = false;
 -
--    propagatedBuildInputs = with self; [ six ];
--
--    meta = {
--      description = "Python implementation of the Transmission bittorent client RPC protocol";
--      homepage = https://pypi.python.org/pypi/transmissionrpc/;
--      license = licenses.mit;
--    };
--  };
-+  transmissionrpc = callPackage ../development/python-modules/transmissionrpc { };
+-     propagatedBuildInputs = with self; [ zope_interface zope_testing ];
+-     meta = {
+-       description = "A tool which computes a dependency graph between active Python eggs";
+-       homepage = http://thomas-lotze.de/en/software/eggdeps/;
+-       license = licenses.zpl20;
+-     };
+-   };
++  eggdeps = callPackage ../development/python-modules/eggdeps { };
  
-   eggdeps  = buildPythonPackage rec {
-      name = "eggdeps-${version}";
+   TurboCheetah = callPackage ../development/python-modules/TurboCheetah { };
+ 
