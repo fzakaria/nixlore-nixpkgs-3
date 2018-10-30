@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cppclean: init at 2018-05-12
-Date: Tue, 30 Oct 2018 14:56:23 +0000
-Message-ID: <49264.r169818883@nixpkgs.nixlore.dev>
-In-Reply-To: <49264@nixpkgs.nixlore.dev>
-References: <49264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] upower: 0.99.7 -> 0.99.9, lock down service
+Date: Tue, 30 Oct 2018 14:57:11 +0000
+Message-ID: <49395.merged.1540911431@nixpkgs.nixlore.dev>
+In-Reply-To: <49395@nixpkgs.nixlore.dev>
+References: <49395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264#pullrequestreview-169818883
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+Merged into master as 1d9481a127c1438c0a8cf00e08c11f58e91541f6.
