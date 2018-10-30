@@ -1,34 +1,36 @@
-From: "mkaito" <mkaito@users.noreply.github.com>
+From: "Michishige Kaito" <me@mkaito.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] display-manager: allow executable background
-Date: Tue, 30 Oct 2018 22:23:54 +0000
-Message-ID: <49492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] display-manager: allow executable
+Date: Tue, 30 Oct 2018 22:23:55 +0000
+Message-ID: <49492.patch.05ad5137ee2a@nixpkgs.nixlore.dev>
+In-Reply-To: <49492@nixpkgs.nixlore.dev>
+References: <49492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49492/commits/05ad5137ee2a8848da67d4b67d1dcc66b3a57bba
 X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I use Nitrogen to set my wallpaper.
+If ~/.background-image is executable, run it to set background image.
 
-###### Things done
-If ~/.background-image is executable, run it to set background image. In my case, a bash script that runs `nitrogen --restore`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Useful when using something like Nitrogen
 ---
+ nixos/modules/services/x11/desktop-managers/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49492
-base-commit: 5e5e57c5728722450091160b2b0dbf53a311b230
+diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+index cce35aa28ba8..09a9ffda87ab 100644
+--- a/nixos/modules/services/x11/desktop-managers/default.nix
++++ b/nixos/modules/services/x11/desktop-managers/default.nix
+@@ -73,7 +73,9 @@ in
+             manage = "desktop";
+             start = d.start
+             + optionalString (needBGCond d) ''
+-              if [ -e $HOME/.background-image ]; then
++              if [ -x $HOME/.background-image ]; then
++                $HOME/.background-image
++              elif [ -r $HOME/.background-image ]; then
+                 ${pkgs.feh}/bin/feh --bg-${cfg.wallpaper.mode} ${optionalString cfg.wallpaper.combineScreens "--no-xinerama"} $HOME/.background-image
+               else
+                 # Use a solid black background as fallback
