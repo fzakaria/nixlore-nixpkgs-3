@@ -1,90 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] pythonPackages.argh: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:53:33 +0000
-Message-ID: <49434.patch.27648d41f0df@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] pythonPackages.nose_progressive: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:53:34 +0000
+Message-ID: <49434.patch.f0be1e20bc7b@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/27648d41f0df77a2d4b2e97e62b9c907380ebe52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/f0be1e20bc7bc0ca9234eaf95724a23028f8841d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/argh/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +----------
- 2 files changed, 34 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/argh/default.nix
+ .../nose_progressive/default.nix              | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +----------
+ 2 files changed, 33 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/nose_progressive/default.nix
 
-diff --git a/pkgs/development/python-modules/argh/default.nix b/pkgs/development/python-modules/argh/default.nix
+diff --git a/pkgs/development/python-modules/nose_progressive/default.nix b/pkgs/development/python-modules/nose_progressive/default.nix
 new file mode 100644
-index 000000000000..04508b3cc1e8
+index 000000000000..98e34212cb8e
 --- /dev/null
-+++ b/pkgs/development/python-modules/argh/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/nose_progressive/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pytest
-+, py
-+, mock
-+, pkgs
++, nose
++, pillow
++, blessings
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "argh";
-+  version = "0.26.1";
++  pname = "nose-progressive";
++  version = "1.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1nqham81ihffc9xmw85dz3rg3v90rw7h0dp3dy0bh3qkp4n499q6";
++    sha256 = "0mfbjv3dcg23q0a130670g7xpfyvgza4wxkj991xxh8w9hs43ga4";
 +  };
 +
-+  buildInputs = [ pytest py mock pkgs.glibcLocales ];
++  buildInputs = [ nose ];
++  propagatedBuildInputs = [ pillow blessings ];
 +
-+  checkPhase = ''
-+    export LANG="en_US.UTF-8"
-+    py.test
-+  '';
++  # fails with obscure error
++  doCheck = !isPy3k;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/neithere/argh/;
-+    description = "An unobtrusive argparse wrapper with natural syntax";
-+    license = licenses.lgpl2;
++    homepage = https://github.com/erikrose/nose-progressive;
++    description = "A testrunner with a progress bar and smarter tracebacks";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ domenkozar ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20e41b371021..5bea3b04787d 100644
+index 5bea3b04787d..f203fb1ffe58 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3811,25 +3811,7 @@ in {
+@@ -3813,24 +3813,7 @@ in {
  
-   clint = callPackage ../development/python-modules/clint { };
+   argh = callPackage ../development/python-modules/argh { };
  
--  argh = buildPythonPackage rec {
--    name = "argh-0.26.1";
+-  nose_progressive = buildPythonPackage rec {
+-    name = "nose-progressive-1.5.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/argh/${name}.tar.gz";
--      sha256 = "1nqham81ihffc9xmw85dz3rg3v90rw7h0dp3dy0bh3qkp4n499q6";
+-      url = "mirror://pypi/n/nose-progressive/${name}.tar.gz";
+-      sha256 = "0mfbjv3dcg23q0a130670g7xpfyvgza4wxkj991xxh8w9hs43ga4";
 -    };
 -
--    checkPhase = ''
--      export LANG="en_US.UTF-8"
--      py.test
--    '';
+-    buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [ pillow blessings ];
 -
--    buildInputs = with self; [ pytest py mock pkgs.glibcLocales ];
+-    # fails with obscure error
+-    doCheck = !isPy3k;
 -
 -    meta = {
 -      maintainers = with maintainers; [ domenkozar ];
 -    };
 -  };
-+  argh = callPackage ../development/python-modules/argh { };
++  nose_progressive = callPackage ../development/python-modules/nose_progressive { };
  
-   nose_progressive = buildPythonPackage rec {
-     name = "nose-progressive-1.5.1";
+   blessings = buildPythonPackage rec {
+     name = "blessings-1.6";
