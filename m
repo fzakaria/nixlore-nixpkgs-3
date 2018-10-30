@@ -1,24 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell Package Chart-diagrams-1.9 Does Not Build
-Date: Tue, 30 Oct 2018 16:40:02 +0000
-Message-ID: <49406.c434376984@nixpkgs.nixlore.dev>
-In-Reply-To: <49406@nixpkgs.nixlore.dev>
-References: <49406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
+Date: Tue, 30 Oct 2018 16:41:46 +0000
+Message-ID: <49467.rc229387377@nixpkgs.nixlore.dev>
+In-Reply-To: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
+References: <49467@nixpkgs.nixlore.dev> <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49406#issuecomment-434376984
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229387377
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The long term solution is to get Chart-diagrams back in Stackage: https://github.com/timbod7/haskell-chart/issues/171
+> diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      + Small memory footprint
+> +      Configuration:
+> +      + run `cmusfm init` to generate configuration file under ~/.config/cmus/cmusfm.conf
+> +      + Inside cmus run `:set status_display_program=cmusfm` to set up cmusfm
+> +    '';
+> +    homepage = https://github.com/Arkq/cmusfm/;
+> +    maintainers = with stdenv.lib.maintainers; [ CharlesHD ];
+> +    license = stdenv.lib.licenses.gpl3;
 
-For now though, you can get it to work with some manual constraint solving:
-```nix
-let nixpkgs = import <nixpkgs> {};
-    inherit (nixpkgs) haskell;
-in (haskell.packages.ghc843
-    .extend (haskell.lib.packageSourceOverrides { SVGFonts = "1.6.0.3"; })
-).Chart-diagrams
-```
+Should be gpl3Plus aqccording to the source code: https://github.com/Arkq/cmusfm/blob/ad2fd0aad3f4f1a25add1b8c2f179e8859885873/src/config.c#L10
