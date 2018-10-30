@@ -1,15 +1,33 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Finish moving all python packages -> python-modules
-Date: Tue, 30 Oct 2018 19:01:40 +0000
-Message-ID: <49434.merged.1540926100@nixpkgs.nixlore.dev>
-In-Reply-To: <49434@nixpkgs.nixlore.dev>
-References: <49434@nixpkgs.nixlore.dev>
+Subject: Make "libc" overridable (like a normal library)
+Date: Tue, 30 Oct 2018 19:04:51 +0000
+Message-ID: <49481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49481
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50744a279ca9e7985f30ece576c0670b45d197bd.
+This is part of my roadmap for cross compilation. I've talked with @ericson2314 about this, and I think it solves some of the issues we have had with Musl. Here are the things to be done:
+
+- [ ] Implement "crossOverlays" that use the cross stdenv without actually using a cross compiler (#48803). Packages overriden in crossOverlays take effect in the /target packages/ only.
+- [ ] Add a "libc" attr that goes to the libc being used. (glibc on Linux, libSystem on macOS)
+- [ ] Have pkgsMusl just use crossOverlays. This will hopefully avoid some of the awkwardness around https://github.com/NixOS/nixpkgs/commit/01dfe3f56019b0c330bc2e46da90146698844330. The implementation should be pretty straightforward. Just something like this:
+
+```nix
+{
+  pkgsMusl = nixpkgsFun {
+    inherit overlays config;
+    crossOverlays = [
+      (self: super: { libc = super.musl; })
+    ];
+  };
+}
+```
+
+/cc @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49481
