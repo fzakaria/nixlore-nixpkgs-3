@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
-Date: Tue, 30 Oct 2018 13:21:34 +0000
-Message-ID: <49455.c434298045@nixpkgs.nixlore.dev>
-In-Reply-To: <49455@nixpkgs.nixlore.dev>
-References: <49455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] regextester: 0.1.7 -> 1.0.1
+Date: Tue, 30 Oct 2018 13:23:56 +0000
+Message-ID: <49431.rc229302430@nixpkgs.nixlore.dev>
+In-Reply-To: <49431.rc229286997@nixpkgs.nixlore.dev>
+References: <49431@nixpkgs.nixlore.dev> <49431.rc229286997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434298045
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49431#discussion_r229302430
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49455&attempt_id=d8b573d4-0450-41f8-90b2-07c18976c067)
+> diff --git a/pkgs/applications/misc/regextester/default.nix b/pkgs/applications/misc/regextester/default.nix
+> @@ -3,47 +3,51 @@
+> [...]
+> +    gtk3
+> +    gnome3.defaultIconTheme
+>      gnome3.libgee
+> +    gsettings-desktop-schemas
+>    ];
+>  
+> +  postInstall = ''
+> +    ${gnome3.glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
 
-Attempted: gcc6
-
-Partial log (click to expand)
-```
-    fi; \
-    chmod a+r ${fix_dir}/syslimits.h; \
-  done; \
-fi
-make[4]: Entering directory '/build/build/prev-gcc'
-(cd `${PWDCMD-pwd}`/include-fixed ; \
- tar -cf - .; exit 0) | (cd /build/build/prev-gcc/../gcc/./include-fixed; tar xpf - )
-building of '/nix/store/zzy1r8kwz9rq5af6298y97rg3c5ds6yz-gcc-6.5.0.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/ld4lhqv13znfbxb4pp57zcggx0l8ddbf-gcc-wrapper-6.5.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/ld4lhqv13znfbxb4pp57zcggx0l8ddbf-gcc-wrapper-6.5.0.drv' failed
-```
+That is  something that is still not resolved in meson. Some projects prefer to leave this to downstream distro hooks, see [Arch](https://wiki.archlinux.org/index.php/GNOME_package_guidelines#GSettings_schemas), for example.
