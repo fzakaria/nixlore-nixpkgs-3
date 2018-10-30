@@ -1,39 +1,40 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] [cpan2nix] perlPackages.TaskTestRunAllPlugins: cleanup
-Date: Tue, 30 Oct 2018 07:55:35 +0000
-Message-ID: <49439.patch.9ffecbab4ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] [cpan2nix] perlPackages.MooseXTypesDateTime: cleanup
+Date: Tue, 30 Oct 2018 07:55:36 +0000
+Message-ID: <49439.patch.a018f1204377@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/9ffecbab4ee63079883bffb51fdfb30505456b2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a018f1204377307708c375c8274d223257b11431
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 636c18d1be2f..daa0f7a06866 100644
+index daa0f7a06866..5aa3184e41e0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13774,14 +13774,13 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [ Plack PSGI ModuleBuildTiny ];
+@@ -10356,14 +10356,14 @@ let self = _self // overrides; _self = with self; {
+     };
    };
  
--  TaskTestRunAllPlugins = buildPerlPackage rec {
-+  TaskTestRunAllPlugins = buildPerlModule rec {
-     name = "Task-Test-Run-AllPlugins-0.0105";
+-  MooseXTypesDateTime = buildPerlPackage rec {
++  MooseXTypesDateTime = buildPerlModule rec {
+     name = "MooseX-Types-DateTime-0.13";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-       sha256 = "fd43bd053aa884a5abca851f145a0e29898515dcbfc3512f18cd0d86d28eb0a9";
+       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
+       sha256 = "b89fa26636f6a17eaa3868b4514340472b68bbdc2161a1d79a22a1bf5b1d39c6";
      };
--    buildInputs = [ ModuleBuild ];
--    propagatedBuildInputs = [ TestRun TestRunCmdLine TestRunPluginAlternateInterpreters TestRunPluginBreakOnFailure TestRunPluginColorFileVerdicts TestRunPluginColorSummary TestRunPluginTrimDisplayedFilenames ];
-+    buildInputs = [ TestRun TestRunCmdLine TestRunPluginAlternateInterpreters TestRunPluginBreakOnFailure TestRunPluginColorFileVerdicts TestRunPluginColorSummary TestRunPluginTrimDisplayedFilenames ];
+-    buildInputs = [ ModuleBuildTiny Moose TestFatal TestSimple ];
+-    propagatedBuildInputs = [ DateTime DateTimeLocale DateTimeTimeZone Moose MooseXTypes namespaceclean self."if" ];
++    buildInputs = [ ModuleBuildTiny TestFatal TestSimple13 ];
++    propagatedBuildInputs = [ DateTime MooseXTypes ];
      meta = {
-       homepage = http://web-cpan.shlomifish.org/modules/Test-Run/;
-       description = "Specifications for installing all the Test::Run";
+       homepage = https://github.com/moose/MooseX-Types-DateTime;
+       description = "DateTime related constraints and coercions for Moose";
