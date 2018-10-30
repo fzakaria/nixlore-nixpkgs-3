@@ -1,27 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.nixos: Add example to inline documentation
-Date: Tue, 30 Oct 2018 16:41:56 +0000
-Message-ID: <49462.rc229387448@nixpkgs.nixlore.dev>
-In-Reply-To: <49462.rc229358424@nixpkgs.nixlore.dev>
-References: <49462@nixpkgs.nixlore.dev> <49462.rc229358424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
+Date: Tue, 30 Oct 2018 16:42:21 +0000
+Message-ID: <49467.rc229387648@nixpkgs.nixlore.dev>
+In-Reply-To: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
+References: <49467@nixpkgs.nixlore.dev> <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49462#discussion_r229387448
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229387648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -22097,38 +22097,53 @@ with pkgs;
+> diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
+> @@ -0,0 +1,35 @@
 > [...]
-> +
-> +             config.services.nginx = {
-> +               enable = true;
-> +               # ...
-> +             };
-> +
-> +             # This exports a runner for nginx
-> +             config.system.build.run-nginx = config.systemd.services.nginx.runner;
+> +    owner = "Arkq";
+> +    repo = "cmusfm";
+> +    rev = "${version}";
+> +    sha256 = "0wpwdwgyrp64nvwc6shy0n387p31j6aw6cnmfi9x2y1jhl5hbv6b";
+> +  };
+> +  # building
+> +  configureFlags = "--enable-libnotify";
+> +  autoreconfPhase = "autoreconf --install";
 
-The option isn't documented in  `man configuration.nix` for some reason
+Why is the default value not enough?
