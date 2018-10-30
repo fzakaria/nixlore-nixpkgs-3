@@ -1,47 +1,31 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] gitea: 1.5.1 -> 1.5.2
-Date: Tue, 30 Oct 2018 16:48:38 +0000
-Message-ID: <49472.patch.38f5b076d77c@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] easyrsa: add support for darwin
+Date: Tue, 30 Oct 2018 16:48:39 +0000
+Message-ID: <49472.patch.f935d5ba86f2@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/38f5b076d77ce204a237a5dc9238c3586e607707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/f935d5ba86f2bbd33e7c95e6c9dfb4cadd2dc5a4
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a5c7cf512fcefb4b337186f0aee69ae8dd1df2c)
+(cherry picked from commit 1828799f471a9d57392388215f9b80fba28ea13b)
 ---
- .../version-management/gitea/default.nix             | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/easyrsa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index c6eb563155f6..58cfa1862604 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,21 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "06h6v9py35mm0xk9l8xrq02vvr5vzl15gfbw9qqvpn8kiamkn53r";
-+    sha256 = "168pbndlh7c148p8wzkd39kd7idiba9zw7v0alp9zqcqzzayaydj";
-+    # Required to generate the same checksum on MacOS due to unicode encoding differences
-+    # More information: https://github.com/NixOS/nixpkgs/pull/48128
-+    extraPostFetch = ''
-+      rm -rf $out/integrations
-+      rm -rf $out/vendor/github.com/Unknown/cae/tz/testdata
-+      rm -rf $out/vendor/github.com/Unknown/cae/zip/testdata
-+      rm -rf $out/vendor/gopkg.in/macaron.v1/fixtures
-+    '';
+diff --git a/pkgs/tools/networking/easyrsa/default.nix b/pkgs/tools/networking/easyrsa/default.nix
+index fcc6c1d86bdf..8205bddc7fe0 100644
+--- a/pkgs/tools/networking/easyrsa/default.nix
++++ b/pkgs/tools/networking/easyrsa/default.nix
+@@ -35,6 +35,6 @@ in stdenv.mkDerivation rec {
+     homepage = https://openvpn.net/;
+     license = licenses.gpl2;
+     maintainers = [ maintainers.offline ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
- 
-   patches = [ ./static-root-path.patch ];
+ }
