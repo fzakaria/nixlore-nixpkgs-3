@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] upower: 0.99.7 -> 0.99.9, lock down service
-Date: Tue, 30 Oct 2018 14:57:11 +0000
-Message-ID: <49395.merged.1540911431@nixpkgs.nixlore.dev>
-In-Reply-To: <49395@nixpkgs.nixlore.dev>
-References: <49395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-shell: 8.3.3->8.4.1, fix hardcoded paths
+Date: Tue, 30 Oct 2018 14:57:48 +0000
+Message-ID: <49385.c434334838@nixpkgs.nixlore.dev>
+In-Reply-To: <49385@nixpkgs.nixlore.dev>
+References: <49385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49395
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49385#issuecomment-434334838
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d9481a127c1438c0a8cf00e08c11f58e91541f6.
+Please only include the patch, it's easy enough to bump gitlab shell when updating the rest
