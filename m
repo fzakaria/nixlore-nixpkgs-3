@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 50 (release-18.03)
-Date: Tue, 30 Oct 2018 14:48:28 +0000
-Message-ID: <49465.c434330944@nixpkgs.nixlore.dev>
-In-Reply-To: <49465@nixpkgs.nixlore.dev>
-References: <49465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cctools: bump to latest commit
+Date: Tue, 30 Oct 2018 14:48:36 +0000
+Message-ID: <49371.c434330990@nixpkgs.nixlore.dev>
+In-Reply-To: <49371@nixpkgs.nixlore.dev>
+References: <49371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49465#issuecomment-434330944
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49371#issuecomment-434330990
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master is #49463
+Doesn't that still contain much vendored LLVM?
