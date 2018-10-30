@@ -1,30 +1,43 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libva{,-utils}: 2.1.0 -> 2.3.0, bump vaapiIntel to 2.2.0 since no 2.3.0
-Date: Tue, 30 Oct 2018 22:34:06 +0000
-Message-ID: <49493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libva: 2.1.0 -> 2.3.0
+Date: Tue, 30 Oct 2018 22:34:07 +0000
+Message-ID: <49493.patch.002c411f45a9@nixpkgs.nixlore.dev>
+In-Reply-To: <49493@nixpkgs.nixlore.dev>
+References: <49493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493/commits/002c411f45a9bcea367cd664be231ac75793a83e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, provide 'peg' dependency so intel-gpu-overlay is enabled in intel-gpu-tools.
+See notes for this and previous release:
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* https://github.com/intel/libva/releases/tag/2.3.0
+* https://github.com/intel/libva/releases/tag/2.2.0
 ---
+ pkgs/development/libraries/libva/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49493
-base-commit: bdec3ed049477a0c2b0b615d0a6c5e5b79ea74cb
+diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
+index 0ba49da06cfe..435b7e3c915d 100644
+--- a/pkgs/development/libraries/libva/default.nix
++++ b/pkgs/development/libraries/libva/default.nix
+@@ -6,14 +6,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "libva-${lib.optionalString minimal "minimal-"}${version}";
+-  version = "2.1.0";
++  version = "2.3.0";
+ 
+   # update libva-utils and vaapiIntel as well
+   src = fetchFromGitHub {
+     owner  = "01org";
+     repo   = "libva";
+     rev    = version;
+-    sha256 = "1a60lrgr65hx9b2qp0gjky1298c4d4zp3ap6vnmmz850sxx5rm8w";
++    sha256 = "0zip22b5qwyjygsmrmjq62hdpl9z77d84h5hni8cn6xz5cmbw29z";
+   };
+ 
+   outputs = [ "dev" "out" ];
