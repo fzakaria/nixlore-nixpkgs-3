@@ -1,87 +1,76 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] pythonPackages.upass: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:29 +0000
-Message-ID: <49434.patch.5f58cd99d5a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] pythonPackages.uptime: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:30 +0000
+Message-ID: <49434.patch.410edb293a4a@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/5f58cd99d5a2145d4495d2ed5940b1acea189b1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/410edb293a4ab7601a6ba80f672cf214320e1e5b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/upass/default.nix          | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 28 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/upass/default.nix
+ .../python-modules/uptime/default.nix         | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-------------
+ 2 files changed, 23 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/uptime/default.nix
 
-diff --git a/pkgs/development/python-modules/upass/default.nix b/pkgs/development/python-modules/upass/default.nix
+diff --git a/pkgs/development/python-modules/uptime/default.nix b/pkgs/development/python-modules/uptime/default.nix
 new file mode 100644
-index 000000000000..baf536fdbadd
+index 000000000000..035acbcec2b6
 --- /dev/null
-+++ b/pkgs/development/python-modules/upass/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/uptime/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, pyperclip
-+, urwid
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.1.4";
-+  pname = "upass";
++  pname = "uptime";
++  version = "3.0.1";
 +
-+  src = fetchurl {
-+    url = "https://github.com/Kwpolska/upass/archive/v${version}.tar.gz";
-+    sha256 = "0f2lyi7xhvb60pvzx82dpc13ksdj5k92ww09czclkdz8k0dxa7hb";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0wr9jkixprlywz0plyn5p42a5fd31aiwvjrxdvj7r02vfxa04c3w";
 +  };
 +
-+  propagatedBuildInputs = [ pyperclip urwid ];
-+
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "Console UI for pass";
-+    homepage = https://github.com/Kwpolska/upass;
-+    license = licenses.bsd3;
++    homepage = https://github.com/Cairnarvon/uptime;
++    description = "Cross-platform way to retrieve system uptime and boot time";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ rob ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0dd52a1bf3b..1d4b44b6fb6f 100644
+index 1d4b44b6fb6f..729af1a38eab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4057,28 +4057,7 @@ in {
+@@ -4067,22 +4067,7 @@ in {
  
-   linecache2 = callPackage ../development/python-modules/linecache2 { };
+   uproot-methods = callPackage ../development/python-modules/uproot-methods { };
  
--  upass = buildPythonPackage rec {
--    version = "0.1.4";
--    name = "upass-${version}";
+-  uptime = buildPythonPackage rec {
+-    name = "uptime-${version}";
+-    version = "3.0.1";
 -
 -    src = pkgs.fetchurl {
--      url = "https://github.com/Kwpolska/upass/archive/v${version}.tar.gz";
--      sha256 = "0f2lyi7xhvb60pvzx82dpc13ksdj5k92ww09czclkdz8k0dxa7hb";
+-      url = "mirror://pypi/u/uptime/${name}.tar.gz";
+-      sha256 = "0wr9jkixprlywz0plyn5p42a5fd31aiwvjrxdvj7r02vfxa04c3w";
 -    };
 -
--    propagatedBuildInputs = with self; [
--      pyperclip
--      urwid
--    ];
--
--    doCheck = false;
--
--    meta = {
--      description = "Console UI for pass";
--      homepage = https://github.com/Kwpolska/upass;
--      license = licenses.bsd3;
+-    meta = with stdenv.lib; {
+-      homepage = https://github.com/Cairnarvon/uptime;
+-      description = "Cross-platform way to retrieve system uptime and boot time";
+-      license = licenses.bsd2;
+-      maintainers = with maintainers; [ rob ];
 -    };
 -  };
-+  upass = callPackage ../development/python-modules/upass { };
++  uptime = callPackage ../development/python-modules/uptime { };
  
-   update_checker = callPackage ../development/python-modules/update_checker {};
+   urlgrabber = callPackage ../development/python-modules/urlgrabber {};
  
