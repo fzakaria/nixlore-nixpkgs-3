@@ -1,35 +1,75 @@
-From: "CharlesHD" <CharlesHD@users.noreply.github.com>
+From: "CharlesHD" <charleshdespointes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmusfm: init at 2018-10-11
-Date: Tue, 30 Oct 2018 15:10:59 +0000
-Message-ID: <49467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmusfm: init at 2018-10-11
+Date: Tue, 30 Oct 2018 15:11:00 +0000
+Message-ID: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
+In-Reply-To: <49467@nixpkgs.nixlore.dev>
+References: <49467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467/commits/c8c77476dc32afd42b6ac511c9895db7d93b1bc9
 X-GitHub-Login: CharlesHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a program wich allows scrobbling from cmus to the audioscrobbler API of [Last.FM](https://www.last.fm/) and [Libre.FM](https://libre.fm/). I use it to keep trace of my listening habits. It may help cmus users to scrobble their songs.
-
-The configuration is explained in the meta.longDescription field and on [the project repository](https://github.com/Arkq/cmusfm).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/cmusfm/default.nix | 36 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/audio/cmusfm/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49467
-base-commit: fdba69326d4eaad00a4f17486e9b8532db561649
+diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
+new file mode 100644
+index 000000000000..e528e9699a73
+--- /dev/null
++++ b/pkgs/applications/audio/cmusfm/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, curl, libnotify, gdk_pixbuf }:
++
++stdenv.mkDerivation rec {
++  version = "2018-10-11";
++  name = "cmusfm-unstable-${version}";
++  src = fetchFromGitHub {
++    owner = "Arkq";
++    repo = "cmusfm";
++    rev = "ad2fd0aad3f4f1a25add1b8c2f179e8859885873";
++    sha256 = "0wpwdwgyrp64nvwc6shy0n387p31j6aw6cnmfi9x2y1jhl5hbv6b";
++  };
++  # building
++  configureFlags = [ "--enable-libnotify" ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  buildInputs = [ curl libnotify gdk_pixbuf ];
++
++  meta = with stdenv.lib; {
++    description = "Last.fm and Libre.fm standalone scrobbler for the cmus music player";
++    longDescription = ''
++      Features:
++      + Listening now notification support
++      + Off-line played track cache for later submission
++      + POSIX ERE-based file name parser
++      + Desktop notification support (optionally)
++      + Customizable scrobbling service
++      + Small memory footprint
++      Configuration:
++      + run `cmusfm init` to generate configuration file under ~/.config/cmus/cmusfm.conf
++      + Inside cmus run `:set status_display_program=cmusfm` to set up cmusfm
++    '';
++    homepage = https://github.com/Arkq/cmusfm/;
++    maintainers = with stdenv.lib.maintainers; [ CharlesHD ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f98bf64fdf7b..455620eedb17 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16052,6 +16052,8 @@ with pkgs;
+     pulseaudioSupport = config.pulseaudio or false;
+   };
+ 
++  cmusfm = callPackage ../applications/audio/cmusfm { };
++
+   cni = callPackage ../applications/networking/cluster/cni {};
+   cni-plugins = callPackage ../applications/networking/cluster/cni/plugins.nix {};
+ 
