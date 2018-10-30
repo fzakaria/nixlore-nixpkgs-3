@@ -1,40 +1,32 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Anatolii Prylutskyi" <anpryl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] oh-my-zsh: 2018-09-03 -> 2018-09-14
-Date: Tue, 30 Oct 2018 16:48:50 +0000
-Message-ID: <49472.patch.19ee57bdaf35@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] rambox: fix invalid sha256
+Date: Tue, 30 Oct 2018 16:48:51 +0000
+Message-ID: <49472.patch.ff7413b1603b@nixpkgs.nixlore.dev>
 In-Reply-To: <49472@nixpkgs.nixlore.dev>
 References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/19ee57bdaf3535088bb36361f6bfe6c6564b9cd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/ff7413b1603bccae508253792d05476c1616999d
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0a98c5dc02d10b84cd12efc18b7d9946c1c9e1f)
+(cherry picked from commit 4051fc901b52c233b7fa3f4ee2ac390ed3406583)
 ---
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/instant-messengers/rambox/bare.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 22aa478d743c..d4082465b19e 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -4,13 +4,13 @@
- { stdenv, fetchgit }:
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
+index 2a80349c4e62..e08fdad50fb4 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/bare.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     inherit src;
  
- stdenv.mkDerivation rec {
--  version = "2018-09-03";
-+  version = "2018-09-14";
-   name = "oh-my-zsh-${version}";
- 
-   src = fetchgit {
-     url = "https://github.com/robbyrussell/oh-my-zsh";
--    rev = "69e637c35578305e19dbfc520e65c514180db6ef";
--    sha256 = "067qwvdlghjb2kcv4fydnnbwss2kb4fgn1qib88ygz82fpvb0cwf";
-+    rev = "489be2452a6410a2c7837910c4cd3c0ed47a7481";
-+    sha256 = "05svfd2q4w4hnd9rsh57z7rsc50lavg3lqm3nmm6dqak1nnrkhbz";
+     nodejs = nodejs-8_x;
+-    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
++    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
    };
  
-   pathsToLink = [ "/share/oh-my-zsh" ];
+   patches = [ ./isDev.patch ];
