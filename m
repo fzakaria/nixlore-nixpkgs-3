@@ -1,32 +1,30 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/slurm: add slurmdbd, run daemons as user
-Date: Tue, 30 Oct 2018 18:39:20 +0000
-Message-ID: <49348.rc229436455@nixpkgs.nixlore.dev>
-In-Reply-To: <49348.patch.b388beeca3a3@nixpkgs.nixlore.dev>
-References: <49348@nixpkgs.nixlore.dev> <49348.patch.b388beeca3a3@nixpkgs.nixlore.dev>
+Subject: pgloader was removed without replacement
+Date: Tue, 30 Oct 2018 18:43:44 +0000
+Message-ID: <49478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49348#discussion_r229436455
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49478
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
-> @@ -220,12 +276,22 @@ in
-> [...]
->      environment.systemPackages = [ wrappedSlurm ];
->  
->      services.munge.enable = mkDefault true;
->  
-> +    # use a static uid as default to ensure it is the same on all nodes
-> +    users.users.slurm = mkIf (cfg.user == defaultUser) {
-> +      name = defaultUser;
-> +      group = "slurm";
+## Issue description
 
-you need to explicitly create the group with the reserved gid, as seen in these error messages from the slurm test:
-```
-node2# warning: user ‘slurm’ has unknown group ‘slurm’
-node3# warning: user ‘slurm’ has unknown group ‘slurm’
+I want to use pgloader but I can't.
 
-```
+It was partly removed in cd7bfa6f48295f361c691a7520fb122938bd2a68
+
+### Steps to reproduce
+
+`nix-shell -p lispPackages.pgloader`
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49478
