@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/slurm: add slurmdbd, run daemons as user
-Date: Tue, 30 Oct 2018 19:35:50 +0000
-Message-ID: <49348.c434439871@nixpkgs.nixlore.dev>
-In-Reply-To: <49348@nixpkgs.nixlore.dev>
-References: <49348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [18.09] Backport signal-desktop
+Date: Tue, 30 Oct 2018 19:36:56 +0000
+Message-ID: <49482.c434440166@nixpkgs.nixlore.dev>
+In-Reply-To: <49482@nixpkgs.nixlore.dev>
+References: <49482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49348#issuecomment-434439871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49482#issuecomment-434440166
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49348&attempt_id=661928eb-1a47-4d9a-b192-d09598d2733c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49482&attempt_id=1b1bd77e-73a4-472d-ad1f-644d4e4880a1)
 
-Attempted: tests.slurm
+Attempted: signal-desktop
 
 Partial log (click to expand)
 ```
-cleaning up
-killing node3 (pid 631)
-killing submit (pid 643)
-killing dbd (pid 657)
-killing node2 (pid 670)
-killing node1 (pid 683)
-killing control (pid 696)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/aav6afgw5vz5wqgv58df7i4mr0gdjpi9-vm-test-run-slurm
+trying https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_1.17.2_amd64.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 68.8M  100 68.8M    0     0  15.6M      0  0:00:04  0:00:04 --:--:-- 15.6M
+copying path '/nix/store/y1g7cvczk10q6bg9144xjrp9wkrn3l14-gtk+3-3.22.30' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/lfajnibl40y6kw1b1glcyn4hhvwg13vr-hook' from 'https://nix-cache.s3.amazonaws.com'...
+building '/nix/store/74a5z4z73gq772sd4sbwg754ag5qq202-signal-desktop-1.17.2.drv'...
+unpacking sources
+installing
+/nix/store/mpnlglim0jc54sda27h7d2mgai0ml2i7-signal-desktop-1.17.2
 ```
