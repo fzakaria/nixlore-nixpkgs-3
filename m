@@ -1,43 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libva: 2.1.0 -> 2.3.0
-Date: Tue, 30 Oct 2018 22:34:07 +0000
-Message-ID: <49493.patch.002c411f45a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libva-utils: bump hash to match new version (inherit's from libva)
+Date: Tue, 30 Oct 2018 22:34:08 +0000
+Message-ID: <49493.patch.8b2c757823ad@nixpkgs.nixlore.dev>
 In-Reply-To: <49493@nixpkgs.nixlore.dev>
 References: <49493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493/commits/002c411f45a9bcea367cd664be231ac75793a83e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493/commits/8b2c757823ad4a866a833c53074002adb79e2730
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See notes for this and previous release:
-
-* https://github.com/intel/libva/releases/tag/2.3.0
-* https://github.com/intel/libva/releases/tag/2.2.0
 ---
- pkgs/development/libraries/libva/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libva-utils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libva/default.nix b/pkgs/development/libraries/libva/default.nix
-index 0ba49da06cfe..435b7e3c915d 100644
---- a/pkgs/development/libraries/libva/default.nix
-+++ b/pkgs/development/libraries/libva/default.nix
-@@ -6,14 +6,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "libva-${lib.optionalString minimal "minimal-"}${version}";
--  version = "2.1.0";
-+  version = "2.3.0";
- 
-   # update libva-utils and vaapiIntel as well
-   src = fetchFromGitHub {
+diff --git a/pkgs/development/libraries/libva-utils/default.nix b/pkgs/development/libraries/libva-utils/default.nix
+index 6868e5c8cfa9..a31968a5373c 100644
+--- a/pkgs/development/libraries/libva-utils/default.nix
++++ b/pkgs/development/libraries/libva-utils/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
      owner  = "01org";
-     repo   = "libva";
+     repo   = "libva-utils";
      rev    = version;
--    sha256 = "1a60lrgr65hx9b2qp0gjky1298c4d4zp3ap6vnmmz850sxx5rm8w";
-+    sha256 = "0zip22b5qwyjygsmrmjq62hdpl9z77d84h5hni8cn6xz5cmbw29z";
+-    sha256 = "113wdmi4r0qligizj9zmd4a8ml1996x9g2zp2i4pmhb8frv9m8j2";
++    sha256 = "0k5v72prcq462x780j9vpqf4ckrpqf536z6say81wpna0l0qbd98";
    };
  
-   outputs = [ "dev" "out" ];
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
