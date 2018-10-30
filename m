@@ -1,107 +1,74 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] pythonPackges.taskw: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:03 +0000
-Message-ID: <49434.patch.d3d1bbe3d56c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pythonPackages.terminaltables: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:04 +0000
+Message-ID: <49434.patch.9ed9014ab59a@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/d3d1bbe3d56ce493312fc7be29ae0c0dd7fe80da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/9ed9014ab59a907adcf337da7e0d3d6c1335d09b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/taskw/default.nix          | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 30 +-------------
- 2 files changed, 41 insertions(+), 29 deletions(-)
- create mode 100644 pkgs/development/python-modules/taskw/default.nix
+ .../python-modules/terminaltables/default.nix | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-------------
+ 2 files changed, 22 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/terminaltables/default.nix
 
-diff --git a/pkgs/development/python-modules/taskw/default.nix b/pkgs/development/python-modules/taskw/default.nix
+diff --git a/pkgs/development/python-modules/terminaltables/default.nix b/pkgs/development/python-modules/terminaltables/default.nix
 new file mode 100644
-index 000000000000..b2cc48b3079c
+index 000000000000..bb6961f77ecf
 --- /dev/null
-+++ b/pkgs/development/python-modules/taskw/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/terminaltables/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, tox
-+, six
-+, dateutil
-+, pytz
-+, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  version = "1.0.3";
-+  pname = "taskw";
++  pname = "terminaltables";
++  version = "3.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1fa7bv5996ppfbryv02lpnlhk5dra63lhlwrb1i4ifqbziqfqh5n";
++    sha256 = "f3eb0eb92e3833972ac36796293ca0906e998dc3be91fbe1f8615b331b853b81";
 +  };
 +
-+  patches = [ ./use-template-for-taskwarrior-install-path.patch ];
-+  postPatch = ''
-+    substituteInPlace taskw/warrior.py \
-+      --replace '@@taskwarrior@@' '${pkgs.taskwarrior}'
-+  '';
-+
-+  # https://github.com/ralphbean/taskw/issues/98
-+  doCheck = false;
-+
-+  buildInputs = [ nose pkgs.taskwarrior tox ];
-+  propagatedBuildInputs = [ six dateutil pytz ];
-+
 +  meta = with stdenv.lib; {
-+    homepage =  https://github.com/ralphbean/taskw;
-+    description = "Python bindings for your taskwarrior database";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ pierron ];
++    description = "Display simple tables in terminals";
++    homepage = "https://github.com/Robpol86/terminaltables";
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f46891f1999a..c7eec91c11e3 100644
+index c7eec91c11e3..8f18de8d29ab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3939,35 +3939,7 @@ in {
+@@ -3945,21 +3945,7 @@ in {
  
-   tabulate = callPackage ../development/python-modules/tabulate { };
+   terminado = callPackage ../development/python-modules/terminado { };
  
--  taskw = buildPythonPackage rec {
--    version = "1.0.3";
--    name = "taskw-${version}";
+-  terminaltables = buildPythonPackage rec {
+-    name = "terminaltables-${version}";
+-    version = "3.1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/taskw/${name}.tar.gz";
--      sha256 = "1fa7bv5996ppfbryv02lpnlhk5dra63lhlwrb1i4ifqbziqfqh5n";
+-      url = "mirror://pypi/t/terminaltables/${name}.tar.gz";
+-      sha256 = "f3eb0eb92e3833972ac36796293ca0906e998dc3be91fbe1f8615b331b853b81";
 -    };
--
--    patches = [ ../development/python-modules/taskw/use-template-for-taskwarrior-install-path.patch ];
--    postPatch = ''
--      substituteInPlace taskw/warrior.py \
--        --replace '@@taskwarrior@@' '${pkgs.taskwarrior}'
--    '';
--
--    # https://github.com/ralphbean/taskw/issues/98
--    doCheck = false;
--
--    buildInputs = with self; [ nose pkgs.taskwarrior tox ];
--    propagatedBuildInputs = with self; [ six dateutil pytz ];
 -
 -    meta = {
--      homepage =  https://github.com/ralphbean/taskw;
--      description = "Python bindings for your taskwarrior database";
--      license = licenses.gpl3Plus;
--      platforms = platforms.all;
--      maintainers = with maintainers; [ pierron ];
+-      description = "Display simple tables in terminals";
+-      homepage = "https://github.com/Robpol86/terminaltables";
+-      license = licenses.mit;
 -    };
 -  };
-+  taskw = callPackage ../development/python-modules/taskw { };
++  terminaltables = callPackage ../development/python-modules/terminaltables { };
  
-   tempita = callPackage ../development/python-modules/tempita { };
- 
+   testscenarios = buildPythonPackage rec {
+     name = "testscenarios-${version}";
