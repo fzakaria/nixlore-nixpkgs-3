@@ -1,32 +1,42 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] [cpan2nix] perlPackages.DataVisitor: cleanup
-Date: Tue, 30 Oct 2018 07:54:35 +0000
-Message-ID: <49439.patch.11879f070172@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] [cpan2nix] perlPackages.DateTimeFormatNatural: 1.03 -> 1.05
+Date: Tue, 30 Oct 2018 07:54:36 +0000
+Message-ID: <49439.patch.a69c4943562c@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/11879f07017263a01cc32ba189215ae79c7aa294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/a69c4943562c9e7b6b9488b522fd07774b4a5d61
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3ab5a37d6401..a6b1cc4c7183 100644
+index a6b1cc4c7183..796882935150 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3473,8 +3473,7 @@ let self = _self // overrides; _self = with self; {
-       sha256 = "0m7d1505af9z2hj5aw020grcmjjlvnkjpvjam457d7k5qfy4m8lf";
+@@ -3669,14 +3669,14 @@ let self = _self // overrides; _self = with self; {
      };
-     buildInputs = [ TestRequires ];
--    propagatedBuildInputs =
--      [ ClassLoad Moose TaskWeaken TieToObject namespaceclean ];
-+    propagatedBuildInputs = [ Moose TaskWeaken TieToObject namespaceclean ];
    };
  
-   DateCalc = buildPerlPackage {
+-  DateTimeFormatNatural = buildPerlPackage {
+-    name = "DateTime-Format-Natural-1.03";
++  DateTimeFormatNatural = buildPerlModule {
++    name = "DateTime-Format-Natural-1.05";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.03.tar.gz;
+-      sha256 = "1m3bmv90kww8xr4dda75isvzigy8y3clgvk58zp0bxc5d7k4qdxi";
++      url = mirror://cpan/authors/id/S/SC/SCHUBIGER/DateTime-Format-Natural-1.05.tar.gz;
++      sha256 = "10ldrhz5rnpsd8qmqn1a4s0w5hhfbjrr13a93yx7kpp89g85pxqv";
+     };
+     buildInputs = [ ModuleUtil TestMockTime ];
+-    propagatedBuildInputs = [ Clone DateTime DateTimeTimeZone ListMoreUtils ParamsValidate boolean ];
++    propagatedBuildInputs = [ Clone DateTime ListMoreUtils ParamsValidate boolean ];
+     meta = {
+       description = "Create machine readable date/time with natural parsing logic";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
