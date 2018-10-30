@@ -1,62 +1,36 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.cypari2: 1.3.1 -> 2.0.1
-Date: Tue, 30 Oct 2018 10:27:02 +0000
-Message-ID: <49446.patch.62e0c3b53ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <49446@nixpkgs.nixlore.dev>
-References: <49446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.memory_profiler: add plotting dependency, enable checks
+Date: Tue, 30 Oct 2018 10:30:27 +0000
+Message-ID: <49447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49446/commits/62e0c3b53ce15ec5879dce6c05be4a1dcf028a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49447
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sage-src.nix   | 14 ++++++++++++++
- .../development/python-modules/cypari2/default.nix |  4 ++--
- 2 files changed, 16 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 5d729d9c5fdd..b7355dca3093 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -113,6 +113,20 @@ stdenv.mkDerivation rec {
-       rev = "db10d327ade93711da735a599a67580524e6f7b4";
-       sha256 = "09v87id25fa5r9snfn4mv79syhc77jxfawj5aizmdpwdmpgxjk1f";
-     })
-+
-+    # https://trac.sagemath.org/ticket/26493
-+    (fetchpatch {
-+      name = "cypari-upgrade-dependency.patch";
-+      url = "https://git.sagemath.org/sage.git/patch/?id=e93130960a1a20112bff096f53bc48ffcdfe5ab2";
-+      sha256 = "03zh5288aasy47d964rs8vhaxds397rsp85ssbbrkap8702r4bjh";
-+    })
-+    # https://trac.sagemath.org/ticket/26442
-+    (fetchpatch {
-+      name = "cypari-2.0.0.patch";
-+      url = "https://git.sagemath.org/sage.git/patch/?h=7905b39a510c2e09b1ebf0d4a11342bfe3c0d236";
-+      sha256 = "0v8p5x1b6mnkb2j3a95iva9dmq4pxi154zz4nmj79dcyqi51crwm";
-+      excludes = [ "build/*" ];
-+    })
-   ];
- 
-   patches = nixPatches ++ packageUpgradePatches;
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index a77e98dae4c8..d67bb95a91ab 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -12,11 +12,11 @@
- buildPythonPackage rec {
-   pname = "cypari2";
-   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
--  version = "1.3.1";
-+  version = "2.0.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "04f00xp8aaz37v00iqg1mv5wjq00a5qhk8cqa93s13009s9x984r";
-+    sha256 = "11nqp40nji8bz4zn7j8sbzin93l65kf8s1sc76lvbsbkswaxdyij";
-   };
- 
-   # This differs slightly from the default python installPhase in that it pip-installs
+I still had a memory_profiler update laying around, waiting to be upstreamed. Somebody else did the update by now, but I also enabled the checks (which pass) and added a dependency necessary to produce plots.
+
+@GrahamcOfBorg build python2Packages.memory_profiler python3Packages.memory_profiler
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49447
+base-commit: bb3cd002714e098d239d7eb2f018e923ce112222
