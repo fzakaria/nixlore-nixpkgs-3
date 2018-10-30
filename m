@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: Fix #49258
-Date: Tue, 30 Oct 2018 21:36:25 +0000
-Message-ID: <49312.c434479056@nixpkgs.nixlore.dev>
-In-Reply-To: <49312@nixpkgs.nixlore.dev>
-References: <49312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSUserEnv: use runScript in env
+Date: Tue, 30 Oct 2018 21:46:41 +0000
+Message-ID: <49077.c434481925@nixpkgs.nixlore.dev>
+In-Reply-To: <49077@nixpkgs.nixlore.dev>
+References: <49077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49312#issuecomment-434479056
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49077#issuecomment-434481925
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, whichever you think fits best
+Thank you for spotting this bug!
