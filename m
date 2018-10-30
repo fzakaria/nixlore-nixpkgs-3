@@ -1,32 +1,32 @@
-From: "botnick" <botnick@users.noreply.github.com>
+From: "Victor SENE" <victor@sene.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Release 18.09
-Date: Tue, 30 Oct 2018 16:47:44 +0000
-Message-ID: <49472@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/emby : use the dataDir option
+Date: Tue, 30 Oct 2018 16:47:45 +0000
+Message-ID: <49472.patch.ec61247898d3@nixpkgs.nixlore.dev>
+In-Reply-To: <49472@nixpkgs.nixlore.dev>
+References: <49472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49472/commits/ec61247898d377f74fc62df2d6a141f32aaa6b6e
 X-GitHub-Login: botnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7d43e2a86144d1834019e4917aad60a35d1e68ca)
 ---
+ nixos/modules/services/misc/emby.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49472
-base-commit: 39662cf61c42a6c89ee8dc5b95bbf89c33f8bcdc
+diff --git a/nixos/modules/services/misc/emby.nix b/nixos/modules/services/misc/emby.nix
+index 151edd0e761a..0ad4a3f7376f 100644
+--- a/nixos/modules/services/misc/emby.nix
++++ b/nixos/modules/services/misc/emby.nix
+@@ -55,7 +55,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = "true";
+-        ExecStart = "${pkgs.emby}/bin/emby";
++        ExecStart = "${pkgs.emby}/bin/emby -programdata ${cfg.dataDir}";
+         Restart = "on-failure";
+       };
+     };
