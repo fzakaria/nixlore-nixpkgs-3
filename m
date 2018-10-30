@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pbpst: init at unstable-2018-01-11
-Date: Tue, 30 Oct 2018 16:34:00 +0000
-Message-ID: <49459.merged.1540917240@nixpkgs.nixlore.dev>
-In-Reply-To: <49459@nixpkgs.nixlore.dev>
-References: <49459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable MLX5_CORE_EN when possible
+Date: Tue, 30 Oct 2018 16:38:17 +0000
+Message-ID: <49470.c434376283@nixpkgs.nixlore.dev>
+In-Reply-To: <49470@nixpkgs.nixlore.dev>
+References: <49470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49459
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49470#issuecomment-434376283
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39662cf61c42a6c89ee8dc5b95bbf89c33f8bcdc.
+ps I have no idea if I've done this properly.
