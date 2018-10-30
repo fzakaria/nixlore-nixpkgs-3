@@ -1,82 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPackges.webob: refactor move to python-modules
-Date: Tue, 30 Oct 2018 04:54:39 +0000
-Message-ID: <49434.patch.0e1a1d0bd9f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.websockify: refactor move to python-modules
+Date: Tue, 30 Oct 2018 04:54:40 +0000
+Message-ID: <49434.patch.1d10b0c74ae6@nixpkgs.nixlore.dev>
 In-Reply-To: <49434@nixpkgs.nixlore.dev>
 References: <49434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/0e1a1d0bd9f7288e651b152f31f2e91c6c353545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49434/commits/1d10b0c74ae6d274325f872d507b81dffe6d979b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/webob/default.nix          | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +--------------
- 2 files changed, 26 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/webob/default.nix
+ .../python-modules/websockify/default.nix     | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-------------
+ 2 files changed, 25 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/websockify/default.nix
 
-diff --git a/pkgs/development/python-modules/webob/default.nix b/pkgs/development/python-modules/webob/default.nix
+diff --git a/pkgs/development/python-modules/websockify/default.nix b/pkgs/development/python-modules/websockify/default.nix
 new file mode 100644
-index 000000000000..1271ac3483d7
+index 000000000000..326e8faa6147
 --- /dev/null
-+++ b/pkgs/development/python-modules/webob/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/websockify/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
-+, pytest
++, numpy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "WebOb";
-+  version = "1.7.3";
++  version = "0.7.0";
++  pname = "websockify";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "10vjp2rvqiyvw157fk3sy7yds1gknzw97z4gk0qv1raskx5s2p76";
++    sha256 = "1v6pmamjprv2x55fvbdaml26ppxdw8v6xz8p0sav3368ajwwgcqc";
 +  };
 +
-+  propagatedBuildInputs = [ nose pytest ];
++  propagatedBuildInputs = [ numpy ];
 +
 +  meta = with stdenv.lib; {
-+    description = "WSGI request and response object";
-+    homepage = http://pythonpaste.org/webob/;
-+    license = licenses.mit;
++    description = "WebSockets support for any application/server";
++    homepage = https://github.com/kanaka/websockify;
++    license = licenses.lgpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5b91c80b50fe..937896f2e90b 100644
+index 937896f2e90b..b57656a5a4a5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4115,25 +4115,7 @@ in {
+@@ -4117,23 +4117,7 @@ in {
  
-   web = callPackage ../development/python-modules/web { };
+   webob = callPackage ../development/python-modules/webob { };
  
--  webob = buildPythonPackage rec {
--    pname = "WebOb";
--    version = "1.7.3";
--    name = "${pname}-${version}";
+-  websockify = buildPythonPackage rec {
+-    version = "0.7.0";
+-    name = "websockify-${version}";
 -
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "10vjp2rvqiyvw157fk3sy7yds1gknzw97z4gk0qv1raskx5s2p76";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/w/websockify/websockify-${version}.tar.gz";
+-      sha256 = "1v6pmamjprv2x55fvbdaml26ppxdw8v6xz8p0sav3368ajwwgcqc";
 -    };
 -
--    propagatedBuildInputs = with self; [ nose pytest ];
+-    propagatedBuildInputs = with self; [ numpy ];
 -
 -    meta = {
--      description = "WSGI request and response object";
--      homepage = http://pythonpaste.org/webob/;
--      platforms = platforms.all;
+-      description = "WebSockets support for any application/server";
+-      homepage = https://github.com/kanaka/websockify;
 -    };
 -  };
 -
-+  webob = callPackage ../development/python-modules/webob { };
++  websockify = callPackage ../development/python-modules/websockify { };
  
-   websockify = buildPythonPackage rec {
-     version = "0.7.0";
+   webtest = buildPythonPackage rec {
+     version = "2.0.20";
