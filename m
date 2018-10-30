@@ -1,37 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] signal-desktop: 1.17.1 -> 1.17.2
-Date: Tue, 30 Oct 2018 19:19:51 +0000
-Message-ID: <49482.patch.ffebc0bfd098@nixpkgs.nixlore.dev>
-In-Reply-To: <49482@nixpkgs.nixlore.dev>
-References: <49482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-lib: Factor out shell completion scripts helper
+Date: Tue, 30 Oct 2018 19:25:04 +0000
+Message-ID: <49477.merged.1540927504@nixpkgs.nixlore.dev>
+In-Reply-To: <49477@nixpkgs.nixlore.dev>
+References: <49477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49482/commits/ffebc0bfd098a59662a68a9c929705e70a81d3dc
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49477
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 46f5debb9446d20bf0b478853f34482a36beff77)
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index f123770197fd..3c2109f14c5d 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -56,11 +56,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "signal-desktop-${version}";
--  version = "1.17.1";
-+  version = "1.17.2";
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "1cvgjllnbdsr61pz6r4dkbbz58cf69k7p8wriyp1vpzkdi7k5bpl";
-+    sha256 = "1ibci07w4dh7r0dkwb3nbqm470rgak2a98rlqf8390rxrinfli3p";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
+Merged into master as 26fa9d2b5191d34fa8760b5efc8a3d25a2d34542.
