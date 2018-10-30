@@ -1,38 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] [cpan2nix] perlPackages.Connector: 1.22 -> 1.26
-Date: Tue, 30 Oct 2018 07:55:59 +0000
-Message-ID: <49439.patch.1074ad5f7483@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] [cpan2nix] perlPackages.PodWeaver: cleanup
+Date: Tue, 30 Oct 2018 07:56:00 +0000
+Message-ID: <49439.patch.b11115ddccf2@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/1074ad5f74832c5ada5d2ce39fb223c60d56f902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/b11115ddccf2e408335afac4d0d3653f75369686
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b5478163f949..abc776856bcc 100644
+index abc776856bcc..1e60cd20e4ee 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2573,12 +2573,12 @@ let self = _self // overrides; _self = with self; {
-   };
- 
-   Connector = buildPerlPackage rec {
--    name = "Connector-1.22";
-+    name = "Connector-1.26";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/M/MR/MRSCOTTY/${name}.tar.gz";
--      sha256 = "aa178d1865817ad2dea5c79645c8e6420ca2cfb951f20c98b5154307de219016";
-+      sha256 = "9852c2b43a8201996530deb1d3aa7fda18abe1ce24c80fbdebd7981cd2f05c45";
+@@ -12450,7 +12450,7 @@ let self = _self // overrides; _self = with self; {
+       sha256 = "5af25b29a55783e495a9df5ef6293240e2c9ab02764613d79f1ed50b12dec5ae";
      };
--    buildInputs = [ ConfigMerge ConfigStd ConfigVersioned CryptSSLeay DBDSQLite DBI IOSocketSSL LWPProtocolhttps LWPUserAgent TemplateToolkit YAML ];
-+    buildInputs = [ ConfigMerge ConfigStd ConfigVersioned DBDSQLite DBI ProcSafeExec TemplateToolkit YAML ];
-     propagatedBuildInputs = [ LogLog4perl Moose ];
-     prePatch = ''
-       # Attempts to use network.
+     buildInputs = [ PPI SoftwareLicense TestDifferences ];
+-    propagatedBuildInputs = [ ConfigMVP ConfigMVPReaderINI DateTime ListMoreUtils LogDispatchouli MixinLinewise ModuleRuntime Moose ParamsUtil PodElemental StringFlogger StringFormatter StringRewritePrefix namespaceautoclean ];
++    propagatedBuildInputs = [ ConfigMVPReaderINI DateTime ListMoreUtils LogDispatchouli PodElemental ];
+     meta = {
+       homepage = https://github.com/rjbs/Pod-Weaver;
+       description = "Weave together a Pod document from an outline";
