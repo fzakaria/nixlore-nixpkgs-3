@@ -1,24 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request to package dvc
-Date: Tue, 30 Oct 2018 07:42:31 +0000
-Message-ID: <49438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: provide repstopdf
+Date: Tue, 30 Oct 2018 07:48:10 +0000
+Message-ID: <49416.c434202610@nixpkgs.nixlore.dev>
+In-Reply-To: <49416@nixpkgs.nixlore.dev>
+References: <49416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49438
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49416#issuecomment-434202610
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-dvc (https://github.com/iterative/dvc) is version control system for "biggish" data and code
-
-It integrates with Git but offers a solution for managing and versioning big data sets that come with code commits.
-
-Related technology (https://github.com/iterative/dvc#related-technologies) are like git annex and git lfs.
-
-If nobody gets around to this, I may work on this later.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49438
+@vcunat well, I did check it back in 2017 and posted the result in the old issue… Anyway, this PR now does take into account the code from the old patch, so do we declare the current state ready to merge?
