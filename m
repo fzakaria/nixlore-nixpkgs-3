@@ -1,34 +1,27 @@
-From: "patrl" <patrl@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scuttlebot: add native build dependencies
-Date: Tue, 30 Oct 2018 16:44:09 +0000
-Message-ID: <49471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs.nixos: Add example to inline documentation
+Date: Tue, 30 Oct 2018 16:44:10 +0000
+Message-ID: <49462.rc229388364@nixpkgs.nixlore.dev>
+In-Reply-To: <49462.rc229358424@nixpkgs.nixlore.dev>
+References: <49462@nixpkgs.nixlore.dev> <49462.rc229358424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49471
-X-GitHub-Login: patrl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49462#discussion_r229388364
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22097,38 +22097,53 @@ with pkgs;
+> [...]
+> +
+> +             config.services.nginx = {
+> +               enable = true;
+> +               # ...
+> +             };
+> +
+> +             # This exports a runner for nginx
+> +             config.system.build.run-nginx = config.systemd.services.nginx.runner;
 
-`nodePackages.scuttlebot` currently fails to build due to lack of native build dependencies, cc @cryptix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49471
-base-commit: 39662cf61c42a6c89ee8dc5b95bbf89c33f8bcdc
+It's in `nixos/modules/testing/service-runner.nix` by the way for the curious cat!
