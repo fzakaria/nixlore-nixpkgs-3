@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lc0: init at 0.18.0-rc1
-Date: Tue, 30 Oct 2018 16:39:18 +0000
-Message-ID: <47392.c434376684@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 16:39:51 +0000
+Message-ID: <47392.c434376913@nixpkgs.nixlore.dev>
 In-Reply-To: <47392@nixpkgs.nixlore.dev>
 References: <47392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392#issuecomment-434376684
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47392#issuecomment-434376913
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.47392&attempt_id=fc9bfd8d-80da-42f4-be48-d620e7111f90)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: lc0
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build lc0-openblas lc0-opencl
