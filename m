@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Importing new codebased
-Date: Tue, 30 Oct 2018 08:00:14 +0000
-Message-ID: <49439.closed.1540886414@nixpkgs.nixlore.dev>
-In-Reply-To: <49439@nixpkgs.nixlore.dev>
-References: <49439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: enable libdrm
+Date: Tue, 30 Oct 2018 08:01:41 +0000
+Message-ID: <49389.c434205925@nixpkgs.nixlore.dev>
+In-Reply-To: <49389@nixpkgs.nixlore.dev>
+References: <49389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49389#issuecomment-434205925
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@GrahamcOfBorg build ffmpeg
