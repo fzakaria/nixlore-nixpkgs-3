@@ -1,40 +1,33 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] [cpan2nix] perlPackages.MooseXConfigFromFile: cleanup
-Date: Tue, 30 Oct 2018 07:55:20 +0000
-Message-ID: <49439.patch.46d4ab16b854@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] [cpan2nix] perlPackages.FinanceQuote: cleanup
+Date: Tue, 30 Oct 2018 07:55:21 +0000
+Message-ID: <49439.patch.3d2324edafc8@nixpkgs.nixlore.dev>
 In-Reply-To: <49439@nixpkgs.nixlore.dev>
 References: <49439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/46d4ab16b85420ba60b3f524aaad7688a266209b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49439/commits/3d2324edafc8b062a177b4c8dda04692b3c01a3d
 X-GitHub-Login: vidurathegeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 03a2e084d6dc..db66e6d6d26b 100644
+index db66e6d6d26b..5ad3bb21ed25 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10008,14 +10008,14 @@ let self = _self // overrides; _self = with self; {
-     buildInputs = [ ModuleBuildTiny ];
-   };
- 
--  MooseXConfigFromFile = buildPerlPackage rec {
-+  MooseXConfigFromFile = buildPerlModule rec {
-     name = "MooseX-ConfigFromFile-0.14";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/E/ET/ETHER/${name}.tar.gz";
-       sha256 = "9ad343cd9f86d714be9b54b9c68a443d8acc6501b6ad6b15e9ca0130b2e96f08";
+@@ -6150,9 +6150,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/E/EC/ECOCODE/${name}.tar.gz";
+       sha256 = "0gzbq85738f299jaw4nj3ljnka380j2y6yspmyl71rgfypqjvbr7";
      };
--    buildInputs = [ ModuleBuildTiny Moose MooseXGetopt TestDeep TestFatal TestRequires TestWithoutModule self."if" ];
--    propagatedBuildInputs = [ Moose MooseXTypes MooseXTypesPathTiny namespaceautoclean ];
-+    buildInputs = [ ModuleBuildTiny TestDeep TestFatal TestRequires TestWithoutModule ];
-+    propagatedBuildInputs = [ MooseXTypesPathTiny ];
-     meta = {
-       homepage = https://github.com/moose/MooseX-ConfigFromFile;
-       description = "An abstract Moose role for setting attributes from a configfile";
+-    propagatedBuildInputs = [
+-      CGI CryptSSLeay HTMLTableExtract HTMLTree HTTPMessage LWP LWPProtocolHttps MozillaCA
+-      DateCalc DateTime JSON ];
++    propagatedBuildInputs = [ CGI DateTime HTMLTableExtract JSON LWPProtocolHttps ];
+     meta = with stdenv.lib; {
+       homepage = http://finance-quote.sourceforge.net/;
+       description = "Get stock and mutual fund quotes from various exchanges";
