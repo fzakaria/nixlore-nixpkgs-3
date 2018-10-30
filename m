@@ -1,15 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] cppclean: init at 2018-05-12
-Date: Tue, 30 Oct 2018 12:48:36 +0000
-Message-ID: <49264.c434287434@nixpkgs.nixlore.dev>
+Date: Tue, 30 Oct 2018 12:48:58 +0000
+Message-ID: <49264.c434287575@nixpkgs.nixlore.dev>
 In-Reply-To: <49264@nixpkgs.nixlore.dev>
 References: <49264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264#issuecomment-434287434
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49264#issuecomment-434287575
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cppclean
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49264&attempt_id=94a8ad03-90ad-4507-a7a8-55de090365a4)
+
+Attempted: cppclean
+
+Partial log (click to expand)
+```
++ ./cppclean test/c++11.h
++ ./cppclean test/init_lists.h
++ rm -f .tmp
++ ./cppclean --include-path=test/external --exclude=ignore.cc test
++ tr '\\' /
++ diff --unified test/expected.txt .tmp
++ rm -f .tmp
++ echo -e '\x1b[01;32mOkay\x1b[0m'
+Okay
+/nix/store/z5j67hxxqxl2ll046q1rksh82fbpvil8-cppclean-2018-05-12
+```
