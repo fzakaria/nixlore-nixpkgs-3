@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux headers: Cleanup
-Date: Wed, 31 Oct 2018 22:45:27 +0000
-Message-ID: <49129.merged.1541025927@nixpkgs.nixlore.dev>
-In-Reply-To: <49129@nixpkgs.nixlore.dev>
-References: <49129@nixpkgs.nixlore.dev>
+Subject: Re: Description of localSystem is not helpful
+Date: Wed, 31 Oct 2018 23:30:16 +0000
+Message-ID: <49510.c434882249@nixpkgs.nixlore.dev>
+In-Reply-To: <49510@nixpkgs.nixlore.dev>
+References: <49510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49129
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49510#issuecomment-434882249
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0da3cb556568a50d945ddd2e15c94c0c56dc0f70.
+I'm open to suggestions for improvements here but TBH I think that's a pretty good description of what localSystem does. As for defaulting to something else, what would you suggest? On macOS we could default to ```localSystem = { system = "x86_64-linux"; }``` but that seems just as arbitrary to me. We support many architectures so the user has to be specific on what they want.
