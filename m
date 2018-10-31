@@ -1,48 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos: use pkgs.getent and stdenv.cc.libc
-Date: Wed, 31 Oct 2018 05:30:02 +0000
-Message-ID: <49504.patch.9de0b2883ac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] apparmor-suid: don't force glibc
+Date: Wed, 31 Oct 2018 05:30:03 +0000
+Message-ID: <49504.patch.afdf16b71488@nixpkgs.nixlore.dev>
 In-Reply-To: <49504@nixpkgs.nixlore.dev>
 References: <49504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504/commits/9de0b2883ac4778c7c8fae57f9efeb4d773bdd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504/commits/afdf16b7148805a9eae44867bc70a02015d6a765
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 52eba9753aeba4f02c8ce0de50f10bd98de1ef1e)
+(cherry picked from commit 131131e58fc66365854f37f4fe2bf6ca01c8aed6)
 ---
- nixos/modules/config/system-path.nix                  | 4 +++-
- nixos/modules/system/activation/activation-script.nix | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/security/apparmor-suid.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
-index c07e19bd03c4..1793dc628edf 100644
---- a/nixos/modules/config/system-path.nix
-+++ b/nixos/modules/config/system-path.nix
-@@ -19,7 +19,9 @@ let
-       pkgs.diffutils
-       pkgs.findutils
-       pkgs.gawk
--      pkgs.glibc # for ldd, getent
-+      pkgs.stdenv.cc.libc
-+      pkgs.getent
-+      pkgs.getconf
-       pkgs.gnugrep
-       pkgs.gnupatch
-       pkgs.gnused
-diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
-index b1eaf0189562..0ed7c0f53eb9 100644
---- a/nixos/modules/system/activation/activation-script.nix
-+++ b/nixos/modules/system/activation/activation-script.nix
-@@ -21,7 +21,7 @@ let
-     [ coreutils
-       gnugrep
-       findutils
--      glibc # needed for getent
-+      getent
-       shadow
-       nettools # needed for hostname
-       utillinux # needed for mount and mountpoint
+diff --git a/nixos/modules/security/apparmor-suid.nix b/nixos/modules/security/apparmor-suid.nix
+index dfbf5d859ba9..498c2f25d1c0 100644
+--- a/nixos/modules/security/apparmor-suid.nix
++++ b/nixos/modules/security/apparmor-suid.nix
+@@ -28,7 +28,7 @@ with lib;
+         capability setuid,
+         network inet raw,
+ 
+-        ${pkgs.glibc.out}/lib/*.so mr,
++        ${pkgs.stdenv.cc.libc.out}/lib/*.so mr,
+         ${pkgs.libcap.lib}/lib/libcap.so* mr,
+         ${pkgs.attr.out}/lib/libattr.so* mr,
+ 
