@@ -1,41 +1,38 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curl: 7.61.1 -> 7.62.0
-Date: Wed, 31 Oct 2018 12:12:51 +0000
-Message-ID: <49514.patch.e9d6475e6818@nixpkgs.nixlore.dev>
-In-Reply-To: <49514@nixpkgs.nixlore.dev>
-References: <49514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidsdk: Re-add emulator
+Date: Wed, 31 Oct 2018 12:17:22 +0000
+Message-ID: <49515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49514/commits/e9d6475e68188b2c81563cf9a96ea91a2b28623a
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49515
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See
-https://github.com/NixOS/nixpkgs/issues/49463#issuecomment-434617623
----
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+```
+<clefru> I can't execute <nixpkgs-unstable>.androidenv.android_8_0/libexec/tools/emulator. This will give "./emulator: line 5: /nix/store/[...]-android-sdk-26.1.1/libexec/tools/.emulator-wrapped: No such file or directory". The file is clearly there however. This smells like a linker error. "ldd -d"-ing the file shows no missing dependencies. "objdump -x" shows no crazy rpath's. Running that wrapped file with LD_DEBUG=all doesn't even produce a single line of 
+<clefru> output. strace-ing shows the execve call fails right there. I am bit puzzled. 
+<clever> clefru: what about file on the binary?
+<clefru> file-ing "/nix/store/[...]-android-sdk-26.1.1/libexec/tools/.emulator-wrapped" gives  ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.15, stripped, so I don't even have an arch mismatch
+<clever> clefru: yep, its /lib64/ld-linux-x86-64.so.2 thats not found
+```
+###### Things done
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 4af8ff75e210..c362f9fcf2e4 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -24,14 +24,14 @@ assert brotliSupport -> brotli != null;
- assert gssSupport -> kerberos != null;
- 
- stdenv.mkDerivation rec {
--  name = "curl-7.61.1";
-+  name = "curl-7.62.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/${name}.tar.bz2"
-       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
-     ];
--    sha256 = "1f8rljpa98g7ry7qyvv6657cmvgrwmam9mdbjklv45lspiykf253";
-+    sha256 = "084niy7cin13ba65p8x38w2xcyc54n3fgzbin40fa2shfr0ca0kq";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49515
+base-commit: 467a822ac77c3d9488ca3e885384da591f6f58b9
