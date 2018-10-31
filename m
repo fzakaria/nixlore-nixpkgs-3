@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: 1.7.0 -> 1.8.0
-Date: Wed, 31 Oct 2018 19:27:43 +0000
-Message-ID: <49544.c434817172@nixpkgs.nixlore.dev>
-In-Reply-To: <49544@nixpkgs.nixlore.dev>
-References: <49544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simgrid: 3.20 -> 3.21
+Date: Wed, 31 Oct 2018 19:27:56 +0000
+Message-ID: <49547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544#issuecomment-434817172
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49547
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49544&attempt_id=892c99c6-f687-436b-a25b-971dc53abd66)
+They changed the format of the git tags to use `_` instead of `.`
 
-Attempted: openh264
+###### Things done
 
-Partial log (click to expand)
-```
-  cp -a libopenh264.4.dylib /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0/lib ; \
-  cp -a libopenh264.dylib /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0/lib ; \
-fi
-mkdir -p /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0/lib/pkgconfig
-install -m 644 openh264.pc /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0/lib/pkgconfig
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0/lib
-patching script interpreter paths in /nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0
-/nix/store/pd7vw6a2b9g4jkwl7gllvnd3a5sd5a18-openh264-1.8.0
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49547
+base-commit: d03ca0c105d916684056d243e72eec454a534788
