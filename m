@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] deepin: add update script and update some packages
-Date: Wed, 31 Oct 2018 05:51:41 +0000
-Message-ID: <49499.rc229570863@nixpkgs.nixlore.dev>
-In-Reply-To: <49499.patch.1a8d6646d59a@nixpkgs.nixlore.dev>
-References: <49499@nixpkgs.nixlore.dev> <49499.patch.1a8d6646d59a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] eternal-terminal: 5.1.7 -> 5.1.8.
+Date: Wed, 31 Oct 2018 06:16:16 +0000
+Message-ID: <49505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#discussion_r229570863
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49505
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/deepin-terminal/default.nix b/pkgs/desktops/deepin/deepin-terminal/default.nix
-> @@ -1,55 +1,61 @@
-> [...]
-> -      name = "remove-vendor.patch";
-> -      url = https://git.archlinux.org/svntogit/community.git/plain/trunk/remove-vendor.patch?h=packages/deepin-terminal&id=de701614c19c273b98b60fd6790795ff7d8a157e;
-> -      sha256 = "0g7hhvr7ay9g0cgc6qqvzhbcwvbzvrrilbn8w46ypfzj7w5hlkqv";
-> -    })
-> -  ];
-> -
-> -  postPatch = ''
-> -    substituteInPlace ssh_login.sh --replace /usr/lib/deepin-terminal/zssh "${zssh}/bin/zssh"
+###### Motivation for this change
+Standard version bump. Briefly tested, works fine.
 
-Is zssh no longer used? We can remove it from nixpkgs since it was only added for deepin-terminal.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49505
+base-commit: a9202796ec3e15c8311b4a88230a12c163c5b92d
