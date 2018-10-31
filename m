@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 1.0.6-1 -> 1.1.0-1
-Date: Wed, 31 Oct 2018 19:22:42 +0000
-Message-ID: <49517.c434815733@nixpkgs.nixlore.dev>
-In-Reply-To: <49517@nixpkgs.nixlore.dev>
-References: <49517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] shutter: 0.94 -> 0.94.2
+Date: Wed, 31 Oct 2018 19:24:01 +0000
+Message-ID: <49546.c434816113@nixpkgs.nixlore.dev>
+In-Reply-To: <49546@nixpkgs.nixlore.dev>
+References: <49546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49517#issuecomment-434815733
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49546#issuecomment-434816113
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49517&attempt_id=982aed35-ad49-48e6-bc70-5d0ef78b6c1e)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: protonmail-bridge
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I will take a look at it, did only do a superficial test by taking one screenshot.
