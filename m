@@ -1,37 +1,19 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nativeBuildInputs gives non native dependencies when used with overrides in all-packages.nix
-Date: Wed, 31 Oct 2018 16:31:37 +0000
-Message-ID: <49526.c434756222@nixpkgs.nixlore.dev>
-In-Reply-To: <49526@nixpkgs.nixlore.dev>
-References: <49526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul: 0.9.3 -> 1.3.0 with vendored UI
+Date: Wed, 31 Oct 2018 16:32:52 +0000
+Message-ID: <49165.c434756712@nixpkgs.nixlore.dev>
+In-Reply-To: <49165@nixpkgs.nixlore.dev>
+References: <49165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49526#issuecomment-434756222
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49165#issuecomment-434756712
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed wrapping mkDerivation in callPackage solves the problem. But my real problem was when cross compiling talloc, which uses callPackage. It seems giving arguments to callPackage breaks the spliciing:
-```nix
-with import <nixpkgs> {
-      crossSystem = { config = "aarch64-unknown-linux-gnu"; };
-};
-callPackage ({ stdenv, fetchurl, python, pkgconfig, readline, libxslt
-, docbook_xsl, docbook_xml_dtd_42}:
-stdenv.mkDerivation {
-      name = "foo";
-      nativeBuildInputs = [python];
-      strictDeps = true;
-      buildCommand = ''
-            echo PATH=$PATH
-            echo nbi=$nativeBuildInputs
-            python --version
-            touch $out
-      '';
-}) { python = python2; }
+I have one small change requests that we can add:
 
-```
-This also puts the wrong python2 in the PATH.
-If I remove `python = python2` it builds.
-If this is "expected", please close the issue, but I think this behavior is unwanted.
+- [ ] Set `Type=notify` on the systemd unit. Apparently this is supported. 
+  > When running under systemd on Linux, Consul notifies systemd by sending READY=1 to the $NOTIFY_SOCKET when a LAN join has completed. For this either the join or retry_join option has to be set and the service definition file has to have Type=notify set.
+  https://www.consul.io/docs/agent/basics.html#running-an-agent
