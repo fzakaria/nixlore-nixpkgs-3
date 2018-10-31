@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgloader was removed without replacement
-Date: Wed, 31 Oct 2018 19:56:34 +0000
-Message-ID: <49478.c434826285@nixpkgs.nixlore.dev>
-In-Reply-To: <49478@nixpkgs.nixlore.dev>
-References: <49478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
+Date: Wed, 31 Oct 2018 19:59:51 +0000
+Message-ID: <49536.c434827262@nixpkgs.nixlore.dev>
+In-Reply-To: <49536@nixpkgs.nixlore.dev>
+References: <49536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49478#issuecomment-434826285
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434827262
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure it worked at the moment of removal… It's a bit of a showcase how _not_ to structure dependencies.
+Sorry, I didn't see that. I'll reopen this so you can just rebase this branch on current master and change the commit message. The remaining changes should be in deps.nix.
