@@ -1,17 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] HybridReverb2: init at 2.1.1
-Date: Wed, 31 Oct 2018 17:31:28 +0000
-Message-ID: <49080.r170381046@nixpkgs.nixlore.dev>
-In-Reply-To: <49080@nixpkgs.nixlore.dev>
-References: <49080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 4.24 -> 4.25
+Date: Wed, 31 Oct 2018 17:36:09 +0000
+Message-ID: <49518.merged.1541007369@nixpkgs.nixlore.dev>
+In-Reply-To: <49518@nixpkgs.nixlore.dev>
+References: <49518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49080#pullrequestreview-170381046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49518
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Build fails, looks like a bug in `postInstall`.
+Merged into master as 98fd559eaa67803eba19f32be4dd4347b1cbc340.
