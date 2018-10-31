@@ -1,21 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd timers can result in changed services not being restarted reliably
-Date: Wed, 31 Oct 2018 15:18:02 +0000
-Message-ID: <49415.c434727604@nixpkgs.nixlore.dev>
-In-Reply-To: <49415@nixpkgs.nixlore.dev>
-References: <49415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grv: 0.2.0 -> 0.3.0
+Date: Wed, 31 Oct 2018 15:19:05 +0000
+Message-ID: <49524.c434728020@nixpkgs.nixlore.dev>
+In-Reply-To: <49524@nixpkgs.nixlore.dev>
+References: <49524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49415#issuecomment-434727604
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49524#issuecomment-434728020
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just noticed 
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49524&attempt_id=f4c27573-d928-44e9-9a18-b5d3dbb920e0)
 
-```
-node-2..............> Job for consul.service canceled.
-```
+Attempted: gitAndTools.grv
 
-This is a string that `systemctl stop` returns when  it fails to stop the job (See https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=768208 for example)
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin
+shrinking /nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin/bin/grv
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin/bin
+patching script interpreter paths in /nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin
+checking for references to /build in /nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin...
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+/nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin
+```
