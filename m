@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
-Date: Wed, 31 Oct 2018 17:17:39 +0000
-Message-ID: <49536.c434773217@nixpkgs.nixlore.dev>
+Date: Wed, 31 Oct 2018 17:19:02 +0000
+Message-ID: <49536.c434773722@nixpkgs.nixlore.dev>
 In-Reply-To: <49536@nixpkgs.nixlore.dev>
 References: <49536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434773217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434773722
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49536&attempt_id=d10a3ca2-eda7-47d0-b53d-8743709f2636)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49536&attempt_id=64928639-59b1-4814-b101-14c030a460f1)
 
 Attempted: hugo
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin
-shrinking /nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin/bin/hugo
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin/bin
-patching script interpreter paths in /nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin
-checking for references to /build in /nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/3pn8yhqmj8jicrf9ng0ww9qyyc0260bk-hugo-0.50-bin
+github.com/alecthomas/chroma/lexers/t
+github.com/gohugoio/hugo/langs
+github.com/gohugoio/hugo/hugolib/filesystems
+github.com/alecthomas/chroma/lexers/d
+github.com/alecthomas/chroma/lexers/c
+github.com/alecthomas/chroma/lexers/h
+github.com/alecthomas/chroma/lexers/s
+github.com/gohugoio/hugo/transform/metainject
+builder for '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed with exit code 50
+error: build of '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed
 ```
