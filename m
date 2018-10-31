@@ -1,15 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstrcmp: init at 0.7
-Date: Wed, 31 Oct 2018 14:59:22 +0000
-Message-ID: <49330.c434720327@nixpkgs.nixlore.dev>
-In-Reply-To: <49330@nixpkgs.nixlore.dev>
-References: <49330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
+Date: Wed, 31 Oct 2018 14:59:31 +0000
+Message-ID: <49467.rc229731422@nixpkgs.nixlore.dev>
+In-Reply-To: <49467.rc229704803@nixpkgs.nixlore.dev>
+References: <49467@nixpkgs.nixlore.dev> <49467.rc229704803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49330#issuecomment-434720327
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229731422
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fstrcmp
+> diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +      Configuration:
+> +      + run `cmusfm init` to generate configuration file under ~/.config/cmus/cmusfm.conf
+> +      + Inside cmus run `:set status_display_program=cmusfm` to set up cmusfm
+> +    '';
+> +    homepage = https://github.com/Arkq/cmusfm/;
+> +    maintainers = with stdenv.lib.maintainers; [ CharlesHD ];
+> +    license = stdenv.lib.licenses.gpl3Plus;
+> +  };
+
+The cmus platforms should work.
