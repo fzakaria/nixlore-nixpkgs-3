@@ -1,15 +1,19 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "myguidingstar" <myguidingstar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avldrums-lv2: init at 0.3.0
-Date: Wed, 31 Oct 2018 13:10:56 +0000
-Message-ID: <48896.c434680654@nixpkgs.nixlore.dev>
-In-Reply-To: <48896@nixpkgs.nixlore.dev>
-References: <48896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Update android sdk, add license config option and selectable build tools
+Date: Wed, 31 Oct 2018 13:20:11 +0000
+Message-ID: <48848.c434683593@nixpkgs.nixlore.dev>
+In-Reply-To: <48848@nixpkgs.nixlore.dev>
+References: <48848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48896#issuecomment-434680654
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48848#issuecomment-434683593
+X-GitHub-Login: myguidingstar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Thanks, done.
+this seems to work but the command `emulator` fails in my machine:
+```
+/nix/store/2gngv0lf60ibbgzp9wj54fsyncbbb0y3-android-sdk-26.1.1/bin/emulator: line 5: /nix/store/2gngv0lf60ibbgzp9wj54fsyncbbb0y3-android-sdk-26.1.1/libexec/tools/.emulator-wrapped: No such file or directory
+```
+can you have a look at that? @nicknovitski
