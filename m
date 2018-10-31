@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
-Date: Wed, 31 Oct 2018 03:28:19 +0000
-Message-ID: <49502.c434548681@nixpkgs.nixlore.dev>
-In-Reply-To: <49502@nixpkgs.nixlore.dev>
-References: <49502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] deepin: add update script and update some packages
+Date: Wed, 31 Oct 2018 03:45:40 +0000
+Message-ID: <49499.c434551239@nixpkgs.nixlore.dev>
+In-Reply-To: <49499@nixpkgs.nixlore.dev>
+References: <49499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502#issuecomment-434548681
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#issuecomment-434551239
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49502&attempt_id=b6c82ace-ddb0-45e3-a207-d8423aea91db)
-
-Attempted: libversion
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/lib/libversion.0.dylib
--- Installing: /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/lib/libversion.dylib
--- Installing: /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/lib/libversion.a
--- Installing: /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/lib/pkgconfig/libversion.pc
--- Installing: /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/bin/version_compare
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/lib  /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1/bin
-patching script interpreter paths in /nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1
-/nix/store/88ah1mk9vv70wmivf3bkab1kimvmbx7q-libversion-2.8.1
-```
+@GrahamcOfBorg build deepin.dde-api deepin.dde-daemon deepin.dde-qt-dbus-factory deepin.dde-session-ui deepin.deepin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-image-viewer deepin.deepin-movie-reborn deepin.deepin-terminal deepin.dtkcore deepin.dtkwidget deepin.go-gir-generator deepin.go-lib deepin.qt5dxcb-plugin deepin.qt5integration
