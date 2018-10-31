@@ -1,32 +1,47 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] subversion_1_11: init at 1.11.0
-Date: Wed, 31 Oct 2018 20:19:26 +0000
-Message-ID: <49553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] subversion_1_11: init at 1.11.0
+Date: Wed, 31 Oct 2018 20:19:27 +0000
+Message-ID: <49553.patch.34dd5021a221@nixpkgs.nixlore.dev>
+In-Reply-To: <49553@nixpkgs.nixlore.dev>
+References: <49553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49553/commits/34dd5021a221bf458338dd9fc02f6136e5a37c7a
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Apache Subversion 1.11 Release Notes](https://subversion.apache.org/docs/release-notes/1.11.html)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/subversion/default.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix                             | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49553
-base-commit: 40ae90c9e41f7f910b55e6e389e19e60daca6fb8
+diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
+index 2a77e1395b46..797c1cd5263d 100644
+--- a/pkgs/applications/version-management/subversion/default.nix
++++ b/pkgs/applications/version-management/subversion/default.nix
+@@ -125,4 +125,10 @@ in {
+     sha256 = "1z6r3n91a4znsh68rl3jisfr7k4faymhbpalmmvsmvsap34al3cz";
+     extraBuildInputs = [ lz4 utf8proc ];
+   };
++
++  subversion_1_11 = common {
++    version = "1.11.0";
++    sha256 = "0miyz3xsxxp56iczxv6yqd8p06av3vxpb5nasyg2xb3ln1247i47";
++    extraBuildInputs = [ lz4 utf8proc ];
++  };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dba68f348d24..64058a0d07e5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19091,7 +19091,7 @@ with pkgs;
+       saslSupport = false;
+       sasl = cyrus_sasl;
+     })
+-    subversion18 subversion19 subversion_1_10;
++    subversion18 subversion19 subversion_1_10 subversion_1_11;
+ 
+   subversion = subversion_1_10;
+ 
