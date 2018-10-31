@@ -1,34 +1,39 @@
-From: "grische" <grische@users.noreply.github.com>
+From: "Christian S" <ch.schmidbauer+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openh264: 1.7.0 -> 1.8.0
-Date: Wed, 31 Oct 2018 18:39:43 +0000
-Message-ID: <49544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openh264: 1.7.0 -> 1.8.0
+Date: Wed, 31 Oct 2018 18:39:44 +0000
+Message-ID: <49544.patch.abd0b8b65b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <49544@nixpkgs.nixlore.dev>
+References: <49544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544/commits/abd0b8b65b5af420894819fd5a9b354ac77e0d1c
 X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 encoder fixes, clang compilation error for ARM
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions (WSL)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)) - no tests present
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` - nox not compatible with WSL
-- [ ] Tested execution of all binary files (usually in `./result/bin/`) - no binary
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openh264/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49544
-base-commit: 9c794029620183b714e6eac63df6a9bc0e786178
+diff --git a/pkgs/development/libraries/openh264/default.nix b/pkgs/development/libraries/openh264/default.nix
+index 0a0b4c8d5498..c8208ce27bae 100644
+--- a/pkgs/development/libraries/openh264/default.nix
++++ b/pkgs/development/libraries/openh264/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "openh264-${version}";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cisco";
+     repo = "openh264";
+     rev = "v${version}";
+-    sha256 = "0ywrqni05bh925ws5fmd24bm6h9n6z2wp1q19v545v06biiwr46a";
++    sha256 = "1pl7hpk25nh7lcx1lbbv984gvnim0d6hxf4qfmrjjfjf6w37sjw4";
+   };
+ 
+   buildInputs = [ nasm ];
