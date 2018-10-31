@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.trueskill: init at 0.4.5
-Date: Wed, 31 Oct 2018 22:17:26 +0000
-Message-ID: <49342.c434867035@nixpkgs.nixlore.dev>
-In-Reply-To: <49342@nixpkgs.nixlore.dev>
-References: <49342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grv: 0.2.0 -> 0.3.0
+Date: Wed, 31 Oct 2018 22:21:34 +0000
+Message-ID: <49524.merged.1541024494@nixpkgs.nixlore.dev>
+In-Reply-To: <49524@nixpkgs.nixlore.dev>
+References: <49524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49342#issuecomment-434867035
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49524
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you plan to maintain this package? You should add yourself to `meta.maintainers`.
+Merged into master as c5c2da9d6c0afd259340af1177b22f8779fc698d.
