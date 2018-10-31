@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "CharlesHD" <CharlesHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
-Date: Wed, 31 Oct 2018 09:01:47 +0000
-Message-ID: <49402.c434610439@nixpkgs.nixlore.dev>
-In-Reply-To: <49402@nixpkgs.nixlore.dev>
-References: <49402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
+Date: Wed, 31 Oct 2018 09:05:03 +0000
+Message-ID: <49467.c434611323@nixpkgs.nixlore.dev>
+In-Reply-To: <49467@nixpkgs.nixlore.dev>
+References: <49467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402#issuecomment-434610439
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#issuecomment-434611323
+X-GitHub-Login: CharlesHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't really see a reason to diverge. I would propose to drop libxml2 by default and switch everything or nothing. The darwin builds will also give us a better overview of the impact.
+Thanks for reviews. I think I applied all requested changes
