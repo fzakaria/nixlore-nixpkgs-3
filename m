@@ -1,25 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "michas2" <michas2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
-Date: Wed, 31 Oct 2018 13:05:08 +0000
-Message-ID: <49455.c434678827@nixpkgs.nixlore.dev>
-In-Reply-To: <49455@nixpkgs.nixlore.dev>
-References: <49455@nixpkgs.nixlore.dev>
+Subject: Stage 1 boot script does not recognize existing init
+Date: Wed, 31 Oct 2018 13:05:20 +0000
+Message-ID: <49519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434678827
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49519
+X-GitHub-Login: michas2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 31 Oct 2018 05:20:28 -0700, Vladimír Čunát <notifications@github.com> wrote:
-> I don't think this needs to go through staging &ndash; any specific reason why you've submitted it that way?
+## Issue description
 
-Was concerned about rebuilds, but I'm good either way.  Been using it
-and LGTM.
+The [stage 1 boot script](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-1-init.sh#L557) contains the following line: 
 
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434666208Non-text part: text/html
+```
+if ! test -e "$targetRoot/$stage2Init" -o ! -L "$targetRoot/$stage2Init"; then
+    echo "stage 2 init script ($targetRoot/$stage2Init) not found"
+    fail
+fi
+```
+
+According to that everything is fine if the file exists or is *NOT* a symlink.
+However in stage 1 the regular root file system is mounted under `/mnt-root/` and therefore absolute symlinks in `/mnt-root/nix/store` will not resolve. Therefore having an init living in that store will never work.
+
+If I understand the semantic correctly the exclamation mark in the middle needs to be removed.
+
+This kind of problem arises for example when trying to lustrate from ubuntu to nixos. In this case `switch-to-configuration` points to an init in the store which is (by the above logic) not found and the boot process comes to a sudden stop.
+
+### Steps to reproduce
+
+(See also #49520.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49519
