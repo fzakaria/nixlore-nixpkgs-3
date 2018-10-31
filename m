@@ -1,15 +1,31 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-hardkernel: 4.14.73-149 -> 4.14.78-150
-Date: Wed, 31 Oct 2018 20:35:59 +0000
-Message-ID: <49535.c434838556@nixpkgs.nixlore.dev>
-In-Reply-To: <49535@nixpkgs.nixlore.dev>
-References: <49535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] subversion_1_11: init at 1.11.0
+Date: Wed, 31 Oct 2018 20:37:51 +0000
+Message-ID: <49553.c434839122@nixpkgs.nixlore.dev>
+In-Reply-To: <49553@nixpkgs.nixlore.dev>
+References: <49553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49535#issuecomment-434838556
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49553#issuecomment-434839122
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji, I am afraid I've no idea, I don't know how Hydra really works :( I am also confused about that. (And also confused about why GrahamcOfBorg labels it as causing `101-500` linux rebuilds. Do really that many packages depend on the kernel?)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49553&attempt_id=3906d5a3-592e-4766-8563-ead62abda62b)
+
+Attempted: subversion_1_11
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/0sgd5f2vnp6196lnq1cmsd8cg18sbn0m-subversion-1.11.0-dev
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/0sgd5f2vnp6196lnq1cmsd8cg18sbn0m-subversion-1.11.0-dev
+checking for references to /build in /nix/store/0sgd5f2vnp6196lnq1cmsd8cg18sbn0m-subversion-1.11.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/jbiv4s0pk33amjnmryric77z3brj8vmc-subversion-1.11.0-man
+gzipping man pages under /nix/store/jbiv4s0pk33amjnmryric77z3brj8vmc-subversion-1.11.0-man/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/jbiv4s0pk33amjnmryric77z3brj8vmc-subversion-1.11.0-man
+checking for references to /build in /nix/store/jbiv4s0pk33amjnmryric77z3brj8vmc-subversion-1.11.0-man...
+/nix/store/hhl1anmh35a7k27yn1zszjx9wq3x3wfd-subversion-1.11.0
+```
