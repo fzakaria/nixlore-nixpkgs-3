@@ -1,47 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] subversion_1_11: init at 1.11.0
-Date: Wed, 31 Oct 2018 20:19:27 +0000
-Message-ID: <49553.patch.34dd5021a221@nixpkgs.nixlore.dev>
-In-Reply-To: <49553@nixpkgs.nixlore.dev>
-References: <49553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
+Date: Wed, 31 Oct 2018 20:19:28 +0000
+Message-ID: <49536.c434833394@nixpkgs.nixlore.dev>
+In-Reply-To: <49536@nixpkgs.nixlore.dev>
+References: <49536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49553/commits/34dd5021a221bf458338dd9fc02f6136e5a37c7a
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434833394
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/subversion/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix                             | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49536&attempt_id=015b4351-0bf7-40fd-96d3-9014946be39a)
 
-diff --git a/pkgs/applications/version-management/subversion/default.nix b/pkgs/applications/version-management/subversion/default.nix
-index 2a77e1395b46..797c1cd5263d 100644
---- a/pkgs/applications/version-management/subversion/default.nix
-+++ b/pkgs/applications/version-management/subversion/default.nix
-@@ -125,4 +125,10 @@ in {
-     sha256 = "1z6r3n91a4znsh68rl3jisfr7k4faymhbpalmmvsmvsap34al3cz";
-     extraBuildInputs = [ lz4 utf8proc ];
-   };
-+
-+  subversion_1_11 = common {
-+    version = "1.11.0";
-+    sha256 = "0miyz3xsxxp56iczxv6yqd8p06av3vxpb5nasyg2xb3ln1247i47";
-+    extraBuildInputs = [ lz4 utf8proc ];
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dba68f348d24..64058a0d07e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19091,7 +19091,7 @@ with pkgs;
-       saslSupport = false;
-       sasl = cyrus_sasl;
-     })
--    subversion18 subversion19 subversion_1_10;
-+    subversion18 subversion19 subversion_1_10 subversion_1_11;
- 
-   subversion = subversion_1_10;
- 
+Attempted: hugo
+
+Partial log (click to expand)
+```
+github.com/alecthomas/chroma/lexers/t
+github.com/alecthomas/chroma/lexers/w
+github.com/alecthomas/chroma/lexers/x
+github.com/alecthomas/chroma/lexers/y
+github.com/alecthomas/chroma/lexers/r
+github.com/alecthomas/chroma/lexers/c
+github.com/alecthomas/chroma/lexers/h
+github.com/alecthomas/chroma/lexers/s
+builder for '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed with exit code 45
+error: build of '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed
+```
