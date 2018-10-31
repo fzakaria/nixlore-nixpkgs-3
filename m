@@ -1,31 +1,31 @@
-From: "michas2" <michas2@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stage 1 boot script does not recognize existing init
-Date: Wed, 31 Oct 2018 15:29:40 +0000
-Message-ID: <49519.c434732281@nixpkgs.nixlore.dev>
-In-Reply-To: <49519@nixpkgs.nixlore.dev>
-References: <49519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
+Date: Wed, 31 Oct 2018 15:30:21 +0000
+Message-ID: <49158.c434732546@nixpkgs.nixlore.dev>
+In-Reply-To: <49158@nixpkgs.nixlore.dev>
+References: <49158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49519#issuecomment-434732281
-X-GitHub-Login: michas2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-434732546
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, the negation is kind of negated, so no need for De Morgan. ;)
-We get an error if the test fails, so everything is fine if the test succeeds.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=4a953bc4-d775-4fcb-b1c6-6015e840ce2d)
 
-The test succeeds if either `-e "$targetRoot/$stage2Init"` is true or `! -L "$targetRoot/$stage2Init"` is true, i.e. if init "exists" or it is *not* a symlink.
-A "broken" link (absolutely pointing to `/nix`) counts as "not existing".
+Attempted: python2.pkgs.aioh2, python3.pkgs.aioh2, python3.pkgs.aiohttp-remotes, python2.pkgs.priority, python3.pkgs.priority, doh-proxy
 
-Therefore the first test fails and the second fails, too, because it is a symlink, i.e. not not a symlink. ;) 
-
-It's probably good to avoid such confusing code.
-
-> This should be, as far as I understand it, "fail if it doesn't exist and it's not a link", or in
-> other words "succeed if it exists or it's a link".
-
-Exactly. So removing the exclamation mark in the middle should make it do the right thing.
-(Splitting like in your commit of course sound perfectly fine, too.)
-
-(Interestingly a "normal" installation creates a cmdline pointing to the actual init, while `switch-to-configuration` points to a symlink pointing to init.)
+Partial log (click to expand)
+```
+wrapping `/nix/store/83fysvdlkf02yv1n01g0y2w88p7vy09l-doh-proxy-0.0.8/bin/doh-client'...
+wrapping `/nix/store/83fysvdlkf02yv1n01g0y2w88p7vy09l-doh-proxy-0.0.8/bin/doh-httpproxy'...
+wrapping `/nix/store/83fysvdlkf02yv1n01g0y2w88p7vy09l-doh-proxy-0.0.8/bin/doh-proxy'...
+wrapping `/nix/store/83fysvdlkf02yv1n01g0y2w88p7vy09l-doh-proxy-0.0.8/bin/doh-stub'...
+/nix/store/z2dm1zyd9a9djxbqzif7qbd20k1qir4k-python2.7-aioh2-0.2.2
+/nix/store/k24ay9yqpkk3k9cdang1idpy2ly03ivk-python3.6-aioh2-0.2.2
+/nix/store/bq3c28i6kil2jm6agffhy8m15hgam8b0-python3.6-aiohttp_remotes-0.1.2
+/nix/store/1kvymgbgxvysyf42gqrq2qymfcasczsl-python2.7-priority-1.3.0
+/nix/store/d19pl7k6x9sggvi43i49i7qqi4rhkz7h-python3.6-priority-1.3.0
+/nix/store/83fysvdlkf02yv1n01g0y2w88p7vy09l-doh-proxy-0.0.8
+```
