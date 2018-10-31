@@ -1,82 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] nasc: 0.4.7 -> 0.5.0
-Date: Wed, 31 Oct 2018 22:52:48 +0000
-Message-ID: <49560.patch.0a2420bccd56@nixpkgs.nixlore.dev>
-In-Reply-To: <49560@nixpkgs.nixlore.dev>
-References: <49560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl updated, tested on nixos x86_64
+Date: Wed, 31 Oct 2018 22:57:50 +0000
+Message-ID: <49558.c434875863@nixpkgs.nixlore.dev>
+In-Reply-To: <49558@nixpkgs.nixlore.dev>
+References: <49558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560/commits/0a2420bccd5660b3af642039d945e512490d51ae
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49558#issuecomment-434875863
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/nasc/default.nix             | 30 +++++++------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49558&attempt_id=3afe39d4-b879-419e-83fc-093042bcedc5)
 
-diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
-index cac403b131b8..bba08e3ae291 100644
---- a/pkgs/applications/science/math/nasc/default.nix
-+++ b/pkgs/applications/science/math/nasc/default.nix
-@@ -7,49 +7,39 @@
- , gnome3
- , cmake
- , ninja
--, vala
-+, vala_0_40
- , libqalculate
- , gobjectIntrospection
- , wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   name = "nasc-${version}";
--  version = "0.4.7";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "parnold-x";
-     repo = "nasc";
-     rev = version;
--    sha256 = "0p74953pdgsijvqj3msssqiwm6sc1hzp68dlmjamqrqirwgqv5aa";
-+    sha256 = "1rrp3djsv7lrgsqjn7x50msv0c5ffhz90lj1v11di0kp05m6q9j9";
-   };
- 
--  patches = [
--    # Install libqalculatenasc.so
--    (fetchpatch {
--      url = https://github.com/parnold-x/nasc/commit/93a799f9afb3e32f3f1a54e056b59570aae2e437.patch;
--      sha256 = "1m32w2zaswzxnzbr7p3lf8s6fac4mjvfhm8v9k59b4jyzmvrl631";
--    })
--    (fetchpatch {
--      url = https://github.com/parnold-x/nasc/commit/570b49169326de154af2cf43c5f12268fff1dc6d.patch;
--      sha256 = "1y3w6rxn0453iscx2xg427wy1bd5kv4z1c41hhbjmg614ycp6bka";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkgconfig
-     wrapGAppsHook
--    vala
-+    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
-     cmake
-     ninja
-     gobjectIntrospection # for setup-hook
-   ];
-+  
-   buildInputs = [
--    libqalculate
--    gtk3
--    granite
-+    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
-+    gnome3.gtksourceview
-     gnome3.libgee
-     gnome3.libsoup
--    gnome3.gtksourceview
-+    granite
-+    gtk3
-+    libqalculate
-   ];
- 
-   meta = with stdenv.lib; {
+Attempted: maxima
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/lib  /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/libexec  /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/bin
+patching script interpreter paths in /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0
+/nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/libexec/maxima/5.41.0/mgnuplot: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/bin/.maxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/bin/.xmaxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0/bin/.rmaxima-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0...
+/nix/store/f87hhr0mi5nvdvq6g70xs9sg9igkgn6r-maxima-5.41.0
+```
