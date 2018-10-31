@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Wed, 31 Oct 2018 13:02:42 +0000
-Message-ID: <49158.c434678036@nixpkgs.nixlore.dev>
-In-Reply-To: <49158@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc6: 6.4.0 -> 6.5.0
+Date: Wed, 31 Oct 2018 13:05:08 +0000
+Message-ID: <49455.c434678827@nixpkgs.nixlore.dev>
+In-Reply-To: <49455@nixpkgs.nixlore.dev>
+References: <49455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-434678036
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434678827
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=a6cceeac-0924-4f31-8f9b-c77bdfe91ed9)
+On Wed, 31 Oct 2018 05:20:28 -0700, Vladimír Čunát <notifications@github.com> wrote:
+> I don't think this needs to go through staging &ndash; any specific reason why you've submitted it that way?
 
-Attempted: doh-proxy
+Was concerned about rebuilds, but I'm good either way.  Been using it
+and LGTM.
 
-Partial log (click to expand)
-```
-Successfully installed aioh2-0.2.2
-/build/aioh2-0.2.2
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/1ij5shfiz6zcss3hqg7fb8ik84hx6gb1-python3.6-aioh2-0.2.2
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1ij5shfiz6zcss3hqg7fb8ik84hx6gb1-python3.6-aioh2-0.2.2/lib
-patching script interpreter paths in /nix/store/1ij5shfiz6zcss3hqg7fb8ik84hx6gb1-python3.6-aioh2-0.2.2
-checking for references to /build in /nix/store/1ij5shfiz6zcss3hqg7fb8ik84hx6gb1-python3.6-aioh2-0.2.2...
-cannot build derivation '/nix/store/rdg9ablk6w5xmd31b564v5rg3f14s27n-doh-proxy-0.0.8.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/rdg9ablk6w5xmd31b564v5rg3f14s27n-doh-proxy-0.0.8.drv' failed
-```
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/49455#issuecomment-434666208Non-text part: text/html
