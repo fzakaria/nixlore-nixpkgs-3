@@ -1,29 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
-Date: Wed, 31 Oct 2018 15:39:41 +0000
-Message-ID: <49147.rc229750059@nixpkgs.nixlore.dev>
-In-Reply-To: <49147.patch.48daa12b5f28@nixpkgs.nixlore.dev>
-References: <49147@nixpkgs.nixlore.dev> <49147.patch.48daa12b5f28@nixpkgs.nixlore.dev>
+Subject: bitwig-studio1 is crashing since 18.09
+Date: Wed, 31 Oct 2018 15:44:22 +0000
+Message-ID: <49530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#discussion_r229750059
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49530
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-> @@ -1,28 +1,36 @@
-> [...]
->  
-> -  # Tries to write in /var/tmp/.imageio
-> -  doCheck = false;
-> +  doCheck = true;
-> +
-> +  # For some reason, importing imageio also imports xml on Nix, see
-> +  # https://github.com/imageio/imageio/issues/395
-> +  patches = [ ./xml-extra-module.patch ];
+## Issue description
 
-Please use `postPatch` and `substituteInPlace` instead as a patch is rather overkill.
+Since 18.09 I can't use bitwig-studio1 anymore. I'm currently investigating. I opened this ticket to get ideas and maybe help other people who have similar issues.
 
-Maybe @FRidh has an idea why `xml` is imported.
+### Steps to reproduce
+
+* start jack
+* use bitwig-studio1 (only by mouse) => everything is fine
+* press a key (like `tab` or `a`) => crash
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.78, NixOS, 18.09.git.06fb025 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(palo): `""`
+ - channels(root): `"nixos-18.03.133245.d16a7abceb7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49530
