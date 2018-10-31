@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
-Date: Wed, 31 Oct 2018 18:19:35 +0000
-Message-ID: <49502.c434794906@nixpkgs.nixlore.dev>
+Date: Wed, 31 Oct 2018 18:20:26 +0000
+Message-ID: <49502.c434795171@nixpkgs.nixlore.dev>
 In-Reply-To: <49502@nixpkgs.nixlore.dev>
 References: <49502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502#issuecomment-434794906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502#issuecomment-434795171
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49502&attempt_id=788034d5-2cd8-42bd-9e09-df9c9c1fe056)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49502&attempt_id=01d962fe-e3a3-45fa-8559-a2d68d5d8719)
 
 Attempted: python3.pkgs.libversion
 
@@ -24,8 +24,8 @@ test_pyversion_compare_lg (tests.test_pyversion.TestLibVersion) ... ok
 test_pyversion_compare_ne (tests.test_pyversion.TestLibVersion) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.001s
+Ran 8 tests in 0.002s
 
 OK
-/nix/store/0k8i0nfbdlryswaiybns9bdlrmm0sbgp-python3.6-libversion-1.1.2
+/nix/store/7hcc6zp116z6f8gir8wndnj5s6wmyxb1-python3.6-libversion-1.1.2
 ```
