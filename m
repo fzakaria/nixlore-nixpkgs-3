@@ -1,36 +1,39 @@
-From: "Ikarulus" <github.ikarulus@zer.one>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kicad 5.0.0 -> 5.0.1
-Date: Wed, 31 Oct 2018 23:11:17 +0000
-Message-ID: <49561.patch.4fd7421284df@nixpkgs.nixlore.dev>
-In-Reply-To: <49561@nixpkgs.nixlore.dev>
-References: <49561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntp: fix ntpd shutdown by using upstream patch
+Date: Wed, 31 Oct 2018 23:17:10 +0000
+Message-ID: <49562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49561/commits/4fd7421284df3ba8271dbcead4da9a7a906afd8a
-X-GitHub-Login: cybre-finn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49562
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/electronics/kicad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+After a series of amendments the seccomp.patch made ntpd work properly
+but only on 32-bit systems.
+This commit replaces that patch with the one submitted upstream by
+cleverca22 and that fixes the issue also on 64-bit systems.
 
-diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
-index c92da3eeb292..5d0165eb6dda 100644
---- a/pkgs/applications/science/electronics/kicad/default.nix
-+++ b/pkgs/applications/science/electronics/kicad/default.nix
-@@ -13,11 +13,11 @@ with lib;
- stdenv.mkDerivation rec {
-   name = "kicad-${version}";
-   series = "5.0";
--  version = "5.0.0";
-+  version = "5.0.1";
- 
-   src = fetchurl {
-     url = "https://launchpad.net/kicad/${series}/${version}/+download/kicad-${version}.tar.xz";
--    sha256 = "17nqjszyvd25wi6550j981whlnb1wxzmlanljdjihiki53j84x9p";
-+    sha256 = "0skig2wdxxc2677m8a8m1xrg3pkhqiqnmkcyr2hv0b2j30rzdr2z";
-   };
- 
-   postPatch = ''
+Close #38627, #45885
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49562
+base-commit: 48785268890dc5c4e2a6e6535b3309d898142f7e
