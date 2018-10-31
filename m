@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] deepin.deepin-desktop-base: 2018.7.23 -> 2018.10.29
-Date: Wed, 31 Oct 2018 00:20:08 +0000
-Message-ID: <49499.patch.a506b5966810@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] deepin.deepin-desktop-schemas: 3.2.18.7 -> 3.4.0
+Date: Wed, 31 Oct 2018 00:20:09 +0000
+Message-ID: <49499.patch.92613a44b792@nixpkgs.nixlore.dev>
 In-Reply-To: <49499@nixpkgs.nixlore.dev>
 References: <49499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/a506b596681073769dae03b3f85597b53db23eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/92613a44b792092663e15826d30375afde0c559b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/deepin-desktop-base/default.nix | 4 ++--
+ pkgs/desktops/deepin/deepin-desktop-schemas/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-desktop-base/default.nix b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-index 4c718b76d93f..80a368c5be99 100644
---- a/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-+++ b/pkgs/desktops/deepin/deepin-desktop-base/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
+index d871b17aea73..d2b70ec4a896 100644
+--- a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
++++ b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
+@@ -5,13 +5,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "deepin-desktop-base";
--  version = "2018.7.23";
-+  version = "2018.10.29";
+   pname = "deepin-desktop-schemas";
+-  version = "3.2.18.7";
++  version = "3.4.0";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "1n1bjkvhgq138jcg3zkwg55r41056x91mh191mirlpvpic574ydc";
-+    sha256 = "0l2zb7rpag2q36lqsgvirhjgmj7w243nsi1rywkypf2xm7g2v235";
+-    sha256 = "1siv28wbfjydr3s9k9i5b9fin39yr8ys90f3wi7b8rfm3cr5yy6j";
++    sha256 = "10x0rh9z925yzyp8h0vgmg4313smvran06lvr12c3931qkmkzwgq";
    };
  
-   buildInputs = [ deepin-wallpapers ];
+   nativeBuildInputs = [
