@@ -1,15 +1,20 @@
-From: "qolii" <qolii@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libgit2: bump for bug fixes as well as security fixes
-Date: Wed, 31 Oct 2018 16:53:13 +0000
-Message-ID: <49494.c434764251@nixpkgs.nixlore.dev>
-In-Reply-To: <49494@nixpkgs.nixlore.dev>
-References: <49494@nixpkgs.nixlore.dev>
+Subject: Re: Networkd cannot match interface types
+Date: Wed, 31 Oct 2018 16:54:31 +0000
+Message-ID: <49534.c434764774@nixpkgs.nixlore.dev>
+In-Reply-To: <49534@nixpkgs.nixlore.dev>
+References: <49534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49494#issuecomment-434764251
-X-GitHub-Login: qolii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49534#issuecomment-434764774
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill, quick question: what is the reason we can't move to 0.27 as default? IIRC, only 0.27 supports `libressl-2.7` and up. Does it break somethings?
+FWIW, the updated udev rule files are shipped within the systemd package:
+
+```
+${udev}/lib/udev/rules.d/80-net-setup-link.rules
+```
+should do the trick
