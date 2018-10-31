@@ -1,15 +1,32 @@
-From: "CharlesHD" <CharlesHD@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
-Date: Wed, 31 Oct 2018 09:05:03 +0000
-Message-ID: <49467.c434611323@nixpkgs.nixlore.dev>
-In-Reply-To: <49467@nixpkgs.nixlore.dev>
-References: <49467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cteate
+Date: Wed, 31 Oct 2018 09:14:22 +0000
+Message-ID: <49507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#issuecomment-434611323
-X-GitHub-Login: CharlesHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49507
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviews. I think I applied all requested changes
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49507
+base-commit: 7d24cf8ea99cb869193fef4553353e77594f329c
