@@ -1,39 +1,31 @@
-From: "Christian S" <ch.schmidbauer+git@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openh264: 1.7.0 -> 1.8.0
-Date: Wed, 31 Oct 2018 18:39:44 +0000
-Message-ID: <49544.patch.abd0b8b65b5a@nixpkgs.nixlore.dev>
-In-Reply-To: <49544@nixpkgs.nixlore.dev>
-References: <49544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: adding patch for CVE-2018-7648
+Date: Wed, 31 Oct 2018 18:42:05 +0000
+Message-ID: <49542.c434802328@nixpkgs.nixlore.dev>
+In-Reply-To: <49542@nixpkgs.nixlore.dev>
+References: <49542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544/commits/abd0b8b65b5af420894819fd5a9b354ac77e0d1c
-X-GitHub-Login: grische
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49542#issuecomment-434802328
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-encoder fixes, clang compilation error for ARM
----
- pkgs/development/libraries/openh264/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49542&attempt_id=db0ea6b9-5ad2-44ce-b490-8d753e85a78c)
 
-diff --git a/pkgs/development/libraries/openh264/default.nix b/pkgs/development/libraries/openh264/default.nix
-index 0a0b4c8d5498..c8208ce27bae 100644
---- a/pkgs/development/libraries/openh264/default.nix
-+++ b/pkgs/development/libraries/openh264/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "openh264-${version}";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "openh264";
-     rev = "v${version}";
--    sha256 = "0ywrqni05bh925ws5fmd24bm6h9n6z2wp1q19v545v06biiwr46a";
-+    sha256 = "1pl7hpk25nh7lcx1lbbv984gvnim0d6hxf4qfmrjjfjf6w37sjw4";
-   };
- 
-   buildInputs = [ nasm ];
+Attempted: openjpeg
+
+Partial log (click to expand)
+```
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mgq20q9sdvms9hrz4gi335xi6q1jpd5r-openjpeg-2.3.0/lib  /nix/store/mgq20q9sdvms9hrz4gi335xi6q1jpd5r-openjpeg-2.3.0/bin
+patching script interpreter paths in /nix/store/mgq20q9sdvms9hrz4gi335xi6q1jpd5r-openjpeg-2.3.0
+checking for references to /build in /nix/store/mgq20q9sdvms9hrz4gi335xi6q1jpd5r-openjpeg-2.3.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/y8gchgvr7waqaxisn94s85d0lis0dyxi-openjpeg-2.3.0-dev
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y8gchgvr7waqaxisn94s85d0lis0dyxi-openjpeg-2.3.0-dev/lib
+patching script interpreter paths in /nix/store/y8gchgvr7waqaxisn94s85d0lis0dyxi-openjpeg-2.3.0-dev
+checking for references to /build in /nix/store/y8gchgvr7waqaxisn94s85d0lis0dyxi-openjpeg-2.3.0-dev...
+/nix/store/mgq20q9sdvms9hrz4gi335xi6q1jpd5r-openjpeg-2.3.0
+```
