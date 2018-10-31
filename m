@@ -1,36 +1,34 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SBCL Does not include Info manual
-Date: Wed, 31 Oct 2018 18:09:24 +0000
-Message-ID: <49539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] x265: 2.7 -> 2.9
+Date: Wed, 31 Oct 2018 18:12:14 +0000
+Message-ID: <49540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49539
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49540
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Encoder enhancements, AVX-512 support, ...
 
-SBCL currently does not ship with the manual in 'info' format.
+###### Motivation for this change
 
-### Steps to reproduce
+###### Things done
 
-`nix-shell -p sbcl --run 'info sbcl'` shows the man page, not the manual in 'info' format.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 19.03pre155751.45a419ab5a2 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.0`
- - channels(swflint): `"nixpkgs-18.09pre140158.640b6359ae3"`
- - channels(root): `"nixos-19.03pre155751.45a419ab5a2, unstable-18.09pre143771.a8c71037e04, nix1709-17.09.3263.9e1d8b74706, nix1803-18.03"`
- - nixpkgs: `/home/swflint/.nix-defexpr/channels/nixpkgs
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions (WSL)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49539
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49540
+base-commit: a9202796ec3e15c8311b4a88230a12c163c5b92d
