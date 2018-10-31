@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
-Date: Wed, 31 Oct 2018 20:25:16 +0000
-Message-ID: <49536.c434835127@nixpkgs.nixlore.dev>
-In-Reply-To: <49536@nixpkgs.nixlore.dev>
-References: <49536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setup.sh: avoid running the same hook twice
+Date: Wed, 31 Oct 2018 20:27:17 +0000
+Message-ID: <49552.c434835750@nixpkgs.nixlore.dev>
+In-Reply-To: <49552@nixpkgs.nixlore.dev>
+References: <49552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434835127
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49552#issuecomment-434835750
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49536&attempt_id=b77fd828-a6b3-4fa2-82bd-1eed19060275)
+~~This won't work because it *is* the same hook that gives build cc `nativeBuildInputs` and regular cc `buildInputs`. One of those wouldn't get the deps then.~~
 
-Attempted: hugo
+OH! it only applies in the unstrict deps case. Perfect! 
 
-Partial log (click to expand)
-```
-runtime.systemstack_switch()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/runtime/asm_arm64.s:178 +0x8 fp=0x40000f4790 sp=0x40000f4780 pc=0x5f918
-runtime.main()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/runtime/proc.go:130 +0x54 fp=0x40000f47d0 sp=0x40000f4790 pc=0x39464
-runtime.goexit()
-        /nix/store/r2v4zhhdlgakyjj902lrykdzchwvahh6-go-1.11/share/go/src/runtime/asm_arm64.s:1114 +0x4 fp=0x40000f47d0 sp=0x40000f47d0 pc=0x61f34
-github.com/gohugoio/hugo/hugolib/paths
-github.com/gohugoio/hugo/hugolib/filesystems
-builder for '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed with exit code 56
-error: build of '/nix/store/5lwmcr1y2801hq9f985hc5lis3xixvxa-hugo-0.50.drv' failed
-```
+I guess all I'd ask for is more comments, explaining it's intentionally only for strictDeps=false / adding another TODO remove to match.
