@@ -1,42 +1,34 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "lightdiscord" <lightdiscord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/kubernetes: Added rl-1903 entry documenting kubedns -> coredns
-Date: Wed, 31 Oct 2018 12:46:09 +0000
-Message-ID: <49516.patch.eea2db124011@nixpkgs.nixlore.dev>
-In-Reply-To: <49516@nixpkgs.nixlore.dev>
-References: <49516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protonmail-bridge: 1.0.6-1 -> 1.1.0-1
+Date: Wed, 31 Oct 2018 12:49:10 +0000
+Message-ID: <49517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49516/commits/eea2db124011fbcaa480003b43e0c7255031b730
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49517
+X-GitHub-Login: lightdiscord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1903.xml | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-index 1d9b6ecc0e2e..fc38de2f7273 100644
---- a/nixos/doc/manual/release-notes/rl-1903.xml
-+++ b/nixos/doc/manual/release-notes/rl-1903.xml
-@@ -199,6 +199,19 @@
-      supports loading TrueCrypt volumes.
-     </para>
-    </listitem>
-+   <listitem>
-+    <para>
-+      The Kubernetes DNS addons, kube-dns, has been replaced with CoreDNS.
-+      This change is made in accordance with Kubernetes making CoreDNS the official default
-+      starting from
-+      <link xlink:href="https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.11.md#sig-cluster-lifecycle">Kubernetes v1.11</link>.
-+      Please beware that upgrading DNS-addon on existing clusters might induce
-+      minor downtime while the DNS-addon terminates and re-initializes.
-+      Also note that the DNS-service now runs with 2 pod replicas by default.
-+      The desired number of replicas can be configured using:
-+      <option>services.kubernetes.addons.dns.replicas</option>.
-+    </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
- </section>
+Update protonmail-bridge
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49517
+base-commit: 7d24cf8ea99cb869193fef4553353e77594f329c
