@@ -1,28 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
-Date: Wed, 31 Oct 2018 03:15:09 +0000
-Message-ID: <49502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libversion: 2.7.0 -> 2.8.1
+Date: Wed, 31 Oct 2018 03:15:10 +0000
+Message-ID: <49502.patch.9719687f486a@nixpkgs.nixlore.dev>
+In-Reply-To: <49502@nixpkgs.nixlore.dev>
+References: <49502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502/commits/9719687f486a62f0ab8f236fae3658c1191360f8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49502
-base-commit: 8868126cd230341fc8da556eb8fd17af19fadb87
+diff --git a/pkgs/development/libraries/libversion/default.nix b/pkgs/development/libraries/libversion/default.nix
+index 6ca7b11321ba..0ace54582ebc 100644
+--- a/pkgs/development/libraries/libversion/default.nix
++++ b/pkgs/development/libraries/libversion/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub, cmake }:
+ 
+ let
+-  version = "2.7.0";
++  version = "2.8.1";
+ in
+ stdenv.mkDerivation {
+   name = "libversion-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+     owner = "repology";
+     repo = "libversion";
+     rev = version;
+-    sha256 = "0brk2mbazc7yz0h4zsvbybbaymf497dgxnc74qihnvbi4z4rlqpj";
++    sha256 = "0h0yfcgxll09dckzjb1im3yf54cjkpsflr7r4kwz1jcr3fxq41fz";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
