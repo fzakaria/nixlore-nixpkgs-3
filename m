@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nim: 0.18.0 -> 0.19.0
-Date: Wed, 31 Oct 2018 10:18:28 +0000
-Message-ID: <49250.c434633491@nixpkgs.nixlore.dev>
-In-Reply-To: <49250@nixpkgs.nixlore.dev>
-References: <49250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update
+Date: Wed, 31 Oct 2018 10:23:19 +0000
+Message-ID: <49509.c434634920@nixpkgs.nixlore.dev>
+In-Reply-To: <49509@nixpkgs.nixlore.dev>
+References: <49509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49250#issuecomment-434633491
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49509#issuecomment-434634920
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49250&attempt_id=30366961-4f31-4717-b7bd-2a60212b02bd)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: nrpl
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Please don't open bogus pull requests. This is a waste of other people's time.
