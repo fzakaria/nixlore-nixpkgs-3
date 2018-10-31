@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: 1.7.0 -> 1.8.0
-Date: Wed, 31 Oct 2018 19:33:32 +0000
-Message-ID: <49544.c434818977@nixpkgs.nixlore.dev>
-In-Reply-To: <49544@nixpkgs.nixlore.dev>
-References: <49544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] c-ares: 1.14.0 -> 1.15.0
+Date: Wed, 31 Oct 2018 19:34:53 +0000
+Message-ID: <49548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544#issuecomment-434818977
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49548
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49544&attempt_id=49b60ee7-1b2f-4120-b016-fa66d8ca2e6e)
+###### Motivation for this change
 
-Attempted: linphone, mediastreamer-openh264
+https://c-ares.haxx.se/changelog.html#1_15_0
 
-Partial log (click to expand)
-```
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/bin/.helloworld-wrapped
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/bin/.xml2lpc_test-wrapped
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/bin/.linphonec-wrapped
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/bin/.notify-wrapped
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/lib/liblinphone++.so.9
-shrinking /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/lib/liblinphone.so.9
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/lib  /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0/bin
-patching script interpreter paths in /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0
-checking for references to /build in /nix/store/1iq9x9bscp7p5hkd2f84c1rdv279qpj2-linphone-3.12.0...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49548
+base-commit: f475aee5986dd6b76c171bf9f93540e547d52d13
