@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Description of localSystem is not helpful
-Date: Wed, 31 Oct 2018 23:30:16 +0000
-Message-ID: <49510.c434882249@nixpkgs.nixlore.dev>
-In-Reply-To: <49510@nixpkgs.nixlore.dev>
-References: <49510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] R: update CRAN package set to snapshot 2018-10-28
+Date: Wed, 31 Oct 2018 23:31:54 +0000
+Message-ID: <49430.c434882526@nixpkgs.nixlore.dev>
+In-Reply-To: <49430@nixpkgs.nixlore.dev>
+References: <49430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49510#issuecomment-434882249
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49430#issuecomment-434882526
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm open to suggestions for improvements here but TBH I think that's a pretty good description of what localSystem does. As for defaulting to something else, what would you suggest? On macOS we could default to ```localSystem = { system = "x86_64-linux"; }``` but that seems just as arbitrary to me. We support many architectures so the user has to be specific on what they want.
+Okay, I think things are good now. I had to regenerate the other packages and remove a few things from `default.nix` that don't seem to exist anymore.
