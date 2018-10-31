@@ -1,95 +1,72 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] regextester: 0.1.7 -> 1.0.1
-Date: Wed, 31 Oct 2018 22:52:46 +0000
-Message-ID: <49560.patch.8f2a1dc9554e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] spice-up: 1.3.2 -> 1.6.0
+Date: Wed, 31 Oct 2018 22:52:47 +0000
+Message-ID: <49560.patch.144c7267dd47@nixpkgs.nixlore.dev>
 In-Reply-To: <49560@nixpkgs.nixlore.dev>
 References: <49560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560/commits/8f2a1dc9554ec389b122f7d15eee3fd0ad5e6b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560/commits/144c7267dd4708bc141fc0c81e3670fc62bfb26a
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* uses meson now
-* crashes on start complaining schema not installed,
-  so I added a postInstall that compiles the schema?
-  Fixes the problem but I'm not particularly familiar
-  with these bits so review appreciated.
 ---
- .../applications/misc/regextester/default.nix | 36 ++++++++++---------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+ pkgs/applications/office/spice-up/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/regextester/default.nix b/pkgs/applications/misc/regextester/default.nix
-index c1b1cfb48a28..6f056292d775 100644
---- a/pkgs/applications/misc/regextester/default.nix
-+++ b/pkgs/applications/misc/regextester/default.nix
-@@ -3,47 +3,51 @@
- , gettext
- , libxml2
- , pkgconfig
--, gtk3
-+, glib
- , granite
-+, gtk3
- , gnome3
--, cmake
-+, meson
+diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
+index 520510698e3c..3141223d7283 100644
+--- a/pkgs/applications/office/spice-up/default.nix
++++ b/pkgs/applications/office/spice-up/default.nix
+@@ -12,25 +12,27 @@
  , ninja
+ , libgudev
+ , libevdev
 -, vala
--, elementary-cmake-modules
-+, gobjectIntrospection
-+, gsettings-desktop-schemas
++, libsoup
 +, vala_0_40
  , wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "regextester-${version}";
--  version = "0.1.7";
-+  version = "1.0.1";
+   name = "spice-up-${version}";
+-  version = "1.3.2";
++  version = "1.7.0";
  
    src = fetchFromGitHub {
-     owner = "artemanufrij";
-     repo = "regextester";
+     owner = "Philip-Scott";
+     repo = "Spice-up";
      rev = version;
--    sha256 = "07shdm10dc7jz2hka5dc51yp81a0dgc47nmkrp6fs6r9wqx0j30n";
-+    sha256 = "1xwwv1hccni1mrbl58f7ly4qfq6738vn24bcbl2q346633cd7kx3";
+-    sha256 = "087cdi7na93pgz7vf046h94v5ydvpiccpwhllq85ix8g4pa5rp85";
++    sha256 = "1qb1hlw7g581dmgg5mh832ixjkcgqm3lqzj6xma2cz8wdncwwjaq";
    };
++
+   USER = "nix-build-user";
  
--  XDG_DATA_DIRS = stdenv.lib.concatStringsSep ":" [
--    "${granite}/share"
--    "${gnome3.libgee}/share"
--  ];
--
    nativeBuildInputs = [
      pkgconfig
--    wrapGAppsHook
+     wrapGAppsHook
 -    vala
--    cmake
-+    meson
++    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
+     cmake
      ninja
      gettext
-+    gobjectIntrospection
-     libxml2
--    elementary-cmake-modules
-+    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
-+    wrapGAppsHook
+@@ -38,12 +40,14 @@ stdenv.mkDerivation rec {
+     gobjectIntrospection # For setup hook
    ];
    buildInputs = [
 -    gtk3
-+    glib
-     granite
-+    gtk3
-+    gnome3.defaultIconTheme
+-    granite
++    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
      gnome3.libgee
-+    gsettings-desktop-schemas
++    granite
++    gtk3
+     json-glib
+-    libgudev
+     libevdev
++    libgudev
++    libsoup
    ];
  
-+  postInstall = ''
-+    ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-+  '';
-+
    meta = with stdenv.lib; {
-     description = "A desktop application to test regular expressions interactively";
-     homepage = https://github.com/artemanufrij/regextester;
