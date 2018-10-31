@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] deepin.deepin-gtk-theme: 17.10.9 -> 17.10.10
-Date: Wed, 31 Oct 2018 00:20:19 +0000
-Message-ID: <49499.patch.fe715b1f319e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] deepin.deepin-icon-theme: 15.12.59 -> 15.12.64
+Date: Wed, 31 Oct 2018 00:20:20 +0000
+Message-ID: <49499.patch.e1418d9372a4@nixpkgs.nixlore.dev>
 In-Reply-To: <49499@nixpkgs.nixlore.dev>
 References: <49499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/fe715b1f319e626408c4bcbfc08dd3c8044452e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/e1418d9372a474523cc826602299eb4e1fcbe734
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/deepin-gtk-theme/default.nix | 4 ++--
+ pkgs/desktops/deepin/deepin-icon-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-gtk-theme/default.nix b/pkgs/desktops/deepin/deepin-gtk-theme/default.nix
-index d00bf86bc2c2..8d11ca8bf42a 100644
---- a/pkgs/desktops/deepin/deepin-gtk-theme/default.nix
-+++ b/pkgs/desktops/deepin/deepin-gtk-theme/default.nix
+diff --git a/pkgs/desktops/deepin/deepin-icon-theme/default.nix b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
+index 47368ac686ed..ef4574206019 100644
+--- a/pkgs/desktops/deepin/deepin-icon-theme/default.nix
++++ b/pkgs/desktops/deepin/deepin-icon-theme/default.nix
 @@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "deepin-gtk-theme";
--  version = "17.10.9";
-+  version = "17.10.10";
+   pname = "deepin-icon-theme";
+-  version = "15.12.59";
++  version = "15.12.64";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
-     repo = "deepin-gtk-theme";
+     repo = pname;
      rev = version;
--    sha256 = "02yn76h007hlmrd7syd82f0mz1c79rlkz3gy1w17zxfy0gdvagz3";
-+    sha256 = "0vwly24cvjwhvda7g3l595vpf99d2z7b2zr0q5kna4df4iql7vn4";
+-    sha256 = "1qkxhqx6a7pahkjhf6m9lm16lw9v9grk0d4j449h9622zwfjkxlq";
++    sha256 = "0z1yrp6yg2hb67azrbd9ac743jjh83vxdf2j0mmv2lfpd4fqw8qc";
    };
  
-   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+   nativeBuildInputs = [ gtk3 papirus-icon-theme ];
