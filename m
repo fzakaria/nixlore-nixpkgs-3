@@ -1,16 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
-Date: Wed, 31 Oct 2018 22:02:00 +0000
-Message-ID: <49536.c434863310@nixpkgs.nixlore.dev>
+Date: Wed, 31 Oct 2018 22:02:54 +0000
+Message-ID: <49536.c434863577@nixpkgs.nixlore.dev>
 In-Reply-To: <49536@nixpkgs.nixlore.dev>
 References: <49536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434863310
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434863577
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did that. It had some crashes due to not understanding replace directives but when I manually edited the go.mod, vgo2nix essentially provided the current deps.nix.  
-It's a great tool, but still in development.
+oh I see. In that case, let's let upstream deal with the dependencies. Closing this for now.
