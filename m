@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openh264: 1.7.0 -> 1.8.0
-Date: Wed, 31 Oct 2018 19:29:21 +0000
-Message-ID: <49544.c434817678@nixpkgs.nixlore.dev>
-In-Reply-To: <49544@nixpkgs.nixlore.dev>
-References: <49544@nixpkgs.nixlore.dev>
+Subject: Re: Please update to vtk 8.2.0
+Date: Wed, 31 Oct 2018 19:30:30 +0000
+Message-ID: <49531.c434818024@nixpkgs.nixlore.dev>
+In-Reply-To: <49531@nixpkgs.nixlore.dev>
+References: <49531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544#issuecomment-434817678
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49531#issuecomment-434818024
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49544&attempt_id=1ffe2f11-44a4-43d6-8430-a5034403550d)
+Updating vtk is easy: https://github.com/c0deaddict/nixpkgs/commit/8cab882281338f5eb60c3575167b2155a955e41a
 
-Attempted: openh264
+The trouble is updating the applications that depend on vtk. For example: [ants](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/biology/ants/default.nix). Unfortunately ants seems to break when compiling it against vtk 8.1.1:
 
-Partial log (click to expand)
 ```
-mkdir -p /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0/lib/pkgconfig
-install -m 644 openh264.pc /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0/lib/pkgconfig
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0
-shrinking /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0/lib/libopenh264.so.1.8.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0/lib
-patching script interpreter paths in /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0
-checking for references to /build in /nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0...
-/nix/store/zd9z3mi806r3mrj8yyvyfsgan3mqvlsi-openh264-1.8.0
+In file included from /nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkObject.h:46:0,
+                 from /nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkAlgorithm.h:36,
+                 from /nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkPolyDataAlgorithm.h:35,
+                 from /nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkAbstractPolyDataReader.h:34,
+                 from /nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkSTLReader.h:39,
+                 from /build/source/Examples/antsSurf.cxx:9:
+/nix/store/xnq6368af0v731bw0sykdzgzbmxw36g7-vtk-8.1.1/include/vtk-8.1/vtkWindowToImageFilter.h:97:3: note: declared here
+   VTK_LEGACY(void SetMagnification(int));
+   ^
+/build/source/Examples/antsSurf.cxx: In function 'int ants::antsImageToSurface(itk::ants::CommandLineParser*)':
+/build/source/Examples/antsSurf.cxx:481:13: error: 'class vtkUnsignedCharArray' has no member named 'InsertNextTupleValue'; did you mean 'InsertNextTuple'?
+     colors->InsertNextTupleValue( currentColor );
+             ^~~~~~~~~~~~~~~~~~~~
+             InsertNextTuple
 ```
