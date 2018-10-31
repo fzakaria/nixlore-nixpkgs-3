@@ -1,32 +1,31 @@
-From: "HardhikShah19970" <HardhikShah19970@users.noreply.github.com>
+From: "HardhikShah19970" <44517966+HardhikShah19970@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update
-Date: Wed, 31 Oct 2018 10:00:22 +0000
-Message-ID: <49509@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update
+Date: Wed, 31 Oct 2018 10:00:23 +0000
+Message-ID: <49509.patch.4a864d00a1f9@nixpkgs.nixlore.dev>
+In-Reply-To: <49509@nixpkgs.nixlore.dev>
+References: <49509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49509/commits/4a864d00a1f91d06991a22cdd253da83bb145885
 X-GitHub-Login: HardhikShah19970
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49509
-base-commit: 7d24cf8ea99cb869193fef4553353e77594f329c
+diff --git a/README.md b/README.md
+index 278ef66cf7e8..ce33829920f6 100644
+--- a/README.md
++++ b/README.md
+@@ -2,6 +2,8 @@
+ 
+ [![Code Triagers Badge](https://www.codetriage.com/nixos/nixpkgs/badges/users.svg)](https://www.codetriage.com/nixos/nixpkgs)
+ 
++This is the change.
++
+ Nixpkgs is a collection of packages for the [Nix](https://nixos.org/nix/) package
+ manager. It is periodically built and tested by the [Hydra](https://hydra.nixos.org/)
+ build daemon as so-called channels. To get channel information via git, add
