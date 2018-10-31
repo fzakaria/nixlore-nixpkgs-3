@@ -1,47 +1,31 @@
-From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simgrid: 3.20 -> 3.21
-Date: Wed, 31 Oct 2018 19:27:57 +0000
-Message-ID: <49547.patch.4f8cac02c6d4@nixpkgs.nixlore.dev>
-In-Reply-To: <49547@nixpkgs.nixlore.dev>
-References: <49547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openh264: 1.7.0 -> 1.8.0
+Date: Wed, 31 Oct 2018 19:27:58 +0000
+Message-ID: <49544.c434817266@nixpkgs.nixlore.dev>
+In-Reply-To: <49544@nixpkgs.nixlore.dev>
+References: <49544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49547/commits/4f8cac02c6d468abf0d57245fc624ad6e26c245a
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49544#issuecomment-434817266
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/simgrid/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49544&attempt_id=643238b5-0604-42e9-bed0-4fa69660e730)
 
-diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-index b6cd8c294c1b..258073e4080b 100644
---- a/pkgs/applications/science/misc/simgrid/default.nix
-+++ b/pkgs/applications/science/misc/simgrid/default.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "simgrid-${version}";
--  version = "3.20";
-+  version = "3.21";
- 
-   src = fetchFromGitHub {
-     owner = "simgrid";
-     repo = "simgrid";
--    rev = "v${version}";
--    sha256 = "0xb20qhvsah2dz2hvn850i3w9a5ghsbcx8vka2ap6xsdkxf593gy";
-+    rev = "v${replaceChars ["."] ["_"] version}";
-+    sha256 = "1v0dwlww2wl56ms8lvg5zwffzbmz3sjzpkqc73f714mrc9g02bxs";
-   };
- 
-   nativeBuildInputs = [ cmake perl python3 boost valgrind ]
-@@ -107,6 +107,6 @@ stdenv.mkDerivation rec {
-     homepage = http://simgrid.gforge.inria.fr/;
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ mickours ];
--    platforms = platforms.x86_64;
-+    platforms = ["x86_64-linux"];
-   };
- }
+Attempted: openh264
+
+Partial log (click to expand)
+```
+mkdir -p /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0/lib/pkgconfig
+install -m 644 openh264.pc /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0/lib/pkgconfig
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0
+shrinking /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0/lib/libopenh264.so.1.8.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0/lib
+patching script interpreter paths in /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0
+checking for references to /build in /nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0...
+/nix/store/igfq6l8snvi2gzrr2x0zvrjz1iln9v5q-openh264-1.8.0
+```
