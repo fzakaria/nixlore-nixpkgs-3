@@ -1,15 +1,34 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R: update CRAN package set to snapshot 2018-10-28
-Date: Wed, 31 Oct 2018 00:48:56 +0000
-Message-ID: <49430.c434522193@nixpkgs.nixlore.dev>
-In-Reply-To: <49430@nixpkgs.nixlore.dev>
-References: <49430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattercontrol: init at 1.7.5
+Date: Wed, 31 Oct 2018 01:02:30 +0000
+Message-ID: <49501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49430#issuecomment-434522193
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49501
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, didn't see that. Ran into some errors, trying to sort it out now...
+###### Motivation for this change
+
+Allows me to use an old 3D printer.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49501
+base-commit: 8868126cd230341fc8da556eb8fd17af19fadb87
