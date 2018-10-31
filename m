@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] update some elementary thirdparty apps
-Date: Wed, 31 Oct 2018 23:23:32 +0000
-Message-ID: <49560.c434880965@nixpkgs.nixlore.dev>
-In-Reply-To: <49560@nixpkgs.nixlore.dev>
-References: <49560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] ntp: fix ntpd shutdown by using upstream patch
+Date: Wed, 31 Oct 2018 23:29:39 +0000
+Message-ID: <49563.c434882128@nixpkgs.nixlore.dev>
+In-Reply-To: <49563@nixpkgs.nixlore.dev>
+References: <49563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560#issuecomment-434880965
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49563#issuecomment-434882128
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49560&attempt_id=438f627e-1cd7-4a1f-92e5-f47466f2c74e)
+@zarelit It's nice if you can prefix the pr header with `[18.09]` or whatever version you're backporting to.
 
-Attempted: aesop, bookworm, hashit, notejot, quilter, regextester, spice-up
-
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0/bin
-patching script interpreter paths in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0
-checking for references to /build in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0...
-/nix/store/hb63qp1rdhgp5i2ghn2yan005qg54xbj-aesop-1.0.7
-/nix/store/287sh5nf70sxha8cki0549nbzb67fmvp-bookworm-2018-10-21
-/nix/store/mzh6ggss5rvzfybyrndila5dljzlxahs-hashit-1.0.0
-/nix/store/lcbx8f3gggmy9xna1mfrbhsr299sbpj9-notejot-1.4.7
-/nix/store/17gx8xmiw22v3analxcsj6yvjcgl3zpz-quilter-1.6.8
-/nix/store/9qpf7psf6fplsy40j95wscczc1qi0iwg-regextester-1.0.1
-/nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0
-```
+That way it's easily identifiable if something is a backport and to where.
