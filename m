@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] update some elementary thirdparty apps
-Date: Wed, 31 Oct 2018 23:08:58 +0000
-Message-ID: <49560.c434878169@nixpkgs.nixlore.dev>
-In-Reply-To: <49560@nixpkgs.nixlore.dev>
-References: <49560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl updated, tested on nixos x86_64
+Date: Wed, 31 Oct 2018 23:09:32 +0000
+Message-ID: <49558.merged.1541027372@nixpkgs.nixlore.dev>
+In-Reply-To: <49558@nixpkgs.nixlore.dev>
+References: <49558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560#issuecomment-434878169
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49558
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49560&attempt_id=1f5821db-38b9-40eb-b564-6f2a0414d487)
-
-Attempted: aesop, bookworm, hashit, notejot, quilter, regextester, spice-up
-
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0/bin
-patching script interpreter paths in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0
-checking for references to /build in /nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0...
-/nix/store/hb63qp1rdhgp5i2ghn2yan005qg54xbj-aesop-1.0.7
-/nix/store/287sh5nf70sxha8cki0549nbzb67fmvp-bookworm-2018-10-21
-/nix/store/mzh6ggss5rvzfybyrndila5dljzlxahs-hashit-1.0.0
-/nix/store/lcbx8f3gggmy9xna1mfrbhsr299sbpj9-notejot-1.4.7
-/nix/store/17gx8xmiw22v3analxcsj6yvjcgl3zpz-quilter-1.6.8
-/nix/store/9qpf7psf6fplsy40j95wscczc1qi0iwg-regextester-1.0.1
-/nix/store/a36ibw08mfmpxm6k31za3k1hq90y4v5r-spice-up-1.7.0
-```
+Merged into master as 48785268890dc5c4e2a6e6535b3309d898142f7e.
