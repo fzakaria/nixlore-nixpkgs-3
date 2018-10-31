@@ -1,30 +1,38 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich (omniIT)" <tristan.helmich@omniit.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] saxon-he: 9.8.0.6 -> 9.9.0.1
-Date: Wed, 31 Oct 2018 18:18:39 +0000
-Message-ID: <49541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] saxon-he: 9.8.0.6 -> 9.9.0.1
+Date: Wed, 31 Oct 2018 18:18:40 +0000
+Message-ID: <49541.patch.4eda6435d15a@nixpkgs.nixlore.dev>
+In-Reply-To: <49541@nixpkgs.nixlore.dev>
+References: <49541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49541/commits/4eda6435d15adc15a91bd029dfb0de2e355754d8
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/java/saxon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49541
-base-commit: ac159e3b4848850a2276d1817fe7c83a417ff2ce
+diff --git a/pkgs/development/libraries/java/saxon/default.nix b/pkgs/development/libraries/java/saxon/default.nix
+index ca9aa8fc36e8..687e1e8a1deb 100644
+--- a/pkgs/development/libraries/java/saxon/default.nix
++++ b/pkgs/development/libraries/java/saxon/default.nix
+@@ -71,12 +71,12 @@ in {
+ 
+   saxon-he = common {
+     pname = "saxon-he";
+-    version = "9.8.0.6";
++    version = "9.9.0.1";
+     prog = "saxon-he";
+     jar = "saxon9he";
+     src = fetchurl {
+-      url = mirror://sourceforge/saxon/Saxon-HE/9.8/SaxonHE9-8-0-6J.zip;
+-      sha256 = "03r4djm298rxz8q7jph63h9niglrl3rifxskq1b3bclx5rgxi2lk";
++      url = mirror://sourceforge/saxon/Saxon-HE/9.9/SaxonHE9-9-0-1J.zip;
++      sha256 = "1inxd7ia7rl9fxfrw8dy9sb7rqv76ipblaki5262688wf2dscs60";
+     };
+     description = "Processor for XSLT 3.0, XPath 2.0 and 3.1, and XQuery 3.1";
+   };
