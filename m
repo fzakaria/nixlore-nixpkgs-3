@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doh-proxy: init at 0.0.8
-Date: Wed, 31 Oct 2018 13:33:59 +0000
-Message-ID: <49158.c434688448@nixpkgs.nixlore.dev>
-In-Reply-To: <49158@nixpkgs.nixlore.dev>
-References: <49158@nixpkgs.nixlore.dev>
+Subject: Re: systemd timers can result in changed services not being restarted reliably
+Date: Wed, 31 Oct 2018 13:34:01 +0000
+Message-ID: <49415.c434688456@nixpkgs.nixlore.dev>
+In-Reply-To: <49415@nixpkgs.nixlore.dev>
+References: <49415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49158#issuecomment-434688448
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49415#issuecomment-434688456
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49158&attempt_id=6f47cca0-c834-4bdf-a20b-0d8d56b17fa7)
+@arianvp No, I have no `ExecStop` in `systemctl cat consul`.
 
-Attempted: doh-proxy
+I have:
 
-Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/lib  /nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/bin
-patching script interpreter paths in /nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8
-checking for references to /build in /nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8...
-wrapping `/nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/bin/doh-httpproxy'...
-wrapping `/nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/bin/doh-proxy'...
-wrapping `/nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/bin/doh-stub'...
-wrapping `/nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8/bin/doh-client'...
-/nix/store/yh4p1m0z3z1m4d5b3wv8npvf3hr8gw4v-doh-proxy-0.0.8
+ExecReload=/nix/store/kl0vlvk2bd6f1hls53xkvkixlz6vp72r-consul-1.3.0-bin/bin/consul reload
+ExecStart=@/nix/store/kl0vlvk2bd6f1hls53xkvkixlz6vp72r-consul-1.3.0-bin/bin/consul consul agent -config-dir /etc/consul.d -config-file /etc/consul.json -conf>
+ExecStartPre=/nix/store/453nm1q1r7rzqzh5arx6z04qh1klg7f0-unit-script/bin/consul-pre-start
 ```
+
+Also, I think that if systemd tried to stop consul _at all_, even via `ExecStop`, it would have printed `Stopping consul.service...` (which it didn't), wouldn't it?
