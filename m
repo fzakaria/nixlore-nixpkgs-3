@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] deepin: add update script and update some packages
-Date: Wed, 31 Oct 2018 04:41:48 +0000
-Message-ID: <49499.c434559023@nixpkgs.nixlore.dev>
+Date: Wed, 31 Oct 2018 04:57:37 +0000
+Message-ID: <49499.c434561251@nixpkgs.nixlore.dev>
 In-Reply-To: <49499@nixpkgs.nixlore.dev>
 References: <49499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#issuecomment-434559023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#issuecomment-434561251
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49499&attempt_id=a132ae31-38ea-4382-a6f9-82ef4d8cbc21)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49499&attempt_id=e11ff709-ea02-4053-b19a-a00f0b848270)
 
 Attempted: deepin.dde-api, deepin.dde-daemon, deepin.dde-qt-dbus-factory, deepin.dde-session-ui, deepin.deepin-desktop-base, deepin.deepin-desktop-schemas, deepin.deepin-image-viewer, deepin.deepin-movie-reborn, deepin.deepin-terminal, deepin.dtkcore, deepin.dtkwidget, deepin.go-gir-generator, deepin.go-lib, deepin.qt5dxcb-plugin, deepin.qt5integration
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib/deepin-daemon/dde-lockservice
-shrinking /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib/deepin-daemon/dde-greeter-setter
-shrinking /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib/deepin-daemon/dde-authority-pam
-shrinking /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib/deepin-daemon/dde-authority
-shrinking /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib/deepin-daemon/backlight_helper
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0/lib
-patching script interpreter paths in /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0
-checking for references to /build in /nix/store/q0yjszkabnslbkjhrjxl1ylxr8l5n6ca-dde-daemon-3.3.0...
-error: build of '/nix/store/4lr35j9swgqd0dv7mayhpqy5vjpmbs0w-deepin-image-viewer-1.3.0.drv' failed
+/nix/store/4i4vzymzwwikvs0rc707br1rpn7c9rnx-deepin-desktop-schemas-3.3.0
+/nix/store/0p9hkn36bv3aqyg1nh8jk73xy6dwz6h7-deepin-image-viewer-1.3.0
+/nix/store/fisgyrxqnd7za5bl8vjcgm7w7ljaganq-deepin-movie-reborn-3.2.13
+/nix/store/flgf26v6qnl2r2p1sb4l01xr8sm28gmv-deepin-terminal-3.0.8
+/nix/store/40ggmn3frj7asdixqy94qzac56m88nn2-dtkcore-2.0.9.5
+/nix/store/j16jy42y20vza3v7d2ljr9gm11i7fd1g-dtkwidget-2.0.9.5
+/nix/store/11rg7j0l6npq9jc8d9sp4drdxafijpw0-go-gir-generator-1.1.0
+/nix/store/wyq96mahzlx1nvpiblxxhxjvxwdmlrh3-go-lib-1.3.0
+/nix/store/hhfg8awxq90k43hbz340xkphzpi86x70-qt5dxcb-plugin-1.1.12
+/nix/store/kmlz5vc2haalp0sb6xwvmvg7cf3kar7i-qt5integration-0.3.6
 ```
