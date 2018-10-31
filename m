@@ -1,32 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] apparmor-suid: don't force glibc
-Date: Wed, 31 Oct 2018 05:30:03 +0000
-Message-ID: <49504.patch.afdf16b71488@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] gtk: don't hardcode glibc use
+Date: Wed, 31 Oct 2018 05:30:04 +0000
+Message-ID: <49504.patch.2603e3a5e97e@nixpkgs.nixlore.dev>
 In-Reply-To: <49504@nixpkgs.nixlore.dev>
 References: <49504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504/commits/afdf16b7148805a9eae44867bc70a02015d6a765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504/commits/2603e3a5e97e5c85f828d52142f25c4a928fe1ad
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 131131e58fc66365854f37f4fe2bf6ca01c8aed6)
+(cherry picked from commit 6e6f839093ad080c3a61810e9720165faf103e81)
 ---
- nixos/modules/security/apparmor-suid.nix | 2 +-
+ .../services/x11/display-managers/lightdm-greeters/gtk.nix      | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/apparmor-suid.nix b/nixos/modules/security/apparmor-suid.nix
-index dfbf5d859ba9..498c2f25d1c0 100644
---- a/nixos/modules/security/apparmor-suid.nix
-+++ b/nixos/modules/security/apparmor-suid.nix
-@@ -28,7 +28,7 @@ with lib;
-         capability setuid,
-         network inet raw,
- 
--        ${pkgs.glibc.out}/lib/*.so mr,
-+        ${pkgs.stdenv.cc.libc.out}/lib/*.so mr,
-         ${pkgs.libcap.lib}/lib/libcap.so* mr,
-         ${pkgs.attr.out}/lib/libattr.so* mr,
- 
+diff --git a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+index 013956c05466..d1ee076e9185 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm-greeters/gtk.nix
+@@ -22,7 +22,7 @@ let
+       # This wrapper ensures that we actually get themes
+       makeWrapper ${pkgs.lightdm_gtk_greeter}/sbin/lightdm-gtk-greeter \
+         $out/greeter \
+-        --prefix PATH : "${pkgs.glibc.bin}/bin" \
++        --prefix PATH : "${lib.getBin pkgs.stdenv.cc.libc}/bin" \
+         --set GDK_PIXBUF_MODULE_FILE "${pkgs.librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache" \
+         --set GTK_PATH "${theme}:${pkgs.gtk3.out}" \
+         --set GTK_EXE_PREFIX "${theme}" \
