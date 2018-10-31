@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "qolii" <qolii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup.sh: avoid running the same hook twice
-Date: Wed, 31 Oct 2018 20:27:17 +0000
-Message-ID: <49552.c434835750@nixpkgs.nixlore.dev>
-In-Reply-To: <49552@nixpkgs.nixlore.dev>
-References: <49552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-hardkernel: 4.14.73-149 -> 4.14.78-150
+Date: Wed, 31 Oct 2018 20:35:59 +0000
+Message-ID: <49535.c434838556@nixpkgs.nixlore.dev>
+In-Reply-To: <49535@nixpkgs.nixlore.dev>
+References: <49535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49552#issuecomment-434835750
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49535#issuecomment-434838556
+X-GitHub-Login: qolii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~This won't work because it *is* the same hook that gives build cc `nativeBuildInputs` and regular cc `buildInputs`. One of those wouldn't get the deps then.~~
-
-OH! it only applies in the unstrict deps case. Perfect! 
-
-I guess all I'd ask for is more comments, explaining it's intentionally only for strictDeps=false / adding another TODO remove to match.
+@xeji, I am afraid I've no idea, I don't know how Hydra really works :( I am also confused about that. (And also confused about why GrahamcOfBorg labels it as causing `101-500` linux rebuilds. Do really that many packages depend on the kernel?)
