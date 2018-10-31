@@ -1,49 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gplaycli: 3.21 -> 3.25
-Date: Wed, 31 Oct 2018 13:12:15 +0000
-Message-ID: <49521.patch.01ae893c176b@nixpkgs.nixlore.dev>
-In-Reply-To: <49521@nixpkgs.nixlore.dev>
-References: <49521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strace: 4.24 -> 4.25
+Date: Wed, 31 Oct 2018 13:13:19 +0000
+Message-ID: <49518.c434681363@nixpkgs.nixlore.dev>
+In-Reply-To: <49518@nixpkgs.nixlore.dev>
+References: <49518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49521/commits/01ae893c176bf38cc4e023fcefd28a1f019c59f0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49518#issuecomment-434681363
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version 3.21 isn't compatible with our currently packaged
-`pythonPackages.gpapi` which is now at version 0.4.3.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49518&attempt_id=fac0cce4-1d8f-49a2-91b2-071cd43b1ab3)
 
-See https://hydra.nixos.org/build/83154918
----
- pkgs/development/python-modules/gplaycli/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The following builds were skipped because they don't evaluate on x86_64-darwin: strace
 
-diff --git a/pkgs/development/python-modules/gplaycli/default.nix b/pkgs/development/python-modules/gplaycli/default.nix
-index 0a8826934089..0c7fa8db01c5 100644
---- a/pkgs/development/python-modules/gplaycli/default.nix
-+++ b/pkgs/development/python-modules/gplaycli/default.nix
-@@ -4,18 +4,18 @@
- 
- buildPythonPackage rec {
-   pname = "gplaycli";
--  version = "3.21";
-+  version = "3.25";
- 
-   src = fetchFromGitHub {
-     owner = "matlink";
-     repo = "gplaycli";
-     rev = version;
--    sha256 = "1r5nzi9yzswam0866gypjcvv3f1rw13jwx9s49chp8byxy1dyrs2";
-+    sha256 = "1rygx5cg4b1vwpkiaq6jcpbc1ly7cspslv3sy7x8n8ba61ryq6h4";
-   };
- 
-- disabled = !isPy3k;
-+  disabled = !isPy3k;
- 
-- propagatedBuildInputs = [ libffi pyasn1 clint ndg-httpsclient protobuf requests args gpapi pyaxmlparser ];
-+  propagatedBuildInputs = [ libffi pyasn1 clint ndg-httpsclient protobuf requests args gpapi pyaxmlparser ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/matlink/gplaycli;
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
