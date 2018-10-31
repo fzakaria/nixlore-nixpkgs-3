@@ -1,24 +1,22 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activation-script: add libc to path to provide nscd when needed
-Date: Wed, 31 Oct 2018 16:09:21 +0000
-Message-ID: <49513.c434747873@nixpkgs.nixlore.dev>
-In-Reply-To: <49513@nixpkgs.nixlore.dev>
-References: <49513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grv: 0.2.0 -> 0.3.0
+Date: Wed, 31 Oct 2018 16:11:03 +0000
+Message-ID: <49524.c434748546@nixpkgs.nixlore.dev>
+In-Reply-To: <49524@nixpkgs.nixlore.dev>
+References: <49524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49513#issuecomment-434747873
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49524#issuecomment-434748546
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update-users-groups.pl invokes it, `system("nscd --invalidate group");`
-and similarly for `passwd` instead of `group`.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49524&attempt_id=300eba03-fbec-411c-ad8c-51e5c00b783d)
 
-On Wed, 31 Oct 2018 08:58:42 -0700, Matthew Bauer <notifications@github.com> wrote:
-> Oops my bad! Why does it need nscd?
->
-> --
-> You are receiving this because you authored the thread.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/49513#issuecomment-434740431Non-text part: text/html
+Attempted: gitAndTools.grv
+
+Partial log (click to expand)
+```
+/nix/store/igsqp5yafy43bdnq7zswgxglxiwzf8x2-grv-0.3.0-bin
+```
