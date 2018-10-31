@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
-Date: Wed, 31 Oct 2018 18:20:26 +0000
-Message-ID: <49502.c434795171@nixpkgs.nixlore.dev>
-In-Reply-To: <49502@nixpkgs.nixlore.dev>
-References: <49502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjpeg: adding patch for CVE-2018-7648
+Date: Wed, 31 Oct 2018 18:23:21 +0000
+Message-ID: <49542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502#issuecomment-434795171
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49542
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49502&attempt_id=01d962fe-e3a3-45fa-8559-a2d68d5d8719)
+###### Motivation for this change
 
-Attempted: python3.pkgs.libversion
+Follow-up and replacement of #49262 targeted at staging
+Part of #38993
 
-Partial log (click to expand)
-```
-test_pyversion_compare_flag_any_is_patch (tests.test_pyversion.TestLibVersion) ... ok
-test_pyversion_compare_flag_p_is_patch (tests.test_pyversion.TestLibVersion) ... ok
-test_pyversion_compare_lg (tests.test_pyversion.TestLibVersion) ... ok
-test_pyversion_compare_ne (tests.test_pyversion.TestLibVersion) ... ok
+###### Things done
 
-----------------------------------------------------------------------
-Ran 8 tests in 0.002s
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-OK
-/nix/store/7hcc6zp116z6f8gir8wndnj5s6wmyxb1-python3.6-libversion-1.1.2
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49542
+base-commit: 001b7a66111b8e1ad3a8f6051a3f8f8d5000706b
