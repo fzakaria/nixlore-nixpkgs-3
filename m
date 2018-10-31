@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/networking: do not copy /etc/rpc on non-glibc systems
-Date: Wed, 31 Oct 2018 00:40:07 +0000
-Message-ID: <49311.c434520726@nixpkgs.nixlore.dev>
-In-Reply-To: <49311@nixpkgs.nixlore.dev>
-References: <49311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] albert: 0.14.21 -> 0.14.22
+Date: Wed, 31 Oct 2018 00:40:36 +0000
+Message-ID: <49500.merged.1540946436@nixpkgs.nixlore.dev>
+In-Reply-To: <49500@nixpkgs.nixlore.dev>
+References: <49500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49311#issuecomment-434520726
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49500
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill what issues are you seeing on your branch? If you could collect together the safe commits I think we can get those merged (some of the systemd stuff might be too much).
+Merged into master as 8868126cd230341fc8da556eb8fd17af19fadb87.
