@@ -1,49 +1,60 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] spice-up: 1.3.2 -> 1.6.0
-Date: Wed, 31 Oct 2018 22:52:47 +0000
-Message-ID: <49560.patch.144c7267dd47@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nasc: 0.4.7 -> 0.5.0
+Date: Wed, 31 Oct 2018 22:52:48 +0000
+Message-ID: <49560.patch.0a2420bccd56@nixpkgs.nixlore.dev>
 In-Reply-To: <49560@nixpkgs.nixlore.dev>
 References: <49560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560/commits/144c7267dd4708bc141fc0c81e3670fc62bfb26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560/commits/0a2420bccd5660b3af642039d945e512490d51ae
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/spice-up/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../science/math/nasc/default.nix             | 30 +++++++------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/office/spice-up/default.nix b/pkgs/applications/office/spice-up/default.nix
-index 520510698e3c..3141223d7283 100644
---- a/pkgs/applications/office/spice-up/default.nix
-+++ b/pkgs/applications/office/spice-up/default.nix
-@@ -12,25 +12,27 @@
+diff --git a/pkgs/applications/science/math/nasc/default.nix b/pkgs/applications/science/math/nasc/default.nix
+index cac403b131b8..bba08e3ae291 100644
+--- a/pkgs/applications/science/math/nasc/default.nix
++++ b/pkgs/applications/science/math/nasc/default.nix
+@@ -7,49 +7,39 @@
+ , gnome3
+ , cmake
  , ninja
- , libgudev
- , libevdev
 -, vala
-+, libsoup
 +, vala_0_40
+ , libqalculate
+ , gobjectIntrospection
  , wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
-   name = "spice-up-${version}";
--  version = "1.3.2";
-+  version = "1.7.0";
+   name = "nasc-${version}";
+-  version = "0.4.7";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-     owner = "Philip-Scott";
-     repo = "Spice-up";
+     owner = "parnold-x";
+     repo = "nasc";
      rev = version;
--    sha256 = "087cdi7na93pgz7vf046h94v5ydvpiccpwhllq85ix8g4pa5rp85";
-+    sha256 = "1qb1hlw7g581dmgg5mh832ixjkcgqm3lqzj6xma2cz8wdncwwjaq";
+-    sha256 = "0p74953pdgsijvqj3msssqiwm6sc1hzp68dlmjamqrqirwgqv5aa";
++    sha256 = "1rrp3djsv7lrgsqjn7x50msv0c5ffhz90lj1v11di0kp05m6q9j9";
    };
-+
-   USER = "nix-build-user";
  
+-  patches = [
+-    # Install libqalculatenasc.so
+-    (fetchpatch {
+-      url = https://github.com/parnold-x/nasc/commit/93a799f9afb3e32f3f1a54e056b59570aae2e437.patch;
+-      sha256 = "1m32w2zaswzxnzbr7p3lf8s6fac4mjvfhm8v9k59b4jyzmvrl631";
+-    })
+-    (fetchpatch {
+-      url = https://github.com/parnold-x/nasc/commit/570b49169326de154af2cf43c5f12268fff1dc6d.patch;
+-      sha256 = "1y3w6rxn0453iscx2xg427wy1bd5kv4z1c41hhbjmg614ycp6bka";
+-    })
+-  ];
+-
    nativeBuildInputs = [
      pkgconfig
      wrapGAppsHook
@@ -51,22 +62,21 @@ index 520510698e3c..3141223d7283 100644
 +    vala_0_40 # should be `elementary.vala` when elementary attribute set is merged
      cmake
      ninja
-     gettext
-@@ -38,12 +40,14 @@ stdenv.mkDerivation rec {
-     gobjectIntrospection # For setup hook
+     gobjectIntrospection # for setup-hook
    ];
++  
    buildInputs = [
+-    libqalculate
 -    gtk3
 -    granite
 +    gnome3.defaultIconTheme # should be `elementary.defaultIconTheme`when elementary attribute set is merged
++    gnome3.gtksourceview
      gnome3.libgee
+     gnome3.libsoup
+-    gnome3.gtksourceview
 +    granite
 +    gtk3
-     json-glib
--    libgudev
-     libevdev
-+    libgudev
-+    libsoup
++    libqalculate
    ];
  
    meta = with stdenv.lib; {
