@@ -1,32 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Musl/Glibc fixes
-Date: Wed, 31 Oct 2018 05:30:00 +0000
-Message-ID: <49504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stage1 boot: use stdenv.cc.libc
+Date: Wed, 31 Oct 2018 05:30:01 +0000
+Message-ID: <49504.patch.2d0ec8b28873@nixpkgs.nixlore.dev>
+In-Reply-To: <49504@nixpkgs.nixlore.dev>
+References: <49504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49504/commits/2d0ec8b28873bc6b933b10ed2aa6411237a625f5
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d3ae884c9eeb4a6f66ac4e57764c04db16ea7c71)
 ---
+ nixos/modules/system/boot/stage-1.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49504
-base-commit: 8868126cd230341fc8da556eb8fd17af19fadb87
+diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
+index f4cf9753c0a1..e7167999a6f8 100644
+--- a/nixos/modules/system/boot/stage-1.nix
++++ b/nixos/modules/system/boot/stage-1.nix
+@@ -147,7 +147,7 @@ let
+       ${config.boot.initrd.extraUtilsCommands}
+ 
+       # Copy ld manually since it isn't detected correctly
+-      cp -pv ${pkgs.glibc.out}/lib/ld*.so.? $out/lib
++      cp -pv ${pkgs.stdenv.cc.libc.out}/lib/ld*.so.? $out/lib
+ 
+       # Copy all of the needed libraries
+       find $out/bin $out/lib -type f | while read BIN; do
