@@ -1,50 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Tue, 30 Oct 2018 22:00:48 +0000
-Message-ID: <48814.c434485918@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: vaapi won't work with intel hd graphics
+Date: Wed, 31 Oct 2018 00:05:30 +0000
+Message-ID: <48807.c434515004@nixpkgs.nixlore.dev>
+In-Reply-To: <48807@nixpkgs.nixlore.dev>
+References: <48807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-434485918
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48807#issuecomment-434515004
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-regarding the URL opening issue, thebig problem with `zotero` is that it seems to love hardcoding things into `/usr/bin`, so the easiest workaround is to add all of the needed things into our artificial FHS environment:
+ok I bootet into Fedora and there was no va-driver installed but it was still better:
 
-``` patch
-diff --git a/pkgs/applications/office/zotero/default.nix b/pkgs/applications/office/zotero/default.nix
-index b070958b756..29172bff28e 100644
---- a/pkgs/applications/office/zotero/default.nix
-+++ b/pkgs/applications/office/zotero/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, buildFHSUserEnv, makeDesktopItem, runCommand, bash, wrapGAppsHook, gsettings-desktop-schemas, gtk3, gnome3 }:
- 
- let
--version = "5.0.35.1";
-+version = "5.0.57";
- meta = with stdenv.lib; {
-   homepage = https://www.zotero.org;
-   description = "Collect, organize, cite, and share your research sources";
-@@ -15,7 +15,7 @@ zoteroSrc = stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.zotero.org/client/release/${version}/Zotero-${version}_linux-x86_64.tar.bz2";
--    sha256 = "0d2imvp84svllrnja1dl4nldp634z632g5xkm2q9v7j3dwbzw1hw";
-+    sha256 = "030x780cz178wrd2q75yzibcz9wnxxyb12bblvcjpdsjrd09d5ij";
-   };
- 
-   buildInputs= [ wrapGAppsHook gsettings-desktop-schemas gtk3 gnome3.adwaita-icon-theme gnome3.dconf ];
-@@ -34,7 +34,7 @@ fhsEnv = buildFHSUserEnv {
-   targetPkgs = pkgs: with pkgs; with xorg; [
-     gtk3 dbus-glib
-     libXt nss
--    libX11
-+    libX11 xdg_utils coreutils firefox which
-   ];
- };
-```
+http://ix.io/1quL
 
-But the question is if the can't provide a better solution, we shouldn't force folks to use firefox,but $BROWSER in general, however we can't add all browsers into the FHS closure and I'm currently not sure whatto do about this, but such a patch may solve at least your issues :)
+Here the main differences:
+(fedora)
+
+> Graphics Feature Status
+> Canvas: Hardware accelerated
+> Flash: Hardware accelerated
+> Flash Stage3D: Hardware accelerated
+> Flash Stage3D Baseline profile: Hardware accelerated
+> Compositing: Hardware accelerated
+> Multiple Raster Threads: Enabled
+> WebGL: Hardware accelerated
+> WebGL2: Hardware accelerated
+
+here nixos:
+
+> Canvas: Software only, hardware acceleration unavailable
+> CheckerImaging: Disabled
+> Flash: Software only, hardware acceleration unavailable
+> Flash Stage3D Baseline profile: Software only, hardware acceleration unavailable
+> Compositing: Software only, hardware acceleration unavailable
+> Multiple Raster Threads: Unavailable
+> WebGL: Unavailable
+> WebGL2: Unavailable
+
+any Ideas what could be the problem here?
+
+> [1956:1956:1031/005151.439199:ERROR:gl_context_glx.cc(186)] : Failed to create GL context with glXCreateContextAttribsARB.
+> [1956:1956:1031/005151.439269:ERROR:gpu_info_collector.cc(51)] : gl::init::CreateGLContext failed
+> [1956:1956:1031/005151.439279:ERROR:gpu_info_collector.cc(119)] : Could not create context for info collection.
+> [1956:1956:1031/005151.439291:ERROR:gpu_init.cc(96)] : gpu::CollectGraphicsInfo failed (fatal).
+> GpuProcessHostUIShim: The GPU process exited with code 1024.
+
+Fedora:
+
+> Sandboxed	true
+> GPU0	VENDOR = 0x8086 [Intel Open Source Technology Center], DEVICE= 0x1616 [Mesa DRI Intel(R) HD Graphics 5500 (Broadwell GT2) ] *ACTIVE*
+
+vs Nixos:
+
+> Sandboxed	false
+> GPU0	VENDOR = 0x0000, DEVICE= 0x0000
