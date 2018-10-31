@@ -1,59 +1,31 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vaapi won't work with intel hd graphics
-Date: Wed, 31 Oct 2018 00:05:30 +0000
-Message-ID: <48807.c434515004@nixpkgs.nixlore.dev>
-In-Reply-To: <48807@nixpkgs.nixlore.dev>
-References: <48807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cairo: 1.15.14 -> 1.16.0
+Date: Wed, 31 Oct 2018 00:20:36 +0000
+Message-ID: <48734.c434517570@nixpkgs.nixlore.dev>
+In-Reply-To: <48734@nixpkgs.nixlore.dev>
+References: <48734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48807#issuecomment-434515004
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48734#issuecomment-434517570
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok I bootet into Fedora and there was no va-driver installed but it was still better:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48734&attempt_id=37891d2d-ab50-4f4d-b377-c6f7b66081da)
 
-http://ix.io/1quL
+Attempted: cairo, nghttp2
 
-Here the main differences:
-(fedora)
-
-> Graphics Feature Status
-> Canvas: Hardware accelerated
-> Flash: Hardware accelerated
-> Flash Stage3D: Hardware accelerated
-> Flash Stage3D Baseline profile: Hardware accelerated
-> Compositing: Hardware accelerated
-> Multiple Raster Threads: Enabled
-> WebGL: Hardware accelerated
-> WebGL2: Hardware accelerated
-
-here nixos:
-
-> Canvas: Software only, hardware acceleration unavailable
-> CheckerImaging: Disabled
-> Flash: Software only, hardware acceleration unavailable
-> Flash Stage3D Baseline profile: Software only, hardware acceleration unavailable
-> Compositing: Software only, hardware acceleration unavailable
-> Multiple Raster Threads: Unavailable
-> WebGL: Unavailable
-> WebGL2: Unavailable
-
-any Ideas what could be the problem here?
-
-> [1956:1956:1031/005151.439199:ERROR:gl_context_glx.cc(186)] : Failed to create GL context with glXCreateContextAttribsARB.
-> [1956:1956:1031/005151.439269:ERROR:gpu_info_collector.cc(51)] : gl::init::CreateGLContext failed
-> [1956:1956:1031/005151.439279:ERROR:gpu_info_collector.cc(119)] : Could not create context for info collection.
-> [1956:1956:1031/005151.439291:ERROR:gpu_init.cc(96)] : gpu::CollectGraphicsInfo failed (fatal).
-> GpuProcessHostUIShim: The GPU process exited with code 1024.
-
-Fedora:
-
-> Sandboxed	true
-> GPU0	VENDOR = 0x8086 [Intel Open Source Technology Center], DEVICE= 0x1616 [Mesa DRI Intel(R) HD Graphics 5500 (Broadwell GT2) ] *ACTIVE*
-
-vs Nixos:
-
-> Sandboxed	false
-> GPU0	VENDOR = 0x0000, DEVICE= 0x0000
+Partial log (click to expand)
+```
+stripping (with command strip and flags -S) in /nix/store/v3in5kjnkmpv34c62lrpirxfj44hwc5l-cairo-1.16.0-dev/lib  /nix/store/v3in5kjnkmpv34c62lrpirxfj44hwc5l-cairo-1.16.0-dev/bin
+patching script interpreter paths in /nix/store/v3in5kjnkmpv34c62lrpirxfj44hwc5l-cairo-1.16.0-dev
+/nix/store/v3in5kjnkmpv34c62lrpirxfj44hwc5l-cairo-1.16.0-dev/bin/cairo-trace: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/v3in5kjnkmpv34c62lrpirxfj44hwc5l-cairo-1.16.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/8rf84d78a3c5qdy94cpfy0kzjlljkjdp-cairo-1.16.0-devdoc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/8rf84d78a3c5qdy94cpfy0kzjlljkjdp-cairo-1.16.0-devdoc
+checking for references to /build in /nix/store/8rf84d78a3c5qdy94cpfy0kzjlljkjdp-cairo-1.16.0-devdoc...
+/nix/store/zj650n08890x9g5lh9cnlylcd752195d-cairo-1.16.0
+/nix/store/ynllj6sm5l8j6xbkzy30ljsjg4dz4l9q-nghttp2-1.34.0-bin
+```
