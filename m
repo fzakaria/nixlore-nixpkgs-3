@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subversion_1_11: init at 1.11.0
-Date: Wed, 31 Oct 2018 20:47:26 +0000
-Message-ID: <49553.c434842020@nixpkgs.nixlore.dev>
-In-Reply-To: <49553@nixpkgs.nixlore.dev>
-References: <49553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kexpand: init at 2017-05-12
+Date: Wed, 31 Oct 2018 20:56:05 +0000
+Message-ID: <49554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49553#issuecomment-434842020
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49554
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49553&attempt_id=7f835385-8e57-48f4-9c7b-3b2563e17c13)
+###### Motivation for this change
 
-Attempted: subversion_1_11
+Was requested in https://discourse.nixos.org/t/how-to-install-github-released-binary/1328
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/i0r0swgfxbpk0rfakzrj3v7143bl8ijb-subversion-1.11.0-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/i0r0swgfxbpk0rfakzrj3v7143bl8ijb-subversion-1.11.0-dev
-checking for references to /build in /nix/store/i0r0swgfxbpk0rfakzrj3v7143bl8ijb-subversion-1.11.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/iyzqznv77bmh8ldz31kqd1088niz5683-subversion-1.11.0-man
-gzipping man pages under /nix/store/iyzqznv77bmh8ldz31kqd1088niz5683-subversion-1.11.0-man/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/iyzqznv77bmh8ldz31kqd1088niz5683-subversion-1.11.0-man
-checking for references to /build in /nix/store/iyzqznv77bmh8ldz31kqd1088niz5683-subversion-1.11.0-man...
-/nix/store/aplf79frvh67528b4dyxsk7gk08112h6-subversion-1.11.0
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49554
+base-commit: 17ec29230e0dcf7aa4923d5f468602793da46e3d
