@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hub: 2.5.1 -> 2.6.0, cleanup a bit
-Date: Wed, 31 Oct 2018 18:30:02 +0000
-Message-ID: <49503.c434798346@nixpkgs.nixlore.dev>
-In-Reply-To: <49503@nixpkgs.nixlore.dev>
-References: <49503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sc-controller: 0.4.4 -> 0.4.5
+Date: Wed, 31 Oct 2018 18:30:41 +0000
+Message-ID: <49543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49503#issuecomment-434798346
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49543
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49503&attempt_id=1b6007cb-307e-483c-a1c6-34b8f8400341)
 
-Attempted: gitAndTools.hub
+###### Things done
 
-Partial log (click to expand)
-```
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-find: '/nix/store/pqldhapl060hqp0i4j0axhfcizhhdl1s-hub-2.6.0': No such file or directory
-/nix/store/vpsh5cka7lqsvsl7nddbp0dqxgj0f545-hub-2.6.0-bin
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49543
+base-commit: 5f755425a1fb461b429f40c6bc5c9bf5975234fc
