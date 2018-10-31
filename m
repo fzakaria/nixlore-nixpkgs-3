@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eternal-terminal: 5.1.7 -> 5.1.8.
-Date: Wed, 31 Oct 2018 18:01:10 +0000
-Message-ID: <49505.c434788871@nixpkgs.nixlore.dev>
-In-Reply-To: <49505@nixpkgs.nixlore.dev>
-References: <49505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] saml2aws: 2.6.1 -> 2.10.0
+Date: Wed, 31 Oct 2018 18:03:19 +0000
+Message-ID: <49538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49505#issuecomment-434788871
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49538
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49505&attempt_id=a4467564-e991-4f85-8be7-f23757862a1a)
 
-Attempted: eternal-terminal
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin/etserver
-shrinking /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin/htm
-shrinking /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin/et
-shrinking /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin/etterminal
-shrinking /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin/htmd
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8/bin
-patching script interpreter paths in /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8
-checking for references to /build in /nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8...
-/nix/store/c3pj5mmigj8wdwkd81i3vlr1ycyw5l9r-eternal-terminal-5.1.8
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49538
+base-commit: a9202796ec3e15c8311b4a88230a12c163c5b92d
