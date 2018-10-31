@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmusfm: init at 2018-10-11
-Date: Wed, 31 Oct 2018 14:00:12 +0000
-Message-ID: <49467.rc229704803@nixpkgs.nixlore.dev>
-In-Reply-To: <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
-References: <49467@nixpkgs.nixlore.dev> <49467.patch.c8c77476dc32@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.49.2 -> 0.50
+Date: Wed, 31 Oct 2018 14:00:36 +0000
+Message-ID: <49525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49467#discussion_r229704803
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49525
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/cmusfm/default.nix b/pkgs/applications/audio/cmusfm/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +      Configuration:
-> +      + run `cmusfm init` to generate configuration file under ~/.config/cmus/cmusfm.conf
-> +      + Inside cmus run `:set status_display_program=cmusfm` to set up cmusfm
-> +    '';
-> +    homepage = https://github.com/Arkq/cmusfm/;
-> +    maintainers = with stdenv.lib.maintainers; [ CharlesHD ];
-> +    license = stdenv.lib.licenses.gpl3Plus;
-> +  };
+###### Motivation for this change
 
-Please add platforms attribute.
+Changelog: https://github.com/gohugoio/hugo/releases/tag/v0.50
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49525
+base-commit: 7d24cf8ea99cb869193fef4553353e77594f329c
