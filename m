@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] consul: 0.9.3 -> 1.3.0 with vendored UI
-Date: Wed, 31 Oct 2018 08:45:04 +0000
-Message-ID: <49165.c434605625@nixpkgs.nixlore.dev>
-In-Reply-To: <49165@nixpkgs.nixlore.dev>
-References: <49165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] llvmPackages: 5 -> 7 on Linux, keep Darwin at 5 until fixed
+Date: Wed, 31 Oct 2018 09:01:47 +0000
+Message-ID: <49402.c434610439@nixpkgs.nixlore.dev>
+In-Reply-To: <49402@nixpkgs.nixlore.dev>
+References: <49402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49165#issuecomment-434605625
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49402#issuecomment-434610439
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 could you rebase and solve the conflict with the release note XML please?
+I don't really see a reason to diverge. I would propose to drop libxml2 by default and switch everything or nothing. The darwin builds will also give us a better overview of the impact.
