@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/21] deepin.dtkcore: 2.0.9.4 -> 2.0.9.8
-Date: Wed, 31 Oct 2018 00:20:13 +0000
-Message-ID: <49499.patch.5ef22d4b1ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/21] deepin.dtkwidget: 2.0.9.4 -> 2.0.9.9
+Date: Wed, 31 Oct 2018 00:20:14 +0000
+Message-ID: <49499.patch.40ba37bfd921@nixpkgs.nixlore.dev>
 In-Reply-To: <49499@nixpkgs.nixlore.dev>
 References: <49499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/5ef22d4b1ef9291bd8d6c76e3174ca5c01e44e0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499/commits/40ba37bfd9215b5d0a138998c8e9e24baaa0341b
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dtkcore/default.nix | 4 ++--
+ pkgs/desktops/deepin/dtkwidget/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dtkcore/default.nix b/pkgs/desktops/deepin/dtkcore/default.nix
-index bd46896588ee..9904c58128f5 100644
---- a/pkgs/desktops/deepin/dtkcore/default.nix
-+++ b/pkgs/desktops/deepin/dtkcore/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/desktops/deepin/dtkwidget/default.nix b/pkgs/desktops/deepin/dtkwidget/default.nix
+index 078905b15ab2..16125efff8e2 100644
+--- a/pkgs/desktops/deepin/dtkwidget/default.nix
++++ b/pkgs/desktops/deepin/dtkwidget/default.nix
+@@ -5,13 +5,13 @@
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "dtkcore";
+   pname = "dtkwidget";
 -  version = "2.0.9.4";
-+  version = "2.0.9.8";
++  version = "2.0.9.9";
  
    src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "184yg1501hvv7n1c7r0fl2y4d4nhif368rrbrd1phwzfvh6x1ji4";
-+    sha256 = "06jj5gpy2qbmc21nf0fnbvgw7nbjjgvzx7m2vg9byw5il8l4g22h";
+-    sha256 = "06iyb3ryxrqkwxdazpv8cgabqa4djldgm3q5icsa2grqrgy8vw5m";
++    sha256 = "1h4vm6a4lb6w6nkx2ns7a526mqyi9hqi7j5lqafd7ycwxlrc64nb";
    };
  
    nativeBuildInputs = [
