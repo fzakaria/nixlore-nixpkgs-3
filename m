@@ -1,15 +1,25 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: remove obsolete dependencies
+Subject: Re: [PATCH 0/1] sbcl added info manual, tested on nixos x86_64
 Date: Wed, 31 Oct 2018 22:00:26 +0000
-Message-ID: <49536.c434862882@nixpkgs.nixlore.dev>
-In-Reply-To: <49536@nixpkgs.nixlore.dev>
-References: <49536@nixpkgs.nixlore.dev>
+Message-ID: <49555.c434862880@nixpkgs.nixlore.dev>
+In-Reply-To: <49555@nixpkgs.nixlore.dev>
+References: <49555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49536#issuecomment-434862882
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49555#issuecomment-434862880
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji let me give https://github.com/adisbladis/vgo2nix a try and see what would it yield.
+Michael Raskin <notifications@github.com> writes:
+> Don't we need to install the manual, not just build it?
+
+$ find result/ -type f | grep info
+result/share/info/asdf.info
+result/share/info/sbcl.info-2
+result/share/info/sbcl.info
+result/share/info/sbcl.info-1
+result/share/info/dir
+
+is that not enough?  how would i "install the manual"?
