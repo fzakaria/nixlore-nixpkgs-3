@@ -1,36 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libversion: 1.0.0 -> 1.1.2
-Date: Wed, 31 Oct 2018 03:15:11 +0000
-Message-ID: <49502.patch.de9f2563291d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
+Date: Wed, 31 Oct 2018 03:27:45 +0000
+Message-ID: <49502.c434548585@nixpkgs.nixlore.dev>
 In-Reply-To: <49502@nixpkgs.nixlore.dev>
 References: <49502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502/commits/de9f2563291dd6a5bb3f6eec6561224937130677
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502#issuecomment-434548585
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49502&attempt_id=0cdd11c7-591c-4a17-8a94-71f38ac73119)
 
-diff --git a/pkgs/development/python-modules/libversion/default.nix b/pkgs/development/python-modules/libversion/default.nix
-index 75e55944e987..13d4d0de38ec 100644
---- a/pkgs/development/python-modules/libversion/default.nix
-+++ b/pkgs/development/python-modules/libversion/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "libversion";
--  version = "1.0.0";
-+  version = "1.1.2";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "18hhn7b7458lybs8z8ckh0idm7a2g4c4b5v2p9rr0lb618rchvds";
-+    sha256 = "2c95ea0c0c584609b8422833b5f196b4325afdbcba8a3e3edf24cb5eae6c0a10";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Attempted: libversion
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1/bin/version_compare
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1
+shrinking /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1/bin/version_compare
+shrinking /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1/lib/libversion.so.0.1.0
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1/lib  /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1/bin
+patching script interpreter paths in /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1
+checking for references to /build in /nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1...
+/nix/store/yzcwcyrq69x2qkh3dxgg00bdfypdj5i0-libversion-2.8.1
+```
