@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjpeg: adding patch for CVE-2018-7648
-Date: Wed, 31 Oct 2018 18:42:16 +0000
-Message-ID: <49542.c434802375@nixpkgs.nixlore.dev>
-In-Reply-To: <49542@nixpkgs.nixlore.dev>
-References: <49542@nixpkgs.nixlore.dev>
+Subject: Re: nativeBuildInputs gives non native dependencies when used with overrides in all-packages.nix
+Date: Wed, 31 Oct 2018 18:44:14 +0000
+Message-ID: <49526.c434803032@nixpkgs.nixlore.dev>
+In-Reply-To: <49526@nixpkgs.nixlore.dev>
+References: <49526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49542#issuecomment-434802375
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49526#issuecomment-434803032
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49542&attempt_id=20ba7f77-de5f-4729-80b7-4c611b141c71)
-
-Attempted: openjpeg
-
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rh6d7cw50cbcnpil7yz56aa4jk8l5cg1-openjpeg-2.3.0/lib  /nix/store/rh6d7cw50cbcnpil7yz56aa4jk8l5cg1-openjpeg-2.3.0/bin
-patching script interpreter paths in /nix/store/rh6d7cw50cbcnpil7yz56aa4jk8l5cg1-openjpeg-2.3.0
-checking for references to /build in /nix/store/rh6d7cw50cbcnpil7yz56aa4jk8l5cg1-openjpeg-2.3.0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5qahy472bn4zl74d51cl1fvv7pl5nck4-openjpeg-2.3.0-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5qahy472bn4zl74d51cl1fvv7pl5nck4-openjpeg-2.3.0-dev/lib
-patching script interpreter paths in /nix/store/5qahy472bn4zl74d51cl1fvv7pl5nck4-openjpeg-2.3.0-dev
-checking for references to /build in /nix/store/5qahy472bn4zl74d51cl1fvv7pl5nck4-openjpeg-2.3.0-dev...
-/nix/store/rh6d7cw50cbcnpil7yz56aa4jk8l5cg1-openjpeg-2.3.0
-```
+My point is:
+if you move python to nativeBuildInputs here 
+https://github.com/NixOS/nixpkgs/blob/06fb0253afabb8cc7dc85db742e2de94a4d68ca0/pkgs/development/libraries/talloc/default.nix#L14
+and then build pkgsCross.whatever.talloc, python will have the wrong architecture.
+If you remove `python = python2` here
+https://github.com/NixOS/nixpkgs/blob/06fb0253afabb8cc7dc85db742e2de94a4d68ca0/pkgs/top-level/all-packages.nix#L12201
+then splicing is done correctly and python can be run when building talloc.
+So the minimal working example above is a symptom of a real problem.
