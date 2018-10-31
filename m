@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gplaycli: 3.21 -> 3.25
-Date: Wed, 31 Oct 2018 17:46:26 +0000
-Message-ID: <49521.c434783692@nixpkgs.nixlore.dev>
+Date: Wed, 31 Oct 2018 17:46:29 +0000
+Message-ID: <49521.c434783712@nixpkgs.nixlore.dev>
 In-Reply-To: <49521@nixpkgs.nixlore.dev>
 References: <49521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49521#issuecomment-434783692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49521#issuecomment-434783712
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49521&attempt_id=774187fe-4c4d-4d85-b8df-a1dd956d98ec)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49521&attempt_id=33e69f13-ecd9-43a6-8279-4d17cb88e0b4)
 
 Attempted: python36Packages.gplaycli
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/0qwpifl227fl01d9dlry8pbhagjppwmy-python3.6-gplaycli-3.25
+/nix/store/cgdh29iflwqnhs5nrgw9wdcf4714gd8d-python3.6-gplaycli-3.25
 ```
