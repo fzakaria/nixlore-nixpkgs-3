@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Wed, 31 Oct 2018 14:05:27 +0000
-Message-ID: <48378.c434699808@nixpkgs.nixlore.dev>
-In-Reply-To: <48378@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.atomman: init at 1.2.3
+Date: Wed, 31 Oct 2018 16:19:17 +0000
+Message-ID: <48183.c434751585@nixpkgs.nixlore.dev>
+In-Reply-To: <48183@nixpkgs.nixlore.dev>
+References: <48183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-434699808
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48183#issuecomment-434751585
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_edit: very minor question, I'm not against this work_ Are there lessons to be learned about using a scripting language, which might incline us to using something a bit more ... robust?
+@GrahamcOfBorg build python2.pkgs.atomman python3.pkgs.atomman
