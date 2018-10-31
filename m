@@ -1,34 +1,28 @@
-From: "ali-abrar" <ali-abrar@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-terminal: add missing gsettings schema dependency
-Date: Wed, 31 Oct 2018 03:03:39 +0000
-Message-ID: <49496.c434544788@nixpkgs.nixlore.dev>
-In-Reply-To: <49496@nixpkgs.nixlore.dev>
-References: <49496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
+Date: Wed, 31 Oct 2018 03:15:09 +0000
+Message-ID: <49502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49496#issuecomment-434544788
-X-GitHub-Login: ali-abrar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was running xfce4-terminal in xmonad. I don't use xfce as a DE, but do
-use some xfce apps independently.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-On Tue, Oct 30, 2018, 7:43 PM volth <notifications@github.com> wrote:
+---
 
-> Currently, iif you open xfce4-terminal, open "Preferences" and close the
-> preferences window, all your xfce4-terminals will crash with the error:
-> GLib-GIO-ERROR **: 18:49:55.854: No GSettings schemas are installed on the
-> system
->
-> Do you use XFCE or run xfce4-terminal from another DE or windows manager?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/49496#issuecomment-434510937>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AHFpRk8VtgQRXDmnYK8iF-nxPJUuZvTbks5uqOQMgaJpZM4YDB9D>
-> .
->
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49502
+base-commit: 8868126cd230341fc8da556eb8fd17af19fadb87
