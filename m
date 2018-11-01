@@ -1,38 +1,43 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-tree: 0.20.0 -> 0.21.0
-Date: Thu, 01 Nov 2018 07:27:18 +0000
-Message-ID: <49577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-tree: 0.20.0 -> 0.21.0
+Date: Thu, 01 Nov 2018 07:27:19 +0000
+Message-ID: <49577.patch.1836905bf16d@nixpkgs.nixlore.dev>
+In-Reply-To: <49577@nixpkgs.nixlore.dev>
+References: <49577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49577/commits/1836905bf16dcab518aaf57c1b0c23ec70d870cf
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changes (distilled from git commits):
-
-* Built against Cargo 2.30.
-* Add support for excluding dev dependencies.
-* Better error reporting.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/cargo-tree/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49577
-base-commit: 650fd5bd5911357b724bce5f0cff38ae9ce74de7
+diff --git a/pkgs/tools/package-management/cargo-tree/default.nix b/pkgs/tools/package-management/cargo-tree/default.nix
+index 90f2ad71fc21..dd7d88ff848c 100644
+--- a/pkgs/tools/package-management/cargo-tree/default.nix
++++ b/pkgs/tools/package-management/cargo-tree/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, lib, rustPlatform, fetchFromGitHub, pkgconfig, cmake, curl, libiconv, darwin }:
+ rustPlatform.buildRustPackage rec {
+   name = "cargo-tree-${version}";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sfackler";
+     repo = "cargo-tree";
+     rev = "v${version}";
+ 
+-    sha256 = "197kbr7q7aqzv5l8xilz60m50rbkmfwfswyd6ka7w83j5bi88jw3";
++    sha256 = "0vr1mv8ns67kslxgwkvic8w86fvmqasxs6yd4yn21j49zg23866k";
+   };
+ 
+-  cargoSha256 = "1v84cj42ch49jrigrkivg99hzxa79jii8s3fddjk23hi1xx1c35y";
++  cargoSha256 = "0924bpcwz15zlp4vjaqap05s4nynw9mqz0np1kph3vx7aj9rsaw6";
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
+   buildInputs = [ curl ] ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.Security ];
