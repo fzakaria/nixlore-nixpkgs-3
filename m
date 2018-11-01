@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: use SIGINT instead of SIGTERM to shut down
-Date: Thu, 01 Nov 2018 02:12:03 +0000
-Message-ID: <49571.c434907709@nixpkgs.nixlore.dev>
-In-Reply-To: <49571@nixpkgs.nixlore.dev>
-References: <49571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
+Date: Thu, 01 Nov 2018 02:15:41 +0000
+Message-ID: <49573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49571#issuecomment-434907709
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49571&attempt_id=8d910c3d-e929-4bf7-a479-3fcac1c19e37)
+###### Motivation for this change
 
-Attempted: home-assistant
+Bump some of the packages I maintain.
 
-Partial log (click to expand)
-```
-tests/components/test_init.py .................                          [ 87%]
-tests/components/test_introduction.py .                                  [ 88%]
-tests/components/test_logger.py ......                                   [ 90%]
-tests/components/test_script.py .....                                    [ 91%]
-tests/components/test_shell_command.py ........                          [ 94%]
-tests/components/test_system_log.py ................                     [100%]
+###### Things done
 
-========================= 296 passed in 25.19 seconds ==========================
-pytestcachePhase
-/nix/store/c8jwiy698jm0kvxisb72fq6w2787g5nj-homeassistant-0.81.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49573
+base-commit: 4c48da246f8df79d605aa031cbbfb1e6780c9b98
