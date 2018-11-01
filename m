@@ -1,17 +1,31 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Thu, 01 Nov 2018 01:24:06 +0000
-Message-ID: <48378.c434900162@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 08:13:24 +0000
+Message-ID: <48378.c434965975@nixpkgs.nixlore.dev>
 In-Reply-To: <48378@nixpkgs.nixlore.dev>
 References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-434900162
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-434965975
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*If* we're going to rewrite this [1], it should be to a statically typed language with a small runtime dependency footprint, which pretty much means Rust or C++.
-
-[1] https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/
+The current closure has python3 in it:
+```
+$ cat foo.nix
+with import <nixpkgs> {};
+  (nixos {
+    fileSystems."/" = {
+      device = "/dev/mmcblk1p2";
+      fsType = "ext4";
+    };
+    boot.loader.grub.enable = true;
+    boot.loader.grub.devices = ["/dev/sda"];
+  }).toplevel
+$ nix-build foo.nix
+$ nix path-info -rS ./result | grep python
+/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6                                          96280592
+```
+I guess then we won't see any improvements soon. Rust is probably even harder to cross-compile at this point in the current stage. And it does not seem as if the pr author would rewrite it in c++.
