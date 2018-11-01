@@ -1,15 +1,33 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: use SIGINT instead of SIGTERM to shut down
-Date: Thu, 01 Nov 2018 15:39:38 +0000
-Message-ID: <49571.merged.1541086778@nixpkgs.nixlore.dev>
-In-Reply-To: <49571@nixpkgs.nixlore.dev>
-References: <49571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
+Date: Thu, 01 Nov 2018 15:42:00 +0000
+Message-ID: <49591.rc230088908@nixpkgs.nixlore.dev>
+In-Reply-To: <49591.patch.dfbf6213b4d0@nixpkgs.nixlore.dev>
+References: <49591@nixpkgs.nixlore.dev> <49591.patch.dfbf6213b4d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#discussion_r230088908
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db1a40a882987f94f8580b2b219a5857a3789a77.
+> diff --git a/pkgs/development/python-modules/snapcast/default.nix b/pkgs/development/python-modules/snapcast/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0hlfcg0qdfavjzhxz4v2spjkj6440a1254wrncfkfkyff6rv9x3s";
+> +  };
+> +
+> +  propagatedBuildInputs = [ construct ];
+> +
+> +  # I need to see why the tests are not running
+> +  doCheck = false;
+
+Did you try
+```
+checkPhase = ''
+  py.test
+'';
+```
+?
