@@ -1,34 +1,43 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appdaemon: 3.0.1 -> 3.0.2
-Date: Thu, 01 Nov 2018 10:15:25 +0000
-Message-ID: <49581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appdaemon: 3.0.1 -> 3.0.2
+Date: Thu, 01 Nov 2018 10:15:26 +0000
+Message-ID: <49581.patch.db298b7f2530@nixpkgs.nixlore.dev>
+In-Reply-To: <49581@nixpkgs.nixlore.dev>
+References: <49581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49581/commits/db298b7f2530c5326e51eb95369e644f55431c2a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/home-assistant/appdaemon.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-cc @peterhoeg
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49581
-base-commit: b3bff5c249aecff11769ef0dbd9ae2747163d3ac
+diff --git a/pkgs/servers/home-assistant/appdaemon.nix b/pkgs/servers/home-assistant/appdaemon.nix
+index d921eee49cfc..b3df4a481cd0 100644
+--- a/pkgs/servers/home-assistant/appdaemon.nix
++++ b/pkgs/servers/home-assistant/appdaemon.nix
+@@ -33,16 +33,16 @@ let
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "appdaemon";
+-  version = "3.0.1";
++  version = "3.0.2";
+ 
+   src = python.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "ad16773da21e34e258970bf5740d1634a36c8202ac72c6925d960308ef1c58cf";
++    sha256 = "c32d9139566cc8147c39196a18c317accd1f0b2ef8e6c0ff31bddd4bc0f80bd3";
+   };
+ 
+   propagatedBuildInputs = with python.pkgs; [
+-    aiohttp aiohttp-jinja2 astral bcrypt daemonize feedparser iso8601
+-    jinja2 pyyaml requests sseclient voluptuous websocket_client yarl
++    daemonize astral requests sseclient websocket_client aiohttp yarl jinja2
++    aiohttp-jinja2 pyyaml voluptuous feedparser iso8601 bcrypt paho-mqtt
+   ];
+ 
+   # no tests implemented
