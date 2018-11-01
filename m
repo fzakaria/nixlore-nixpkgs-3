@@ -1,15 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-cli: init v3.2.0
-Date: Thu, 01 Nov 2018 01:36:27 +0000
-Message-ID: <48030.c434902186@nixpkgs.nixlore.dev>
-In-Reply-To: <48030@nixpkgs.nixlore.dev>
-References: <48030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konqueror: init at 18.08
+Date: Thu, 01 Nov 2018 05:05:32 +0000
+Message-ID: <48033.merged.1541048732@nixpkgs.nixlore.dev>
+In-Reply-To: <48033@nixpkgs.nixlore.dev>
+References: <48033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48030#issuecomment-434902186
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE to self: per this NixCon talk (https://youtu.be/vv4d42vbICw?t=41m7s) consider using pnpm2nix: https://github.com/adisbladis/pnpm2nix
+Merged into master as 650fd5bd5911357b724bce5f0cff38ae9ce74de7.
