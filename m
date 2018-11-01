@@ -1,29 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: init at 6.3.6_1
-Date: Thu, 01 Nov 2018 16:19:50 +0000
-Message-ID: <49352.rc230103090@nixpkgs.nixlore.dev>
-In-Reply-To: <49352.patch.06acfb853fb6@nixpkgs.nixlore.dev>
-References: <49352@nixpkgs.nixlore.dev> <49352.patch.06acfb853fb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: 1.1.0 -> 1.1.2
+Date: Thu, 01 Nov 2018 16:39:03 +0000
+Message-ID: <49551.c435102503@nixpkgs.nixlore.dev>
+In-Reply-To: <49551@nixpkgs.nixlore.dev>
+References: <49551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49352#discussion_r230103090
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49551#issuecomment-435102503
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +                               --replace nxplayer.bin nxplayer
-> +      done
-> +    '';
-> +  
-> +    preFixup = ''
-> +      for i in $out/bin/*; do
-> +        if file "$i" | grep ELF > /dev/null; then
-> +          patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49551&attempt_id=b3c93e84-49df-46b0-9d93-85c1e35ef3b8)
 
-Missed it before but `autoPatchelfHook` can probably replaced your whole preFixup hook
+Attempted: handbrake
 
-See https://nixos.wiki/wiki/Packaging/Binaries#autoPatchelfHook and the example linked from there.
+Partial log (click to expand)
+```
+mv -f .deps/hb-backend.Tpo .deps/hb-backend.Po
+mv -f .deps/callbacks.Tpo .deps/callbacks.Po
+make[3]: Leaving directory '/build/HandBrake-1.1.2/build/gtk/src'
+make[2]: *** [Makefile:450: all-recursive] Error 1
+make[2]: Leaving directory '/build/HandBrake-1.1.2/build/gtk'
+make[1]: *** [Makefile:382: all] Error 2
+make[1]: Leaving directory '/build/HandBrake-1.1.2/build/gtk'
+make: *** [../gtk/module.rules:26: gtk.build] Error 2
+builder for '/nix/store/xfnbv43gvpx3cqlrjcpa4zr5d6y4v0h3-handbrake-1.1.2.drv' failed with exit code 2
+error: build of '/nix/store/xfnbv43gvpx3cqlrjcpa4zr5d6y4v0h3-handbrake-1.1.2.drv' failed
+```
