@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyway: 5.1.4 -> 5.2.1
-Date: Thu, 01 Nov 2018 19:18:36 +0000
-Message-ID: <49609.c435154783@nixpkgs.nixlore.dev>
-In-Reply-To: <49609@nixpkgs.nixlore.dev>
-References: <49609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
+Date: Thu, 01 Nov 2018 19:20:10 +0000
+Message-ID: <49595.c435155216@nixpkgs.nixlore.dev>
+In-Reply-To: <49595@nixpkgs.nixlore.dev>
+References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49609#issuecomment-435154783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-435155216
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49609&attempt_id=e3006a98-80d8-4d68-8708-d306e1a16be1)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49595&attempt_id=ca926654-ae62-4b14-a134-33c2cd783e00)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: flyway
+Attempted: circleci-cli, gh-ost, saml2aws, wuzz
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+github.com/github/gh-ost/vendor/github.com/siddontang/go-mysql/mysql
+github.com/github/gh-ost/vendor/gopkg.in/gcfg.v1
+github.com/github/gh-ost/vendor/github.com/outbrain/golib/sqlutils
+github.com/github/gh-ost/vendor/github.com/siddontang/go-mysql/packet
+github.com/github/gh-ost/vendor/github.com/siddontang/go-mysql/client
+github.com/github/gh-ost/go/sql
+github.com/github/gh-ost/go/mysql
+github.com/github/gh-ost/go/base
+builder for '/nix/store/y7yjj5sk57m28i29iyy49lcbj6h5qjhl-gh-ost-1.0.36.drv' failed with exit code 3
+error: build of '/nix/store/y7yjj5sk57m28i29iyy49lcbj6h5qjhl-gh-ost-1.0.36.drv' failed
 ```
