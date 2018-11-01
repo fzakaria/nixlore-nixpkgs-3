@@ -1,65 +1,31 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leveldb: 1.18 -> 1.20
-Date: Thu, 01 Nov 2018 13:12:18 +0000
-Message-ID: <49587.patch.8c47025fd9e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leveldb: 1.18 -> 1.20
+Date: Thu, 01 Nov 2018 13:28:57 +0000
+Message-ID: <49587.c435040929@nixpkgs.nixlore.dev>
 In-Reply-To: <49587@nixpkgs.nixlore.dev>
 References: <49587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49587/commits/8c47025fd9e829b2f21f943df4411a85ae73bffb
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49587#issuecomment-435040929
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49587&attempt_id=0857a75c-57ed-46e1-8c66-911110edac87)
 
-1.20: https://github.com/google/leveldb/releases/tag/v1.20
-1.19: https://github.com/google/leveldb/releases/tag/v1.19
----
- pkgs/development/libraries/leveldb/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Attempted: leveldb
 
-diff --git a/pkgs/development/libraries/leveldb/default.nix b/pkgs/development/libraries/leveldb/default.nix
-index 2b50c09af5cc..c459a4048e45 100644
---- a/pkgs/development/libraries/leveldb/default.nix
-+++ b/pkgs/development/libraries/leveldb/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   name = "leveldb-${version}";
--  version = "1.18";
-+  version = "1.20";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "leveldb";
-     rev = "v${version}";
--    sha256 = "1bnsii47vbyqnbah42qgq6pbmmcg4k3fynjnw7whqfv6lpdgmb8d";
-+    sha256 = "01kxga1hv4wp94agx5vl3ybxfw5klqrdsrb6p6ywvnjmjxm8322y";
-   };
- 
-   buildPhase = ''
--    make all leveldbutil libmemenv.a
-+    make all
-   '';
- 
-   installPhase = (stdenv.lib.optionalString stdenv.isDarwin ''
--    for file in *.dylib*; do
-+    for file in out-shared/*.dylib*; do
-       install_name_tool -id $out/lib/$file $file
-     done
-   '') + # XXX consider removing above after transition to cmake in the next release
-@@ -27,9 +27,10 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/include/leveldb/helpers
-     cp helpers/memenv/memenv.h $out/include/leveldb/helpers
- 
--    cp lib* $out/lib
-+    cp out-shared/lib* $out/lib
-+    cp out-static/lib* $out/lib
- 
--    cp leveldbutil $out/bin
-+    cp out-static/leveldbutil $out/bin
-   ";
- 
-   meta = with stdenv.lib; {
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20
+shrinking /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/bin/leveldbutil
+shrinking /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/lib/libleveldb.so.1.20
+shrinking /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/lib/libleveldb.so.1
+shrinking /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/lib/libleveldb.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/lib  /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20/bin
+patching script interpreter paths in /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20
+checking for references to /build in /nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20...
+/nix/store/3v8v6p9a53bbxjh9dlnvnawvk062fvin-leveldb-1.20
+```
