@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack-term: init at 0.4.1
-Date: Thu, 01 Nov 2018 16:59:54 +0000
-Message-ID: <49603.c435109445@nixpkgs.nixlore.dev>
-In-Reply-To: <49603@nixpkgs.nixlore.dev>
-References: <49603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.33.6 -> 0.33.8
+Date: Thu, 01 Nov 2018 17:02:24 +0000
+Message-ID: <49606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49603#issuecomment-435109445
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49606
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49603&attempt_id=0d5474b5-c51f-4aa5-bc3a-71a785cfe400)
+###### Motivation for this change
 
-Attempted: slack-term
+Backport of https://github.com/NixOS/nixpkgs/pull/49604
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin
-shrinking /nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin/bin/slack-term
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin/bin
-patching script interpreter paths in /nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin
-checking for references to /build in /nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/anf9c3wma3zrrlp2dl9d7ngyh2yw203b-slack-term-0.4.1-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49606
+base-commit: 35151f695efb186fceda75bbd7698a9c4b882f7e
