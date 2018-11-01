@@ -1,101 +1,32 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 0.33.6 -> 0.33.8
-Date: Thu, 01 Nov 2018 16:55:45 +0000
-Message-ID: <49604.patch.bb8605657504@nixpkgs.nixlore.dev>
-In-Reply-To: <49604@nixpkgs.nixlore.dev>
-References: <49604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swift: 4.1.3 -> 4.2.1
+Date: Thu, 01 Nov 2018 16:55:48 +0000
+Message-ID: <49605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49604/commits/bb860565750483d9da007fbfe8310c162764c735
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49605
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also reworked dependencies:
- * blist and ujson are marked as no longer needed
- * pytz has no mention throughout `git log -p` on synapse's repository
- * systemd and affinity are optional (but turned on by default)
----
- pkgs/servers/matrix-synapse/default.nix | 51 +++++++++++++++++++------
- 1 file changed, 39 insertions(+), 12 deletions(-)
+I updated Swift to the current version 4.2.1. This involved some additional patching to get things to build correctly.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index dab58d2edd6b..e0c666b002a9 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, python2Packages, fetchurl, fetchFromGitHub }:
-+{ lib, stdenv, python2Packages, fetchurl, fetchFromGitHub
-+, enableSystemd ? true
-+}:
- let
-   matrix-angular-sdk = python2Packages.buildPythonPackage rec {
-     name = "matrix-angular-sdk-${version}";
-@@ -26,13 +28,13 @@ let
-   };
- in python2Packages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.33.6";
-+  version = "0.33.8";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "0c1dr09f1msv6xvpmdlncx7yyj6qxnpihd93lqckd115fds12g5h";
-+    sha256 = "122ba09xkc1x35qaajcynkjikg342259rgy81m8abz0l8mcg4mkm";
-   };
- 
-   patches = [
-@@ -40,16 +42,41 @@ in python2Packages.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with python2Packages; [
--    blist canonicaljson daemonize dateutil frozendict pillow pyasn1
--    pydenticon pymacaroons-pynacl pynacl pyopenssl pysaml2 pytz requests
--    signedjson systemd twisted ujson unpaddedbase64 pyyaml prometheus_client
--    matrix-angular-sdk bleach netaddr jinja2 psycopg2
--    psutil msgpack-python lxml matrix-synapse-ldap3
--    phonenumbers jsonschema affinity bcrypt sortedcontainers treq
--  ];
-+    bcrypt
-+    bleach
-+    canonicaljson
-+    daemonize
-+    dateutil
-+    frozendict
-+    jinja2
-+    jsonschema
-+    lxml
-+    matrix-angular-sdk
-+    matrix-synapse-ldap3
-+    msgpack-python
-+    netaddr
-+    phonenumbers
-+    pillow
-+    prometheus_client
-+    psutil
-+    psycopg2
-+    pyasn1
-+    pydenticon
-+    pymacaroons-pynacl
-+    pynacl
-+    pyopenssl
-+    pysaml2
-+    pyyaml
-+    requests
-+    signedjson
-+    sortedcontainers
-+    treq
-+    twisted
-+    unpaddedbase64
-+  ] ++ lib.optional enableSystemd systemd;
- 
--  # Checks fail because of Tox.
--  doCheck = false;
-+  doCheck = true;
-+  checkPhase = "python -m twisted.trial test";
- 
-   buildInputs = with python2Packages; [
-     mock setuptoolsTrial
+I am especially unsure about disabling the two test phases `stress-test` and `test-optimized`. They had minor failures related to the tests not finding tools like `find`. I already found other tests disabled in a similar fashion, so I just added these test phases there.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49605
+base-commit: db1a40a882987f94f8580b2b219a5857a3789a77
