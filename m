@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformio: 3.5.3 -> 3.6.1
-Date: Thu, 01 Nov 2018 06:30:39 +0000
-Message-ID: <49460.c434945044@nixpkgs.nixlore.dev>
-In-Reply-To: <49460@nixpkgs.nixlore.dev>
-References: <49460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kubernetes: KubeDNS -> CoreDNS
+Date: Thu, 01 Nov 2018 07:02:25 +0000
+Message-ID: <49516.rc229954541@nixpkgs.nixlore.dev>
+In-Reply-To: <49516.patch.2617b6800d2d@nixpkgs.nixlore.dev>
+References: <49516@nixpkgs.nixlore.dev> <49516.patch.2617b6800d2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49460#issuecomment-434945044
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49516#discussion_r229954541
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49460&attempt_id=f235dcc8-6356-4d2c-b4ae-3febb47a95ec)
+> diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
+> @@ -27,232 +32,227 @@ in {
+> [...]
+> -                    httpGet = {
+> -                      path = "/metrics";
+> -                      port = 10054;
+> -                      scheme = "HTTP";
+> +                  securityContext = {
+> +                    allowPrivilegeEscalation = false;
+> +                    capabilities = {
+> +                      drop = [ "all" ];
 
-Attempted: platformio
-
-Partial log (click to expand)
-```
-tests/commands/test_settings.py::test_settings_check PASSED              [100%]
-
-============= 10 passed, 1 skipped, 27 deselected in 0.87 seconds ==============
-pytestcachePhase
-building '/nix/store/m1ppcrcm7iciih03ar8ymha36xqjrzqw-platformio-usr-multi.drv'...
-created 936 symlinks in user environment
-building '/nix/store/rd9yx6g26qyzp6b6m8h9cizs8fzdmgss-platformio-fhs.drv'...
-building '/nix/store/pbq1rxns6jmjsm14f8kjx1j5mvybf3z6-platformio-init.drv'...
-building '/nix/store/m90y2z0861rr6i9h0sngn1fdbxi61hjj-platformio.drv'...
-/nix/store/9npan03nlab77nvbxjrr2qk2nmrxp0vc-platformio
-```
+Upstream appears to add `NET_BIND_SERVICE`. Do we not care?
