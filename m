@@ -1,31 +1,41 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hass: support snapcast
-Date: Thu, 01 Nov 2018 14:59:30 +0000
-Message-ID: <49591.patch.3f1957fefe47@nixpkgs.nixlore.dev>
-In-Reply-To: <49591@nixpkgs.nixlore.dev>
-References: <49591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins: add jedi-vim
+Date: Thu, 01 Nov 2018 15:15:09 +0000
+Message-ID: <49592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591/commits/3f1957fefe4793eebd4b585b7d2ad18986ffaeb1
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49592
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+This is the master branch equivalent of  #49589, as the vimPlugins structure differs between master and release right now.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f1ee1eda95da..2516d6a17a86 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -664,7 +664,7 @@
-     "media_player.russound_rnet" = ps: with ps; [  ];
-     "media_player.samsungtv" = ps: with ps; [ wakeonlan ];
-     "media_player.sisyphus" = ps: with ps; [  ];
--    "media_player.snapcast" = ps: with ps; [  ];
-+    "media_player.snapcast" = ps: with ps; [ snapcast ];
-     "media_player.songpal" = ps: with ps; [  ];
-     "media_player.sonos" = ps: with ps; [  ];
-     "media_player.soundtouch" = ps: with ps; [ libsoundtouch ];
+running the `updated.py` as described in the default.nix also updated
+other vim plugins. If that's not wanted, I can reduce this changeset to
+the jedi-vim related changes only.
+
+As this is a python3 plugin it'd be nice to check for python3 support in
+the used vim, but apparently nobody else does this.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49592
+base-commit: 6795bdd58ca1f1504833428365f32bd023bb1aeb
