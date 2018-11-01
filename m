@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
-Date: Thu, 01 Nov 2018 21:27:07 +0000
-Message-ID: <49586.c435193160@nixpkgs.nixlore.dev>
-In-Reply-To: <49586@nixpkgs.nixlore.dev>
-References: <49586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] release-lib: Cache cross nixpkgs evals too, and other fixes
+Date: Thu, 01 Nov 2018 21:39:52 +0000
+Message-ID: <49565.merged.1541108392@nixpkgs.nixlore.dev>
+In-Reply-To: <49565@nixpkgs.nixlore.dev>
+References: <49565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-435193160
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49565
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `git cherry-pick -x` to backport commits from master in the future (see https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches).
+Merged into master as 3dfd66fb0304d638d5c55e3ad1bc63a4f611d315.
