@@ -1,22 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.platforms: Add more ARM autodetection
-Date: Thu, 01 Nov 2018 01:00:36 +0000
-Message-ID: <49567.rc229913172@nixpkgs.nixlore.dev>
-In-Reply-To: <49567.patch.aa964c82d330@nixpkgs.nixlore.dev>
-References: <49567@nixpkgs.nixlore.dev> <49567.patch.aa964c82d330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
+Date: Thu, 01 Nov 2018 01:04:26 +0000
+Message-ID: <49557.rc229913577@nixpkgs.nixlore.dev>
+In-Reply-To: <49557.patch.4b0d441cc4db@nixpkgs.nixlore.dev>
+References: <49557@nixpkgs.nixlore.dev> <49557.patch.4b0d441cc4db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49567#discussion_r229913172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#discussion_r229913577
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-> @@ -471,6 +471,7 @@ rec {
->        "x86_64-linux" = pc64;
->        "armv5tel-linux" = sheevaplug;
->        "armv6l-linux" = raspberrypi;
-> +      "armv7a-linux" = armv7l-hf-multiplatform;
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -29,7 +29,7 @@ in rec {
+>        ./patches/disable-test-inherit-env.patch
+>      ];
+>  
+> -    forceBundledLLVM = true;
+> +    withBundledLLVM = false;
 
-I just learned that the `a` stands for application: http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka16827.html and `l` means little endian
+@LnL7 @dtzWill anyone who does remember why we switched away from this option? I thing this option was true at some point.
