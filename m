@@ -1,27 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hawkowl" <hawkowl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add licenses
-Date: Thu, 01 Nov 2018 21:10:58 +0000
-Message-ID: <49614.rc230200318@nixpkgs.nixlore.dev>
-In-Reply-To: <49614.patch.ba9d6b673ab4@nixpkgs.nixlore.dev>
-References: <49614@nixpkgs.nixlore.dev> <49614.patch.ba9d6b673ab4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.6 -> 0.33.8
+Date: Thu, 01 Nov 2018 21:18:06 +0000
+Message-ID: <49604.c435190675@nixpkgs.nixlore.dev>
+In-Reply-To: <49604@nixpkgs.nixlore.dev>
+References: <49604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#discussion_r230200318
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49604#issuecomment-435190675
+X-GitHub-Login: hawkowl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
-> @@ -22,9 +22,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      homepage = http://incrtcl.sourceforge.net/;
->      description = "Object Oriented Enhancements for Tcl/Tk";
-> -    platforms = stdenv.lib.platforms.unix;
-> +    platforms = platforms.unix;
-> +    license = licenses.bsd0;
+That's correct, we use psutil's functionality for it now.
 
-The wording in [license.terms](https://core.tcl.tk/itcl/artifact/4118a6307945b2f9) actually matches the [TCL/TK license](https://spdx.org/licenses/TCL.html) (which is BSD-style) and we have `licenses.tcltk`
+On Fri., 2 Nov. 2018, 08:09 Benjamin Saunders <notifications@github.com
+wrote:
+
+> Wasn't the affinity dependency removed entirely? IIRC word from @hawkowl
+> <https://github.com/hawkowl> was that its functionality was subsumed into
+> some othe rpackage, and it's long-unmaintained.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/49604#issuecomment-435188080>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/ADJ2XAFaxuHXH5651WbotP1nJNfD7-hHks5uq2L0gaJpZM4YHeQS>
+> .
+>
