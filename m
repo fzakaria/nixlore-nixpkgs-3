@@ -1,52 +1,36 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add vim plugin vim-scripts/autoload_cscope.vim
-Date: Thu, 01 Nov 2018 19:44:20 +0000
-Message-ID: <49612.patch.ad49300678c2@nixpkgs.nixlore.dev>
-In-Reply-To: <49612@nixpkgs.nixlore.dev>
-References: <49612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openshift: 3.10 -> 3.11
+Date: Thu, 01 Nov 2018 19:50:58 +0000
+Message-ID: <49613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49612/commits/ad49300678c27b077c7b9738a924b450cd81737c
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49613
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 10 ++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 11 insertions(+)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 4c6c577ce6d1..36a2bb925083 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -92,6 +92,16 @@
-     };
-   };
- 
-+  autoload_cscope-vim = buildVimPluginFrom2Nix {
-+    name = "autoload_cscope-vim-2011-01-28";
-+    src = fetchFromGitHub {
-+      owner = "vim-scripts";
-+      repo = "autoload_cscope.vim";
-+      rev = "26f428f400d96d25a9d633e6314f6e1760923db1";
-+      sha256 = "150h6k4nd1msa21c0zxl68nwwq3qdmqi0d8h4as98rrz0b0lghn7";
-+    };
-+  };
-+
-   awesome-vim-colorschemes = buildVimPluginFrom2Nix {
-     name = "awesome-vim-colorschemes-2018-01-20";
-     src = fetchFromGitHub {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index a503f0bedadc..1587f69b55e6 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -309,6 +309,7 @@ vim-pandoc/vim-pandoc-syntax
- vim-ruby/vim-ruby
- vim-scripts/align
- vim-scripts/argtextobj.vim
-+vim-scripts/autoload_cscope.vim
- vim-scripts/a.vim
- vim-scripts/bats.vim
- vim-scripts/changeColorScheme.vim
+###### Motivation for this change
+
+Bump to latest openshift version. Using go 1.10 instead of 1.9.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49613
+base-commit: 3ec657ab0c4bc271e685f9be025b2c17df83ba22
