@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
-Date: Thu, 01 Nov 2018 19:32:07 +0000
-Message-ID: <49595.c435158789@nixpkgs.nixlore.dev>
-In-Reply-To: <49595@nixpkgs.nixlore.dev>
-References: <49595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualgl: revert PR #49185
+Date: Thu, 01 Nov 2018 19:34:39 +0000
+Message-ID: <49611.c435159561@nixpkgs.nixlore.dev>
+In-Reply-To: <49611@nixpkgs.nixlore.dev>
+References: <49611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-435158789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49611#issuecomment-435159561
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49595&attempt_id=1f2a61ee-7616-4735-b167-cf63fcc478ee)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49611&attempt_id=0f398b35-25ff-4efc-897d-7f91ff7e4d95)
 
-Attempted: circleci-cli, gh-ost, saml2aws, wuzz
+The following builds were skipped because they don't evaluate on x86_64-darwin: virtualgl
 
 Partial log (click to expand)
 ```
-/nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin
-/nix/store/dmdwx6lnvb8v34xwfglg8az8ap53nn2n-gh-ost-1.0.36-bin
-/nix/store/slkjz35iia23ln5p9q3c806dwhbzn7m4-saml2aws-2.6.1-bin
-/nix/store/5lg3x2dwvli1x291gwzz137qjhpnpz0y-wuzz-0.2.0-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
