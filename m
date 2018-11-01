@@ -1,62 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slack-term: init at 0.4.1
-Date: Thu, 01 Nov 2018 16:17:47 +0000
-Message-ID: <49603.patch.81f39ee22f40@nixpkgs.nixlore.dev>
-In-Reply-To: <49603@nixpkgs.nixlore.dev>
-References: <49603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.3.0 -> 3.4.0
+Date: Thu, 01 Nov 2018 16:33:10 +0000
+Message-ID: <49598.c435100565@nixpkgs.nixlore.dev>
+In-Reply-To: <49598@nixpkgs.nixlore.dev>
+References: <49598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49603/commits/81f39ee22f40af86a3b8ec155be63f9b641769ab
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49598#issuecomment-435100565
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/slack-term/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/slack-term/default.nix
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49598&attempt_id=4be2d3ef-94b6-4b33-97a2-c45e7b5c2d2d)
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack-term/default.nix b/pkgs/applications/networking/instant-messengers/slack-term/default.nix
-new file mode 100644
-index 000000000000..79464f54232c
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/slack-term/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  # https://github.com/erroneousboat/slack-term
-+  name = "slack-term-${version}";
-+  version = "0.4.1";
-+
-+  goPackagePath = "github.com/erroneousboat/slack-term";
-+
-+  src = fetchFromGitHub {
-+    owner = "erroneousboat";
-+    repo = "slack-term";
-+    rev = "v${version}";
-+    sha256 = "1340bq7h31fxykxbxpn6hv7n2hmjf20f8vg5gan9pjf5jaa6kfza";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Slack client for your terminal";
-+    homepage = https://github.com/erroneousboat/slack-term;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dtzWill ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89b32ec3bfaf..531753c19b42 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17240,6 +17240,8 @@ with pkgs;
- 
-   slack-cli = callPackage ../tools/networking/slack-cli { };
- 
-+  slack-term = callPackage ../applications/networking/instant-messengers/slack-term { };
-+
-   singularity = callPackage ../applications/virtualization/singularity { };
- 
-   spectmorph = callPackage ../applications/audio/spectmorph { };
+Attempted: nlohmann_json
+
+Partial log (click to expand)
+```
+-- Up-to-date: /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/include/nlohmann
+-- Up-to-date: /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/include/nlohmann/json.hpp
+-- Installing: /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake
+-- Installing: /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/lib/cmake/nlohmann_json/nlohmann_jsonConfigVersion.cmake
+-- Installing: /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/lib/cmake/nlohmann_json/nlohmann_jsonTargets.cmake
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0/lib
+patching script interpreter paths in /nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0
+/nix/store/4r50bi52q99k65rp9nazr758hmkmbbl2-nlohmann_json-3.4.0
+```
