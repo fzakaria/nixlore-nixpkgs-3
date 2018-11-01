@@ -1,32 +1,25 @@
-From: "arromer" <arromer@users.noreply.github.com>
+From: "Andres Romero" <andres.r@canva.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages_8_x: add ttf2eot
-Date: Thu, 01 Nov 2018 03:13:38 +0000
-Message-ID: <49575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages_8_x: add ttf2eot
+Date: Thu, 01 Nov 2018 03:13:39 +0000
+Message-ID: <49575.patch.237c6627c335@nixpkgs.nixlore.dev>
+In-Reply-To: <49575@nixpkgs.nixlore.dev>
+References: <49575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49575/commits/237c6627c335baf43618bb01b9a3848cb283cd5c
 X-GitHub-Login: arromer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages-v8.json       |    1 +
+ .../node-packages/node-packages-v8.nix        | 3726 +++++++++--------
+ 2 files changed, 2006 insertions(+), 1721 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49575
-base-commit: 6753b2c6c1515411e3bf731b3c6a1413093a02e1
+[nixlore: this patch is 319467 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/237c6627c335baf43618bb01b9a3848cb283cd5c.patch
