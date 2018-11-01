@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-tree: 0.20.0 -> 0.21.0
-Date: Thu, 01 Nov 2018 08:18:08 +0000
-Message-ID: <49577.c434966988@nixpkgs.nixlore.dev>
-In-Reply-To: <49577@nixpkgs.nixlore.dev>
-References: <49577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
+Date: Thu, 01 Nov 2018 08:29:11 +0000
+Message-ID: <49557.rc229969411@nixpkgs.nixlore.dev>
+In-Reply-To: <49557.rc229913577@nixpkgs.nixlore.dev>
+References: <49557@nixpkgs.nixlore.dev> <49557.rc229913577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49577#issuecomment-434966988
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#discussion_r229969411
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49577&attempt_id=5e4cf100-62ed-49e3-99f8-c6da6590ab17)
+> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+> @@ -29,7 +29,7 @@ in rec {
+>        ./patches/disable-test-inherit-env.patch
+>      ];
+>  
+> -    forceBundledLLVM = true;
+> +    withBundledLLVM = false;
 
-Attempted: cargo-tree
+It broke the tests back then https://github.com/NixOS/nixpkgs/commit/7bd191df6a861e02d5bf2b36a03f6dc70e3e6bfd
+It could be still ok though:
 
-Partial log (click to expand)
-```
+- Archlinux does this as well: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/rust 
+- Ubuntu uses the bundled one: https://git.launchpad.net/ubuntu/+source/rustc/tree/debian/control?h=ubuntu/cosmic
+- Opensuse uses the system one: https://build.opensuse.org/package/view_file/devel:languages:rust/rust/rust.spec?expand=1
 
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0
-shrinking /nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0/bin/cargo-tree
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0/bin
-patching script interpreter paths in /nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0
-checking for references to /build in /nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0...
-/nix/store/xllr9rn2khn5wiczaimc9dfniswa1am6-cargo-tree-0.21.0
-```
+Since you deal with rust backports sometimes for firefox what would you prefer @andir ?
+I guess in the worst case it should be still possible to just re-enable the bundled version in backported version.
