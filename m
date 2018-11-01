@@ -1,37 +1,64 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix flightgear, simgear & speed_dreams
-Date: Thu, 01 Nov 2018 22:34:58 +0000
-Message-ID: <49617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openscenegraph: revive version 3.4.0
+Date: Thu, 01 Nov 2018 22:34:59 +0000
+Message-ID: <49617.patch.0cca209943e8@nixpkgs.nixlore.dev>
+In-Reply-To: <49617@nixpkgs.nixlore.dev>
+References: <49617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49617/commits/0cca209943e8dfb326ae0ca09a60a02e1028da20
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-All 3 of these packages are broken in 18.09 due to incompatibility with the version of openscenegraph in 18.09. The idea is to reintroduce the version of openscenegraph shipped with 18.03 so these applications can work again.
-
-###### Things done
-As well as adding a second version of openscenegraph I have version bumped both flightgear & simgear, and fixed a separate bug in speed_dreams.
-Since all of these packages are currently broken in 18.09 my intention is that these changes are backported to 18.09.
-
-Once again looking to @7c6f434c for some review and/or approval on this.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/openscenegraph/3.4.0.nix        | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/development/libraries/openscenegraph/3.4.0.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49617
-base-commit: 31e9f37539636d7ecc53d972b47e8b2f1f8509dd
+diff --git a/pkgs/development/libraries/openscenegraph/3.4.0.nix b/pkgs/development/libraries/openscenegraph/3.4.0.nix
+new file mode 100644
+index 000000000000..8d0839041890
+--- /dev/null
++++ b/pkgs/development/libraries/openscenegraph/3.4.0.nix
+@@ -0,0 +1,39 @@
++{ stdenv, lib, fetchurl, cmake, pkgconfig, doxygen, unzip
++, freetype, libjpeg, jasper, libxml2, zlib, gdal, curl, libX11
++, cairo, poppler, librsvg, libpng, libtiff, libXrandr
++, xineLib, boost
++, withApps ? false
++, withSDL ? false, SDL
++, withQt4 ? false, qt4
++}:
++
++stdenv.mkDerivation rec {
++  name = "openscenegraph-${version}";
++  version = "3.4.0";
++
++  src = fetchurl {
++    url = "http://trac.openscenegraph.org/downloads/developer_releases/OpenSceneGraph-${version}.zip";
++    sha256 = "03h4wfqqk7rf3mpz0sa99gy715cwpala7964z2npd8jxfn27swjw";
++  };
++
++  nativeBuildInputs = [ pkgconfig cmake doxygen unzip ];
++
++  buildInputs = [
++    freetype libjpeg jasper libxml2 zlib gdal curl libX11
++    cairo poppler librsvg libpng libtiff libXrandr boost
++    xineLib
++  ] ++ lib.optional withSDL SDL
++    ++ lib.optional withQt4 qt4;
++
++  enableParallelBuilding = true;
++
++  cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF";
++
++  meta = with stdenv.lib; {
++    description = "A 3D graphics toolkit";
++    homepage = http://www.openscenegraph.org/;
++    maintainers = [ maintainers.raskin ];
++    platforms = platforms.linux;
++    license = "OpenSceneGraph Public License - free LGPL-based license";
++  };
++}
