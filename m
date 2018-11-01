@@ -1,30 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Add licenses
-Date: Thu, 01 Nov 2018 22:39:45 +0000
-Message-ID: <49614.c435211060@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 22:40:31 +0000
+Message-ID: <49614.c435211233@nixpkgs.nixlore.dev>
 In-Reply-To: <49614@nixpkgs.nixlore.dev>
 References: <49614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#issuecomment-435211060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#issuecomment-435211233
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49614&attempt_id=70723324-2fc5-4f6c-b44a-763d484818f7)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49614&attempt_id=6be92a6a-4dd0-4dcf-afa9-fa65a0367e9f)
 
 Attempted: hsqldb, httpunit, imlib, incrtcl, jama, jasper, jdom, lucene, mockobjects
 
 Partial log (click to expand)
 ```
-/nix/store/aa5mn65cpcdgjgdkzv8wxwk4l2vy01ah-hsqldb-2.4.0
-/nix/store/p61axsbv7khf7j79fgamj9i9qq159awg-httpunit-1.7
-/nix/store/f7clappj7sxqn794csxay04wrzwywvsh-imlib-1.9.15
-/nix/store/38zgrwgh8kwyigakdcc7carbgmkzpcc3-incrtcl-4.0.4
-/nix/store/dk0wz51hjhw8af1jdp7qspqq7xdsjf49-jama-1.2.5
-/nix/store/0hnvy4gzcnlkgg41qbg1cicj93xs7lva-jasper-2.0.14-bin
-/nix/store/wmapw3dwmxmlrifclywpydj4wa9h7k3y-jdom-1.0
-/nix/store/m5gy905piw838nxsxszl25llsmqpp9pz-lucene-1.4.3
-/nix/store/fqsjhcwz1biqw3hhmg6kb8smzzfm2nl8-mockobjects-0.09
+copying path '/nix/store/qvc8yn9crq96hzwmlwvzmvrhafjw4i7d-mockobjects-0.09' from 'https://cache.nixos.org'...
+/nix/store/whrhbwhg8gp67dnwd2jas8ip1c5i3pv4-hsqldb-2.4.0
+/nix/store/2wvf9wfgw6iq40ys4l7222xly01rfa5k-httpunit-1.7
+/nix/store/gri6ddx2s4nk4ka4agz824i46fz4mf0q-imlib-1.9.15
+/nix/store/wb5pxz8km9xfw57n1yj246z11c2kq8hk-incrtcl-4.0.4
+/nix/store/nd5yiw1w9cvlw7g1h8h631c9g8kiz6bm-jama-1.2.5
+/nix/store/zips273qvavp7dbyqbjwg3l360xssdl5-jasper-2.0.14-bin
+/nix/store/2crda2jbck903xpmq6qkzdsi0j3nfl51-jdom-1.0
+/nix/store/6iwh01gd9znvm2v9fk7zhp45g814z92r-lucene-1.4.3
+/nix/store/qvc8yn9crq96hzwmlwvzmvrhafjw4i7d-mockobjects-0.09
 ```
