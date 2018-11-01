@@ -1,34 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webkitgtk: 2.22.2 -> 2.22.3
-Date: Thu, 01 Nov 2018 01:09:20 +0000
-Message-ID: <49570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webkitgtk: 2.22.2 -> 2.22.3
+Date: Thu, 01 Nov 2018 01:09:21 +0000
+Message-ID: <49570.patch.7b66d96910cc@nixpkgs.nixlore.dev>
+In-Reply-To: <49570@nixpkgs.nixlore.dev>
+References: <49570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49570/commits/7b66d96910cc19a78e642e592913fb8079186793
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://webkitgtk.org/2018/10/29/webkitgtk2.22.3-released.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/webkitgtk/2.22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49570
-base-commit: 48785268890dc5c4e2a6e6535b3309d898142f7e
+diff --git a/pkgs/development/libraries/webkitgtk/2.22.nix b/pkgs/development/libraries/webkitgtk/2.22.nix
+index 7eae5819daf1..71b3dc24fe21 100644
+--- a/pkgs/development/libraries/webkitgtk/2.22.nix
++++ b/pkgs/development/libraries/webkitgtk/2.22.nix
+@@ -15,7 +15,7 @@ assert stdenv.isDarwin -> !enableGtk2Plugins;
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "webkitgtk-${version}";
+-  version = "2.22.2";
++  version = "2.22.3";
+ 
+   meta = {
+     description = "Web content rendering engine, GTK+ port";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${name}.tar.xz";
+-    sha256 = "1flrbr8pzbrlwv09b4pmgh6vklw7jghd2lgrhcb72vl9s7a8fm1l";
++    sha256 = "0wnddhm2bihmmkmi919lyxskvjk2wrzx6azkiypyjfwm08lm9zcx";
+   };
+ 
+   patches = optionals stdenv.isDarwin [
