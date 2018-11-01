@@ -1,34 +1,44 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] imlib: add license + description
-Date: Thu, 01 Nov 2018 20:39:19 +0000
-Message-ID: <49614.patch.cc476f04b8e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] incrtcl: add license
+Date: Thu, 01 Nov 2018 20:39:20 +0000
+Message-ID: <49614.patch.ba9d6b673ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <49614@nixpkgs.nixlore.dev>
 References: <49614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614/commits/cc476f04b8e2f59f6beaeebd80942b587e83a5e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614/commits/ba9d6b673ab47913f592a60d20949e123830e991
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/imlib/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/incrtcl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/imlib/default.nix b/pkgs/development/libraries/imlib/default.nix
-index 2b95742c44c0..eec68015c25b 100644
---- a/pkgs/development/libraries/imlib/default.nix
-+++ b/pkgs/development/libraries/imlib/default.nix
-@@ -15,7 +15,9 @@ stdenv.mkDerivation {
- 
-   buildInputs = [libjpeg libXext libX11 xextproto libtiff libungif libpng];
+diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
+index b9781ba9aa08..a4a009c66580 100644
+--- a/pkgs/development/libraries/incrtcl/default.nix
++++ b/pkgs/development/libraries/incrtcl/default.nix
+@@ -3,7 +3,7 @@
+ stdenv.mkDerivation rec {
+   name = "incrtcl-${version}";
+   version = "4.0.4";
+-  
++
+   src = fetchurl {
+     url = mirror://sourceforge/incrtcl/%5BIncr%20Tcl_Tk%5D-source/3.4/itcl4.0.4.tar.gz;
+     sha256 = "1ppc9b13cvmc6rp77k7dl2zb26xk0z30vxygmr4h1xr2r8w091k3";
+@@ -22,9 +22,10 @@ stdenv.mkDerivation rec {
+     libPrefix = "itcl3.4";
+   };
  
 -  meta = {
--    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
-+    description = "An image loading and rendering library for X11";
+     homepage = http://incrtcl.sourceforge.net/;
+     description = "Object Oriented Enhancements for Tcl/Tk";
+-    platforms = stdenv.lib.platforms.unix;
 +    platforms = platforms.unix;
-+    license = with licenses; [ gpl2 lgpl2 ];
++    license = licenses.tcltk;
    };
  }
