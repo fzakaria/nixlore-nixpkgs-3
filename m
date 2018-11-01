@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Thu, 01 Nov 2018 20:32:31 +0000
-Message-ID: <48814.c435177082@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-tools: 1.1.82.0 -> 1.1.85
+Date: Thu, 01 Nov 2018 20:42:36 +0000
+Message-ID: <48861.c435180162@nixpkgs.nixlore.dev>
+In-Reply-To: <48861@nixpkgs.nixlore.dev>
+References: <48861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-435177082
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48861#issuecomment-435180162
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iimog yeah, I thought which packages to add, but I'm not entirely sure how to proceed here.
+I don't understand how this can build successfully given that the tag on upstream GH repo actually is `sdk-1.1.85.0` (with dot zero at the end) and this is fetching `sdk-1.1.85` ...
 
-@teto I had a look into the history of the derivation and it seems as this decision was taken intentionally to work around the excessive `/usr/bin` usage. There are several examples of package types (such as `electron` applications) that are fairly hard to build from source, maybe `zotero` is a similar case. In the long term I guess that this is the best solution (and also avoids FHS hackery), but I'm not sure when I have sufficient time to look into the source and package build (given that it seems to be quite an effort). If you want to do this, feel free, otherwise I'd try to reserve some time to give it a try :)
+fetchgit fetches the first tag that matches the given rev or something? That would be wrong and dangerous.
