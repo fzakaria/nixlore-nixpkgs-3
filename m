@@ -1,23 +1,36 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/system: More Types of CPUs Added
-Date: Thu, 01 Nov 2018 19:13:07 +0000
-Message-ID: <49588.rc230163378@nixpkgs.nixlore.dev>
-In-Reply-To: <49588.patch.0607adde1a5d@nixpkgs.nixlore.dev>
-References: <49588@nixpkgs.nixlore.dev> <49588.patch.0607adde1a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minishift: 1.25.0 -> 1.26.1
+Date: Thu, 01 Nov 2018 19:16:41 +0000
+Message-ID: <49610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49588#discussion_r230163378
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49610
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
-> @@ -101,6 +103,8 @@ rec {
->  
->      wasm32   = { bits = 32; significantByte = littleEndian; family = "wasm"; };
->      wasm64   = { bits = 64; significantByte = littleEndian; family = "wasm"; };
-> +    
-> +    alpha    = { bits = 64; significantBye = littleEndian; family = "alpha"; };
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-typo: `significantByte` to fix eval
+###### Motivation for this change
+
+Bump minishift to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49610
+base-commit: cc41aefe4485dea399930b8d173c26e438cb5e22
