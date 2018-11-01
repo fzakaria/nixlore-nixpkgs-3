@@ -1,27 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add licenses
-Date: Thu, 01 Nov 2018 23:01:54 +0000
-Message-ID: <49614.rc230227418@nixpkgs.nixlore.dev>
-In-Reply-To: <49614.rc230200318@nixpkgs.nixlore.dev>
-References: <49614@nixpkgs.nixlore.dev> <49614.rc230200318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leveldb: 1.18 -> 1.20
+Date: Thu, 01 Nov 2018 23:03:49 +0000
+Message-ID: <49587.c435215919@nixpkgs.nixlore.dev>
+In-Reply-To: <49587@nixpkgs.nixlore.dev>
+References: <49587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#discussion_r230227418
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49587#issuecomment-435215919
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
-> @@ -22,9 +22,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      homepage = http://incrtcl.sourceforge.net/;
->      description = "Object Oriented Enhancements for Tcl/Tk";
-> -    platforms = stdenv.lib.platforms.unix;
-> +    platforms = platforms.unix;
-> +    license = licenses.bsd0;
-
-Indeed! [All BSD variants](https://enterprise.dejacode.com/licenses/?q=BSD) !! >;<
+let's check darwin
+@GrahamcOfBorg build leveldb
