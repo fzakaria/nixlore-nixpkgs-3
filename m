@@ -1,15 +1,31 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] HybridReverb2: init at 2.1.1
-Date: Thu, 01 Nov 2018 18:43:06 +0000
-Message-ID: <49080.c435143977@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 18:43:25 +0000
+Message-ID: <49080.c435144064@nixpkgs.nixlore.dev>
 In-Reply-To: <49080@nixpkgs.nixlore.dev>
 References: <49080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49080#issuecomment-435143977
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49080#issuecomment-435144064
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hybridreverb2
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49080&attempt_id=6031e31e-10fe-4bdf-9426-769fa9995942)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hybridreverb2
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
