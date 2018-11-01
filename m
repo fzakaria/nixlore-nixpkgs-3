@@ -1,35 +1,30 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] speed_dreams: fix compilation issues
-Date: Thu, 01 Nov 2018 22:35:02 +0000
-Message-ID: <49617.patch.51b661be2c84@nixpkgs.nixlore.dev>
-In-Reply-To: <49617@nixpkgs.nixlore.dev>
-References: <49617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add licenses
+Date: Thu, 01 Nov 2018 22:39:42 +0000
+Message-ID: <49614.c435211054@nixpkgs.nixlore.dev>
+In-Reply-To: <49614@nixpkgs.nixlore.dev>
+References: <49614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49617/commits/51b661be2c84bb3a3cd0f44d211449006a047218
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#issuecomment-435211054
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/speed-dreams/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49614&attempt_id=00aed555-fc6e-46e5-a555-4d544eb10d50)
 
-diff --git a/pkgs/games/speed-dreams/default.nix b/pkgs/games/speed-dreams/default.nix
-index 4bf03fec9de9..5f6e20c39b6b 100644
---- a/pkgs/games/speed-dreams/default.nix
-+++ b/pkgs/games/speed-dreams/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     tar -xf ${wip-cars-and-tracks}
-   '';
- 
-+  prePatch = ''
-+    # https://sourceforge.net/p/speed-dreams/mailman/message/35665539/
-+    sed -i "s|lastSlash = '\\\0'|lastSlash = NULL|" src/libs/tgf/params.cpp
-+    sed -i "s|const char\* error = '\\\0'|const char\* error = NULL|" src/libs/tgfclient/openalmusicplayer.cpp
-+  '';
-+
-   preBuild = ''
-     make -C src/libs/portability
-     make -C src/libs/portability portability.o
+Attempted: hsqldb, httpunit, imlib, incrtcl, jama, jasper, jdom, lucene, mockobjects
+
+Partial log (click to expand)
+```
+/nix/store/ww5lwnlhn6vsjfr2y695djipix9l3sqw-hsqldb-2.4.0
+/nix/store/rqxazimvxi2c4c1rlmid4kpk34s8j1dq-httpunit-1.7
+/nix/store/2ny30m76j5fq2znsp8baxk61dxh8j7nr-imlib-1.9.15
+/nix/store/a2n2xnvb2grq66xsivqgz56ck7kjp9kd-incrtcl-4.0.4
+/nix/store/sagyyfing2bwkgx615bzlb7alqi8zxdx-jama-1.2.5
+/nix/store/5i50f6s0msanbb39zvrqwwmdx75axrmn-jasper-2.0.14-bin
+/nix/store/f5ycrawds1899mr7rfvcgg2pybd7aslq-jdom-1.0
+/nix/store/3x71znc0r2skjgaqf7kvp676yif1mran-lucene-1.4.3
+/nix/store/rhx4549hv0ylh6cjflr48wahfxn49xfk-mockobjects-0.09
+```
