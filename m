@@ -1,15 +1,35 @@
 From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libid3tag: patch CVE-2017-11550 and CVE-2017-11551
-Date: Thu, 01 Nov 2018 12:18:49 +0000
-Message-ID: <49585.c435023446@nixpkgs.nixlore.dev>
-In-Reply-To: <49585@nixpkgs.nixlore.dev>
-References: <49585@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
+Date: Thu, 01 Nov 2018 12:34:56 +0000
+Message-ID: <49586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49585#issuecomment-435023446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ckauhaus
+###### Motivation for this change
+Backport request for #49274
+
+cc @jtojnar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49586
+base-commit: f71cc5f744d3fb4a08ce622a803b045e6ba4f013
