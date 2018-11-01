@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidenv.androidsdk: patch x64 interpreter path of emulator{,-check}
-Date: Wed, 31 Oct 2018 23:45:50 +0000
-Message-ID: <49564.rc229903327@nixpkgs.nixlore.dev>
-In-Reply-To: <49564.patch.e671e03c7e26@nixpkgs.nixlore.dev>
-References: <49564@nixpkgs.nixlore.dev> <49564.patch.e671e03c7e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] release-lib: Cache cross nixpkgs evals too, and other fixes
+Date: Thu, 01 Nov 2018 00:11:38 +0000
+Message-ID: <49565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49564#discussion_r229903327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49565
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/mobile/androidenv/androidsdk.nix b/pkgs/development/mobile/androidenv/androidsdk.nix
-> @@ -73,11 +73,12 @@ stdenv.mkDerivation rec {
-> [...]
->          --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ glib gtk2 libXtst ]}
->  
-> -      # The emulators need additional libraries, which are dynamically loaded => let's wrap them
->  
->        ${stdenv.lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
->          for i in emulator emulator-check
->          do
-> +            patchelf --set-interpreter ${stdenv.cc.libc.out}/lib/ld-linux-x86-64.so.2 $i
+###### Motivation for this change
 
-There is this pull request that also extends the rpath: https://github.com/NixOS/nixpkgs/pull/49515/files
+This will help with release-cross.nix eval time. It also allowed me to
+share code between the cross and native helpers.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49565
+base-commit: 32382d2cc969cdb43c3be76ef86914ee7937aaa3
