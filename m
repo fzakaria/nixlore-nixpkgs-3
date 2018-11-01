@@ -1,38 +1,46 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.simanneal: 0.4.1 -> 0.4.1
-Date: Thu, 01 Nov 2018 02:15:42 +0000
-Message-ID: <49573.patch.fb19fb6b704a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fastjet: 3.3.1 -> 3.3.2
+Date: Thu, 01 Nov 2018 02:15:43 +0000
+Message-ID: <49573.patch.b903be77c032@nixpkgs.nixlore.dev>
 In-Reply-To: <49573@nixpkgs.nixlore.dev>
 References: <49573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573/commits/fb19fb6b704ae5c3a5300d3e6443b92075855132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573/commits/b903be77c032e2f22868c84fc7eee89da8370aa7
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simanneal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/physics/fastjet/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simanneal/default.nix b/pkgs/development/python-modules/simanneal/default.nix
-index d059d720f8bd..ad1f2643e5f0 100644
---- a/pkgs/development/python-modules/simanneal/default.nix
-+++ b/pkgs/development/python-modules/simanneal/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/libraries/physics/fastjet/default.nix b/pkgs/development/libraries/physics/fastjet/default.nix
+index 7a65da25890f..3828cfda2aff 100644
+--- a/pkgs/development/libraries/physics/fastjet/default.nix
++++ b/pkgs/development/libraries/physics/fastjet/default.nix
+@@ -2,21 +2,15 @@
  
- buildPythonPackage rec {
-   pname = "simanneal";
--  version = "0.4.1";
-+  version = "0.4.2";
+ stdenv.mkDerivation rec {
+   name = "fastjet-${version}";
+-  version = "3.3.1";
++  version = "3.3.2";
  
-   src = fetchFromGitHub {
-     owner = "perrygeo";
-     repo = "simanneal";
-     rev = version;
--    sha256 = "12499wvf7ii7cy8z2f1d472p7q9napg1lj0h9xx8l1mbr1hjlp3q";
-+    sha256 = "0p75da4nbk6iy16aahl0ilqg605jrr6aa1pzfyd9hc7ak2vs6840";
+   src = fetchurl {
+     url = "http://fastjet.fr/repo/fastjet-${version}.tar.gz";
+-    sha256 = "0lvchyh9q2p8lb10isazw0wbwzs24yg7gxyhpj9xpvz5hydyvgvn";
++    sha256 = "1hk3k7dyik640dzg21filpywc2dl862nl2hbpg384hf5pw9syn9z";
    };
  
-   checkInputs = [ pytest ];
+   buildInputs = [ python2 ];
+ 
+-  postPatch = ''
+-    substituteInPlace plugins/SISCone/SISConeBasePlugin.cc \
+-      --replace 'structure_of<UserScaleBase::StructureType>()' \
+-                'structure_of<UserScaleBase>()'
+-  '';
+-
+   configureFlags = [
+     "--enable-allcxxplugins"
+     "--enable-pyext"
