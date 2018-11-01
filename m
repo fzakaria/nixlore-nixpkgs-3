@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override the default compiler
-Date: Wed, 31 Oct 2018 20:23:03 +0000
-Message-ID: <38552.c434834446@nixpkgs.nixlore.dev>
-In-Reply-To: <38552@nixpkgs.nixlore.dev>
-References: <38552@nixpkgs.nixlore.dev>
+Subject: Re: Package request: dropwatch
+Date: Thu, 01 Nov 2018 23:11:07 +0000
+Message-ID: <38135.closed.1541113867@nixpkgs.nixlore.dev>
+In-Reply-To: <38135@nixpkgs.nixlore.dev>
+References: <38135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38552#issuecomment-434834446
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38135
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer if we could nuke references in a `preCheck` hook, that would also be interesting.
+Closed.
