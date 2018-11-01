@@ -1,33 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
-Date: Thu, 01 Nov 2018 15:42:00 +0000
-Message-ID: <49591.rc230088908@nixpkgs.nixlore.dev>
-In-Reply-To: <49591.patch.dfbf6213b4d0@nixpkgs.nixlore.dev>
-References: <49591@nixpkgs.nixlore.dev> <49591.patch.dfbf6213b4d0@nixpkgs.nixlore.dev>
+Subject: atlas fails to build
+Date: Thu, 01 Nov 2018 15:42:51 +0000
+Message-ID: <49594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#discussion_r230088908
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49594
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snapcast/default.nix b/pkgs/development/python-modules/snapcast/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "0hlfcg0qdfavjzhxz4v2spjkj6440a1254wrncfkfkyff6rv9x3s";
-> +  };
-> +
-> +  propagatedBuildInputs = [ construct ];
-> +
-> +  # I need to see why the tests are not running
-> +  doCheck = false;
+`atlas` has been broken in master since 2018-10-18:
 
-Did you try
-```
-checkPhase = ''
-  py.test
-'';
-```
-?
+https://hydra.nixos.org/build/82965121
+
+The last successful build was 2018-10-13:
+
+https://hydra.nixos.org/build/82713877
+
+Here's the log tail of the failed build:
+
+https://hydra.nixos.org/build/82965121/nixlog/1/tail
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49594
