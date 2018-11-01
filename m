@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leveldb: 1.18 -> 1.20
-Date: Thu, 01 Nov 2018 23:13:44 +0000
-Message-ID: <49587.merged.1541114024@nixpkgs.nixlore.dev>
-In-Reply-To: <49587@nixpkgs.nixlore.dev>
-References: <49587@nixpkgs.nixlore.dev>
+Subject: Re: boot/initrd regression in remote (ssh) cryptsetup of root partition in 18.09 vs 18.03
+Date: Thu, 01 Nov 2018 23:18:04 +0000
+Message-ID: <49578.c435218688@nixpkgs.nixlore.dev>
+In-Reply-To: <49578@nixpkgs.nixlore.dev>
+References: <49578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49587
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49578#issuecomment-435218688
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0fa6296a52d5513f86659f4b7d1813a0e59fee.
+No specific advice here, but I think the only way to have such non-standard setups work across releases is to add a machine test. I would like to use such a setup too, but I do not have the confidence that anything complicated will continue to work across releases in NixOS (or any other distribution for that matter).
+
+While fixing this bug might solve the immediate problem, it won't solve the same issue happening again in NixOS-20.09.
