@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] konqueror: init at 18.08
-Date: Thu, 01 Nov 2018 05:05:32 +0000
-Message-ID: <48033.merged.1541048732@nixpkgs.nixlore.dev>
-In-Reply-To: <48033@nixpkgs.nixlore.dev>
-References: <48033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] percona-toolkit: 3.0.11 -> 3.0.12
+Date: Thu, 01 Nov 2018 17:19:00 +0000
+Message-ID: <47963.c435115815@nixpkgs.nixlore.dev>
+In-Reply-To: <47963@nixpkgs.nixlore.dev>
+References: <47963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48033
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47963#issuecomment-435115815
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 650fd5bd5911357b724bce5f0cff38ae9ce74de7.
+@GrahamcOfBorg build perlPackages.PerconaToolkit
