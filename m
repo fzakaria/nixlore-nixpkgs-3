@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
-Date: Thu, 01 Nov 2018 11:35:18 +0000
-Message-ID: <49557.rc230014027@nixpkgs.nixlore.dev>
-In-Reply-To: <49557.rc229913577@nixpkgs.nixlore.dev>
-References: <49557@nixpkgs.nixlore.dev> <49557.rc229913577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brightnessctl: fix udev and clean unnecessary make flags
+Date: Thu, 01 Nov 2018 11:47:16 +0000
+Message-ID: <49579.c435016448@nixpkgs.nixlore.dev>
+In-Reply-To: <49579@nixpkgs.nixlore.dev>
+References: <49579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#discussion_r230014027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49579#issuecomment-435016448
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-> @@ -29,7 +29,7 @@ in rec {
->        ./patches/disable-test-inherit-env.patch
->      ];
->  
-> -    forceBundledLLVM = true;
-> +    withBundledLLVM = false;
-
-At the moment we do not run tests anyway.
+cc @dje4321
