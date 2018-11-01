@@ -1,21 +1,17 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Thu, 01 Nov 2018 22:19:27 +0000
-Message-ID: <48378.c435206432@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 22:51:09 +0000
+Message-ID: <48378.c435213505@nixpkgs.nixlore.dev>
 In-Reply-To: <48378@nixpkgs.nixlore.dev>
 References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-435206432
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-435213505
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra,j while I'm not attached to Python in particular, I really don't see the sense in using Perl over Python. If anything it seems to me that the residual Perl should be moved to Python, not the other way around. My reasons are three-fold:
+@andrew-d No, the main concern is not doing gratuitous rewrites. The motivation (cross-compilation) is a weak one because NixOS does not support cross-compilation.
 
- * Python has a sensible static analysis/typechecking story, which Perl (AFAIK) does lacks. I have been pretty impressed by how much `mypy` can catch.
- * Perl is, frankly, hell to cross-compile and very little can be done to fix this. The language and its ecosystem were simply developed with very little consideration for cross-compilation.
- * In 2018 it is much easier to find people to work in Python than Perl
-
-A compiled language (Rust or C++) also would be fine here. Really, just anything but Perl.
+Also, I find Python a horrible language to maintain (worse than Perl, even). Rewriting NixOps in Python was the worst decision I ever made. Never again.
