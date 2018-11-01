@@ -1,30 +1,22 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.systems.platforms: Add more ARM autodetection
-Date: Thu, 01 Nov 2018 00:22:34 +0000
-Message-ID: <49568.patch.aa964c82d330@nixpkgs.nixlore.dev>
-In-Reply-To: <49568@nixpkgs.nixlore.dev>
-References: <49568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.systems.platforms: Add more ARM autodetection
+Date: Thu, 01 Nov 2018 01:00:36 +0000
+Message-ID: <49567.rc229913172@nixpkgs.nixlore.dev>
+In-Reply-To: <49567.patch.aa964c82d330@nixpkgs.nixlore.dev>
+References: <49567@nixpkgs.nixlore.dev> <49567.patch.aa964c82d330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49568/commits/aa964c82d330abd8dd19804307793eee2e91eb47
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49567#discussion_r229913172
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/platforms.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -471,6 +471,7 @@ rec {
+>        "x86_64-linux" = pc64;
+>        "armv5tel-linux" = sheevaplug;
+>        "armv6l-linux" = raspberrypi;
+> +      "armv7a-linux" = armv7l-hf-multiplatform;
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 56783d99e3d4..1ed072e94645 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -471,6 +471,7 @@ rec {
-       "x86_64-linux" = pc64;
-       "armv5tel-linux" = sheevaplug;
-       "armv6l-linux" = raspberrypi;
-+      "armv7a-linux" = armv7l-hf-multiplatform;
-       "armv7l-linux" = armv7l-hf-multiplatform;
-       "aarch64-linux" = aarch64-multiplatform;
-       "mipsel-linux" = fuloong2f_n32;
+I just learned that the `a` stands for application: http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.faqs/ka16827.html and `l` means little endian
