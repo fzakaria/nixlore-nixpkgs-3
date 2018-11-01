@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] platformio: 3.5.3 -> 3.6.1
-Date: Thu, 01 Nov 2018 06:29:18 +0000
-Message-ID: <49460.c434944796@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 06:30:39 +0000
+Message-ID: <49460.c434945044@nixpkgs.nixlore.dev>
 In-Reply-To: <49460@nixpkgs.nixlore.dev>
 References: <49460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49460#issuecomment-434944796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49460#issuecomment-434945044
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49460&attempt_id=b2ad3ec8-e367-44cb-a555-9bbad95d09f3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49460&attempt_id=f235dcc8-6356-4d2c-b4ae-3febb47a95ec)
 
 Attempted: platformio
 
 Partial log (click to expand)
 ```
-applying patch /nix/store/s8vy0rphkkg0qxrhh02las9w60s6fg6l-fix-searchpath.patch
-patching file platformio/util.py
-Hunk #1 succeeded at 431 with fuzz 1 (offset 36 lines).
-updateAutotoolsGnuConfigScriptsPhase
-configuring
-building
-copying path '/nix/store/am52jmd5gpnc0ykn7q1ywwrrpcwhi1v6-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/3f7g71flhmd0jlqbcjjmbn5nlp98v65w-gcc-wrapper-7.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/dlx700d5hssg7x1a1zjhisr92km7pq1r-stdenv-linux' from 'https://cache.nixos.org'...
-error: a 'i686-linux' is required to build '/nix/store/mwcajwiw41hh2d7sbrs232zcmna4is4w-python2.7-tox-3.2.1.drv', but I am a 'aarch64-linux'
+tests/commands/test_settings.py::test_settings_check PASSED              [100%]
+
+============= 10 passed, 1 skipped, 27 deselected in 0.87 seconds ==============
+pytestcachePhase
+building '/nix/store/m1ppcrcm7iciih03ar8ymha36xqjrzqw-platformio-usr-multi.drv'...
+created 936 symlinks in user environment
+building '/nix/store/rd9yx6g26qyzp6b6m8h9cizs8fzdmgss-platformio-fhs.drv'...
+building '/nix/store/pbq1rxns6jmjsm14f8kjx1j5mvybf3z6-platformio-init.drv'...
+building '/nix/store/m90y2z0861rr6i9h0sngn1fdbxi61hjj-platformio.drv'...
+/nix/store/9npan03nlab77nvbxjrr2qk2nmrxp0vc-platformio
 ```
