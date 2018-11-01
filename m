@@ -1,15 +1,15 @@
 From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minishift: 1.25.0 -> 1.26.1
-Date: Thu, 01 Nov 2018 23:32:35 +0000
-Message-ID: <49610.c435221541@nixpkgs.nixlore.dev>
-In-Reply-To: <49610@nixpkgs.nixlore.dev>
-References: <49610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade kicad 5.0.0 -> 5.0.1
+Date: Thu, 01 Nov 2018 23:35:19 +0000
+Message-ID: <49561.c435222053@nixpkgs.nixlore.dev>
+In-Reply-To: <49561@nixpkgs.nixlore.dev>
+References: <49561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49610#issuecomment-435221541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49561#issuecomment-435222053
 X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @fpletz
+@GrahamcOfBorg build kicad
