@@ -1,32 +1,37 @@
-From: "katyucha" <katyucha@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam : can't download dependancies
-Date: Thu, 01 Nov 2018 12:16:06 +0000
-Message-ID: <49584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libid3tag: patch CVE-2017-11550 and CVE-2017-11551
+Date: Thu, 01 Nov 2018 12:18:42 +0000
+Message-ID: <49585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49584
-X-GitHub-Login: katyucha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49585
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Can't install steam anymore
+###### Motivation for this change
+cc #47122
 
-Here the pastebin : https://paste.katyucha.ovh/?f2003835a45b73bc#ar0bphpmuokcp0mRcQ0CQtGasUNNBlEPXWRZcoX8XWw=
+Fixes:
+- CVE-2017-11550
+- CVE-2017-11551
 
-### Steps to reproduce
-nix-env -iA nixos.steam
+###### Things done
 
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.1023.06fb0253afa (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.1023.06fb0253afa"`
- - channels(katyucha): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49584
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49585
+base-commit: 38db6fdfb9672a0206a2042447132094bc05a5ea
