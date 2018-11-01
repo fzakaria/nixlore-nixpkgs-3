@@ -1,23 +1,24 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ansible: Update to latest supported releases
-Date: Thu, 01 Nov 2018 21:49:31 +0000
-Message-ID: <48082.rc230211334@nixpkgs.nixlore.dev>
-In-Reply-To: <48082.patch.a3739a908ce4@nixpkgs.nixlore.dev>
-References: <48082@nixpkgs.nixlore.dev> <48082.patch.a3739a908ce4@nixpkgs.nixlore.dev>
+Date: Thu, 01 Nov 2018 21:55:02 +0000
+Message-ID: <48082.c435200504@nixpkgs.nixlore.dev>
+In-Reply-To: <48082@nixpkgs.nixlore.dev>
+References: <48082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48082#discussion_r230211334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48082#issuecomment-435200504
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ansible-lint/default.nix b/pkgs/development/tools/ansible-lint/default.nix
-> @@ -19,6 +19,10 @@ pythonPackages.buildPythonPackage rec {
->      patchShebangs bin/ansible-lint
->    '';
->  
-> +   preBuild = ''
-> +     export HOME="$TMP"
+(only known users can invoke the bot)
 
-Why is this needed?
+Could you please split each updates in its own commit?
+`ansible_2_5: 2.5.2 -> 2.5.11`
+`ansible_2_6: 2.6.2 -> 2.6.7`
+`ansible_2_7: init at 2.7.1` in which you also do `ansible2 = ansible_2_7`
+`ansible_2_4: remove`
+
+Also for the removal of v2.4 : it needs to be documented in the release notes for 19.03
+If you want the updates to be merged faster then maybe take v2.4 removal to a separate PR entirely
