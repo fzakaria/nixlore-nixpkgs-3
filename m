@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SBCL Does not include Info manual
-Date: Thu, 01 Nov 2018 11:06:43 +0000
-Message-ID: <49539.closed.1541070403@nixpkgs.nixlore.dev>
-In-Reply-To: <49539@nixpkgs.nixlore.dev>
-References: <49539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjpeg: adding patch for CVE-2018-7648
+Date: Thu, 01 Nov 2018 11:20:21 +0000
+Message-ID: <49542.merged.1541071221@nixpkgs.nixlore.dev>
+In-Reply-To: <49542@nixpkgs.nixlore.dev>
+References: <49542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49539
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49542
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 9fb6569cb859d35fb0816d5fdee718811928e4c2.
