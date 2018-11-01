@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Thu, 01 Nov 2018 10:50:27 +0000
-Message-ID: <48378.c435003957@nixpkgs.nixlore.dev>
-In-Reply-To: <48378@nixpkgs.nixlore.dev>
-References: <48378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk: 10.0.2 -> 11.0.1
+Date: Thu, 01 Nov 2018 11:34:04 +0000
+Message-ID: <48326.r170648240@nixpkgs.nixlore.dev>
+In-Reply-To: <48326@nixpkgs.nixlore.dev>
+References: <48326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-435003957
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48326#pullrequestreview-170648240
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, see #48611 regarding `nfs-utils`.
+Approved.
+
+LGTM
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
