@@ -1,34 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gn: 20180830 -> 20181031
-Date: Thu, 01 Nov 2018 16:14:10 +0000
-Message-ID: <49601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gn: 20180830 -> 20181031
+Date: Thu, 01 Nov 2018 16:14:11 +0000
+Message-ID: <49601.patch.7e470fdac75e@nixpkgs.nixlore.dev>
+In-Reply-To: <49601@nixpkgs.nixlore.dev>
+References: <49601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49601/commits/7e470fdac75e0670871135f37c47b8527fd934a5
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Honestly, no particular reason.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/gn/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49601
-base-commit: db1a40a882987f94f8580b2b219a5857a3789a77
+diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
+index a273afd71580..d5559768d6fc 100644
+--- a/pkgs/development/tools/build-managers/gn/default.nix
++++ b/pkgs/development/tools/build-managers/gn/default.nix
+@@ -2,8 +2,8 @@
+ , git, ninja, python }:
+ 
+ let
+-  rev = "106b823805adcc043b2bfe5bc21d58f160a28a7b";
+-  sha256 = "1a5s6i07s8l4f1bakh3fyaym00xz7zgd49sp6awm10xb7yjh95ba";
++  rev = "96ff462cddf35f98e25fd5d098fc27bc81eab94a";
++  sha256 = "1ny23sprl7ygb2lpdnqxv60m8kaf4h2dmpqjp61l5vc2s7f32g97";
+ 
+   shortRev = builtins.substring 0 7 rev;
+   lastCommitPosition = writeText "last_commit_position.h" ''
+@@ -18,7 +18,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "gn-${version}";
+-  version = "20180830";
++  version = "20181031";
+ 
+   src = fetchgit {
+     url = "https://gn.googlesource.com/gn";
