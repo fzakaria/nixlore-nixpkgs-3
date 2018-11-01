@@ -1,39 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nlohmann_json: 3.3.0 -> 3.4.0
-Date: Thu, 01 Nov 2018 16:08:27 +0000
-Message-ID: <49598.patch.a06fde5e24bf@nixpkgs.nixlore.dev>
-In-Reply-To: <49598@nixpkgs.nixlore.dev>
-References: <49598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harfbuzz: 2.0.0 -> 2.1.0
+Date: Thu, 01 Nov 2018 16:10:39 +0000
+Message-ID: <49599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49598/commits/a06fde5e24bf7ee3d1e9eb0b5916de36c69037e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49599
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nlohmann/json/releases/tag/v3.4.0
----
- pkgs/development/libraries/nlohmann_json/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/harfbuzz/harfbuzz/releases/tag/2.1.0
 
-diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
-index 25d4386cec2c..d57461853d33 100644
---- a/pkgs/development/libraries/nlohmann_json/default.nix
-+++ b/pkgs/development/libraries/nlohmann_json/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "nlohmann_json-${version}";
--  version = "3.3.0";
-+  version = "3.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "nlohmann";
-     repo = "json";
-     rev = "v${version}";
--    sha256 = "1plg9l1avnjsg6khrd88yj9cbzbbkwzpc5synmicqndb35wndn5h";
-+    sha256 = "1140gz5za7yvfcphdgxaq1dm4b1vxy1m8d1w0s0smv4vvdvl26ym";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49599
+base-commit: 9fb6569cb859d35fb0816d5fdee718811928e4c2
