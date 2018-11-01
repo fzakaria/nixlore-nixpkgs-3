@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atom, atom-beta: 1.32.0 -> 1.32.1, 1.33.0-beta0 -> 1.33.0-beta1
-Date: Thu, 01 Nov 2018 14:48:15 +0000
-Message-ID: <49590.c435064028@nixpkgs.nixlore.dev>
-In-Reply-To: <49590@nixpkgs.nixlore.dev>
-References: <49590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
+Date: Thu, 01 Nov 2018 14:59:28 +0000
+Message-ID: <49591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49590#issuecomment-435064028
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49590&attempt_id=c7274b37-3bbb-4940-821d-48e7ca434884)
+###### Motivation for this change
 
-Attempted: atom, atom-beta
+HA supports snapcast!
 
-Partial log (click to expand)
-```
-/nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1/share/atom/resources/app.asar.unpacked/node_modules/github/bin/git-askpass-atom.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1/bin/.atom-wrapped: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1...
-file /nix/store/aqafqrbyfzsx1jia63lhxrb4r3hnl0z4-atom-beta-1.33.0-beta1/share/atom-beta/atom had a PT_GNU_STACK program header, converted
-file /nix/store/aqafqrbyfzsx1jia63lhxrb4r3hnl0z4-atom-beta-1.33.0-beta1/share/atom-beta/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-cannot find section .dynamic
-file /nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1/share/atom/atom had a PT_GNU_STACK program header, converted
-file /nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1/share/atom/resources/app/apm/bin/node had a PT_GNU_STACK program header, converted
-/nix/store/3l8ch06lz4znqgpqbifd3crmjb9a5bi6-atom-1.32.1
-/nix/store/aqafqrbyfzsx1jia63lhxrb4r3hnl0z4-atom-beta-1.33.0-beta1
-```
+Cc @dotlambda
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49591
+base-commit: 4745250bd35b2cbdee248abc0aa60876c8f71ae5
