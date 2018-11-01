@@ -1,28 +1,32 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "screendriver" <screendriver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add licenses
-Date: Thu, 01 Nov 2018 22:28:23 +0000
-Message-ID: <49614.rc230220446@nixpkgs.nixlore.dev>
-In-Reply-To: <49614.rc230200318@nixpkgs.nixlore.dev>
-References: <49614@nixpkgs.nixlore.dev> <49614.rc230200318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 1.10.1 -> 1.12.1
+Date: Thu, 01 Nov 2018 22:30:45 +0000
+Message-ID: <49616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#discussion_r230220446
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49616
+X-GitHub-Login: screendriver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
-> @@ -22,9 +22,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      homepage = http://incrtcl.sourceforge.net/;
->      description = "Object Oriented Enhancements for Tcl/Tk";
-> -    platforms = stdenv.lib.platforms.unix;
-> +    platforms = platforms.unix;
-> +    license = licenses.bsd0;
+###### Motivation for this change
 
-The take away for today: (1) developers are not always precise with their license (they say BSD license in the header). (2) There's a large amount of BSD license variants out there :)
-Thanks for spotting it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49616
+base-commit: 31e9f37539636d7ecc53d972b47e8b2f1f8509dd
