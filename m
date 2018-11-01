@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "iimog" <iimog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Thu, 01 Nov 2018 19:29:23 +0000
-Message-ID: <48637.rc230168336@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: zotero can't open pdf/open links
+Date: Thu, 01 Nov 2018 20:04:04 +0000
+Message-ID: <48814.c435168585@nixpkgs.nixlore.dev>
+In-Reply-To: <48814@nixpkgs.nixlore.dev>
+References: <48814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#discussion_r230168336
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-435168585
+X-GitHub-Login: iimog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/elementary/services/contractor/default.nix b/pkgs/desktops/elementary/services/contractor/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    pkgconfig
-> +    libgee
-> +    python3
-> +    dbus
-> +    vala
-> +  ];
-> +
-> +  builtInputs = [ glib glib-networking ];
-
-`s/builtInputs/buildInputs/`
+@Ma27 thanks for looking into this. Had the same problem as @teto and can confirm that on my system your solution works. I also added `evince` to the list of `targetPkgs` to have pdfs opened there. I see that this is not the best generic solution. Might it be possible to add just the basics (`xdg_utils`, `coreutils`, `which`) by default and controll additional tools like browser or pdf viewer via overlays? This would probably need documentation... Or maybe provide a default browser/pdf viewer and have it adjustable via overlay?
