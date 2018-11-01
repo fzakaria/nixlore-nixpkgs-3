@@ -1,36 +1,31 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "virtualgl-lib: fix broken startup script (#49185)"
-Date: Thu, 01 Nov 2018 19:17:10 +0000
-Message-ID: <49611.patch.ddd761abb31c@nixpkgs.nixlore.dev>
-In-Reply-To: <49611@nixpkgs.nixlore.dev>
-References: <49611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Restore cross-patch-shebangs branch
+Date: Thu, 01 Nov 2018 19:17:30 +0000
+Message-ID: <49608.c435154454@nixpkgs.nixlore.dev>
+In-Reply-To: <49608@nixpkgs.nixlore.dev>
+References: <49608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49611/commits/ddd761abb31ce9b83f1aacdadd1f3c5822922880
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49608#issuecomment-435154454
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit efd3f8b57ff81f263a961c740396b4eb205aa955.
----
- pkgs/tools/X11/virtualgl/lib.nix | 6 ------
- 1 file changed, 6 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49608&attempt_id=5d7e9c52-0833-4365-9d1e-dbc7d1a2bad9)
 
-diff --git a/pkgs/tools/X11/virtualgl/lib.nix b/pkgs/tools/X11/virtualgl/lib.nix
-index b3495b189a67..4c911e756330 100644
---- a/pkgs/tools/X11/virtualgl/lib.nix
-+++ b/pkgs/tools/X11/virtualgl/lib.nix
-@@ -19,12 +19,6 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  postPatch = ''
--    # script calls exec, which fails with plain sh
--    substituteInPlace ./server/vglrun.in \
--      --replace '#!/bin/sh' '#!/usr/bin/env bash'
--  '';
--
-   meta = with stdenv.lib; {
-     homepage = http://www.virtualgl.org/;
-     description = "X11 GL rendering in a remote computer with full 3D hw acceleration";
+Attempted: stdenv
+
+Partial log (click to expand)
+```
+/nix/store/x9lh9vz8szz0xnl1wyb4ssrl26gl46rn-stdenv-linux
+shrinking /nix/store/n8nd6zdmr0rccgkwmxdscpx5afi5p0qr-findutils-4.6.0/bin/find
+gzipping man pages under /nix/store/n8nd6zdmr0rccgkwmxdscpx5afi5p0qr-findutils-4.6.0/share/man/
+strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n8nd6zdmr0rccgkwmxdscpx5afi5p0qr-findutils-4.6.0/libexec  /nix/store/n8nd6zdmr0rccgkwmxdscpx5afi5p0qr-findutils-4.6.0/bin
+checking for references to /build in /nix/store/n8nd6zdmr0rccgkwmxdscpx5afi5p0qr-findutils-4.6.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/7d2lcd5gkmqnhw1nf7i1lkq98brjcx6r-findutils-4.6.0-info
+strip is /nix/store/8zbl35kgg8v7gircl3pvy9027vslll1q-bootstrap-tools/bin/strip
+checking for references to /build in /nix/store/7d2lcd5gkmqnhw1nf7i1lkq98brjcx6r-findutils-4.6.0-info...
+building '/nix/store/ir36kzlvnkx329g6wi068z9nnnyc64mx-stdenv-linux.drv'...
+```
