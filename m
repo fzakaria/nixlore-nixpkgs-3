@@ -1,15 +1,27 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn: 1.10.1 -> 1.12.1
-Date: Thu, 01 Nov 2018 22:52:53 +0000
-Message-ID: <49616.merged.1541112773@nixpkgs.nixlore.dev>
-In-Reply-To: <49616@nixpkgs.nixlore.dev>
-References: <49616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Add licenses
+Date: Thu, 01 Nov 2018 23:01:54 +0000
+Message-ID: <49614.rc230227418@nixpkgs.nixlore.dev>
+In-Reply-To: <49614.rc230200318@nixpkgs.nixlore.dev>
+References: <49614@nixpkgs.nixlore.dev> <49614.rc230200318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49616
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614#discussion_r230227418
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 678e28dfd582081ce72780ec51857279db810c6d.
+> diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
+> @@ -22,9 +22,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  meta = {
+> +  meta = with stdenv.lib; {
+>      homepage = http://incrtcl.sourceforge.net/;
+>      description = "Object Oriented Enhancements for Tcl/Tk";
+> -    platforms = stdenv.lib.platforms.unix;
+> +    platforms = platforms.unix;
+> +    license = licenses.bsd0;
+
+Indeed! [All BSD variants](https://enterprise.dejacode.com/licenses/?q=BSD) !! >;<
