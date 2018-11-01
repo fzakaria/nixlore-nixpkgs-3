@@ -1,21 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Restore cross-patch-shebangs branch
-Date: Thu, 01 Nov 2018 20:34:43 +0000
-Message-ID: <49608.rc230188284@nixpkgs.nixlore.dev>
-In-Reply-To: <49608.patch.2f2e635dd543@nixpkgs.nixlore.dev>
-References: <49608@nixpkgs.nixlore.dev> <49608.patch.2f2e635dd543@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] Add licenses
+Date: Thu, 01 Nov 2018 20:39:18 +0000
+Message-ID: <49614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49608#discussion_r230188284
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49614
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-> @@ -278,8 +278,8 @@ in rec {
->      # enables patchShebangs above. Unfortunately, patchShebangs ignores our $SHELL setting
->      # and instead goes by $PATH, which happens to contain bootstrapTools. So it goes and
->      # patches our shebangs back to point at bootstrapTools. This makes sure bash comes first.
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
 
-Edit this comment to match the new reality, too? I also feel like if we can use your `disallowRequisites` patch with this, we can skip `pkgs.bash` in either list, which would be best. I'd be very down to collaborate getting all the stdenv deps to use `strictDeps` :).
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49614
+base-commit: 31e9f37539636d7ecc53d972b47e8b2f1f8509dd
