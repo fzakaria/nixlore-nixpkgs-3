@@ -1,42 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gn: 20180830 -> 20181031
-Date: Thu, 01 Nov 2018 16:14:11 +0000
-Message-ID: <49601.patch.7e470fdac75e@nixpkgs.nixlore.dev>
-In-Reply-To: <49601@nixpkgs.nixlore.dev>
-References: <49601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
+Date: Thu, 01 Nov 2018 16:15:19 +0000
+Message-ID: <49595.c435094556@nixpkgs.nixlore.dev>
+In-Reply-To: <49595@nixpkgs.nixlore.dev>
+References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49601/commits/7e470fdac75e0670871135f37c47b8527fd934a5
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-435094556
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/gn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49595&attempt_id=e8078ab2-2cbb-44c5-ac93-8af9d88863ca)
 
-diff --git a/pkgs/development/tools/build-managers/gn/default.nix b/pkgs/development/tools/build-managers/gn/default.nix
-index a273afd71580..d5559768d6fc 100644
---- a/pkgs/development/tools/build-managers/gn/default.nix
-+++ b/pkgs/development/tools/build-managers/gn/default.nix
-@@ -2,8 +2,8 @@
- , git, ninja, python }:
- 
- let
--  rev = "106b823805adcc043b2bfe5bc21d58f160a28a7b";
--  sha256 = "1a5s6i07s8l4f1bakh3fyaym00xz7zgd49sp6awm10xb7yjh95ba";
-+  rev = "96ff462cddf35f98e25fd5d098fc27bc81eab94a";
-+  sha256 = "1ny23sprl7ygb2lpdnqxv60m8kaf4h2dmpqjp61l5vc2s7f32g97";
- 
-   shortRev = builtins.substring 0 7 rev;
-   lastCommitPosition = writeText "last_commit_position.h" ''
-@@ -18,7 +18,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "gn-${version}";
--  version = "20180830";
-+  version = "20181031";
- 
-   src = fetchgit {
-     url = "https://gn.googlesource.com/gn";
+Attempted: circleci-cli
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin
+shrinking /nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin/bin/circleci-cli
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin/bin
+patching script interpreter paths in /nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin
+checking for references to /build in /nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin...
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+/nix/store/5ydi03743j0qw0rrxxkib87bi741fl5h-circleci-cli-0.1.3887-bin
+```
