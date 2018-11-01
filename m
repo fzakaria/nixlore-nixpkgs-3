@@ -1,43 +1,47 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] go: set sensible default for goPackagePath
-Date: Thu, 01 Nov 2018 15:48:20 +0000
-Message-ID: <49595.patch.9d70d3375bcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] circleci-cli: 0.1.2569 -> 0.1.5245
+Date: Thu, 01 Nov 2018 15:48:21 +0000
+Message-ID: <49595.patch.6688d28e4130@nixpkgs.nixlore.dev>
 In-Reply-To: <49595@nixpkgs.nixlore.dev>
 References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595/commits/9d70d3375bcd341f0e7f1ddc4fdf62acad696e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595/commits/6688d28e41305fd46ee337ad19a2d854fa094490
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also update to use implicit goPackagePath and pname-version
 ---
- pkgs/development/go-modules/generic/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/circleci-cli/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index b282a49e8afd..9b83d68558ce 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -13,9 +13,6 @@
- # Disabled flag
- , disabled ? false
- 
--# Go import path of the package
--, goPackagePath
--
- # Go package aliases
- , goPackageAliases ? [ ]
- 
-@@ -41,7 +38,9 @@
- with builtins;
+diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
+index 97cf820f9a94..3b5a40cc072f 100644
+--- a/pkgs/development/tools/misc/circleci-cli/default.nix
++++ b/pkgs/development/tools/misc/circleci-cli/default.nix
+@@ -2,12 +2,10 @@
  
  let
--  args = lib.filterAttrs (name: _: name != "extraSrcs") args';
-+  goPackagePath = args'.goPackagePath or args'.src.nakedUrl;
-+
-+  args = lib.filterAttrs (name: _: name != "extraSrcs") args' // { inherit goPackagePath; };
+   owner = "CircleCI-Public";
+-  pname = "circleci-cli";
+-  version = "0.1.2569";
+ in
+ buildGoPackage rec {
+-  name = "${pname}-${version}";
+-  inherit version;
++  pname = "circleci-cli";
++  version = "0.1.5245";
  
-   removeReferences = [ ] ++ lib.optional (!allowGoReference) go;
+   src =  fetchFromGitHub {
+     inherit owner;
+@@ -16,8 +14,6 @@ buildGoPackage rec {
+     sha256 = "0ixiqx8rmia02r44zbhw149p5x9r9cv1fsnlhl8p2x5zd2bdr18x";
+   };
  
+-  goPackagePath = "github.com/${owner}/${pname}";
+-
+   meta = with stdenv.lib; {
+     # Box blurb edited from the AUR package circleci-cli
+     description = ''
