@@ -1,17 +1,16 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aarch64-linux required to build netboot PXE image on x86_64-linux
-Date: Fri, 19 Oct 2018 16:58:54 +0000
-Message-ID: <39959.c431429751@nixpkgs.nixlore.dev>
-In-Reply-To: <39959@nixpkgs.nixlore.dev>
-References: <39959@nixpkgs.nixlore.dev>
+Subject: Re: question: apt-proxy equivalent for NixOS?
+Date: Thu, 01 Nov 2018 09:08:38 +0000
+Message-ID: <39851.c434978420@nixpkgs.nixlore.dev>
+In-Reply-To: <39851@nixpkgs.nixlore.dev>
+References: <39851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39959#issuecomment-431429751
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39851#issuecomment-434978420
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You need to do -A netboot.x86_64-linux, not just plain -A netboot.
-
-Maybe https://nixos.org/nixos/manual/index.html#sec-booting-from-pxe should be corrected.
+You might be interested:
+https://discourse.nixos.org/t/ann-eris-a-simple-binary-cache-server/1265
