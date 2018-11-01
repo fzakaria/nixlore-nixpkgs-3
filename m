@@ -1,64 +1,56 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] openscenegraph: revive version 3.4.0
-Date: Thu, 01 Nov 2018 22:34:59 +0000
-Message-ID: <49617.patch.0cca209943e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] flightgear, simgear & speed_dreams: use openscenegraph_3_4 (version 3.4.0) instead of openscenegraph (version 3.6.2)
+Date: Thu, 01 Nov 2018 22:35:00 +0000
+Message-ID: <49617.patch.b54374877142@nixpkgs.nixlore.dev>
 In-Reply-To: <49617@nixpkgs.nixlore.dev>
 References: <49617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49617/commits/0cca209943e8dfb326ae0ca09a60a02e1028da20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49617/commits/b54374877142c748ffa3350913c9241bd01a5ff3
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/openscenegraph/3.4.0.nix        | 39 +++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/development/libraries/openscenegraph/3.4.0.nix
+ pkgs/top-level/all-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openscenegraph/3.4.0.nix b/pkgs/development/libraries/openscenegraph/3.4.0.nix
-new file mode 100644
-index 000000000000..8d0839041890
---- /dev/null
-+++ b/pkgs/development/libraries/openscenegraph/3.4.0.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, lib, fetchurl, cmake, pkgconfig, doxygen, unzip
-+, freetype, libjpeg, jasper, libxml2, zlib, gdal, curl, libX11
-+, cairo, poppler, librsvg, libpng, libtiff, libXrandr
-+, xineLib, boost
-+, withApps ? false
-+, withSDL ? false, SDL
-+, withQt4 ? false, qt4
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "openscenegraph-${version}";
-+  version = "3.4.0";
-+
-+  src = fetchurl {
-+    url = "http://trac.openscenegraph.org/downloads/developer_releases/OpenSceneGraph-${version}.zip";
-+    sha256 = "03h4wfqqk7rf3mpz0sa99gy715cwpala7964z2npd8jxfn27swjw";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig cmake doxygen unzip ];
-+
-+  buildInputs = [
-+    freetype libjpeg jasper libxml2 zlib gdal curl libX11
-+    cairo poppler librsvg libpng libtiff libXrandr boost
-+    xineLib
-+  ] ++ lib.optional withSDL SDL
-+    ++ lib.optional withQt4 qt4;
-+
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = lib.optional (!withApps) "-DBUILD_OSG_APPLICATIONS=OFF";
-+
-+  meta = with stdenv.lib; {
-+    description = "A 3D graphics toolkit";
-+    homepage = http://www.openscenegraph.org/;
-+    maintainers = [ maintainers.raskin ];
-+    platforms = platforms.linux;
-+    license = "OpenSceneGraph Public License - free LGPL-based license";
-+  };
-+}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4a5a4ac6f926..67a74153dd55 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11605,6 +11605,7 @@ with pkgs;
+   opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
+ 
+   openscenegraph = callPackage ../development/libraries/openscenegraph { };
++  openscenegraph_3_4 = callPackage ../development/libraries/openscenegraph/3.4.0.nix { };
+ 
+   openslp = callPackage ../development/libraries/openslp {};
+ 
+@@ -12190,7 +12191,7 @@ with pkgs;
+     avrlibc = pkgsCross.avr.libcCross;
+   };
+ 
+-  simgear = callPackage ../development/libraries/simgear { };
++  simgear = callPackage ../development/libraries/simgear { openscenegraph = openscenegraph_3_4; };
+ 
+   simp_le = callPackage ../tools/admin/simp_le { };
+ 
+@@ -20236,7 +20237,7 @@ with pkgs;
+ 
+   fish-fillets-ng = callPackage ../games/fish-fillets-ng {};
+ 
+-  flightgear = libsForQt5.callPackage ../games/flightgear { };
++  flightgear = libsForQt5.callPackage ../games/flightgear { openscenegraph = openscenegraph_3_4; };
+ 
+   flock = callPackage ../development/tools/flock { };
+ 
+@@ -20678,6 +20679,7 @@ with pkgs;
+     # Torcs wants to make shared libraries linked with plib libraries (it provides static).
+     # i686 is the only platform I know than can do that linking without plib built with -fPIC
+     libpng = libpng12;
++    openscenegraph = openscenegraph_3_4;
+   };
+ 
+   torcs = callPackage ../games/torcs { };
