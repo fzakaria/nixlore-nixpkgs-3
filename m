@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: move configuration to condigDir
-Date: Fri, 02 Nov 2018 15:45:32 +0000
-Message-ID: <47526.c435423217@nixpkgs.nixlore.dev>
-In-Reply-To: <47526@nixpkgs.nixlore.dev>
-References: <47526@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild does not install the lastes version of a package
+Date: Fri, 02 Nov 2018 19:08:07 +0000
+Message-ID: <47215.c435479234@nixpkgs.nixlore.dev>
+In-Reply-To: <47215@nixpkgs.nixlore.dev>
+References: <47215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47526#issuecomment-435423217
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47215#issuecomment-435479234
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+(triage) @pasqui23 What version of `plasmashell` do you end up with if you uninstall it from `nix-env` with something like `nix-env -e plasma-workspace`?
