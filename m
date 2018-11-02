@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "prikhi" <prikhi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade kicad 5.0.0 -> 5.0.1
-Date: Fri, 02 Nov 2018 00:07:02 +0000
-Message-ID: <49561.c435228009@nixpkgs.nixlore.dev>
-In-Reply-To: <49561@nixpkgs.nixlore.dev>
-References: <49561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightdm-mini-greeter: v0.3.2 -> v0.3.3
+Date: Fri, 02 Nov 2018 00:10:02 +0000
+Message-ID: <49619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49561#issuecomment-435228009
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49619
+X-GitHub-Login: prikhi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49561&attempt_id=7b43af6f-9155-4881-8c90-5cb0a7a88fb8)
+###### Motivation for this change
 
-Attempted: kicad
+New upstream release.
 
-Partial log (click to expand)
-```
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_DataMapNodeOfPointEdgeMap_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_DataMapNodeOfPointVertexMap_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_DataMapOfRINames_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_DataMapOfRI_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_DataMapOfTRI_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_PointEdgeMap_0.cxx.o
-[ 99%] Building CXX object adm/cmake/TKSTEP/CMakeFiles/TKSTEP.dir/__/__/__/drv/StepToTopoDS/StepToTopoDS_PointVertexMap_0.cxx.o
-building of '/nix/store/x0kjnf7m8h16zacqnqybq9sh7bcrxcka-opencascade-oce-0.17.2.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/7m1r3gkflfqblanmaf88liwyxnxjpfy4-kicad-5.0.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/7m1r3gkflfqblanmaf88liwyxnxjpfy4-kicad-5.0.1.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49619
+base-commit: 87f97f068e9284da946cac9a6d8d3ce8ca07dbaf
