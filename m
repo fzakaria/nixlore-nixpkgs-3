@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
-Date: Fri, 02 Nov 2018 18:18:58 +0000
-Message-ID: <49649.c435466188@nixpkgs.nixlore.dev>
-In-Reply-To: <49649@nixpkgs.nixlore.dev>
-References: <49649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor: 0.3.4.8 -> 0.3.4.9
+Date: Fri, 02 Nov 2018 18:24:35 +0000
+Message-ID: <49652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649#issuecomment-435466188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49652
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49649&attempt_id=9704b227-ab7a-4fa3-9a46-186e61f14a5a)
+https://gitweb.torproject.org/tor.git/plain/ChangeLog?h=tor-0.3.4.9
 
-Attempted: jq
+Please confirm the sha256 is correct for a verified tarball,
+I'm not setup (or know how offhand but docs look promising)
+to do this myself.
 
-Partial log (click to expand)
-```
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 0
-# ERROR: 0
-============================================================================
-make[4]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[3]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[2]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[1]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-/nix/store/m00iwfbm65abdd9sdf7l0s54dcy5gyax-jq-1.6
-```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49652
+base-commit: f648605b4e521667baeeda71d8bf5573100bdb7b
