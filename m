@@ -1,28 +1,28 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/37] pythonPackages.google_cloud_container: init at 0.1.1
-Date: Fri, 02 Nov 2018 20:47:28 +0000
-Message-ID: <49657.patch.fcf983911700@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/37] pythonPAckages.google_cloud_dataproc: init at 0.2.0
+Date: Fri, 02 Nov 2018 20:47:29 +0000
+Message-ID: <49657.patch.206a66c138bf@nixpkgs.nixlore.dev>
 In-Reply-To: <49657@nixpkgs.nixlore.dev>
 References: <49657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/fcf9839117005d31aca0a52ada8c01652c134468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/206a66c138bf7b185a0a160b99c066d90ac128bf
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_container/default.nix        | 30 +++++++++++++++++++
+ .../google_cloud_dataproc/default.nix         | 30 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/google_cloud_container/default.nix
+ create mode 100644 pkgs/development/python-modules/google_cloud_dataproc/default.nix
 
-diff --git a/pkgs/development/python-modules/google_cloud_container/default.nix b/pkgs/development/python-modules/google_cloud_container/default.nix
+diff --git a/pkgs/development/python-modules/google_cloud_dataproc/default.nix b/pkgs/development/python-modules/google_cloud_dataproc/default.nix
 new file mode 100644
-index 000000000000..14ed41a3ea4a
+index 000000000000..6db5f4a52321
 --- /dev/null
-+++ b/pkgs/development/python-modules/google_cloud_container/default.nix
++++ b/pkgs/development/python-modules/google_cloud_dataproc/default.nix
 @@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
@@ -32,12 +32,12 @@ index 000000000000..14ed41a3ea4a
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-cloud-container";
-+  version = "0.1.1";
++  pname = "google-cloud-dataproc";
++  version = "0.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a89afcb1fe96bc9361c231c223c3bbe19fa3787caeb4697cd5778990e1077270";
++    sha256 = "531dbd3e5862df5e67751efdcd89f00d0ded35f3a87a18fd3245e1c365080720";
 +  };
 +
 +  checkInputs = [ pytest ];
@@ -48,21 +48,21 @@ index 000000000000..14ed41a3ea4a
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Google Container Engine API client library";
++    description = "Google Cloud Dataproc API client library";
 +    homepage = https://github.com/GoogleCloudPlatform/google-cloud-python;
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5628c8720c57..c6e133596b3c 100644
+index c6e133596b3c..627c3aa12b3d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2452,6 +2452,8 @@ in {
+@@ -2454,6 +2454,8 @@ in {
  
-   google_cloud_bigtable = callPackage ../development/python-modules/google_cloud_bigtable { };
+   google_cloud_container = callPackage ../development/python-modules/google_cloud_container { };
  
-+  google_cloud_container = callPackage ../development/python-modules/google_cloud_container { };
++  google_cloud_dataproc = callPackage ../development/python-modules/google_cloud_dataproc { };
 +
    google_cloud_kms = callPackage ../development/python-modules/google_cloud_kms { };
  
