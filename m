@@ -1,36 +1,67 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.broadlink: init at 0.9
-Date: Fri, 02 Nov 2018 14:11:41 +0000
-Message-ID: <49645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.broadlink: init at 0.9
+Date: Fri, 02 Nov 2018 14:11:42 +0000
+Message-ID: <49645.patch.1ccafe56f9b5@nixpkgs.nixlore.dev>
+In-Reply-To: <49645@nixpkgs.nixlore.dev>
+References: <49645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49645/commits/1ccafe56f9b5bf967a30ad47b5ac947264cb0c4b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Broadlink support for HA!
-
-Cc: @dotlambda
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/broadlink/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/broadlink/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49645
-base-commit: 93aa285376daea647df6d95c50622230d118fd01
+diff --git a/pkgs/development/python-modules/broadlink/default.nix b/pkgs/development/python-modules/broadlink/default.nix
+new file mode 100644
+index 000000000000..d1ecddded776
+--- /dev/null
++++ b/pkgs/development/python-modules/broadlink/default.nix
+@@ -0,0 +1,28 @@
++{ lib, fetchPypi, buildPythonPackage
++, pyaes, pycrc }:
++
++buildPythonPackage rec {
++  pname = "broadlink";
++  version = "0.9";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "10dnd859yjh1h6qrxhvkslbsj5fh5g654xsq2yqblkkv3xd711rs";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace pyaes==1.6.0 pyaes
++    '';
++
++  propagatedBuildInputs = [ pyaes pycrc ];
++
++  # no tests available
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Python API for controlling Broadlink IR controllers";
++    homepage =  http://github.com/mjg59/python-broadlink;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c5870b529c1..f8b6990ce836 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -260,6 +260,8 @@ in {
+ 
+   brotli = callPackage ../development/python-modules/brotli { };
+ 
++  broadlink = callPackage ../development/python-modules/broadlink { };
++
+   browser-cookie3 = callPackage ../development/python-modules/browser-cookie3 { };
+ 
+   browsermob-proxy = disabledIf isPy3k (callPackage ../development/python-modules/browsermob-proxy {});
