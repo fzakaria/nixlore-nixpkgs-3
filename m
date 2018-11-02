@@ -1,15 +1,31 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam package is broken in unstable
-Date: Fri, 02 Nov 2018 18:34:28 +0000
-Message-ID: <49647.closed.1541183668@nixpkgs.nixlore.dev>
-In-Reply-To: <49647@nixpkgs.nixlore.dev>
-References: <49647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.3.4.8 -> 0.3.4.9
+Date: Fri, 02 Nov 2018 18:38:41 +0000
+Message-ID: <49652.c435471553@nixpkgs.nixlore.dev>
+In-Reply-To: <49652@nixpkgs.nixlore.dev>
+References: <49652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49647
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49652#issuecomment-435471553
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49652&attempt_id=3ad6797f-955f-41f5-b865-2db44166d272)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: tor
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
