@@ -1,15 +1,17 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
-Date: Fri, 02 Nov 2018 07:24:25 +0000
-Message-ID: <49586.c435293430@nixpkgs.nixlore.dev>
-In-Reply-To: <49586@nixpkgs.nixlore.dev>
-References: <49586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brightnessctl: fix udev and clean unnecessary make flags
+Date: Fri, 02 Nov 2018 08:03:49 +0000
+Message-ID: <49579.c435300992@nixpkgs.nixlore.dev>
+In-Reply-To: <49579@nixpkgs.nixlore.dev>
+References: <49579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-435293430
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49579#issuecomment-435300992
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Thank you very much for this hint. I really appreciate that. I had not noticed the linked section in the manual before, but it makes senses for maintainers.
+@dje4321 do you want to be dropped from `maintainers` then?
+
+@megheaiulian do you want to add yourself?
