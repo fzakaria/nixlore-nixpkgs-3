@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: init at 6.3.6_1
-Date: Fri, 02 Nov 2018 14:55:56 +0000
-Message-ID: <49352.rc230402555@nixpkgs.nixlore.dev>
-In-Reply-To: <49352.rc230103090@nixpkgs.nixlore.dev>
-References: <49352@nixpkgs.nixlore.dev> <49352.rc230103090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easysnap: init at 2018-10-28
+Date: Fri, 02 Nov 2018 15:27:45 +0000
+Message-ID: <49347.c435417366@nixpkgs.nixlore.dev>
+In-Reply-To: <49347@nixpkgs.nixlore.dev>
+References: <49347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49352#discussion_r230402555
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49347#issuecomment-435417366
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/nomachine-client/default.nix b/pkgs/tools/admin/nomachine-client/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +                               --replace nxplayer.bin nxplayer
-> +      done
-> +    '';
-> +  
-> +    preFixup = ''
-> +      for i in $out/bin/*; do
-> +        if file "$i" | grep ELF > /dev/null; then
-> +          patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-
-Right you are. :)
+@grahamc, AFAIU the main reason @sjau made this PR was to be able to share it with other nixos users (like myself) easily.
