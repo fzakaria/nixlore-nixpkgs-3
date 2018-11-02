@@ -1,17 +1,21 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
-Date: Fri, 02 Nov 2018 01:46:09 +0000
-Message-ID: <48378.c435244631@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 05:14:20 +0000
+Message-ID: <48378.c435273347@nixpkgs.nixlore.dev>
 In-Reply-To: <48378@nixpkgs.nixlore.dev>
 References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-435244631
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-435273347
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No, the main concern is not doing gratuitous rewrites. The motivation (cross-compilation) is a weak one because NixOS does not support cross-compilation.
+I give others credit for NixOS in particular :). But yeah as I understand it the only obstical remaining is Perl.
 
-I'm not sure what you mean by this; Both @Ericson2314 and I have put quite a bit of work into fixing cross-compilation in both Nixpkgs and NixOS. However, at this point I cross-compile NixOS routinely and use it to support a client project.
+I don't love either but Python > Perl is also by far the more common opinion as others have said, and that should be taken into account.
+
+I don't think Rust buys us much either. I'm a huge believer in static types, but if everything but the dbus part is shelling out, it's still fundamentally stringly typed. Hardening non-weakest links is a rather pointless exercise.
+
+Still, if Rust is the best way for this to move forward, so be it. I haven't looked that much in the nixpkgs some of things, but in principle it should work very well.
