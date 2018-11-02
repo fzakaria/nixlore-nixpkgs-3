@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
-Date: Fri, 02 Nov 2018 10:04:48 +0000
-Message-ID: <49429.c435330106@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 10:59:05 +0000
+Message-ID: <49429.c435343132@nixpkgs.nixlore.dev>
 In-Reply-To: <49429@nixpkgs.nixlore.dev>
 References: <49429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#issuecomment-435330106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#issuecomment-435343132
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49429&attempt_id=6969f779-9bb2-4e7e-95b9-d32d03cd0734)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49429&attempt_id=1ea7844e-1fbb-458a-afeb-700e4e904f45)
 
 Attempted: protozero, libosmium, osmium-tool
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1
-shrinking /nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1/bin/osmium
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1/bin
-patching script interpreter paths in /nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1
-checking for references to /build in /nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1...
-/nix/store/ljd5gvv9lb1kr0q7v58q8xgyxra4rhvh-protozero-1.6.3
-/nix/store/b5v6fwmrlj4qpgg0l7cilfz8w130h79d-libosmium-2.14.2
-/nix/store/zilf3ymwszy7d8598ihkclyv6pdn5ax4-osmium-tool-1.9.1
+cannot build derivation '/nix/store/mm16vbvkc7p2bii1rm0rwpsmll0400ha-curl-7.61.1.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/9wr601lhid1vgvy33pv0b3mqh2i91400-configd-osx-10.8.5.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/493vz7r40rn5zi81a991s1hsr9m9cwds-python-2.7.15.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/847hns24vlf6qv5kny3l9ji2fm1b5p94-libxml2-2.9.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/pscldmsn7c0vzn6jb57rbrs9c13h1y3l-libarchive-3.3.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/gnikfh749v0rr9qmrp6m387aficnvkns-cmake-3.12.1.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/mca7q8v0gzrmgg4kblj73j6qhr0m507q-protozero-1.6.3.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/m1dpf7m4hjndszxlka0fq77p7iw8898d-libosmium-2.14.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/zb39fl7ikca81b4h4l8zigg0gzsbz952-osmium-tool-1.9.1.drv': 7 dependencies couldn't be built
+error: build of '/nix/store/m1dpf7m4hjndszxlka0fq77p7iw8898d-libosmium-2.14.2.drv', '/nix/store/mca7q8v0gzrmgg4kblj73j6qhr0m507q-protozero-1.6.3.drv', '/nix/store/zb39fl7ikca81b4h4l8zigg0gzsbz952-osmium-tool-1.9.1.drv' failed
 ```
