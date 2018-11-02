@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bison: 3.1 -> 3.2.1
-Date: Fri, 02 Nov 2018 09:34:12 +0000
-Message-ID: <49454.c435322072@nixpkgs.nixlore.dev>
-In-Reply-To: <49454@nixpkgs.nixlore.dev>
-References: <49454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS tests: Wait for shell for 10x longer (50m)
+Date: Fri, 02 Nov 2018 09:53:30 +0000
+Message-ID: <49441.c435327121@nixpkgs.nixlore.dev>
+In-Reply-To: <49441@nixpkgs.nixlore.dev>
+References: <49441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49454#issuecomment-435322072
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49441#issuecomment-435327121
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49454&attempt_id=16aa77a9-b19d-4232-b34d-b6a69ac90b55)
+Unfortunately/thankfully a lot of other changes happened at about the same time to hopefully unblock the channels. Just got the first indication that this is still a problem, and not really a timeout but some other issue: https://hydra.nixos.org/build/83438035/nixlog/19/tail
 
-Attempted: bison
-
-Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/7s8hrn40q33g4xm5fh1dxj54wca65z24-mirrors-list.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/ygvx6na2mq6kb0bi63p34bs9rwl7kjsq-perl-5.28.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/qqz4qz0qyzn2d3b8zda569cjll6fhf0g-pkg-config-0.29.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/j2xim176k3s1vj9njkc0rrp6ajix2c9i-openssl-1.0.2p.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/b7v7w0577i8hq65mx4ha87896lhsgcjy-libssh2-1.8.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/v3c1lp4q24qlbm4834gyya8q982fs0sx-nghttp2-1.34.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/1i185dpsh4y7xra5012qz650pyqwyjb0-curl-7.62.0.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/3qyk0cpps6k8343brwwl0mqj1cq33dqf-bison-3.2.tar.gz.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ph96irhn90bp1r1kvwgrh8781dqf6b1x-bison-3.2.drv': 5 dependencies couldn't be built
-error: build of '/nix/store/ph96irhn90bp1r1kvwgrh8781dqf6b1x-bison-3.2.drv' failed
+rebuild-switch# [   48.906985] systemd[1]: Reached target Multi-User System.
+rebuild-switch# [   48.909455] systemd[1]: Startup finished in 26.106s (kernel) + 22.660s (userspace) = 48.767s.
+rebuild-switch# [   52.424136] dhcpcd[663]: eth0: no IPv6 Routers available
+rebuild-switch# [  907.531101] systemd[1]: Starting Cleanup of Temporary Directories...
+rebuild-switch# [  907.549349] systemd[1]: Started Cleanup of Temporary Directories.
+error: timed out waiting for the VM to connect
+timed out waiting for the VM to connect
+cleaning up
+killing rebuild-switch (pid 664)
+vde_switch: EOF on stdin, cleaning up and exiting
+builder for '/nix/store/g5j6jzxilpqjfhwxv85iphaw18znamas-vm-test-run-installer-btrfsSubvols.drv' failed with exit code 4
 ```
