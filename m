@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
-Date: Fri, 02 Nov 2018 10:59:05 +0000
-Message-ID: <49429.c435343132@nixpkgs.nixlore.dev>
-In-Reply-To: <49429@nixpkgs.nixlore.dev>
-References: <49429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bison: 3.1 -> 3.2.1
+Date: Fri, 02 Nov 2018 11:22:15 +0000
+Message-ID: <49454.c435348543@nixpkgs.nixlore.dev>
+In-Reply-To: <49454@nixpkgs.nixlore.dev>
+References: <49454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#issuecomment-435343132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49454#issuecomment-435348543
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49429&attempt_id=1ea7844e-1fbb-458a-afeb-700e4e904f45)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49454&attempt_id=c1ad637a-4433-45b8-8bd7-2bc2be00ac08)
 
-Attempted: protozero, libosmium, osmium-tool
+Attempted: bison
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/mm16vbvkc7p2bii1rm0rwpsmll0400ha-curl-7.61.1.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/9wr601lhid1vgvy33pv0b3mqh2i91400-configd-osx-10.8.5.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/493vz7r40rn5zi81a991s1hsr9m9cwds-python-2.7.15.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/847hns24vlf6qv5kny3l9ji2fm1b5p94-libxml2-2.9.8.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/pscldmsn7c0vzn6jb57rbrs9c13h1y3l-libarchive-3.3.2.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/gnikfh749v0rr9qmrp6m387aficnvkns-cmake-3.12.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/mca7q8v0gzrmgg4kblj73j6qhr0m507q-protozero-1.6.3.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/m1dpf7m4hjndszxlka0fq77p7iw8898d-libosmium-2.14.2.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/zb39fl7ikca81b4h4l8zigg0gzsbz952-osmium-tool-1.9.1.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/m1dpf7m4hjndszxlka0fq77p7iw8898d-libosmium-2.14.2.drv', '/nix/store/mca7q8v0gzrmgg4kblj73j6qhr0m507q-protozero-1.6.3.drv', '/nix/store/zb39fl7ikca81b4h4l8zigg0gzsbz952-osmium-tool-1.9.1.drv' failed
+cannot build derivation '/nix/store/sk4vvc7brr2wy9azvldd4ciwzsw301zc-perl-5.28.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/fj7zh6xmpzxhf3wrz18ah915b059cbys-pkg-config-0.29.2.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/5mhplxl87czmj4if3fk18w0g8yb8bpsy-openssl-1.0.2p.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/m34ai42di8sadizvddzq373myz1r2mbb-libkrb5-1.15.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/vh87qsws35qsyp9javx1lzw3c0pf8pbw-libssh2-1.8.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/p2dikxk49njmlkjic6nywdlxq48bqf11-nghttp2-1.34.0.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/74lsqqcsbc6rgpb5dpwr8pd8dfg9vwav-curl-7.62.0.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/mwvidm3m5f2gz6a513gfndv76d5z5clx-bison-3.2.tar.gz.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/fqh90bzs9w7pxr77jpb989zhz03lnhc8-bison-3.2.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/fqh90bzs9w7pxr77jpb989zhz03lnhc8-bison-3.2.drv' failed
 ```
