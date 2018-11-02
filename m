@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.6 -> 0.33.8
-Date: Fri, 02 Nov 2018 17:46:56 +0000
-Message-ID: <49604.c435457727@nixpkgs.nixlore.dev>
-In-Reply-To: <49604@nixpkgs.nixlore.dev>
-References: <49604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
+Date: Fri, 02 Nov 2018 17:47:02 +0000
+Message-ID: <49649.c435457760@nixpkgs.nixlore.dev>
+In-Reply-To: <49649@nixpkgs.nixlore.dev>
+References: <49649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49604#issuecomment-435457727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649#issuecomment-435457760
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49604&attempt_id=420be280-ca91-41ab-a429-549b0ad2064a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49649&attempt_id=45eaa67b-6e20-4091-803b-a4a5511ef714)
 
-Attempted: matrix-synapse
+Attempted: jq
 
 Partial log (click to expand)
 ```
-/nix/store/ipjd4kw3df5z4lmkas3fa7vzsqjqnhm9-matrix-synapse-0.33.8
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[4]: Leaving directory '/build/jq-1.6'
+make[3]: Leaving directory '/build/jq-1.6'
+make[2]: Leaving directory '/build/jq-1.6'
+make[1]: Leaving directory '/build/jq-1.6'
+/nix/store/0ryssnf6lql8ir09dr1kz8fiv08shx9f-jq-1.6-bin
 ```
