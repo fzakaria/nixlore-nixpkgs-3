@@ -1,17 +1,17 @@
-From: "proteansec" <proteansec@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bacula: 5.2.13 -> 9.2.1
-Date: Thu, 01 Nov 2018 20:49:56 +0000
-Message-ID: <37365.c435182372@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 17:46:01 +0000
+Message-ID: <37365.c435457471@nixpkgs.nixlore.dev>
 In-Reply-To: <37365@nixpkgs.nixlore.dev>
 References: <37365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37365#issuecomment-435182372
-X-GitHub-Login: proteansec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37365#issuecomment-435457471
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is now built using the proper parameters and I've also modified the service nix package with LogsDirectory/StateDirectory in order for the /var/log/bacula and /var/lib/bacula to be properly created by systemd.
+OK thanks! Given the ancien-ness of the current version of bacula I think this could get merged without testing… Ideally there'd be a NixOS test that validates that bacula appears to work correctly, but… :/
 
-The program builds just fine, but didn't actually test the service with the new LogsDirectory/StateDirectory settings, since I would need to rebuild my system out of my local nixpkgs, which is quite cumbersome and something that I don't currently have time for.
+Actually upon further investigation current version is vulnerable to CVSS3 9.5 (!) CVE-2017-15367, so I think this should even be backported ASAP.
