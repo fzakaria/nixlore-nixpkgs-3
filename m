@@ -1,34 +1,37 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "Kevin Quick" <kquick@galois.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yices: 2.6.0 -> 2.6.1
-Date: Fri, 02 Nov 2018 22:52:04 +0000
-Message-ID: <49660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yices: 2.6.0 -> 2.6.1
+Date: Fri, 02 Nov 2018 22:52:05 +0000
+Message-ID: <49660.patch.411c665f336d@nixpkgs.nixlore.dev>
+In-Reply-To: <49660@nixpkgs.nixlore.dev>
+References: <49660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49660/commits/411c665f336d6b8a44f27170abd2c0efc19d0c4d
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New version of yices tool
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/logic/yices/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49660
-base-commit: 1851203c7b16cb1d61e824bb83cccda28817f296
+diff --git a/pkgs/applications/science/logic/yices/default.nix b/pkgs/applications/science/logic/yices/default.nix
+index 3121a83e5b98..0ab08db67465 100644
+--- a/pkgs/applications/science/logic/yices/default.nix
++++ b/pkgs/applications/science/logic/yices/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "yices-${version}";
+-  version = "2.6.0";
++  version = "2.6.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/SRI-CSL/yices2/archive/Yices-${version}.tar.gz";
+     name = "${name}-src.tar.gz";
+-    sha256 = "10ikq7ib8jhx7hlxfm6mp5qg6r8dflqs8242q5zaicn80qixpm12";
++    sha256 = "14xvflv14qn8ssm8rklvckp6l1q94vn49qz2snz73j40nwzshaww";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
