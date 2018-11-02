@@ -1,42 +1,34 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polybar: nuke reference to stdenv.cc, small clean up
-Date: Fri, 02 Nov 2018 01:11:27 +0000
-Message-ID: <49622.patch.10e3dde91f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <49622@nixpkgs.nixlore.dev>
-References: <49622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python27: add patch to fix CVE-2018-1000802
+Date: Fri, 02 Nov 2018 01:12:25 +0000
+Message-ID: <49623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49622/commits/10e3dde91f4f1a4628d295b5dc1716ace194d28f
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49623
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/polybar/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-index 0c358e4221a1..9756e8ca6c4f 100644
---- a/pkgs/applications/misc/polybar/default.nix
-+++ b/pkgs/applications/misc/polybar/default.nix
-@@ -64,10 +64,15 @@ stdenv.mkDerivation rec {
-       (if i3Support || i3GapsSupport then makeWrapper else null)
-     ];
- 
--    fixupPhase = if (i3Support || i3GapsSupport) then ''
--    wrapProgram $out/bin/polybar \
--      --prefix PATH : "${if i3Support then i3 else i3-gaps}/bin"
--  '' else null;
-+    postConfigure = ''
-+      substituteInPlace ../include/settings.hpp --replace \
-+        "${stdenv.cc}" "${stdenv.cc.name}"
-+    '';
-+
-+    postInstall = if (i3Support || i3GapsSupport) then ''
-+      wrapProgram $out/bin/polybar \
-+        --prefix PATH : "${if i3Support then i3 else i3-gaps}/bin"
-+    '' else "";
- 
-     nativeBuildInputs = [
-       cmake pkgconfig
+Fix [CVE-2018-1000802](https://nvd.nist.gov/vuln/detail/CVE-2018-1000802).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49623
+base-commit: 87f97f068e9284da946cac9a6d8d3ce8ca07dbaf
