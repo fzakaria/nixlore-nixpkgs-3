@@ -1,39 +1,31 @@
-From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightdm-mini-greeter: 0.3.3 -> 0.3.4
-Date: Fri, 02 Nov 2018 20:19:59 +0000
-Message-ID: <49655.patch.d3708d8f9195@nixpkgs.nixlore.dev>
-In-Reply-To: <49655@nixpkgs.nixlore.dev>
-References: <49655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] update some elementary thirdparty apps
+Date: Fri, 02 Nov 2018 20:20:02 +0000
+Message-ID: <49560.c435497189@nixpkgs.nixlore.dev>
+In-Reply-To: <49560@nixpkgs.nixlore.dev>
+References: <49560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49655/commits/d3708d8f9195ef65e9c6fa20d362a95e8f040a77
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49560#issuecomment-435497189
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New upstream release.
----
- .../display-managers/lightdm-mini-greeter/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49560&attempt_id=459a3325-2ebd-4607-90ab-4d9041e3420a)
 
-diff --git a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-index cf5c30a1ead7..91446f73507e 100644
---- a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-+++ b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "lightdm-mini-greeter-${version}";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "prikhi";
-     repo = "lightdm-mini-greeter";
-     rev = version;
--    sha256 = "1xlj5wqagp765rqw40ci4wir21qwyszasynk82x8308k5d3asvwb";
-+    sha256 = "1qi0bsqi8z2zv3303ww0kd7bciz6qx8na5bkvgrqlwyvq31czai5";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+Attempted: aesop, bookworm, hashit, nasc, notejot, quilter, regextester, spice-up
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/n4z6jlcpnkizljd6ac4xnwjl4560bn69-nasc-0.5.0
+checking for references to /build in /nix/store/n4z6jlcpnkizljd6ac4xnwjl4560bn69-nasc-0.5.0...
+/nix/store/dr6a40d3hhljh3wfdsr2f1fd5jdg08cs-aesop-1.0.7
+/nix/store/8srhh7d9jdhj89djhcmv5n97p96nrlh0-bookworm-2018-10-21
+/nix/store/ijcvkzmxdcy35i1h1gl5xan1lvzhdd1f-hashit-1.0.0
+/nix/store/n4z6jlcpnkizljd6ac4xnwjl4560bn69-nasc-0.5.0
+/nix/store/gw1y3ngv0w9al3jx3bzjn3dpqcc2wsvg-notejot-1.4.7
+/nix/store/fyb44ssrijxkbjxfgidvsrjmmcgpwza2-quilter-1.6.8
+/nix/store/nyibg3b2crwxk5dlxpz3pl1swlhffsrb-regextester-1.0.1
+/nix/store/29kn2fxjb8dxy5xrm9y2s4qncfkycnd2-spice-up-1.7.0
+```
