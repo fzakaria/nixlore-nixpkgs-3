@@ -1,21 +1,15 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libid3tag: patch CVE-2017-11550 and CVE-2017-11551
-Date: Fri, 02 Nov 2018 15:29:08 +0000
-Message-ID: <49585.c435417873@nixpkgs.nixlore.dev>
-In-Reply-To: <49585@nixpkgs.nixlore.dev>
-References: <49585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.3.2 -> 3.3.3
+Date: Fri, 02 Nov 2018 16:00:32 +0000
+Message-ID: <49583.c435428035@nixpkgs.nixlore.dev>
+In-Reply-To: <49583@nixpkgs.nixlore.dev>
+References: <49583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49585#issuecomment-435417873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49583#issuecomment-435428035
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried on Ubuntu (works)
-
-Tried to compile easytag with it and manipulated some mp3 files (works)
-
-+1
-
-@Fuuzetsu
+The timeout on x86_64-linux seems to be due to the size of the closure which must be rebuilt. Apart from that, the update looks fine.
