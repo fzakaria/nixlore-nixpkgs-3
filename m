@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] glibc: don't use bootstrap libgcc_s
-Date: Fri, 02 Nov 2018 09:10:40 +0000
-Message-ID: <36948.c435316148@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 09:54:44 +0000
+Message-ID: <36948.c435327424@nixpkgs.nixlore.dev>
 In-Reply-To: <36948@nixpkgs.nixlore.dev>
 References: <36948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-435316148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36948#issuecomment-435327424
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36948&attempt_id=1e1c5252-a6be-4720-a032-bfb1e123961e)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.36948&attempt_id=5a1e26db-1e9d-48d0-863b-578fd3867b96)
 
 Attempted: pkgsi686Linux.dejagnu
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/j566kypswj02xsv5mas0i84hdwz01gm6-patchelf-0.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/c1c89krxy60ba0v7y6d40zhkv5bdgsri-paxctl-0.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/8ir1cbiqgg8g5n60hcx10zcpw60is06z-perl-5.28.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/858i1ji39dqzawm4w6byw4cirfp90z3n-zlib-1.2.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/jdaazj4akbrvch36ph5zw9in2pk0bmg0-bison-3.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/238m5cy2ahxx4j5zawx98ykgxcv52p95-binutils-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/5kn286sai38qfgwn2cmd89fkinb23y8q-binutils-wrapper-2.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/yfx0d30vihr85l335l0y98izpvzc0xhz-bootstrap-stage2-gcc-wrapper' from 'https://cache.nixos.org'...
-copying path '/nix/store/2vjfknwnzpqsp1dld5f7wirx30j1gxn9-bootstrap-stage2-stdenv-linux' from 'https://cache.nixos.org'...
-error: a 'i686-linux' is required to build '/nix/store/gy8l79r0r5np5l2ha1x110mhcls5z5d1-linux-headers-4.18.3.drv', but I am a 'aarch64-linux'
+cannot build derivation '/nix/store/46i4abslll9px32gdiqhmqy6g71qy794-hook.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/pph0yn3wla4idmy5rdrrfdvfqcrrnipz-patch-2.7.6.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/0wr8wi99cljhmjzk3hznym4ffra5vrk1-stdenv-linux.drv': 23 dependencies couldn't be built
+cannot build derivation '/nix/store/yfjcxdg24qf2drdibgpgq4bmkcy5l5nm-stdenv-linux.drv': 23 dependencies couldn't be built
+cannot build derivation '/nix/store/6bq22cai0890gnsnz0cl3579bjspyy88-hook.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/y5i5gcdp78c1fcqrdw4pw3zlfhxj1kp0-tcl-8.6.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/riy20wqr2jq9j1xvanwldlx48m5fcwmc-hook.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9i0qyghb3pwv6nvcx2fp5jkhxhfaiasl-expect-5.45.4.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/x6ndlqzda010q1hf90yri3n6axdwzdm1-dejagnu-1.6.1.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/x6ndlqzda010q1hf90yri3n6axdwzdm1-dejagnu-1.6.1.drv' failed
 ```
