@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bat can't be installed
-Date: Fri, 02 Nov 2018 20:21:34 +0000
-Message-ID: <49642.c435497572@nixpkgs.nixlore.dev>
-In-Reply-To: <49642@nixpkgs.nixlore.dev>
-References: <49642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] folly: 2018.08.27.00 -> 2018.10.29.00
+Date: Fri, 02 Nov 2018 20:26:05 +0000
+Message-ID: <49656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49642#issuecomment-435497572
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49656
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone tests the author's suggestion? https://github.com/sharkdp/bat/issues/394#issuecomment-434955898
+Folly disabled autotools-based builds in favor of CMake.
+
+###### Motivation for this change
+Package upgrade
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49656
+base-commit: 82822c66e45397eb05a43f8ed4554c18bc49c079
