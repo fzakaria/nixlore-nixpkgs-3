@@ -1,70 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/37] pythonPackages.google_cloud_automl: init at 0.1.1
-Date: Fri, 02 Nov 2018 20:47:26 +0000
-Message-ID: <49657.patch.2b907d2856ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/37] pythonPackages.google_cloud_bigtable: init at 0.31.0
+Date: Fri, 02 Nov 2018 20:47:27 +0000
+Message-ID: <49657.patch.a3b459897011@nixpkgs.nixlore.dev>
 In-Reply-To: <49657@nixpkgs.nixlore.dev>
 References: <49657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/2b907d2856ca3d85bb88928d12a85984b15e4007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/a3b45989701191708c7a3bc55dcf2b5e4b742880
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_automl/default.nix           | 31 +++++++++++++++++++
+ .../google_cloud_bigtable/default.nix         | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/google_cloud_automl/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/google_cloud_bigtable/default.nix
 
-diff --git a/pkgs/development/python-modules/google_cloud_automl/default.nix b/pkgs/development/python-modules/google_cloud_automl/default.nix
+diff --git a/pkgs/development/python-modules/google_cloud_bigtable/default.nix b/pkgs/development/python-modules/google_cloud_bigtable/default.nix
 new file mode 100644
-index 000000000000..c7775aac2932
+index 000000000000..7eeb41c56de7
 --- /dev/null
-+++ b/pkgs/development/python-modules/google_cloud_automl/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/google_cloud_bigtable/default.nix
+@@ -0,0 +1,33 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, enum34
++, grpc_google_iam_v1
 +, google_api_core
++, google_cloud_core
 +, pytest
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-cloud-automl";
-+  version = "0.1.1";
++  pname = "google-cloud-bigtable";
++  version = "0.31.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "793d463f78d22a822196cb3e34b247fbdba07eeae15ceadb911f5ccecd843f87";
++    sha256 = "b6c8572697b5fdc7fcb95d88f87b8c84cea5a7aef2d57d3de0d6a9e2b0e8424f";
 +  };
 +
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ enum34 google_api_core ];
++  checkInputs = [ pytest mock ];
++  propagatedBuildInputs = [ grpc_google_iam_v1 google_api_core google_cloud_core ];
 +
 +  checkPhase = ''
 +    pytest tests/unit
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Cloud AutoML API client library";
++    description = "Google Cloud Bigtable API client library";
 +    homepage = https://github.com/GoogleCloudPlatform/google-cloud-python;
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 079e0cf0a58c..35efb78b27c8 100644
+index 35efb78b27c8..5628c8720c57 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2442,6 +2442,8 @@ in {
+@@ -2450,6 +2450,8 @@ in {
  
-   google_cloud_asset = callPackage ../development/python-modules/google_cloud_asset { };
+   google_cloud_bigquery_datatransfer = callPackage ../development/python-modules/google_cloud_bigquery_datatransfer { };
  
-+  google_cloud_automl = callPackage ../development/python-modules/google_cloud_automl { };
++  google_cloud_bigtable = callPackage ../development/python-modules/google_cloud_bigtable { };
 +
-   google_cloud_core = callPackage ../development/python-modules/google_cloud_core { };
+   google_cloud_kms = callPackage ../development/python-modules/google_cloud_kms { };
  
-   google_cloud_bigquery = callPackage ../development/python-modules/google_cloud_bigquery { };
+   google_cloud_storage = callPackage ../development/python-modules/google_cloud_storage { };
