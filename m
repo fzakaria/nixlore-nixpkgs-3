@@ -1,15 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] R: update CRAN package set to snapshot 2018-10-28
-Date: Fri, 02 Nov 2018 16:51:40 +0000
-Message-ID: <49430.closed.1541177500@nixpkgs.nixlore.dev>
-In-Reply-To: <49430@nixpkgs.nixlore.dev>
-References: <49430@nixpkgs.nixlore.dev>
+Subject: Re: systemd timers can result in changed services not being restarted reliably
+Date: Fri, 02 Nov 2018 17:16:45 +0000
+Message-ID: <49415.c435449307@nixpkgs.nixlore.dev>
+In-Reply-To: <49415@nixpkgs.nixlore.dev>
+References: <49415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49430
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49415#issuecomment-435449307
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have filed one systemd issue that seems to be at least related: https://github.com/systemd/systemd/issues/10626
+
+I don't think the timer issue explains the full situation, because of the
+
+> 2 out of 7 machines
+
+from the issue description where consul didn't get restarted, only 1 had a systemd timer installed.
