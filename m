@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upgrade kicad 5.0.0 -> 5.0.1
-Date: Fri, 02 Nov 2018 00:33:42 +0000
-Message-ID: <49561.c435232620@nixpkgs.nixlore.dev>
-In-Reply-To: <49561@nixpkgs.nixlore.dev>
-References: <49561@nixpkgs.nixlore.dev>
+Subject: Re: boot/initrd regression in remote (ssh) cryptsetup of root partition in 18.09 vs 18.03
+Date: Fri, 02 Nov 2018 00:34:01 +0000
+Message-ID: <49578.c435232676@nixpkgs.nixlore.dev>
+In-Reply-To: <49578@nixpkgs.nixlore.dev>
+References: <49578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49561#issuecomment-435232620
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49578#issuecomment-435232676
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49561&attempt_id=8c70fd14-4438-4a71-aba7-a8d57c56178c)
+ I don't know what the proper way to do it is, but the easiest way to do this run [`cryptsetup-askpass`][cryptsetup-askpass] directly, and it will send the keys to the boot process over the ramfs. You can also use the internal interface of `cryptsetup-askpass` directly:
 
-Attempted: kicad
+```
+echo 'passphrase' > /crypt-ramfs/passphrase
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_oce.so
-shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_vrml.so
-shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_idf.so
-shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/python2.7/site-packages/_pcbnew.so
-shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/libkicad_3dsg.so.2.0.0
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib  /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/bin
-patching script interpreter paths in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1
-/nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/share/kicad/scripting/plugins/touch_slider_wizard.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1...
-```
+
+
+[cryptsetup-askpass]: https://github.com/NixOS/nixpkgs/blob/76977590faed8e57c8e7d43769e20a4cde3daa14/nixos/modules/system/boot/luksroot.nix#L307
