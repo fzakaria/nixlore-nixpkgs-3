@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor: 0.3.4.8 -> 0.3.4.9
-Date: Fri, 02 Nov 2018 18:59:42 +0000
-Message-ID: <49652.c435477028@nixpkgs.nixlore.dev>
-In-Reply-To: <49652@nixpkgs.nixlore.dev>
-References: <49652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
+Date: Fri, 02 Nov 2018 19:15:12 +0000
+Message-ID: <49649.c435480952@nixpkgs.nixlore.dev>
+In-Reply-To: <49649@nixpkgs.nixlore.dev>
+References: <49649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49652#issuecomment-435477028
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649#issuecomment-435480952
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49652&attempt_id=f985d507-20fb-45ad-80f3-25a3253471c7)
+In-tree uses of the utility appear to be mostly in update scripts
+which IMO are lower priority than build breakage or broken packages :).
 
-Attempted: tor
+On Fri, 02 Nov 2018 19:01:34 +0000 (UTC), GrahamC of Borg <notifications@github.com> wrote:
+>
+> Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49649&attempt_id=c5bff602-f2b2-4432-b1e1-71f0a65fea94)
+>
+> Attempted: jq
+>
+> Partial log (click to expand)
 
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d8z0r61hin2c50nfxa0djgc5yrxhsnxm-tor-0.3.4.9/bin
-patching script interpreter paths in /nix/store/d8z0r61hin2c50nfxa0djgc5yrxhsnxm-tor-0.3.4.9
-/nix/store/d8z0r61hin2c50nfxa0djgc5yrxhsnxm-tor-0.3.4.9/bin/torify: interpreter directive changed from " /bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/d8z0r61hin2c50nfxa0djgc5yrxhsnxm-tor-0.3.4.9...
-shrinking RPATHs of ELF executables and libraries in /nix/store/1f2pr6c6pjqq1mpanaxw1yi5yhj54fcn-tor-0.3.4.9-geoip
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/1f2pr6c6pjqq1mpanaxw1yi5yhj54fcn-tor-0.3.4.9-geoip
-checking for references to /build in /nix/store/1f2pr6c6pjqq1mpanaxw1yi5yhj54fcn-tor-0.3.4.9-geoip...
-/nix/store/d8z0r61hin2c50nfxa0djgc5yrxhsnxm-tor-0.3.4.9
-```
+>
+> ```
+> # XFAIL: 0
+> # FAIL:  0
+> # XPASS: 0
+> # ERROR: 0
+> ============================================================================
+> make[4]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
+> make[3]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
+> make[2]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
+> make[1]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
+> /nix/store/qpi120f4406yjg39k2imd10zjqa3bvdd-jq-1.6-bin
+> ```
+>
+>
+>
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/49649#issuecomment-435458846Non-text part: text/html
