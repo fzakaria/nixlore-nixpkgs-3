@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomachine-client: init at 6.3.6_1
-Date: Fri, 02 Nov 2018 23:01:11 +0000
-Message-ID: <49352.merged.1541199671@nixpkgs.nixlore.dev>
-In-Reply-To: <49352@nixpkgs.nixlore.dev>
-References: <49352@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Fri, 02 Nov 2018 23:09:25 +0000
+Message-ID: <49384.c435535026@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49352
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-435535026
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e8bed52ceeea609c4aa74148b56cdbc3dd06833.
+After help from multiple people I now see just hibernation test failing reproducibly in both branches.
