@@ -1,48 +1,31 @@
-From: "Pavan Rikhi" <pavan.rikhi+agit@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lightdm-mini-greeter: 0.3.2 -> 0.3.3
-Date: Fri, 02 Nov 2018 00:10:03 +0000
-Message-ID: <49619.patch.f926267282d0@nixpkgs.nixlore.dev>
-In-Reply-To: <49619@nixpkgs.nixlore.dev>
-References: <49619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade kicad 5.0.0 -> 5.0.1
+Date: Fri, 02 Nov 2018 00:33:42 +0000
+Message-ID: <49561.c435232620@nixpkgs.nixlore.dev>
+In-Reply-To: <49561@nixpkgs.nixlore.dev>
+References: <49561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49619/commits/f926267282d0fde34e869946ac0c1798c4e9b387
-X-GitHub-Login: prikhi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49561#issuecomment-435232620
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New upstream release.
----
- .../display-managers/lightdm-mini-greeter/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49561&attempt_id=8c70fd14-4438-4a71-aba7-a8d57c56178c)
 
-diff --git a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-index ef80aa00563f..cf5c30a1ead7 100644
---- a/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-+++ b/pkgs/applications/display-managers/lightdm-mini-greeter/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "lightdm-mini-greeter-${version}";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "prikhi";
-     repo = "lightdm-mini-greeter";
-     rev = version;
--    sha256 = "1g3lrh034w38hiq96b0xmghmlf87hcycwdh06dwkdksr0hl08wxy";
-+    sha256 = "1xlj5wqagp765rqw40ci4wir21qwyszasynk82x8308k5d3asvwb";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     description = "A minimal, configurable, single-user GTK3 LightDM greeter";
-     homepage = https://github.com/prikhi/lightdm-mini-greeter;
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ mnacamura ];
-+    maintainers = with maintainers; [ mnacamura prikhi ];
-     platforms = platforms.linux;
-   };
- }
+Attempted: kicad
+
+Partial log (click to expand)
+```
+shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_oce.so
+shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_vrml.so
+shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/kicad/plugins/3d/libs3d_plugin_idf.so
+shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/python2.7/site-packages/_pcbnew.so
+shrinking /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib/libkicad_3dsg.so.2.0.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/lib  /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/bin
+patching script interpreter paths in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1
+/nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1/share/kicad/scripting/plugins/touch_slider_wizard.py: interpreter directive changed from "/usr/bin/python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/gz8x1i4c3ryya94nk2pyjivk0qmpjg38-kicad-5.0.1...
+```
