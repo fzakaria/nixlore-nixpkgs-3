@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor: 0.3.4.8 -> 0.3.4.9
-Date: Fri, 02 Nov 2018 18:24:35 +0000
-Message-ID: <49652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor: 0.3.4.8 -> 0.3.4.9
+Date: Fri, 02 Nov 2018 18:24:36 +0000
+Message-ID: <49652.patch.c78761b5bdd8@nixpkgs.nixlore.dev>
+In-Reply-To: <49652@nixpkgs.nixlore.dev>
+References: <49652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49652/commits/c78761b5bdd814956364d851bbcb08cab4279876
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,25 @@ https://gitweb.torproject.org/tor.git/plain/ChangeLog?h=tor-0.3.4.9
 Please confirm the sha256 is correct for a verified tarball,
 I'm not setup (or know how offhand but docs look promising)
 to do this myself.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/tor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49652
-base-commit: f648605b4e521667baeeda71d8bf5573100bdb7b
+diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+index d7344884951c..d43b8598c18b 100644
+--- a/pkgs/tools/security/tor/default.nix
++++ b/pkgs/tools/security/tor/default.nix
+@@ -14,11 +14,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tor-0.3.4.8";
++  name = "tor-0.3.4.9";
+ 
+   src = fetchurl {
+     url = "https://dist.torproject.org/${name}.tar.gz";
+-    sha256 = "08qhzcmzxp5xr2l5721vagksqnnbrzzzy5hmz5y9r8lrq2r4qsl2";
++    sha256 = "0jhnvnp08hsfrzgsvg5xnfxyaw3nzgg9h24cwbwnz6iby20i05qs";
+   };
+ 
+   outputs = [ "out" "geoip" ];
