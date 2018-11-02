@@ -1,17 +1,27 @@
-From: "egraether" <egraether@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sourcetrail: init at 2018.3.55
-Date: Fri, 02 Nov 2018 13:07:20 +0000
-Message-ID: <47594.c435373770@nixpkgs.nixlore.dev>
-In-Reply-To: <47594@nixpkgs.nixlore.dev>
-References: <47594@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 15:40:56 +0000
+Message-ID: <47594.rc230418659@nixpkgs.nixlore.dev>
+In-Reply-To: <47594.patch.444ce2dbdf99@nixpkgs.nixlore.dev>
+References: <47594@nixpkgs.nixlore.dev> <47594.patch.444ce2dbdf99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#issuecomment-435373770
-X-GitHub-Login: egraether
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47594#discussion_r230418659
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On first start Sourcetrail tries to find the java installation with `which java`, then by looking at `$JAVA_HOME`, then some standard locations. If the libjvm.so library is found, then that path is automatically set. Otherwise you can enter it manually in the preferences.
+> diff --git a/pkgs/development/tools/sourcetrail/default.nix b/pkgs/development/tools/sourcetrail/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "sourcetrail-${version}";
+> +  version = "2018.3.55";
+> +
+> +  src = fetchurl {
+> +    name = "sourtrail.tar.gz";
+> +    url = "https://www.sourcetrail.com/downloads/${version}/linux/64bit";
 
-If the dlopen fails then the only reason I can think of is that Sourcetrail and the Java library are built for different architectures. Are you using the 64bit Sourcetrail build?
+This should be the 64-bit version. jdk is also 64-bit of course.
