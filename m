@@ -1,15 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.22.2 -> 2.22.3
-Date: Fri, 02 Nov 2018 08:53:36 +0000
-Message-ID: <49570.merged.1541148816@nixpkgs.nixlore.dev>
-In-Reply-To: <49570@nixpkgs.nixlore.dev>
-References: <49570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.contribs.zfc: enable for Coq 8.8
+Date: Fri, 02 Nov 2018 08:56:14 +0000
+Message-ID: <49635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49570
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49635
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71bde96d2bed4ffb3289109836ae9298aa4ebcc7.
+###### Motivation for this change
+
+This library is compatible with Coq 8.8!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49635
+base-commit: 71bde96d2bed4ffb3289109836ae9298aa4ebcc7
