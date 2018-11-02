@@ -1,12 +1,12 @@
 From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
-Date: Fri, 02 Nov 2018 20:35:48 +0000
-Message-ID: <49429.rc230500859@nixpkgs.nixlore.dev>
-In-Reply-To: <49429.patch.78dbe6954362@nixpkgs.nixlore.dev>
-References: <49429@nixpkgs.nixlore.dev> <49429.patch.78dbe6954362@nixpkgs.nixlore.dev>
+Date: Fri, 02 Nov 2018 20:37:55 +0000
+Message-ID: <49429.rc230501362@nixpkgs.nixlore.dev>
+In-Reply-To: <49429.rc230500859@nixpkgs.nixlore.dev>
+References: <49429@nixpkgs.nixlore.dev> <49429.rc230500859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#discussion_r230500859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#discussion_r230501362
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://osmcode.org/libosmium/";
 > +    licence = licences.boost;
 
-typo: should be "licen**s**es"
+Should I fix this in a new commit, or &mdash; as this was never a valid meta attributes set &mdash; rewrite the commit that introduced the typo?
