@@ -1,65 +1,31 @@
-From: "Langston Barrett" <langston.barrett@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folly: 2018.08.27.00 -> 2018.10.29.00
-Date: Fri, 02 Nov 2018 20:26:06 +0000
-Message-ID: <49656.patch.45db4162014e@nixpkgs.nixlore.dev>
-In-Reply-To: <49656@nixpkgs.nixlore.dev>
-References: <49656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yoda: 1.7.1 -> 1.7.3
+Date: Fri, 02 Nov 2018 20:26:09 +0000
+Message-ID: <49654.c435498679@nixpkgs.nixlore.dev>
+In-Reply-To: <49654@nixpkgs.nixlore.dev>
+References: <49654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49656/commits/45db4162014e32ac3039dbabe524766789c58413
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49654#issuecomment-435498679
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Folly disabled autotools-based builds in favor of CMake.
----
- pkgs/development/libraries/folly/default.nix | 27 +++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49654&attempt_id=ad29229b-b86a-4d1d-b739-2a9f0a4558ff)
 
-diff --git a/pkgs/development/libraries/folly/default.nix b/pkgs/development/libraries/folly/default.nix
-index 9694765bb93f..1598dafaad05 100644
---- a/pkgs/development/libraries/folly/default.nix
-+++ b/pkgs/development/libraries/folly/default.nix
-@@ -1,26 +1,29 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, boost, libevent
--, double-conversion, glog, google-gflags, python, libiberty, openssl }:
-+{ stdenv, fetchFromGitHub, cmake, boost, libevent, double-conversion, glog
-+, google-gflags, libiberty, openssl }:
- 
- stdenv.mkDerivation rec {
-   name = "folly-${version}";
--  version = "2018.08.27.00";
-+  version = "2018.10.29.00";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "folly";
-     rev = "v${version}";
--    sha256 = "0slnhn8q26mj23gm36c61b4ar857q8c844ifpvw4q329nndbrgcz";
-+    sha256 = "0bbp4w8wbawh3ilgkl7rwvbqkdczpvfn92f9lcvxj8sili0nldab";
-   };
- 
--  nativeBuildInputs = [ autoreconfHook python pkgconfig ];
--  buildInputs = [ libiberty boost libevent double-conversion glog google-gflags openssl ];
-+  nativeBuildInputs = [ cmake ];
- 
--  postPatch = "cd folly";
--  preBuild = ''
--    patchShebangs build
--  '';
--
--  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ];
-+  # See CMake/folly-deps.cmake in the Folly source tree.
-+  buildInputs = [
-+    boost
-+    double-conversion
-+    glog
-+    google-gflags
-+    libevent
-+    libiberty
-+    openssl
-+  ];
- 
-   enableParallelBuilding = true;
- 
+Attempted: rivet, fastnlo
+
+Partial log (click to expand)
+```
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.rivet-findid-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.rivet-config-wrapped: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.rivet-cmphistos-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.rivet-buildplugin-wrapped: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.rivet-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.make-plots-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1/bin/.make-pgfplots-wrapped: interpreter directive changed from " /usr/bin/env python" to "/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1...
+/nix/store/7bqqlg1a1r273wfyq6ybh9flj9zdyv1r-rivet-2.6.1
+/nix/store/3xr6zk3f5q33im8fd2hfcw1lw5imgmsm-fastnlo_toolkit-2.3.1pre-2402
+```
