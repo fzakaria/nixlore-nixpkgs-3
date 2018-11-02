@@ -1,44 +1,57 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
-Date: Fri, 02 Nov 2018 17:33:54 +0000
-Message-ID: <49649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jq: 1.5 -> 1.6 (!!)
+Date: Fri, 02 Nov 2018 17:33:55 +0000
+Message-ID: <49649.patch.ee9955f6bce3@nixpkgs.nixlore.dev>
+In-Reply-To: <49649@nixpkgs.nixlore.dev>
+References: <49649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649/commits/ee9955f6bce34d8c32307c394ad4feb66cd4ac70
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-WOOOOOOO
-
-Also, no longer requires specifying '.' when using in a chain/piping it!!
-
-Unsure impact on rebuilds, and looks to be used in a few scripts in-tree
-which should be checked to work as expected.
-
-But first, let's see what borg says :).
-
-(oh and I checked commit history and there are indeed commits that (claim)
-to fix the issue we had the Darwin strptime patch for)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(last release was in 2015! :))
 ---
+ pkgs/development/tools/jq/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49649
-base-commit: 469cce069bd5e723bbdf0d9d28ec024596f343d3
+diff --git a/pkgs/development/tools/jq/default.nix b/pkgs/development/tools/jq/default.nix
+index 712ec64bd416..7fe3be495ef0 100644
+--- a/pkgs/development/tools/jq/default.nix
++++ b/pkgs/development/tools/jq/default.nix
+@@ -2,30 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "jq-${version}";
+-  version="1.5";
++  version="1.6";
+ 
+   src = fetchurl {
+     url="https://github.com/stedolan/jq/releases/download/jq-${version}/jq-${version}.tar.gz";
+-    sha256="0g29kyz4ykasdcrb0zmbrp2jqs9kv1wz9swx849i2d1ncknbzln4";
++    sha256="1a76f46a652i2g333kfvrl6mp2w7whf6h1yly519izg4y967h9cn";
+   };
+ 
+   outputs = [ "bin" "doc" "man" "dev" "lib" "out" ];
+ 
+   buildInputs = [ oniguruma ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2015-8863.patch";
+-      url = https://github.com/stedolan/jq/commit/8eb1367ca44e772963e704a700ef72ae2e12babd.diff;
+-      sha256 = "18bjanzvklfzlzzd690y88725l7iwl4f6wnr429na5pfmircbpvh";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2016-4074.patch";
+-      url = https://patch-diff.githubusercontent.com/raw/stedolan/jq/pull/1214.diff;
+-      sha256 = "1w8bapnyp56di6p9casbfczfn8258rw0z16grydavdjddfm280l9";
+-    })
+-  ]
+-    ++ stdenv.lib.optional stdenv.isDarwin ./darwin-strptime-test.patch;
++  patches = stdenv.lib.optional stdenv.isDarwin ./darwin-strptime-test.patch;
+ 
+   patchFlags = [ "-p2" ]; # `src` subdir was introduced after v1.5 was released
+ 
