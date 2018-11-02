@@ -1,71 +1,68 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/37] pythonPackages.google_cloud_dns: init at 0.29.0
-Date: Fri, 02 Nov 2018 20:47:32 +0000
-Message-ID: <49657.patch.aeba5b010c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/37] pythonPAckages.webapp2: init at 2.5.2
+Date: Fri, 02 Nov 2018 20:47:33 +0000
+Message-ID: <49657.patch.9887696cae03@nixpkgs.nixlore.dev>
 In-Reply-To: <49657@nixpkgs.nixlore.dev>
 References: <49657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/aeba5b010c9f38033c32edfbcd9c6ac3bbecfa33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657/commits/9887696cae0301fb26a2237cf3faf433971b4d10
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../google_cloud_dns/default.nix              | 32 +++++++++++++++++++
+ .../python-modules/webapp2/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/google_cloud_dns/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webapp2/default.nix
 
-diff --git a/pkgs/development/python-modules/google_cloud_dns/default.nix b/pkgs/development/python-modules/google_cloud_dns/default.nix
+diff --git a/pkgs/development/python-modules/webapp2/default.nix b/pkgs/development/python-modules/webapp2/default.nix
 new file mode 100644
-index 000000000000..48d0c7429465
+index 000000000000..91ce52ff5adc
 --- /dev/null
-+++ b/pkgs/development/python-modules/google_cloud_dns/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/webapp2/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, google_api_core
-+, google_cloud_core
-+, pytest
-+, mock
++, webob
++, six
++, jinja2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "google-cloud-dns";
-+  version = "0.29.0";
++  pname = "webapp2";
++  version = "2.5.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "f6ea35676c59b6bfd4a2e6aa42670c6ed3505ba46f7117cdc953094e568f404e";
++    sha256 = "997db622a266bd64eb7fcc9cfe823efb69277544aa92064030c16acbfb2733a5";
 +  };
 +
-+  checkInputs = [ pytest mock ];
-+  propagatedBuildInputs = [ google_api_core google_cloud_core ];
++  # # error in tests when running with python 3+
++  doCheck = false;
 +
-+  checkPhase = ''
-+    pytest tests/unit
-+  '';
++  propagatedBuildInputs = [ webob six ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Google Cloud DNS API client library";
-+    homepage = https://github.com/GoogleCloudPlatform/google-cloud-python;
++    description = "Taking Google App Engine's webapp to the next level";
++    homepage = http://webapp-improved.appspot.com;
 +    license = licenses.asl20;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c28abc151a76..824e1452dec4 100644
+index 824e1452dec4..c641e23cab9e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2460,6 +2460,8 @@ in {
+@@ -716,6 +716,8 @@ in {
  
-   google_cloud_dlp = callPackage ../development/python-modules/google_cloud_dlp { };
+   vidstab = callPackage ../development/python-modules/vidstab { };
  
-+  google_cloud_dns = callPackage ../development/python-modules/google_cloud_dns { };
++  webapp2 = callPackage ../development/python-modules/webapp2 { };
 +
-   google_cloud_kms = callPackage ../development/python-modules/google_cloud_kms { };
+   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
  
-   google_cloud_storage = callPackage ../development/python-modules/google_cloud_storage { };
+   WazeRouteCalculator = callPackage ../development/python-modules/WazeRouteCalculator { };
