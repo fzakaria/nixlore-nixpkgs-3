@@ -1,31 +1,51 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pyre: fix darwin build
-Date: Fri, 02 Nov 2018 03:33:14 +0000
-Message-ID: <49629.patch.f422f8d0ad94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pyre: enable tests
+Date: Fri, 02 Nov 2018 03:33:15 +0000
+Message-ID: <49629.patch.c7c278dc0fdf@nixpkgs.nixlore.dev>
 In-Reply-To: <49629@nixpkgs.nixlore.dev>
 References: <49629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49629/commits/f422f8d0ad94cbb0ba1d0daf2c5a95e8ddf14a4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49629/commits/c7c278dc0fdf97aea865efebb76454df6b44af2b
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pyre/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/pyre/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/pyre/default.nix b/pkgs/development/tools/pyre/default.nix
-index 99e53610c01c..108f8bdb3ab0 100644
+index 108f8bdb3ab0..a0ea5f59f255 100644
 --- a/pkgs/development/tools/pyre/default.nix
 +++ b/pkgs/development/tools/pyre/default.nix
-@@ -77,7 +77,7 @@ let
-     description = "A performant type-checker for Python 3";
-     homepage = https://pyre-check.org;
-     license = licenses.mit;
--    platforms = with platforms; linux;
-+    platforms = ocamlPackages.ocaml.meta.platforms;
-     maintainers = with maintainers; [ teh ];
-   };
- };
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, ocamlPackages, makeWrapper, writeScript
+-, dune, python3, rsync, fetchpatch }:
++, dune, python3, rsync, fetchpatch, buck }:
+ let
+   # Manually set version - the setup script requires
+   # hg and git + keeping the .git directory around.
+@@ -120,6 +120,10 @@ in python3.pkgs.buildPythonApplication rec {
+     substituteInPlace scripts/build-pypi-package.sh \
+         --replace 'NIX_BINARY_FILE' '${pyre-bin}/bin/pyre.bin' \
+         --replace 'BUILD_ROOT="$(mktemp -d)"' "BUILD_ROOT=$(pwd)/build"
++    substituteInPlace client/buck.py \
++        --replace '"buck"' '"${buck}/bin/buck"'
++    substituteInPlace client/tests/buck_test.py \
++        --replace '"buck"' '"${buck}/bin/buck"'
+   '';
+ 
+   buildInputs = [ pyre-bin rsync ];
+@@ -128,6 +132,8 @@ in python3.pkgs.buildPythonApplication rec {
+     bash scripts/build-pypi-package.sh --version ${pyre-version} --bundle-typeshed ${typeshed}
+     cp -r build/dist dist
+   '';
+-
+-  doCheck = false; # can't open file 'nix_run_setup':
++  checkPhase = ''
++    sed -i 's/which python3/command -v python3/g' scripts/run-python-tests.sh
++    bash scripts/run-python-tests.sh
++  '';
+ }
