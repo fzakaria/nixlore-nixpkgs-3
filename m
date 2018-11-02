@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm-mini-greeter: v0.3.2 -> v0.3.3
-Date: Fri, 02 Nov 2018 02:04:00 +0000
-Message-ID: <49619.c435247427@nixpkgs.nixlore.dev>
-In-Reply-To: <49619@nixpkgs.nixlore.dev>
-References: <49619@nixpkgs.nixlore.dev>
+Subject: Package `arcan` and `durden`
+Date: Fri, 02 Nov 2018 02:06:43 +0000
+Message-ID: <49626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49619#issuecomment-435247427
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49626
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49619&attempt_id=39385e85-1a4f-4dab-9b02-4f2f8cbbc22d)
+## Package Request
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lightdm-mini-greeter
+Anyone want to collaborate? I will try my hand at packaging it in a bit, and will probably add it to the wayland/windowmanager overlay I'm maintaining along with a nixpkgs PR if I get it working.
 
-Partial log (click to expand)
-```
+* Arcan
+   * https://github.com/letoram/arcan
+   * "Arcan - [Display Server, Multimedia Framework, Game Engine] -> "Desktop Engine" http://arcan-fe.com"
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+* Durden
+   * https://github.com/letoram/durden
+   * "Desktop Environment for Arcan http://durden.arcan-fe.com"
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49626
