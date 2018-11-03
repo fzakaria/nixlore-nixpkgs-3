@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sat, 03 Nov 2018 15:42:24 +0000
-Message-ID: <49283.c435597395@nixpkgs.nixlore.dev>
-In-Reply-To: <49283@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev>
+Subject: Re: List of not up-to-date linux kernels in nixpkgs
+Date: Sat, 03 Nov 2018 15:43:00 +0000
+Message-ID: <49490.c435597430@nixpkgs.nixlore.dev>
+In-Reply-To: <49490@nixpkgs.nixlore.dev>
+References: <49490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#issuecomment-435597395
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49490#issuecomment-435597430
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir Sorry for the problems, have studied up on my git history rewriting enough to accomplish as requested.
+@dhess apparently it is possible now to also use the beagle board with mainline kernels.
+It should be a matter of copying the right dtb file.
