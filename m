@@ -1,88 +1,74 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/18] impl: init unstable at 2018-02-27
-Date: Sat, 03 Nov 2018 05:12:15 +0000
-Message-ID: <49669.patch.fce50a788065@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] iferr: init unstable at 2018-06-15
+Date: Sat, 03 Nov 2018 05:12:16 +0000
+Message-ID: <49669.patch.e2355c697335@nixpkgs.nixlore.dev>
 In-Reply-To: <49669@nixpkgs.nixlore.dev>
 References: <49669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669/commits/fce50a78806550974ddb4b402e72f4a00129fc96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669/commits/e2355c697335af7a8e132e6acf440418f79dd9e6
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/impl/default.nix | 30 +++++++++++++++++++++++++
- pkgs/development/tools/impl/deps.nix    | 11 +++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/tools/impl/default.nix
- create mode 100644 pkgs/development/tools/impl/deps.nix
+ pkgs/development/tools/iferr/default.nix | 28 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  3 ++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/iferr/default.nix
 
-diff --git a/pkgs/development/tools/impl/default.nix b/pkgs/development/tools/impl/default.nix
+diff --git a/pkgs/development/tools/iferr/default.nix b/pkgs/development/tools/iferr/default.nix
 new file mode 100644
-index 000000000000..69bbf8afe5ac
+index 000000000000..e2aebe9b2dc2
 --- /dev/null
-+++ b/pkgs/development/tools/impl/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/tools/iferr/default.nix
+@@ -0,0 +1,28 @@
 +{ buildGoPackage
 +, lib
 +, fetchFromGitHub
 +}:
 +
 +buildGoPackage rec {
-+  name = "impl-unstable-${version}";
-+  version = "2018-02-27";
-+  rev = "3d0f908298c49598b6aa84f101c69670e15d1d03";
++  name = "iferr-unstable-${version}";
++  version = "2018-06-15";
++  rev = "bb332a3b1d9129b6486c7ddcb7030c11b05cfc88";
 +
-+  goPackagePath = "github.com/josharian/impl";
++  goPackagePath = "github.com/koron/iferr";
 +
 +  src = fetchFromGitHub {
 +    inherit rev;
 +
-+    owner = "josharian";
-+    repo = "impl";
-+    sha256 = "0xpip20x5vclrl0by1760lg73v6lj6nmkbiazlskyvpkw44h8a7c";
++    owner = "koron";
++    repo = "iferr";
++    sha256 = "1nyqy1sgq2afiama4wy7wap8s03c0hiwwa0f6kwq3y59097rfc0c";
 +  };
 +
-+  goDeps = ./deps.nix;
-+
 +  meta = with lib; {
-+    description = "impl generates method stubs for implementing an interface.";
-+    homepage = https://github.com/josharian/impl;
++    description = ''Generate "if err != nil {" block'';
++    homepage = https://github.com/koron/iferr;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ kalbasit ];
 +    platforms = platforms.linux ++ platforms.darwin;
 +  };
 +}
-diff --git a/pkgs/development/tools/impl/deps.nix b/pkgs/development/tools/impl/deps.nix
-new file mode 100644
-index 000000000000..3477aaed6075
---- /dev/null
-+++ b/pkgs/development/tools/impl/deps.nix
-@@ -0,0 +1,11 @@
-+[
-+  {
-+    goPackagePath = "golang.org/x/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/tools";
-+      rev = "96e9e165b75e735822645eff82850b08c377be36";
-+      sha256 = "1zj9ck5sg9b0pphxybmvxf64hhcap7v7j37fx3v5aknf18crjjdg";
-+    };
-+  }
-+]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 79940d958a99..d9ddee1454f9 100644
+index d9ddee1454f9..536cb68dd17d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14767,6 +14767,8 @@ with pkgs;
+@@ -14718,13 +14718,14 @@ with pkgs;
  
-   gotests = callPackage ../development/tools/gotests { };
+   easyjson = callPackage ../development/tools/easyjson { };
  
-+  impl = callPackage ../development/tools/impl { };
++  iferr = callPackage ../development/tools/iferr { };
 +
-   quicktemplate = callPackage ../development/tools/quicktemplate { };
+   go-bindata = callPackage ../development/tools/go-bindata { };
  
-   gogoclient = callPackage ../os-specific/linux/gogoclient { };
+   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
+ 
+   go-protobuf = callPackage ../development/tools/go-protobuf { };
+ 
+-
+   go-symbols = callPackage ../development/tools/go-symbols { };
+ 
+   go-outline = callPackage ../development/tools/go-outline { };
