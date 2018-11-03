@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 11.4.3 -> 11.4.4
-Date: Sat, 03 Nov 2018 01:24:30 +0000
-Message-ID: <49663.c435550124@nixpkgs.nixlore.dev>
-In-Reply-To: <49663@nixpkgs.nixlore.dev>
-References: <49663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bup: 0.29.1 -> 0.29.2
+Date: Sat, 03 Nov 2018 01:28:41 +0000
+Message-ID: <49664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49663#issuecomment-435550124
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49664
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49663&attempt_id=f1c7b1e9-7ffe-49a3-bd85-039eb04f2ca6)
+https://github.com/bup/bup/blob/master/note/0.29.2-from-0.29.1.md
 
-Attempted: gitlab
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/rspec-stackprof: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/nbaqxqngzm4gs76fl2nxf7yr8hnalc15-wrapped-ruby-gitlab-env-11.4.4/bin/ruby"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/secpick: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/nbaqxqngzm4gs76fl2nxf7yr8hnalc15-wrapped-ruby-gitlab-env-11.4.4/bin/ruby"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/parallel-rsync-repos: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/rails: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/nbaqxqngzm4gs76fl2nxf7yr8hnalc15-wrapped-ruby-gitlab-env-11.4.4/bin/ruby"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/background_jobs: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/web: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/storage_check: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/nbaqxqngzm4gs76fl2nxf7yr8hnalc15-wrapped-ruby-gitlab-env-11.4.4/bin/ruby"
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4/share/gitlab/bin/changelog: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/nbaqxqngzm4gs76fl2nxf7yr8hnalc15-wrapped-ruby-gitlab-env-11.4.4/bin/ruby"
-checking for references to /build in /nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4...
-/nix/store/376jga8aihx2p3cv9q3fn5wdvz9zisqf-gitlab-11.4.4
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49664
+base-commit: 93f8ff68eaaac6e294ec4fa918bb6d445d6c73bf
