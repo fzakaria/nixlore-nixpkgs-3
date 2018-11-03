@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bcachefs root support
-Date: Sat, 03 Nov 2018 17:30:16 +0000
-Message-ID: <49671.rc230561848@nixpkgs.nixlore.dev>
-In-Reply-To: <49671.patch.482228919c80@nixpkgs.nixlore.dev>
-References: <49671@nixpkgs.nixlore.dev> <49671.patch.482228919c80@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 17:33:27 +0000
+Message-ID: <49671.rc230561968@nixpkgs.nixlore.dev>
+In-Reply-To: <49671.rc230561848@nixpkgs.nixlore.dev>
+References: <49671@nixpkgs.nixlore.dev> <49671.rc230561848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49671#discussion_r230561848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49671#discussion_r230561968
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    for device in $device
 
-if device is changing from a single item to multiple, it should probably be renamed to devices
+Why make this change anyway?
