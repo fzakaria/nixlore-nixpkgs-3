@@ -1,34 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bup: 0.29.1 -> 0.29.2
-Date: Sat, 03 Nov 2018 01:28:41 +0000
-Message-ID: <49664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bup: 0.29.1 -> 0.29.2
+Date: Sat, 03 Nov 2018 01:28:42 +0000
+Message-ID: <49664.patch.7959f77fadb4@nixpkgs.nixlore.dev>
+In-Reply-To: <49664@nixpkgs.nixlore.dev>
+References: <49664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49664/commits/7959f77fadb43616b1244a61b8a1c46cced4efa0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/bup/bup/blob/master/note/0.29.2-from-0.29.1.md
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/bup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49664
-base-commit: 93f8ff68eaaac6e294ec4fa918bb6d445d6c73bf
+diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
+index f24e89fcc840..bf10f556b6bb 100644
+--- a/pkgs/tools/backup/bup/default.nix
++++ b/pkgs/tools/backup/bup/default.nix
+@@ -5,7 +5,7 @@
+ 
+ assert par2Support -> par2cmdline != null;
+ 
+-let version = "0.29.1"; in
++let version = "0.29.2"; in
+ 
+ with stdenv.lib;
+ 
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     repo = "bup";
+     owner = "bup";
+     rev = version;
+-    sha256 = "0wdr399jf64zzzsdvldhrwvnh5xpbghjvslr1j2cwr5y4i36znxf";
++    sha256 = "17lpbyhf43gcln5s43m2zzgichcx7jq6ragcawfklw6svg1vnj89";
+   };
+ 
+   buildInputs = [
