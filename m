@@ -1,23 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] gitlab fixes
-Date: Sat, 03 Nov 2018 16:16:41 +0000
-Message-ID: <49682.rc230559939@nixpkgs.nixlore.dev>
-In-Reply-To: <49682.rc230554647@nixpkgs.nixlore.dev>
-References: <49682@nixpkgs.nixlore.dev> <49682.rc230554647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightdm-mini-greeter: 0.3.3 -> 0.3.4
+Date: Sat, 03 Nov 2018 16:19:11 +0000
+Message-ID: <49655.c435600421@nixpkgs.nixlore.dev>
+In-Reply-To: <49655@nixpkgs.nixlore.dev>
+References: <49655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49682#discussion_r230559939
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49655#issuecomment-435600421
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -305,7 +296,6 @@ in {
->  
->        initialRootPassword = mkOption {
->          type = types.str;
-> -        default = "UseNixOS!";
-
-Now or previously?
-Now evaluation will not pass without specifying one, previously it would've used the default on the first run.
+@GrahamcOfBorg build lightdm-mini-greeter
