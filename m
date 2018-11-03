@@ -1,31 +1,20 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
-Date: Sat, 03 Nov 2018 22:02:51 +0000
-Message-ID: <49147.c435624404@nixpkgs.nixlore.dev>
-In-Reply-To: <49147@nixpkgs.nixlore.dev>
-References: <49147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Implement rfc0035: default `name` from `pname`
+Date: Sat, 03 Nov 2018 23:47:36 +0000
+Message-ID: <49398.c435629827@nixpkgs.nixlore.dev>
+In-Reply-To: <49398@nixpkgs.nixlore.dev>
+References: <49398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435624404
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398#issuecomment-435629827
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49147&attempt_id=6aa1b597-4b72-47f2-be70-88e048f458b7)
+Is someone working on the fallout this causes re:pname/name violations? Surprised that wasn't done as part of the PR or explicitly discussed at least....
 
-Attempted: python36Packages.imageio
+Anyway happily it seems to be just one package blocking my eval so no big deal :).
+(modemmanager)
 
-Partial log (click to expand)
-```
-    warnings.warn("%s%s" % (e, warn))
-
-tests/test_pillow.py::test_png
-  /nix/store/5w6p7s9xvrd8akk3z40bbqwasfhqamv2-python3.6-imageio-2.4.1/lib/python3.6/site-packages/imageio/plugins/pillow.py:317: UserWarning: PIL PNG writer cannot produce interlaced images.
-    warn("PIL PNG writer cannot produce interlaced images.")
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
-======== 56 passed, 67 skipped, 3 xfailed, 5 warnings in 37.31 seconds =========
-pytestcachePhase
-/nix/store/5w6p7s9xvrd8akk3z40bbqwasfhqamv2-python3.6-imageio-2.4.1
-```
+EDIT: just kidding that's not the only one.
