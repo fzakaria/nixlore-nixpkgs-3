@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pyre: 0.0.14 -> 0.0.17
-Date: Sat, 03 Nov 2018 02:03:52 +0000
-Message-ID: <49629.c435552326@nixpkgs.nixlore.dev>
-In-Reply-To: <49629@nixpkgs.nixlore.dev>
-References: <49629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tootle: 0.1.5 -> 0.2.0
+Date: Sat, 03 Nov 2018 02:06:34 +0000
+Message-ID: <49665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49629#issuecomment-435552326
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49665
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49629&attempt_id=b6731f4e-9005-4a67-8abc-813723773c60)
+https://github.com/bleakgrey/tootle/releases/tag/0.2.0
 
-Attempted: pyre
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-Ran 57 tests in 12.013s
+###### Things done
 
-OK
-[][][][]{}[][][][][][]
-[][][][]{}[][][][][][]
-[][][][]{}[][][][][][]
-[][][][]{}[][][][][][]
-[][][][]{}[][][][][][]
-[][][][]{}[][][][][][]
-/nix/store/rczaxis205i5x0lsmmabc4hz96h2gxpa-pyre-check-0.0.17
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49665
+base-commit: 8bae7d328e072901386ff1bb255b56484a606ee1
