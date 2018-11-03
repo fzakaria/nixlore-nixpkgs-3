@@ -1,21 +1,15 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ripasso: package request
-Date: Sat, 03 Nov 2018 11:18:33 +0000
-Message-ID: <49681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 11.4.3 -> 11.4.4
+Date: Sat, 03 Nov 2018 11:24:15 +0000
+Message-ID: <49663.merged.1541244255@nixpkgs.nixlore.dev>
+In-Reply-To: <49663@nixpkgs.nixlore.dev>
+References: <49663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49681
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49663
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`ripasso` is a replacement for gopass that also comes with Qt5 and GTK3 UIs.
-
-It's also written in Rust.
-
-I'm going to try to package this in the next few days.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49681
+Merged into master as a36f49b9d6317e56e58bba456c85b47a7bc382b5.
