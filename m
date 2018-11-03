@@ -1,15 +1,27 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sat, 03 Nov 2018 12:46:53 +0000
-Message-ID: <49283.c435585214@nixpkgs.nixlore.dev>
-In-Reply-To: <49283@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
+Date: Sat, 03 Nov 2018 14:36:08 +0000
+Message-ID: <49147.rc230557150@nixpkgs.nixlore.dev>
+In-Reply-To: <49147.patch.48daa12b5f28@nixpkgs.nixlore.dev>
+References: <49147@nixpkgs.nixlore.dev> <49147.patch.48daa12b5f28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#issuecomment-435585214
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#discussion_r230557150
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you cleanup the git history a bit like I did a few days before you pushed your latest changes. I think the merge of master should go away and also a few of those commits should be stashed together.
+> diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+> @@ -1,28 +1,38 @@
+> [...]
+> +    export IMAGEIO_NO_INTERNET="true"
+> +    export HOME="$(mktemp -d)"
+>      py.test
+>    '';
+>  
+> -  # Tries to write in /var/tmp/.imageio
+> -  doCheck = false;
+> +  doCheck = true;
+
+No need for this as it is the default for `buildPython*`.
