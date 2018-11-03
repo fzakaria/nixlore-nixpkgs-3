@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sat, 03 Nov 2018 00:48:49 +0000
-Message-ID: <49283.c435547584@nixpkgs.nixlore.dev>
-In-Reply-To: <49283@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Disallow references to nativeBuildInputs
+Date: Sat, 03 Nov 2018 00:52:59 +0000
+Message-ID: <49417.c435547931@nixpkgs.nixlore.dev>
+In-Reply-To: <49417@nixpkgs.nixlore.dev>
+References: <49417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#issuecomment-435547584
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49417#issuecomment-435547931
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andir I hope this entry will suffice. If not please let me know. Thank you.
+@grahamcofborg eval
