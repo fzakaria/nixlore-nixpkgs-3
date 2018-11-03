@@ -1,30 +1,28 @@
-From: "Renato Alves" <alves.rjc@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc-8.2.1-binary: Patch shebang causing failures in Centos 6
-Date: Sat, 03 Nov 2018 16:32:04 +0000
-Message-ID: <49698.patch.9515c4b6c1e1@nixpkgs.nixlore.dev>
-In-Reply-To: <49698@nixpkgs.nixlore.dev>
-References: <49698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: init at 0.16.2
+Date: Sat, 03 Nov 2018 16:39:49 +0000
+Message-ID: <49633.rc230560558@nixpkgs.nixlore.dev>
+In-Reply-To: <49633.patch.08699733bbf3@nixpkgs.nixlore.dev>
+References: <49633@nixpkgs.nixlore.dev> <49633.patch.08699733bbf3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49698/commits/9515c4b6c1e1c9f226718cfca63b2a303bc736cc
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49633#discussion_r230560558
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.2.1-binary.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp * $out/bin/
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://pulumi.io/;
+> +    description = "Pulumi is a cloud development platform that makes creating cloud programs easy and productive.";
 
-diff --git a/pkgs/development/compilers/ghc/8.2.1-binary.nix b/pkgs/development/compilers/ghc/8.2.1-binary.nix
-index 6caeaf20f64c..626c0d8ca9c2 100644
---- a/pkgs/development/compilers/ghc/8.2.1-binary.nix
-+++ b/pkgs/development/compilers/ghc/8.2.1-binary.nix
-@@ -75,6 +75,7 @@ stdenv.mkDerivation rec {
-     # Some scripts used during the build need to have their shebangs patched
-     ''
-       patchShebangs ghc-${version}/utils/
-+      patchShebangs ghc-${version}/configure
-     '' +
- 
-     # Strip is harmful, see also below. It's important that this happens
+No period at the end of the short description
+https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
