@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Implement rfc0035: default `name` from `pname`
-Date: Sat, 03 Nov 2018 21:33:36 +0000
-Message-ID: <49398.merged.1541280816@nixpkgs.nixlore.dev>
-In-Reply-To: <49398@nixpkgs.nixlore.dev>
-References: <49398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
+Date: Sat, 03 Nov 2018 21:46:29 +0000
+Message-ID: <49147.c435623370@nixpkgs.nixlore.dev>
+In-Reply-To: <49147@nixpkgs.nixlore.dev>
+References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435623370
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fc7d5eb83804e10ae55b1ae9b102f88b1ea2b08.
+@dotlambda Fixed the `doCheck`
