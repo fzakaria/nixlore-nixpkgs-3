@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
-Date: Sat, 03 Nov 2018 00:49:17 +0000
-Message-ID: <49649.c435547619@nixpkgs.nixlore.dev>
-In-Reply-To: <49649@nixpkgs.nixlore.dev>
-References: <49649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: refactor and fix test
+Date: Sat, 03 Nov 2018 00:49:20 +0000
+Message-ID: <49658.c435547625@nixpkgs.nixlore.dev>
+In-Reply-To: <49658@nixpkgs.nixlore.dev>
+References: <49658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649#issuecomment-435547619
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49658#issuecomment-435547625
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49649&attempt_id=d6b7c473-8bce-440d-9d5f-ef7c814cf5fe)
+Thanks a lot for taking care of this! :tada: 
 
-Attempted: jq
+Test looks good. I also instantiated manually, and tinkered around in the web interface a bit.
 
-Partial log (click to expand)
-```
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 0
-# ERROR: 0
-============================================================================
-make[4]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[3]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[2]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-make[1]: Leaving directory '/private/tmp/nix-build-jq-1.6.drv-0/jq-1.6'
-/nix/store/qpi120f4406yjg39k2imd10zjqa3bvdd-jq-1.6-bin
-```
+Did not yet test cloning via ssh/https (which we could probably do in the test as well, depending on how complex it is to add a test project), but the tests now do something, and don't fail anymore.
+
+GitLab complained I should update from 11.4.3 to 11.4.4: https://about.gitlab.com/2018/11/01/critical-security-release-gitlab-11-dot-4-dot-4-released/ - will do that in a followup PR.
