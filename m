@@ -1,26 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: google-compute-engine OSLogin
-Date: Sat, 03 Nov 2018 16:06:25 +0000
-Message-ID: <49696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [18.09] ansible: 2.5.2 -> 2.5.11 and 2.6.2 -> 2.6.7
+Date: Sat, 03 Nov 2018 16:09:08 +0000
+Message-ID: <49697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49696
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49697
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Google Cloud added a new method to seed the machine with SSH keys called OSLogin. It would be nice if NixOS was able to support this, it makes the "SSH" button on the Cloud Console much faster.
+###### Motivation for this change
 
-See https://github.com/GoogleCloudPlatform/compute-image-packages/tree/master/google_compute_engine_oslogin
+Partial backport of #48082 to address [CVE-2018-16837](https://bugzilla.redhat.com/show_bug.cgi?id=1640642) in v2.5.x and v2.6.x
 
-I intend to work on this soon-ish and this is my issue to track it
+/cc @jgeerds @joamaki @sengaya
 
-/cc @rickynils @srhb
+###### Things done
 
-See also:
-* https://github.com/NixOS/nixpkgs/issues/24273
-* https://github.com/NixOS/nixpkgs/issues/6991
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49696
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49697
+base-commit: 0f4978267a09ab064c610a8470a6181ccf5aa482
