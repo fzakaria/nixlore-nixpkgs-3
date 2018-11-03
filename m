@@ -1,28 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: init at 0.16.2
-Date: Sat, 03 Nov 2018 16:39:49 +0000
-Message-ID: <49633.rc230560558@nixpkgs.nixlore.dev>
-In-Reply-To: <49633.patch.08699733bbf3@nixpkgs.nixlore.dev>
-References: <49633@nixpkgs.nixlore.dev> <49633.patch.08699733bbf3@nixpkgs.nixlore.dev>
+Subject: Re: Chromecast doesn't work with NixOS firewall enabled
+Date: Sat, 03 Nov 2018 16:41:50 +0000
+Message-ID: <49630.c435602282@nixpkgs.nixlore.dev>
+In-Reply-To: <49630@nixpkgs.nixlore.dev>
+References: <49630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49633#discussion_r230560558
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49630#issuecomment-435602282
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp * $out/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://pulumi.io/;
-> +    description = "Pulumi is a cloud development platform that makes creating cloud programs easy and productive.";
+The first step towards a solution will be to research and document which ports need to be open for chromecast to work.
 
-No period at the end of the short description
-https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
+Whether modules/services should open firewall ports in NixOS is an unresolved and controversial topic, see e.g. discussion in #19504. I personally prefer to control the firewall centrally in my NixOS config over multiple modules each doing "something'.
