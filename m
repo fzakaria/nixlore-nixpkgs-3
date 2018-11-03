@@ -1,15 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ansible: Update to latest supported releases
-Date: Sat, 03 Nov 2018 15:09:53 +0000
-Message-ID: <48082.c435595049@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 15:12:15 +0000
+Message-ID: <48082.c435595242@nixpkgs.nixlore.dev>
 In-Reply-To: <48082@nixpkgs.nixlore.dev>
 References: <48082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48082#issuecomment-435595049
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48082#issuecomment-435595242
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security label because of [CVE-2018-16837](https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2018-16837)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48082&attempt_id=ff3683b5-d79a-415b-b431-dbe7925f3362)
+
+Attempted: ansible_2_5, ansible_2_6, ansible_2_7
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-inventory-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-galaxy-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-doc-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-console-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-connection-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-config-wrapped'...
+wrapping `/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1/bin/.ansible-wrapped'...
+/nix/store/w0754jaq2zmnrmh22b3kwf7hvssk7l6d-python2.7-ansible-2.5.11
+/nix/store/dkcy3y5vb4y3v1918y3iv6fv9ycbdn98-python2.7-ansible-2.6.7
+/nix/store/dvjvnd39fd84wiakd2hcv9hhlc69jjcg-python2.7-ansible-2.7.1
+```
