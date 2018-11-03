@@ -1,15 +1,17 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: browserpass module doesn't work with firefox from nixpkgs-mozilla
-Date: Sat, 03 Nov 2018 10:46:51 +0000
-Message-ID: <49678.closed.1541242011@nixpkgs.nixlore.dev>
-In-Reply-To: <49678@nixpkgs.nixlore.dev>
-References: <49678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jq: 1.5 -> 1.6 (!!!!)
+Date: Sat, 03 Nov 2018 10:46:55 +0000
+Message-ID: <49649.r171323717@nixpkgs.nixlore.dev>
+In-Reply-To: <49649@nixpkgs.nixlore.dev>
+References: <49649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49678
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49649#pullrequestreview-171323717
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Profpatsch <Profpatsch@users.noreply.github.com>
