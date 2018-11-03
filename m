@@ -1,40 +1,104 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] Provide all the binaries needed by the vim-go plugin
-Date: Sat, 03 Nov 2018 05:11:59 +0000
-Message-ID: <49669@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] asmfmt: init at 1.1
+Date: Sat, 03 Nov 2018 05:12:00 +0000
+Message-ID: <49669.patch.126e64e658ad@nixpkgs.nixlore.dev>
+In-Reply-To: <49669@nixpkgs.nixlore.dev>
+References: <49669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669/commits/126e64e658ad41852637a92c48382fab34d86ff4
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The vim-go plugin requires some external binaries to function properly, this change patches the plugin with the PATH that provides all the binaries it needs.
-
-I tested the plugin with:
-```shell
-nix-shell -I nixpkgs=. --pure -p 'with import <nixpkgs> {}; neovim.override { configure = { vam.pluginDictionaries = [ "vim-go" ]; }; }'
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/asmfmt/default.nix | 37 +++++++++++++++++++++++
+ pkgs/development/tools/asmfmt/deps.nix    | 20 ++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 3 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/tools/asmfmt/default.nix
+ create mode 100644 pkgs/development/tools/asmfmt/deps.nix
 
-replaces #49498
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49669
-base-commit: 5ea21ad32add0d94ea9bef5e56caec97febf8937
+diff --git a/pkgs/development/tools/asmfmt/default.nix b/pkgs/development/tools/asmfmt/default.nix
+new file mode 100644
+index 000000000000..d2cb7e807b58
+--- /dev/null
++++ b/pkgs/development/tools/asmfmt/default.nix
+@@ -0,0 +1,37 @@
++{ buildGoPackage
++, lib
++, fetchFromGitHub
++, fetchpatch
++}:
++
++buildGoPackage rec {
++  name = "asmfmt-${version}";
++  version = "1.1";
++
++  goPackagePath = "github.com/klauspost/asmfmt";
++
++  src = fetchFromGitHub {
++    owner = "klauspost";
++    repo = "asmfmt";
++    rev = "v${version}";
++    sha256 = "08mybfizcvck460axakycz9ndzcgwqilp5mmgm4bl8hfrn36mskw";
++  };
++
++  patches = [
++    (fetchpatch {
++      excludes = ["README.md"];
++      url = "https://github.com/klauspost/asmfmt/commit/39a37c8aed8095e0fdfb07f78fc8acbd465d9627.patch";
++      sha256 = "18bc77l87mf0yvqc3adlakxz6wflyqfsc2wrmh9q0nlqghlmnw5k";
++    })
++  ];
++
++  goDeps = ./deps.nix;
++
++  meta = with lib; {
++    description = "Go Assembler Formatter";
++    homepage = https://github.com/klauspost/asmfmt;
++    license = licenses.mit;
++    maintainers = with maintainers; [ kalbasit ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/development/tools/asmfmt/deps.nix b/pkgs/development/tools/asmfmt/deps.nix
+new file mode 100644
+index 000000000000..0288fc206d49
+--- /dev/null
++++ b/pkgs/development/tools/asmfmt/deps.nix
+@@ -0,0 +1,20 @@
++[
++  {
++    goPackagePath = "golang.org/x/tools";
++    fetch = {
++      type = "git";
++      url = "https://go.googlesource.com/tools";
++      rev = "3a10b9bf0a52df7e992a8c3eb712a86d3c896c75";
++      sha256 = "19f3dijcc54jnd7458jab2dgpd0gzccmv2qympd9wi8cc8jpnhws";
++    };
++  }
++  {
++    goPackagePath = "sourcegraph.com/sqs/goreturns";
++    fetch = {
++      type = "git";
++      url = "https://github.com/sqs/goreturns";
++      rev = "538ac601451833c7c4449f8431d65d53c1c60e41";
++      sha256 = "0gcplch8zmcgwl6xvcffxg50g3xnf60n7dlqxgn51179qcjr354p";
++    };
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 62cef2d50689..9ee9fc5ccd29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -801,6 +801,8 @@ with pkgs;
+   };
+   aria = aria2;
+ 
++  asmfmt = callPackage ../development/tools/asmfmt { };
++
+   aspcud = callPackage ../tools/misc/aspcud { };
+ 
+   at = callPackage ../tools/system/at { };
