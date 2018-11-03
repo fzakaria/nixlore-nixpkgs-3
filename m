@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] gitlab fixes
-Date: Sat, 03 Nov 2018 12:17:00 +0000
-Message-ID: <49682.c435583379@nixpkgs.nixlore.dev>
-In-Reply-To: <49682@nixpkgs.nixlore.dev>
-References: <49682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] release-lib: Cache cross nixpkgs evals too, and other fixes
+Date: Sat, 03 Nov 2018 12:17:17 +0000
+Message-ID: <49565.c435583397@nixpkgs.nixlore.dev>
+In-Reply-To: <49565@nixpkgs.nixlore.dev>
+References: <49565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49682#issuecomment-435583379
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49565#issuecomment-435583397
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49682&attempt_id=e72dbb54-e7ee-4a4f-b7e5-f98150f9fdf7)
+This PR breaks the https://hydra.nixos.org/jobset/nixpkgs/haskell-updates job. It's evaluation is driven by  https://github.com/peti/ci/blob/master/haskell-nixpkgs.nix which has worked fine for years, but now I'm getting plenty of evaluation errors:
 
-Attempted: tests.gitlab
-
-Partial log (click to expand)
-```
-gitlab: exit status 1
-syncing
-gitlab: running command: sync
-gitlab: exit status 0
-test script finished in 1596.85s
-cleaning up
-killing gitlab (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/2cv8hf6836xyiggwzj7hhj39393r6635-vm-test-run-gitlab
-```
+~~~
+error: while evaluating 'setAttrByPath' at /home/simons/.nix-defexpr/lib/attrsets.nix:57:29, called from /home/simons/.nix-defexpr/lib/attrsets.nix:60:41:
+while evaluating 'getAttrFromPath' at /home/simons/.nix-defexpr/lib/attrsets.nix:73:31, called from /home/simons/src/ci/haskell-nixpkgs.nix:28:72:
+while evaluating 'attrByPath' at /home/simons/.nix-defexpr/lib/attrsets.nix:24:35, called from /home/simons/.nix-defexpr/lib/attrsets.nix:75:8:
+value is a function while a set was expected, at /home/simons/.nix-defexpr/pkgs/top-level/release-lib.nix:12:6
+~~~
