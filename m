@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tootle: 0.1.5 -> 0.2.0
-Date: Sat, 03 Nov 2018 02:20:59 +0000
-Message-ID: <49665.c435553268@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 02:21:15 +0000
+Message-ID: <49665.c435553283@nixpkgs.nixlore.dev>
 In-Reply-To: <49665@nixpkgs.nixlore.dev>
 References: <49665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49665#issuecomment-435553268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49665#issuecomment-435553283
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49665&attempt_id=4d09bc8e-704f-417d-baee-1e5c066e4cc9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49665&attempt_id=7fd27af4-767d-4eb7-b665-08c2e7636281)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: tootle
+Attempted: tootle
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+glibPreFixupPhase
+post-installation fixup
+Wrapping program /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0/bin/com.github.bleakgrey.tootle
+shrinking RPATHs of ELF executables and libraries in /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0
+shrinking /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0/bin/.com.github.bleakgrey.tootle-wrapped
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0/bin
+patching script interpreter paths in /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0
+checking for references to /build in /nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0...
+/nix/store/qslmnj6fdbbndqjf8rsfb8md3c3pbl51-tootle-0.2.0
 ```
