@@ -1,33 +1,68 @@
-From: "jethrokuan" <jethrokuan@users.noreply.github.com>
+From: "Jethro Kuan" <jethrokuan95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] gin-config: init
-Date: Sat, 03 Nov 2018 09:26:43 +0000
-Message-ID: <49676@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] gin-config: init
+Date: Sat, 03 Nov 2018 09:26:44 +0000
+Message-ID: <49676.patch.87f5927d6488@nixpkgs.nixlore.dev>
+In-Reply-To: <49676@nixpkgs.nixlore.dev>
+References: <49676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676/commits/87f5927d6488a1fc70a395998295d21a66fc8c07
 X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add new python package `gin-config`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/gin-config/default.nix     | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gin-config/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49676
-base-commit: b6b4f702ff48f9549cdbe5c1e7ea3059b99324a9
+diff --git a/pkgs/development/python-modules/gin-config/default.nix b/pkgs/development/python-modules/gin-config/default.nix
+new file mode 100644
+index 000000000000..44ae1bd30af3
+--- /dev/null
++++ b/pkgs/development/python-modules/gin-config/default.nix
+@@ -0,0 +1,29 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++, enum34
++, absl-py
++, tensorflow
++}:
++
++buildPythonPackage rec {
++  pname = "gin-config";
++  version = "0.1.1.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1zqzhg8nqdqjx0sjrsrs9bpyiaqqlyihqhhy2ijrpp62x9rjllga";
++
++  };
++
++  buildInputs = [ six enum34 tensorflow ];
++  checkInputs = [ absl-py tensorflow ];
++
++  meta = with lib; {
++    homepage = https://github.com/google/gin-config;
++    description = "Gin provides a lightweight configuration framework for Python, based on dependency injection.";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ jethrokuan ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 381cdea938e2..6ecb8d34da4a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -352,6 +352,8 @@ in {
+ 
+   gidgethub = callPackage ../development/python-modules/gidgethub { };
+ 
++  gin-config = callPackage ../development/python-modules/gin-config { };
++
+   globus-sdk = callPackage ../development/python-modules/globus-sdk { };
+ 
+   goocalendar = callPackage ../development/python-modules/goocalendar { };
