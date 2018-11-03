@@ -1,15 +1,33 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.prettytable: 0.7.1 -> 0.7.2
-Date: Sat, 03 Nov 2018 09:43:02 +0000
-Message-ID: <49675.c435574537@nixpkgs.nixlore.dev>
-In-Reply-To: <49675@nixpkgs.nixlore.dev>
-References: <49675@nixpkgs.nixlore.dev>
+Subject: browserpass module doesn't work with firefox from nixpkgs-mozilla
+Date: Sat, 03 Nov 2018 09:43:21 +0000
+Message-ID: <49678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49675#issuecomment-435574537
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49678
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is that the PR is opened against master, so I don't think it makes sense to rebase onto `staging` - as you can see, hundreds of commits are pulled in.
+## Issue description
+The browserpass module drops specific files for chromium, not so for Firefox. Instead it does:
+```
+ nixpkgs.config.firefox.enableBrowserpass = true;
+```
+
+This results in the module not being properly activated for other firefox installs, such as from nixpkgs-mozilla.
+
+Maybe we can add extra firefox support and/or put it behind a flag.
+
+### Steps to reproduce
+
+Try to use `firefox-nightly` and `browserpass`.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49678
