@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] polar-bookshelf: init at 1.0.11
-Date: Sat, 03 Nov 2018 17:37:37 +0000
-Message-ID: <48610.r171335233@nixpkgs.nixlore.dev>
-In-Reply-To: <48610@nixpkgs.nixlore.dev>
-References: <48610@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud doesn't create the needed groups
+Date: Sat, 03 Nov 2018 21:30:48 +0000
+Message-ID: <48881.c435622383@nixpkgs.nixlore.dev>
+In-Reply-To: <48881@nixpkgs.nixlore.dev>
+References: <48881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48610#pullrequestreview-171335233
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48881#issuecomment-435622383
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@flokli couldn't it default to another group than nginx and use nginx only if activated ?
+I was just trying out the module with the hope it would be straigthforward to setup so I don't think I will contribute in the short future.
