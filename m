@@ -1,15 +1,20 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/google-network-daemon: systemd job type simple instead of oneshot
-Date: Sat, 03 Nov 2018 21:08:31 +0000
-Message-ID: <49692.c435621084@nixpkgs.nixlore.dev>
-In-Reply-To: <49692@nixpkgs.nixlore.dev>
-References: <49692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-samus: remove
+Date: Sat, 03 Nov 2018 21:23:02 +0000
+Message-ID: <49710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49692#issuecomment-435621084
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49710
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rickynils ok thanks, I just wanted to double-check my assumptions. master is already fixed thanks to @srhb so it's all good.
+The package is out-of-date and has no maintainer.
+I don't own a chromebook device and therefore don't know
+if an mainline kernel could be used instead.
+cc @lheckemann @zohl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49710
+base-commit: 1fddf2b68996b56804a24b67191e4d883943057d
