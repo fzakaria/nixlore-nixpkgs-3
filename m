@@ -1,19 +1,22 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] pythonPackages.google-cloud-*: init all 37 modules
-Date: Sat, 03 Nov 2018 13:50:44 +0000
-Message-ID: <49657.c435589436@nixpkgs.nixlore.dev>
-In-Reply-To: <49657@nixpkgs.nixlore.dev>
-References: <49657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.09] gitlab fixes
+Date: Sat, 03 Nov 2018 13:50:56 +0000
+Message-ID: <49682.c435589446@nixpkgs.nixlore.dev>
+In-Reply-To: <49682@nixpkgs.nixlore.dev>
+References: <49682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657#issuecomment-435589436
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49682#issuecomment-435589446
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know this would require a lot of rebuilds and would possibly break people's configuration but I think that getting all the python package names in `nixpkgs` normalized is a first step before update automation could be considered. 
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49682&attempt_id=3ca07b08-79b9-4720-8fa9-3fb803a49e3a)
 
-I think that a `generated.nix` is very doable and a great idea! With correct normalized package naming the only thing [this tool](https://github.com/costrouc/nixpkgs-dev-tools/blob/master/python/python-package-init.py)  this tool misses is extra packages and `checkInputs`. `default.nix` would get a lot shorter and simpler to write.
+Attempted: gitlab
 
-I would be willing to work on normalizing python package attributes and directories. And later possibly a `generated.nix` for packages.
+Partial log (click to expand)
+```
+/nix/store/xjfg46i7m20nbmygam4p6r4f6v5bj1py-gitlab-11.4.4
+```
