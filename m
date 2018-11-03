@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apparmor: 2.12.0 -> 2.13.1
-Date: Fri, 02 Nov 2018 12:03:28 +0000
-Message-ID: <48550.merged.1541160208@nixpkgs.nixlore.dev>
-In-Reply-To: <48550@nixpkgs.nixlore.dev>
-References: <48550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Azure functions core tools
+Date: Sat, 03 Nov 2018 00:01:42 +0000
+Message-ID: <48453.c435542417@nixpkgs.nixlore.dev>
+In-Reply-To: <48453@nixpkgs.nixlore.dev>
+References: <48453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48550
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48453#issuecomment-435542417
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a53bc2c2659d638982e15c6e981e447f5e88075f.
+sorry it needs a rebase again. please ping me when it's done so I can review and merge right after
