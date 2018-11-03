@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: alacritty: broken darwin build
-Date: Sat, 03 Nov 2018 15:42:00 +0000
-Message-ID: <49693.c435597355@nixpkgs.nixlore.dev>
-In-Reply-To: <49693@nixpkgs.nixlore.dev>
-References: <49693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: fix build on darwin
+Date: Sat, 03 Nov 2018 15:44:04 +0000
+Message-ID: <49694.c435597492@nixpkgs.nixlore.dev>
+In-Reply-To: <49694@nixpkgs.nixlore.dev>
+References: <49694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49693#issuecomment-435597355
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49694#issuecomment-435597492
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had hope that the regression is related to the the rust upgrade.
+@GrahamcOfBorg build alacritty
