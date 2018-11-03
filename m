@@ -1,74 +1,70 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] iferr: init unstable at 2018-06-15
-Date: Sat, 03 Nov 2018 05:12:16 +0000
-Message-ID: <49669.patch.e2355c697335@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] vim-plugins: vim-go: provide the binaries required for the plugin to be functional
+Date: Sat, 03 Nov 2018 05:12:17 +0000
+Message-ID: <49669.patch.e09e5297d3cf@nixpkgs.nixlore.dev>
 In-Reply-To: <49669@nixpkgs.nixlore.dev>
 References: <49669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669/commits/e2355c697335af7a8e132e6acf440418f79dd9e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49669/commits/e09e5297d3cf26472ebb2b4fd80cec2eb56f0f15
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/iferr/default.nix | 28 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  3 ++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/tools/iferr/default.nix
+ pkgs/misc/vim-plugins/overrides.nix | 34 +++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/pkgs/development/tools/iferr/default.nix b/pkgs/development/tools/iferr/default.nix
-new file mode 100644
-index 000000000000..e2aebe9b2dc2
---- /dev/null
-+++ b/pkgs/development/tools/iferr/default.nix
-@@ -0,0 +1,28 @@
-+{ buildGoPackage
-+, lib
-+, fetchFromGitHub
-+}:
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 6b8bf42c795f..6b1fd423a0ac 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -9,6 +9,12 @@
+ , languagetool
+ , Cocoa, CoreFoundation, CoreServices
+ , buildVimPluginFrom2Nix
 +
-+buildGoPackage rec {
-+  name = "iferr-unstable-${version}";
-+  version = "2018-06-15";
-+  rev = "bb332a3b1d9129b6486c7ddcb7030c11b05cfc88";
++# vim-go denpencies
++, asmfmt, delve, errcheck, godef, golint
++, gomodifytags, gotags, gotools, motion
++, gnused, reftools, gogetdoc, gometalinter
++, impl, iferr
+ }:
+ 
+ let
+@@ -247,6 +253,34 @@ with generated;
+     dependencies = ["vim-misc"];
+   });
+ 
++  # change the go_bin_path to point to a path in the nix store. See the code in
++  # fatih/vim-go here
++  # https://github.com/fatih/vim-go/blob/155836d47052ea9c9bac81ba3e937f6f22c8e384/autoload/go/path.vim#L154-L159
++  vim-go = vim-go.overrideAttrs(old: let
++    binPath = lib.makeBinPath [
++      asmfmt
++      delve
++      errcheck
++      godef
++      gogetdoc
++      golint
++      gometalinter
++      gomodifytags
++      gotags
++      gotools
++      iferr
++      impl
++      motion
++      reftools
++    ];
++    in {
++    postPatch = ''
++      ${gnused}/bin/sed \
++        -Ee 's@let go_bin_path = go#path#BinPath\(\)@let go_bin_path = "${binPath}"@g' \
++        -i autoload/go/path.vim
++    '';
++  });
 +
-+  goPackagePath = "github.com/koron/iferr";
-+
-+  src = fetchFromGitHub {
-+    inherit rev;
-+
-+    owner = "koron";
-+    repo = "iferr";
-+    sha256 = "1nyqy1sgq2afiama4wy7wap8s03c0hiwwa0f6kwq3y59097rfc0c";
-+  };
-+
-+  meta = with lib; {
-+    description = ''Generate "if err != nil {" block'';
-+    homepage = https://github.com/koron/iferr;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ kalbasit ];
-+    platforms = platforms.linux ++ platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d9ddee1454f9..536cb68dd17d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14718,13 +14718,14 @@ with pkgs;
- 
-   easyjson = callPackage ../development/tools/easyjson { };
- 
-+  iferr = callPackage ../development/tools/iferr { };
-+
-   go-bindata = callPackage ../development/tools/go-bindata { };
- 
-   go-bindata-assetfs = callPackage ../development/tools/go-bindata-assetfs { };
- 
-   go-protobuf = callPackage ../development/tools/go-protobuf { };
- 
--
-   go-symbols = callPackage ../development/tools/go-symbols { };
- 
-   go-outline = callPackage ../development/tools/go-outline { };
+   vim-grammarous = vim-grammarous.overrideAttrs(old: {
+     # use `:GrammarousCheck` to initialize checking
+     # In neovim, you also want to use set
