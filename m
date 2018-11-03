@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maxx: fix urls
-Date: Sat, 03 Nov 2018 10:19:58 +0000
-Message-ID: <49672.c435576450@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 10:20:05 +0000
+Message-ID: <49672.c435576452@nixpkgs.nixlore.dev>
 In-Reply-To: <49672@nixpkgs.nixlore.dev>
 References: <49672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49672#issuecomment-435576450
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49672#issuecomment-435576452
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49672&attempt_id=07115f15-d1b7-4825-9ff0-7fd06339706b)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: maxx
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+The url of the license seems broken as well.
