@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install: provide user feedback when nixos install begins.
-Date: Sat, 03 Nov 2018 13:10:23 +0000
-Message-ID: <49688.c435586797@nixpkgs.nixlore.dev>
-In-Reply-To: <49688@nixpkgs.nixlore.dev>
-References: <49688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.09] gitlab fixes
+Date: Sat, 03 Nov 2018 13:10:49 +0000
+Message-ID: <49682.rc230554647@nixpkgs.nixlore.dev>
+In-Reply-To: <49682.patch.6061d4fa033d@nixpkgs.nixlore.dev>
+References: <49682@nixpkgs.nixlore.dev> <49682.patch.6061d4fa033d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49688#issuecomment-435586797
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49682#discussion_r230554647
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer.simple
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -305,7 +296,6 @@ in {
+>  
+>        initialRootPassword = mkOption {
+>          type = types.str;
+> -        default = "UseNixOS!";
+
+I'd not remove this default from 18.09 as it might force people to update their config..
