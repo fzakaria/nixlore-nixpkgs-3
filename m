@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] maxx: fix urls
-Date: Sat, 03 Nov 2018 10:19:33 +0000
-Message-ID: <49672.c435576430@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 10:19:58 +0000
+Message-ID: <49672.c435576450@nixpkgs.nixlore.dev>
 In-Reply-To: <49672@nixpkgs.nixlore.dev>
 References: <49672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49672#issuecomment-435576430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49672#issuecomment-435576450
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49672&attempt_id=162a8f24-454c-4130-b495-fca495b9c556)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49672&attempt_id=07115f15-d1b7-4825-9ff0-7fd06339706b)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: maxx
+The following builds were skipped because they don't evaluate on x86_64-linux: maxx
 
 Partial log (click to expand)
 ```
