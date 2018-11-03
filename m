@@ -1,15 +1,21 @@
-From: "cybre-finn" <cybre-finn@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bump version librepcb-unstable: 2018-06-28 -> 2018-10-31
-Date: Sat, 03 Nov 2018 12:18:52 +0000
-Message-ID: <49559.c435583513@nixpkgs.nixlore.dev>
-In-Reply-To: <49559@nixpkgs.nixlore.dev>
-References: <49559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] release-lib: Cache cross nixpkgs evals too, and other fixes
+Date: Sat, 03 Nov 2018 12:25:50 +0000
+Message-ID: <49565.c435583926@nixpkgs.nixlore.dev>
+In-Reply-To: <49565@nixpkgs.nixlore.dev>
+References: <49565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49559#issuecomment-435583513
-X-GitHub-Login: cybre-finn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49565#issuecomment-435583926
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I actually also PR this to the release-18.09 branch without further evaluation? It seemed to me as librepcb changed the syntax of their libraries which renders the current available version unusable.
+I'm pretty sure the line 
+
+      inherit (pkgsForCross null) pkgsFor;
+
+is wrong. That's probably supposed to be something along the lines of
+
+    pkgsFor = mkPkgsFor null;
