@@ -1,24 +1,25 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python package set: normalize all attribute names
-Date: Sat, 03 Nov 2018 13:54:43 +0000
-Message-ID: <49691@nixpkgs.nixlore.dev>
+Subject: Re: Python package set: normalize all attribute names
+Date: Sat, 03 Nov 2018 13:56:58 +0000
+Message-ID: <49691.c435589893@nixpkgs.nixlore.dev>
+In-Reply-To: <49691@nixpkgs.nixlore.dev>
+References: <49691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49691#issuecomment-435589893
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+@costrouc in https://github.com/NixOS/nixpkgs/pull/49657#issuecomment-435589436
 
-The convention in `python-packages.nix` is to use [normalized names](https://www.python.org/dev/peps/pep-0503/#normalized-names) although far from every attribute fulfills this requirement.
+> I know this would require a lot of rebuilds and would possibly break people's configuration but I think that getting all the python package names in nixpkgs normalized is a first step before update automation could be considered.
 
-Having all packages conform will simplify things for automation.
+Fixing the attribute names won't cause any rebuilds, but indeed, it will break people's configuration. 
 
-Note that the scope is only the attribute names, and not the `pname` attributes.
+> I think that a generated.nix is very doable and a great idea! With correct normalized package naming the only thing this tool this tool misses is extra packages and checkInputs. default.nix would get a lot shorter and simpler to write.
+>
+> I would be willing to work on normalizing package names.
 
-cc @costrouc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49691
+We should look at adding a test to Nixpkgs so we can enforce this.
