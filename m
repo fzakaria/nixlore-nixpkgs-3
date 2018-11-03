@@ -1,15 +1,22 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
-Date: Sat, 03 Nov 2018 21:46:29 +0000
-Message-ID: <49147.c435623370@nixpkgs.nixlore.dev>
+Date: Sat, 03 Nov 2018 22:02:26 +0000
+Message-ID: <49147.c435624381@nixpkgs.nixlore.dev>
 In-Reply-To: <49147@nixpkgs.nixlore.dev>
 References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435623370
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435624381
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Fixed the `doCheck`
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49147&attempt_id=06fcb205-5da7-49b0-b6f4-92dcb790e899)
+
+Attempted: python36Packages.imageio
+
+Partial log (click to expand)
+```
+/nix/store/m019mqrfs0xhbrrr5dpscm32gdk2fcdf-python3.6-imageio-2.4.1
+```
