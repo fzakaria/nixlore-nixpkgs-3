@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sat, 03 Nov 2018 17:27:48 +0000
-Message-ID: <49283.c435605839@nixpkgs.nixlore.dev>
-In-Reply-To: <49283@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] consul: 0.9.3 -> 1.3.0 with vendored UI
+Date: Sat, 03 Nov 2018 17:38:05 +0000
+Message-ID: <49165.c435606630@nixpkgs.nixlore.dev>
+In-Reply-To: <49165@nixpkgs.nixlore.dev>
+References: <49165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283#issuecomment-435605839
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49165#issuecomment-435606630
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49283&attempt_id=7ffc06bf-7d78-42b2-a998-ba6ac01b963d)
-
-Attempted: solr
-
-Partial log (click to expand)
-```
-/nix/store/d2kgqgl08navv2npc2fw2p5s55lcbq61-solr-7.5.0
-```
+@arianvp Let's do that as part of a separate PR or issue, as this will require more testing.
