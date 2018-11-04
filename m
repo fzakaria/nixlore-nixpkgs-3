@@ -1,16 +1,16 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glusterfs service: Switch to simple unit instead of forking
-Date: Sun, 04 Nov 2018 10:12:20 +0000
-Message-ID: <49736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glusterfs service: Switch to simple unit instead of forking.
+Date: Sun, 04 Nov 2018 10:12:21 +0000
+Message-ID: <49736.patch.92f40bab2b9a@nixpkgs.nixlore.dev>
+In-Reply-To: <49736@nixpkgs.nixlore.dev>
+References: <49736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49736/commits/92f40bab2b9a437cdfb1f8fedd500699b5eda92b
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Gluster's pidfile handling is bug-ridden.
 
@@ -26,28 +26,23 @@ and systemd doesn't notice because of the erroneous pidfile handling.
 
 To improve the situation, we don't let glusterd daemonize itself any more
 and instead use `--no-daemon` and the `Simple` service type.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/network-filesystems/glusterfs.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-CC @bachp
-
-I have tested this for a long time on my Gluster cluster.
-
-Now I'm moved to ceph, but I still want to upstream the improvements to NixOS.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49736
-base-commit: 179b8146e668636fe59ef7663a6c8cd15d00db7e
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index 8ac9f801dcb8..5be10535f5bf 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -176,10 +176,8 @@ in
+       '';
+ 
+       serviceConfig = {
+-        Type="forking";
+-        PIDFile="/run/glusterd.pid";
+         LimitNOFILE=65536;
+-        ExecStart="${glusterfs}/sbin/glusterd -p /run/glusterd.pid --log-level=${cfg.logLevel} ${toString cfg.extraFlags}";
++        ExecStart="${glusterfs}/sbin/glusterd --no-daemon --log-level=${cfg.logLevel} ${toString cfg.extraFlags}";
+         KillMode=cfg.killMode;
+         TimeoutStopSec=cfg.stopKillTimeout;
+       };
