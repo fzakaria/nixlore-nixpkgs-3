@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tmux: fix tmux sha256 hash
-Date: Sun, 04 Nov 2018 17:31:53 +0000
-Message-ID: <49327.c435689194@nixpkgs.nixlore.dev>
-In-Reply-To: <49327@nixpkgs.nixlore.dev>
-References: <49327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
+Date: Sun, 04 Nov 2018 17:32:33 +0000
+Message-ID: <49147.merged.1541352753@nixpkgs.nixlore.dev>
+In-Reply-To: <49147@nixpkgs.nixlore.dev>
+References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49327#issuecomment-435689194
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49327&attempt_id=d53260b8-1e29-4bbd-bea0-658284aac83b)
-
-Attempted: tmux
-
-Partial log (click to expand)
-```
-/nix/store/a0ndkabrbwwwgfgncxxjx9gm6sidyfpp-tmux-2.8
-```
+Merged into master as ef9b17b48475f8d75e8a5d90ee3a30b1d461fdd2.
