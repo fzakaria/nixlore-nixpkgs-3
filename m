@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brightnessctl: fix udev and clean unnecessary make flags
-Date: Sun, 04 Nov 2018 15:01:46 +0000
-Message-ID: <49579.merged.1541343706@nixpkgs.nixlore.dev>
-In-Reply-To: <49579@nixpkgs.nixlore.dev>
-References: <49579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] graalvm: 1.0.0-rc3 -> 1.0.0-rc8
+Date: Sun, 04 Nov 2018 15:17:15 +0000
+Message-ID: <49720.c435678024@nixpkgs.nixlore.dev>
+In-Reply-To: <49720@nixpkgs.nixlore.dev>
+References: <49720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49579
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49720#issuecomment-435678024
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e594af80c99f6c293c5a7d982250fd74e1e5521f.
+Thank you! Things look good now :)
