@@ -1,27 +1,20 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-beta module: add missing pieces
-Date: Sun, 04 Nov 2018 01:54:10 +0000
-Message-ID: <49687.rc230573046@nixpkgs.nixlore.dev>
-In-Reply-To: <49687.rc230572766@nixpkgs.nixlore.dev>
-References: <49687@nixpkgs.nixlore.dev> <49687.rc230572766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] graalvm: 1.0.0-rc3 -> 1.0.0-rc8
+Date: Sun, 04 Nov 2018 02:21:03 +0000
+Message-ID: <49720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49687#discussion_r230573046
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49720
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
-> @@ -20,13 +29,30 @@ in {
-> [...]
-> +      example = ''
-> +        export SDL_VIDEODRIVER=wayland
-> +        # needs qt5.qtwayland in systemPackages
-> +        export QT_QPA_PLATFORM=wayland
-> +        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
-> +        # Fix for some Java AWT applications (e.g. Android Studio),
-> +        # use this if they aren't displayed properly:
-> +        export _JAVA_AWT_WM_NONREPARENTING=1
+I need help, @volth :D 
 
-Hm okay. It seems like emersion's most recent edit means that the `QT_WAYLAND_DISABLE_WINDOWDECORATION` isn't needed either. Or have you observed that it is needed?
+There is something going on with timestamps (apparently a Python thing where it does not like files with a change time before 1980).
+But none of this really helps :D
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49720
+base-commit: 800184df21cfe4924e1e901f387cda49a9a8269c
