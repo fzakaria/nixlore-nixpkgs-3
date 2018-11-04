@@ -1,37 +1,39 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager-l2tp: hoist pname attribute
-Date: Sun, 04 Nov 2018 09:11:31 +0000
-Message-ID: <49731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager-l2tp: hoist pname attribute
+Date: Sun, 04 Nov 2018 09:11:32 +0000
+Message-ID: <49731.patch.e447039a9bba@nixpkgs.nixlore.dev>
+In-Reply-To: <49731@nixpkgs.nixlore.dev>
+References: <49731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49731/commits/e447039a9bba69771ffb8d67fce03220cfe19454
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Since #49398 was merged, name should have pname as a suffix, however
 this derivation adds '-gnome' as a suffix when it is built with GNOME
 support. This change makes the derivation more similar to some other
 Network Manager plugins, where pname is not an attribute.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/l2tp/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49731
-base-commit: 6e052567047166460db229074e48d7e6c393957e
+diff --git a/pkgs/tools/networking/network-manager/l2tp/default.nix b/pkgs/tools/networking/network-manager/l2tp/default.nix
+index b44933f7f5f8..6d9bce063aaf 100644
+--- a/pkgs/tools/networking/network-manager/l2tp/default.nix
++++ b/pkgs/tools/networking/network-manager/l2tp/default.nix
+@@ -2,9 +2,10 @@
+ , networkmanager, ppp, xl2tpd, strongswan, libsecret
+ , withGnome ? true, gnome3, networkmanagerapplet }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
++let
+   pname = "NetworkManager-l2tp";
++in stdenv.mkDerivation rec {
++  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
+   version = "1.2.10";
+ 
+   src = fetchFromGitHub {
