@@ -1,32 +1,82 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sun, 04 Nov 2018 10:46:34 +0000
-Message-ID: <49742@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.PyChef: refactor move to python-modules
+Date: Sun, 04 Nov 2018 10:46:35 +0000
+Message-ID: <49742.patch.3707ee9b5f46@nixpkgs.nixlore.dev>
+In-Reply-To: <49742@nixpkgs.nixlore.dev>
+References: <49742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742/commits/3707ee9b5f46cd0ad9c02bc9aa0f21cbb3114220
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pychef/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +---------
+ 2 files changed, 31 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pychef/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49742
-base-commit: 119e4e30c8285c456a07a747bb8fce5c1c1a4b3d
+diff --git a/pkgs/development/python-modules/pychef/default.nix b/pkgs/development/python-modules/pychef/default.nix
+new file mode 100644
+index 000000000000..f3c4109dd93d
+--- /dev/null
++++ b/pkgs/development/python-modules/pychef/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, six
++, requests
++, mock
++, unittest2
++}:
++
++buildPythonPackage rec {
++  pname    = "PyChef";
++  version = "0.3.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0zdz8lw545cd3a34cpib7mdwnad83gr2mrrxyj3v74h4zhwabhmg";
++  };
++
++  propagatedBuildInputs = [ six requests mock unittest2 ];
++
++  # FIXME
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = http://github.com/coderanger/pychef;
++    description = "Python implementation of a Chef API client";
++    license = licenses.bsd0;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03793fb646fe..f15f6c5d25c8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3794,20 +3794,7 @@ in {
+ 
+   pip2nix = callPackage ../development/python-modules/pip2nix { };
+ 
+-  pychef = buildPythonPackage rec {
+-    name    = "PyChef-${version}";
+-    version = "0.3.0";
+-
+-    src = pkgs.fetchurl {
+-      url    = "https://pypi.python.org/packages/f9/31/17cde137e3b8ada4d7c80fd4504264f2abed329a9a8100c3622a044c485e/PyChef-0.3.0.tar.gz";
+-      sha256 = "0zdz8lw545cd3a34cpib7mdwnad83gr2mrrxyj3v74h4zhwabhmg";
+-    };
+-
+-    propagatedBuildInputs = with self; [ six requests mock unittest2 ];
+-
+-    # FIXME
+-    doCheck = false;
+-  };
++  pychef = callPackage ../development/python-modules/pychef { };
+ 
+   pydns =
+     let
