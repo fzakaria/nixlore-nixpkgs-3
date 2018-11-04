@@ -1,15 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password: 0.5.3 -> 0.5.4
-Date: Sun, 04 Nov 2018 07:32:05 +0000
-Message-ID: <49719.c435648557@nixpkgs.nixlore.dev>
-In-Reply-To: <49719@nixpkgs.nixlore.dev>
-References: <49719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibm-plex: 1.1.6 -> 1.2.1
+Date: Sun, 04 Nov 2018 07:32:07 +0000
+Message-ID: <49718.c435648562@nixpkgs.nixlore.dev>
+In-Reply-To: <49718@nixpkgs.nixlore.dev>
+References: <49718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49719#issuecomment-435648557
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49718#issuecomment-435648562
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build 1password
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49718&attempt_id=56432838-b6f9-4647-93a5-76c283a721a5)
+
+Attempted: ibm-plex
+
+Partial log (click to expand)
+```
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/IBMPlexSerif-LightItalic.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/._IBMPlexSerif-LightItalic.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/IBMPlexSerif-Bold.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/._IBMPlexSerif-Bold.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/IBMPlexSerif-Thin.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/._IBMPlexSerif-Thin.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/IBMPlexSerif-Medium.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/._IBMPlexSerif-Medium.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/IBMPlexSerif-Light.otf
+  inflating: /nix/store/q5x247n6hddxif21h68sazpcbkidpqcw-ibm-plex-1.2.1/share/fonts/opentype/._IBMPlexSerif-Light.otf
+```
