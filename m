@@ -1,13 +1,13 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] lib/trivial: add assertMsg and assertMsgOneOf
-Date: Sun, 04 Nov 2018 11:41:24 +0000
-Message-ID: <44136.rc230585357@nixpkgs.nixlore.dev>
+Date: Sun, 04 Nov 2018 15:40:57 +0000
+Message-ID: <44136.rc230593502@nixpkgs.nixlore.dev>
 In-Reply-To: <44136.rc230581168@nixpkgs.nixlore.dev>
 References: <44136@nixpkgs.nixlore.dev> <44136.rc230581168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#discussion_r230585357
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44136#discussion_r230593502
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    then true
 > +    else builtins.trace msg false;
 
-Sure, the difference is just that `assert` here essentially becomes a no-op if `pred` doesn't match, because `throw` already takes care of raising an error before the actual assertion fails.
+Then the API stays the same, I see. I think we should do that.
