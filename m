@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: Add shell completions
-Date: Sun, 04 Nov 2018 13:08:35 +0000
-Message-ID: <49714.c435668234@nixpkgs.nixlore.dev>
-In-Reply-To: <49714@nixpkgs.nixlore.dev>
-References: <49714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add jedi-vim
+Date: Sun, 04 Nov 2018 13:26:55 +0000
+Message-ID: <49592.rc230588814@nixpkgs.nixlore.dev>
+In-Reply-To: <49592.patch.da0db2102917@nixpkgs.nixlore.dev>
+References: <49592@nixpkgs.nixlore.dev> <49592.patch.da0db2102917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49714#issuecomment-435668234
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49592#discussion_r230588814
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When merged, this should be backported IMO, because the 'old' version was only recently added to 18.09.
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -334,4 +334,15 @@ with generated;
+> [...]
+>  
+> +  jedi-vim = jedi-vim.overrideAttrs(old: {
+> +    # checking for python3 support in vim would be neat, too, but nobody else seems to care
+> +    buildInputs = [ python3Packages.jedi ];
+> +    meta = {
+> +      description = "code-completion for python using python-jedi";
+> +      license = stdenv.lib.licenses.mit;
+> +  };
+
+Indentation seems a bit off here.
