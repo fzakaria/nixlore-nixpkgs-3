@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell generic bash completions break cross-compilation
-Date: Sun, 04 Nov 2018 19:33:20 +0000
-Message-ID: <49748.c435698514@nixpkgs.nixlore.dev>
-In-Reply-To: <49748@nixpkgs.nixlore.dev>
-References: <49748@nixpkgs.nixlore.dev>
+Subject: Re: Gnome tweak tool doesn't allow for installing shell extensions
+Date: Sun, 04 Nov 2018 19:36:15 +0000
+Message-ID: <49759.c435698741@nixpkgs.nixlore.dev>
+In-Reply-To: <49759@nixpkgs.nixlore.dev>
+References: <49759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49748#issuecomment-435698514
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49759#issuecomment-435698741
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course this is a 'nice to have'. We can do without completions on cross.
+Was there ever a support for installing extensions? I do not recall it.
