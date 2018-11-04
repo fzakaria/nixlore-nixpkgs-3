@@ -1,61 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] canto-{curses,daemon}: use python3 instead of python34
-Date: Sun, 04 Nov 2018 07:24:24 +0000
-Message-ID: <49730.patch.7436cc6974c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] retroarch: use python3 instead of python34
+Date: Sun, 04 Nov 2018 07:24:25 +0000
+Message-ID: <49730.patch.5f63851825e9@nixpkgs.nixlore.dev>
 In-Reply-To: <49730@nixpkgs.nixlore.dev>
 References: <49730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49730/commits/7436cc6974c83144a44afc7d6ec1e3d757623695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49730/commits/5f63851825e9ca02831e06ad5d845053d91ec155
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/feedreaders/canto-curses/default.nix      | 6 +++---
- .../networking/feedreaders/canto-daemon/default.nix      | 9 ++++-----
- 2 files changed, 7 insertions(+), 8 deletions(-)
+ pkgs/misc/emulators/retroarch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/canto-curses/default.nix b/pkgs/applications/networking/feedreaders/canto-curses/default.nix
-index 0190d5f9798f..36b4732ca2e7 100644
---- a/pkgs/applications/networking/feedreaders/canto-curses/default.nix
-+++ b/pkgs/applications/networking/feedreaders/canto-curses/default.nix
-@@ -1,8 +1,8 @@
--{ stdenv, fetchFromGitHub, python34Packages, readline, ncurses, canto-daemon }:
-+{ stdenv, fetchFromGitHub, python3Packages, readline, ncurses, canto-daemon }:
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+index a37d299fbf70..24b46c8f9caa 100644
+--- a/pkgs/misc/emulators/retroarch/default.nix
++++ b/pkgs/misc/emulators/retroarch/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, which, pkgconfig, makeWrapper
+-, ffmpeg, libGLU_combined, freetype, libxml2, python34
++, ffmpeg, libGLU_combined, freetype, libxml2, python3
+ , libobjc, AppKit, Foundation
+ , alsaLib ? null
+ , libpulseaudio ? null
+@@ -39,7 +39,7 @@ in stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ]
+                       ++ optional withVulkan [ makeWrapper ];
  
--python34Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   version = "0.9.9";
--  name = "canto-curses-${version}";
-+  pname = "canto-curses";
- 
-   src = fetchFromGitHub {
-     owner = "themoken";
-diff --git a/pkgs/applications/networking/feedreaders/canto-daemon/default.nix b/pkgs/applications/networking/feedreaders/canto-daemon/default.nix
-index 4b1721278e3d..e700c5634ad6 100644
---- a/pkgs/applications/networking/feedreaders/canto-daemon/default.nix
-+++ b/pkgs/applications/networking/feedreaders/canto-daemon/default.nix
-@@ -1,9 +1,8 @@
--{ stdenv, fetchFromGitHub, python34Packages, }:
-+{ stdenv, fetchFromGitHub, python3Packages, }:
- 
--python34Packages.buildPythonApplication rec {
-+python3Packages.buildPythonApplication rec {
-   version = "0.9.7";
--  name = "canto-daemon-${version}";
--  namePrefix = "";
-+  pname = "canto-daemon";
- 
-   src = fetchFromGitHub {
-     owner = "themoken";
-@@ -12,7 +11,7 @@ python34Packages.buildPythonApplication rec {
-     sha256 = "1si53r8cd4avfc56r315zyrghkppnjd6n125z1agfv59i7hdmk3n";
-   };
- 
--  propagatedBuildInputs = with python34Packages; [ feedparser ];
-+  propagatedBuildInputs = with python3Packages; [ feedparser ];
- 
-   meta = {
-     description = "Daemon for the canto Atom/RSS feed reader";
+-  buildInputs = [ ffmpeg freetype libxml2 libGLU_combined python34 SDL2 which ]
++  buildInputs = [ ffmpeg freetype libxml2 libGLU_combined python3 SDL2 which ]
+                 ++ optional enableNvidiaCgToolkit nvidia_cg_toolkit
+                 ++ optional withVulkan [ vulkan-loader ]
+                 ++ optionals stdenv.isDarwin [ libobjc AppKit Foundation ]
