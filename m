@@ -1,17 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uefitool: init at 0.25.1
-Date: Thu, 01 Nov 2018 23:19:49 +0000
-Message-ID: <45963.c435219043@nixpkgs.nixlore.dev>
-In-Reply-To: <45963@nixpkgs.nixlore.dev>
-References: <45963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: use `nix build` and `nix copy`
+Date: Sun, 04 Nov 2018 16:29:29 +0000
+Message-ID: <45919.c435683961@nixpkgs.nixlore.dev>
+In-Reply-To: <45919@nixpkgs.nixlore.dev>
+References: <45919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45963#issuecomment-435219043
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45919#issuecomment-435683961
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I mark this Linux-only or just broken on darwin?
+This won't work well as a separately packaged script, since it builds `nixos-rebuild` from the new nixpkgs and then re-execs it, so you'll just immediately delegate to the "real" `nixos-rebuild`.
 
-Please mark it broken on darwin: darwin is supported upstream (they distribute Mac binaries) but doesn't currently build in nixpkgs.
+I guess there's nothing really that can be done here unless there are some changes to the nix UI.
