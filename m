@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Sun, 04 Nov 2018 17:28:53 +0000
-Message-ID: <49684.c435688937@nixpkgs.nixlore.dev>
-In-Reply-To: <49684@nixpkgs.nixlore.dev>
-References: <49684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 0.33.6 -> 0.33.8
+Date: Sun, 04 Nov 2018 17:29:09 +0000
+Message-ID: <49604.merged.1541352549@nixpkgs.nixlore.dev>
+In-Reply-To: <49604@nixpkgs.nixlore.dev>
+References: <49604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#issuecomment-435688937
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49604
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 I still do not know what you meant by "build hook" but the composability aspect might not be so important given how similar all dune packages are (and anyways, the current setup allows to override any given phase).
+Merged into master as 3e287ac2d2a80b05eb31a212d9c9ef2eebbf21f6.
