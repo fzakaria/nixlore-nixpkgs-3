@@ -1,39 +1,43 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] darwin: don't include cf-private in framework dependencies
-Date: Sun, 04 Nov 2018 23:30:44 +0000
-Message-ID: <49768@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] darwin: don't include cf-private in framework dependencies
+Date: Sun, 04 Nov 2018 23:30:45 +0000
+Message-ID: <49768.patch.f2fadc0e91ab@nixpkgs.nixlore.dev>
+In-Reply-To: <49768@nixpkgs.nixlore.dev>
+References: <49768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768/commits/f2fadc0e91abc0488fb7127d8513239a5885717c
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Using cf-private can cause problems, it's better to include it
 explicitly in places where it's actually required.
-
-Fixes #49781
-
-NOTE: this will break some things, a bit more testing is required.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49768
-base-commit: bf8c0310749d1bf85aea1ec8aaf0221536745494
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index 9e47b8d02fdf..aab2852c1689 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -34,7 +34,7 @@ with frameworks; with libs; {
+   CoreMIDIServer          = [];
+   CoreMedia               = [ ApplicationServices AudioToolbox CoreAudio CF CoreGraphics CoreVideo ];
+   CoreMediaIO             = [ CF CoreMedia ];
+-  CoreText                = [ CF CoreGraphics cf-private ];
++  CoreText                = [ CF CoreGraphics ];
+   CoreVideo               = [ ApplicationServices CF CoreGraphics IOSurface OpenGL ];
+   CoreWLAN                = [ SecurityFoundation ];
+   DVComponentGlue         = [ CoreServices QuickTime ];
+@@ -48,8 +48,7 @@ with frameworks; with libs; {
+   ExceptionHandling       = [];
+   FWAUserLib              = [];
+   ForceFeedback           = [ CF IOKit ];
+-  # cf-private was moved first in list because of https://github.com/NixOS/nixpkgs/pull/28635
+-  Foundation              = [ cf-private CF libobjc Security ApplicationServices SystemConfiguration ];
++  Foundation              = [ CF libobjc Security ApplicationServices SystemConfiguration ];
+   GLKit                   = [ CF ];
+   GLUT                    = [ OpenGL ];
+   GSS                     = [];
