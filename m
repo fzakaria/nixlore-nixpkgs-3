@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] graalvm: 1.0.0-rc3 -> 1.0.0-rc8
-Date: Sun, 04 Nov 2018 16:37:48 +0000
-Message-ID: <49720.c435684647@nixpkgs.nixlore.dev>
-In-Reply-To: <49720@nixpkgs.nixlore.dev>
-References: <49720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 1password: 0.5.3 -> 0.5.4
+Date: Sun, 04 Nov 2018 16:47:05 +0000
+Message-ID: <49719.merged.1541350025@nixpkgs.nixlore.dev>
+In-Reply-To: <49719@nixpkgs.nixlore.dev>
+References: <49719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49720#issuecomment-435684647
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49719
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The same is true for the builds, I suppose :)
+Merged into master as 5652aed745f7b739856f4db2fa45beb3fdfc0c71.
