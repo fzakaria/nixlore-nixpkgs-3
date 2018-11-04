@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
-Date: Sun, 04 Nov 2018 17:25:10 +0000
-Message-ID: <49147.c435688604@nixpkgs.nixlore.dev>
+Date: Sun, 04 Nov 2018 17:29:49 +0000
+Message-ID: <49147.c435689024@nixpkgs.nixlore.dev>
 In-Reply-To: <49147@nixpkgs.nixlore.dev>
 References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435688604
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435689024
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49147&attempt_id=36bb5752-33a3-4762-a5db-e509c1f242b8)
-
-Attempted: python36Packages.imageio
-
-Partial log (click to expand)
-```
-/nix/store/m019mqrfs0xhbrrr5dpscm32gdk2fcdf-python3.6-imageio-2.4.1
-```
+@GrahamcOfBorg build python2.pkgs.imageio python3.pkgs.imageio
