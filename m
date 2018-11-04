@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python: urllib3: 1.23 -> 1.24.1
-Date: Sun, 04 Nov 2018 10:44:01 +0000
-Message-ID: <49741.patch.27c864f9c81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] python: vidstab: 0.1.5 -> 1.0.0
+Date: Sun, 04 Nov 2018 10:44:02 +0000
+Message-ID: <49741.patch.d5f51c9bb57c@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/27c864f9c81be4fc36088f1ad8a4fbe1951453a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/d5f51c9bb57c4329c549d43b06bad06c14c82532
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/urllib3/default.nix | 4 ++--
+ pkgs/development/python-modules/vidstab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index a575a86d1f6b..af0066ddc74d 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/vidstab/default.nix b/pkgs/development/python-modules/vidstab/default.nix
+index 8697d5dc4427..34e8a1bd1c36 100644
+--- a/pkgs/development/python-modules/vidstab/default.nix
++++ b/pkgs/development/python-modules/vidstab/default.nix
+@@ -10,12 +10,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "urllib3";
--  version = "1.23";
-+  version = "1.24.1";
+-  version = "0.1.5";
++  version = "1.0.0";
+   pname = "vidstab";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a68ac5e15e76e7e5dd2b8f94007233e01effe3e50e8daddf69acfd81cb686baf";
-+    sha256 = "de9529817c93f27c8ccbfead6985011db27bd0ddfcdb2d86f3f663385c6a9c22";
+-    sha256 = "b775652cc4f41812de04bc443ad522c1bdaef456a00c74857e9ebc5d2066e362";
++    sha256 = "fa7aa196ae40074cc2887f26472d1526d670715ab2dbbc032ca1fb1c68688392";
    };
  
-   NOSE_EXCLUDE = stdenv.lib.concatStringsSep "," [
+   checkInputs = [ pytest ];
