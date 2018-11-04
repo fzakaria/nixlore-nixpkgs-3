@@ -1,31 +1,17 @@
-From: "Falco Peijnenburg" <fpeijnenburg@gmail.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.*.env: Fixed shellHook being ignored
-Date: Sun, 04 Nov 2018 16:15:36 +0000
-Message-ID: <49758.patch.0ff9a7a2cd58@nixpkgs.nixlore.dev>
-In-Reply-To: <49758@nixpkgs.nixlore.dev>
-References: <49758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bashdb: 4.4-0.94 -> 4.4-1.0.0
+Date: Sun, 04 Nov 2018 16:19:21 +0000
+Message-ID: <49754.c435683154@nixpkgs.nixlore.dev>
+In-Reply-To: <49754@nixpkgs.nixlore.dev>
+References: <49754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49758/commits/0ff9a7a2cd58bb306c7bb7fb97ddedac8702dcb9
-X-GitHub-Login: FPtje
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49754#issuecomment-435683154
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem was introduced in 2bafa93b75464eee5744653319d8046e05cf141a
----
- pkgs/development/haskell-modules/generic-builder.nix | 1 +
- 1 file changed, 1 insertion(+)
+.. a shell script with the shebang only  should at least give you the copyright blurb.. What do you get if you run
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 8f230c92aaa1..a0bf655a67b7 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -443,6 +443,7 @@ stdenv.mkDerivation ({
- 
-     env = shellFor {
-       packages = p: [ drv ];
-+      inherit shellHook;
-     };
- 
-   };
+    $ bash -x bashdb ./foo.sh
