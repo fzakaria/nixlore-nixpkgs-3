@@ -1,15 +1,25 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapian: 1.4.8 -> 1.4.9
-Date: Sun, 04 Nov 2018 13:47:41 +0000
-Message-ID: <49745.merged.1541339261@nixpkgs.nixlore.dev>
-In-Reply-To: <49745@nixpkgs.nixlore.dev>
-References: <49745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-gitlab: init at 1.6.0
+Date: Sun, 04 Nov 2018 14:07:48 +0000
+Message-ID: <49744.rc230590118@nixpkgs.nixlore.dev>
+In-Reply-To: <49744.patch.1ee4c6451140@nixpkgs.nixlore.dev>
+References: <49744@nixpkgs.nixlore.dev> <49744.patch.1ee4c6451140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49745
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49744#discussion_r230590118
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423f4f478ed57fbfa6faebb7de24680fccee690b.
+> diff --git a/pkgs/development/python-modules/httmock/default.nix b/pkgs/development/python-modules/httmock/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, buildPythonPackage, fetchFromGitHub, requests }:
+> +
+> +buildPythonPackage rec {
+> +  pname   = "httmock";
+> +  version = "1.2.6";
+> +
+> +  src = fetchFromGitHub {
+
+Are you using `fetchFromGitHub` because `tests.py` is not included in the PyPI tarball? I've opened https://github.com/patrys/httmock/pull/57.
