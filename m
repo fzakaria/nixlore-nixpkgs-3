@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python: sphinxcontrib-plantuml: 0.7 -> 0.12
-Date: Sun, 04 Nov 2018 10:43:35 +0000
-Message-ID: <49741.patch.fb119cd8698d@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python: sqlmap: 1.2.10 -> 1.2.11
+Date: Sun, 04 Nov 2018 10:43:36 +0000
+Message-ID: <49741.patch.16e92a66740f@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/fb119cd8698d11e0ac6a85a6db8d762b97716000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/16e92a66740f96cbe26eb6bdc54dc4744c1677b8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib_plantuml/default.nix         | 4 ++--
+ pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
-index 3b9119d6651d..530bc53a280c 100644
---- a/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib_plantuml/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
+index 2aeaa068a43b..086fce2aac81 100644
+--- a/pkgs/development/python-modules/sqlmap/default.nix
++++ b/pkgs/development/python-modules/sqlmap/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-plantuml";
--  version = "0.7";
-+  version = "0.12";
+   pname = "sqlmap";
+-  version = "1.2.10";
++  version = "1.2.11";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "011yprqf41dcm1824zgk2w8vi9115286pmli6apwhlrsxc6b6cwv";
-+    sha256 = "95a453e1d912bfdd6a950f8df02f46608154676842d66f8a0d1db0b85a5ddfe5";
+-    sha256 = "e64efce7f3b50cab02c8da968e00c1b456f59aff193d3dae2446d7c117723d53";
++    sha256 = "8715529e823c6f4ed701d71f1daf8525583ed04b44e8c89d6781475c856eb2ba";
    };
  
-   # No tests included.
+   # No tests in archive
