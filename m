@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sslib: init at 0.2.0
-Date: Sun, 04 Nov 2018 14:00:22 +0000
-Message-ID: <47985.merged.1541340022@nixpkgs.nixlore.dev>
-In-Reply-To: <47985@nixpkgs.nixlore.dev>
-References: <47985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Document make-channel.nix
+Date: Sun, 04 Nov 2018 22:51:29 +0000
+Message-ID: <47679.merged.1541371889@nixpkgs.nixlore.dev>
+In-Reply-To: <47679@nixpkgs.nixlore.dev>
+References: <47679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47985
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47679
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05f368b60a68cdb76a70a499c2c413e16bf7ab51.
+Merged into master as d3c2247b77924818622320f9dc790f4403afc6f0.
