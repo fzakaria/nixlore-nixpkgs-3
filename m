@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python: txrequests: 0.9.2 -> 0.9.6
-Date: Sun, 04 Nov 2018 10:43:59 +0000
-Message-ID: <49741.patch.d6b4fb57ffd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python: uritemplate.py: 3.0.0 -> 3.0.2
+Date: Sun, 04 Nov 2018 10:44:00 +0000
+Message-ID: <49741.patch.9fe1bf15644c@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/d6b4fb57ffd12d123e6a904f560e12540455db42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/9fe1bf15644cdfd802e8b4a944fd9cce3f817108
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/txrequests/default.nix | 4 ++--
+ pkgs/development/python-modules/uritemplate_py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/txrequests/default.nix b/pkgs/development/python-modules/txrequests/default.nix
-index c1d98738b562..ee7d09d51657 100644
---- a/pkgs/development/python-modules/txrequests/default.nix
-+++ b/pkgs/development/python-modules/txrequests/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/uritemplate_py/default.nix b/pkgs/development/python-modules/uritemplate_py/default.nix
+index 2fd76926d2d1..6aff82c57110 100644
+--- a/pkgs/development/python-modules/uritemplate_py/default.nix
++++ b/pkgs/development/python-modules/uritemplate_py/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "txrequests";
--  version = "0.9.2";
-+  version = "0.9.6";
+   pname = "uritemplate.py";
+-  version = "3.0.0";
++  version = "3.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0kkxxd17ar5gyjkz9yrrdr15a64qw6ym60ndi0zbwx2s634yfafw";
-+    sha256 = "b452a1cafa4d005678f6fa47922a330feb4907d5b4732d1841ca98e89f1362e1";
+-    sha256 = "1k5zvc5fyyrgv33mi3p86a9jn5n0pqffs9cviz92fw6q1kf7zvmr";
++    sha256 = "e0cdeb0f55ec18e1580974e8017cd188549aacc2aba664ae756adb390b9d45b4";
    };
  
-   propagatedBuildInputs = [ twisted requests cryptography ];
+   meta = with stdenv.lib; {
