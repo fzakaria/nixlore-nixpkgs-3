@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ansible py3
-Date: Sun, 04 Nov 2018 22:58:06 +0000
-Message-ID: <49764.c435716509@nixpkgs.nixlore.dev>
-In-Reply-To: <49764@nixpkgs.nixlore.dev>
-References: <49764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] svtplay-dl: 1.9.11 -> 2.1
+Date: Sun, 04 Nov 2018 23:09:49 +0000
+Message-ID: <49767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49764#issuecomment-435716509
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49767
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least it builds successfully with Python 3.6
+Bump
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49767
+base-commit: 1d077e6286edd27f57f5ca9a81956a1d0bd5d491
