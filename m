@@ -1,29 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sway-beta module: add missing pieces
-Date: Sun, 04 Nov 2018 02:33:51 +0000
-Message-ID: <49687.rc230573670@nixpkgs.nixlore.dev>
-In-Reply-To: <49687.rc230572766@nixpkgs.nixlore.dev>
-References: <49687@nixpkgs.nixlore.dev> <49687.rc230572766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc-8.2.1-binary: Patch shebang causing failures in Centos 6
+Date: Sun, 04 Nov 2018 02:57:17 +0000
+Message-ID: <49698.c435637907@nixpkgs.nixlore.dev>
+In-Reply-To: <49698@nixpkgs.nixlore.dev>
+References: <49698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49687#discussion_r230573670
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49698#issuecomment-435637907
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
-> @@ -20,13 +29,30 @@ in {
-> [...]
-> +      example = ''
-> +        export SDL_VIDEODRIVER=wayland
-> +        # needs qt5.qtwayland in systemPackages
-> +        export QT_QPA_PLATFORM=wayland
-> +        export QT_WAYLAND_DISABLE_WINDOWDECORATION="1"
-> +        # Fix for some Java AWT applications (e.g. Android Studio),
-> +        # use this if they aren't displayed properly:
-> +        export _JAVA_AWT_WM_NONREPARENTING=1
-
-@colemickens Tested on nixos-unstable. Both settings are still needed:
-https://github.com/swaywm/sway/wiki#disabling-client-side-qt-decorations
-Don't know why its strikethrough there https://github.com/swaywm/sway/wiki/Running-programs-natively-under-wayland#qt5 Maybe that setting is no more required with recent Qt release we don't have.
+Hehe I don't blame you. The other person should have patched all of them for the same reasons! (Or, we should abstract these would there's nothing to forget...)
