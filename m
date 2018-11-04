@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python34: remove
-Date: Sun, 04 Nov 2018 10:32:00 +0000
-Message-ID: <49730.c435658295@nixpkgs.nixlore.dev>
-In-Reply-To: <49730@nixpkgs.nixlore.dev>
-References: <49730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: 1.0.83.316.ge96b6e67-5 -> 1.0.93.242.gc2341a27-15
+Date: Sun, 04 Nov 2018 10:32:06 +0000
+Message-ID: <49739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49730#issuecomment-435658295
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49739
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49730&attempt_id=924dd70a-573d-4964-9ab7-b470215eca04)
+###### Motivation for this change
 
-Attempted: retroarch
+They finally fixed [the segfault](https://community.spotify.com/t5/Desktop-Linux/Segfault-with-the-new-update/td-p/4554830) that was blocking our updates.
 
-Partial log (click to expand)
-```
-In file included from ./libretro-common/include/glsym/glsym.h:26:
-In file included from ./libretro-common/include/glsym/rglgen.h:32:
-./libretro-common/include/glsym/rglgen_headers.h:27:10: fatal error: 'EGL/egl.h' file not found
-#include <EGL/egl.h>
-         ^~~~~~~~~~~
-1 error generated.
-make: *** [Makefile:171: obj-unix/release/gfx/drivers/gl.o] Error 1
-builder for '/nix/store/bq9qhmyvklyg4nvry78faga876c13wdh-retroarch-bare-1.7.1.drv' failed with exit code 2
-cannot build derivation '/nix/store/s6wy3jg8zlswgnpgmmyxmak2sz7dpgj4-retroarch-1.7.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/s6wy3jg8zlswgnpgmmyxmak2sz7dpgj4-retroarch-1.7.1.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49739
+base-commit: 179b8146e668636fe59ef7663a6c8cd15d00db7e
