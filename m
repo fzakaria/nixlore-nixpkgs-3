@@ -1,27 +1,16 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: add jedi-vim
-Date: Sun, 04 Nov 2018 14:16:01 +0000
-Message-ID: <49592.rc230590448@nixpkgs.nixlore.dev>
-In-Reply-To: <49592.rc230588816@nixpkgs.nixlore.dev>
-References: <49592@nixpkgs.nixlore.dev> <49592.rc230588816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 4.1.3 -> 4.2.1
+Date: Sun, 04 Nov 2018 14:18:50 +0000
+Message-ID: <49605.c435673501@nixpkgs.nixlore.dev>
+In-Reply-To: <49605@nixpkgs.nixlore.dev>
+References: <49605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49592#discussion_r230590448
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49605#issuecomment-435673501
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -334,4 +334,15 @@ with generated;
-> [...]
-> +    # checking for python3 support in vim would be neat, too, but nobody else seems to care
-> +    buildInputs = [ python3Packages.jedi ];
-> +    meta = {
-> +      description = "code-completion for python using python-jedi";
-> +      license = stdenv.lib.licenses.mit;
-> +  };
-> +  });
-> +
-
-fixed
+Thanks for your feedback. I will keep a note to look into the tests later.
+Yes, file should be included already, so I guess there is a hardcoded path somewhere.
