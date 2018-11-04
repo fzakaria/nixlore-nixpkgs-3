@@ -1,8 +1,8 @@
 From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add slurp and grim
-Date: Sun, 04 Nov 2018 19:10:54 +0000
-Message-ID: <49760.closed.1541358654@nixpkgs.nixlore.dev>
+Date: Sun, 04 Nov 2018 19:11:17 +0000
+Message-ID: <49760.reopened.1541358677@nixpkgs.nixlore.dev>
 In-Reply-To: <49760@nixpkgs.nixlore.dev>
 References: <49760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
