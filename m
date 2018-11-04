@@ -1,40 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3.pkgs.multidict: add pytestcov to checkInputs
-Date: Sun, 04 Nov 2018 10:45:00 +0000
-Message-ID: <49741.patch.b2a31e10d153@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python: hbmqtt: 0.9.2 -> 0.9.4
+Date: Sun, 04 Nov 2018 10:45:01 +0000
+Message-ID: <49741.patch.494f969cd7e2@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/b2a31e10d153a8156350bd6001a1d6e8fe6dc5f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/494f969cd7e2cd28cbd09ab1af7b51126a462a1a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/multidict/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hbmqtt/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/multidict/default.nix b/pkgs/development/python-modules/multidict/default.nix
-index fc16fa5aec33..eb5ef396a4fc 100644
---- a/pkgs/development/python-modules/multidict/default.nix
-+++ b/pkgs/development/python-modules/multidict/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , fetchPypi
- , buildPythonPackage
--, pytest, pytestrunner
-+, pytest, pytestrunner, pytestcov
- , isPy3k
- }:
+diff --git a/pkgs/development/python-modules/hbmqtt/default.nix b/pkgs/development/python-modules/hbmqtt/default.nix
+index 3899be92b1e9..c49936e2270e 100644
+--- a/pkgs/development/python-modules/hbmqtt/default.nix
++++ b/pkgs/development/python-modules/hbmqtt/default.nix
+@@ -3,22 +3,15 @@
  
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-     sha256 = "3c11e92c3dfc321014e22fb442bc9eb70e01af30d6ce442026b0c35723448c66";
-   };
- 
--  checkInputs = [ pytest pytestrunner ];
-+  checkInputs = [ pytest pytestrunner pytestcov ];
+ buildPythonPackage rec {
+   pname = "hbmqtt";
+-  version = "0.9.2";
++  version = "0.9.4";
  
    disabled = !isPy3k;
  
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6f61e05007648a4f33e300fafcf42776ca95508ba1141799f94169427ce5018c";
++    sha256 = "48f2f3ef2beb9924a4c2c10263630e65cf8d11f72c812748a0b2c1b09499602b";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/beerfactory/hbmqtt/commit/75a85d1ea4cb41f2a15f2681d3114da7158942ae.patch";
+-      sha256 = "0bl4v5zxp4kz2w7riwrx48f7yqmp7pxg79g9qavkda0i85lxswnp";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [ transitions websockets passlib docopt pyyaml ];
+ 
+   checkInputs = [ nose ];
