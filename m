@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 1.9.11 -> 2.1
-Date: Sun, 04 Nov 2018 23:24:22 +0000
-Message-ID: <49767.c435718535@nixpkgs.nixlore.dev>
-In-Reply-To: <49767@nixpkgs.nixlore.dev>
-References: <49767@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
+Date: Sun, 04 Nov 2018 23:25:02 +0000
+Message-ID: <49765.c435718577@nixpkgs.nixlore.dev>
+In-Reply-To: <49765@nixpkgs.nixlore.dev>
+References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49767#issuecomment-435718535
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-435718577
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49767&attempt_id=1edf4187-5740-4844-acde-c431896e906c)
-
-Attempted: svtplay-dl
-
-Partial log (click to expand)
-```
-mv -f lib/svtplay-dl .
-install -d /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-install -m 755 svtplay-dl /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-patching script interpreter paths in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-checking for references to /build in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1...
-/nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-```
+I think the best move is to just replace theae usages with pkgs.buildPlatform and pkgs.hostPlatform. It would be niceto have a way to *forbid* these usages but i don’t know if it’s that useful for any other options.
