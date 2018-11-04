@@ -1,137 +1,165 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python27Packages.ipython: 5.7.0 -> 5.8.0, python36Packages.ipython 5.7.0 -> 7.1.1
-Date: Sun, 04 Nov 2018 02:32:24 +0000
-Message-ID: <49721.patch.1fcdfc63ab11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.prompt_toolkit: 1.0.15 -> 2.0.7
+Date: Sun, 04 Nov 2018 02:32:25 +0000
+Message-ID: <49721.patch.d2e0cd437263@nixpkgs.nixlore.dev>
 In-Reply-To: <49721@nixpkgs.nixlore.dev>
 References: <49721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/1fcdfc63ab1127dd8deeaa1107e3601c96573526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/d2e0cd43726373f83e576922fa693d2e1c241997
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - removed patch for sage as it is applied in most recent release.
- - simplified `ipython` attribute no need for explicit version `5`
-   vs. `6`.
- - upgrade to most recent version of ipython
+Created a version to prompt_toolkit_1 for legacy ipython
 ---
- pkgs/development/python-modules/ipython/5.nix   | 14 ++------------
- .../python-modules/ipython/default.nix          | 17 +++++------------
- pkgs/top-level/python-packages.nix              | 10 ++++------
- 3 files changed, 11 insertions(+), 30 deletions(-)
+ pkgs/applications/misc/haxor-news/default.nix     | 2 +-
+ pkgs/applications/networking/gns3/server.nix      | 2 +-
+ pkgs/development/python-modules/ipython/5.nix     | 4 ++--
+ pkgs/development/tools/database/pgcli/default.nix | 2 +-
+ pkgs/shells/xonsh/default.nix                     | 2 +-
+ pkgs/tools/admin/aws_shell/default.nix            | 4 ++--
+ pkgs/tools/admin/mycli/default.nix                | 2 +-
+ pkgs/tools/networking/http-prompt/default.nix     | 2 +-
+ pkgs/top-level/python-packages.nix                | 3 +--
+ 9 files changed, 11 insertions(+), 12 deletions(-)
 
+diff --git a/pkgs/applications/misc/haxor-news/default.nix b/pkgs/applications/misc/haxor-news/default.nix
+index 1fa016627d4e..d840a754497a 100644
+--- a/pkgs/applications/misc/haxor-news/default.nix
++++ b/pkgs/applications/misc/haxor-news/default.nix
+@@ -16,7 +16,7 @@ buildPythonApplication rec {
+     colorama
+     requests
+     pygments
+-    prompt_toolkit
++    prompt_toolkit_1
+     six
+   ];
+ 
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index 7717862f6a0a..fc5f9f217c03 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -57,7 +57,7 @@ in pythonPackages.buildPythonPackage rec {
+     ++ (with pythonPackages; [
+       yarl aiohttp multidict
+       jinja2 psutil zipstream raven jsonschema typing
+-      prompt_toolkit
++      prompt_toolkit_1
+     ]);
+ 
+   # Requires network access
 diff --git a/pkgs/development/python-modules/ipython/5.nix b/pkgs/development/python-modules/ipython/5.nix
-index 36f581c98afb..58034eaacf04 100644
+index 58034eaacf04..a93a8c180155 100644
 --- a/pkgs/development/python-modules/ipython/5.nix
 +++ b/pkgs/development/python-modules/ipython/5.nix
-@@ -26,27 +26,17 @@
- 
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "5.7.0";
-+  version = "5.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0g1jm06qriq48m58311cs7askp83ipq3yq96hv4kg431nxzkmd4d";
-+    sha256 = "4bac649857611baaaf76bc82c173aa542f7486446c335fe1a6c05d0d491c8906";
-   };
- 
-   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     substituteInPlace setup.py --replace "'gnureadline'" " "
-   '';
- 
--  patches = [
--    # improve cython support, needed by sage, accepted upstream
--    # https://github.com/ipython/ipython/pull/11139
--    (fetchpatch {
--      name = "signature-use-inspect.patch";
--      url = "https://github.com/ipython/ipython/commit/8d399b98d3ed5c765835594100c4d36fb2f739dc.patch";
--      sha256 = "1r7v9clwwbskmj4y160vcj6g0vzqbvnj4y1bm2n4bskafapm42g0";
--    })
--  ];
--
-   buildInputs = [ glibcLocales ];
- 
-   checkInputs = [ nose pygments testpath ] ++ lib.optional isPy27 mock;
-diff --git a/pkgs/development/python-modules/ipython/default.nix b/pkgs/development/python-modules/ipython/default.nix
-index efc6933807f5..e4a56f85e814 100644
---- a/pkgs/development/python-modules/ipython/default.nix
-+++ b/pkgs/development/python-modules/ipython/default.nix
-@@ -12,22 +12,21 @@
- , jedi
- , decorator
- , pickleshare
--, simplegeneric
+@@ -19,7 +19,7 @@
+ , requests
+ , simplegeneric
  , traitlets
- , prompt_toolkit
+-, prompt_toolkit
++, prompt_toolkit_1
  , pexpect
  , appnope
--, typing
- , backcall
  }:
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+   checkInputs = [ nose pygments testpath ] ++ lib.optional isPy27 mock;
  
- buildPythonPackage rec {
-   pname = "ipython";
--  version = "6.5.0";
-+  version = "7.1.1";
-+  disabled = pythonOlder "3.5";
+   propagatedBuildInputs = [
+-    backports_shutil_get_terminal_size decorator pickleshare prompt_toolkit
++    backports_shutil_get_terminal_size decorator pickleshare prompt_toolkit_1
+     simplegeneric traitlets requests pathlib2 pexpect
+   ] ++ lib.optionals stdenv.isDarwin [ appnope ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "b0f2ef9eada4a68ef63ee10b6dde4f35c840035c50fd24265f8052c98947d5a4";
-+    sha256 = "b10a7ddd03657c761fc503495bc36471c8158e3fc948573fb9fe82a7029d8efd";
+diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+index 73e343833383..650e1fc39e53 100644
+--- a/pkgs/development/tools/database/pgcli/default.nix
++++ b/pkgs/development/tools/database/pgcli/default.nix
+@@ -10,7 +10,7 @@ pythonPackages.buildPythonApplication rec {
    };
  
-   prePatch = lib.optionalString stdenv.isDarwin ''
-@@ -42,13 +41,12 @@ buildPythonPackage rec {
-     jedi
-     decorator
-     pickleshare
--    simplegeneric
-     traitlets
-     prompt_toolkit
-+    pygments
-     pexpect
-     backcall
--  ] ++ lib.optionals stdenv.isDarwin [appnope]
--    ++ lib.optionals (pythonOlder "3.5") [ typing ];
-+  ] ++ lib.optionals stdenv.isDarwin [appnope];
+   propagatedBuildInputs = with pythonPackages; [
+-    cli-helpers click configobj humanize prompt_toolkit_2 psycopg2
++    cli-helpers click configobj humanize prompt_toolkit psycopg2
+     pygments sqlparse pgspecial setproctitle keyring
+   ];
  
-   LC_ALL="en_US.UTF-8";
+diff --git a/pkgs/shells/xonsh/default.nix b/pkgs/shells/xonsh/default.nix
+index 32dfd56796d6..5848c0a453cd 100644
+--- a/pkgs/shells/xonsh/default.nix
++++ b/pkgs/shells/xonsh/default.nix
+@@ -28,7 +28,7 @@ python3Packages.buildPythonApplication rec {
  
-@@ -58,11 +56,6 @@ buildPythonPackage rec {
-     nosetests
-   '';
+   checkInputs = [ python3Packages.pytest glibcLocales git ];
  
--  # IPython 6.0.0 and above does not support Python < 3.3.
--  # The last IPython version to support older Python versions
--  # is 5.3.x.
--  disabled = pythonOlder "3.3";
--
-   meta = {
-     description = "IPython: Productive Interactive Computing";
-     homepage = http://ipython.org/;
+-  propagatedBuildInputs = with python3Packages; [ ply prompt_toolkit_2 pygments ];
++  propagatedBuildInputs = with python3Packages; [ ply prompt_toolkit pygments ];
+ 
+   meta = with stdenv.lib; {
+     description = "A Python-ish, BASHwards-compatible shell";
+diff --git a/pkgs/tools/admin/aws_shell/default.nix b/pkgs/tools/admin/aws_shell/default.nix
+index c319c47ea7e4..2fc961279661 100644
+--- a/pkgs/tools/admin/aws_shell/default.nix
++++ b/pkgs/tools/admin/aws_shell/default.nix
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , awscli
+-, prompt_toolkit
++, prompt_toolkit_1
+ , boto3
+ , configobj
+ , pygments
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   # Why does it propagate packages that are used for testing?
+   propagatedBuildInputs = [
+     awscli
+-    prompt_toolkit
++    prompt_toolkit_1
+     boto3
+     configobj
+     pygments
+diff --git a/pkgs/tools/admin/mycli/default.nix b/pkgs/tools/admin/mycli/default.nix
+index d01dca459591..7bb9e6cd193c 100644
+--- a/pkgs/tools/admin/mycli/default.nix
++++ b/pkgs/tools/admin/mycli/default.nix
+@@ -15,7 +15,7 @@ buildPythonApplication rec {
+   };
+ 
+   propagatedBuildInputs = [
+-    pymysql configobj sqlparse prompt_toolkit pygments click pycrypto cli-helpers
++    pymysql configobj sqlparse prompt_toolkit_1 pygments click pycrypto cli-helpers
+   ];
+ 
+   checkInputs = [ pytest mock glibcLocales ];
+diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
+index dac3b616a9c8..ef26f4014631 100644
+--- a/pkgs/tools/networking/http-prompt/default.nix
++++ b/pkgs/tools/networking/http-prompt/default.nix
+@@ -16,7 +16,7 @@ pythonPackages.buildPythonApplication rec {
+     click
+     httpie
+     parsimonious
+-    prompt_toolkit
++    prompt_toolkit_1
+     pygments
+     six
+   ];
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1870d1b76fba..df23abb52ba9 100644
+index df23abb52ba9..c6c33ac98420 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2524,12 +2524,10 @@ in {
+@@ -3761,10 +3761,9 @@ in {
+     };
+   };
  
-   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+-  prompt_toolkit = self.prompt_toolkit_1;
++  prompt_toolkit = self.prompt_toolkit_2;
  
--  # Newer versions of IPython no longer support Python 2.7.
--  ipython = if isPy27 then self.ipython_5 else self.ipython_6;
+   prompt_toolkit_1 = callPackage ../development/python-modules/prompt_toolkit/1.nix { };
 -
--  ipython_5 = callPackage ../development/python-modules/ipython/5.nix { };
--
--  ipython_6 = callPackage ../development/python-modules/ipython { };
-+  ipython = if pythonOlder "3.5" then
-+      callPackage ../development/python-modules/ipython/5.nix { }
-+    else
-+      callPackage ../development/python-modules/ipython { };
+   prompt_toolkit_2 = callPackage ../development/python-modules/prompt_toolkit { };
  
-   ipython_genutils = callPackage ../development/python-modules/ipython_genutils { };
- 
+   protobuf = callPackage ../development/python-modules/protobuf {
