@@ -1,144 +1,114 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python36Packges.ipykernel: 4.8.2 -> 5.1.0
-Date: Sun, 04 Nov 2018 02:32:28 +0000
-Message-ID: <49721.patch.394d662fa843@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python36Packages.jupyter_console: 5.2.0 -> 6.0.0
+Date: Sun, 04 Nov 2018 02:32:29 +0000
+Message-ID: <49721.patch.105a8328bcec@nixpkgs.nixlore.dev>
 In-Reply-To: <49721@nixpkgs.nixlore.dev>
 References: <49721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/394d662fa843dbb79b317eb356bf895cfcbace62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/105a8328bcec5227fe58bc9a2490fbfe1866e3f4
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipykernel/4.nix            | 41 +++++++++++++++++++
- .../python-modules/ipykernel/default.nix      | 30 ++++++--------
+ .../python-modules/jupyter_console/5.nix      | 38 +++++++++++++++++++
+ .../jupyter_console/default.nix               |  9 +++--
  pkgs/top-level/python-packages.nix            |  5 ++-
- 3 files changed, 57 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/ipykernel/4.nix
+ 3 files changed, 47 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jupyter_console/5.nix
 
-diff --git a/pkgs/development/python-modules/ipykernel/4.nix b/pkgs/development/python-modules/ipykernel/4.nix
+diff --git a/pkgs/development/python-modules/jupyter_console/5.nix b/pkgs/development/python-modules/jupyter_console/5.nix
 new file mode 100644
-index 000000000000..49dfbf6ad8ec
+index 000000000000..57c4a9c96d94
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipykernel/4.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/jupyter_console/5.nix
+@@ -0,0 +1,38 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, nose
-+, isPy27
-+, mock
-+, ipython
 +, jupyter_client
-+, pexpect
-+, traitlets
-+, tornado
++, ipython
++, ipykernel
++, prompt_toolkit_1
++, pygments
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipykernel";
-+  version = "4.10.0";
++  pname = "jupyter_console";
++  version = "5.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "699103c8e64886e3ec7053f2a6aa83bb90426063526f63a818732ff385202bad";
++    sha256 = "545dedd3aaaa355148093c5609f0229aeb121b4852995c2accfa64fe3e0e55cd";
 +  };
 +
-+  checkInputs = [ nose ] ++ lib.optional isPy27 mock;
++  checkInputs = [ nose ];
 +  propagatedBuildInputs = [
-+    ipython
 +    jupyter_client
-+    pexpect
-+    traitlets
-+    tornado
++    ipython
++    ipykernel
++    prompt_toolkit_1
++    pygments
 +  ];
 +
-+  # Tests require backends.
-+  # I don't want to add all supported backends as propagatedBuildInputs
++  # ValueError: underlying buffer has been detached
 +  doCheck = false;
 +
 +  meta = {
-+    description = "IPython Kernel for Jupyter";
-+    homepage = http://ipython.org/;
++    description = "Jupyter terminal console";
++    homepage = "http://jupyter.org/";
 +    license = lib.licenses.bsd3;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index 9d4392583be5..43b1c9fd0349 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -1,37 +1,31 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, nose
--, isPy27
--, mock
- , ipython
- , jupyter_client
--, pexpect
- , traitlets
- , tornado
+diff --git a/pkgs/development/python-modules/jupyter_console/default.nix b/pkgs/development/python-modules/jupyter_console/default.nix
+index 26b52c41c23a..aa0287850130 100644
+--- a/pkgs/development/python-modules/jupyter_console/default.nix
++++ b/pkgs/development/python-modules/jupyter_console/default.nix
+@@ -7,15 +7,17 @@
+ , ipykernel
+ , prompt_toolkit
+ , pygments
 +, pythonOlder
-+, pytest
-+, nose
  }:
  
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "4.8.2";
-+  version = "5.1.0";
-+  disabled = pythonOlder "3.4";
+   pname = "jupyter_console";
+-  version = "5.2.0";
++  version = "6.0.0";
++  disabled = pythonOlder "3.5";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "c091449dd0fad7710ddd9c4a06e8b9e15277da306590bc07a3a1afa6b4453c8f";
-+    sha256 = "0fc0bf97920d454102168ec2008620066878848fcfca06c22b669696212e292f";
+-    sha256 = "545dedd3aaaa355148093c5609f0229aeb121b4852995c2accfa64fe3e0e55cd";
++    sha256 = "308ce876354924fb6c540b41d5d6d08acfc946984bf0c97777c1ddcb42e0b2f5";
    };
  
--  buildInputs = [ nose ] ++ lib.optional isPy27 mock;
--  propagatedBuildInputs = [
--    ipython
--    jupyter_client
--    pexpect
--    traitlets
--    tornado
--  ];
-+  checkInputs = [ pytest nose ];
-+  propagatedBuildInputs = [ ipython jupyter_client traitlets tornado ];
- 
--  # Tests require backends.
--  # I don't want to add all supported backends as propagatedBuildInputs
--  doCheck = false;
-+  checkPhase = ''
-+    HOME=$(mktemp -d) pytest ipykernel
-+  '';
- 
-   meta = {
-     description = "IPython Kernel for Jupyter";
-@@ -39,4 +33,4 @@ buildPythonPackage rec {
+   checkInputs = [ nose ];
+@@ -34,6 +36,5 @@ buildPythonPackage rec {
+     description = "Jupyter terminal console";
+     homepage = "http://jupyter.org/";
      license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fridh ];
+-    platforms = lib.platforms.all;
    };
 -}
 \ No newline at end of file
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6c33ac98420..41092c63ed65 100644
+index 41092c63ed65..19a94afeec6f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2520,7 +2520,10 @@ in {
+@@ -1780,7 +1780,10 @@ in {
  
-   ipy = callPackage ../development/python-modules/IPy { };
+   jupyter = callPackage ../development/python-modules/jupyter { };
  
--  ipykernel = callPackage ../development/python-modules/ipykernel { };
-+  ipykernel = if pythonOlder "3.4" then
-+      callPackage ../development/python-modules/ipykernel/4.nix { }
-+    else
-+      callPackage ../development/python-modules/ipykernel { };
+-  jupyter_console = callPackage ../development/python-modules/jupyter_console { };
++  jupyter_console = if pythonOlder "3.5" then
++       callPackage ../development/python-modules/jupyter_console/5.nix { }
++     else
++       callPackage ../development/python-modules/jupyter_console { };
  
-   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+   jupyterlab_launcher = callPackage ../development/python-modules/jupyterlab_launcher { };
  
