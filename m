@@ -1,27 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glava: 1.5.5 -> 1.5.8
-Date: Sun, 04 Nov 2018 13:06:37 +0000
-Message-ID: <49699.rc230588045@nixpkgs.nixlore.dev>
-In-Reply-To: <49699.rc230578398@nixpkgs.nixlore.dev>
-References: <49699@nixpkgs.nixlore.dev> <49699.rc230578398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: Add shell completions
+Date: Sun, 04 Nov 2018 13:08:35 +0000
+Message-ID: <49714.c435668234@nixpkgs.nixlore.dev>
+In-Reply-To: <49714@nixpkgs.nixlore.dev>
+References: <49714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49699#discussion_r230588045
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49714#issuecomment-435668234
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/glava/default.nix b/pkgs/applications/misc/glava/default.nix
-> @@ -22,12 +22,14 @@ let
-> [...]
-> -      url = "https://github.com/wacossusca34/glava.git";
-> +    src = fetchFromGitHub {
-> +      owner = "wacossusca34";
-> +      repo = "glava";
->        rev = "v${version}";
-> -      sha256 = "0mpbgllwz45wkax6pgvnh1pz2q4yvbzq2l8z8kff13wrsdvl8lh0";
-> +      sha256 = "1n3m0zvdmprj3iwgbdxsnfzhc74xhhmmgb2hl34fbnzrnxc6iccw";
-> +      fetchSubmodules = true;
-
-Sorry about that, just reviewed it again and it turns out submodules aren't needed.
+When merged, this should be backported IMO, because the 'old' version was only recently added to 18.09.
