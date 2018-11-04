@@ -1,12 +1,12 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pinentry_mac: add cf-private
-Date: Sun, 04 Nov 2018 23:30:50 +0000
-Message-ID: <49768.patch.7fd359f2f920@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] vim: add cf-private on darwin
+Date: Sun, 04 Nov 2018 23:30:51 +0000
+Message-ID: <49768.patch.d4b7c2b88f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <49768@nixpkgs.nixlore.dev>
 References: <49768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768/commits/7fd359f2f920bb6ffde09e06f6792b6fd7483bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768/commits/d4b7c2b88f3b121429a08c04cb50dcef48319b8f
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,56 +14,48 @@ Content-Transfer-Encoding: 8bit
 
     Undefined symbols for architecture x86_64:
       "_OBJC_CLASS_$_NSArray", referenced from:
-          objc-class-ref in GPGDefaults.o
-      "_OBJC_CLASS_$_NSDictionary", referenced from:
-          objc-class-ref in PinentryController.o
-          objc-class-ref in GPGDefaults.o
-          objc-class-ref in KeychainSupport.o
-      "_OBJC_CLASS_$_NSMutableDictionary", referenced from:
-          objc-class-ref in GPGDefaults.o
-      "_OBJC_CLASS_$_NSSet", referenced from:
-          objc-class-ref in GPGDefaults.o
-      "_OBJC_CLASS_$_NSUserDefaults", referenced from:
-          objc-class-ref in GPGDefaults.o
+          objc-class-ref in os_macosx.o
     ld: symbol(s) not found for architecture x86_64
 ---
- pkgs/tools/security/pinentry/mac.nix | 9 +++++++--
- pkgs/top-level/all-packages.nix      | 1 +
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix           | 1 +
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
-index 4acdd6cb897e..8168aa94b3d2 100644
---- a/pkgs/tools/security/pinentry/mac.nix
-+++ b/pkgs/tools/security/pinentry/mac.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, xcbuildHook, libiconv, Cocoa, ncurses }:
-+{ stdenv, fetchFromGitHub, xcbuildHook, libiconv, Cocoa, ncurses, cf-private }:
+diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+index 26cd61d182bd..2f34a6ddeb6b 100644
+--- a/pkgs/applications/editors/vim/default.nix
++++ b/pkgs/applications/editors/vim/default.nix
+@@ -6,7 +6,7 @@
+     sha256 = "18ifhv5q9prd175q3vxbqf6qyvkk6bc7d2lhqdk0q78i68kv9y0c";
+   }
+ # apple frameworks
+-, Carbon, Cocoa
++, cf-private, Carbon, Cocoa
+ }:
  
- stdenv.mkDerivation rec {
-   name = "pinentry-mac-0.9.4";
-@@ -11,7 +11,12 @@ stdenv.mkDerivation rec {
-   };
+ let
+@@ -19,7 +19,11 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ xcbuildHook ];
--  buildInputs = [ libiconv Cocoa ncurses ];
-+
-+  buildInputs = [
-+    libiconv Cocoa ncurses
-+    # Needed for OBJC_CLASS_$_NSArray symbols.
-+    cf-private
-+  ];
+   nativeBuildInputs = [ gettext pkgconfig ];
+   buildInputs = [ ncurses ]
+-    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [ Carbon Cocoa ];
++    ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
++      Carbon Cocoa
++      # Needed for OBJC_CLASS_$_NSArray symbols.
++      cf-private
++    ];
  
-   installPhase = ''
-     mkdir -p $out/Applications
+   configureFlags = [
+     "--enable-multibyte"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1d36b9a6de93..db7dd73001d9 100644
+index db7dd73001d9..fd464eed8efa 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4779,6 +4779,7 @@ with pkgs;
+@@ -19378,6 +19378,7 @@ with pkgs;
    };
  
-   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix {
+   vim = callPackage ../applications/editors/vim {
 +    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
    };
  
