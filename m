@@ -1,15 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solr: 4.10.3 -> 7.5.0, refactor service to reflect major changes in version bump
-Date: Sun, 04 Nov 2018 12:24:16 +0000
-Message-ID: <49283.merged.1541334256@nixpkgs.nixlore.dev>
-In-Reply-To: <49283@nixpkgs.nixlore.dev>
-References: <49283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: patch missing udev option
+Date: Sun, 04 Nov 2018 13:59:25 +0000
+Message-ID: <49367.c435672044@nixpkgs.nixlore.dev>
+In-Reply-To: <49367@nixpkgs.nixlore.dev>
+References: <49367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49283
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-435672044
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c891dac82ff39fc086a35201e8741813d222f601.
+@Infinisil Hi ! Did you have time to review this ?
