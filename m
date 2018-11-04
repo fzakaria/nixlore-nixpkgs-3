@@ -1,36 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python: watchdog: 0.8.3 -> 0.9.0
-Date: Sun, 04 Nov 2018 10:44:08 +0000
-Message-ID: <49741.patch.0455009d232e@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] python: web.py: 0.37 -> 0.39
+Date: Sun, 04 Nov 2018 10:44:09 +0000
+Message-ID: <49741.patch.24fa4efc1d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/0455009d232ea143746c5aa89a773e8f1d8c483b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/24fa4efc1d0c32281f52c2e97d93568dcde09e6d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/watchdog/default.nix | 4 ++--
+ pkgs/development/python-modules/web/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
-index 1e5e5653b9d8..e785f5efa796 100644
---- a/pkgs/development/python-modules/watchdog/default.nix
-+++ b/pkgs/development/python-modules/watchdog/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/web/default.nix b/pkgs/development/python-modules/web/default.nix
+index 86c9d435f1e0..fb777ad4129b 100644
+--- a/pkgs/development/python-modules/web/default.nix
++++ b/pkgs/development/python-modules/web/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "watchdog";
--  version = "0.8.3";
-+  version = "0.9.0";
+-  version = "0.37";
++  version = "0.39";
+   pname = "web.py";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0qj1vqszxwfx6d1s66s96jmfmy2j94bywxiqdydh6ikpvcm8hrby";
-+    sha256 = "965f658d0732de3188211932aeb0bb457587f04f63ab4c1e33eab878e9de961d";
+-    sha256 = "748c7e99ad9e36f62ea19f7965eb7dd7860b530e8f563ed60ce3e53e7409a550";
++    sha256 = "7e7224493a51f6fbf02f3ce7f2011bcd9e5ebdfce0ee25e5921fdf665ba07542";
    };
  
-   buildInputs = stdenv.lib.optionals stdenv.isDarwin
+   meta = with stdenv.lib; {
