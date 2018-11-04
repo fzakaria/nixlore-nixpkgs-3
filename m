@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-samus: remove
-Date: Sun, 04 Nov 2018 13:48:58 +0000
-Message-ID: <49710.c435671224@nixpkgs.nixlore.dev>
-In-Reply-To: <49710@nixpkgs.nixlore.dev>
-References: <49710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: add jedi-vim
+Date: Sun, 04 Nov 2018 14:15:51 +0000
+Message-ID: <49592.rc230590441@nixpkgs.nixlore.dev>
+In-Reply-To: <49592.rc230588814@nixpkgs.nixlore.dev>
+References: <49592@nixpkgs.nixlore.dev> <49592.rc230588814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49710#issuecomment-435671224
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49592#discussion_r230590441
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've never used it myself, +1 for removing maintainerless packages though.
+> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+> @@ -334,4 +334,15 @@ with generated;
+> [...]
+>  
+> +  jedi-vim = jedi-vim.overrideAttrs(old: {
+> +    # checking for python3 support in vim would be neat, too, but nobody else seems to care
+> +    buildInputs = [ python3Packages.jedi ];
+> +    meta = {
+> +      description = "code-completion for python using python-jedi";
+> +      license = stdenv.lib.licenses.mit;
+> +  };
+
+fixed
