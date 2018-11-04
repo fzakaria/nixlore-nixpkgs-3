@@ -1,90 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] pythonPackages.cmdtest: refactor move to python-modules
-Date: Sun, 04 Nov 2018 10:48:13 +0000
-Message-ID: <49742.patch.3ef39ecdb0a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] pythonPakcages.tokenlib: refacotr move to python-modules
+Date: Sun, 04 Nov 2018 10:48:14 +0000
+Message-ID: <49742.patch.7735833264fb@nixpkgs.nixlore.dev>
 In-Reply-To: <49742@nixpkgs.nixlore.dev>
 References: <49742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742/commits/3ef39ecdb0a90f4938ef5556e58ed279c73369e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742/commits/7735833264fbea3f5b6daafbcafbddea70f5356e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cmdtest/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +-----------
- 2 files changed, 33 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/cmdtest/default.nix
+ .../python-modules/tokenlib/default.nix       | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 12 +--------
+ 2 files changed, 27 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tokenlib/default.nix
 
-diff --git a/pkgs/development/python-modules/cmdtest/default.nix b/pkgs/development/python-modules/cmdtest/default.nix
+diff --git a/pkgs/development/python-modules/tokenlib/default.nix b/pkgs/development/python-modules/tokenlib/default.nix
 new file mode 100644
-index 000000000000..605529b17470
+index 000000000000..24f54b98a96e
 --- /dev/null
-+++ b/pkgs/development/python-modules/cmdtest/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/tokenlib/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, cliapp
-+, ttystatus
-+, markdown
-+, isPy3k
-+, isPyPy
++, fetchgit
++, requests
++, webob
 +}:
 +
 +buildPythonPackage rec {
-+  name = "cmdtest-${version}";
-+  version = "0.18";
-+  disabled = isPy3k || isPyPy;
++  pname = "tokenlib";
++  version = "0.3.1";
 +
-+  src = fetchurl {
-+    url = "http://code.liw.fi/debian/pool/main/c/cmdtest/cmdtest_${version}.orig.tar.xz";
-+    sha256 = "068f24k8ad520hcf8g3gj7wvq1wspyd46ay0k9xa360jlb4dv2mn";
++  src = fetchgit {
++    url = https://github.com/mozilla-services/tokenlib.git;
++    rev = "refs/tags/${version}";
++    sha256 = "0bq6dqyfwh29pg8ngmrm4mx4q27an9lsj0p9l79p9snn4g2rxzc8";
 +  };
 +
-+  propagatedBuildInputs = [ cliapp ttystatus markdown ];
-+
-+  # TODO: cmdtest tests must be run before the buildPhase
-+  doCheck = false;
++  propagatedBuildInputs = [ requests webob ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://liw.fi/cmdtest/;
-+    description = "Black box tests Unix command line tools";
-+    license = licenses.gpl3;
++    homepage = https://github.com/mozilla-services/tokenlib;
++    description = "Generic support library for signed-token-based auth schemes";
++    license = licenses.mpl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe2ffeb3f87a..37498f4a44a7 100644
+index 37498f4a44a7..032c1ced8d15 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4225,26 +4225,7 @@ in {
- 
-   cliapp = callPackage ../development/python-modules/cliapp { };
- 
--  cmdtest = buildPythonPackage rec {
--    name = "cmdtest-${version}";
--    version = "0.18";
--    disabled = isPy3k || isPyPy;
--
--    propagatedBuildInputs = with self; [ cliapp ttystatus markdown ];
--
--    # TODO: cmdtest tests must be run before the buildPhase
--    doCheck = false;
--
--    src = pkgs.fetchurl {
--      url = "http://code.liw.fi/debian/pool/main/c/cmdtest/cmdtest_0.18.orig.tar.xz";
--      sha256 = "068f24k8ad520hcf8g3gj7wvq1wspyd46ay0k9xa360jlb4dv2mn";
--    };
--
--    meta = {
--      homepage = http://liw.fi/cmdtest/;
--      description = "Black box tests Unix command line tools";
--    };
--  };
-+  cmdtest = callPackage ../development/python-modules/cmdtest { };
- 
+@@ -4230,17 +4230,7 @@ in {
    tornado = callPackage ../development/python-modules/tornado { };
    tornado_4 = callPackage ../development/python-modules/tornado { version = "4.5.3"; };
+ 
+-  tokenlib = buildPythonPackage rec {
+-    name = "tokenlib-${version}";
+-    version = "0.3.1";
+-    src = pkgs.fetchgit {
+-      url = https://github.com/mozilla-services/tokenlib.git;
+-      rev = "refs/tags/${version}";
+-      sha256 = "0bq6dqyfwh29pg8ngmrm4mx4q27an9lsj0p9l79p9snn4g2rxzc8";
+-    };
+-
+-    propagatedBuildInputs = with self; [ requests webob ];
+-  };
++  tokenlib = callPackage ../development/python-modules/tokenlib { };
+ 
+   tunigo = callPackage ../development/python-modules/tunigo { };
+ 
