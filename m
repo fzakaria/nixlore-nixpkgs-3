@@ -1,20 +1,23 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Implement rfc0035: default `name` from `pname`
-Date: Sat, 03 Nov 2018 23:47:36 +0000
-Message-ID: <49398.c435629827@nixpkgs.nixlore.dev>
-In-Reply-To: <49398@nixpkgs.nixlore.dev>
-References: <49398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Small refactoring in coqPackages
+Date: Sun, 04 Nov 2018 06:59:02 +0000
+Message-ID: <49456.rc230577481@nixpkgs.nixlore.dev>
+In-Reply-To: <49456.rc230562605@nixpkgs.nixlore.dev>
+References: <49456@nixpkgs.nixlore.dev> <49456.rc230562605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49398#issuecomment-435629827
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49456#discussion_r230577481
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is someone working on the fallout this causes re:pname/name violations? Surprised that wasn't done as part of the PR or explicitly discussed at least....
+> diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+> @@ -54,7 +54,8 @@ in rec {
+>  
+>    mkCoqPackages = coq:
+>      let self = mkCoqPackages' self coq; in
+> -    filterCoqPackages coq self;
+> +    if coq.doNotFilter or false then self
 
-Anyway happily it seems to be just one package blocking my eval so no big deal :).
-(modemmanager)
-
-EDIT: just kidding that's not the only one.
+Alright. Let me add some documentation.
