@@ -1,39 +1,46 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager-l2tp: hoist pname attribute
-Date: Sun, 04 Nov 2018 09:11:32 +0000
-Message-ID: <49731.patch.e447039a9bba@nixpkgs.nixlore.dev>
-In-Reply-To: <49731@nixpkgs.nixlore.dev>
-References: <49731@nixpkgs.nixlore.dev>
+Subject: mysql service doesn't work with package=mysql57
+Date: Sun, 04 Nov 2018 09:12:39 +0000
+Message-ID: <49732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49731/commits/e447039a9bba69771ffb8d67fce03220cfe19454
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49732
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #49398 was merged, name should have pname as a suffix, however
-this derivation adds '-gnome' as a suffix when it is built with GNOME
-support. This change makes the derivation more similar to some other
-Network Manager plugins, where pname is not an attribute.
----
- pkgs/tools/networking/network-manager/l2tp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/networking/network-manager/l2tp/default.nix b/pkgs/tools/networking/network-manager/l2tp/default.nix
-index b44933f7f5f8..6d9bce063aaf 100644
---- a/pkgs/tools/networking/network-manager/l2tp/default.nix
-+++ b/pkgs/tools/networking/network-manager/l2tp/default.nix
-@@ -2,9 +2,10 @@
- , networkmanager, ppp, xl2tpd, strongswan, libsecret
- , withGnome ? true, gnome3, networkmanagerapplet }:
- 
--stdenv.mkDerivation rec {
--  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
-+let
-   pname = "NetworkManager-l2tp";
-+in stdenv.mkDerivation rec {
-+  name = "${pname}${if withGnome then "-gnome" else ""}-${version}";
-   version = "1.2.10";
- 
-   src = fetchFromGitHub {
+If `services.mysql` is configured to use `pkgs.mysql57`, the `mysql` service fails to start, the logs contain:
+
+```
+Nov 04 07:56:12 misctests-rigel systemd[1]: Starting MySQL Server...
+Nov 04 07:56:12 misctests-rigel kdg5ciqxdbc1gh8bk3brmy9j641xp8xx-unit-script-mysql-pre-start[11246]: mysql_install_db: [ERROR] unknown variable 'pid-file=/run/mysqld/mysqld.pid'
+Nov 04 07:56:12 misctests-rigel kdg5ciqxdbc1gh8bk3brmy9j641xp8xx-unit-script-mysql-pre-start[11246]: 2018-11-04 07:56:12 [ERROR]   Unrecognized options
+```
+
+### Steps to reproduce
+
+Place the following in NixOS configuration:
+
+```
+services.mysql.enable = true;
+services.mysql.package = pkgs.mysql57;
+```
+
+Ensure that `/var/lib/mysql` does not exist.
+
+Run `nixos-rebuild switch`.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.76, NixOS, 18.09.892.c06f5302f63 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49732
