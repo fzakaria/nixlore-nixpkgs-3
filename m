@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python: sphinxcontrib-openapi: 0.3.0 -> 0.3.2
-Date: Sun, 04 Nov 2018 10:43:32 +0000
-Message-ID: <49741.patch.55a5d15ddbd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python: sphinxcontrib-spelling: 2.2.0 -> 4.2.0
+Date: Sun, 04 Nov 2018 10:43:33 +0000
+Message-ID: <49741.patch.1632c47c27fd@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/55a5d15ddbd14f034dcd30c21ad2e10e67b73b40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/1632c47c27fddb553433ef1d12a54dbb393a84cb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-openapi/default.nix          | 4 ++--
+ .../python-modules/sphinxcontrib-spelling/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index a800694ad942..4843a5bbe9d7 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+index 4d9a4b2ba94c..a67787f69336 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-openapi";
--  version = "0.3.0";
-+  version = "0.3.2";
+   pname = "sphinxcontrib-spelling";
+-  version = "2.2.0";
++  version = "4.2.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0fyniq37nnmhrk4j7mzvg6vfcpb624hb9x70g6mccyw4xrnhadv6";
-+    sha256 = "411da1819fda0593976a157f1a14ec1cfaef9ee1b4b708e795d0bf3953f0142b";
+-    sha256 = "1f0fymrk4kvhqs0vj9gay4lhacxkfrlrpj4gvg0p4wjdczplxd3z";
++    sha256 = "44a9445b237ade895ae1fccbe6f41422489b1ffb2a026c1b78b0c1c1c229f9bf";
    };
  
-   propagatedBuildInputs = [setuptools_scm pyyaml jsonschema sphinxcontrib_httpdomain];
+   propagatedBuildInputs = [ sphinx pyenchant pbr ];
