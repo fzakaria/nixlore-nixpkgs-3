@@ -1,22 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bashdb: 4.4-0.94 -> 4.4-1.0.0
-Date: Sun, 04 Nov 2018 16:01:54 +0000
-Message-ID: <49754.c435681757@nixpkgs.nixlore.dev>
-In-Reply-To: <49754@nixpkgs.nixlore.dev>
-References: <49754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/prometheus: check alertmanager configuration
+Date: Sun, 04 Nov 2018 16:02:53 +0000
+Message-ID: <49756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49754#issuecomment-435681757
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49756
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do I test this? When I run:
+###### Motivation for this change
 
-```
-$ echo 'echo foo' > foo.sh
-$ bashdb ./foo.sh
-```
+This is the same as #49749 just for alertmanager.
 
-it just hangs
+
+cc @ocharles @fpletz @bjornfor @teh @globin 
+
+Still running tests for this. Might even end up adding an alertmanager test.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49756
+base-commit: 6845ebbff1c4082c5d4452dcb0e11e61d143e841
