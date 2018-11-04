@@ -1,22 +1,27 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bashdb: 4.4-0.94 -> 4.4-1.0.0
-Date: Sun, 04 Nov 2018 18:43:10 +0000
-Message-ID: <49754.c435694851@nixpkgs.nixlore.dev>
-In-Reply-To: <49754@nixpkgs.nixlore.dev>
-References: <49754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dockd: add new service
+Date: Sun, 04 Nov 2018 19:07:02 +0000
+Message-ID: <49734.rc230600984@nixpkgs.nixlore.dev>
+In-Reply-To: <49734.rc230584958@nixpkgs.nixlore.dev>
+References: <49734@nixpkgs.nixlore.dev> <49734.rc230584958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49754#issuecomment-435694851
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r230600984
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 nope; ran in a pure shell, and works just fine for me. Here's how I tested; please let me know if I'm doing something wrong here:
+> diff --git a/nixos/modules/services/hardware/dockd.nix b/nixos/modules/services/hardware/dockd.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +      type = types.bool;
+> +      default = false;
+> +      description = ''
+> +        If enabled, run dockd as a systemd user service.
+> +      '';
+> +    };
+> +
+> +    dockedConfPath = mkOption {
 
-    $ nix-build <NIXPKGS PATH> -A bashdb
-    $ nix-shell -E "with import <nixpkgs> {}; callPackage $PWD/default.nix {}"
-    $ cd result/bin
-    $ ./bashdb -c ls
-
-I can't figure out why you end up requiring pygments whereas I'm not.. I do see that there's a -S option (which is not working for me) that will pull in the python parts for highlighting support, so perhaps I should go ahead and add it as a `propagatedBuildInputs` anyways..
+So it's more of configuration management tool. That makes sense. Could you add this information in the option descriptions?
