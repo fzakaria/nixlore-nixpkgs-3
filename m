@@ -1,32 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Python package set major updates
-Date: Sun, 04 Nov 2018 10:43:24 +0000
-Message-ID: <49741@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python: smartdc: 0.1.12 -> 0.2.0
+Date: Sun, 04 Nov 2018 10:43:25 +0000
+Message-ID: <49741.patch.1faf0127f39a@nixpkgs.nixlore.dev>
+In-Reply-To: <49741@nixpkgs.nixlore.dev>
+References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/1faf0127f39a5d3fadb38c9264eedcd1fab4a050
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/smartdc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49741
-base-commit: 57c801fa598b1e46e298e3622f72c8f477051241
+diff --git a/pkgs/development/python-modules/smartdc/default.nix b/pkgs/development/python-modules/smartdc/default.nix
+index e22c99651e63..50667ce93987 100644
+--- a/pkgs/development/python-modules/smartdc/default.nix
++++ b/pkgs/development/python-modules/smartdc/default.nix
+@@ -7,11 +7,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "smartdc";
+-  version = "0.1.12";
++  version = "0.2.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "36206f4fddecae080c66faf756712537e650936b879abb23a8c428731d2415fe";
++    sha256 = "6ffd866fb98386324e189e24d4f7532f66c1b20eece35ca1a6cb4b2a2639fc85";
+   };
+ 
+   propagatedBuildInputs = [ requests http_signature ];
