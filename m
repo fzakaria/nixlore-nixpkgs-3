@@ -1,12 +1,12 @@
 From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/kubernetes: KubeDNS -> CoreDNS
-Date: Sun, 04 Nov 2018 16:39:24 +0000
-Message-ID: <49516.rc230595831@nixpkgs.nixlore.dev>
-In-Reply-To: <49516.patch.2617b6800d2d@nixpkgs.nixlore.dev>
-References: <49516@nixpkgs.nixlore.dev> <49516.patch.2617b6800d2d@nixpkgs.nixlore.dev>
+Date: Sun, 04 Nov 2018 16:47:21 +0000
+Message-ID: <49516.rc230596146@nixpkgs.nixlore.dev>
+In-Reply-To: <49516.rc230595831@nixpkgs.nixlore.dev>
+References: <49516@nixpkgs.nixlore.dev> <49516.rc230595831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49516#discussion_r230595831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49516#discussion_r230596146
 X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      description = "Number of DNS pod replicas to deploy in the cluster.";
 > +      default = 2;
 
-What happens on a one-node cluster?
+Upstream doesn't touch this: https://github.com/kubernetes/kubernetes/blob/v1.12.2/cluster/addons/dns/coredns/coredns.yaml.sed#L85-L88 instead it states it's handled at runtime by horizontal auto-scaling.
