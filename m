@@ -1,77 +1,54 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pythonPackages.jupyterlab_server: init at 0.2.0
-Date: Sun, 04 Nov 2018 02:32:30 +0000
-Message-ID: <49721.patch.32779c0d9724@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pythonPackages.jupyterlab: 0.34.12 -> 0.35.4
+Date: Sun, 04 Nov 2018 02:32:31 +0000
+Message-ID: <49721.patch.2bf1856a299f@nixpkgs.nixlore.dev>
 In-Reply-To: <49721@nixpkgs.nixlore.dev>
 References: <49721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/32779c0d9724b2481df174106e5bc12e25cb4399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721/commits/2bf1856a299f76e62fff29c98c2bedc5c0d70e07
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jupyterlab_server/default.nix             | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyterlab_server/default.nix
+ .../python-modules/jupyterlab/default.nix     | 21 +++++++++++--------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab_server/default.nix b/pkgs/development/python-modules/jupyterlab_server/default.nix
-new file mode 100644
-index 000000000000..9d111c3eb6fa
---- /dev/null
-+++ b/pkgs/development/python-modules/jupyterlab_server/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index f0bd058271a9..3007ea7938c8 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -1,19 +1,22 @@
+-{ lib, buildPythonPackage, isPy3k, fetchPypi, ipython_genutils, jupyterlab_launcher, notebook }:
++{ lib
 +, buildPythonPackage
 +, fetchPypi
++, jupyterlab_server
 +, notebook
-+, jsonschema
 +, pythonOlder
-+, requests
-+, pytest
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "jupyterlab_server";
-+  version = "0.2.0";
+ buildPythonPackage rec {
+   pname = "jupyterlab";
+-  version = "0.34.12";
+-  disabled = !isPy3k;
++  version = "0.35.4";
 +  disabled = pythonOlder "3.5";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "72d916a73957a880cdb885def6d8664a6d1b2760ef5dca5ad665aa1e8d1bb783";
-+  };
-+
-+  checkInputs = [ requests pytest ];
-+  propagatedBuildInputs = [ notebook jsonschema ];
-+
-+  # test_listing test fails
-+  # this is a new package and not all tests pass
-+  doCheck = false;
-+
-+  checkPhase = ''
-+    pytest
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "JupyterLab Server";
-+    homepage = http://jupyter.org;
-+    license = licenses.bsdOriginal;
-+    maintainers = [ maintainers.costrouc ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19a94afeec6f..1a362dc6bdc2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1787,6 +1787,8 @@ in {
  
-   jupyterlab_launcher = callPackage ../development/python-modules/jupyterlab_launcher { };
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "7d8378d19a0ae173e91a493db996c37828b410b7ee556da21a153486168ecf87";
++    sha256 = "deba0b2803640fcad72c61366bff11d5945173015961586d5e3b2f629ffeb455";
+   };
  
-+  jupyterlab_server = callPackage ../development/python-modules/jupyterlab_server { };
-+
-   jupyterlab = callPackage ../development/python-modules/jupyterlab {};
+-  propagatedBuildInputs = [
+-    ipython_genutils
+-    jupyterlab_launcher
+-    notebook
+-  ];
++  propagatedBuildInputs = [ jupyterlab_server notebook ];
  
-   PyLTI = callPackage ../development/python-modules/pylti { };
+   makeWrapperArgs = [
+     "--set" "JUPYTERLAB_DIR" "$out/share/jupyter/lab"
