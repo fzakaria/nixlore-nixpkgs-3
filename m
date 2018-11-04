@@ -1,87 +1,91 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pythonPAckages.hgsvn: refactor move to python-modules
-Date: Sun, 04 Nov 2018 10:48:11 +0000
-Message-ID: <49742.patch.63183f8b76c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pythonPackages.cliapp: refactor move to python-modules
+Date: Sun, 04 Nov 2018 10:48:12 +0000
+Message-ID: <49742.patch.8dded34d8ccb@nixpkgs.nixlore.dev>
 In-Reply-To: <49742@nixpkgs.nixlore.dev>
 References: <49742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742/commits/63183f8b76c0ace87d4dcdec0f9aab0295555ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49742/commits/8dded34d8ccb084026a7113a9f21bfc4774e8a1d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hgsvn/default.nix          | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +----------
- 2 files changed, 33 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/hgsvn/default.nix
+ .../python-modules/cliapp/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +-------------
+ 2 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cliapp/default.nix
 
-diff --git a/pkgs/development/python-modules/hgsvn/default.nix b/pkgs/development/python-modules/hgsvn/default.nix
+diff --git a/pkgs/development/python-modules/cliapp/default.nix b/pkgs/development/python-modules/cliapp/default.nix
 new file mode 100644
-index 000000000000..29af19aaf991
+index 000000000000..a7ae70a43795
 --- /dev/null
-+++ b/pkgs/development/python-modules/hgsvn/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/cliapp/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, nose
-+, hglib
++, fetchgit
++, sphinx
 +, isPy3k
-+, isPyPy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hgsvn";
-+  version = "0.3.11";
-+  disabled = isPy3k || isPyPy;
++  pname = "cliapp";
++  version = "1.20150305";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    extension = "zip";
-+    sha256 = "0yvhwdh8xx8rvaqd3pnnyb99hfa0zjdciadlc933p27hp9rf880p";
++  src = fetchgit {
++      url = "http://git.liw.fi/cgi-bin/cgit/cgit.cgi/cliapp";
++      rev = "569df8a5959cd8ef46f78c9497461240a5aa1123";
++      sha256 = "882c5daf933e4cf089842995efc721e54361d98f64e0a075e7373b734cd899f3";
 +  };
 +
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ hglib ];
++  buildInputs = [ sphinx ];
 +
-+  doCheck = false;  # too many assumptions
++  # error: invalid command 'test'
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://pypi.python.org/pypi/hgsvn;
-+    description = "A set of scripts to work locally on Subversion checkouts using Mercurial";
++    homepage = http://liw.fi/cliapp/;
++    description = "Python framework for Unix command line programs";
 +    license = licenses.gpl2;
++    maintainers = with maintainers; [ rickynils ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8909d575f6b8..c9bfa2938ef2 100644
+index c9bfa2938ef2..fe2ffeb3f87a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4221,23 +4221,7 @@ in {
+@@ -4223,28 +4223,7 @@ in {
  
-   zope_interface = callPackage ../development/python-modules/zope_interface { };
+   hgsvn = callPackage ../development/python-modules/hgsvn { };
  
+-  cliapp = buildPythonPackage rec {
+-    name = "cliapp-${version}";
+-    version = "1.20150305";
+-    disabled = isPy3k;
 -
--  hgsvn = buildPythonPackage rec {
--    name = "hgsvn-0.3.11";
--    src = pkgs.fetchurl rec {
--      url = "mirror://pypi/h/hgsvn/${name}-hotfix.zip";
--      sha256 = "0yvhwdh8xx8rvaqd3pnnyb99hfa0zjdciadlc933p27hp9rf880p";
+-    src = pkgs.fetchgit {
+-        url = "http://git.liw.fi/cgi-bin/cgit/cgit.cgi/cliapp";
+-        rev = "569df8a5959cd8ef46f78c9497461240a5aa1123";
+-        sha256 = "882c5daf933e4cf089842995efc721e54361d98f64e0a075e7373b734cd899f3";
 -    };
--    disabled = isPy3k || isPyPy;
--    doCheck = false;  # too many assumptions
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [ hglib ];
+-    buildInputs = with self; [ sphinx ];
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
 -
 -    meta = {
--      homepage = https://pypi.python.org/pypi/hgsvn;
+-      homepage = http://liw.fi/cliapp/;
+-      description = "Python framework for Unix command line programs";
+-      maintainers = with maintainers; [ rickynils ];
 -    };
 -  };
-+  hgsvn = callPackage ../development/python-modules/hgsvn { };
++  cliapp = callPackage ../development/python-modules/cliapp { };
  
-   cliapp = buildPythonPackage rec {
-     name = "cliapp-${version}";
+   cmdtest = buildPythonPackage rec {
+     name = "cmdtest-${version}";
