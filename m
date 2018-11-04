@@ -1,36 +1,61 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nyanloutre" <paul@nyanlout.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.python-gitlab: init at 1.6.0
-Date: Sun, 04 Nov 2018 11:49:27 +0000
-Message-ID: <49744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.httmock: init at 1.2.6
+Date: Sun, 04 Nov 2018 11:49:28 +0000
+Message-ID: <49744.patch.1ee4c6451140@nixpkgs.nixlore.dev>
+In-Reply-To: <49744@nixpkgs.nixlore.dev>
+References: <49744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49744/commits/1ee4c6451140b4be277afce6d7d6c50adcdc1e59
 X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Python lib to access GitLab API
-
-I had to pull httmock from GitHub because the tests where not included on PyPi
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/httmock/default.nix        | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httmock/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49744
-base-commit: f4508c4beeda61ee1990c1af483eb0328e1f251b
+diff --git a/pkgs/development/python-modules/httmock/default.nix b/pkgs/development/python-modules/httmock/default.nix
+new file mode 100644
+index 000000000000..b50753c55864
+--- /dev/null
++++ b/pkgs/development/python-modules/httmock/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, buildPythonPackage, fetchFromGitHub, requests }:
++
++buildPythonPackage rec {
++  pname   = "httmock";
++  version = "1.2.6";
++
++  src = fetchFromGitHub {
++    owner = "patrys";
++    repo = "httmock";
++    rev = version;
++    sha256 = "0iya8qsb2jm03s9p6sf1yzgm1irxl3dcq0k0a9ygl0skzjz5pvab";
++  };
++
++  checkInputs = [ requests ];
++
++  meta = with stdenv.lib; {
++    description = "A mocking library for requests";
++    homepage    = https://github.com/patrys/httmock;
++    license     = licenses.asl20;
++    maintainers = with maintainers; [ nyanloutre ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6c5870b529c1..3d73c3d04b41 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2438,6 +2438,8 @@ in {
+ 
+   html5lib = callPackage ../development/python-modules/html5lib { };
+ 
++  httmock = callPackage ../development/python-modules/httmock { };
++
+   http_signature = callPackage ../development/python-modules/http_signature { };
+ 
+   httpbin = callPackage ../development/python-modules/httpbin { };
