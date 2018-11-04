@@ -1,41 +1,37 @@
-From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/dockd: add new service
-Date: Sun, 04 Nov 2018 17:14:45 +0000
-Message-ID: <49734.rc230597077@nixpkgs.nixlore.dev>
-In-Reply-To: <49734.rc230584958@nixpkgs.nixlore.dev>
-References: <49734@nixpkgs.nixlore.dev> <49734.rc230584958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1: make extensible
+Date: Sun, 04 Nov 2018 17:34:09 +0000
+Message-ID: <49723.c435689366@nixpkgs.nixlore.dev>
+In-Reply-To: <49723@nixpkgs.nixlore.dev>
+References: <49723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r230597077
-X-GitHub-Login: cyraxjoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49723#issuecomment-435689366
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/dockd.nix b/nixos/modules/services/hardware/dockd.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      type = types.bool;
-> +      default = false;
-> +      description = ''
-> +        If enabled, run dockd as a systemd user service.
-> +      '';
-> +    };
-> +
-> +    dockedConfPath = mkOption {
+AFAIK, `newScope` defines a new `callPackage` function that allows (in this case) any of the packages in `gst_all_1` to automatically be passed to derivation functions. This allowed me to remove all the `inherit gst-plugins-base;` lines, and prevents errors like forgetting to pass the correct version of gstreamer.
 
-Thank you for your comment.
+`makeExtensible` adds the `extend` function, which allows packages in the attrset to be overridden. For example, previously you could have tried to override a package using something like this (in an overlay):
+```
+gst_all_1 = super.gst_all_1 // {
+  gst-plugins-base = super.gst_all_1.gst-plugins-base.override (old: {
+    enableWayland = false;
+  });
+};
+```
+In this case, `gst_all_1.gst-plugins-base` would refer to the overridden package, but `gst_all_1.gst-plugins-good` would still depend on the original `gst-plugins-base` package.
 
-About the configs... dockd  has two config files
+Now, the override could be done like this:
+```
+gst_all_1 = super.gst_all_1.extend (gstSelf: gstSuper: {
+  gst-plugins-base = gstSuper.gst-plugins-base.override (old: {
+    enableWayland = false;
+  });
+});
+```
+`gst-plugins-good` will now correctly be built with the overridden version of `gst-plugins-base`.
 
-1. The `docked.conf` this file has to be _writable_ to be set with `dockd --config docked` (executed by the user running under the graphical session), this command captures the current monitor/screens configuration in `xrandr` and create an ini file with those values. (on a predefined location *hard coded* in the executable)
-
-2. The `undocked.conf` this file has to be _writable_ to be set with `dockd --config undocked` (executed by the user running under the graphical session), this command captures the current monitor/screens configuration in `xrandr` and create an ini file with those values (on a predefined location *hard coded* in the executable). Basically this is the same as (1) but the result will be written into another path.
-
-And two _hooks_/_executables_:
-
-1. The `dock.hook` script/executable, it will be executed when the laptop gets removed from the dock, you can put any arbitrary command in this file.
- 
- 2. The `undock.hook` script/executable, it will be executed when the laptop gets removed from the dock, you can put any arbitrary command in this file.
-
-I'm not familiar with the options to manage an etc file.. but that seems like a potential good solution, the only problem is that, if you want to change the configuration (`dockd --config docked|undocked`) the user would need to copy those new values into the `configuration.nix` otherwise the changes will be overridden on the next `nixos-rebuild`.
+I based my implementation off of [`linuxPackagesFor`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L14356).
