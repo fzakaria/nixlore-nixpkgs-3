@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-big-picture: 0.9.0 -> 0.10.1
-Date: Sun, 04 Nov 2018 16:36:41 +0000
-Message-ID: <49750.merged.1541349401@nixpkgs.nixlore.dev>
-In-Reply-To: <49750@nixpkgs.nixlore.dev>
-References: <49750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phototonic: 1.7.1 -> 2.1
+Date: Sun, 04 Nov 2018 16:37:35 +0000
+Message-ID: <49751.r171369735@nixpkgs.nixlore.dev>
+In-Reply-To: <49751@nixpkgs.nixlore.dev>
+References: <49751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49750
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49751#pullrequestreview-171369735
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aaf7ba00a10789126211af5526210c5784d5901a.
+Approved.
+
+Could the `sed` command be replaced with `substituteInPlace`? Besides that it looks good! :)
+
+Reviewed-by: Moredread <Moredread@users.noreply.github.com>
