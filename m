@@ -1,15 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.imageio: 1.6 -> 2.4.1
-Date: Sun, 04 Nov 2018 14:01:29 +0000
-Message-ID: <49147.c435672206@nixpkgs.nixlore.dev>
+Date: Sun, 04 Nov 2018 14:02:17 +0000
+Message-ID: <49147.c435672278@nixpkgs.nixlore.dev>
 In-Reply-To: <49147@nixpkgs.nixlore.dev>
 References: <49147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435672206
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49147#issuecomment-435672278
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2.pkgs.imageio python3.pkgs.imageio
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49147&attempt_id=317a519e-e200-4c5f-bbff-b5f26fa2fd0e)
+
+Attempted: python2.pkgs.imageio, python3.pkgs.imageio
+
+Partial log (click to expand)
+```
+    warnings.warn("%s%s" % (e, warn))
+
+tests/test_pillow.py::test_png
+  /nix/store/077iha76h2x7xxyzw2anm2fcyvbgikpk-python3.6-imageio-2.4.1/lib/python3.6/site-packages/imageio/plugins/pillow.py:317: UserWarning: PIL PNG writer cannot produce interlaced images.
+    warn("PIL PNG writer cannot produce interlaced images.")
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+======== 56 passed, 67 skipped, 3 xfailed, 5 warnings in 19.98 seconds =========
+pytestcachePhase
+error: build of '/nix/store/kq1rx2miv93b8x3n1d2fiachj7rxbcp3-python2.7-imageio-2.4.1.drv' failed
+```
