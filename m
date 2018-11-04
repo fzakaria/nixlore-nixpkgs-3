@@ -1,83 +1,37 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.checkseum: init at 0.0.3
-Date: Sun, 04 Nov 2018 09:44:33 +0000
-Message-ID: <49733.patch.52043515372e@nixpkgs.nixlore.dev>
-In-Reply-To: <49733@nixpkgs.nixlore.dev>
-References: <49733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/dockd: add new service
+Date: Sun, 04 Nov 2018 09:52:34 +0000
+Message-ID: <49734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49733/commits/52043515372e4df05932a50283e237ef8770cafc
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734
+X-GitHub-Login: cyraxjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chekseum is an OCaml library which implements ADLER-32 and CRC32C Cyclic
-Redundancy Check. It provides 2 implementation, the first in C and the
-second in OCaml.
+###### Motivation for this change
+ Adds the dockd service for nixos and all the dependencies, libthinkpad and the daemon itself "dockd".
 
-Homepage: https://github.com/mirage/checkseum
+Dockd is a dock management daemon for the Lenovo Thinkpads, very helpful if you are running minimal wm, like i3. It allows you to configure for example, a set of multiple monitors when you dock you laptop.
+
+https://github.com/libthinkpad/dockd
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../ocaml-modules/checkseum/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/checkseum/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/checkseum/default.nix b/pkgs/development/ocaml-modules/checkseum/default.nix
-new file mode 100644
-index 000000000000..0e348dd65c38
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/checkseum/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, ocaml, findlib, dune, alcotest, cmdliner, fmt, optint, rresult }:
-+
-+if !stdenv.lib.versionAtLeast ocaml.version "4.03"
-+then throw "checkseum is not available for OCaml ${ocaml.version}"
-+else
-+
-+# The C implementation is not portable: x86 only
-+let hasC = stdenv.isi686 || stdenv.isx86_64; in
-+
-+stdenv.mkDerivation rec {
-+  version = "0.0.3";
-+  name = "ocaml${ocaml.version}-checkseum-${version}";
-+  src = fetchurl {
-+    url = "https://github.com/mirage/checkseum/releases/download/v0.0.3/checkseum-v0.0.3.tbz";
-+    sha256 = "12j45zsvil1ynwx1x8fbddhqacc8r1zf7f6h576y3f3yvbg7l1fm";
-+  };
-+
-+  postPatch = stdenv.lib.optionalString (!hasC) ''
-+    rm -r bin src-c
-+  '';
-+
-+  buildInputs = [ ocaml findlib dune alcotest cmdliner fmt rresult ];
-+  propagatedBuildInputs = [ optint ];
-+
-+  buildPhase = "dune build";
-+
-+  doCheck = hasC;
-+  checkPhase = "dune runtest";
-+
-+  inherit (dune) installPhase;
-+
-+  meta = {
-+    homepage = "https://github.com/mirage/checkseum";
-+    description = "ADLER-32 and CRC32C Cyclic Redundancy Check";
-+    license = stdenv.lib.licenses.mit;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (ocaml.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f2c0f16302e8..e03cb8e8b3b7 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -138,6 +138,8 @@ let
- 
-     cairo2 = callPackage ../development/ocaml-modules/cairo2 { };
- 
-+    checkseum = callPackage ../development/ocaml-modules/checkseum { };
-+
-     cil = callPackage ../development/ocaml-modules/cil { };
- 
-     cmdliner = callPackage ../development/ocaml-modules/cmdliner { };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49734
+base-commit: 6e052567047166460db229074e48d7e6c393957e
