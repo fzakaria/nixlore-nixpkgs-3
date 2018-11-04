@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmTools: add Ubuntu 16.10 and Debian 9pre
-Date: Sat, 13 Oct 2018 22:10:14 +0000
-Message-ID: <22009.closed.1539468614@nixpkgs.nixlore.dev>
-In-Reply-To: <22009@nixpkgs.nixlore.dev>
-References: <22009@nixpkgs.nixlore.dev>
+Subject: Re: Firewall improvements/suggestions/discussion
+Date: Sun, 04 Nov 2018 03:04:13 +0000
+Message-ID: <21974.c435638145@nixpkgs.nixlore.dev>
+In-Reply-To: <21974@nixpkgs.nixlore.dev>
+References: <21974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22009
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21974#issuecomment-435638145
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+(triage) @primeos Did you find time to give it another try / do you still think you will be able to give it another try anytime “soon”? :)
