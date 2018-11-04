@@ -1,35 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: programs.bash: Fix comment about completion
-Date: Sun, 04 Nov 2018 12:07:49 +0000
-Message-ID: <49746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: programs.bash: Fix comment about completion
+Date: Sun, 04 Nov 2018 12:07:50 +0000
+Message-ID: <49746.patch.c4f6745e72ec@nixpkgs.nixlore.dev>
+In-Reply-To: <49746@nixpkgs.nixlore.dev>
+References: <49746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49746/commits/c4f6745e72ec2db0430c2a91dde28a03700e9147
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 `XDG_DATA_DIRS` already includes what is typically the `share` directory.
 Adding an extra `share` breaks it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/bash/bash.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49746
-base-commit: f4508c4beeda61ee1990c1af483eb0328e1f251b
+diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
+index 0fbc77ea44cf..d325fff6a572 100644
+--- a/nixos/modules/programs/bash/bash.nix
++++ b/nixos/modules/programs/bash/bash.nix
+@@ -16,7 +16,7 @@ let
+     # programmable completion. If we do, enable all modules installed in
+     # the system and user profile in obsolete /etc/bash_completion.d/
+     # directories. Bash loads completions in all
+-    # $XDG_DATA_DIRS/share/bash-completion/completions/
++    # $XDG_DATA_DIRS/bash-completion/completions/
+     # on demand, so they do not need to be sourced here.
+     if shopt -q progcomp &>/dev/null; then
+       . "${pkgs.bash-completion}/etc/profile.d/bash_completion.sh"
