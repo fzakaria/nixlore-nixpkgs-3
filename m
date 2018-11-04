@@ -1,57 +1,31 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazel-deps: 2018-08-16 -> 2018-11-01
-Date: Sun, 04 Nov 2018 10:30:14 +0000
-Message-ID: <49738.patch.71449e70e91c@nixpkgs.nixlore.dev>
-In-Reply-To: <49738@nixpkgs.nixlore.dev>
-References: <49738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python34: remove
+Date: Sun, 04 Nov 2018 10:32:00 +0000
+Message-ID: <49730.c435658295@nixpkgs.nixlore.dev>
+In-Reply-To: <49730@nixpkgs.nixlore.dev>
+References: <49730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49738/commits/71449e70e91c46020411f806dd242d0932f1b239
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49730#issuecomment-435658295
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/bazel/bazel-deps/default.nix    | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49730&attempt_id=924dd70a-573d-4964-9ab7-b470215eca04)
 
-diff --git a/pkgs/development/tools/build-managers/bazel/bazel-deps/default.nix b/pkgs/development/tools/build-managers/bazel/bazel-deps/default.nix
-index af8cd5faacde..142f729517d5 100644
---- a/pkgs/development/tools/build-managers/bazel/bazel-deps/default.nix
-+++ b/pkgs/development/tools/build-managers/bazel/bazel-deps/default.nix
-@@ -2,7 +2,7 @@
- 
- buildBazelPackage rec {
-   name = "bazel-deps-${version}";
--  version = "2018-08-16";
-+  version = "2018-11-01";
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/johnynek/bazel-deps";
-@@ -15,8 +15,8 @@ buildBazelPackage rec {
-   src = fetchFromGitHub {
-     owner = "johnynek";
-     repo = "bazel-deps";
--    rev = "942a0b03cbf159dd6e0f0f40787d6d8e4e832d81";
--    sha256 = "0ls2jvz9cxa169a8pbbykv2d4dik4ipf7dj1lkqx5g0ss7lgs6q5";
-+    rev = "1af8921d52f053fad575f26762533a3823b4a847";
-+    sha256 = "0srz0sbz4bq9n7cp4g1n3kd3j6rcjqfi25sq8aa64l27yqzbk53x";
-   };
- 
-   bazelTarget = "//src/scala/com/github/johnynek/bazel_deps:parseproject_deploy.jar";
-@@ -66,12 +66,13 @@ buildBazelPackage rec {
-       find . -type d -empty -delete
-     '';
- 
--    sha256 = "0jkzf1hay0h8ksk9lhfvdliac6c5d7nih934i1xjbrn6zqlivy19";
-+    sha256 = "1gvl4a9z8p4ch2gmcj3lpp0imrkrvy8wng949p3wlkibi14hc6ww";
-   };
- 
-   buildAttrs = {
-     installPhase = ''
-       mkdir -p $out/bin/bazel-bin/src/scala/com/github/johnynek/bazel_deps
-+
-       cp gen_maven_deps.sh $out/bin
-       wrapProgram "$out/bin/gen_maven_deps.sh" --set JAVA_HOME "${jre}" --prefix PATH : ${lib.makeBinPath [ jre ]}
-       cp bazel-bin/src/scala/com/github/johnynek/bazel_deps/parseproject_deploy.jar $out/bin/bazel-bin/src/scala/com/github/johnynek/bazel_deps
+Attempted: retroarch
+
+Partial log (click to expand)
+```
+In file included from ./libretro-common/include/glsym/glsym.h:26:
+In file included from ./libretro-common/include/glsym/rglgen.h:32:
+./libretro-common/include/glsym/rglgen_headers.h:27:10: fatal error: 'EGL/egl.h' file not found
+#include <EGL/egl.h>
+         ^~~~~~~~~~~
+1 error generated.
+make: *** [Makefile:171: obj-unix/release/gfx/drivers/gl.o] Error 1
+builder for '/nix/store/bq9qhmyvklyg4nvry78faga876c13wdh-retroarch-bare-1.7.1.drv' failed with exit code 2
+cannot build derivation '/nix/store/s6wy3jg8zlswgnpgmmyxmak2sz7dpgj4-retroarch-1.7.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/s6wy3jg8zlswgnpgmmyxmak2sz7dpgj4-retroarch-1.7.1.drv' failed
+```
