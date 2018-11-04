@@ -1,29 +1,19 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: fix darwin build
-Date: Sun, 04 Nov 2018 09:22:04 +0000
-Message-ID: <49708.c435654162@nixpkgs.nixlore.dev>
-In-Reply-To: <49708@nixpkgs.nixlore.dev>
-References: <49708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
+Date: Sun, 04 Nov 2018 09:38:50 +0000
+Message-ID: <49684.rc230580031@nixpkgs.nixlore.dev>
+In-Reply-To: <49684.patch.794158fcd54b@nixpkgs.nixlore.dev>
+References: <49684@nixpkgs.nixlore.dev> <49684.patch.794158fcd54b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49708#issuecomment-435654162
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230580031
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-building '/nix/store/sfyvn7gppa0hhw4w393isma2x9nibg6g-nix-index-0.1.2.drv'...
-builder for '/nix/store/sfyvn7gppa0hhw4w393isma2x9nibg6g-nix-index-0.1.2.drv' failed with exit code 101; last 10 log li
-nes:
-      src/package.rs - package::StorePath::hash (line 214)
-      src/package.rs - package::StorePath::name (line 198)
-      src/package.rs - package::StorePath::origin (line 264)
-      src/package.rs - package::StorePath::store_dir (line 232)
-      src/util.rs - util::future_result (line 46)
-      src/workset.rs - workset (line 16)
+> diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
+> @@ -1,37 +1,25 @@
+> -{ stdenv, fetchFromGitHub, ocaml, findlib, dune, alcotest, result
 
-  test result: FAILED. 0 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out
-
-  error: test failed, to rerun pass '--doc'
-```
+I don’t like this change: there is no need for recursion (the package described here is an attribute of its argument…) and it seems to make overriding more difficult.
