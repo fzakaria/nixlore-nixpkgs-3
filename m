@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python: zope.component: 4.2.1 -> 4.5
-Date: Sun, 04 Nov 2018 10:44:33 +0000
-Message-ID: <49741.patch.d2c215788f2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python: zope.configuration: 4.0.3 -> 4.3.0
+Date: Sun, 04 Nov 2018 10:44:34 +0000
+Message-ID: <49741.patch.9199fa741b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <49741@nixpkgs.nixlore.dev>
 References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/d2c215788f2c0be833a5544e34ef47d52069e5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741/commits/9199fa741b8e6813cc8e8282c9080aca7493606c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_component/default.nix | 4 ++--
+ .../development/python-modules/zope_configuration/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_component/default.nix b/pkgs/development/python-modules/zope_component/default.nix
-index 8b51253fe929..73d45ec7f650 100644
---- a/pkgs/development/python-modules/zope_component/default.nix
-+++ b/pkgs/development/python-modules/zope_component/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/zope_configuration/default.nix b/pkgs/development/python-modules/zope_configuration/default.nix
+index 46ad9bd0e685..3529af60e439 100644
+--- a/pkgs/development/python-modules/zope_configuration/default.nix
++++ b/pkgs/development/python-modules/zope_configuration/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "zope.component";
--  version = "4.2.1";
-+  version = "4.5";
+   pname = "zope.configuration";
+-  version = "4.0.3";
++  version = "4.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1gzbr0j6c2h0cqnpi2cjss38wrz1bcwx8xahl3vykgz5laid15l6";
-+    sha256 = "6edfd626c3b593b72895a8cfcf79bff41f4619194ce996a85bce31ac02b94e55";
+-    sha256 = "1x9dfqypgympnlm25p9m43xh4qv3p7d75vksv9pzqibrb4cggw5n";
++    sha256 = "ddd162b7b9379c0f5cc060cbf2af44133396b7d26eaee9c7cf6e196d87e9aeb3";
    };
  
-   propagatedBuildInputs = [ zope_configuration zope_event zope_i18nmessageid zope_interface zope_testing ];
+   propagatedBuildInputs = [ zope_i18nmessageid zope_schema ];
