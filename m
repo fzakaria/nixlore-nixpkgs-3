@@ -1,20 +1,23 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ssh: Add pkcs11 support for ssh agent
-Date: Sun, 04 Nov 2018 16:19:39 +0000
-Message-ID: <49755.c435683172@nixpkgs.nixlore.dev>
-In-Reply-To: <49755@nixpkgs.nixlore.dev>
-References: <49755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.15 -> 4.16
+Date: Sun, 04 Nov 2018 16:23:56 +0000
+Message-ID: <49757.c435683547@nixpkgs.nixlore.dev>
+In-Reply-To: <49757@nixpkgs.nixlore.dev>
+References: <49757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49755#issuecomment-435683172
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49757#issuecomment-435683547
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried that before,  but `ssh-agent` actually ignores any value set in `PKCS11Provider`, and also ignores the `AddKeysToAgent` option.   simply typing `ssh-add` without the `-s <path>` ignores `PKCS11Provider` setting.
+I think this might be a candidate for a backport to nixos-18.09, as the release notes state
 
-You either set `PKCS11Provider` and provide the pin every time you type `ssh`,
-or you   type `ssh-add -s /run/current-system/sw/lib/opensc.so` once every session, and `ssh` finds it automatically.
+```
+This version is considered stable. All users of i3 are
+strongly encouraged to upgrade.
 
-The two components are not tightly integrated. This has been an open bug for 2 years already unfortunately. http://lists.mindrot.org/pipermail/openssh-bugs/2016-October/016961.html
+This release contains a number of assorted fixes and improvements across pretty
+much all individual components of i3.
+````
