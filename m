@@ -1,35 +1,52 @@
 From: "Andy Scott" <andy.g.scott@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bazel: support tools/bazel workspace bootstrap scripts
-Date: Mon, 05 Nov 2018 19:20:52 +0000
-Message-ID: <49799.patch.1c20a19db182@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bazel: add tests for boostrap script behavior
+Date: Mon, 05 Nov 2018 19:20:53 +0000
+Message-ID: <49799.patch.0ecde4713abe@nixpkgs.nixlore.dev>
 In-Reply-To: <49799@nixpkgs.nixlore.dev>
 References: <49799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49799/commits/1c20a19db182b16d45df9d4fd16971f1f7973625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49799/commits/0ecde4713abecf85bd8fbf6edc188314f88aa36f
 X-GitHub-Login: andyscott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel supports per-workspace bootstrap scripts at $WORKSPACE_ROOT/
-tools/bazel. This adds support for this behavior, which is needed
-by many Bazel projects (OSS and private).
 ---
- pkgs/development/tools/build-managers/bazel/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../tools/build-managers/bazel/default.nix    | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-index 19836b412c04..dcb9f5934368 100644
+index dcb9f5934368..935e262bb167 100644
 --- a/pkgs/development/tools/build-managers/bazel/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/default.nix
-@@ -192,7 +192,8 @@ stdenv.mkDerivation rec {
+@@ -200,6 +200,29 @@ stdenv.mkDerivation rec {
+     cp scripts/zsh_completion/_bazel $out/share/zsh/site-functions/
+   '';
  
-   installPhase = ''
-     mkdir -p $out/bin
--    mv output/bazel $out/bin
-+    cp scripts/packages/bazel.sh $out/bin/bazel
-+    mv output/bazel $out/bin/bazel-real
-     wrapProgram "$out/bin/bazel" --set JAVA_HOME "${runJdk}"
-     mkdir -p $out/share/bash-completion/completions $out/share/zsh/site-functions
-     mv output/bazel-complete.bash $out/share/bash-completion/completions/bazel
++  doInstallCheck = true;
++  installCheckPhase = ''
++    export TEST_TMPDIR=$(pwd)
++
++    mkdir -p tools
++    touch tools/bazel
++    chmod +x tools/bazel
++
++    echo "#!/bin/bash -e" > tools/bazel
++    echo "exit 1" >> tools/bazel
++
++    ! $out/bin/bazel test --test_output=errors \
++        examples/cpp:hello-success_test \
++        examples/java-native/src/test/java/com/example/myproject:hello
++
++    echo "#!/bin/bash -e" > tools/bazel
++    echo "exec \"\$BAZEL_REAL\" \"\$@\"" >> tools/bazel
++
++    $out/bin/bazel test --test_output=errors \
++        examples/cpp:hello-success_test \
++        examples/java-native/src/test/java/com/example/myproject:hello
++  '';
++
+   # Save paths to hardcoded dependencies so Nix can detect them.
+   postFixup = ''
+     mkdir -p $out/nix-support
