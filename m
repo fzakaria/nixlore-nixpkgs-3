@@ -1,31 +1,31 @@
-From: "rdnetto4" <rdnetto4@users.noreply.github.com>
+From: "Reuben D'Netto" <rdnetto@atlassian.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] humanize: remove platform restriction
-Date: Mon, 05 Nov 2018 01:23:06 +0000
-Message-ID: <49773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] humanize: loosen platform restriction to include OSX
+Date: Mon, 05 Nov 2018 01:23:07 +0000
+Message-ID: <49773.patch.91c9d5a00ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <49773@nixpkgs.nixlore.dev>
+References: <49773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49773/commits/91c9d5a00ae7adaad7c1e5e5663b3d98d86d507f
 X-GitHub-Login: rdnetto4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This change allows humanize (and by extension, pgcli) to be built/used on OSX.
-
-###### Things done
-Removed platform restriction - it's nonsensical, as we disable execution of tests on line 18 anyway.
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/49773
-base-commit: 6141939d6e0a77c84905efd560c03c3032164ef1
+ pkgs/development/python-modules/humanize/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+index 25c335c0016f..f1fac28dd939 100644
+--- a/pkgs/development/python-modules/humanize/default.nix
++++ b/pkgs/development/python-modules/humanize/default.nix
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     homepage = https://github.com/jmoiron/humanize;
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
+-    platforms = platforms.linux; # can only test on linux
++    platforms = platforms.unix;
+   };
+ 
+ }
