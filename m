@@ -1,25 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Description of localSystem is not helpful
-Date: Mon, 05 Nov 2018 11:13:34 +0000
-Message-ID: <49510.c435838740@nixpkgs.nixlore.dev>
-In-Reply-To: <49510@nixpkgs.nixlore.dev>
-References: <49510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] x265: 2.7 -> 2.9
+Date: Mon, 05 Nov 2018 11:16:05 +0000
+Message-ID: <49540.rc230714117@nixpkgs.nixlore.dev>
+In-Reply-To: <49540.rc230048768@nixpkgs.nixlore.dev>
+References: <49540@nixpkgs.nixlore.dev> <49540.rc230048768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49510#issuecomment-435838740
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49540#discussion_r230714117
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to me that NixOS would be better off with a 'host' and 'target' option. Conceptually:
- - host: where it's built
- - target: the system type that the NixOS instance will be compiled for
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -16,14 +16,14 @@ in
+> [...]
+>    name = "x265-${version}";
+> -  version = "2.7";
+> +  version = "2.9";
+>  
+>    src = fetchurl {
+>      urls = [
+>        "http://get.videolan.org/x265/x265_${version}.tar.gz"
+>        "https://github.com/videolan/x265/archive/${version}.tar.gz"
 
-This should probably have been represented as
- - `nixpkgs.system`: target
- - `nixpkgs.hostSystem`: host
-
-They should both default to the current system.
-
-Is it too late for this?
+What about just removing the github link?
