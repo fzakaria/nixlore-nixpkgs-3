@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rspamd: Fix enable for locals and overrides
-Date: Mon, 05 Nov 2018 17:51:44 +0000
-Message-ID: <49792.c435969578@nixpkgs.nixlore.dev>
-In-Reply-To: <49792@nixpkgs.nixlore.dev>
-References: <49792@nixpkgs.nixlore.dev>
+Subject: Re: Gnome tweak tool doesn't allow for installing shell extensions
+Date: Mon, 05 Nov 2018 17:54:04 +0000
+Message-ID: <49759.c435970394@nixpkgs.nixlore.dev>
+In-Reply-To: <49759@nixpkgs.nixlore.dev>
+References: <49759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49792#issuecomment-435969578
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49759#issuecomment-435970394
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test rspamd.customLuaRules
+You can also install extensions in GNOME Software or though Nix (the ones that are packaged).
