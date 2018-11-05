@@ -1,22 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: enable qtwayland
-Date: Mon, 05 Nov 2018 21:52:46 +0000
-Message-ID: <49806.rc230926963@nixpkgs.nixlore.dev>
-In-Reply-To: <49806.patch.4d26a57d50d8@nixpkgs.nixlore.dev>
-References: <49806@nixpkgs.nixlore.dev> <49806.patch.4d26a57d50d8@nixpkgs.nixlore.dev>
+Subject: Re: syncthing: hardcoded gui settings in unit file
+Date: Mon, 05 Nov 2018 21:54:30 +0000
+Message-ID: <49805.c436049686@nixpkgs.nixlore.dev>
+In-Reply-To: <49805@nixpkgs.nixlore.dev>
+References: <49805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806#discussion_r230926963
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49805#issuecomment-436049686
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
-> @@ -21,8 +24,8 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [
->      libpthreadstubs libxcb libXdmcp
-> +    qtsvg qttools qtwebengine qtx11extras qtwayland
+It's not hardcoded though, that's just how systemd units work in NixOS.
 
-this should just be added on stdenv.isLinux
+You shouldn't be editing the XML. You need to be setting the module's `guiAddress`: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/syncthing.nix#L158
