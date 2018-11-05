@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add writeOnly options to the module system
-Date: Mon, 05 Nov 2018 08:42:08 +0000
-Message-ID: <49766.c435795031@nixpkgs.nixlore.dev>
-In-Reply-To: <49766@nixpkgs.nixlore.dev>
-References: <49766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phototonic: 1.7.1 -> 2.1
+Date: Mon, 05 Nov 2018 08:51:17 +0000
+Message-ID: <49751.merged.1541407877@nixpkgs.nixlore.dev>
+In-Reply-To: <49751@nixpkgs.nixlore.dev>
+References: <49751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49766#issuecomment-435795031
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49751
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. It mirrors readOnly quite faithfully, except for not being watertight.
+Merged into master as c7a5b771dfce849b829874085376ff2d2c3ec385.
