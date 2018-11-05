@@ -1,40 +1,28 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PackageKit daemon fails at startup because of missing libpk_backend_nix.so
-Date: Mon, 05 Nov 2018 17:00:09 +0000
-Message-ID: <49793@nixpkgs.nixlore.dev>
+Subject: Re: Gnome tweak tool doesn't allow for installing shell extensions
+Date: Mon, 05 Nov 2018 17:03:45 +0000
+Message-ID: <49759.c435952752@nixpkgs.nixlore.dev>
+In-Reply-To: <49759@nixpkgs.nixlore.dev>
+References: <49759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49793
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49759#issuecomment-435952752
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running a current version of `nixos-unstable` @ 179b8146e66. When systemd tries to start packagekit.service, I get the following error:
+I don't recall seeing within gnome tweak tool the ability to install extensions... Only configure already installed. I only know of installing via https://extensions.gnome.org/ . Perhaps it was removed from gnome tweak in favor of the web one?
 
-~~~
-Nov 05 17:55:26 peti PackageKit[8708]: daemon start
-Nov 05 17:55:26 peti packagekitd[8708]: Failed to load the backend: opening module nix failed : /nix/store/mj9dw9d3j5ky5i0icg2pa665zdk1b1y7-packagekit-1.1.11/lib/packagekit-backend/libpk_backend_nix.so: cannot open shared object file: No such file or directory
-~~~
+There is a bug related to https://extensions.gnome.org/ : The gnome native messaging app is not working. There is a workaround for that issue. Which, once applied, enables extensions to be installed. 
 
-Indeed, that shared object does not exist on my system:
+See
 
-~~~
-# ls -l /nix/store/mj9dw9d3j5ky5i0icg2pa665zdk1b1y7-packagekit-1.1.11/lib/packagekit-backend                     
-total 92
--r-xr-xr-x 2 root root  2117 Jan  1  1970 libpk_backend_test_fail.la
--r-xr-xr-x 3 root root 13016 Jan  1  1970 libpk_backend_test_fail.so
--r-xr-xr-x 2 root root  2111 Jan  1  1970 libpk_backend_test_nop.la
--r-xr-xr-x 3 root root  7624 Jan  1  1970 libpk_backend_test_nop.so
--r-xr-xr-x 2 root root  2123 Jan  1  1970 libpk_backend_test_spawn.la
--r-xr-xr-x 3 root root 12472 Jan  1  1970 libpk_backend_test_spawn.so
--r-xr-xr-x 2 root root  2135 Jan  1  1970 libpk_backend_test_succeed.la
--r-xr-xr-x 3 root root 13704 Jan  1  1970 libpk_backend_test_succeed.so
--r-xr-xr-x 2 root root  2129 Jan  1  1970 libpk_backend_test_thread.la
--r-xr-xr-x 3 root root 12664 Jan  1  1970 libpk_backend_test_thread.so
-~~~
+* https://unix.stackexchange.com/questions/437248/how-can-i-install-gnome-shell-extensions-from-extensions-gnome-org-through-firef
 
-That doesn't seem right?
+The workaround for that is specifically:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49793
+1. determine the location of the the manifest `org.gnome.chrome_gnome_shell.json` 
+2. place under `~/.mozilla/native-messaging-hosts/`
+
+See also #26981 which added support. This support did originally work. Something changed with how the messaging app is referenced by firefox since then.
