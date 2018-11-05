@@ -1,33 +1,32 @@
-From: "luigy" <luigy@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] all-cabal-hashes: Update all-cabal-hashes in 18.09 to match Nixpkgs master
-Date: Mon, 05 Nov 2018 19:30:49 +0000
-Message-ID: <49800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] all-cabal-hashes: update snapshot to Hackage at 2018-09-18T11:13:20Z
+Date: Mon, 05 Nov 2018 19:30:50 +0000
+Message-ID: <49800.patch.c20d3110aa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <49800@nixpkgs.nixlore.dev>
+References: <49800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49800/commits/c20d3110aa4d4724f9889f546177b6222b5c30cc
 X-GitHub-Login: luigy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Get `all-cabal-hashes` in sync with `master`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 89972ff45f140453bc9a5c220f5d480ae63ab3fc)
 ---
+ pkgs/data/misc/hackage/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49800
-base-commit: a13b603e5e1ace5eed329e599ff1c58100c65c78
+diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
+index a72c94759fa8..3c837feb6be5 100644
+--- a/pkgs/data/misc/hackage/default.nix
++++ b/pkgs/data/misc/hackage/default.nix
+@@ -1,6 +1,6 @@
+ { fetchurl }:
+ 
+ fetchurl {
+-  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/e44c7d34b0e57883da9cc0e09b0b5de3b065fe98.tar.gz";
+-  sha256 = "1manarsja8lsvs75zd3jnjhy5yb1576yv8ba0jqa4a1rszrkil1d";
++  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/b16aa9c85633ea49e19aee5e1678d082ce953a17.tar.gz";
++  sha256 = "185p6112b35s2vgbswrmy5lwf09q27gzkpcfla6dbddmbk948d38";
+ }
