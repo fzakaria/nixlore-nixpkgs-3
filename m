@@ -1,32 +1,33 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] all-cabal-hashes: update to Hackage at 2018-11-02T16:36:33Z
-Date: Mon, 05 Nov 2018 19:30:54 +0000
-Message-ID: <49800.patch.32124db7d26b@nixpkgs.nixlore.dev>
-In-Reply-To: <49800@nixpkgs.nixlore.dev>
-References: <49800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] darwin: don't include cf-private in framework dependencies
+Date: Mon, 05 Nov 2018 19:43:35 +0000
+Message-ID: <49768.c436009270@nixpkgs.nixlore.dev>
+In-Reply-To: <49768@nixpkgs.nixlore.dev>
+References: <49768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49800/commits/32124db7d26bbdc84028aa4ab4588e17ec1596f9
-X-GitHub-Login: luigy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768#issuecomment-436009270
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f648605b4e521667baeeda71d8bf5573100bdb7b)
----
- pkgs/data/misc/hackage/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49768&attempt_id=9ee682ba-0fa0-4851-8b54-8f5c99f93304)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index 0be9abba71d6..5fac16067882 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl }:
- 
- fetchurl {
--  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/420a405e4dbccd78b2a471b632b9fe1a1e04502b.tar.gz";
--  sha256 = "01vdbp1yh2s0afijz9ap4590mlpiica7l6k0mpfc0jwzymn9w86n";
-+  url = "https://github.com/commercialhaskell/all-cabal-hashes/archive/98ec0eee2ddef5d4a00e2ac4a95e8add46d23b69.tar.gz";
-+  sha256 = "0svcaaflqi5c815z3yrh61bjny1jnwp42sylmsnwryjldqvizc1a";
- }
+Attempted: SDL, SDL2, atomicparsley, vim
+
+The following builds were skipped because they don't evaluate on aarch64-linux: pinentry_mac
+
+Partial log (click to expand)
+```
+to ~/.config/nixpkgs/config.nix.
+
+
+these paths will be fetched (6.36 MiB download, 30.54 MiB unpacked):
+  /nix/store/004qkskyals3hc6yy6y6c6wvi0vxzvcb-vim-8.1.0490
+copying path '/nix/store/004qkskyals3hc6yy6y6c6wvi0vxzvcb-vim-8.1.0490' from 'https://cache.nixos.org'...
+/nix/store/ldqanhma1j9i73vscxif35hzgq2lk9k6-SDL-1.2.15
+/nix/store/1706f3s31i1m72xycjg4lnjvwh10l2a2-SDL2-2.0.8
+/nix/store/7vih3zfzylrzb37zdb3i6f6sh6hypdjd-atomicparsley-0.9.6
+/nix/store/004qkskyals3hc6yy6y6c6wvi0vxzvcb-vim-8.1.0490
+```
