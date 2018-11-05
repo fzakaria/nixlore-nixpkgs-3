@@ -1,31 +1,30 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] scalapack: set platform to linux
-Date: Mon, 05 Nov 2018 02:27:55 +0000
-Message-ID: <49776.patch.06f36767709f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] colpack: set platform to linux
+Date: Mon, 05 Nov 2018 02:27:56 +0000
+Message-ID: <49776.patch.6533d7588d69@nixpkgs.nixlore.dev>
 In-Reply-To: <49776@nixpkgs.nixlore.dev>
 References: <49776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776/commits/06f36767709f64792175cf6b8d2a0c0cd3026f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776/commits/6533d7588d697568afccff398df5369e851ebc62
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/scalapack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/science/math/colpack/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
-index 83e177c66c18..1fce95f366b6 100644
---- a/pkgs/development/libraries/science/math/scalapack/default.nix
-+++ b/pkgs/development/libraries/science/math/scalapack/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     homepage = http://www.netlib.org/scalapack/;
-     description = "Library of high-performance linear algebra routines for parallel distributed memory machines";
-     license = licenses.bsdOriginal;
--    platforms = platforms.all;
+diff --git a/pkgs/applications/science/math/colpack/default.nix b/pkgs/applications/science/math/colpack/default.nix
+index e62df7f11cc7..94e0a44226d4 100644
+--- a/pkgs/applications/science/math/colpack/default.nix
++++ b/pkgs/applications/science/math/colpack/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+     vertex coloring and derivative computation";
+     homepage = "http://cscapes.cs.purdue.edu/coloringpage/software.htm#functionalities";
+     license = licenses.lgpl3;
 +    platforms = platforms.linux;
-     maintainers = [ maintainers.costrouc ];
+     maintainers = with maintainers; [ edwtjo ];
    };
  
