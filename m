@@ -1,78 +1,79 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] pythonPackages.ansible-runner: init at 1.1.2
-Date: Mon, 05 Nov 2018 22:54:43 +0000
-Message-ID: <49807.patch.adf72b79fdf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] pythonPackages.jupyter-c-kernel: init at 1.2.2
+Date: Mon, 05 Nov 2018 22:54:44 +0000
+Message-ID: <49807.patch.219a7a6a0cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <49807@nixpkgs.nixlore.dev>
 References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/adf72b79fdf3745eb68ed9be00e7a873df1889f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/219a7a6a0cb078c03ebfe9d558a3ab2d0d3e925d
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansible-runner/default.nix | 39 +++++++++++++++++++
+ .../jupyter-c-kernel/default.nix              | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/ansible-runner/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupyter-c-kernel/default.nix
 
-diff --git a/pkgs/development/python-modules/ansible-runner/default.nix b/pkgs/development/python-modules/ansible-runner/default.nix
+diff --git a/pkgs/development/python-modules/jupyter-c-kernel/default.nix b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
 new file mode 100644
-index 000000000000..53786c5db16a
+index 000000000000..30100c230e83
 --- /dev/null
-+++ b/pkgs/development/python-modules/ansible-runner/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
+@@ -0,0 +1,40 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, pyyaml
-+, python-daemon
-+, pexpect
-+, psutil
-+, pytest
-+, mock
++, writeText
 +, python
++, isPy27
 +}:
 +
++let kernelSpecFile = writeText "kernel.json" (builtins.toJSON {
++       argv = [ "${python.interpreter}" "-m" "jupyter_c_kernel" "-f" "{connection_file}" ];
++       display_name = "C";
++       language = "c";
++    });
++in
 +buildPythonPackage rec {
-+  pname = "ansible-runner";
-+  version = "1.1.2";
++  pname = "jupyter_c_kernel";
++  version = "1.2.2";
++  disabled = isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2376b39c7b4749e17e15a21844e37164d6df964c9f35f27aa679c0707b1f7b19";
++    sha256 = "e4b34235b42761cfc3ff08386675b2362e5a97fb926c135eee782661db08a140";
 +  };
 +
-+  checkInputs = [ pytest mock python ];
-+  propagatedBuildInputs = [ six pyyaml python-daemon pexpect psutil ];
-+
-+  checkPhase = ''
-+    pytest test
++  # install kernel manually
++  postInstall = ''
++    mkdir -p $out/share/jupyter/kernels/C/
++    ln -s ${kernelSpecFile} $out/share/jupyter/kernels/C/kernel.json
 +  '';
 +
-+  # tests fail due to python location during test
++  # no tests available
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Stable and consistent interface abstraction to Ansible";
-+    homepage = https://github.com/ansible/ansible-runner;
-+    license = licenses.asl20;
++    description = "Minimalistic C kernel for Jupyter";
++    homepage = https://github.com/brendanrius/jupyter-c-kernel/;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b7cc9455f488..ab7176b18c02 100644
+index ab7176b18c02..e608d63adf9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -184,6 +184,8 @@ in {
+@@ -2608,6 +2608,8 @@ in {
  
-   ansible-kernel = callPackage ../development/python-modules/ansible-kernel { };
+   jupyter_core = callPackage ../development/python-modules/jupyter_core { };
  
-+  ansible-runner = callPackage ../development/python-modules/ansible-runner { };
++  jupyter-c-kernel = callPackage ../development/python-modules/jupyter-c-kernel { };
 +
-   argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
- 
-   asana = callPackage ../development/python-modules/asana { };
+   jupyter-repo2docker = callPackage ../development/python-modules/jupyter-repo2docker {
+     pkgs-docker = pkgs.docker;
+   };
