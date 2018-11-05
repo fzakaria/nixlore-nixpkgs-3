@@ -1,24 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 6.0.3p1 -> 6.4.0
-Date: Mon, 05 Nov 2018 12:23:27 +0000
-Message-ID: <48901.c435855999@nixpkgs.nixlore.dev>
-In-Reply-To: <48901@nixpkgs.nixlore.dev>
-References: <48901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add support for burp client/server services
+Date: Mon, 05 Nov 2018 12:45:56 +0000
+Message-ID: <48762.rc230736452@nixpkgs.nixlore.dev>
+In-Reply-To: <48762.rc230601524@nixpkgs.nixlore.dev>
+References: <48762@nixpkgs.nixlore.dev> <48762.rc230601524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48901#issuecomment-435855999
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#discussion_r230736452
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-journalctl:
-```
-ноя 05 15:22:57 NixOS-MTA systemd[1]: Starting opensmtpd.service...
-ноя 05 15:22:57 NixOS-MTA systemd[1]: Started opensmtpd.service.
-ноя 05 15:22:57 NixOS-MTA smtpd[5451]: info: OpenSMTPD 6.4.0p1 starting
-ноя 05 15:22:57 NixOS-MTA smtpd[5451]: smtpd: process ca socket closed
-ноя 05 15:22:57 NixOS-MTA systemd[1]: opensmtpd.service: Main process exited, code=exited, status=1/FAILURE
-ноя 05 15:22:57 NixOS-MTA systemd[1]: opensmtpd.service: Failed with result 'exit-code'.
+> diff --git a/nixos/modules/services/backup/burp.nix b/nixos/modules/services/backup/burp.nix
+> @@ -0,0 +1,653 @@
+> [...]
+> +          mkdir -m 0750 -p ${cfg.client.ca_csr_dir}
+> +
+> +          # This is need with current burp stable
+> +          # In the future we should be able to reference ${burp_conf} directly
+> +          # See also https://github.com/grke/burp/issues/620
+> +          cp -f ${burp_conf} ${cfg.client.libDir}/burp.conf
+> +
+> +          # This may fail so keep trying until we get ${cfg.client.ssl_cert} from the server
 
-```
+Any suggestion on how to achieve that? I've seen this pattern used in other services but didn't notice a throttling mechanism.
