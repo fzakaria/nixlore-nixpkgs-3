@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: init as package
-Date: Sun, 04 Nov 2018 22:49:04 +0000
-Message-ID: <48122.c435715788@nixpkgs.nixlore.dev>
-In-Reply-To: <48122@nixpkgs.nixlore.dev>
-References: <48122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Azure functions core tools
+Date: Mon, 05 Nov 2018 07:54:30 +0000
+Message-ID: <48453.c435783509@nixpkgs.nixlore.dev>
+In-Reply-To: <48453@nixpkgs.nixlore.dev>
+References: <48453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48122#issuecomment-435715788
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48453#issuecomment-435783509
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* easily boostrap nixos from a linux distribution + nix.
+@zimbatm I rebased it on master. Hope it's all right now.
