@@ -1,17 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [WIP] Implement RFC0035 II: Electric Boogaloo
-Date: Mon, 05 Nov 2018 16:47:15 +0000
-Message-ID: <49769.c435946575@nixpkgs.nixlore.dev>
-In-Reply-To: <49769@nixpkgs.nixlore.dev>
-References: <49769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.ssreflect: refactor choice of source version
+Date: Mon, 05 Nov 2018 16:50:48 +0000
+Message-ID: <49780.rc230826741@nixpkgs.nixlore.dev>
+In-Reply-To: <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
+References: <49780@nixpkgs.nixlore.dev> <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49769#issuecomment-435946575
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49780#discussion_r230826741
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May I suggest that the issue is in your code rather than in the Coq package descriptions? It seems that the checks are run too early.
+> diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
+> @@ -4,24 +4,18 @@
+> [...]
+> +  {
+> +    version = "1.6.1";
+> +    sha256 = "1j9ylggjzrxz1i2hdl2yhsvmvy5z6l4rprwx7604401080p5sgjw";
+> +  }
+> +  else throw "No version of math-comp is available for Coq ${coq.coq-version}";
+>  
+> -  };
+> -  param = params."${coq.coq-version}";
 
-Please do remove the failing assertions (`assert param != null`). They break evaluation.
+param is still beeing used in line 22.
