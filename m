@@ -1,73 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] pythonPackages.nbval: init at 0.9.1
-Date: Mon, 05 Nov 2018 22:54:46 +0000
-Message-ID: <49807.patch.da894d123475@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] pythonPackages.nbdime: init at 1.0.3
+Date: Mon, 05 Nov 2018 22:54:47 +0000
+Message-ID: <49807.patch.01aee3b0f0c4@nixpkgs.nixlore.dev>
 In-Reply-To: <49807@nixpkgs.nixlore.dev>
 References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/da894d12347530e5412f91c27da95c894c6e59bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/01aee3b0f0c4629efc180e27c4182d4abc08090e
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nbval/default.nix          | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/nbval/default.nix
+ .../python-modules/nbdime/default.nix         | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nbdime/default.nix
 
-diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
+diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
 new file mode 100644
-index 000000000000..146290fe3335
+index 000000000000..80519f0e4c8a
 --- /dev/null
-+++ b/pkgs/development/python-modules/nbval/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/nbdime/default.nix
+@@ -0,0 +1,42 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, backports_functools_lru_cache
++, backports-shutil-which
++, jinja2
++, notebook
++, GitPython
++, requests
++, tornado
++, colorama
 +, six
-+, pytest
 +, nbformat
-+, jupyter_client
-+, ipykernel
-+, coverage
-+, glibcLocales
-+, nbdime
++, tabulate
++, mock
++, jsonschema
++, pytest
++, pytest-tornado5
++, pytest-timeout
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nbval";
-+  version = "0.9.1";
++  pname = "nbdime";
++  version = "1.0.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "3f18b87af4e94ccd073263dd58cd3eebabe9f5e4d6ab535b39d3af64811c7eda";
++    sha256 = "763f21816a5ab2cc720cdfbcc6073cf0dc611ed8ed592741cfc3916843433a47";
 +  };
 +
-+  buildInputs = [ glibcLocales ];
-+  checkInputs = [ pytest nbdime ];
-+  propagatedBuildInputs = [ six pytest nbformat jupyter_client ipykernel coverage ];
-+
-+  LC_ALL="en_US.utf8";
++  checkInputs = [ tabulate mock jsonschema pytest pytest-tornado5 pytest-timeout ];
++  propagatedBuildInputs = [ jinja2 notebook GitPython requests tornado colorama six nbformat ]
++  ++ stdenv.lib.optionals isPy27 [ backports_functools_lru_cache backports-shutil-which ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A py.test plugin to validate Jupyter notebooks";
-+    homepage = https://github.com/computationalmodelling/nbval;
-+    license = licenses.free;
++    description = "Diff and merge of Jupyter Notebooks";
++    homepage = http://jupyter.org;
++    license = licenses.bsdOriginal;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e608d63adf9f..1f7a112770d7 100644
+index 1f7a112770d7..9e1263f21498 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -434,6 +434,8 @@ in {
+@@ -436,6 +436,8 @@ in {
  
-   mwoauth = callPackage ../development/python-modules/mwoauth { };
+   nbval = callPackage ../development/python-modules/nbval { };
  
-+  nbval = callPackage ../development/python-modules/nbval { };
++  nbdime = callPackage ../development/python-modules/nbdime { };
 +
    nest-asyncio = callPackage ../development/python-modules/nest-asyncio { };
  
