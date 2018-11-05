@@ -1,31 +1,51 @@
-From: "Reuben D'Netto" <rdnetto@atlassian.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] humanize: loosen platform restriction to include OSX
-Date: Mon, 05 Nov 2018 01:23:07 +0000
-Message-ID: <49773.patch.91c9d5a00ae7@nixpkgs.nixlore.dev>
-In-Reply-To: <49773@nixpkgs.nixlore.dev>
-References: <49773@nixpkgs.nixlore.dev>
+Subject: allowUnfreePredicate: example don't work
+Date: Mon, 05 Nov 2018 01:53:00 +0000
+Message-ID: <49774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49773/commits/91c9d5a00ae7adaad7c1e5e5663b3d98d86d507f
-X-GitHub-Login: rdnetto4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49774
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/humanize/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
-index 25c335c0016f..f1fac28dd939 100644
---- a/pkgs/development/python-modules/humanize/default.nix
-+++ b/pkgs/development/python-modules/humanize/default.nix
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     homepage = https://github.com/jmoiron/humanize;
-     license = licenses.mit;
-     maintainers = with maintainers; [ ];
--    platforms = platforms.linux; # can only test on linux
-+    platforms = platforms.unix;
-   };
- 
- }
+The example from the doc produces this error:
+`error: undefined variable 'elem' at /root/nixos/profiles/desktop.nix:24:34
+`
+
+My config:
+```
+  nixpkgs.config = {
+    allowUnfreePredicate = (pkg: elem (builtins.parseDrvName pkg.name).name [ "flashplayer" "vscode" ]);
+  };
+```
+
+https://nixos.org/nixpkgs/manual/#sec-allow-unfree
+
+It would be nice if this setting would be more intuitive to use, like:
+
+```
+  nixpkgs.config = {
+    allowUnfreePackages = [ "flashplayer" "vscode" ];
+  };
+```
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.4.162, NixOS, 18.09.git.06fb025 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09.1023.06fb0253afa, nixos-hardware, nixos-unstable-19.03pre156996.c70ad805d21"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49774
