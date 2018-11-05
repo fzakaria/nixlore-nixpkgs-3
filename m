@@ -1,34 +1,37 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openarena: fix loading libGL.so with libglvnd
-Date: Mon, 05 Nov 2018 17:54:32 +0000
-Message-ID: <49794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openarena: fix loading libGL.so with libglvnd
+Date: Mon, 05 Nov 2018 17:54:33 +0000
+Message-ID: <49794.patch.b0d470061f15@nixpkgs.nixlore.dev>
+In-Reply-To: <49794@nixpkgs.nixlore.dev>
+References: <49794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49794/commits/b0d470061f150600d8a59f3576dad3f294c61e30
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-openarena broken by libglvnd transition (https://github.com/NixOS/nixpkgs/pull/37369#issuecomment-435664238 )
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/openarena/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49794
-base-commit: 5c63ee6216a78d8d99300cdc52adb2207337780f
+diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
+index d5592e4f7404..212cd28d62c7 100644
+--- a/pkgs/games/openarena/default.nix
++++ b/pkgs/games/openarena/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libogg, libvorbis, curl }:
++{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libglvnd, libogg, libvorbis, curl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "openarena-${version}";
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   installPhase = let
+     gameDir = "$out/openarena-$version";
+     interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
+-    libPath = stdenv.lib.makeLibraryPath [ SDL libogg libvorbis curl ];
++    libPath = stdenv.lib.makeLibraryPath [ SDL libglvnd libogg libvorbis curl ];
+   in ''
+     mkdir -pv $out/bin
+     cd $out
