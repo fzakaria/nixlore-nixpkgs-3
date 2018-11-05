@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] coqPackages.ssreflect: refactor choice of source version
-Date: Mon, 05 Nov 2018 16:50:48 +0000
-Message-ID: <49780.rc230826741@nixpkgs.nixlore.dev>
-In-Reply-To: <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
-References: <49780@nixpkgs.nixlore.dev> <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 16:51:43 +0000
+Message-ID: <49780.rc230827127@nixpkgs.nixlore.dev>
+In-Reply-To: <49780.rc230826741@nixpkgs.nixlore.dev>
+References: <49780@nixpkgs.nixlore.dev> <49780.rc230826741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49780#discussion_r230826741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49780#discussion_r230827127
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > -  param = params."${coq.coq-version}";
 
-param is still beeing used in line 22.
+Although it should use `fetchFromGitHub` instead of `fetchurl` since the archive's checksum can change if github decides to regenerate the archive.
