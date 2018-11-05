@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 1.9.11 -> 2.1
-Date: Sun, 04 Nov 2018 23:37:45 +0000
-Message-ID: <49767.c435719474@nixpkgs.nixlore.dev>
-In-Reply-To: <49767@nixpkgs.nixlore.dev>
-References: <49767@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] [WIP] Implement RFC0035 II: Electric Boogaloo
+Date: Mon, 05 Nov 2018 00:03:43 +0000
+Message-ID: <49769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49767#issuecomment-435719474
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49769
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49767&attempt_id=ab7d4d8f-8119-491c-854a-00e720ecf8fa)
+###### Motivation for this change
 
-Attempted: svtplay-dl
+Follow-up for https://github.com/NixOS/nixpkgs/pull/49398
 
-Partial log (click to expand)
-```
-mv -f lib/svtplay-dl .
-install -d /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-install -m 755 svtplay-dl /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1/bin
-patching script interpreter paths in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-checking for references to /build in /nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1...
-/nix/store/0v4mgasb8yqalpn3vkyiwbavsbw3zq8a-svtplay-dl-2.1
-```
+##### TODO:
+
+Should I split this up in two PR's? Part of this is good to go and should just go in the working tree straight away.
+
+- [x] The basic change
+- [x] Consistency check
+- [x] Check the entire tree is consistent (it is now!)
+- [ ] Document the new check
+- [x] Docs for the new `hasInfix` library function
+- [x] Currently interacts really weirdly with Coq, and I have no idea why.
+- [x] Check everything still works.
+
+cc @dtzWill
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49769
+base-commit: 48caae504502d36c65e3aa9d9b6aee7d06085057
