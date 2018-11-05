@@ -1,27 +1,31 @@
-From: "unode" <unode@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Mon, 05 Nov 2018 12:45:56 +0000
-Message-ID: <48762.rc230736452@nixpkgs.nixlore.dev>
-In-Reply-To: <48762.rc230601524@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev> <48762.rc230601524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pantheon: init at 5.0
+Date: Mon, 05 Nov 2018 14:17:26 +0000
+Message-ID: <48637.c435890824@nixpkgs.nixlore.dev>
+In-Reply-To: <48637@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#discussion_r230736452
-X-GitHub-Login: unode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-435890824
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/burp.nix b/nixos/modules/services/backup/burp.nix
-> @@ -0,0 +1,653 @@
-> [...]
-> +          mkdir -m 0750 -p ${cfg.client.ca_csr_dir}
-> +
-> +          # This is need with current burp stable
-> +          # In the future we should be able to reference ${burp_conf} directly
-> +          # See also https://github.com/grke/burp/issues/620
-> +          cp -f ${burp_conf} ${cfg.client.libDir}/burp.conf
-> +
-> +          # This may fail so keep trying until we get ${cfg.client.ssl_cert} from the server
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48637&attempt_id=7f8dc051-3688-47b6-a313-c4b98de539a1)
 
-Any suggestion on how to achieve that? I've seen this pattern used in other services but didn't notice a throttling mechanism.
+Attempted: faba-icon-theme
+
+Partial log (click to expand)
+```
+Installing subdir /build/source/Faba to /nix/store/ijgbj49i5mk0vcj08xaaj6s0whrnqfiz-faba-icon-theme-4.3/share/icons/Faba
+Running custom install script '/build/source/meson/post_install.py'
+glibPreFixupPhase
+hicolorPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ijgbj49i5mk0vcj08xaaj6s0whrnqfiz-faba-icon-theme-4.3
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ijgbj49i5mk0vcj08xaaj6s0whrnqfiz-faba-icon-theme-4.3
+checking for references to /build in /nix/store/ijgbj49i5mk0vcj08xaaj6s0whrnqfiz-faba-icon-theme-4.3...
+/nix/store/ijgbj49i5mk0vcj08xaaj6s0whrnqfiz-faba-icon-theme-4.3
+```
