@@ -1,22 +1,21 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_ssh_agent_auth allowing users to define own ssh pubkey
-Date: Wed, 31 Oct 2018 09:11:32 +0000
-Message-ID: <31611.c434613197@nixpkgs.nixlore.dev>
-In-Reply-To: <31611@nixpkgs.nixlore.dev>
-References: <31611@nixpkgs.nixlore.dev>
+Subject: Re: syncthing for multiple users
+Date: Mon, 05 Nov 2018 17:18:05 +0000
+Message-ID: <31826.c435957756@nixpkgs.nixlore.dev>
+In-Reply-To: <31826@nixpkgs.nixlore.dev>
+References: <31826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31611#issuecomment-434613197
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31826#issuecomment-435957756
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code referred to (in the opening comment):
+> `services.syncthing` configures a system-wide service, with a dedicated user and all the related options iff `config.services.systemService` is true. You can still run any number of syncthing services on any users by setting `services.syncthing = true` and then running `systemctl --user start synthing`.
 
-```
-"auth sufficient ${pkgs.pam_ssh_agent_auth}/libexec/pam_ssh_agent_auth.so file=~/.ssh/authorized_keys:~/.ssh/authorized_keys2:/etc/ssh/authorized_keys.d/%u"} 
-```
+How can I accomplish that declaratively via `configuration.nix`?
 
-Should have an option (boolean) that removes the `~/.ssh/authorized_keys:~/.ssh/authorized_keys2` part.
-That way you can configure the authentication to only use the system-supplied keys.
+I want to run a `syncthing` service for a handful of particular users, but not for all of them. Furthermore, I'd like those services to start at boot-time, i.e. not just when the users log in.
+
+Is that possible with the current code?
