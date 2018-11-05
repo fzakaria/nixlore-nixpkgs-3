@@ -1,57 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] pythonPackages.jupyterlab-git: init at 0.3.0
-Date: Mon, 05 Nov 2018 22:54:59 +0000
-Message-ID: <49807.patch.dba4ef632eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/21] pythonPackages.ipyleaflet: init at 0.9.1
+Date: Mon, 05 Nov 2018 22:55:00 +0000
+Message-ID: <49807.patch.651962665ef6@nixpkgs.nixlore.dev>
 In-Reply-To: <49807@nixpkgs.nixlore.dev>
 References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/dba4ef632eaca8ebdf24a4308eb414ed708c8594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/651962665ef6cec07b14f10809011f75d2f56286
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyterlab-git/default.nix | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/jupyterlab-git/default.nix
+ .../python-modules/ipyleaflet/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ipyleaflet/default.nix
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
+diff --git a/pkgs/development/python-modules/ipyleaflet/default.nix b/pkgs/development/python-modules/ipyleaflet/default.nix
 new file mode 100644
-index 000000000000..a8c656465ceb
+index 000000000000..fcb04afd7daa
 --- /dev/null
-+++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/ipyleaflet/default.nix
+@@ -0,0 +1,39 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, psutil
-+, notebook
-+, pytest
-+, mock
++, xarray
++, traittypes
++, ipywidgets
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jupyterlab_git";
-+  version = "0.3.0";
++  pname = "ipyleaflet";
++  version = "0.9.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "8a58655019ee5d1f5849d27ac69f3b518bfb5920466a8b68b9ca246d1070e8d4";
++    sha256 = "379b04e937e655ef35b3d41b56a29d4c4969c6d514749201aa9ffea400bd090c";
 +  };
 +
 +  passthru = {
-+    jupyterlabExtensions = [ "@jupyterlab/git" ];
++    jupyterlabExtensions = [ "jupyter-leaflet" ];
 +  };
 +
-+  checkInputs = [ pytest mock ];
-+  propagatedBuildInputs = [ psutil notebook ];
++  propagatedBuildInputs = [ xarray traittypes ipywidgets ];
++
++  postPatch = ''
++    touch LICENSE
++
++    sed -i "s/xarray>=0.10,<0.10.8/xarray/" setup.py
++  '';
++
++  # no tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A server extension for JupyterLab's git extension";
-+    homepage = https://github.com/jupyterlab/jupyterlab-git;
-+    license = licenses.bsd3;
++    description = "A Jupyter widget for dynamic Leaflet maps";
++    homepage = https://github.com/jupyter-widgets/ipyleaflet;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 533bb5913d83..3a23a9039996 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2563,6 +2563,8 @@ in {
+ 
+   ipykernel = callPackage ../development/python-modules/ipykernel { };
+ 
++  ipyleaflet = callPackage ../development/python-modules/ipyleaflet { };
++
+   ipyparallel = callPackage ../development/python-modules/ipyparallel { };
+ 
+   # Newer versions of IPython no longer support Python 2.7.
