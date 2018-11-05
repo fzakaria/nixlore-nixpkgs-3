@@ -1,83 +1,76 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] pythonPackages.ipyvolume: init at 0.5.1
-Date: Mon, 05 Nov 2018 22:54:53 +0000
-Message-ID: <49807.patch.c6e777c8833e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] pythonPackages.jupytext: init at 0.8.4
+Date: Mon, 05 Nov 2018 22:54:54 +0000
+Message-ID: <49807.patch.80bfba8625bd@nixpkgs.nixlore.dev>
 In-Reply-To: <49807@nixpkgs.nixlore.dev>
 References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/c6e777c8833e1cf0ea6bcf0a8061019faa3ac1d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807/commits/80bfba8625bd2665a445d501c86b9af8e3f12c63
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ipyvolume/default.nix      | 44 +++++++++++++++++++
+ .../python-modules/jupytext/default.nix       | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/ipyvolume/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupytext/default.nix
 
-diff --git a/pkgs/development/python-modules/ipyvolume/default.nix b/pkgs/development/python-modules/ipyvolume/default.nix
+diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
 new file mode 100644
-index 000000000000..513cbcd81b8a
+index 000000000000..b7b86aa26333
 --- /dev/null
-+++ b/pkgs/development/python-modules/ipyvolume/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/jupytext/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pythreejs
-+, requests
-+, ipywebrtc
-+, pillow
-+, traitlets
-+, traittypes
-+, numpy
-+, ipywidgets
 +, pytest
++, nbformat
++, mock
++, pyyaml
++, testfixtures
++, notebook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ipyvolume";
-+  version = "0.5.1";
++  pname = "jupytext";
++  version = "0.8.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "2463e8d6eee296f45a651464042cd1e0b35a961c846726fc0c928ff44d374c61";
++    sha256 = "0778a58bc45b0f96bd2559b51c3e451e8e52ef041e7d9c672d8b5595f662d0ce";
 +  };
 +
-+  passthru = {
-+    jupyterlabExtensions = [ "ipyvolume" "jupyter-threejs" "@jupyter-widgets/jupyterlab-manager" ];
-+  };
-+
-+  checkInputs = [ pytest ];
-+  propagatedBuildInputs = [ pythreejs requests ipywebrtc pillow traitlets traittypes numpy ipywidgets ];
-+
-+  # tests require network
-+  doCheck = false;
++  checkInputs = [ pytest notebook ];
++  propagatedBuildInputs = [ nbformat mock pyyaml testfixtures ];
 +
 +  checkPhase = ''
-+    HOME=$(mktemp -d) pytest ipyvolume
++    pytest
 +  '';
 +
++  # not all test files included with pypi release
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "IPython widget for rendering 3d volumes";
-+    homepage = https://github.com/maartenbreddels/ipyvolume;
++    description = "Jupyter notebooks as Markdown documents, Julia, Python or R scripts";
++    homepage = https://github.com/mwouts/jupytext;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 46c10f438bc0..5a8aa587acf7 100644
+index 5a8aa587acf7..2eec448f00bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2566,6 +2566,8 @@ in {
+@@ -1806,6 +1806,8 @@ in {
  
-   ipydatawidgets = callPackage ../development/python-modules/ipydatawidgets { };
+   lightning = callPackage ../development/python-modules/lightning { };
  
-+  ipyvolume = callPackage ../development/python-modules/ipyvolume { };
++  jupytext = callPackage ../development/python-modules/jupytext { };
 +
-   ipywidgets = callPackage ../development/python-modules/ipywidgets { };
+   jupyter = callPackage ../development/python-modules/jupyter { };
  
-   ipywebrtc = callPackage ../development/python-modules/ipywebrtc { };
+   jupyter_console = callPackage ../development/python-modules/jupyter_console { };
