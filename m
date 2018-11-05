@@ -1,31 +1,34 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-lib: Fix `pkgsFor`
-Date: Mon, 05 Nov 2018 18:00:29 +0000
-Message-ID: <49795.patch.8d99a3455b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <49795@nixpkgs.nixlore.dev>
-References: <49795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-lib: Fix `pkgsFor` for 18.09
+Date: Mon, 05 Nov 2018 18:01:31 +0000
+Message-ID: <49796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49795/commits/8d99a3455b1e47018b10cb1394576341713c6010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49796
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-lib.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
-index ac11de698b56..957de2dcc307 100644
---- a/pkgs/top-level/release-lib.nix
-+++ b/pkgs/top-level/release-lib.nix
-@@ -48,7 +48,7 @@ rec {
-       else if system == "x86_64-cygwin" then pkgs_x86_64_cygwin
-       else abort "unsupported system type: ${system}";
- 
--  inherit (pkgsForCross null) pkgsFor;
-+  pkgsFor = pkgsForCross null;
- 
- 
-   # More poor man's memoisation
+Backport of #49795.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49796
+base-commit: bf7930d582bcf7953c3b87e649858f3f1873eb9c
