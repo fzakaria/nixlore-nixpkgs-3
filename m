@@ -1,27 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Mon, 05 Nov 2018 11:42:00 +0000
-Message-ID: <49684.rc230720737@nixpkgs.nixlore.dev>
-In-Reply-To: <49684.patch.742bce779350@nixpkgs.nixlore.dev>
-References: <49684@nixpkgs.nixlore.dev> <49684.patch.742bce779350@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 11:46:35 +0000
+Message-ID: <49684.rc230721907@nixpkgs.nixlore.dev>
+In-Reply-To: <49684.rc230719481@nixpkgs.nixlore.dev>
+References: <49684@nixpkgs.nixlore.dev> <49684.rc230719481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230720737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230721907
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +then throw "${pname}-${version} is not available for OCaml ${ocaml.version}"
-> +else
-> +
-> +stdenv.mkDerivation ({
-> +
-> +  buildPhase = "dune build -p ${pname}";
-> +  checkPhase = "dune runtest -p ${pname}";
-> +  inherit (dune) installPhase;
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -17,6 +17,8 @@ let
+>  
+>      buildOcaml = callPackage ../build-support/ocaml { };
+>  
+> +    dunePackage = callPackage ../build-support/ocaml/dune.nix {};
 
-make sure that dune also uses `runHook` for `preInstall` and `postInstall`.
+Sorry this is way to too late to change. We are using this scheme EVERYWHERE.
+Not using it here would create even more confusion.
