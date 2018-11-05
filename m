@@ -1,29 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Mon, 05 Nov 2018 02:43:16 +0000
-Message-ID: <48637.c435738916@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: wrap with openmp in LD_LIBRARY_PATH
+Date: Mon, 05 Nov 2018 04:29:59 +0000
+Message-ID: <48926.c435752157@nixpkgs.nixlore.dev>
+In-Reply-To: <48926@nixpkgs.nixlore.dev>
+References: <48926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-435738916
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#issuecomment-435752157
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I love to see this PR! NixOS with the pantheon desktop would be my dream setup!
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48926&attempt_id=fe10ecfa-651b-43d9-85ce-3fe4963e8db1)
 
-Why drop elementary-gtk-theme package? Maybe someone would like to use Xfce or GNOME with elementary style?
+The following builds were skipped because they don't evaluate on aarch64-linux: mkl
 
-When i build the system, i see this message, but it continues building.
-```
-trace: Default desktop manager (pantheon) not found at evaluation time.
-These are the known valid session names:
-  services.xserver.desktopManager.default = "xterm";
-  services.xserver.desktopManager.default = "none";
-It's also possible the default can be found in one of these packages:
-  elementary-session-settings-5.0.3
+Partial log (click to expand)
 ```
 
-It's still compiling, so i will test it tomorrow.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
