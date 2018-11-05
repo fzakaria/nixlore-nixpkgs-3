@@ -1,37 +1,23 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openarena: fix loading libGL.so with libglvnd
-Date: Mon, 05 Nov 2018 17:54:33 +0000
-Message-ID: <49794.patch.b0d470061f15@nixpkgs.nixlore.dev>
-In-Reply-To: <49794@nixpkgs.nixlore.dev>
-References: <49794@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
+Date: Mon, 05 Nov 2018 17:55:38 +0000
+Message-ID: <49765.c435970923@nixpkgs.nixlore.dev>
+In-Reply-To: <49765@nixpkgs.nixlore.dev>
+References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49794/commits/b0d470061f150600d8a59f3576dad3f294c61e30
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-435970923
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/openarena/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@roberth yes the `crossSystem` interface sucks for precisely the reason that there is no easy consistent way to get the build-time and run-time platforms.
 
-diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
-index d5592e4f7404..212cd28d62c7 100644
---- a/pkgs/games/openarena/default.nix
-+++ b/pkgs/games/openarena/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libogg, libvorbis, curl }:
-+{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libglvnd, libogg, libvorbis, curl }:
- 
- stdenv.mkDerivation rec {
-   name = "openarena-${version}";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   installPhase = let
-     gameDir = "$out/openarena-$version";
-     interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
--    libPath = stdenv.lib.makeLibraryPath [ SDL libogg libvorbis curl ];
-+    libPath = stdenv.lib.makeLibraryPath [ SDL libglvnd libogg libvorbis curl ];
-   in ''
-     mkdir -pv $out/bin
-     cd $out
+@coretemp I did *not* invent such a thing. `crossSystem` already existed for years. I kept it around to not break existing documentation (at the time, the old wiki). I regret doing this; that documentation is little read now anyways.
+
+Also, keep in mind that most of the work gone into cross compilation by me at least was *reading* undocumented interfaces, and then consolidating/deduplicating them. So we went from one internally inconsistent state with very little documentation to one mostly internally consistent state with some more documentation. Some things I kind of only want to document thoroughly once they are in a good enough state to not spill copious amounts of ink on a shitty interface I want flexibility to fix.
+
+------
+
+All that said, I think the solution is to change the arguments to Nixpkgs itself (with some sort of back compat provision) and then change the NixOS interface accordingly.
