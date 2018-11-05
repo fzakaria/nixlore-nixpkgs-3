@@ -1,22 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Mon, 05 Nov 2018 12:27:31 +0000
-Message-ID: <49684.rc230731830@nixpkgs.nixlore.dev>
-In-Reply-To: <49684.rc230719481@nixpkgs.nixlore.dev>
-References: <49684@nixpkgs.nixlore.dev> <49684.rc230719481@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 12:32:23 +0000
+Message-ID: <49684.rc230733018@nixpkgs.nixlore.dev>
+In-Reply-To: <49684.rc230568296@nixpkgs.nixlore.dev>
+References: <49684@nixpkgs.nixlore.dev> <49684.rc230568296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230731830
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230733018
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -17,6 +17,8 @@ let
->  
->      buildOcaml = callPackage ../build-support/ocaml { };
->  
-> +    dunePackage = callPackage ../build-support/ocaml/dune.nix {};
+> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +{
+> +  name = "ocaml${ocaml.version}-${pname}-${version}";
+> +  inherit version;
+> +
+> +  buildInputs = [ ocaml dune findlib ] ++ buildInputs;
+> +
+> +  buildPhase = "dune build -p ${pname}";
+> +  checkPhase = "dune runtest -p ${pname}";
 
-Indeed, I chose the name based on Vincent's suggestion. I am ready to change it to something else if there is an agreement.
+I guess we can leave this as is, I have some other suggestions below to introduce `runHook` so it behaves more like other builder.
