@@ -1,15 +1,17 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "mkaito" <mkaito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Finalize ntpd fix for ntp#27
-Date: Mon, 05 Nov 2018 09:14:25 +0000
-Message-ID: <45885.c435804670@nixpkgs.nixlore.dev>
-In-Reply-To: <45885@nixpkgs.nixlore.dev>
-References: <45885@nixpkgs.nixlore.dev>
+Subject: Re: Anki addon downloads fail with SSL_CERTIFICATE_VERIFY_FAILED
+Date: Mon, 05 Nov 2018 12:02:53 +0000
+Message-ID: <45726.c435850918@nixpkgs.nixlore.dev>
+In-Reply-To: <45726@nixpkgs.nixlore.dev>
+References: <45726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45885#issuecomment-435804670
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45726#issuecomment-435850918
+X-GitHub-Login: mkaito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr Does the PR close this issue? It wasn't automatically closed because of a malformed commit message in the PR.
+You can still manually install addons by dropping the files in `~/.local/share/Anki2/addons`.
+
+An example is described [here](https://github.com/glutanimate/anki-addons-misc#miscellaneous-anki-add-ons).
