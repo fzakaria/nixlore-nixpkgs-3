@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Mon, 05 Nov 2018 15:53:21 +0000
-Message-ID: <49684.rc230802631@nixpkgs.nixlore.dev>
-In-Reply-To: <49684.rc230719481@nixpkgs.nixlore.dev>
-References: <49684@nixpkgs.nixlore.dev> <49684.rc230719481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] release-lib: Cache cross nixpkgs evals too, and other fixes, for 18.09
+Date: Mon, 05 Nov 2018 16:16:43 +0000
+Message-ID: <49566.c435934884@nixpkgs.nixlore.dev>
+In-Reply-To: <49566@nixpkgs.nixlore.dev>
+References: <49566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230802631
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49566#issuecomment-435934884
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -17,6 +17,8 @@ let
->  
->      buildOcaml = callPackage ../build-support/ocaml { };
->  
-> +    dunePackage = callPackage ../build-support/ocaml/dune.nix {};
-
-I think `mkDerivation` is not good name at all for people that have not 
-read the nix paper or studied nix pills. From the point of view of a nixpkgs newcomer `buildDunePackage` has a meaning while `mkDuneDerivation` sounds obscure.
+Yes @peti reported this. I said I'd fix over the weekend but then had a big laptop failure. Fixing now really quick at work.
