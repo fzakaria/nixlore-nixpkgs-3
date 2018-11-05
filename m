@@ -1,43 +1,33 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: syncthing: hardcoded gui settings in unit file
-Date: Mon, 05 Nov 2018 21:46:53 +0000
-Message-ID: <49805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] falkon: enable qtwayland
+Date: Mon, 05 Nov 2018 21:48:49 +0000
+Message-ID: <49806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49805
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Enable wayland support in `falkon`.
 
-I'm trying to set access to syncthing wui to listen to all ips and not just localhost. So I edite the syncthing config.xml. However, no matter what I do, nothing worked. It would always use 127.0.0.1:8384.
+###### Things done
 
-The problem is that this seems hardcoded in the provided systemd unit file.
-
-```
-ExecStart=/nix/store/zyz36q4vv9jhdm2l3qxcg9q3c9rz4srr-syncthing-0.14.51/bin/syncthing \
-  -no-browser \
-  -gui-address=127.0.0.1:8384 \
-  -home=/home/hyper/Syncthing/.config/syncthing
-```
-So this is new, because before I upgraded my system it used to work just fine.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.78, NixOS, 19.03pre157893.1fe3328593e (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(hyper): `""`
- - channels(root): `"nixos-19.03pre157893.1fe3328593e"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49805
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49806
+base-commit: 290dd06d1422fbac5c1439af6f55ddea3cb5f044
