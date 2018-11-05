@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] darwin: don't include cf-private in framework dependencies
-Date: Mon, 05 Nov 2018 20:38:01 +0000
-Message-ID: <49768.c436026244@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 20:40:53 +0000
+Message-ID: <49768.c436027049@nixpkgs.nixlore.dev>
 In-Reply-To: <49768@nixpkgs.nixlore.dev>
 References: <49768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768#issuecomment-436026244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49768#issuecomment-436027049
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49768&attempt_id=e39e6db8-6c04-43bd-88d0-0b49e2ed2485)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49768&attempt_id=984df8ed-fbce-4954-ac60-f3990a0d7fab)
 
-Attempted: SDL, SDL2, atomicparsley, emacs, vim
-
-The following builds were skipped because they don't evaluate on x86_64-linux: contacts, pinentry_mac
+Attempted: SDL, SDL2, atomicparsley, contacts, emacs, pinentry_mac, vim
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/ivmry7bh8ihiw1xqzzrb9fg1n2f5k5k0-m17n-lib-1.8.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/ar0k6fpylx2skacpj5ki45r6ni3q97vj-gdk-pixbuf-2.36.12' from 'https://cache.nixos.org'...
-copying path '/nix/store/p4b0avnpcvvj6b108zba9j61fgir5b2k-gtk+3-3.22.30' from 'https://cache.nixos.org'...
-copying path '/nix/store/x3kyz5r5xdnv9d7qqfpy6f750qshjp97-librsvg-2.42.4' from 'https://cache.nixos.org'...
-copying path '/nix/store/4vcdiljhrsnl73yabsn56n0nprxf6g20-emacs-26.1' from 'https://cache.nixos.org'...
-/nix/store/w6ayvanz3bjnydyqsnmdpgckq5a5hqz4-SDL-1.2.15
-/nix/store/w5g8gcivvvi9binhmy6i34gi5b9g48yn-SDL2-2.0.8
-/nix/store/n2j1k002bvvj1vkzm1aapjxad61aaspr-atomicparsley-0.9.6
-/nix/store/4vcdiljhrsnl73yabsn56n0nprxf6g20-emacs-26.1
-/nix/store/2p3nfi1xhiy4l3j6mw01zpyy5qjjvw7i-vim-8.1.0490
+stripping (with command strip and flags -S) in /nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1/lib  /nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1/libexec  /nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1/bin
+patching script interpreter paths in /nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1
+/nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1/libexec/emacs/26.1/x86_64-apple-darwin16.3.0/rcs2log: interpreter directive changed from " /bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+/nix/store/8fyy3q8w783n63k8q2kxs5hb73p3lzyn-SDL-1.2.15
+/nix/store/qr49x1mndr48qayr6j9x9wm7l082qwg2-SDL2-2.0.8
+/nix/store/n3vmdnxpla19ljl7h33g13hvnlqwqlww-atomicparsley-0.9.6
+/nix/store/3b58rj8srw94gqfx4lcjsrmv18vy8v97-contacts-1.1a-3
+/nix/store/932r74r2m5yav4177bkl3nq69gj8jvfk-emacs-26.1
+/nix/store/2ip8n4f0r8rxaylq0ca4z21l7dlml948-pinentry-mac-0.9.4
+/nix/store/31h560p5ia8wv2lkp026lar8mpkdbm21-vim-8.1.0490
 ```
