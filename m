@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] gitlab fixes
-Date: Mon, 05 Nov 2018 09:43:06 +0000
-Message-ID: <49682.c435813105@nixpkgs.nixlore.dev>
-In-Reply-To: <49682@nixpkgs.nixlore.dev>
-References: <49682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
+Date: Mon, 05 Nov 2018 10:24:42 +0000
+Message-ID: <49684.c435825461@nixpkgs.nixlore.dev>
+In-Reply-To: <49684@nixpkgs.nixlore.dev>
+References: <49684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49682#issuecomment-435813105
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#issuecomment-435825461
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue created: https://gitlab.com/gitlab-org/gitlab-ce/issues/53525
+Updated. This makes it a quite smaller refactoring (although I have updated even more packages).
