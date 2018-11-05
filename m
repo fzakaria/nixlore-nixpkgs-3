@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarf-fortress: fix most of customization options
-Date: Mon, 05 Nov 2018 21:04:42 +0000
-Message-ID: <49803.c436034247@nixpkgs.nixlore.dev>
-In-Reply-To: <49803@nixpkgs.nixlore.dev>
-References: <49803@nixpkgs.nixlore.dev>
+Subject: Re: nixpkgs.{system,localSystem,crossSystem} *values* are useless
+Date: Mon, 05 Nov 2018 21:13:34 +0000
+Message-ID: <49765.c436037019@nixpkgs.nixlore.dev>
+In-Reply-To: <49765@nixpkgs.nixlore.dev>
+References: <49765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49803#issuecomment-436034247
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-436037019
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49803&attempt_id=fe9e905f-9ec2-4cf0-8f51-92b0d64d0be8)
+It shouldn't in NixOS modules unless something very weird is going on. You have to use the final "pkgs" - not config.nipkgs.pkgs though.
 
-The following builds were skipped because they don't evaluate on x86_64-linux: dwarf-fortress
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I've found a couple usages of localSystem but it seems pretty rare (dysnomia and containers). Were there any others?
