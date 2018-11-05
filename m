@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Mon, 05 Nov 2018 11:46:35 +0000
-Message-ID: <49684.rc230721907@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 11:52:10 +0000
+Message-ID: <49684.rc230723231@nixpkgs.nixlore.dev>
 In-Reply-To: <49684.rc230719481@nixpkgs.nixlore.dev>
 References: <49684@nixpkgs.nixlore.dev> <49684.rc230719481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230721907
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r230723231
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    dunePackage = callPackage ../build-support/ocaml/dune.nix {};
 
-Sorry this is way to too late to change. We are using this scheme EVERYWHERE.
-Not using it here would create even more confusion.
+`mkDerivation` does not read “build”.
