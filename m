@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch on LiveCD needs CI
-Date: Sun, 28 Oct 2018 09:11:20 +0000
-Message-ID: <11091.closed.1540717880@nixpkgs.nixlore.dev>
-In-Reply-To: <11091@nixpkgs.nixlore.dev>
-References: <11091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add a wrapper to gdb which adds gcc (or other paths) as safe path
+Date: Mon, 05 Nov 2018 15:51:52 +0000
+Message-ID: <11139.c435925378@nixpkgs.nixlore.dev>
+In-Reply-To: <11139@nixpkgs.nixlore.dev>
+References: <11139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11091
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11139#issuecomment-435925378
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just ran into #10427 again, this still needs fixing.
