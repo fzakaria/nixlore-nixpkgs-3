@@ -1,20 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Mon, 05 Nov 2018 18:56:02 +0000
-Message-ID: <48637.c435992052@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
+Date: Mon, 05 Nov 2018 20:02:14 +0000
+Message-ID: <48803.c436015431@nixpkgs.nixlore.dev>
+In-Reply-To: <48803@nixpkgs.nixlore.dev>
+References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-435992052
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-436015431
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak This was a decision I made early on, and didn't have time to think about too extensively.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=46fd4895-015d-4823-b7d0-7276f8c01604)
 
-I just wanted to refer to everything with one established name so everything is clear and apparent. 
-And would be consistent with other packaging efforts.
+Attempted: ncurses, zlib
 
-I don't feel like this appears to infringe on anyone, but I haven't asked, so thanks :+1:
+Partial log (click to expand)
+```
+/nix/store/wydzkhfm25cgbr1nfq28nqvgk0mk7518-ncurses-6.1
+/nix/store/x0aj2fsd3hskn1fckk3w4b8bl6mx8m1s-zlib-1.2.11
+```
