@@ -1,21 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PackageKit daemon fails at startup because of missing libpk_backend_nix.so
-Date: Mon, 05 Nov 2018 17:21:41 +0000
-Message-ID: <49793.c435958997@nixpkgs.nixlore.dev>
-In-Reply-To: <49793@nixpkgs.nixlore.dev>
-References: <49793@nixpkgs.nixlore.dev>
+Subject: Re: allowUnfreePredicate: example don't work
+Date: Mon, 05 Nov 2018 17:27:28 +0000
+Message-ID: <49774.c435961074@nixpkgs.nixlore.dev>
+In-Reply-To: <49774@nixpkgs.nixlore.dev>
+References: <49774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49793#issuecomment-435958997
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49774#issuecomment-435961074
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So there once was a PackageKit backend for Nix but it broke with the update to Nix 2.0. I haven't had time to fix it yet.
+Nice catch :) It should work with `builtins.elem`
 
-You should try commenting out this line in the packagekit service:
+`allowUnfreePackages` sounds like a nice addition. It's obviously more limited but I guess this is what most people need/want and it would be more beginner friendly.
 
-https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/packagekit.nix#L13
+Also (since it's a bit related): IMO the error message is also suboptimal:
 
-I think it's just pulling that value.
+```
+error: Package ‘XYZ’ in /... has an unfree license (‘unfree’), refusing to evaluate.
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
+```
+
+IMO an example with `allowUnfreePackages`/`allowUnfreePredicate` would be better (vs. allowing all unfree packages, where one might not be aware that another (newly installed) package is also proprietary).
