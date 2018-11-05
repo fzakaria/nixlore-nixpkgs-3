@@ -1,33 +1,46 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] falkon: enable qtwayland
-Date: Mon, 05 Nov 2018 21:48:49 +0000
-Message-ID: <49806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] falkon: enable qtwayland on linux
+Date: Mon, 05 Nov 2018 21:48:50 +0000
+Message-ID: <49806.patch.4d26a57d50d8@nixpkgs.nixlore.dev>
+In-Reply-To: <49806@nixpkgs.nixlore.dev>
+References: <49806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806/commits/4d26a57d50d8324f6e824b930f3894a4cf65eab6
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable wayland support in `falkon`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/falkon/default.nix           | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49806
-base-commit: 290dd06d1422fbac5c1439af6f55ddea3cb5f044
+diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+index 21631ef191c4..ff16ddb90f69 100644
+--- a/pkgs/applications/networking/browsers/falkon/default.nix
++++ b/pkgs/applications/networking/browsers/falkon/default.nix
+@@ -1,5 +1,9 @@
+-{ stdenv, fetchFromGitHub, cmake, extra-cmake-modules, pkgconfig, qmake
+-, libpthreadstubs, libxcb, libXdmcp, qtsvg, qttools, qtwebengine, qtx11extras, kwallet }:
++{ stdenv, lib, fetchFromGitHub, cmake, extra-cmake-modules, pkgconfig, qmake
++, libpthreadstubs, libxcb, libXdmcp
++, qtsvg, qttools, qtwebengine, qtx11extras
++, qtwayland
++, kwallet
++}:
+ 
+ stdenv.mkDerivation rec {
+   name = "falkon-${version}";
+@@ -21,9 +25,9 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     libpthreadstubs libxcb libXdmcp
++    qtsvg qttools qtwebengine qtx11extras
+     kwallet
+-    qtsvg qtwebengine qtx11extras
+-  ];
++  ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
+ 
+   nativeBuildInputs = [ cmake extra-cmake-modules pkgconfig qmake qttools ];
+ 
