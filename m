@@ -1,25 +1,21 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] [WIP] Implement RFC0035 II: Electric Boogaloo
-Date: Mon, 05 Nov 2018 23:24:57 +0000
-Message-ID: <49769.rc230951969@nixpkgs.nixlore.dev>
-In-Reply-To: <49769.patch.b6f86df64a7f@nixpkgs.nixlore.dev>
-References: <49769@nixpkgs.nixlore.dev> <49769.patch.b6f86df64a7f@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 23:25:54 +0000
+Message-ID: <49769.rc230952132@nixpkgs.nixlore.dev>
+In-Reply-To: <49769.patch.1c69e58e61a2@nixpkgs.nixlore.dev>
+References: <49769@nixpkgs.nixlore.dev> <49769.patch.1c69e58e61a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49769#discussion_r230951969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49769#discussion_r230952132
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/bookworm/default.nix b/pkgs/applications/office/bookworm/default.nix
-> @@ -3,9 +3,7 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "bookworm";
-> -  version = "4f7b118281667d22f1b3205edf0b775341fa49cb";
-> -
-> -  name = "${pname}-2018-10-21";
-> +  version = "unstable-2018-10-21";
+> diff --git a/pkgs/applications/networking/flent/http-getter.nix b/pkgs/applications/networking/flent/http-getter.nix
+> @@ -2,8 +2,8 @@
+>  , curl, pkgconfig }:
 
-the value of the old version needs to be moved into the `fetchFromGitHub` `rev`.
+Is it documented that, when you're using an unreleased version of some software, that `version` should be `unstable-YY-mm-dd`? 
+
+I was told that it should just be the date, in that format, of the rev.
