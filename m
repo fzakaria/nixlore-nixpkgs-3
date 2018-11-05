@@ -1,23 +1,23 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
-Date: Mon, 05 Nov 2018 20:02:14 +0000
-Message-ID: <48803.c436015431@nixpkgs.nixlore.dev>
+Date: Mon, 05 Nov 2018 20:02:22 +0000
+Message-ID: <48803.c436015474@nixpkgs.nixlore.dev>
 In-Reply-To: <48803@nixpkgs.nixlore.dev>
 References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-436015431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-436015474
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=46fd4895-015d-4823-b7d0-7276f8c01604)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=dbaef6cc-0a88-4348-86ba-e463fc125d4c)
 
 Attempted: ncurses, zlib
 
 Partial log (click to expand)
 ```
-/nix/store/wydzkhfm25cgbr1nfq28nqvgk0mk7518-ncurses-6.1
-/nix/store/x0aj2fsd3hskn1fckk3w4b8bl6mx8m1s-zlib-1.2.11
+/nix/store/snmcl9nfjj49h2j0s1qpvmsajhm91141-ncurses-6.1
+/nix/store/v8w9k5zzfidw4ik5rjxbpf9cfvbrj9s3-zlib-1.2.11
 ```
