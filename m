@@ -1,41 +1,31 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] shogun: remove liblapack
-Date: Mon, 05 Nov 2018 02:27:54 +0000
-Message-ID: <49776.patch.3dcb8c10f5b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] scalapack: set platform to linux
+Date: Mon, 05 Nov 2018 02:27:55 +0000
+Message-ID: <49776.patch.06f36767709f@nixpkgs.nixlore.dev>
 In-Reply-To: <49776@nixpkgs.nixlore.dev>
 References: <49776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776/commits/3dcb8c10f5b5e58e6e409b57a4182807f3f3ef37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776/commits/06f36767709f64792175cf6b8d2a0c0cd3026f61
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not needed anymore
 ---
- pkgs/applications/science/machine-learning/shogun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/scalapack/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/machine-learning/shogun/default.nix b/pkgs/applications/science/machine-learning/shogun/default.nix
-index 402ef0d95882..8de78092bd84 100644
---- a/pkgs/applications/science/machine-learning/shogun/default.nix
-+++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -4,7 +4,7 @@
- # maths
- , openblasCompat, eigen, nlopt, lp_solve, colpack
- # libraries
--, libarchive, liblapack, libxml2
-+, libarchive, libxml2
- # extra support
- , pythonSupport ? true, pythonPackages ? null
- , opencvSupport ? false, opencv ? null
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/science/math/scalapack/default.nix b/pkgs/development/libraries/science/math/scalapack/default.nix
+index 83e177c66c18..1fce95f366b6 100644
+--- a/pkgs/development/libraries/science/math/scalapack/default.nix
++++ b/pkgs/development/libraries/science/math/scalapack/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.netlib.org/scalapack/;
+     description = "Library of high-performance linear algebra routines for parallel distributed memory machines";
+     license = licenses.bsdOriginal;
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+     maintainers = [ maintainers.costrouc ];
+   };
  
-   buildInputs = with lib; [
-       openblasCompat bzip2 ccache cmake colpack curl ctags eigen hdf5 json_c lp_solve lzma lzo
--      protobuf nlopt snappy swig (libarchive.dev) liblapack libxml2
-+      protobuf nlopt snappy swig (libarchive.dev) libxml2
-     ]
-     ++ optionals (pythonSupport) (with pythonPackages; [ python ply numpy ])
-     ++ optional  (opencvSupport) opencv;
