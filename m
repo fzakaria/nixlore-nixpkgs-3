@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Docs: Add chapter on Profiles
-Date: Tue, 06 Nov 2018 15:51:26 +0000
-Message-ID: <49821.rc231177860@nixpkgs.nixlore.dev>
-In-Reply-To: <49821.rc231173413@nixpkgs.nixlore.dev>
-References: <49821@nixpkgs.nixlore.dev> <49821.rc231173413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove qgifer
+Date: Tue, 06 Nov 2018 15:52:27 +0000
+Message-ID: <49830.merged.1541519547@nixpkgs.nixlore.dev>
+In-Reply-To: <49830@nixpkgs.nixlore.dev>
+References: <49830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821#discussion_r231177860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49830
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/profiles/hardened.xml b/nixos/doc/manual/configuration/profiles/hardened.xml
-> @@ -0,0 +1,22 @@
-> [...]
-> + <title>Hardened</title>
-> + <para>
-> +  A profile with most (vanilla) hardening options enabled by default,
-> +  potentially at the cost of features and performance.
-> + </para>
-> + <para>
-> +  This includes a hardened kernel, and limiting the system information
-> +  available to procesess via de <filename>/sys</filename> and
-
-`processes`
+Merged into master as fccfc775d11053db6b1197bc2909ca98387e4543.
