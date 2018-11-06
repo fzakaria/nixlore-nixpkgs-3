@@ -1,37 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plymouth: 0.9.3 -> 0.9.4
-Date: Tue, 06 Nov 2018 06:27:32 +0000
-Message-ID: <49816.patch.5b45bfe78351@nixpkgs.nixlore.dev>
-In-Reply-To: <49816@nixpkgs.nixlore.dev>
-References: <49816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: vim-go: make gocode, gocode-mod and keyify available to it
+Date: Tue, 06 Nov 2018 06:28:32 +0000
+Message-ID: <49815.c436145105@nixpkgs.nixlore.dev>
+In-Reply-To: <49815@nixpkgs.nixlore.dev>
+References: <49815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49816/commits/5b45bfe78351cbbed42a06e07c38cfabeffe6709
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49815#issuecomment-436145105
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://cgit.freedesktop.org/plymouth/tag/?h=0.9.4
----
- pkgs/os-specific/linux/plymouth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49815&attempt_id=41e4d22d-b4ee-412f-809f-463478722780)
 
-diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
-index 88592798a1f6..2092a50041f1 100644
---- a/pkgs/os-specific/linux/plymouth/default.nix
-+++ b/pkgs/os-specific/linux/plymouth/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "plymouth-${version}";
--  version = "0.9.3";
-+  version = "0.9.4";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/plymouth/releases/${name}.tar.xz";
--    sha256 = "0x2a9s5jdvfcrdnwbdhm5x4ck3zimmcpghnqvhl65byfj25d13cz";
-+    sha256 = "0l8kg7b2vfxgz9gnrn0v2w4jvysj2cirp0nxads5sy05397pl6aa";
-   };
- 
-   nativeBuildInputs = [
+Attempted: gocode, gocode-gomod
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/1l6xa9angm47jsi0ipaap8yzqsm9dp2d-gocode-gomod-unstable-2018-10-16-bin...
+shrinking /nix/store/z5iay2slghni7982p78a1knwc4plh16m-gocode-unstable-2018-11-05-bin/bin/gocode
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z5iay2slghni7982p78a1knwc4plh16m-gocode-unstable-2018-11-05-bin/bin
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/z5iay2slghni7982p78a1knwc4plh16m-gocode-unstable-2018-11-05-bin
+checking for references to /build in /nix/store/z5iay2slghni7982p78a1knwc4plh16m-gocode-unstable-2018-11-05-bin...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+/nix/store/z5iay2slghni7982p78a1knwc4plh16m-gocode-unstable-2018-11-05-bin
+/nix/store/1l6xa9angm47jsi0ipaap8yzqsm9dp2d-gocode-gomod-unstable-2018-10-16-bin
+```
