@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Tue, 06 Nov 2018 09:55:11 +0000
-Message-ID: <49684.rc231059346@nixpkgs.nixlore.dev>
-In-Reply-To: <49684.rc230836181@nixpkgs.nixlore.dev>
-References: <49684@nixpkgs.nixlore.dev> <49684.rc230836181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mupdf: 1.13.0 -> 1.14.0
+Date: Tue, 06 Nov 2018 11:35:55 +0000
+Message-ID: <49638.c436222968@nixpkgs.nixlore.dev>
+In-Reply-To: <49638@nixpkgs.nixlore.dev>
+References: <49638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r231059346
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49638#issuecomment-436222968
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/ocaml/dune.nix b/pkgs/build-support/ocaml/dune.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    dune runtest -p ${pname}
-> +    runHook postCheck
-> +  '';
-> +  installPhase = ''
-> +    runHook preInstall
-> +    ${dune.installPhase}
-
-ok. I thought it was always needed.
+This broke zathura with the mupdf backend.
