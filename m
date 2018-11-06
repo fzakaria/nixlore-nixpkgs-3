@@ -1,35 +1,57 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
-Date: Tue, 06 Nov 2018 09:25:16 +0000
-Message-ID: <49817@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] gollum: rack: 1.6.10 -> 1.6.11
+Date: Tue, 06 Nov 2018 09:25:17 +0000
+Message-ID: <49817.patch.5b2da1ab19f1@nixpkgs.nixlore.dev>
+In-Reply-To: <49817@nixpkgs.nixlore.dev>
+References: <49817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817/commits/5b2da1ab19f103f45738e4d60533963cca555721
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Motivation for changes
-
-- [CVE-2018-16470](https://seclists.org/oss-sec/2018/q4/128)
-- [CVE-2018-16471](https://seclists.org/oss-sec/2018/q4/129)
-
-##### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+CVE-2018-16470: https://seclists.org/oss-sec/2018/q4/128
+CVE-2018-16471: https://seclists.org/oss-sec/2018/q4/129
 ---
+ pkgs/applications/misc/gollum/Gemfile.lock | 4 ++--
+ pkgs/applications/misc/gollum/gemset.nix   | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49817
-base-commit: b4284b140ae3c27ca09d41351d8de1e143ba42dc
+diff --git a/pkgs/applications/misc/gollum/Gemfile.lock b/pkgs/applications/misc/gollum/Gemfile.lock
+index 977bd5e50ddd..e6c66cba1e06 100644
+--- a/pkgs/applications/misc/gollum/Gemfile.lock
++++ b/pkgs/applications/misc/gollum/Gemfile.lock
+@@ -39,7 +39,7 @@ GEM
+     nokogiri (1.8.4)
+       mini_portile2 (~> 2.3.0)
+     posix-spawn (0.3.13)
+-    rack (1.6.10)
++    rack (1.6.11)
+     rack-protection (1.5.5)
+       rack
+     rouge (2.2.1)
+@@ -65,4 +65,4 @@ DEPENDENCIES
+   gollum
+ 
+ BUNDLED WITH
+-   1.16.3
++   1.16.4
+diff --git a/pkgs/applications/misc/gollum/gemset.nix b/pkgs/applications/misc/gollum/gemset.nix
+index 3413b6ba6310..bb105805ca8e 100644
+--- a/pkgs/applications/misc/gollum/gemset.nix
++++ b/pkgs/applications/misc/gollum/gemset.nix
+@@ -137,10 +137,10 @@
+   rack = {
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0in0amn0kwvzmi8h5zg6ijrx5wpsf8h96zrfmnk1kwh2ql4sxs2q";
++      sha256 = "1g9926ln2lw12lfxm4ylq1h6nl0rafl10za3xvjzc87qvnqic87f";
+       type = "gem";
+     };
+-    version = "1.6.10";
++    version = "1.6.11";
+   };
+   rack-protection = {
+     dependencies = ["rack"];
