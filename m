@@ -1,61 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
-Date: Tue, 06 Nov 2018 11:36:57 +0000
-Message-ID: <49817.c436223197@nixpkgs.nixlore.dev>
-In-Reply-To: <49817@nixpkgs.nixlore.dev>
-References: <49817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 18.09: backport nix 2.1.1 -> 2.1.2 -> 2.1.3
+Date: Tue, 06 Nov 2018 11:38:28 +0000
+Message-ID: <49820.c436223541@nixpkgs.nixlore.dev>
+In-Reply-To: <49820@nixpkgs.nixlore.dev>
+References: <49820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817#issuecomment-436223197
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49820#issuecomment-436223541
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only metasploit seems to fail. `export HOME=$TEMPDIR` could fix this:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49820&attempt_id=8d8353ec-8087-480d-9ffe-d9e3c91416b9)
+
+Attempted: nix
+
+Partial log (click to expand)
 ```
-$ nix-shell -p metasploit
-these derivations will be built:
-  /nix/store/snz162malyad7vb7xym1bwfn8qlq6ww0-ruby2.5.3-metasploit-framework-4.16.1.drv
-  /nix/store/90s2ykkfc7xyzfmndjs22s498yhg59wg-metasploit-bundler-env.drv
-  /nix/store/prkcynr3qmmcbhxidkrh5k7spjgd86bz-metasploit-framework-4.16.1.drv
-building '/nix/store/snz162malyad7vb7xym1bwfn8qlq6ww0-ruby2.5.3-metasploit-framework-4.16.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/mn33xvzbs9m56h0pn1x7iq4cig6p53f7-metasploit-framework-dbec1c2
-source root is metasploit-framework-dbec1c2
-patching sources
-configuring
-fixing libtool script ./external/source/vncdll/winvnc/libjpeg/ltmain.sh
-no configure script, doing nothing
-building
-installing
-buildFlags:
-/nix/store/r2vsi140pys7jnzyk0qz1fj9aji6sq40-ruby2.5.3-rb-readline-0.5.5/lib/ruby/gems/2.5.0/gems/rb-readline-0.5.5/lib/rbreadline.rb:1097:in `<module:RbReadline>': HOME environment variable (or HOMEDRIVE and HOMEPATH) must be set and point to a directory (RuntimeError)
-        from /nix/store/r2vsi140pys7jnzyk0qz1fj9aji6sq40-ruby2.5.3-rb-readline-0.5.5/lib/ruby/gems/2.5.0/gems/rb-readline-0.5.5/lib/rbreadline.rb:17:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/r2vsi140pys7jnzyk0qz1fj9aji6sq40-ruby2.5.3-rb-readline-0.5.5/lib/ruby/gems/2.5.0/gems/rb-readline-0.5.5/lib/readline.rb:10:in `<module:Readline>'
-        from /nix/store/r2vsi140pys7jnzyk0qz1fj9aji6sq40-ruby2.5.3-rb-readline-0.5.5/lib/ruby/gems/2.5.0/gems/rb-readline-0.5.5/lib/readline.rb:8:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/2s7rza6v04r2zwifxb6r5n47kqw7hig4-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendor/thor/lib/thor/line_editor/readline.rb:2:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/2s7rza6v04r2zwifxb6r5n47kqw7hig4-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendor/thor/lib/thor/line_editor.rb:2:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/2s7rza6v04r2zwifxb6r5n47kqw7hig4-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendor/thor/lib/thor/base.rb:8:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/2s7rza6v04r2zwifxb6r5n47kqw7hig4-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendor/thor/lib/thor.rb:2:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/2s7rza6v04r2zwifxb6r5n47kqw7hig4-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendored_thor.rb:8:in `<top (required)>'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
-        from /nix/store/6g99037s460cbv2drh4l7hrny09lc19q-nix-bundle-install.rb:2:in `<main>'
-builder for '/nix/store/snz162malyad7vb7xym1bwfn8qlq6ww0-ruby2.5.3-metasploit-framework-4.16.1.drv' failed with exit code 1
-cannot build derivation '/nix/store/90s2ykkfc7xyzfmndjs22s498yhg59wg-metasploit-bundler-env.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/prkcynr3qmmcbhxidkrh5k7spjgd86bz-metasploit-framework-4.16.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/prkcynr3qmmcbhxidkrh5k7spjgd86bz-metasploit-framework-4.16.1.drv' failed
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+running test tests/search.sh... [PASS]
+running test tests/nix-copy-ssh.sh... [PASS]
+All tests succeeded
+/nix/store/s0mdf0rlzhqjl50zx94izbh458l70qqb-nix-2.1.3
 ```
