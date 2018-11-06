@@ -1,62 +1,68 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.visitors: init at 20171124
-Date: Tue, 06 Nov 2018 12:58:15 +0000
-Message-ID: <49822.patch.36efe7b3aa5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] flow: 0.80.0 -> 0.85.0
+Date: Tue, 06 Nov 2018 12:58:16 +0000
+Message-ID: <49822.patch.71a30baab4e0@nixpkgs.nixlore.dev>
 In-Reply-To: <49822@nixpkgs.nixlore.dev>
 References: <49822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49822/commits/36efe7b3aa5a652f296968c8e9ea85710f35d8b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49822/commits/71a30baab4e0292d1d7ee216abb599ed121b877f
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/visitors/default.nix        | 23 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/visitors/default.nix
+ .../tools/analysis/flow/default.nix           | 29 ++++++++-----------
+ 1 file changed, 12 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/visitors/default.nix b/pkgs/development/ocaml-modules/visitors/default.nix
-new file mode 100644
-index 000000000000..506721f7bf5e
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/visitors/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, cppo, ppx_tools, ppx_deriving, result }:
-+
-+stdenv.mkDerivation {
-+  name = "ocaml${ocaml.version}-visitors-20171124";
-+
-+  src = fetchurl {
-+    url = http://gallium.inria.fr/~fpottier/visitors/visitors-20171124.tar.gz;
-+    sha256 = "04047k2v0pgwcdkgw7jk4955pgil0nj2ji0zfhmlqrdbinyfqzac";
-+  };
-+
-+  buildInputs = [ ocaml findlib ocamlbuild cppo ];
-+  propagatedBuildInputs = [ ppx_tools ppx_deriving result ];
-+
-+  createFindlibDestdir = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://gitlab.inria.fr/fpottier/visitors;
-+    license = licenses.lgpl21;
-+    description = "An OCaml syntax extension (technically, a ppx_deriving plugin) which generates object-oriented visitors for traversing and transforming data structures";
-+    inherit (ocaml.meta) platforms;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 2f6992e1c9a5..742f8cbaba56 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -735,6 +735,8 @@ let
+diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
+index 00b129706284..3d7a8abf4fe6 100644
+--- a/pkgs/development/tools/analysis/flow/default.nix
++++ b/pkgs/development/tools/analysis/flow/default.nix
+@@ -1,33 +1,28 @@
+-{ stdenv, fetchFromGitHub, lib, ocamlPackages, libelf, cf-private, CoreServices }:
+-
+-with lib;
++{ stdenv, fetchFromGitHub, ocamlPackages, cf-private, CoreServices }:
  
-     vg = callPackage ../development/ocaml-modules/vg { };
+ stdenv.mkDerivation rec {
+-  version = "0.80.0";
++  version = "0.85.0";
+   name = "flow-${version}";
  
-+    visitors = callPackage ../development/ocaml-modules/visitors { };
-+
-     wasm = callPackage ../development/ocaml-modules/wasm { };
+   src = fetchFromGitHub {
+-    owner = "facebook";
+-    repo = "flow";
+-    rev = "v${version}";
+-    sha256 = "0jixisimqwbr46gh9357ya0rscv46svm6kqnawkq1shlf9nwa3lx";
++    owner  = "facebook";
++    repo   = "flow";
++    rev    = "refs/tags/v${version}";
++    sha256 = "0kci017bl4ihq89zpwlgdlwzv7kili8146940kyar5v66kgf7xsh";
+   };
  
-     wtf8 = callPackage ../development/ocaml-modules/wtf8 { };
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp bin/flow $out/bin/
++    install -Dm755 -t $out/bin bin/flow
+   '';
+ 
+-  buildInputs = [ libelf
+-  ] ++ (with ocamlPackages; [
+-    ocaml findlib camlp4 sedlex ocamlbuild lwt_ppx ppx_deriving ppx_gen_rec lwt_log wtf8 dtoa
+-  ]) ++ optionals stdenv.isDarwin [ cf-private CoreServices ];
++  buildInputs = (with ocamlPackages; [ ocaml findlib ocamlbuild dtoa core_kernel sedlex ocaml_lwt lwt_log lwt_ppx ppx_deriving ppx_gen_rec ppx_tools_versioned visitors wtf8 ])
++    ++ stdenv.lib.optionals stdenv.isDarwin [ cf-private CoreServices ];
+ 
+   meta = with stdenv.lib; {
+     description = "A static type checker for JavaScript";
+-    homepage = http://flowtype.org;
+-    license = licenses.bsd3;
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    homepage = https://flow.org/;
++    license = licenses.mit;
++    platforms = ocamlPackages.ocaml.meta.platforms;
+     maintainers = with maintainers; [ puffnfresh globin ];
+   };
+ }
