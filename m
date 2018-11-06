@@ -1,30 +1,33 @@
-From: "sveitser" <sveitser@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/jupyter: wait for network.target
-Date: Tue, 06 Nov 2018 13:46:57 +0000
-Message-ID: <49825.patch.5a88272adc81@nixpkgs.nixlore.dev>
-In-Reply-To: <49825@nixpkgs.nixlore.dev>
-References: <49825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.ssreflect: refactor choice of source version
+Date: Tue, 06 Nov 2018 13:48:03 +0000
+Message-ID: <49780.rc231127326@nixpkgs.nixlore.dev>
+In-Reply-To: <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
+References: <49780@nixpkgs.nixlore.dev> <49780.patch.5b813ebbc40a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49825/commits/5a88272adc81e1c3c13a5aefe55e1729f072ac89
-X-GitHub-Login: sveitser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49780#discussion_r231127326
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/development/jupyter/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/development/coq-modules/ssreflect/default.nix b/pkgs/development/coq-modules/ssreflect/default.nix
+> @@ -2,26 +2,20 @@
+> [...]
+> -    "8.8" = param_1_7;
+> -    "8.9" = param_1_7;
+> -
+> -  };
+> -  param = params."${coq.coq-version}";
+>  in
+>  
+>  stdenv.mkDerivation {
 
-diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
-index 9fcc00431865..f20860af6e12 100644
---- a/nixos/modules/services/development/jupyter/default.nix
-+++ b/nixos/modules/services/development/jupyter/default.nix
-@@ -145,6 +145,7 @@ in {
-       systemd.services.jupyter = {
-         description = "Jupyter development server";
- 
-+        after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
- 
-         # TODO: Patch notebook so we can explicitly pass in a shell
+Would be
+
+```
+inherit (mathcomp) src;
+```
+
+not a better choice here? Then we only need to keep one of the two modules up-to-date.
