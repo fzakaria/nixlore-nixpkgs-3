@@ -1,38 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnupg: 2.2.10 -> 2.2.11
-Date: Tue, 06 Nov 2018 22:51:13 +0000
-Message-ID: <49844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnupg: 2.2.10 -> 2.2.11
+Date: Tue, 06 Nov 2018 22:51:14 +0000
+Message-ID: <49844.patch.d0127c2c1459@nixpkgs.nixlore.dev>
+In-Reply-To: <49844@nixpkgs.nixlore.dev>
+References: <49844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49844/commits/d0127c2c145982a6148c1dabf2f0d837d9d947c6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See:
-http://lists.gnu.org/archive/html/info-gnu/2018-11/msg00003.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gnupg/22.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Haven't rebuild system against this (yet), but as maintenance release
-and looking through changelog (see above) there shouldn't be any breakage AFAICT.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49844
-base-commit: 424c38b92a7f909c695f93a18f72d023acd59953
+diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
+index 06a06f5721c9..08dc68889809 100644
+--- a/pkgs/tools/security/gnupg/22.nix
++++ b/pkgs/tools/security/gnupg/22.nix
+@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
+ stdenv.mkDerivation rec {
+   name = "gnupg-${version}";
+ 
+-  version = "2.2.10";
++  version = "2.2.11";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
+-    sha256 = "05f9804g72pffdxgvxjmjzkfcpjg1x221g9rwcr8fi51hrxd77br";
++    sha256 = "1ncwqjhcxh46fgkp84g2lhf91amcha7abk6wdm1kagzm7q93wv29";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
