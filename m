@@ -1,28 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Tue, 06 Nov 2018 02:10:04 +0000
-Message-ID: <48637.c436106586@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
+Date: Tue, 06 Nov 2018 02:44:35 +0000
+Message-ID: <48803.c436112464@nixpkgs.nixlore.dev>
+In-Reply-To: <48803@nixpkgs.nixlore.dev>
+References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-436106586
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-436112464
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Compiling finished without problems. It took over 22 hours on an old 4 core (+HT) i7.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=2d0d4a16-66c3-44af-8cb5-cd649d839b37)
 
-I just setup https://elementary.cachix.org when I read this.
+Attempted: ncurses, zlib
 
-> The 27" display has a resolution of 2560 by 1440 pixels. The proportion of elements in greeter looks ok, but the Avatar and font is also broken.
-
-That confirms my suspicion that this only happens when the resolution isn't 1920x1080. 
-(see current issues in the op). Also you'll notice the greeter doesn't have any wingpanel indicators.
-
-> Another thing i noticed is that the plank doc don't have the elementary theme but the default theme.
-
-The gsettings override makes it `Gtk+` so maybe check if it's set to that, and look at the debug output too.
-
-Btw thanks for the pictures :smile:
+Partial log (click to expand)
+```
+/nix/store/wydzkhfm25cgbr1nfq28nqvgk0mk7518-ncurses-6.1
+/nix/store/x0aj2fsd3hskn1fckk3w4b8bl6mx8m1s-zlib-1.2.11
+```
