@@ -1,36 +1,94 @@
-From: "DIzFer" <DIzFer@users.noreply.github.com>
+From: "David Izquierdo" <david@izquierdofernandez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] Docs: Add chapter on Profiles
-Date: Tue, 06 Nov 2018 12:10:27 +0000
-Message-ID: <49821@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] Docs: init chapter Profiles with section All Hardware
+Date: Tue, 06 Nov 2018 12:10:28 +0000
+Message-ID: <49821.patch.57d9bc4ce209@nixpkgs.nixlore.dev>
+In-Reply-To: <49821@nixpkgs.nixlore.dev>
+References: <49821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821/commits/57d9bc4ce2093c0815e3989f391b57297732d10d
 X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Profiles lack discovery and documentation. Hopefully this is the beginning of a fix. **Clone-config is empty** because I haven't had the time to understand what it does, so someone should provide at least a short summary.
-
-In fact, I'd like to have insight on why most options are set in each profile, I just resorted to state what is set, without a reason why.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../manual/configuration/configuration.xml    |  1 +
+ nixos/doc/manual/configuration/profiles.xml   | 29 +++++++++++++++++++
+ .../configuration/profiles/all-hardware.xml   | 20 +++++++++++++
+ 3 files changed, 50 insertions(+)
+ create mode 100644 nixos/doc/manual/configuration/profiles.xml
+ create mode 100644 nixos/doc/manual/configuration/profiles/all-hardware.xml
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49821
-base-commit: a7afcff928421b17c2c4b23ddd6e630c54f48854
+diff --git a/nixos/doc/manual/configuration/configuration.xml b/nixos/doc/manual/configuration/configuration.xml
+index 8d05dcd34b4d..cebc4122c6c6 100644
+--- a/nixos/doc/manual/configuration/configuration.xml
++++ b/nixos/doc/manual/configuration/configuration.xml
+@@ -22,5 +22,6 @@
+  <xi:include href="networking.xml" />
+  <xi:include href="linux-kernel.xml" />
+  <xi:include href="../generated/modules.xml" xpointer="xpointer(//section[@id='modules']/*)" />
++ <xi:include href="profiles.xml" />
+ <!-- Apache; libvirtd virtualisation -->
+ </part>
+diff --git a/nixos/doc/manual/configuration/profiles.xml b/nixos/doc/manual/configuration/profiles.xml
+new file mode 100644
+index 000000000000..bf669174d665
+--- /dev/null
++++ b/nixos/doc/manual/configuration/profiles.xml
+@@ -0,0 +1,29 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="ch-profiles">
++ <title>Profiles</title>
++ <para>
++  In some cases, it may be desirable to take advantage of commonly-used,
++  predefined configurations provided by nixpkgs, but different from those that
++  come as default. This is a role fulfilled by NixOS's Profiles, which come as
++  files living in <filename>&lt;nixpkgs/nixos/modules/profiles&gt;</filename>.
++  That is to say, expected usage is to add them to the imports list of your
++  <filename>/etc/configuration.nix</filename> as such:
++ </para>
++ <programlisting>
++  imports = [
++   &lt;nixpkgs/nixos/modules/profiles/profile-name.nix&gt;
++  ];
++ </programlisting>
++ <para>
++  Even if some of these profiles seem only useful in the context of
++  install media, many are actually intended to be used in real installs.
++ </para>
++ <para>
++  What follows is a brief explanation on the purpose and use-case for each
++  profile. Detailing each option configured by each one is out of scope.
++ </para>
++ <xi:include href="profiles/all-hardware.xml" />
++</chapter>
+diff --git a/nixos/doc/manual/configuration/profiles/all-hardware.xml b/nixos/doc/manual/configuration/profiles/all-hardware.xml
+new file mode 100644
+index 000000000000..172975199474
+--- /dev/null
++++ b/nixos/doc/manual/configuration/profiles/all-hardware.xml
+@@ -0,0 +1,20 @@
++
++<section xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xmlns:xi="http://www.w3.org/2001/XInclude"
++         version="5.0"
++         xml:id="sec-profile-all-hardware">
++ <title>All Hardware</title>
++ <para>
++  Enables all hardware supported by NixOS: i.e., all firmware is
++  included, and all devices from which one may boot are enabled in the initrd.
++  Its primary use is in the NixOS installation CDs.
++ </para>
++ <para>
++  The enabled kernel modules include support for SATA and PATA, SCSI
++  (partially), USB, Firewire (untested), Virtio (QEMU, KVM, etc.), VMware, and
++  Hyper-V. Additionally, <xref linkend="opt-hardware.enableAllFirmware"/> is
++  enabled, and the firmware for the ZyDAS ZD1211 chipset is specifically
++  installed.
++ </para>
++</section>
