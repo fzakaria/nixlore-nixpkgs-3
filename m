@@ -1,12 +1,12 @@
 From: "David Izquierdo" <david@izquierdofernandez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] Docs: init section Graphical in chapter Profiles
-Date: Tue, 06 Nov 2018 12:10:33 +0000
-Message-ID: <49821.patch.b10d669919c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] Docs: init section Hardened in chapter Profiles
+Date: Tue, 06 Nov 2018 12:10:34 +0000
+Message-ID: <49821.patch.614ea404433a@nixpkgs.nixlore.dev>
 In-Reply-To: <49821@nixpkgs.nixlore.dev>
 References: <49821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821/commits/b10d669919c8665d1c81305b9610e9e338656e51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821/commits/614ea404433a8fd743171a020436b0a586ed4e8d
 X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,44 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 ---
  nixos/doc/manual/configuration/profiles.xml   |  1 +
- .../configuration/profiles/graphical.xml      | 21 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 nixos/doc/manual/configuration/profiles/graphical.xml
+ .../configuration/profiles/hardened.xml       | 22 +++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 nixos/doc/manual/configuration/profiles/hardened.xml
 
 diff --git a/nixos/doc/manual/configuration/profiles.xml b/nixos/doc/manual/configuration/profiles.xml
-index b120a96e64c9..2f306f584de9 100644
+index 2f306f584de9..db73445ef027 100644
 --- a/nixos/doc/manual/configuration/profiles.xml
 +++ b/nixos/doc/manual/configuration/profiles.xml
-@@ -30,4 +30,5 @@
-  <xi:include href="profiles/clone-config.xml" />
+@@ -31,4 +31,5 @@
   <xi:include href="profiles/demo.xml" />
   <xi:include href="profiles/docker-container.xml" />
-+ <xi:include href="profiles/graphical.xml" />
+  <xi:include href="profiles/graphical.xml" />
++ <xi:include href="profiles/hardened.xml" />
  </chapter>
-diff --git a/nixos/doc/manual/configuration/profiles/graphical.xml b/nixos/doc/manual/configuration/profiles/graphical.xml
+diff --git a/nixos/doc/manual/configuration/profiles/hardened.xml b/nixos/doc/manual/configuration/profiles/hardened.xml
 new file mode 100644
-index 000000000000..5ded61d9763b
+index 000000000000..3f4b9242461f
 --- /dev/null
-+++ b/nixos/doc/manual/configuration/profiles/graphical.xml
-@@ -0,0 +1,21 @@
++++ b/nixos/doc/manual/configuration/profiles/hardened.xml
+@@ -0,0 +1,22 @@
 +
 +<section xmlns="http://docbook.org/ns/docbook"
 +         xmlns:xlink="http://www.w3.org/1999/xlink"
 +         xmlns:xi="http://www.w3.org/2001/XInclude"
 +         version="5.0"
-+         xml:id="sec-profile-graphical">
-+ <title>Graphical</title>
++         xml:id="sec-profile-hardened">
++ <title>Hardened</title>
 + <para>
-+  Defines a NixOS configuration with the Plasma 5 desktop. It's used by the
-+  graphical installation CD.
++  A profile with most (vanilla) hardening options enabled by default,
++  potentially at the cost of features and performance.
 + </para>
 + <para>
-+  It sets <xref linkend="opt-services.xserver.enable"/>,
-+  <xref linkend="opt-services.xserver.displayManager.sddm.enable"/>,
-+  <xref linkend="opt-services.xserver.desktopManager.plasma5.enable"/> (
-+  <link linkend="opt-services.xserver.desktopManager.plasma5.enableQt4Support">
-+   without Qt4 Support</link>), and
-+  <xref linkend="opt-services.xserver.libinput.enable"/> to true. It also
-+  includes glxinfo and firefox in the system packages list.
++  This includes a hardened kernel, and limiting the system information
++  available to procesess via de <filename>/sys</filename> and
++  <filename>/proc</filename> filesystems. It also disables the User Namespaces
++  feature of the kernel, which stops Nix from being able to build anything
++  (this particular setting can be overriden via
++  <xref linkend="opt-security.allowUserNamespaces"/>). See the <literal
++   xlink:href="https://github.com/nixos/nixpkgs/tree/master/nixos/modules/profiles/hardened.nix">
++   profile source</literal> for further detail on which settings are altered.
 + </para>
 +</section>
