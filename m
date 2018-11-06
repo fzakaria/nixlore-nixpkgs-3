@@ -1,34 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "braydenjw" <braydenjw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: enable qtwayland
-Date: Tue, 06 Nov 2018 01:29:44 +0000
-Message-ID: <49806.rc230974649@nixpkgs.nixlore.dev>
-In-Reply-To: <49806.patch.4d26a57d50d8@nixpkgs.nixlore.dev>
-References: <49806@nixpkgs.nixlore.dev> <49806.patch.4d26a57d50d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gucci: init at 0.1.0
+Date: Tue, 06 Nov 2018 01:33:31 +0000
+Message-ID: <49813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806#discussion_r230974649
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49813
+X-GitHub-Login: braydenjw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
-> @@ -21,9 +24,9 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [
->      libpthreadstubs libxcb libXdmcp
-> +    qtsvg qttools qtwebengine qtx11extras
->      kwallet
-> -    qtsvg qtwebengine qtx11extras
-> -  ];
-> +  ] ++ lib.optional stdenv.isLinux [ qtwayland ];
+###### Motivation for this change
 
-```suggestion
-  ] ++ lib.optionals stdenv.isLinux [ qtwayland ];
-```
+###### Things done
 
-or 
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```suggestion
-  ] ++ lib.optional stdenv.isLinux qtwayland;
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49813
+base-commit: 290dd06d1422fbac5c1439af6f55ddea3cb5f044
