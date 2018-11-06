@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: enable qtwayland
-Date: Tue, 06 Nov 2018 11:13:41 +0000
-Message-ID: <49806.c436217508@nixpkgs.nixlore.dev>
-In-Reply-To: <49806@nixpkgs.nixlore.dev>
-References: <49806@nixpkgs.nixlore.dev>
+Subject: Re: PackageKit daemon fails at startup because of missing libpk_backend_nix.so
+Date: Tue, 06 Nov 2018 11:17:52 +0000
+Message-ID: <49793.closed.1541503072@nixpkgs.nixlore.dev>
+In-Reply-To: <49793@nixpkgs.nixlore.dev>
+References: <49793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806#issuecomment-436217508
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49793
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build falkon
+Closed.
