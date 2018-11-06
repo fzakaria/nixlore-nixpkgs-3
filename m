@@ -1,15 +1,15 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM Autologin issues after update
-Date: Mon, 05 Nov 2018 17:30:22 +0000
-Message-ID: <46912.c435962149@nixpkgs.nixlore.dev>
-In-Reply-To: <46912@nixpkgs.nixlore.dev>
-References: <46912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sqlite: 3.24.0 -> 3.25.3
+Date: Tue, 06 Nov 2018 05:04:23 +0000
+Message-ID: <46852.c436132135@nixpkgs.nixlore.dev>
+In-Reply-To: <46852@nixpkgs.nixlore.dev>
+References: <46852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46912#issuecomment-435962149
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852#issuecomment-436132135
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am experiencing this as well but can’t reproduce this every login altough I am using SDDM’s autologin function.
+@GrahamcOfBorg build pythonPackages.sqlalchemy python3Packages.sqlalchemy
