@@ -1,112 +1,27 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gitea: add a nixos test to ensure the initial database migration succeeds so the application can start
-Date: Tue, 06 Nov 2018 02:14:59 +0000
-Message-ID: <49814.patch.0dde47a58acd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: fix mysql issue, add mysql socket auth, and add a nixos test
+Date: Tue, 06 Nov 2018 02:27:51 +0000
+Message-ID: <49814.c436109668@nixpkgs.nixlore.dev>
 In-Reply-To: <49814@nixpkgs.nixlore.dev>
 References: <49814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49814/commits/0dde47a58acdd3cff855796bbd899c90c7fb25b5
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49814#issuecomment-436109668
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/release.nix     |  1 +
- nixos/tests/gitea.nix | 74 +++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 75 insertions(+)
- create mode 100644 nixos/tests/gitea.nix
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49814&attempt_id=53a0ed9f-f3dd-4c12-9fd7-fe420e223131)
 
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 4647f28be186..a3d33887db27 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -301,6 +301,7 @@ in rec {
-   tests.fsck = callTest tests/fsck.nix {};
-   tests.fwupd = callTest tests/fwupd.nix {};
-   tests.gdk-pixbuf = callTest tests/gdk-pixbuf.nix {};
-+  tests.gitea = callSubTests tests/gitea.nix {};
-   tests.gitlab = callTest tests/gitlab.nix {};
-   tests.gitolite = callTest tests/gitolite.nix {};
-   tests.gjs = callTest tests/gjs.nix {};
-diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-new file mode 100644
-index 000000000000..7ffe05ef3f1f
---- /dev/null
-+++ b/nixos/tests/gitea.nix
-@@ -0,0 +1,74 @@
-+{ system ? builtins.currentSystem }:
-+
-+with import ../lib/testing.nix { inherit system; };
-+with pkgs.lib;
-+
-+{
-+  mysql = makeTest {
-+    name = "gitea-mysql";
-+    meta.maintainers = [ maintainers.aanderse ];
-+
-+    machine =
-+      { config, pkgs, ... }:
-+      { services.mysql.enable = true;
-+        services.mysql.package = pkgs.mariadb;
-+        services.mysql.ensureDatabases = [ "gitea" ];
-+        services.mysql.ensureUsers = [
-+          { name = "gitea";
-+            ensurePermissions = { "gitea.*" = "ALL PRIVILEGES"; };
-+          }
-+        ];
-+
-+        services.gitea.enable = true;
-+        services.gitea.database.type = "mysql";
-+        services.gitea.database.socket = "/run/mysqld/mysqld.sock";
-+      };
-+
-+    testScript = ''
-+      startAll;
-+
-+      $machine->waitForUnit('gitea.service');
-+      $machine->waitForOpenPort('3000');
-+      $machine->succeed("curl --fail http://localhost:3000/");
-+    '';
-+  };
-+
-+  postgres = makeTest {
-+    name = "gitea-postgres";
-+    meta.maintainers = [ maintainers.aanderse ];
-+
-+    machine =
-+      { config, pkgs, ... }:
-+      {
-+        services.gitea.enable = true;
-+        services.gitea.database.type = "postgres";
-+        services.gitea.database.password = "secret";
-+      };
-+
-+    testScript = ''
-+      startAll;
-+
-+      $machine->waitForUnit('gitea.service');
-+      $machine->waitForOpenPort('3000');
-+      $machine->succeed("curl --fail http://localhost:3000/");
-+    '';
-+  };
-+
-+  sqlite = makeTest {
-+    name = "gitea-sqlite";
-+    meta.maintainers = [ maintainers.aanderse ];
-+
-+    machine =
-+      { config, pkgs, ... }:
-+      { services.gitea.enable = true;
-+      };
-+
-+    testScript = ''
-+      startAll;
-+
-+      $machine->waitForUnit('gitea.service');
-+      $machine->waitForOpenPort('3000');
-+      $machine->succeed("curl --fail http://localhost:3000/");
-+    '';
-+  };
-+}
+Attempted: gitea
+
+Partial log (click to expand)
+```
+these paths will be fetched (14.81 MiB download, 63.53 MiB unpacked):
+  /nix/store/7c7g2h30snvmw4a2wjspjgwal469x0k5-gitea-1.5.2-bin
+  /nix/store/jcjcgvqznzm5lclckwswp1557fd64cna-gitea-1.5.2-data
+copying path '/nix/store/jcjcgvqznzm5lclckwswp1557fd64cna-gitea-1.5.2-data' from 'https://cache.nixos.org'...
+copying path '/nix/store/7c7g2h30snvmw4a2wjspjgwal469x0k5-gitea-1.5.2-bin' from 'https://cache.nixos.org'...
+/nix/store/7c7g2h30snvmw4a2wjspjgwal469x0k5-gitea-1.5.2-bin
+```
