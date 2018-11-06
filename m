@@ -1,24 +1,38 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Integration of kernels and extensions with jupyter
-Date: Tue, 06 Nov 2018 16:54:48 +0000
-Message-ID: <49807.c436326157@nixpkgs.nixlore.dev>
-In-Reply-To: <49807@nixpkgs.nixlore.dev>
-References: <49807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix help2man.postInstall syntax error under cygwin.
+Date: Tue, 06 Nov 2018 17:17:01 +0000
+Message-ID: <49836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807#issuecomment-436326157
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49836
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would like to automatically add a set of kernels via the `JUPYTER_PATH` variable to the `jupyterlab` and `notebook` packages.
+###### Motivation for this change
 
-This should be easy to achieve by adding a `setupHook` to `jupyterlab`.
-Examples are
+currently fails with
+```
+error: syntax error, unexpected '+', at /nix/store/20dlh2idhmcfrcd5b45w75jhi9wjszyp-nixpkgs-ce68b2/pkgs/development/tools/misc/help2man/default.nix:27:32
+```
+if `isCygwin` is true.
 
- * cmake: https://github.com/NixOS/nixpkgs/blob/a6809c0dd0694ac0c1268ef6420f5c81edcc406a/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L1-L3
-https://github.com/NixOS/nixpkgs/blob/a6809c0dd0694ac0c1268ef6420f5c81edcc406a/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L94
- * python:
-https://github.com/NixOS/nixpkgs/blob/a6809c0dd0694ac0c1268ef6420f5c81edcc406a/pkgs/development/interpreters/python/setup-hook.sh#L1-L3
-https://github.com/NixOS/nixpkgs/blob/a6809c0dd0694ac0c1268ef6420f5c81edcc406a/pkgs/development/interpreters/python/setup-hook.sh#L15
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49836
+base-commit: cb7fcd0a7c6d7c6157c299f7ef396582049a4d32
