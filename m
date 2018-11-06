@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: vim-go: make gocode, gocode-mod and keyify available to it
-Date: Tue, 06 Nov 2018 15:50:19 +0000
-Message-ID: <49815.merged.1541519419@nixpkgs.nixlore.dev>
-In-Reply-To: <49815@nixpkgs.nixlore.dev>
-References: <49815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Docs: Add chapter on Profiles
+Date: Tue, 06 Nov 2018 15:51:26 +0000
+Message-ID: <49821.rc231177860@nixpkgs.nixlore.dev>
+In-Reply-To: <49821.rc231173413@nixpkgs.nixlore.dev>
+References: <49821@nixpkgs.nixlore.dev> <49821.rc231173413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821#discussion_r231177860
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd2111696cfef0cd0f627c525dbc9dc8f2177c5a.
+> diff --git a/nixos/doc/manual/configuration/profiles/hardened.xml b/nixos/doc/manual/configuration/profiles/hardened.xml
+> @@ -0,0 +1,22 @@
+> [...]
+> + <title>Hardened</title>
+> + <para>
+> +  A profile with most (vanilla) hardening options enabled by default,
+> +  potentially at the cost of features and performance.
+> + </para>
+> + <para>
+> +  This includes a hardened kernel, and limiting the system information
+> +  available to procesess via de <filename>/sys</filename> and
+
+`processes`
