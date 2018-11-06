@@ -1,19 +1,24 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: fix mysql issue, add mysql socket auth, and add a nixos test
-Date: Tue, 06 Nov 2018 03:16:01 +0000
-Message-ID: <49814.c436117430@nixpkgs.nixlore.dev>
-In-Reply-To: <49814@nixpkgs.nixlore.dev>
-References: <49814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimp: get rid of compiler from the runtime closure
+Date: Tue, 06 Nov 2018 05:26:13 +0000
+Message-ID: <49812.rc231002159@nixpkgs.nixlore.dev>
+In-Reply-To: <49812.patch.694780f1e4c7@nixpkgs.nixlore.dev>
+References: <49812@nixpkgs.nixlore.dev> <49812.patch.694780f1e4c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49814#issuecomment-436117430
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49812#discussion_r231002159
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note failure on aarch64-linux isn't unexpected... https://github.com/NixOS/nixpkgs/pull/45968
+> diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
+> @@ -36,6 +36,11 @@ in stdenv.mkDerivation rec {
+>      export GIO_EXTRA_MODULES="${glib-networking}/lib/gio/modules:$GIO_EXTRA_MODULES"
+>    '';
+>  
+> +  postPatch = ''
+> +    substituteInPlace app/gimp-version.c \
+> +      --replace CC_VERSION '"${stdenv.cc.cc.name}"'
 
-Anyone know why that isn't unexpected? Can we fix it?
-
-@GrahamcOfBorg test gitea
+Could you create a patch and use `substituteAll`? It will make it easier to discover when the replacement does not apply.
