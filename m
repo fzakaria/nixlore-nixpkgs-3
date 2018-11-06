@@ -1,31 +1,31 @@
-From: "Jean-Baptiste Giraudeau" <jb@giraudeau.info>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix help2man.postInstall syntax error under cygwin.
-Date: Tue, 06 Nov 2018 17:17:02 +0000
-Message-ID: <49836.patch.7fdb87a8625e@nixpkgs.nixlore.dev>
-In-Reply-To: <49836@nixpkgs.nixlore.dev>
-References: <49836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20181001_b -> 20181101_a
+Date: Tue, 06 Nov 2018 17:17:37 +0000
+Message-ID: <49834.c436334241@nixpkgs.nixlore.dev>
+In-Reply-To: <49834@nixpkgs.nixlore.dev>
+References: <49834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49836/commits/7fdb87a8625e85e5297a6be768b35b92b90e5280
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49834#issuecomment-436334241
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/help2man/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49834&attempt_id=2f8a7138-db4f-469d-9524-c22f9a2a5391)
 
-diff --git a/pkgs/development/tools/misc/help2man/default.nix b/pkgs/development/tools/misc/help2man/default.nix
-index 311b206fa910..1b90cfb1d01c 100644
---- a/pkgs/development/tools/misc/help2man/default.nix
-+++ b/pkgs/development/tools/misc/help2man/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     #! $SHELL -e
-     export PERL5LIB=\''${PERL5LIB:+:}$gettext_perl
-     ${stdenv.lib.optionalString stdenv.hostPlatform.isCygwin
--        "export PATH=\''${PATH:+:}${gettext}/bin"}
-+        ''export PATH=\''${PATH:+:}${gettext}/bin''}
-     exec -a \$0 $out/bin/.help2man-wrapped "\$@"
-     EOF
-     chmod +x $out/bin/help2man
+Attempted: gildas
+
+Partial log (click to expand)
+```
+
+         par(2) = vinf
+
+Warning: 'vinf' may be used uninitialized in this function [-Wmaybe-uninitialized]
+cpp  -P -traditional -C  -DIEEE="ieee" -DBITS64="bits64" -DLINUX="linux" -DFORTRAN2003_PP -ffreestanding -DGFORTRAN="gfortran" -DGFORTRAN_VERSION="730" -DCFITSIO="yes" -DATM2009="atm2009" -DPNG="yes" -DGAG_USE_GTK -DGAG_USE_OPENMP -DGAG_USE_POSIX -DGAG_USE_PYTHON -DGAG_USE_UNDERSCORE    get.f90 | grep -v \#pragma > built/x86_64-linux-gfortran-openmp/get.f90
+gfortran -c   -fimplicit-none -Wuninitialized -Wunused-variable -Wunused-label   -I./ -I./built/x86_64-linux-gfortran-openmp -I/build/gildas-src-nov18a/integ/x86_64-linux-gfortran-openmp/include -Wrealloc-lhs-all -J./built/x86_64-linux-gfortran-openmp -pipe -fno-backslash -fno-range-check -fno-second-underscore -fPIC -fopenmp -O built/x86_64-linux-gfortran-openmp/get.f90 -o built/x86_64-linux-gfortran-openmp/get.o
+f951: Warning: command line option '-Wformat=1' is valid for C/C++/ObjC/ObjC++ but not for Fortran
+f951: Warning: command line option '-Wformat-security' is valid for C/C++/ObjC/ObjC++ but not for Fortran
+building of '/nix/store/5m1vj1qcfl4m7831zf4smwsmb70p2gyd-gildas-20181101_a.drv' timed out after 3600 seconds
+error: build of '/nix/store/5m1vj1qcfl4m7831zf4smwsmb70p2gyd-gildas-20181101_a.drv' failed
+```
