@@ -1,24 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "patrl" <patrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins: vim-go: make gocode, gocode-mod and keyify available to it
-Date: Tue, 06 Nov 2018 08:16:58 +0000
-Message-ID: <49815.rc231029798@nixpkgs.nixlore.dev>
-In-Reply-To: <49815.patch.f8f4b17d1605@nixpkgs.nixlore.dev>
-References: <49815@nixpkgs.nixlore.dev> <49815.patch.f8f4b17d1605@nixpkgs.nixlore.dev>
+Subject: Re: dwarf-fortress: dfhack fatal error
+Date: Tue, 06 Nov 2018 08:51:52 +0000
+Message-ID: <49779.c436176031@nixpkgs.nixlore.dev>
+In-Reply-To: <49779@nixpkgs.nixlore.dev>
+References: <49779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49815#discussion_r231029798
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49779#issuecomment-436176031
+X-GitHub-Login: patrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -261,6 +261,9 @@ with generated;
->        asmfmt
->        delve
->        errcheck
-> +      go-tools
-> +      gocode
-> +      gocode-gomod
+@bendlas @Lassulus just tested it, and dfhack loads now. Thanks!
 
-What does gocode-gomode? It looks a bit like gocode.
+There's still the following warning about the ruby library, but I think that was there before too:
+
+```
+Cannot initialize ruby plugin: failed to load ruby library
+```
