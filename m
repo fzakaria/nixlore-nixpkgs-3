@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages_8_x: add ttf2eot
-Date: Tue, 06 Nov 2018 00:02:34 +0000
-Message-ID: <49575.c436082085@nixpkgs.nixlore.dev>
-In-Reply-To: <49575@nixpkgs.nixlore.dev>
-References: <49575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchFromGitHub: add goPackagePath similar to meta.homepage
+Date: Tue, 06 Nov 2018 01:22:12 +0000
+Message-ID: <49595.c436097322@nixpkgs.nixlore.dev>
+In-Reply-To: <49595@nixpkgs.nixlore.dev>
+References: <49595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49575#issuecomment-436082085
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49595#issuecomment-436097322
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @Mic92
+> This seems like a good idea but it seems a little weird putting something so go-specific in fetchFromGitHub. Could we instead call it something like "shortUrl" (or better yet just "url" if go supports the https:// prefix).
+
+I kinda agree? Maybe do both, so that you can still do `inherit (goPackagePath)`
