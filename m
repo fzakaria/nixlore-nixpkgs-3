@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS(?) mounts on mountpoints with spaces in the name fail
-Date: Tue, 06 Nov 2018 11:51:57 +0000
-Message-ID: <49019.c436226804@nixpkgs.nixlore.dev>
-In-Reply-To: <49019@nixpkgs.nixlore.dev>
-References: <49019@nixpkgs.nixlore.dev>
+Subject: Re: Document NixOS configuration profiles
+Date: Tue, 06 Nov 2018 12:11:27 +0000
+Message-ID: <48563.c436231478@nixpkgs.nixlore.dev>
+In-Reply-To: <48563@nixpkgs.nixlore.dev>
+References: <48563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49019#issuecomment-436226804
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48563#issuecomment-436231478
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn This issue has now been fixed in master and back ported to 18.09 so you can close please.
+Aaand [there it goes](https://github.com/NixOS/nixpkgs/pull/49821)
