@@ -1,22 +1,17 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config fails without swap
-Date: Tue, 06 Nov 2018 13:57:43 +0000
-Message-ID: <49826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
+Date: Tue, 06 Nov 2018 14:02:56 +0000
+Message-ID: <49817.c436262914@nixpkgs.nixlore.dev>
+In-Reply-To: <49817@nixpkgs.nixlore.dev>
+References: <49817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49826
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817#issuecomment-436262914
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> They are useful to upgrade metasploit, but I don't think they would resolve the build error on there own because the HOME variable would be still not set during the build.
 
-I'm reporting this for a friend of mine who wanted to install NixOS and ran into this issue. I hope that's okay.
-
-The problem is: `nixos-generate-config` fails if you have `CONFIG_SWAP=n` in your host's kernel config (which, I think, is reasonable if you're compiling it yourself and don't need swap). I took a cursory look into `nixos-generate-config.pl` and saw that it reads from `/proc/swaps`. This fails, apparently, because the file doesn't exist on systems without swap support.
-
-Can this be easily fixed by assuming there are no swap devices if the file cannot be found?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49826
+Ah okay.
