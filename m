@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Integration of kernels and extensions with jupyter
-Date: Tue, 06 Nov 2018 16:04:56 +0000
-Message-ID: <49807.c436307433@nixpkgs.nixlore.dev>
-In-Reply-To: <49807@nixpkgs.nixlore.dev>
-References: <49807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20181001_b -> 20181101_a
+Date: Tue, 06 Nov 2018 16:08:17 +0000
+Message-ID: <49834.c436308664@nixpkgs.nixlore.dev>
+In-Reply-To: <49834@nixpkgs.nixlore.dev>
+References: <49834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807#issuecomment-436307433
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49834#issuecomment-436308664
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You have seen the top-level `jupyter` and `jupyter-kernel` attributes that are used by the `jupyter` NixOS module?
+@GrahamcOfBorg build gildas
