@@ -1,13 +1,13 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
-Date: Tue, 06 Nov 2018 09:43:57 +0000
-Message-ID: <49684.rc231055234@nixpkgs.nixlore.dev>
+Date: Tue, 06 Nov 2018 09:55:11 +0000
+Message-ID: <49684.rc231059346@nixpkgs.nixlore.dev>
 In-Reply-To: <49684.rc230836181@nixpkgs.nixlore.dev>
 References: <49684@nixpkgs.nixlore.dev> <49684.rc230836181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r231055234
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#discussion_r231059346
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    runHook preInstall
 > +    ${dune.installPhase}
 
-No opposition to this, except that if this is added in the `nativeBuildInputs`, this is something else that won't be overridable (it will be there even if it's not used).
+ok. I thought it was always needed.
