@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
-Date: Tue, 06 Nov 2018 16:56:37 +0000
-Message-ID: <49573.c436326828@nixpkgs.nixlore.dev>
-In-Reply-To: <49573@nixpkgs.nixlore.dev>
-References: <49573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] buildDunePackage: add support function and use it in a few packages
+Date: Tue, 06 Nov 2018 17:29:59 +0000
+Message-ID: <49684.c436338485@nixpkgs.nixlore.dev>
+In-Reply-To: <49684@nixpkgs.nixlore.dev>
+References: <49684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-436326828
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49684#issuecomment-436338485
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python2Packages.simanneal python3Packages.simanneal fastjet herwig
+The PR is ready now, and it includes the doc. It was quite time that OCaml got its section in the nixpkgs manual!
