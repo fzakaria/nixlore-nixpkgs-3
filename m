@@ -1,20 +1,22 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [WIP] Implement RFC0035 II: Electric Boogaloo
-Date: Tue, 06 Nov 2018 00:31:56 +0000
-Message-ID: <49769.c436087636@nixpkgs.nixlore.dev>
-In-Reply-To: <49769@nixpkgs.nixlore.dev>
-References: <49769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] falkon: enable qtwayland
+Date: Tue, 06 Nov 2018 00:34:30 +0000
+Message-ID: <49806.rc230965316@nixpkgs.nixlore.dev>
+In-Reply-To: <49806.rc230926963@nixpkgs.nixlore.dev>
+References: <49806@nixpkgs.nixlore.dev> <49806.rc230926963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49769#issuecomment-436087636
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806#discussion_r230965316
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently building on my Hydra (private, so no link, sorry!)
+> diff --git a/pkgs/applications/networking/browsers/falkon/default.nix b/pkgs/applications/networking/browsers/falkon/default.nix
+> @@ -21,8 +24,8 @@ stdenv.mkDerivation rec {
+>  
+>    buildInputs = [
+>      libpthreadstubs libxcb libXdmcp
+> +    qtsvg qttools qtwebengine qtx11extras qtwayland
 
-Seems to work fine (ran out of disk space at about 50%, but no errors yet):
-
-  http://imgur.com/qHqBUuhl.png
- <http://i.imgur.com/qHqBUuh.png>
+Thanks. I changed this, but it doesn't seem to be activating on my system, despite me running NixOS on an x64 processor? Or I didn't add it correctly, but I followed the pattern I saw in other files.
