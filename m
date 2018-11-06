@@ -1,30 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hovercraft: nitpicks
-Date: Tue, 06 Nov 2018 21:55:02 +0000
-Message-ID: <49841.patch.5ac78febe2e4@nixpkgs.nixlore.dev>
-In-Reply-To: <49841@nixpkgs.nixlore.dev>
-References: <49841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Docs: Add chapter on Profiles
+Date: Tue, 06 Nov 2018 21:55:26 +0000
+Message-ID: <49821.rc231308050@nixpkgs.nixlore.dev>
+In-Reply-To: <49821.rc231173413@nixpkgs.nixlore.dev>
+References: <49821@nixpkgs.nixlore.dev> <49821.rc231173413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49841/commits/5ac78febe2e4c2111b3adde16fb816fe252b1069
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49821#discussion_r231308050
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hovercraft/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/configuration/profiles/hardened.xml b/nixos/doc/manual/configuration/profiles/hardened.xml
+> @@ -0,0 +1,22 @@
+> [...]
+> + <title>Hardened</title>
+> + <para>
+> +  A profile with most (vanilla) hardening options enabled by default,
+> +  potentially at the cost of features and performance.
+> + </para>
+> + <para>
+> +  This includes a hardened kernel, and limiting the system information
+> +  available to procesess via de <filename>/sys</filename> and
 
-diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
-index dd0ed8511f63..ba23078bba93 100644
---- a/pkgs/applications/misc/hovercraft/default.nix
-+++ b/pkgs/applications/misc/hovercraft/default.nix
-@@ -30,6 +30,6 @@ buildPythonApplication rec {
-     description = "Makes impress.js presentations from reStructuredText";
-     homepage = https://github.com/regebro/hovercraft;
-     license = licenses.mit;
--    maintainers = with maintainers;[ goibhniu makefu ];
-+    maintainers = with maintainers; [ goibhniu makefu ];
-   };
- }
+My spanish brain keeps trying to swap "th" with "d" when I'm tired :P. Both fixed in 3, 2, 1...
