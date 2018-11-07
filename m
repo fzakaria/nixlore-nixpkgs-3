@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20181001_b -> 20181101_a
-Date: Wed, 07 Nov 2018 08:45:54 +0000
-Message-ID: <49834.c436548317@nixpkgs.nixlore.dev>
-In-Reply-To: <49834@nixpkgs.nixlore.dev>
-References: <49834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] atlas: remove
+Date: Wed, 07 Nov 2018 08:54:26 +0000
+Message-ID: <49776.c436550526@nixpkgs.nixlore.dev>
+In-Reply-To: <49776@nixpkgs.nixlore.dev>
+References: <49776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49834#issuecomment-436548317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436550526
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49834&attempt_id=771d222b-3eaf-4e73-89d0-cdb25e9d34b6)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=a6f97b53-d435-4e08-a5e6-4a85613dd5b9)
 
-Attempted: gildas
+Attempted: petsc, shogun, giac, openblas
+
+The following builds were skipped because they don't evaluate on aarch64-linux: openmodelica
 
 Partial log (click to expand)
 ```
-Warning: 'i2' may be used uninitialized in this function [-Wmaybe-uninitialized]
-built/x86_64-linux-gfortran-openmp/deconv.f90:2318:0: Warning: 'i1' may be used uninitialized in this function [-Wmaybe-uninitialized]
-make[3]: Leaving directory '/build/gildas-src-nov18a/packages/class/lib'
-make[2]: *** [/build/gildas-src-nov18a/admin/Makefile.struct:19: default] Error 1
-make[2]: Leaving directory '/build/gildas-src-nov18a/packages/class'
-make[1]: *** [/build/gildas-src-nov18a/admin/Makefile.struct:19: default] Error 1
-make[1]: Leaving directory '/build/gildas-src-nov18a/packages'
-make: *** [/build/gildas-src-nov18a/admin/Makefile.struct:19: default] Error 1
-builder for '/nix/store/pnqcjn998xi4ch9v4j787qpfa48w9wix-gildas-20181101_a.drv' failed with exit code 2
-error: build of '/nix/store/pnqcjn998xi4ch9v4j787qpfa48w9wix-gildas-20181101_a.drv' failed
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/lib  /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/bin
+patching script interpreter paths in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59
+/nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
+checking for references to /build in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59...
+shrinking RPATHs of ELF executables and libraries in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc
+checking for references to /build in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc...
+error: build of '/nix/store/ld2f5bph5s5iv4z0bmdl7nxwy9a5smvs-shogun-6.0.0.drv' failed
 ```
