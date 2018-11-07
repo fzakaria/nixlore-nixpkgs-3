@@ -1,56 +1,70 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] noti: add cf-private on darwin
-Date: Wed, 07 Nov 2018 19:30:35 +0000
-Message-ID: <49880.patch.33104363af24@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] opencv: add cf-private on darwin
+Date: Wed, 07 Nov 2018 19:30:36 +0000
+Message-ID: <49880.patch.14e41fe461ae@nixpkgs.nixlore.dev>
 In-Reply-To: <49880@nixpkgs.nixlore.dev>
 References: <49880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/33104363af240c6eef5297bd2b3f4648d5e09f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/14e41fe461ae756a2e274d6dbf91ee9e58212fa6
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
     Undefined symbols for architecture x86_64:
+      "_NSDefaultRunLoopMode", referenced from:
+          _cvWaitKey in window_cocoa.mm.o
       "_OBJC_CLASS_$_NSDate", referenced from:
-          objc-class-ref in _x002.o
+          objc-class-ref in window_cocoa.mm.o
+          objc-class-ref in cap_qtkit.mm.o
+      "_OBJC_CLASS_$_NSDictionary", referenced from:
+          objc-class-ref in window_cocoa.mm.o
+          objc-class-ref in cap_qtkit.mm.o
+      "_OBJC_CLASS_$_NSMutableDictionary", referenced from:
+          objc-class-ref in window_cocoa.mm.o
       "_OBJC_CLASS_$_NSRunLoop", referenced from:
-          objc-class-ref in _x002.o
+          objc-class-ref in cap_qtkit.mm.o
+      "_OBJC_CLASS_$_NSTimer", referenced from:
+          objc-class-ref in cap_qtkit.mm.o
     ld: symbol(s) not found for architecture x86_64
 ---
- pkgs/tools/misc/noti/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix  | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/opencv/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix               | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/noti/default.nix b/pkgs/tools/misc/noti/default.nix
-index 23646abe7875..43165b4f54bb 100644
---- a/pkgs/tools/misc/noti/default.nix
-+++ b/pkgs/tools/misc/noti/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchFromGitHub, Cocoa }:
-+{ stdenv, buildGoPackage, fetchFromGitHub, cf-private, Cocoa }:
+diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
+index 66a840fa2a9e..4532285e53dc 100644
+--- a/pkgs/development/libraries/opencv/default.nix
++++ b/pkgs/development/libraries/opencv/default.nix
+@@ -10,7 +10,7 @@
+ , enableFfmpeg ? false, ffmpeg
+ , enableGStreamer ? false, gst_all_1
+ , enableEigen ? true, eigen
+-, darwin
++, cf-private, Cocoa, QTKit
+ }:
  
- buildGoPackage rec {
-   name = "noti-${version}";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     sha256 = "1chsqfqk0pnhx5k2nr4c16cpb8m6zv69l1jvv4v4903zgfzcm823";
-   };
+ let
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optional enableFfmpeg ffmpeg
+     ++ lib.optionals enableGStreamer (with gst_all_1; [ gstreamer gst-plugins-base ])
+     ++ lib.optional enableEigen eigen
+-    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Cocoa QTKit ])
++    ++ lib.optionals stdenv.isDarwin [ Cocoa QTKit cf-private /* For NSDefaultRunLoopMode */ ]
+     ;
  
--  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Cocoa ];
-+  buildInputs = stdenv.lib.optionals stdenv.isDarwin [ Cocoa cf-private /* For OBJC_CLASS_$_NSDate */ ];
-   # TODO: Remove this when we update apple_sdk
-   NIX_CFLAGS_COMPILE = stdenv.lib.optionals stdenv.isDarwin [ "-fno-objc-arc" ];
- 
+   propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d9f87c4d6f56..d4a54fca911b 100644
+index d4a54fca911b..6cbc98dcd42c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1549,6 +1549,7 @@ with pkgs;
-   noteshrink = callPackage ../tools/misc/noteshrink { };
+@@ -11626,6 +11626,8 @@ with pkgs;
  
-   noti = callPackage ../tools/misc/noti {
+   opencv = callPackage ../development/libraries/opencv {
+     ffmpeg = ffmpeg_2;
 +    inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
++    inherit (darwin.apple_sdk.frameworks) Cocoa QTKit;
    };
  
+   opencv3 = callPackage ../development/libraries/opencv/3.x.nix {
