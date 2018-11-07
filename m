@@ -1,31 +1,33 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] gnuradio-rds: fix src
-Date: Wed, 07 Nov 2018 09:08:44 +0000
-Message-ID: <49864.patch.56802ad69858@nixpkgs.nixlore.dev>
-In-Reply-To: <49864@nixpkgs.nixlore.dev>
-References: <49864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.ssreflect: refactor choice of source version
+Date: Wed, 07 Nov 2018 09:09:51 +0000
+Message-ID: <49780.c436555025@nixpkgs.nixlore.dev>
+In-Reply-To: <49780@nixpkgs.nixlore.dev>
+References: <49780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49864/commits/56802ad698583365b8509cad16c45eeae045a722
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49780#issuecomment-436555025
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnuradio/rds.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49780&attempt_id=76cf4287-2f99-4fdb-938d-6be02573bf73)
 
-diff --git a/pkgs/applications/misc/gnuradio/rds.nix b/pkgs/applications/misc/gnuradio/rds.nix
-index b617791dc2e1..5d9670ba3072 100644
---- a/pkgs/applications/misc/gnuradio/rds.nix
-+++ b/pkgs/applications/misc/gnuradio/rds.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "bastibl";
-     repo = "gr-rds";
--    rev = "$v{version}";
-+    rev = "v${version}";
-     sha256 = "008284ya464q4h4fd0zvcn6g7bym231p8fl3kdxncz9ks4zsbsxs";
-   };
- 
+Attempted: coqPackages.ssreflect
+
+The following builds were skipped because they don't evaluate on aarch64-linux: coqPackages_8_5.ssreflect
+
+Partial log (click to expand)
+```
+INSTALL ssrmatching.glob /nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0/lib/coq/8.8/user-contrib/mathcomp/ssreflect/
+make[1]: Entering directory '/build/source/mathcomp/ssreflect'
+make[1]: Leaving directory '/build/source/mathcomp/ssreflect'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0/lib
+patching script interpreter paths in /nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0
+checking for references to /build in /nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0...
+/nix/store/aq4napq6ykqv23028922wx16j9889liz-coq8.8-ssreflect-1.7.0
+```
