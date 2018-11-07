@@ -1,39 +1,22 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell `gtkglext` package needs undeclared system dependencies
-Date: Wed, 07 Nov 2018 01:41:23 +0000
-Message-ID: <49849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gitea: fix mysql issue, add mysql socket auth, and add a nixos test
+Date: Wed, 07 Nov 2018 02:00:50 +0000
+Message-ID: <49814.c436476723@nixpkgs.nixlore.dev>
+In-Reply-To: <49814@nixpkgs.nixlore.dev>
+References: <49814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49849
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49814#issuecomment-436476723
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49814&attempt_id=29992fc8-86f9-4269-9c55-0824b020f7af)
 
-`haskell.packages.….gtkglext` doesn't build unless I add these packages to its build dependencies:
+Attempted: gitea
 
+Partial log (click to expand)
 ```
-pkgs.gtk2.dev pkgs.libGLU.dev pkgs.xorg.libSM.dev pkgs.xorg.libICE.dev pkgs.xorg.libXt.dev pkgs.xorg.libXmu.dev
+/nix/store/7c7g2h30snvmw4a2wjspjgwal469x0k5-gitea-1.5.2-bin
 ```
-
-### Steps to reproduce
-
-Try using the Haskell gtkglext package as a dependency.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.0, NixOS, 19.03.git.e2a56a4 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
- - channels(root): `"nixos-17.09.3269.14f9ee66e63"`
- - nixpkgs: `/home/shana/programming/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49849
