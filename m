@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
-Date: Wed, 07 Nov 2018 08:52:41 +0000
-Message-ID: <49573.c436550074@nixpkgs.nixlore.dev>
-In-Reply-To: <49573@nixpkgs.nixlore.dev>
-References: <49573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
+Date: Wed, 07 Nov 2018 09:07:32 +0000
+Message-ID: <49591.c436554388@nixpkgs.nixlore.dev>
+In-Reply-To: <49591@nixpkgs.nixlore.dev>
+References: <49591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-436550074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#issuecomment-436554388
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49573&attempt_id=01efdf88-d77c-4398-bebc-5c956a6e93ae)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49591&attempt_id=dea3085b-880c-4336-a88f-1e73f6fabd2f)
 
-Attempted: python2Packages.simanneal, python3Packages.simanneal, fastjet, herwig
+Attempted: tests.home-assistant
 
 Partial log (click to expand)
 ```
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:--  0:02:08 --:--:--     0curl: (7) Failed to connect to fastjet.fr port 80: Connection timed out
-error: cannot download fastjet-3.3.2.tar.gz from any mirror
-builder for '/nix/store/q00m2nn5hmkm6xdz0apcbprxpilsdm8j-fastjet-3.3.2.tar.gz.drv' failed with exit code 1
-cannot build derivation '/nix/store/lnj74dig2snxa1cggkxdjwhc82hi7z6g-fastjet-3.3.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/0dp7ci525pbdv30glrqa5mg1bq0yjq5g-rivet-2.6.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/1zii6q5410pwidns7kk7qxzd7vsjflhn-thepeg-2.1.4.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/8jyc44mip42zb1gik1p85bmnm2xvzmr7-herwig-7.1.4.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/8jyc44mip42zb1gik1p85bmnm2xvzmr7-herwig-7.1.4.drv', '/nix/store/lnj74dig2snxa1cggkxdjwhc82hi7z6g-fastjet-3.3.2.drv' failed
+killing hass (pid 631)
+
+### home-assistant.log ###
+2018-11-07 09:07:24 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2018-11-07 09:07:24 WARNING (MainThread) [homeassistant.components.http] legacy_api_password support has been enabled. If you don't require it, remove the 'api_password' from your http config.
+2018-11-07 09:07:30 WARNING (MainThread) [hbmqtt.mqtt.protocol.handler] BrokerProtocolHandler Unhandled exception in reader coro: IncompleteReadError('0 bytes read on a total of 1 expected bytes',)
+
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/ncmgkcfz765na3qr2x827zfra64zpdsd-vm-test-run-home-assistant
 ```
