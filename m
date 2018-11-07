@@ -1,26 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] steam: patch missing udev option
-Date: Wed, 07 Nov 2018 23:03:16 +0000
-Message-ID: <49367.c436810095@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 23:31:44 +0000
+Message-ID: <49367.c436816610@nixpkgs.nixlore.dev>
 In-Reply-To: <49367@nixpkgs.nixlore.dev>
 References: <49367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-436810095
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-436816610
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha! So @cleverca22 figured out that you need to
-
+Did you already test this ? 
 ```
-sudo rmmod uinput
-sudo modprobe uinput
+services.udev.extraRules = ''
+  KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput"
+'';
 ```
 
-to reload uinput such that the change in this PR gets applied properly. After that my steam controller seems to work well without my other hacks.
+I don't have the time to test it right now, so I don't know how it will react when the nearly same rule is already defined in another udev rule file.
 
-I'm still a bit confused, because I undid the PR change again and rebuilt, reloaded uinput, but I still have the ACL's now.
-
-Now we can either do this fix in the steam package itself, or we can use the new `hardware.steam-hardware.enable` option to fix the udev rule via `services.udev.extraRules`. I think I'd prefer the latter, such that we can keep steam unchanged from upstream.
+But I agree that we could let the Steam package untouched and add this rule in the steam-hardware module
