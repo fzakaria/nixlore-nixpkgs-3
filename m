@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
-Date: Wed, 07 Nov 2018 08:09:32 +0000
-Message-ID: <49591.c436538851@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 08:10:01 +0000
+Message-ID: <49591.c436538971@nixpkgs.nixlore.dev>
 In-Reply-To: <49591@nixpkgs.nixlore.dev>
 References: <49591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#issuecomment-436538851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#issuecomment-436538971
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49591&attempt_id=a34d01da-1e0e-4fd2-86dd-04aa75379e84)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49591&attempt_id=9eb2fe63-5dc1-4de4-a574-965db517744f)
 
-Attempted: tests.home-assistant
+Attempted: python3Packages.snapcast
+
+The following builds were skipped because they don't evaluate on x86_64-linux: python2Packages.snapcast
 
 Partial log (click to expand)
 ```
-killing hass (pid 597)
-
-### home-assistant.log ###
-2018-11-07 08:09:27 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
-2018-11-07 08:09:27 WARNING (MainThread) [homeassistant.components.http] legacy_api_password support has been enabled. If you don't require it, remove the 'api_password' from your http config.
-2018-11-07 08:09:30 WARNING (MainThread) [hbmqtt.mqtt.protocol.handler] BrokerProtocolHandler Unhandled exception in reader coro: IncompleteReadError('0 bytes read on a total of 1 expected bytes',)
-
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/wcavmynsv5p981p5vdbsycjdh4405lgs-vm-test-run-home-assistant
+Installing collected packages: snapcast
+Successfully installed snapcast-2.0.9
+/build/snapcast-2.0.9
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/cwi31r7jkixrlijcl91hf10c731ic8sm-python3.6-snapcast-2.0.9
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/cwi31r7jkixrlijcl91hf10c731ic8sm-python3.6-snapcast-2.0.9/lib
+patching script interpreter paths in /nix/store/cwi31r7jkixrlijcl91hf10c731ic8sm-python3.6-snapcast-2.0.9
+checking for references to /build in /nix/store/cwi31r7jkixrlijcl91hf10c731ic8sm-python3.6-snapcast-2.0.9...
+/nix/store/cwi31r7jkixrlijcl91hf10c731ic8sm-python3.6-snapcast-2.0.9
 ```
