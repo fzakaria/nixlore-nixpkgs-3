@@ -1,53 +1,33 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot build pandoc/pandoc-crossref on stable nixos
-Date: Wed, 07 Nov 2018 17:09:53 +0000
-Message-ID: <49875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add dmrconfig module udev rules
+Date: Wed, 07 Nov 2018 17:41:32 +0000
+Message-ID: <49876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49875
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49876
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Updated dmrconfig, installed the udev rules in the derivation. And created a module to install enable the udev rules.
 
-```
-Failures:
+###### Things done
 
-  test/test-pandoc-crossref.hs:290:25:
-  1) LaTeX.Labels Tbl labels
-       expected: "\\hypertarget{tbl:some_table1}{}\n\\begin{longtable}[]{@{}@{}}\n\\caption{\\label{tbl:some_table1}A table}\\tabularnewline\n\\toprule\n\\tabularnewline\n\\midrule\n\\endfirsthead\n\\toprule\n\\tabularnewline\n\\midrule\n\\endhead\n\\tabularnewline\n\\bottomrule\n\\end{longtable}\n\ntbl.~\\ref{tbl:some_table1}"
-        but got: "\\hypertarget{tbl:some_table1}{}\n\\begin{longtable}[]{@{}@{}}\n\\caption{\\label{tbl:some_table1}A table}\\tabularnewline\n\\toprule\n\\endhead\n\\tabularnewline\n\\bottomrule\n\\end{longtable}\n\ntbl.~\\ref{tbl:some_table1}"
-
-  To rerun use: --match "/LaTeX/Labels/Tbl labels/"
-
-Randomized with seed 470731765
-
-Finished in 0.1354 seconds
-49 examples, 1 failure
-Test suite test-pandoc-crossref: FAIL
-Test suite logged to:
-dist/test/pandoc-crossref-0.3.2.1-test-pandoc-crossref.log
-1 of 2 test suites (1 of 2 test cases) passed.
-builder for '/nix/store/c88qmx63rk2hml6nl8rh7jg45xlv8y1s-pandoc-crossref-0.3.2.1.drv' failed with exit code 1
-error: build of '/nix/store/c88qmx63rk2hml6nl8rh7jg45xlv8y1s-pandoc-crossref-0.3.2.1.drv' failed
-```
-
-### Steps to reproduce
-
-`nix-shell` with this: http://git.imag-pim.org/imag/tree/doc/default.nix
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.932.09195057114 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.932.09195057114"`
- - channels(m): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/49875
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49876
+base-commit: adf41ed942c7cf4e5b172cdf3bc740ebcd442b1c
