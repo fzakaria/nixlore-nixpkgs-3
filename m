@@ -1,23 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] trivial: tiny cleanups and fixes
-Date: Wed, 07 Nov 2018 14:40:35 +0000
-Message-ID: <49864.rc231530331@nixpkgs.nixlore.dev>
-In-Reply-To: <49864.patch.d2d80e6d308b@nixpkgs.nixlore.dev>
-References: <49864@nixpkgs.nixlore.dev> <49864.patch.d2d80e6d308b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
+Date: Wed, 07 Nov 2018 14:41:33 +0000
+Message-ID: <49858.rc231531037@nixpkgs.nixlore.dev>
+In-Reply-To: <49858.rc231496490@nixpkgs.nixlore.dev>
+References: <49858@nixpkgs.nixlore.dev> <49858.rc231496490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49864#discussion_r231530331
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#discussion_r231531037
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -18,7 +18,7 @@
->  ## optional libraries
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3720,7 +3720,9 @@ with pkgs;
 >  
->  , alsaSupport ? stdenv.isLinux, alsaLib
-> -, pulseaudioSupport ? true, libpulseaudio
-> +, pulseaudioSupport ? stdenv.isLinux, libpulseaudio
+>    makebootfat = callPackage ../tools/misc/makebootfat { };
+>  
+> -  matrix-synapse = callPackage ../servers/matrix-synapse { };
+> +  matrix-synapse = callPackage ../servers/matrix-synapse {
+> +    python = python2;
 
-Commit message should be descriptive like "firefox: disable pulseaudio support on non-Linux by default"
+Alright, why not.
