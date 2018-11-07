@@ -1,12 +1,12 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] vimPlugins.pig-vim: init at 2017-06-08
-Date: Wed, 07 Nov 2018 19:29:40 +0000
-Message-ID: <49879.patch.cb2b89fa08ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] vimPlugins.PreserveNoEOL: init at 2013-06-14
+Date: Wed, 07 Nov 2018 19:29:41 +0000
+Message-ID: <49879.patch.366a625f04bd@nixpkgs.nixlore.dev>
 In-Reply-To: <49879@nixpkgs.nixlore.dev>
 References: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/cb2b89fa08aee218ec285c74bce0acc054692d7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/366a625f04bd500517ff35979ccf08eb61c66c3f
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,35 +18,35 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 11 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3de4ee5d1b07..6ac661eebb0a 100644
+index 6ac661eebb0a..65fabb02a774 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1150,6 +1150,16 @@
+@@ -1170,6 +1170,16 @@
      };
    };
  
-+  pig-vim = buildVimPluginFrom2Nix {
-+    name = "pig-vim-2017-06-08";
++  PreserveNoEOL = buildVimPluginFrom2Nix {
++    name = "PreserveNoEOL-2013-06-14";
 +    src = fetchFromGitHub {
-+      owner = "motus";
-+      repo = "pig.vim";
-+      rev = "60d8a0883d3e474e61af46b581a5ce3af65e9bb5";
-+      sha256 = "0az48a3slpzljb69d60cpahkshmdbss0snc8lmvf4yrc1gx8yncv";
++      owner = "vim-scripts";
++      repo = "PreserveNoEOL";
++      rev = "940e3ce90e54d8680bec1135a21dcfbd6c9bfb62";
++      sha256 = "1726jpr2zf6jrb00pp082ikbx4mll3a877pnzs6i18f9fgpaqqgd";
 +    };
 +  };
 +
-   pony-vim-syntax = buildVimPluginFrom2Nix {
-     name = "pony-vim-syntax-2017-09-26";
+   psc-ide-vim = buildVimPluginFrom2Nix {
+     name = "psc-ide-vim-2018-03-11";
      src = fetchFromGitHub {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b4bbfc852d73..5e38fe4cf992 100644
+index 5e38fe4cf992..578af53d7a35 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -184,6 +184,7 @@ mileszs/ack.vim
- mindriot101/vim-yapf
- mkasa/lushtags
- morhetz/gruvbox
-+motus/pig.vim
- mpickering/hlint-refactor-vim
- nathanaelkane/vim-indent-guides
- nbouscal/vim-stylish-haskell
+@@ -322,6 +322,7 @@ vim-scripts/Colour-Sampler-Pack
+ vim-scripts/Improved-AnsiEsc
+ vim-scripts/matchit.zip
+ vim-scripts/mayansmoke
++vim-scripts/PreserveNoEOL
+ vim-scripts/random.vim
+ vim-scripts/Rename
+ vim-scripts/ReplaceWithRegister
