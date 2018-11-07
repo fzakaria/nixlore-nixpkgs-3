@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 07 Nov 2018 19:35:22 +0000
-Message-ID: <49776.c436750086@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Prometheus 2 service in parallel with 1.x version
+Date: Wed, 07 Nov 2018 19:38:35 +0000
+Message-ID: <49802.rc231649235@nixpkgs.nixlore.dev>
+In-Reply-To: <49802.rc230909901@nixpkgs.nixlore.dev>
+References: <49802@nixpkgs.nixlore.dev> <49802.rc230909901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436750086
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49802#discussion_r231649235
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=1f6dd903-1f08-473b-9ce6-d0e55ce06e27)
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -4,8 +4,11 @@ with lib;
+>  
+>  let
+>    cfg = config.services.prometheus;
+> +  cfg2 = config.services.prometheus2;
+>    promUser = "prometheus";
+>    promGroup = "prometheus";
+> +  prom2User = "prometheus2";
 
-Attempted: liblapack, shogun
-
-Partial log (click to expand)
-```
-[  2%] Building CXX object src/shogun/CMakeFiles/libshogun.dir/base/Parallel.cpp.o
-[  2%] Building CXX object src/shogun/CMakeFiles/libshogun.dir/base/Parameter.cpp.o
-[  2%] Building CXX object src/shogun/CMakeFiles/libshogun.dir/base/SGObject.cpp.o
-/build/ccQ1RdXJ.s: Assembler messages:
-/build/ccQ1RdXJ.s:3821: Error: unknown mnemonic `pause' -- `pause'
-make[2]: *** [src/shogun/CMakeFiles/libshogun.dir/build.make:1030: src/shogun/CMakeFiles/libshogun.dir/base/SGObject.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:204: src/shogun/CMakeFiles/libshogun.dir/all] Error 2
-make: *** [Makefile:152: all] Error 2
-builder for '/nix/store/1p9mbllmfzgvl0p8s82kyc2hc2f7p8vl-shogun-6.0.0.drv' failed with exit code 2
-error: build of '/nix/store/1p9mbllmfzgvl0p8s82kyc2hc2f7p8vl-shogun-6.0.0.drv' failed
-```
+Hrm, good question.  I suppose you could put prometheus 2 data in a subdirectory of prometheus 1's data, but that introduces some danger when someone goes to delete their old prometheus 1 data dir once they're finished migrating.  Maybe the systemd unit could create the new data dir before starting the prometheus daemon?
