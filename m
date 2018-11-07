@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mhaselsteiner" <mhaselsteiner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] polar-bookshelf: init at 1.0.11
-Date: Wed, 07 Nov 2018 12:37:28 +0000
-Message-ID: <48610.merged.1541594248@nixpkgs.nixlore.dev>
-In-Reply-To: <48610@nixpkgs.nixlore.dev>
-References: <48610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add pythonPackage.wrf-python
+Date: Wed, 07 Nov 2018 15:53:47 +0000
+Message-ID: <48835.c436671873@nixpkgs.nixlore.dev>
+In-Reply-To: <48835@nixpkgs.nixlore.dev>
+References: <48835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48610
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48835#issuecomment-436671873
+X-GitHub-Login: mhaselsteiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ea48e12b7b18b769571e1e7739811ad04dc0837.
+I implemented all the changes. Hope it's ok now. Let me know, if there is still something not aligned with the guidelines.
