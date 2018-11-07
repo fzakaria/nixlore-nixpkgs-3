@@ -1,32 +1,44 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] liquidsoap: make it find ladspa plugins
-Date: Wed, 07 Nov 2018 23:00:19 +0000
-Message-ID: <49891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liquidsoap: make it find ladspa plugins
+Date: Wed, 07 Nov 2018 23:00:20 +0000
+Message-ID: <49891.patch.0887f464c783@nixpkgs.nixlore.dev>
+In-Reply-To: <49891@nixpkgs.nixlore.dev>
+References: <49891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49891/commits/0887f464c783c3d1a662c89b321f2348f7d39021
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/audio/liquidsoap/full.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49891
-base-commit: ff2b0316b4d0c861790fb407aa827a8eaf2634c5
+diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+index 7ef0793a4831..d05741cffe54 100644
+--- a/pkgs/tools/audio/liquidsoap/full.nix
++++ b/pkgs/tools/audio/liquidsoap/full.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, which, pkgconfig
++{ stdenv, makeWrapper, fetchurl, which, pkgconfig
+ , ocamlPackages
+ , libao, portaudio, alsaLib, libpulseaudio, libjack2
+ , libsamplerate, libmad, taglib, lame, libogg
+@@ -31,10 +31,14 @@ stdenv.mkDerivation {
+     sed ${toString packageFilters} PACKAGES.default > PACKAGES
+   '';
+ 
++  postFixup = ''
++    wrapProgram $out/bin/liquidsoap --set LIQ_LADSPA_PATH /run/current-system/sw/lib/ladspa
++  '';
++
+   configureFlags = [ "--localstatedir=/var" ];
+ 
+   buildInputs =
+-    [ which ocamlPackages.ocaml ocamlPackages.findlib pkgconfig
++    [ makeWrapper which ocamlPackages.ocaml ocamlPackages.findlib pkgconfig
+       libao portaudio alsaLib libpulseaudio libjack2
+       libsamplerate libmad taglib lame libogg
+       libvorbis speex libtheora libopus fdk_aac
