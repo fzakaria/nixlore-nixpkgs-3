@@ -1,33 +1,31 @@
-From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.gist-vim: gist-vim depends on WebApi
-Date: Wed, 07 Nov 2018 19:55:56 +0000
-Message-ID: <49881.patch.8bdd30edab8e@nixpkgs.nixlore.dev>
-In-Reply-To: <49881@nixpkgs.nixlore.dev>
-References: <49881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.12.3 -> 1.14.0
+Date: Wed, 07 Nov 2018 19:57:15 +0000
+Message-ID: <49878.c436756838@nixpkgs.nixlore.dev>
+In-Reply-To: <49878@nixpkgs.nixlore.dev>
+References: <49878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49881/commits/8bdd30edab8e749916fbb78de52941399ad48e72
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49878#issuecomment-436756838
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49878&attempt_id=c94505f4-89b1-4b23-931c-a20b767ac071)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 64fb9ef9693c..39b0246d0d38 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -162,6 +162,10 @@ with generated;
-     dependencies = ["self"];
-   });
- 
-+  gist-vim = gist-vim.overrideAttrs(old: {
-+    dependencies = ["webapi-vim"];
-+  });
-+
-   gitv = gitv.overrideAttrs(old: {
-     dependencies = ["gitv"];
-   });
+The following builds were skipped because they don't evaluate on x86_64-linux: makemkv
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
