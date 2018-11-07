@@ -1,12 +1,12 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] vimPlugins.vim-colemak: init at 2016-10-16
-Date: Wed, 07 Nov 2018 19:29:44 +0000
-Message-ID: <49879.patch.4b65df6c0c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] vimPlugins.vissort-vim: init at 2014-01-31
+Date: Wed, 07 Nov 2018 19:29:45 +0000
+Message-ID: <49879.patch.cd935e5c718e@nixpkgs.nixlore.dev>
 In-Reply-To: <49879@nixpkgs.nixlore.dev>
 References: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/4b65df6c0c5d1cd493e1a3f4d2ab4869f348bb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/cd935e5c718eef55f826650915608dca2548318b
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,35 +18,35 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 11 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index dde6a19d51e1..6869672f4dca 100644
+index 6869672f4dca..3cad0d47de20 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -1940,6 +1940,16 @@
+@@ -3401,6 +3401,16 @@
      };
    };
  
-+  vim-colemak = buildVimPluginFrom2Nix {
-+    name = "vim-colemak-2016-10-16";
++  vissort-vim = buildVimPluginFrom2Nix {
++    name = "vissort-vim-2014-01-31";
 +    src = fetchFromGitHub {
-+      owner = "kalbasit";
-+      repo = "vim-colemak";
-+      rev = "6ac1c0bf362845355c65dfeab9a9987c1b4dc7ec";
-+      sha256 = "1li7yc5vglrhf7w7i7gs2i7ihdb1bhx85basmpgqlf7790lv1599";
++      owner = "navicore";
++      repo = "vissort.vim";
++      rev = "75a5b08b64d2f762206bffd294066533891fa03c";
++      sha256 = "0a71b22apkhicca9nkd06jlcnqkf583mlpfh2mvl4d474viavqfn";
 +    };
 +  };
 +
-   vim-colors-solarized = buildVimPluginFrom2Nix {
-     name = "vim-colors-solarized-2011-05-09";
+   vundle = buildVimPluginFrom2Nix {
+     name = "vundle-2018-02-03";
      src = fetchFromGitHub {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 36c0eebb91ae..9fa24162a8be 100644
+index 9fa24162a8be..b6686f8fccc3 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -120,6 +120,7 @@ junegunn/vim-plug
- justincampbell/vim-eighties
- justinmk/vim-dirvish
- KabbAmine/zeavim.vim
-+kalbasit/vim-colemak
- kana/vim-niceblock
- kana/vim-operator-replace
- kana/vim-operator-user
+@@ -189,6 +189,7 @@ morhetz/gruvbox
+ motus/pig.vim
+ mpickering/hlint-refactor-vim
+ nathanaelkane/vim-indent-guides
++navicore/vissort.vim
+ nbouscal/vim-stylish-haskell
+ ncm2/ncm2
+ ncm2/ncm2-bufword
