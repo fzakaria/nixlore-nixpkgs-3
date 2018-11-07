@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 6.4.0p1 -> 6.4.0p2
-Date: Wed, 07 Nov 2018 01:19:40 +0000
-Message-ID: <49846.c436469107@nixpkgs.nixlore.dev>
-In-Reply-To: <49846@nixpkgs.nixlore.dev>
-References: <49846@nixpkgs.nixlore.dev>
+Subject: Haskell `gtkglext` package needs undeclared system dependencies
+Date: Wed, 07 Nov 2018 01:41:23 +0000
+Message-ID: <49849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49846#issuecomment-436469107
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49849
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49846&attempt_id=2d8545ab-5a2b-4188-ae3a-15a7f16505b3)
+## Issue description
 
-Attempted: opensmtpd
+`haskell.packages.….gtkglext` doesn't build unless I add these packages to its build dependencies:
 
-Partial log (click to expand)
 ```
-shrinking /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/libexec/opensmtpd/mail.maildir
-shrinking /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/sbin/smtpd
-shrinking /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/sbin/smtpctl
-gzipping man pages under /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/libexec  /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/bin  /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/sbin
-patching script interpreter paths in /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2
-checking for references to /build in /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2...
-moving /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/sbin/* to /nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2/bin
-/nix/store/vyv90gc4i8yf5p3bdjihpms3fi0sk9y9-opensmtpd-6.4.0p2
+pkgs.gtk2.dev pkgs.libGLU.dev pkgs.xorg.libSM.dev pkgs.xorg.libICE.dev pkgs.xorg.libXt.dev pkgs.xorg.libXmu.dev
 ```
+
+### Steps to reproduce
+
+Try using the Haskell gtkglext package as a dependency.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0, NixOS, 19.03.git.e2a56a4 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1pre6377_954d1f4d`
+ - channels(root): `"nixos-17.09.3269.14f9ee66e63"`
+ - nixpkgs: `/home/shana/programming/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49849
