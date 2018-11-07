@@ -1,33 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add dmrconfig module udev rules
-Date: Wed, 07 Nov 2018 17:41:32 +0000
-Message-ID: <49876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] dmrconfig: Install udev rules
+Date: Wed, 07 Nov 2018 17:41:33 +0000
+Message-ID: <49876.patch.9ec968fbf008@nixpkgs.nixlore.dev>
+In-Reply-To: <49876@nixpkgs.nixlore.dev>
+References: <49876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49876/commits/9ec968fbf00825e2fb78db5084ec7da21d320f57
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updated dmrconfig, installed the udev rules in the derivation. And created a module to install enable the udev rules.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/dmrconfig/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49876
-base-commit: adf41ed942c7cf4e5b172cdf3bc740ebcd442b1c
+diff --git a/pkgs/applications/misc/dmrconfig/default.nix b/pkgs/applications/misc/dmrconfig/default.nix
+index 9edf5e4f88c2..5e2a99e9ce0a 100644
+--- a/pkgs/applications/misc/dmrconfig/default.nix
++++ b/pkgs/applications/misc/dmrconfig/default.nix
+@@ -20,8 +20,10 @@ stdenv.mkDerivation rec {
+     substituteInPlace Makefile --replace /usr/local/bin/dmrconfig $out/bin/dmrconfig
+   '';
+ 
+-  preInstall = ''
+-    mkdir -p $out/bin
++  installPhase = ''
++    mkdir -p $out/bin $out/lib/udev/rules.d
++    make install
++    install 99-dmr.rules $out/lib/udev/rules.d/99-dmr.rules
+   '';
+ 
+   meta = with stdenv.lib; {
