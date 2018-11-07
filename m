@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vagrant: 2.1.2 -> 2.2.0 + vagrant-libvirt: init at 2.2.0
-Date: Wed, 07 Nov 2018 08:05:52 +0000
-Message-ID: <49220.c436537993@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 08:06:07 +0000
+Message-ID: <49220.c436538064@nixpkgs.nixlore.dev>
 In-Reply-To: <49220@nixpkgs.nixlore.dev>
 References: <49220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436537993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436538064
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=80550291-ffee-4a9c-ac6d-b2ed3e0ff387)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=74c3f076-9539-4a2b-b084-c57bb628ada3)
 
-Attempted: vagrant
+Attempted: libvirt
+
+The following builds were skipped because they don't evaluate on x86_64-linux: vagrant-libvirt
 
 Partial log (click to expand)
 ```
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/bin/ruby"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/bin/ruby"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/plugins/hosts/darwin/scripts/install_virtualbox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/plugins/provisioners/salt/bootstrap-salt.sh: interpreter directive changed from "/bin/sh -" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh -"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/sign.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/website_push_docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/website_push_www.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
-running install tests
-Vagrant smoke check passed
-/nix/store/82n3zdlkn1izb8mf57h7prw2f3bcwm89-vagrant-2.2.0
+these paths will be fetched (7.99 MiB download, 43.59 MiB unpacked):
+  /nix/store/91nn4fgnryph9l3bjw0gvw6844rmfcqz-libvirt-4.7.0
+  /nix/store/l0yz7h5b1dqppfkq53xhfs1djw1bzkls-dnsmasq-2.79
+  /nix/store/mwiv9sxl2mpywk4w93f1dicbkky5lmg9-pm-utils-1.4.1
+  /nix/store/s4s9y1m2abb4i18dcbzh4ra3rv73kd9n-zfs-user-0.7.11
+copying path '/nix/store/l0yz7h5b1dqppfkq53xhfs1djw1bzkls-dnsmasq-2.79' from 'https://cache.nixos.org'...
+copying path '/nix/store/mwiv9sxl2mpywk4w93f1dicbkky5lmg9-pm-utils-1.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/s4s9y1m2abb4i18dcbzh4ra3rv73kd9n-zfs-user-0.7.11' from 'https://cache.nixos.org'...
+copying path '/nix/store/91nn4fgnryph9l3bjw0gvw6844rmfcqz-libvirt-4.7.0' from 'https://cache.nixos.org'...
+/nix/store/91nn4fgnryph9l3bjw0gvw6844rmfcqz-libvirt-4.7.0
 ```
