@@ -1,28 +1,31 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packages.haskell.ghc843 no longer evaluates
-Date: Wed, 07 Nov 2018 17:48:12 +0000
-Message-ID: <49877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add dmrconfig module udev rules
+Date: Wed, 07 Nov 2018 17:55:04 +0000
+Message-ID: <49876.c436716792@nixpkgs.nixlore.dev>
+In-Reply-To: <49876@nixpkgs.nixlore.dev>
+References: <49876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49877
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49876#issuecomment-436716792
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In `haskell-packages.nix`:
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49876&attempt_id=f4d17c50-09be-4709-8d1c-40a2bdda4af5)
 
-```
-    ghc843 = callPackage ../development/haskell-modules {
-      buildHaskellPackages = bh.packages.ghc843;
-      ghc = bh.compiler.ghc843;
-      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-8.4.x.nix { };
-    };
+The following builds were skipped because they don't evaluate on x86_64-darwin: dmrconfig
+
+Partial log (click to expand)
 ```
 
-However, there is no `compiler.ghc843` any longer, just `ghc844`.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-Pinging @peti
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/49877
+
+```
