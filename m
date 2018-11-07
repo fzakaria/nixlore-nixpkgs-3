@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
-Date: Wed, 07 Nov 2018 13:10:36 +0000
-Message-ID: <49591.merged.1541596236@nixpkgs.nixlore.dev>
-In-Reply-To: <49591@nixpkgs.nixlore.dev>
-References: <49591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-derivation: enable pie hardening with musl
+Date: Wed, 07 Nov 2018 14:23:50 +0000
+Message-ID: <49704.c436638981@nixpkgs.nixlore.dev>
+In-Reply-To: <49704@nixpkgs.nixlore.dev>
+References: <49704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49704#issuecomment-436638981
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae50efe353192b35a51957c2e34266576a49ba34.
+IIRC we tried that at first but it caused too much breakage so we didn't go that far.
