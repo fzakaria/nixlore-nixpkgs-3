@@ -1,23 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-manager: allow executable background
-Date: Wed, 07 Nov 2018 14:52:34 +0000
-Message-ID: <49492.rc231536062@nixpkgs.nixlore.dev>
-In-Reply-To: <49492.patch.05ad5137ee2a@nixpkgs.nixlore.dev>
-References: <49492@nixpkgs.nixlore.dev> <49492.patch.05ad5137ee2a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
+Date: Wed, 07 Nov 2018 15:19:28 +0000
+Message-ID: <49318.c436658752@nixpkgs.nixlore.dev>
+In-Reply-To: <49318@nixpkgs.nixlore.dev>
+References: <49318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49492#discussion_r231536062
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-436658752
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-> @@ -73,7 +73,9 @@ in
->              manage = "desktop";
->              start = d.start
->              + optionalString (needBGCond d) ''
-> -              if [ -e $HOME/.background-image ]; then
-> +              if [ -x $HOME/.background-image ]; then
+The main difference I see is that the dependencies as of this PR are:
+```
+/nix/store/g2yk54hifqlsjiha3szr4q3ccmdzyrdv-glibc-2.27
+/nix/store/3v5r7fkrbkw2qajadvjbf6p6qriz9p1i-gcc-7.3.0-lib
+/nix/store/lfxkhh1nnxvkdjmznwb1irdvxivsakam-qtbase-5.11.1
+/nix/store/1b4wlsgsvbp9v735sf6v7hlk3iyf3c23-qtdeclarative-5.11.1
+/nix/store/hihhjc4lpibcpd95p8dbr31wlfbgmx76-qtbase-5.11.1-bin
+/nix/store/xmwy7bml6fwri29vj98hzcc6395g8s2z-qtsvg-5.11.1-bin
+/nix/store/xmqimr3wd07nk2cmbzx3xn7n2phkimwl-qtdeclarative-5.11.1-bin
+/nix/store/f5qk5a2a6nydq4q6ig2d6awai3dg5mnk-qtquickcontrols-5.11.1
+/nix/store/zcym9hymp277hqagv7siwzx92734vbdb-quaternion-0.0.9.3
+```
 
-This will execute JPGs copied from a FAT filesystems, which often have the executable bit set in VFS due to permissive mount options. You could check for a `#!` or ELF magic bytes.
+But your stack trace above includes:
+```
+/nix/store/b9hcxdqrrf931d41553xzqwjbc77g6ns-qtdeclarative-5.11.1
+```
