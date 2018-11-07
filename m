@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] backport trezord: 2.0.19 -> 2.0.24
-Date: Wed, 07 Nov 2018 09:45:57 +0000
-Message-ID: <49832.c436565551@nixpkgs.nixlore.dev>
-In-Reply-To: <49832@nixpkgs.nixlore.dev>
-References: <49832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zathura-pdf-mupdf: 0.3.3 -> 0.3.4
+Date: Wed, 07 Nov 2018 09:46:17 +0000
+Message-ID: <49823.c436565668@nixpkgs.nixlore.dev>
+In-Reply-To: <49823@nixpkgs.nixlore.dev>
+References: <49823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49832#issuecomment-436565551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49823#issuecomment-436565668
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49832&attempt_id=7a6ba87c-d90e-4b3b-a827-a61cd7eee079)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49823&attempt_id=003e9a3d-4593-48a4-b7d7-94f834ed9a0f)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: trezord
+The following builds were skipped because they don't evaluate on x86_64-darwin: zathura
 
 Partial log (click to expand)
 ```
