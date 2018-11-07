@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
-Date: Wed, 07 Nov 2018 08:04:17 +0000
-Message-ID: <49573.c436537630@nixpkgs.nixlore.dev>
-In-Reply-To: <49573@nixpkgs.nixlore.dev>
-References: <49573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
+Date: Wed, 07 Nov 2018 08:08:54 +0000
+Message-ID: <49586.c436538724@nixpkgs.nixlore.dev>
+In-Reply-To: <49586@nixpkgs.nixlore.dev>
+References: <49586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-436537630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-436538724
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49573&attempt_id=e7912463-e276-4a9b-9eed-587059331f4b)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49586&attempt_id=aac00f6b-3fc6-4130-917d-c9b269331b23)
 
-Attempted: python2Packages.simanneal, python3Packages.simanneal, fastjet, herwig
+Attempted: uriparser, mumble, mxnet
 
 Partial log (click to expand)
 ```
-building '/nix/store/jgyaw8lb59k43dl06swa1fl6j4xb0fdi-texlive-chronosys-1.2.drv'...
-building '/nix/store/545llzjqyphy1sxzv7zi006db6b6p9l3-texlive-cmextra-2018.drv'...
-building '/nix/store/mvb7zkzrrsfvnanqbv02qvr13s2zpdwp-texlive-courier-2018.drv'...
-building '/nix/store/pfmh2rfnv0n0l7ms5rrx2i5y810fqi20-texlive-docbytex-2018.drv'...
-building '/nix/store/xqqhridbp72kkaxpcpn9gdrqvdn359k9-texlive-dvipdfmx-2018.drv'...
-building '/nix/store/3wvawgbhy6ykzwmxzvqfc0gj6r2v73w9-texlive-ec-1.0.drv'...
-building '/nix/store/spw28nqcskxg4nl65mb6hzfbs7r4kvi0-texlive-encxvlna-1.1.drv'...
-building '/nix/store/j08zmlhw12y4mk6lvvpwmbbcfc3y008f-texlive-epsf-dvipdfmx-2014.drv'...
-building '/nix/store/vbhz39iph5x5kc1cvpz6f0p5hkzv7w3p-texlive-euro-ce-3.0b.drv'...
-error: all build users are currently in use; consider creating additional users and adding them to the 'nixbld' group
+shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libcelt0.so.0.11.0
+shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/liblink.so
+shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libmanual.so
+shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libmumble.so.1.2.19
+gzipping man pages under /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/share/man/
+strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib  /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/bin
+patching script interpreter paths in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19
+checking for references to /build in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19...
+error: build of '/nix/store/f69msjq3p2fvdwy8x2m5bqir4v93gzwb-mxnet-1.2.1.drv' failed
 ```
