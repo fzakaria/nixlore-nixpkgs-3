@@ -1,25 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
-Date: Wed, 07 Nov 2018 13:07:23 +0000
-Message-ID: <49858.rc231496209@nixpkgs.nixlore.dev>
-In-Reply-To: <49858.patch.dc74c44e6732@nixpkgs.nixlore.dev>
-References: <49858@nixpkgs.nixlore.dev> <49858.patch.dc74c44e6732@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 13:08:19 +0000
+Message-ID: <49858.rc231496490@nixpkgs.nixlore.dev>
+In-Reply-To: <49858@nixpkgs.nixlore.dev>
+References: <49858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#discussion_r231496209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#discussion_r231496490
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-> @@ -78,9 +85,7 @@ in python2Packages.buildPythonApplication rec {
->    doCheck = true;
->    checkPhase = "python -m twisted.trial test";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3720,7 +3720,9 @@ with pkgs;
 >  
-> -  buildInputs = with python2Packages; [
-> -    mock setuptoolsTrial
-> -  ];
-> +  buildInputs = [ mock setuptoolsTrial ];
+>    makebootfat = callPackage ../tools/misc/makebootfat { };
+>  
+> -  matrix-synapse = callPackage ../servers/matrix-synapse { };
+> +  matrix-synapse = callPackage ../servers/matrix-synapse {
+> +    python = python2;
 
-`checkInputs`?
+I'd prefer not having this here but instead use `python2` as an argument.
+However, I think that comes down to personal preference.
