@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashplayer: add libglvnd dep
-Date: Wed, 07 Nov 2018 16:08:15 +0000
-Message-ID: <49873.c436677480@nixpkgs.nixlore.dev>
-In-Reply-To: <49873@nixpkgs.nixlore.dev>
-References: <49873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.autologging: init at 1.2.1
+Date: Wed, 07 Nov 2018 16:15:27 +0000
+Message-ID: <49828.c436680203@nixpkgs.nixlore.dev>
+In-Reply-To: <49828@nixpkgs.nixlore.dev>
+References: <49828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49873#issuecomment-436677480
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49828#issuecomment-436680203
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome and congrats on the contributor label :)
+built locally, but I'd like to confirm that it works on different platforms as well, then it should be safe to merge :)
 
-Feel free to ping me in the backport pr.
+@GrahamcOfBorg build pythonPackages.autologging python3Packages.autologging
