@@ -1,40 +1,33 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gist-vim: gist-vim depends on WebApi
-Date: Wed, 07 Nov 2018 19:55:55 +0000
-Message-ID: <49881@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gist-vim: gist-vim depends on WebApi
+Date: Wed, 07 Nov 2018 19:55:56 +0000
+Message-ID: <49881.patch.8bdd30edab8e@nixpkgs.nixlore.dev>
+In-Reply-To: <49881@nixpkgs.nixlore.dev>
+References: <49881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49881/commits/8bdd30edab8e749916fbb78de52941399ad48e72
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm trying to use `:Gist` from NeoVim, but I get the following error:
-```vimL
-Gist: require 'webapi', install https://github.com/mattn/webapi-vim
-Gist: require 'webapi', install https://github.com/mattn/webapi-vim
-E117: Unknown function: gist#Gist
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-closes #43399
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49881
-base-commit: efe6322ce4cbae8427e202518736b7cd10529873
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 64fb9ef9693c..39b0246d0d38 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -162,6 +162,10 @@ with generated;
+     dependencies = ["self"];
+   });
+ 
++  gist-vim = gist-vim.overrideAttrs(old: {
++    dependencies = ["webapi-vim"];
++  });
++
+   gitv = gitv.overrideAttrs(old: {
+     dependencies = ["gitv"];
+   });
