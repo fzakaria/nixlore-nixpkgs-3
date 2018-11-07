@@ -1,15 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lark-parser: 2017-12-18 -> 0.6.5
-Date: Wed, 07 Nov 2018 10:13:55 +0000
-Message-ID: <49865.c436573910@nixpkgs.nixlore.dev>
-In-Reply-To: <49865@nixpkgs.nixlore.dev>
-References: <49865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: 4.0.9 -> 2018-11-04
+Date: Wed, 07 Nov 2018 10:18:32 +0000
+Message-ID: <49860.rc231449060@nixpkgs.nixlore.dev>
+In-Reply-To: <49860.patch.3137c609a486@nixpkgs.nixlore.dev>
+References: <49860@nixpkgs.nixlore.dev> <49860.patch.3137c609a486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49865#issuecomment-436573910
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49860#discussion_r231449060
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh yes, it helped parsing some very painful text formats. Would you mind backporting to 18.09 too?
+> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+> @@ -1,36 +1,38 @@
+> [...]
+> +, xz
+> +}:
+>  
+> -let
+> -  version = "4.0.9";
+> -in
+>  stdenv.mkDerivation rec {
+> +  version = "2018-11-04";
+
+```suggestion
+  version = "unstable-2018-11-04";
+```
