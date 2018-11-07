@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rspamd: Fix enable for locals and overrides
+Subject: Re: [PATCH 0/2] gucci: init at 0.1.0
 Date: Wed, 07 Nov 2018 08:14:51 +0000
-Message-ID: <49792.c436540165@nixpkgs.nixlore.dev>
-In-Reply-To: <49792@nixpkgs.nixlore.dev>
-References: <49792@nixpkgs.nixlore.dev>
+Message-ID: <49813.c436540161@nixpkgs.nixlore.dev>
+In-Reply-To: <49813@nixpkgs.nixlore.dev>
+References: <49813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49792#issuecomment-436540165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49813#issuecomment-436540161
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49792&attempt_id=d198e7e3-50a2-4a3f-bd50-10afedab89e3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49813&attempt_id=6f627109-1360-42f2-80e8-da9fed79be23)
 
-Attempted: tests.rspamd.customLuaRules
+Attempted: gucci
 
 Partial log (click to expand)
 ```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 207.28s
-cleaning up
-killing machine (pid 600)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/2xnd5ln1q9mnj6xdnzz6z2aq4n2himq5-vm-test-run-rspamd-custom-lua-rules
+shrinking RPATHs of ELF executables and libraries in /nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin
+shrinking /nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin/bin/gucci
+cannot find section .dynamic
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin/bin
+patching script interpreter paths in /nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin
+checking for references to /build in /nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin...
+cannot find section .dynamic
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+/nix/store/rxywxxazqa31rci7yksppy2qlcnbyll7-gucci-0.1.0-bin
 ```
