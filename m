@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zathura-pdf-mupdf: 0.3.3 -> 0.3.4
-Date: Wed, 07 Nov 2018 09:46:17 +0000
-Message-ID: <49823.c436565668@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 09:46:30 +0000
+Message-ID: <49823.c436565728@nixpkgs.nixlore.dev>
 In-Reply-To: <49823@nixpkgs.nixlore.dev>
 References: <49823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49823#issuecomment-436565668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49823#issuecomment-436565728
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49823&attempt_id=003e9a3d-4593-48a4-b7d7-94f834ed9a0f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49823&attempt_id=fcecb7a0-1374-4912-a573-a42972e4b35a)
 
 The following builds were skipped because they don't evaluate on x86_64-darwin: zathura
 
