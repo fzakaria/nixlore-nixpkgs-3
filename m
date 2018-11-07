@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vagrant: 2.1.2 -> 2.2.0 + vagrant-libvirt: init at 2.2.0
-Date: Wed, 07 Nov 2018 08:10:48 +0000
-Message-ID: <49220.c436539155@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 08:10:49 +0000
+Message-ID: <49220.c436539161@nixpkgs.nixlore.dev>
 In-Reply-To: <49220@nixpkgs.nixlore.dev>
 References: <49220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436539155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436539161
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=a4160ea3-f93d-47f4-a4c3-a7e8f272fc2a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=e37f9cfc-1e34-42e4-b8f1-bd752daeaa06)
 
 Attempted: vagrant
 
