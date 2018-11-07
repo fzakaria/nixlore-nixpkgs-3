@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] falkon: enable qtwayland
-Date: Wed, 07 Nov 2018 08:19:48 +0000
-Message-ID: <49806.c436541344@nixpkgs.nixlore.dev>
-In-Reply-To: <49806@nixpkgs.nixlore.dev>
-References: <49806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 18.09: backport nix 2.1.1 -> 2.1.2 -> 2.1.3
+Date: Wed, 07 Nov 2018 08:20:08 +0000
+Message-ID: <49820.c436541428@nixpkgs.nixlore.dev>
+In-Reply-To: <49820@nixpkgs.nixlore.dev>
+References: <49820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806#issuecomment-436541344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49820#issuecomment-436541428
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49806&attempt_id=5f1a9c67-9cad-4809-a49a-45432f2b09db)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49820&attempt_id=01e1bb6e-24d7-48bc-8cd7-33deed28fa16)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: falkon
+Attempted: nix
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/s0mdf0rlzhqjl50zx94izbh458l70qqb-nix-2.1.3
 ```
