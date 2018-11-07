@@ -1,17 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpuset: init at 1.5.8
-Date: Wed, 07 Nov 2018 21:53:36 +0000
-Message-ID: <48765.r172717612@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 21:53:49 +0000
+Message-ID: <48765.c436791391@nixpkgs.nixlore.dev>
 In-Reply-To: <48765@nixpkgs.nixlore.dev>
 References: <48765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765#pullrequestreview-172717612
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765#issuecomment-436791391
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48765&attempt_id=678a4c81-211e-4646-8236-809c0c327136)
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+Attempted: cpuset
+
+Partial log (click to expand)
+```
+reading manifest template 'MANIFEST.in'
+warning: no files found matching 'ChangeLog'
+writing manifest file 'cpuset.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/p3j35mlxldf1j9d5nsp1wvn1dpniwiii-cpuset-1.5.8
+```
