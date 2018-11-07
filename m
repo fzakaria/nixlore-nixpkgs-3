@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vagrant: 2.1.2 -> 2.2.0 + vagrant-libvirt: init at 2.2.0
-Date: Wed, 07 Nov 2018 08:10:49 +0000
-Message-ID: <49220.c436539161@nixpkgs.nixlore.dev>
-In-Reply-To: <49220@nixpkgs.nixlore.dev>
-References: <49220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
+Date: Wed, 07 Nov 2018 08:16:08 +0000
+Message-ID: <49429.c436540457@nixpkgs.nixlore.dev>
+In-Reply-To: <49429@nixpkgs.nixlore.dev>
+References: <49429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436539161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429#issuecomment-436540457
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=e37f9cfc-1e34-42e4-b8f1-bd752daeaa06)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49429&attempt_id=575132bc-2f80-4dbb-9f70-a6f467a78507)
 
-Attempted: vagrant
+Attempted: protozero, libosmium, osmium-tool
 
 Partial log (click to expand)
 ```
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/bin/ruby"
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/imzyjwl9yv28h02zwsjpdsb2va7s8rqk-ruby-2.5.3/bin/ruby"
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/website_push_docs.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/website_push_www.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/sign.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/.runner.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0...
-running install tests
-Vagrant smoke check passed
-/nix/store/832z67mz9z1sq6zxh0zym2xyz44s7g7p-vagrant-2.2.0
+Install the project...
+-- Install configuration: "Release"
+-- Installing: /nix/store/5vffbd033b5h55v4hjyd24wlv8f0zn4f-osmium-tool-1.9.1/bin/osmium
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5vffbd033b5h55v4hjyd24wlv8f0zn4f-osmium-tool-1.9.1/bin
+patching script interpreter paths in /nix/store/5vffbd033b5h55v4hjyd24wlv8f0zn4f-osmium-tool-1.9.1
+/nix/store/p10bw1ql36jyrglw8drf7y3rsphwi6ms-protozero-1.6.3
+/nix/store/7l78jpw9vrr7kqg4ld6a6p4zzh9lia3s-libosmium-2.14.2
+/nix/store/5vffbd033b5h55v4hjyd24wlv8f0zn4f-osmium-tool-1.9.1
 ```
