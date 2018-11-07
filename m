@@ -1,17 +1,15 @@
-From: "tbenst" <tbenst@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Tue, 30 Oct 2018 17:26:15 +0000
-Message-ID: <20649.c434395057@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: Application launcher menu is not updated
+Date: Wed, 07 Nov 2018 10:04:42 +0000
+Message-ID: <20776.c436571199@nixpkgs.nixlore.dev>
+In-Reply-To: <20776@nixpkgs.nixlore.dev>
+References: <20776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-434395057
-X-GitHub-Login: tbenst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20776#issuecomment-436571199
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nico202 thx for the ref. In these cases it seems we have no other option than to use a mutable folder like ~/.julia?
-
-Re: non-determinsim, I agree it's a julia problem, and while I'd love to see an idiomatic nix solution, it seems like for the time being we have to either compromise on 1) using git sha instead of binary sha for nix store or 2) use mutable directory
+I'm on Nixos 18.09 and when I use `kbuildsycoca5` nothing appears on command line ... And one day when I `nix-env -ia something` ... menu updated ... Strange ?
