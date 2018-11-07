@@ -1,65 +1,15 @@
-From: =?utf-8?q?Rafael_Garc=C3=ADa_Gallego?= <rafael.garcia.gallego@gmail.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashplayer: add libglvnd dep
-Date: Wed, 07 Nov 2018 15:40:45 +0000
-Message-ID: <49873.patch.ded5faa82ea2@nixpkgs.nixlore.dev>
-In-Reply-To: <49873@nixpkgs.nixlore.dev>
-References: <49873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hovercraft: 2.0 -> 2.6
+Date: Wed, 07 Nov 2018 15:48:21 +0000
+Message-ID: <49841.c436669793@nixpkgs.nixlore.dev>
+In-Reply-To: <49841@nixpkgs.nixlore.dev>
+References: <49841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49873/commits/ded5faa82ea293b2586c9fe2962144e7b8395fb5
-X-GitHub-Login: rafaelgg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49841#issuecomment-436669793
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/mozilla-plugins/flashplayer/default.nix         | 5 +++--
- .../browsers/mozilla-plugins/flashplayer/standalone.nix      | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-index 38b064ec6e29..7a26a4d19700 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-@@ -33,6 +33,7 @@
- , libXxf86vm
- , libdrm
- , libffi
-+, libglvnd
- , libpng
- , libvdpau
- , libxcb
-@@ -132,8 +133,8 @@ stdenv.mkDerivation rec {
-       alsaLib atk bzip2 cairo curl expat fontconfig freetype gdk_pixbuf glib
-       glibc graphite2 gtk2 harfbuzz libICE libSM libX11 libXau libXcomposite
-       libXcursor libXdamage libXdmcp libXext libXfixes libXi libXinerama
--      libXrandr libXrender libXt libXxf86vm libdrm libffi libpng libvdpau
--      libxcb libxshmfence nspr nss pango pcre pixman zlib
-+      libXrandr libXrender libXt libXxf86vm libdrm libffi libglvnd libpng
-+      libvdpau libxcb libxshmfence nspr nss pango pcre pixman zlib
-     ];
- 
-   meta = {
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 108d7c5f4a1a..5c4d0540289b 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -33,6 +33,7 @@
- , libXxf86vm
- , libdrm
- , libffi
-+, libglvnd
- , libpng
- , libvdpau
- , libxcb
-@@ -88,8 +89,8 @@ stdenv.mkDerivation rec {
-       alsaLib atk bzip2 cairo curl expat fontconfig freetype gdk_pixbuf glib
-       glibc graphite2 gtk2 harfbuzz libICE libSM libX11 libXau libXcomposite
-       libXcursor libXdamage libXdmcp libXext libXfixes libXi libXinerama
--      libXrandr libXrender libXt libXxf86vm libdrm libffi libpng libvdpau
--      libxcb libxshmfence nspr nss pango pcre pixman zlib
-+      libXrandr libXrender libXt libXxf86vm libdrm libffi libglvnd libpng
-+      libvdpau libxcb libxshmfence nspr nss pango pcre pixman zlib
-     ];
- 
-   meta = {
+even the tests run through on aarch64 and darwin!
