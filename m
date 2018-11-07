@@ -1,51 +1,53 @@
 From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] vimPlugins.zoomwintab-vim: init at 2018-04-14
-Date: Wed, 07 Nov 2018 19:29:46 +0000
-Message-ID: <49879.patch.96bf4622382f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] vimPlugins.yats-vim: init at 2018-10-17
+Date: Wed, 07 Nov 2018 19:29:47 +0000
+Message-ID: <49879.patch.cf4b714ab15b@nixpkgs.nixlore.dev>
 In-Reply-To: <49879@nixpkgs.nixlore.dev>
 References: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/96bf4622382fd0c8190f3d8a000841cab8433966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/cf4b714ab15b5769e785ec6b7de54249a5b46d82
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/generated.nix    | 10 ++++++++++
+ pkgs/misc/vim-plugins/generated.nix    | 11 +++++++++++
  pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 11 insertions(+)
+ 2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3cad0d47de20..6057a65f09b5 100644
+index 6057a65f09b5..47f337aa1c55 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3541,4 +3541,14 @@
-       sha256 = "1zp1bz3fzcwvdw3qgiyvmd5imrzjh7rnpnjpxm8mma0kxi2bnl3g";
+@@ -3491,6 +3491,17 @@
      };
    };
-+
-+  zoomwintab-vim = buildVimPluginFrom2Nix {
-+    name = "zoomwintab-vim-2018-04-14";
+ 
++  yats-vim = buildVimPluginFrom2Nix {
++    name = "yats-vim-2018-10-17";
 +    src = fetchFromGitHub {
-+      owner = "troydm";
-+      repo = "zoomwintab.vim";
-+      rev = "5bbbd1f79e40839a34803627e11f9e662f639fe0";
-+      sha256 = "04pv7mmlz9ccgzfg8sycqxplaxpbyh7pmhwcw47b2xwnazjz49d6";
++      owner = "HerringtonDarkholme";
++      repo = "yats.vim";
++      rev = "4675d7ff4b04aa5c5eabd5a1d862fcf78a7cd759";
++      sha256 = "1hb36d4lb79dzn4idmar8zq1w4ya4a52a5gpzksj9x9k4fx6gakr";
++      fetchSubmodules = true;
 +    };
 +  };
- }
-\ No newline at end of file
++
+   youcompleteme = buildVimPluginFrom2Nix {
+     name = "youcompleteme-2018-10-14";
+     src = fetchFromGitHub {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index b6686f8fccc3..c38b146c877b 100644
+index c38b146c877b..8e580bb84dcf 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -303,6 +303,7 @@ tpope/vim-tbone
- tpope/vim-unimpaired
- tpope/vim-vinegar
- travitch/hasksyn
-+troydm/zoomwintab.vim
- twinside/vim-haskellconceal
- Twinside/vim-hoogle
- tyru/caw.vim
+@@ -83,6 +83,7 @@ haya14busa/incsearch-easymotion.vim
+ haya14busa/incsearch.vim
+ heavenshell/vim-jsdoc
+ hecal3/vim-leader-guide
++HerringtonDarkholme/yats.vim
+ honza/vim-snippets
+ hsanson/vim-android
+ ianks/vim-tsx
