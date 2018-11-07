@@ -1,33 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 07 Nov 2018 08:54:26 +0000
-Message-ID: <49776.c436550526@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make `fetch*` source derivation names (optionally) more descriptive and homogenize them across fetchers
+Date: Wed, 07 Nov 2018 08:57:55 +0000
+Message-ID: <49862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436550526
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49862
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=a6f97b53-d435-4e08-a5e6-4a85613dd5b9)
+###### Description of changes
 
-Attempted: petsc, shogun, giac, openblas
+This patch adds `lib.repoRevToName` function that generalizes away most of the code used for derivation name generation by `fetch*` (`fetchzip`, `fetchFromGitHub`, etc) functions.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: openmodelica
+It's first argument controls how the resulting name will look (see below).
 
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/lib  /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/bin
-patching script interpreter paths in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59
-/nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59/bin/pgiac: interpreter directive changed from "/usr/bin/perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
-checking for references to /build in /nix/store/nhx8pb4n2pilbi2aq2621y4m7g0wy3mm-giac-1.4.9-59...
-shrinking RPATHs of ELF executables and libraries in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc
-checking for references to /build in /nix/store/k09lcz1hwbind8nmsqxmzj1jcxv7ypq3-giac-1.4.9-59-doc...
-error: build of '/nix/store/ld2f5bph5s5iv4z0bmdl7nxwy9a5smvs-shogun-6.0.0.drv' failed
-```
+Since `lib` has no equivalent of Nixpkgs' `config`, this patch adds `config.fetchedSourceNameDefault` option to Nixpkgs and then re-exposes `lib.repoRevToName config.fetchedSourceNameDefault` expression as `pkgs.repoRevToNameMaybe` which is then used in `fetch*` derivations.
+
+The result is that different values of `config.fetchedSourceNameDefault` now control how the `src` derivations produced by `fetch*` functions are to be named, e.g.:
+
+-   `fetchedSourceNameDefault = "source"` (the default):
+
+        $ nix-instantiate -A fuse.src
+        /nix/store/<hash>-source.drv
+
+-   `fetchedSourceNameDefault = "versioned"`:
+
+        $ nix-instantiate -A fuse.src
+        /nix/store/<hash>-libfuse-2.9.9-source.drv
+
+-   `fetchedSourceNameDefault = "full"`:
+
+        $ nix-instantiate -A fuse.src
+        /nix/store/<hash>-libfuse-2.9.9-github-source.drv
+
+See documentation of `config.fetchedSourceNameDefault` for more info.
+
+In effect, this patch also homogenizes derivation names produced by `fetch*` functions so that switching from e.g. `fetchFromGitHub` to `fetchgit` would be a noop (assuming the content hash does not change, which is not always the case for `fetchFromGitHub` since GitHub uses `git archive` internally and `fetchgit` does not).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49862
+base-commit: 25563ee029d726d2958c9105a517cb49c32d8d4b
