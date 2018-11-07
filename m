@@ -1,16 +1,15 @@
-From: "Softsapiens" <Softsapiens@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suspend to RAM gone in 18.09?
-Date: Tue, 06 Nov 2018 23:43:52 +0000
-Message-ID: <47760.c436450599@nixpkgs.nixlore.dev>
-In-Reply-To: <47760@nixpkgs.nixlore.dev>
-References: <47760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NDISWrapper
+Date: Wed, 07 Nov 2018 05:28:30 +0000
+Message-ID: <47998.c436509351@nixpkgs.nixlore.dev>
+In-Reply-To: <47998@nixpkgs.nixlore.dev>
+References: <47998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47760#issuecomment-436450599
-X-GitHub-Login: Softsapiens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47998#issuecomment-436509351
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
-me too, rolling back to 18.03   :-(
+@Infinisil How is it looking?
