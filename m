@@ -1,55 +1,34 @@
-From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv: 1.12.3 -> 1.14.0
-Date: Wed, 07 Nov 2018 19:28:28 +0000
-Message-ID: <49878.patch.f528731fe972@nixpkgs.nixlore.dev>
-In-Reply-To: <49878@nixpkgs.nixlore.dev>
-References: <49878@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Add plugins I use on daily basis
+Date: Wed, 07 Nov 2018 19:29:36 +0000
+Message-ID: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49878/commits/f528731fe9724056c706e30e17ecb299707e17e9
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.makemkv.com/download/history.html
+###### Motivation for this change
 
-Since this derivation only support Linux on x86_64, set the platform
-meta data accordingly.
+Importing plugins that I've been using in my custom [plugin list](https://github.com/kalbasit/shabka/blob/80c7900964e85efdd42d832d7da046ee9dd3e1c4/modules/home/software/neovim/plugins.lib.nix).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/video/makemkv/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
-index c55f4bc5fb2a..b25560c50c90 100644
---- a/pkgs/applications/video/makemkv/default.nix
-+++ b/pkgs/applications/video/makemkv/default.nix
-@@ -4,17 +4,17 @@
- 
- stdenv.mkDerivation rec {
-   name = "makemkv-${ver}";
--  ver = "1.12.3";
-+  ver = "1.14.0";
-   builder = ./builder.sh;
- 
-   src_bin = fetchurl {
-     url = "http://www.makemkv.com/download/makemkv-bin-${ver}.tar.gz";
--    sha256 = "0rggpzp7gp4y6gxnhl4saxpdwnaivwkildpwbjjh7zvmgka3749a";
-+    sha256 = "1xm5pww6jf3m704y7d7nc2ni2a6ygxwb2c665agg2i059sppwz1f";
-   };
- 
-   src_oss = fetchurl {
-     url = "http://www.makemkv.com/download/makemkv-oss-${ver}.tar.gz";
--    sha256 = "1w0l2rq9gyzli5ilw82v27d8v7fmchc1wdzcq06q1bsm9wmnbx1r";
-+    sha256 = "1ihma2nv7zgqx1psgj3bdz723h94f4vk8mbahxl1v4v2rn9kg25z";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
-@@ -36,6 +36,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.unfree;
-     homepage = http://makemkv.com;
-+    platforms = [ "x86_64-linux" ];
-     maintainers = [ maintainers.titanous ];
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49879
+base-commit: efe6322ce4cbae8427e202518736b7cd10529873
