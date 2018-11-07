@@ -1,38 +1,39 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensmtpd: 6.4.0p1 -> 6.4.0p2
-Date: Wed, 07 Nov 2018 01:00:08 +0000
-Message-ID: <49846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensmtpd: 6.4.0p1 -> 6.4.0p2
+Date: Wed, 07 Nov 2018 01:00:09 +0000
+Message-ID: <49846.patch.5e7edaa0a987@nixpkgs.nixlore.dev>
+In-Reply-To: <49846@nixpkgs.nixlore.dev>
+References: <49846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49846/commits/5e7edaa0a98774a696e61e9690992abf90e731f2
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Should fix the issues mentioned at https://github.com/NixOS/nixpkgs/pull/48901#issuecomment-435838142 and after, and on IRC.
-
-See upstream https://github.com/OpenSMTPD/OpenSMTPD/issues/886
-
-cc @obadz @rickynils @the-kenny @Izorkin
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/opensmtpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49846
-base-commit: 6141939d6e0a77c84905efd560c03c3032164ef1
+diff --git a/pkgs/servers/mail/opensmtpd/default.nix b/pkgs/servers/mail/opensmtpd/default.nix
+index 236e1dba181e..0ee1c92acbdc 100644
+--- a/pkgs/servers/mail/opensmtpd/default.nix
++++ b/pkgs/servers/mail/opensmtpd/default.nix
+@@ -4,14 +4,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "opensmtpd-${version}";
+-  version = "6.4.0p1";
++  version = "6.4.0p2";
+ 
+   nativeBuildInputs = [ autoconf automake libtool bison ];
+   buildInputs = [ libasr libevent zlib libressl db pam ];
+ 
+   src = fetchurl {
+     url = "https://www.opensmtpd.org/archives/${name}.tar.gz";
+-    sha256 = "1qxxhnlsmpfh9v4azgl0634955r085gsic1c66jdll21bd5w2mq8";
++    sha256 = "1y7snhsrcdi56vaa23iwjpybhyrnnh2f6dxrfnacn7xgy5xwzbvn";
+   };
+ 
+   patches = [
