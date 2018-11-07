@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] osmium-tool: init at 1.9.1 incl. dependencies
-Date: Wed, 07 Nov 2018 09:47:07 +0000
-Message-ID: <49429.merged.1541584027@nixpkgs.nixlore.dev>
-In-Reply-To: <49429@nixpkgs.nixlore.dev>
-References: <49429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update nodejs-10_x to 10.13.0
+Date: Wed, 07 Nov 2018 10:54:56 +0000
+Message-ID: <49453.c436585356@nixpkgs.nixlore.dev>
+In-Reply-To: <49453@nixpkgs.nixlore.dev>
+References: <49453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49429
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49453#issuecomment-436585356
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f58e8dbad917d2467aebc7f736e43273ffd18f5.
+@GrahamcOfBorg build nodejs-10_x
