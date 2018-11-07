@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vagrant: 2.1.2 -> 2.2.0 + vagrant-libvirt: init at 2.2.0
-Date: Wed, 07 Nov 2018 08:37:16 +0000
-Message-ID: <49220.c436546077@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 08:37:26 +0000
+Message-ID: <49220.c436546121@nixpkgs.nixlore.dev>
 In-Reply-To: <49220@nixpkgs.nixlore.dev>
 References: <49220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436546077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49220#issuecomment-436546121
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=c79ea9a8-1f2c-489b-9807-17efe9f6519b)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49220&attempt_id=023f746c-e711-4abf-bace-39ab976b516f)
 
-Attempted: libvirt
-
-The following builds were skipped because they don't evaluate on aarch64-linux: vagrant-libvirt
+Attempted: vagrant
 
 Partial log (click to expand)
 ```
-copying path '/nix/store/ar2v6h7wxqnag77ya4d3sqv092fsy45i-keyutils-1.5.10-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/4j95cyiqs9zywsli44skccgrz39m4cnh-libevent-2.1.8-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/yq1zq3xjzbg3535zyqf8m82214v86qvr-libtirpc-1.1.4-dev' from 'https://cache.nixos.org'...
-waiting for locks or build slots...
-copying path '/nix/store/83fmf0h5yl5m12h88z7bsn7w48b3hh3y-libnsl-1.1.0' from 'https://cache.nixos.org'...
-warning: SQLite database '/nix/var/nix/db/db.sqlite' is busy
-copying path '/nix/store/kn3fm9nx5x7mmaw8asbx7p10y3p452sk-libnl-3.4.0-dev' from 'https://cache.nixos.org'...
-copying path '/nix/store/6in814wpryr98nss19qjc0hj91fchl1y-perl5.28.0-XML-XPath-1.42' from 'https://cache.nixos.org'...
-copying path '/nix/store/kgf2wqrj9s1ps1ha2cxbpq4sr2b94idc-tcp-wrappers-7.6.q-26' from 'https://cache.nixos.org'...
-/nix/store/s4vjgi4qprqiragwmqm4arki2j28pz9z-libvirt-4.7.0
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/scripts/sign.sh: interpreter directive changed from "/bin/bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/plugins/provisioners/salt/bootstrap-salt.sh: interpreter directive changed from "/bin/sh -" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh -"
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/plugins/hosts/darwin/scripts/install_virtualbox.sh: interpreter directive changed from "/bin/bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant.orig: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/bin/ruby"
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/bin/vagrant: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/51sgjlq650kkxs7iz2wcz33lx74awn57-ruby-2.5.3/bin/ruby"
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0/lib/ruby/gems/2.5.0/gems/vagrant-2.2.0/.runner.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0...
+running install tests
+Vagrant smoke check passed
+/nix/store/j4dmdr2rx9hz9y5xvg0dc5r0n15qj8r5-vagrant-2.2.0
 ```
