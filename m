@@ -1,17 +1,17 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd: 6.4.0p1 -> 6.4.0p2
-Date: Wed, 07 Nov 2018 11:24:35 +0000
-Message-ID: <49846.c436592756@nixpkgs.nixlore.dev>
-In-Reply-To: <49846@nixpkgs.nixlore.dev>
-References: <49846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
+Date: Wed, 07 Nov 2018 11:25:41 +0000
+Message-ID: <49858.r172444807@nixpkgs.nixlore.dev>
+In-Reply-To: <49858@nixpkgs.nixlore.dev>
+References: <49858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49846#issuecomment-436592756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#pullrequestreview-172444807
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh? the test passes locally, this looks like usual flakiness of connect timeouts?
+Approved.
 
-@GrahamcOfBorg test opensmtpd
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
