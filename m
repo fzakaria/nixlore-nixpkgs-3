@@ -1,15 +1,37 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 07 Nov 2018 19:24:29 +0000
-Message-ID: <49776.c436746702@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] makemkv: 1.12.3 -> 1.14.0
+Date: Wed, 07 Nov 2018 19:28:27 +0000
+Message-ID: <49878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436746702
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49878
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build magma scs gmsh csdp mxnet scalapack
+###### Motivation for this change
+
+Changes: https://www.makemkv.com/download/history.html
+
+Since this derivation only support Linux on x86_64, set the platform
+meta data accordingly.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49878
+base-commit: efe6322ce4cbae8427e202518736b7cd10529873
