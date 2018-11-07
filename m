@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bartelsielski" <bartelsielski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim wrapper: build with nodejs support
-Date: Wed, 07 Nov 2018 21:07:24 +0000
-Message-ID: <49884.c436777592@nixpkgs.nixlore.dev>
-In-Reply-To: <49884@nixpkgs.nixlore.dev>
-References: <49884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dhcpcd: add extraFlags option
+Date: Wed, 07 Nov 2018 21:24:52 +0000
+Message-ID: <49885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49884#issuecomment-436777592
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885
+X-GitHub-Login: bartelsielski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49884&attempt_id=90e140b2-5bfa-4a4e-9cae-83af0dad7079)
+###### Motivation for this change
+Allow passing of additional command line flags to the dhcpcd daemon.
 
-Attempted: neovim
+###### Things done
 
-Partial log (click to expand)
-```
-copying path '/nix/store/xwshfcsm0g6jg92qv9n86hifcs28wb5g-python3-3.6.6-env' from 'https://cache.nixos.org'...
-copying path '/nix/store/zm6hic6ig0cfmf4bh7780q8l91vn269a-python2.7-neovim-0.2.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/pgah0vvx4ij2hxxm4fg7rphd1bxdvic8-ruby2.5.3-neovim-0.7.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/bwb014vlw6ziwlq98pf7qhlr8xhvwa77-python-2.7.15-env' from 'https://cache.nixos.org'...
-copying path '/nix/store/hfrfxsqq2j511kkl70ypd3frxjxjjdi6-neovim-ruby-env' from 'https://cache.nixos.org'...
-copying path '/nix/store/fn158ydnapyhsrikbdq3b5p8crq9ypp8-unibilium-2.0.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/ks820gxg0xjliihfvjn8rfbl4nzprm56-xsel-unstable-2016-09-02' from 'https://cache.nixos.org'...
-copying path '/nix/store/dc9p20jkqq2px0fbh9chha2rnwmvwhsr-neovim-unwrapped-0.3.1' from 'https://cache.nixos.org'...
-building '/nix/store/6wcl82vwfb970yrc6z2j7pcfirdvrcg9-neovim-0.3.1.drv'...
-/nix/store/8mazyvxk9r3cla2jpm0pryixhr8z4y8f-neovim-0.3.1
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49885
+base-commit: 83aad784a78a06f7f40a8a797f499bc0507c1c25
