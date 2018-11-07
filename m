@@ -1,43 +1,107 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim wrapper: build with nodejs support
-Date: Wed, 07 Nov 2018 20:43:30 +0000
-Message-ID: <49884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodePackages.neovim: init at 4.2.1
+Date: Wed, 07 Nov 2018 20:43:31 +0000
+Message-ID: <49884.patch.657e18e0119b@nixpkgs.nixlore.dev>
+In-Reply-To: <49884@nixpkgs.nixlore.dev>
+References: <49884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49884/commits/657e18e0119baa29ed3dbb6bfdc0c40f13bf32c1
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use NeoVim to develop nodejs projects but my editor does not work well because it's missing the NodeJS neovim provider.
-
-I have tested this by running `nix-shell -I nixpkgs=. --pure -p 'with import <nixpkgs> {}; neovim.override { withNodeJs=true; }' --run nvim`
-
-When I run `:checkhealth`, I see it reporting nodejs as functional.
-```
-## Node.js provider (optional)
-  - INFO: Node.js: v8.12.0
-  - INFO: Neovim node.js host: /nix/store/fhmp7164mf7pmvin72z3qxiwv6p8ps9p-node-neovim-4.2.1/bin/neovim-node-host
-  - OK: Latest "neovim" npm/yarn package is installed: 4.2.1
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages-v8.json       |  1 +
+ .../node-packages/node-packages-v8.nix        | 51 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49884
-base-commit: 61d41d7225e070b2be80e6f5fb13083352a42b43
+diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+index 662eb44740fe..49410016383d 100644
+--- a/pkgs/development/node-packages/node-packages-v8.json
++++ b/pkgs/development/node-packages/node-packages-v8.json
+@@ -69,6 +69,7 @@
+ , "meguca"
+ , "mocha"
+ , "multi-file-swagger"
++, "neovim"
+ , "nijs"
+ , "node2nix"
+ , "node-gyp"
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+index 364f4d64f82c..a31e79dfdb63 100644
+--- a/pkgs/development/node-packages/node-packages-v8.nix
++++ b/pkgs/development/node-packages/node-packages-v8.nix
+@@ -12309,6 +12309,15 @@ let
+         sha1 = "df8c69eef1647923c7157b9ce83840610b02cc39";
+       };
+     };
++    "event-lite-0.1.2" = {
++      name = "event-lite";
++      packageName = "event-lite";
++      version = "0.1.2";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/event-lite/-/event-lite-0.1.2.tgz";
++        sha512 = "HnSYx1BsJ87/p6swwzv+2v6B4X+uxUteoDfRxsAb1S1BePzQqOLevVmkdA15GHJVd9A9Ok6wygUR18Hu0YeV9g==";
++      };
++    };
+     "event-pubsub-4.3.0" = {
+       name = "event-pubsub";
+       packageName = "event-pubsub";
+@@ -22698,6 +22707,15 @@ let
+         sha1 = "923e2c5cffa65c8418e9b228d1124793969c429c";
+       };
+     };
++    "msgpack-lite-0.1.26" = {
++      name = "msgpack-lite";
++      packageName = "msgpack-lite";
++      version = "0.1.26";
++      src = fetchurl {
++        url = "https://registry.npmjs.org/msgpack-lite/-/msgpack-lite-0.1.26.tgz";
++        sha1 = "dd3c50b26f059f25e7edee3644418358e2a9ad89";
++      };
++    };
+     "msgpack5-3.6.0" = {
+       name = "msgpack5";
+       packageName = "msgpack5";
+@@ -50876,6 +50894,39 @@ in
+     production = true;
+     bypassCache = true;
+   };
++  neovim = nodeEnv.buildNodePackage {
++    name = "neovim";
++    packageName = "neovim";
++    version = "4.2.1";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/neovim/-/neovim-4.2.1.tgz";
++      sha512 = "2Kto3HlBsFFtgyAmV8ecNtBBUrydoXp2EfIHwIvuhOIiVinCuKJaUmp1+1u5eGGu1TDZHUiHwvFv0T05eG8T+w==";
++    };
++    dependencies = [
++      sources."async-1.0.0"
++      sources."colors-1.0.3"
++      sources."cycle-1.0.3"
++      sources."event-lite-0.1.2"
++      sources."eyes-0.1.8"
++      sources."ieee754-1.1.12"
++      sources."int64-buffer-0.1.10"
++      sources."isarray-1.0.0"
++      sources."isstream-0.1.2"
++      sources."lodash-4.17.11"
++      sources."msgpack-lite-0.1.26"
++      sources."stack-trace-0.0.10"
++      sources."traverse-0.6.6"
++      sources."winston-2.4.4"
++    ];
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "Neovim client API and neovim remote plugin provider";
++      homepage = https://github.com/neovim/node-client;
++      license = "MIT";
++    };
++    production = true;
++    bypassCache = true;
++  };
+   nijs = nodeEnv.buildNodePackage {
+     name = "nijs";
+     packageName = "nijs";
