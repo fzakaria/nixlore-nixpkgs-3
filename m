@@ -1,23 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
-Date: Wed, 07 Nov 2018 02:06:14 +0000
-Message-ID: <49586.r172315753@nixpkgs.nixlore.dev>
-In-Reply-To: <49586@nixpkgs.nixlore.dev>
-References: <49586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs root support
+Date: Wed, 07 Nov 2018 08:03:46 +0000
+Message-ID: <49671.c436537502@nixpkgs.nixlore.dev>
+In-Reply-To: <49671@nixpkgs.nixlore.dev>
+References: <49671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#pullrequestreview-172315753
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49671#issuecomment-436537502
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49671&attempt_id=beb5a848-d76d-421a-a106-8c1c74404dd3)
 
-`uriparser` itself builds fine. AFAICT there's nothing depending on `uriparser`, which makes the security issue much less pressing.
+The following builds were skipped because they don't evaluate on aarch64-linux: tests.bcachefs
 
-The annoying amount of rebuilds seems to be entirely based on how `gtest` is used much more. Though picking a random sampling (`mumble` and `mxnet`) it seems to work right here.
+Partial log (click to expand)
+```
 
-(Approving before ofborg finishes building, chances are IMHO low it would fail on other platforms.)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
