@@ -1,31 +1,79 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add plugins I use on daily basis
+Subject: [PATCH 01/10] alacritty: add cf-private on darwin
 Date: Wed, 07 Nov 2018 19:30:27 +0000
-Message-ID: <49879.c436748648@nixpkgs.nixlore.dev>
-In-Reply-To: <49879@nixpkgs.nixlore.dev>
-References: <49879@nixpkgs.nixlore.dev>
+Message-ID: <49880.patch.16a54d6b2bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <49880@nixpkgs.nixlore.dev>
+References: <49880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879#issuecomment-436748648
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/16a54d6b2bb9dccb72cf8457719fdaff75352b3b
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49879&attempt_id=0b71a3a9-eea0-483a-8042-5c1a36b93f73)
+    note: Undefined symbols for architecture x86_64:
+            "_CFURLResourceIsReachable", referenced from:
+                alacritty::config::Monitor::new::_$u7b$$u7b$closure$u7d$$u7d$::h8c82fbfba8a3a673 in alacritty-6a8d3226ed5c4bef.alacritty.9tpyu7jw-cgu.1.rcgu.o
+            "_NSDefaultRunLoopMode", referenced from:
+                alacritty::main::hd6e46019b2208595 in alacritty-6a8d3226ed5c4bef.alacritty.9tpyu7jw-cgu.1.rcgu.o
+          ld: symbol(s) not found for architecture x86_64
+          clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+---
+ pkgs/applications/misc/alacritty/default.nix | 16 ++++++----------
+ pkgs/top-level/all-packages.nix              |  1 +
+ 2 files changed, 7 insertions(+), 10 deletions(-)
 
-Attempted: vimPlugins.yats-vim, vimPlugins.zoomwintab-vim, vimPlugins.vissort-vim, vimPlugins.vim-colemak, vimPlugins.vim-better-whitespace, vimPlugins.traces-vim, vimPlugins.PreserveNoEOL, vimPlugins.pig-vim, vimPlugins.emmet-vim, vimPlugins.vim-terraform, vimPlugins.direnv-vim
-
-Partial log (click to expand)
-```
-/nix/store/443qdp2a73mm7gasq0wm0872ala968xj-vimplugin-zoomwintab-vim-2018-04-14
-/nix/store/zwswqgrzcg2rw4y8lg9ibzm45rsqbfih-vimplugin-vissort-vim-2014-01-31
-/nix/store/hxplmrrx0z7lfg6lhfji6nldfa57r59f-vimplugin-vim-colemak-2016-10-16
-/nix/store/sqbjg8s4528mykswjxwb4v3xf4n5i9s9-vimplugin-vim-better-whitespace-2018-06-11
-/nix/store/ydxyw7wk1g88rch5rnkc3h2s5bp75wid-vimplugin-traces-vim-2018-10-14
-/nix/store/sg2m7cmphcm0rdgfbqcqm8gisa4rb3q2-vimplugin-PreserveNoEOL-2013-06-14
-/nix/store/dhjr7bdm6fgkw7w8xrk1hqixvrd6b3wq-vimplugin-pig-vim-2017-06-08
-/nix/store/gfzh12w57hw0a45qwlb0qx9knzs8jp2i-vimplugin-emmet-vim-2018-10-06
-/nix/store/4svk2rcfilp93ch3hmwl0a351whf3ywx-vimplugin-vim-terraform-2018-08-02
-/nix/store/b4m9663lb7rggp936dkb68qncz5ynbrf-vimplugin-direnv-vim-2017-12-29
-```
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 594173f11c62..5237e02f15c0 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -18,6 +18,7 @@
+   libGL,
+   xclip,
+   # Darwin Frameworks
++  cf-private,
+   AppKit,
+   CoreFoundation,
+   CoreGraphics,
+@@ -40,15 +41,6 @@ let
+     libGL
+     libXi
+   ];
+-  darwinFrameworks = [
+-    AppKit
+-    CoreFoundation
+-    CoreGraphics
+-    CoreServices
+-    CoreText
+-    Foundation
+-    OpenGL
+-  ];
+ in buildRustPackage rec {
+   name = "alacritty-unstable-${version}";
+   version = "0.2.1";
+@@ -71,7 +63,11 @@ in buildRustPackage rec {
+   ];
+ 
+   buildInputs = rpathLibs
+-             ++ lib.optionals stdenv.isDarwin darwinFrameworks;
++    ++ lib.optionals stdenv.isDarwin [
++      AppKit CoreFoundation CoreGraphics CoreServices CoreText Foundation OpenGL
++      # Needed for CFURLResourceIsReachable symbols.
++      cf-private
++    ];
+ 
+   outputs = [ "out" "terminfo" ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cea917e174b0..574e727afbad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -519,6 +519,7 @@ with pkgs;
+ 
+   alacritty = callPackage ../applications/misc/alacritty {
+     inherit (xorg) libXcursor libXxf86vm libXi;
++    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) AppKit CoreFoundation CoreGraphics CoreServices CoreText Foundation OpenGL;
+   };
+ 
