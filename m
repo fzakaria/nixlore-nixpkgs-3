@@ -1,15 +1,25 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ansible py3
-Date: Wed, 07 Nov 2018 13:05:21 +0000
-Message-ID: <49764.c436616229@nixpkgs.nixlore.dev>
-In-Reply-To: <49764@nixpkgs.nixlore.dev>
-References: <49764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
+Date: Wed, 07 Nov 2018 13:07:23 +0000
+Message-ID: <49858.rc231496209@nixpkgs.nixlore.dev>
+In-Reply-To: <49858.patch.dc74c44e6732@nixpkgs.nixlore.dev>
+References: <49858@nixpkgs.nixlore.dev> <49858.patch.dc74c44e6732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49764#issuecomment-436616229
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#discussion_r231496209
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why are `ansible` and `ansible-list` not moved into `python-modules` and exposed as applications in `all-packages` for compatibility? Two packages `pytest-ansible` and `ansible-lint` already depend on `ansible` as a library. I am working on two packages [ansible-kernel](https://github.com/ansible/ansible-jupyter-kernel) and [ansible-runner](https://github.com/ansible/ansible-runner) that both have python 27 and 3.5+ support and depend on `ansible` as a module. Currently I run into an error because of python 2 -> 3 issues.
+> diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+> @@ -78,9 +85,7 @@ in python2Packages.buildPythonApplication rec {
+>    doCheck = true;
+>    checkPhase = "python -m twisted.trial test";
+>  
+> -  buildInputs = with python2Packages; [
+> -    mock setuptoolsTrial
+> -  ];
+> +  buildInputs = [ mock setuptoolsTrial ];
+
+`checkInputs`?
