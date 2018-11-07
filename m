@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura-pdf-mupdf: 0.3.3 -> 0.3.4
-Date: Wed, 07 Nov 2018 12:08:38 +0000
-Message-ID: <49823.c436602786@nixpkgs.nixlore.dev>
-In-Reply-To: <49823@nixpkgs.nixlore.dev>
-References: <49823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] atlas: remove
+Date: Wed, 07 Nov 2018 12:14:35 +0000
+Message-ID: <49776.c436604172@nixpkgs.nixlore.dev>
+In-Reply-To: <49776@nixpkgs.nixlore.dev>
+References: <49776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49823#issuecomment-436602786
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436604172
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49823&attempt_id=4d7145eb-1d54-417a-b34a-eecae7d6f041)
-
-Attempted: zathura
-
-Partial log (click to expand)
+Using openblas instead of blas seems to work here (I can compile it locally).
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rimndnzysdza9iixiaz1fqnx2yfz6f5s-zathura-djvu-0.2.8
-shrinking /nix/store/rimndnzysdza9iixiaz1fqnx2yfz6f5s-zathura-djvu-0.2.8/lib/zathura/libdjvu.so
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rimndnzysdza9iixiaz1fqnx2yfz6f5s-zathura-djvu-0.2.8/lib
-patching script interpreter paths in /nix/store/rimndnzysdza9iixiaz1fqnx2yfz6f5s-zathura-djvu-0.2.8
-checking for references to /build in /nix/store/rimndnzysdza9iixiaz1fqnx2yfz6f5s-zathura-djvu-0.2.8...
-building '/nix/store/v69y5j3skica2lha7s4cskp1pcwblqpa-zathura-with-plugins-0.4.1.drv'...
-/nix/store/mwayydr8rg3a2lc4fdr22p6zlq0v1d6i-zathura-with-plugins-0.4.1
+--- a/pkgs/applications/science/machine-learning/shogun/default.nix
++++ b/pkgs/applications/science/machine-learning/shogun/default.nix
+@@ -2,7 +2,7 @@
+ # data, compression
+ , bzip2, curl, hdf5, json_c, lzma, lzo, protobuf, snappy
+ # maths
+-, blas, eigen, nlopt, lp_solve, colpack
++, openblasCompat, eigen, nlopt, lp_solve, colpack
+ # libraries
+ , libarchive, liblapack, libxml2
+ # extra support
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+   CCACHE_DIR=".ccache";
+ 
+   buildInputs = with lib; [
+-      blas bzip2 ccache cmake colpack curl ctags eigen hdf5 json_c lp_solve lzma lzo
++      openblasCompat bzip2 ccache cmake colpack curl ctags eigen hdf5 json_c lp_solve lzma lzo
+       protobuf nlopt snappy swig (libarchive.dev) liblapack libxml2
+     ]
+     ++ optionals (pythonSupport) (with pythonPackages; [ python ply numpy ])
 ```
