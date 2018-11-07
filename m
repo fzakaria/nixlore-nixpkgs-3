@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gin-config: init
-Date: Wed, 07 Nov 2018 13:08:30 +0000
-Message-ID: <49676.r172478347@nixpkgs.nixlore.dev>
-In-Reply-To: <49676@nixpkgs.nixlore.dev>
-References: <49676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
+Date: Wed, 07 Nov 2018 13:10:36 +0000
+Message-ID: <49591.merged.1541596236@nixpkgs.nixlore.dev>
+In-Reply-To: <49591@nixpkgs.nixlore.dev>
+References: <49591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676#pullrequestreview-172478347
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Except my comment regarding `tensorflow` I'm :+1:
+Merged into master as ae50efe353192b35a51957c2e34266576a49ba34.
