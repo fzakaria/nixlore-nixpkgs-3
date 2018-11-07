@@ -1,37 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 07 Nov 2018 12:14:35 +0000
-Message-ID: <49776.c436604172@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: 4.15 -> 4.16
+Date: Wed, 07 Nov 2018 12:16:28 +0000
+Message-ID: <49757.c436604608@nixpkgs.nixlore.dev>
+In-Reply-To: <49757@nixpkgs.nixlore.dev>
+References: <49757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436604172
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49757#issuecomment-436604608
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using openblas instead of blas seems to work here (I can compile it locally).
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49757&attempt_id=325eea82-28b7-4c6f-9c73-159e5fb9020a)
+
+Attempted: tests.i3wm
+
+Partial log (click to expand)
 ```
---- a/pkgs/applications/science/machine-learning/shogun/default.nix
-+++ b/pkgs/applications/science/machine-learning/shogun/default.nix
-@@ -2,7 +2,7 @@
- # data, compression
- , bzip2, curl, hdf5, json_c, lzma, lzo, protobuf, snappy
- # maths
--, blas, eigen, nlopt, lp_solve, colpack
-+, openblasCompat, eigen, nlopt, lp_solve, colpack
- # libraries
- , libarchive, liblapack, libxml2
- # extra support
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-   CCACHE_DIR=".ccache";
- 
-   buildInputs = with lib; [
--      blas bzip2 ccache cmake colpack curl ctags eigen hdf5 json_c lp_solve lzma lzo
-+      openblasCompat bzip2 ccache cmake colpack curl ctags eigen hdf5 json_c lp_solve lzma lzo
-       protobuf nlopt snappy swig (libarchive.dev) liblapack libxml2
-     ]
-     ++ optionals (pythonSupport) (with pythonPackages; [ python ply numpy ])
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 44.32s
+cleaning up
+killing machine (pid 631)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/v30dx4lr2n2311jfl8h4p0xn22yjpvnp-vm-test-run-i3wm
 ```
