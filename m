@@ -1,27 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pgcli: 1.11.0 -> 2.0.0
-Date: Wed, 07 Nov 2018 13:57:40 +0000
-Message-ID: <49853.r172498600@nixpkgs.nixlore.dev>
-In-Reply-To: <49853@nixpkgs.nixlore.dev>
-References: <49853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Integration of kernels and extensions with jupyter
+Date: Wed, 07 Nov 2018 14:00:29 +0000
+Message-ID: <49807.c436631728@nixpkgs.nixlore.dev>
+In-Reply-To: <49807@nixpkgs.nixlore.dev>
+References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49853#pullrequestreview-172498600
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807#issuecomment-436631728
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+`ansible-kernel` depends on https://github.com/NixOS/nixpkgs/pull/49764 being move to `python-modules` for python 2.7 and 3+ support.
 
-Especially major bumps of Python modules in `nixpkgs` are unfortunately quite error-prone.
-I identified the following packages that seem to break with `prompt_toolkit` bumped to 2.x:
-
-* `pkgs.haxor-news`
-* `pkgs.pythonPackages.ptpython`
-* `pkgs.xonsh` (`pygments` is missing, this **may** be happening because of the removed `pygments` in `prompt_tools`, but in that case it's certainly an issue of `xonsh`)
-* `pkgs.python3Packages.jupyterhub` (same as above)
-
-It would be great if you could fix these packages (or provide `pythonPackages.prompt_tools` and `pythonPackages.prompt_tools2` temporarily until all affected packages support v2).
-
-Feel free to ping me if I can help you :)
+Here is the error I get (due to using python2.7 for 3 packages)
+```
+  File "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/lib/python3.6/re.py", line 142, in <module>
+    class RegexFlag(enum.IntFlag):
+AttributeError: module 'enum' has no attribute 'IntFlag'
+```
