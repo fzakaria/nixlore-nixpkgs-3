@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
-Date: Tue, 06 Nov 2018 23:32:11 +0000
-Message-ID: <49573.c436448188@nixpkgs.nixlore.dev>
-In-Reply-To: <49573@nixpkgs.nixlore.dev>
-References: <49573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
+Date: Wed, 07 Nov 2018 01:59:27 +0000
+Message-ID: <49586.c436476453@nixpkgs.nixlore.dev>
+In-Reply-To: <49586@nixpkgs.nixlore.dev>
+References: <49586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-436448188
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-436476453
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, there is something wrong with the bot. Is it down?
+@GrahamcOfBorg build uriparser mumble mxnet
+
+edit: ×2 due to previous ofborg hiccup
