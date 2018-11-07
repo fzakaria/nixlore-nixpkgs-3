@@ -1,69 +1,67 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] glfw: add cf-private on darwin
-Date: Wed, 07 Nov 2018 19:30:32 +0000
-Message-ID: <49880.patch.388a868d6db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] keybase: add cf-private on darwin
+Date: Wed, 07 Nov 2018 19:30:33 +0000
+Message-ID: <49880.patch.be9fc0d66964@nixpkgs.nixlore.dev>
 In-Reply-To: <49880@nixpkgs.nixlore.dev>
 References: <49880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/388a868d6db2e5fb7dac0cf7a7c22265262e32f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/be9fc0d669641c7e3747c37b8419beb93fa5bc0e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
     Undefined symbols for architecture x86_64:
-      "_NSDefaultRunLoopMode", referenced from:
-          __glfwPlatformPollEvents in cocoa_window.m.o
-          __glfwPlatformWaitEvents in cocoa_window.m.o
-          __glfwPlatformWaitEventsTimeout in cocoa_window.m.o
-      "_OBJC_CLASS_$_NSArray", referenced from:
-          objc-class-ref in cocoa_window.m.o
-      "_OBJC_CLASS_$_NSDate", referenced from:
-          objc-class-ref in cocoa_window.m.o
+      "_OBJC_CLASS_$_NSData", referenced from:
+          objc-class-ref in _x002.o
+      "_OBJC_CLASS_$_NSDictionary", referenced from:
+          objc-class-ref in _x002.o
+      "_OBJC_CLASS_$_NSURL", referenced from:
+          objc-class-ref in _x002.o
     ld: symbol(s) not found for architecture x86_64
 ---
- pkgs/development/libraries/glfw/3.x.nix | 8 ++++++--
- pkgs/top-level/all-packages.nix         | 5 ++++-
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 13 +++++++++----
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
-index 8d4d4d10038a..9cbc60dcef5a 100644
---- a/pkgs/development/libraries/glfw/3.x.nix
-+++ b/pkgs/development/libraries/glfw/3.x.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, fetchFromGitHub, cmake, libGL, libXrandr, libXinerama, libXcursor, libX11
--, darwin, fixDarwinDylibNames
-+, cf-private, Cocoa, Kernel, fixDarwinDylibNames
- }:
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 555244bc38cd..720c382ebd67 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub
+-, AVFoundation ? null, AudioToolbox ? null, ImageIO ? null, CoreMedia ? null
+-, Foundation ? null, CoreGraphics ? null, MediaToolbox ? null }:
++{ stdenv, lib, buildGoPackage, fetchFromGitHub, cf-private
++, AVFoundation, AudioToolbox, ImageIO, CoreMedia
++, Foundation, CoreGraphics, MediaToolbox
++}:
  
- stdenv.mkDerivation rec {
-@@ -21,7 +21,11 @@ stdenv.mkDerivation rec {
+ buildGoPackage rec {
+   name = "keybase-${version}";
+@@ -18,7 +19,11 @@ buildGoPackage rec {
+     sha256 = "1sw6v3vf544vp8grw8p287cx078mr9v0v1wffcj6f9p9shlwj7ic";
+   };
  
-   buildInputs = [
-     libX11 libXrandr libXinerama libXcursor
--  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Cocoa Kernel fixDarwinDylibNames ]);
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Cocoa Kernel fixDarwinDylibNames
-+    # Needed for NSDefaultRunLoopMode symbols.
+-  buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
++  buildInputs = lib.optionals stdenv.isDarwin [
++    AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox
++    # Needed for OBJC_CLASS_$_NSData symbols.
 +    cf-private
 +  ];
+   buildFlags = [ "-tags production" ];
  
-   cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
- 
+   meta = with stdenv.lib; {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84ca9cd8161e..0ec669de21ef 100644
+index 0ec669de21ef..537a1b8cdcf4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9731,7 +9731,10 @@ with pkgs;
+@@ -3594,6 +3594,7 @@ with pkgs;
+   kexectools = callPackage ../os-specific/linux/kexectools { };
  
-   glfw = glfw3;
-   glfw2 = callPackage ../development/libraries/glfw/2.x.nix { };
--  glfw3 = callPackage ../development/libraries/glfw/3.x.nix { };
-+  glfw3 = callPackage ../development/libraries/glfw/3.x.nix {
+   keybase = callPackage ../tools/security/keybase {
 +    inherit (darwin) cf-private;
-+    inherit (darwin.apple_sdk.frameworks) Cocoa Kernel;
-+  };
- 
-   glibc = callPackage ../development/libraries/glibc {
-     installLocales = config.glibc.locales or false;
+     # Reasoning for the inherited apple_sdk.frameworks:
+     # 1. specific compiler errors about: AVFoundation, AudioToolbox, MediaToolbox
+     # 2. the rest are added from here: https://github.com/keybase/client/blob/68bb8c893c5214040d86ea36f2f86fbb7fac8d39/go/chat/attachments/preview_darwin.go#L7
