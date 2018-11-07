@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zathura-pdf-mupdf: 0.3.3 -> 0.3.4
-Date: Wed, 07 Nov 2018 08:35:15 +0000
-Message-ID: <49823.c436545546@nixpkgs.nixlore.dev>
-In-Reply-To: <49823@nixpkgs.nixlore.dev>
-References: <49823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
+Date: Wed, 07 Nov 2018 08:37:57 +0000
+Message-ID: <49858.c436546248@nixpkgs.nixlore.dev>
+In-Reply-To: <49858@nixpkgs.nixlore.dev>
+References: <49858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49823#issuecomment-436545546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#issuecomment-436546248
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49823&attempt_id=9a7322a6-4a65-4cf7-aeb7-f5fb24129096)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49858&attempt_id=6a26f805-d6f6-4466-84eb-c0b2e0acc762)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: zathura
+Attempted: matrix-synapse
 
 Partial log (click to expand)
 ```
+wrapping `/nix/store/b7p5j0appl83kp0cpkr9r7rc4da77liy-matrix-synapse-0.33.8/bin/move_remote_media_to_new_store.py'...
+wrapping `/nix/store/b7p5j0appl83kp0cpkr9r7rc4da77liy-matrix-synapse-0.33.8/bin/register_new_matrix_user'...
+wrapping `/nix/store/b7p5j0appl83kp0cpkr9r7rc4da77liy-matrix-synapse-0.33.8/bin/hash_password'...
+wrapping `/nix/store/b7p5j0appl83kp0cpkr9r7rc4da77liy-matrix-synapse-0.33.8/bin/synapse_port_db'...
+running install tests
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+-------------------------------------------------------------------------------
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+PASSED
+pytestcachePhase
 ```
