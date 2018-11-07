@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
-Date: Wed, 07 Nov 2018 08:08:54 +0000
-Message-ID: <49586.c436538724@nixpkgs.nixlore.dev>
-In-Reply-To: <49586@nixpkgs.nixlore.dev>
-References: <49586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.snapcast: init at 2.0.9
+Date: Wed, 07 Nov 2018 08:09:32 +0000
+Message-ID: <49591.c436538851@nixpkgs.nixlore.dev>
+In-Reply-To: <49591@nixpkgs.nixlore.dev>
+References: <49591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-436538724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49591#issuecomment-436538851
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49586&attempt_id=aac00f6b-3fc6-4130-917d-c9b269331b23)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49591&attempt_id=a34d01da-1e0e-4fd2-86dd-04aa75379e84)
 
-Attempted: uriparser, mumble, mxnet
+Attempted: tests.home-assistant
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libcelt0.so.0.11.0
-shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/liblink.so
-shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libmanual.so
-shrinking /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib/libmumble.so.1.2.19
-gzipping man pages under /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/lib  /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19/bin
-patching script interpreter paths in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19
-checking for references to /build in /nix/store/i809ifbyp37878b83sxcf2lw55mg52mc-mumble-1.2.19...
-error: build of '/nix/store/f69msjq3p2fvdwy8x2m5bqir4v93gzwb-mxnet-1.2.1.drv' failed
+killing hass (pid 597)
+
+### home-assistant.log ###
+2018-11-07 08:09:27 WARNING (MainThread) [homeassistant.bootstrap] Skipping pip installation of required modules. This may cause issues
+2018-11-07 08:09:27 WARNING (MainThread) [homeassistant.components.http] legacy_api_password support has been enabled. If you don't require it, remove the 'api_password' from your http config.
+2018-11-07 08:09:30 WARNING (MainThread) [hbmqtt.mqtt.protocol.handler] BrokerProtocolHandler Unhandled exception in reader coro: IncompleteReadError('0 bytes read on a total of 1 expected bytes',)
+
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/wcavmynsv5p981p5vdbsycjdh4405lgs-vm-test-run-home-assistant
 ```
