@@ -1,70 +1,31 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] opencv: add cf-private on darwin
-Date: Wed, 07 Nov 2018 19:30:36 +0000
-Message-ID: <49880.patch.14e41fe461ae@nixpkgs.nixlore.dev>
-In-Reply-To: <49880@nixpkgs.nixlore.dev>
-References: <49880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Add plugins I use on daily basis
+Date: Wed, 07 Nov 2018 19:31:38 +0000
+Message-ID: <49879.c436749023@nixpkgs.nixlore.dev>
+In-Reply-To: <49879@nixpkgs.nixlore.dev>
+References: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880/commits/14e41fe461ae756a2e274d6dbf91ee9e58212fa6
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879#issuecomment-436749023
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    Undefined symbols for architecture x86_64:
-      "_NSDefaultRunLoopMode", referenced from:
-          _cvWaitKey in window_cocoa.mm.o
-      "_OBJC_CLASS_$_NSDate", referenced from:
-          objc-class-ref in window_cocoa.mm.o
-          objc-class-ref in cap_qtkit.mm.o
-      "_OBJC_CLASS_$_NSDictionary", referenced from:
-          objc-class-ref in window_cocoa.mm.o
-          objc-class-ref in cap_qtkit.mm.o
-      "_OBJC_CLASS_$_NSMutableDictionary", referenced from:
-          objc-class-ref in window_cocoa.mm.o
-      "_OBJC_CLASS_$_NSRunLoop", referenced from:
-          objc-class-ref in cap_qtkit.mm.o
-      "_OBJC_CLASS_$_NSTimer", referenced from:
-          objc-class-ref in cap_qtkit.mm.o
-    ld: symbol(s) not found for architecture x86_64
----
- pkgs/development/libraries/opencv/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix               | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49879&attempt_id=4f852ca2-6e07-4e54-bed5-e68db5c05da4)
 
-diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
-index 66a840fa2a9e..4532285e53dc 100644
---- a/pkgs/development/libraries/opencv/default.nix
-+++ b/pkgs/development/libraries/opencv/default.nix
-@@ -10,7 +10,7 @@
- , enableFfmpeg ? false, ffmpeg
- , enableGStreamer ? false, gst_all_1
- , enableEigen ? true, eigen
--, darwin
-+, cf-private, Cocoa, QTKit
- }:
- 
- let
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional enableFfmpeg ffmpeg
-     ++ lib.optionals enableGStreamer (with gst_all_1; [ gstreamer gst-plugins-base ])
-     ++ lib.optional enableEigen eigen
--    ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Cocoa QTKit ])
-+    ++ lib.optionals stdenv.isDarwin [ Cocoa QTKit cf-private /* For NSDefaultRunLoopMode */ ]
-     ;
- 
-   propagatedBuildInputs = lib.optional enablePython pythonPackages.numpy;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d4a54fca911b..6cbc98dcd42c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11626,6 +11626,8 @@ with pkgs;
- 
-   opencv = callPackage ../development/libraries/opencv {
-     ffmpeg = ffmpeg_2;
-+    inherit (darwin) cf-private;
-+    inherit (darwin.apple_sdk.frameworks) Cocoa QTKit;
-   };
- 
-   opencv3 = callPackage ../development/libraries/opencv/3.x.nix {
+Attempted: vimPlugins.yats-vim, vimPlugins.zoomwintab-vim, vimPlugins.vissort-vim, vimPlugins.vim-colemak, vimPlugins.vim-better-whitespace, vimPlugins.traces-vim, vimPlugins.PreserveNoEOL, vimPlugins.pig-vim, vimPlugins.emmet-vim, vimPlugins.vim-terraform, vimPlugins.direnv-vim
+
+Partial log (click to expand)
+```
+/nix/store/xjk9n78axzqkmqgjplvps0xh9l63l6cy-vimplugin-zoomwintab-vim-2018-04-14
+/nix/store/qkpfjdypcqliz6ch9cdz29qk3w8fgkg8-vimplugin-vissort-vim-2014-01-31
+/nix/store/m7qwng5xf8yhmij9y54z0px36dwlqacp-vimplugin-vim-colemak-2016-10-16
+/nix/store/b4v66qx15k6aaw95kfamsllffyfsv282-vimplugin-vim-better-whitespace-2018-06-11
+/nix/store/v92b0gvhv4lsc46jdw3v8c58w0idm1vd-vimplugin-traces-vim-2018-10-14
+/nix/store/8clvgmddwg67ghm4jgiwni2vsv7s21zv-vimplugin-PreserveNoEOL-2013-06-14
+/nix/store/2xc52ss6ys0xs7nfrlh3nk827pippdh6-vimplugin-pig-vim-2017-06-08
+/nix/store/cxz3q4hiqgbagzc3dpwkcz0crhkphafk-vimplugin-emmet-vim-2018-10-06
+/nix/store/crgwcl24qxi7m7whqqzk1b38ah2r89s4-vimplugin-vim-terraform-2018-08-02
+/nix/store/sif4bda3mqkypgxgdshbh5sq4nmlyq5y-vimplugin-direnv-vim-2017-12-29
+```
