@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 07 Nov 2018 19:41:39 +0000
-Message-ID: <49776.c436752032@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.12.3 -> 1.14.0
+Date: Wed, 07 Nov 2018 19:52:03 +0000
+Message-ID: <49878.c436755296@nixpkgs.nixlore.dev>
+In-Reply-To: <49878@nixpkgs.nixlore.dev>
+References: <49878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-436752032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49878#issuecomment-436755296
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=7ad9a041-fc72-4e7e-80f3-f0d07a423924)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49878&attempt_id=4964f5bf-c2cf-4434-a4c4-ea26516f970b)
 
-Attempted: liblapack, shogun
+The following builds were skipped because they don't evaluate on aarch64-linux: makemkv
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0/lib/cmake/lapack-3.8.0/lapack-config-version.cmake
--- Installing: /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0/lib/pkgconfig/blas.pc
--- Installing: /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0/lib/libblas.a
--- Installing: /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0/lib/liblapack.a
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0/lib
-patching script interpreter paths in /nix/store/d4qsxly2syvlji6likwl53yxb1b6j5bw-liblapack-3.8.0
-cannot build derivation '/nix/store/bmabvfgglparcmcjcr6ygyl2wvs6843b-shogun-6.0.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/bmabvfgglparcmcjcr6ygyl2wvs6843b-shogun-6.0.0.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
