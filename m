@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune: 1.4.0 -> 1.5.0
-Date: Wed, 07 Nov 2018 19:01:12 +0000
-Message-ID: <49848.c436739163@nixpkgs.nixlore.dev>
-In-Reply-To: <49848@nixpkgs.nixlore.dev>
-References: <49848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: 4.0.9 -> 2018-11-04
+Date: Wed, 07 Nov 2018 19:06:09 +0000
+Message-ID: <49860.rc231637466@nixpkgs.nixlore.dev>
+In-Reply-To: <49860.rc231449060@nixpkgs.nixlore.dev>
+References: <49860@nixpkgs.nixlore.dev> <49860.rc231449060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49848#issuecomment-436739163
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49860#discussion_r231637466
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've reverted the `runhook {preInstall,postInstall}` because it breaks [reason](https://github.com/nixos/nixpkgs/blob/6236d544146d8d447b688bdc8b3aa97afb3f20cc/pkgs/development/compilers/reason/default.nix#L27)
+> diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
+> @@ -1,36 +1,38 @@
+> [...]
+> +, xz
+> +}:
+>  
+> -let
+> -  version = "4.0.9";
+> -in
+>  stdenv.mkDerivation rec {
+> +  version = "2018-11-04";
+
+Good point!  Based on the guidelines, I put the `unstable` in the package name, not version, but :+1:
