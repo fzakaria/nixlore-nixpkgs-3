@@ -1,34 +1,52 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Add plugins I use on daily basis
-Date: Wed, 07 Nov 2018 19:29:36 +0000
-Message-ID: <49879@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] vimPlugins.direnv-vim: init at 2017-12-29
+Date: Wed, 07 Nov 2018 19:29:37 +0000
+Message-ID: <49879.patch.644c864637d4@nixpkgs.nixlore.dev>
+In-Reply-To: <49879@nixpkgs.nixlore.dev>
+References: <49879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49879/commits/644c864637d438a5c8f23c26b82d3ea8d72e36aa
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Importing plugins that I've been using in my custom [plugin list](https://github.com/kalbasit/shabka/blob/80c7900964e85efdd42d832d7da046ee9dd3e1c4/modules/home/software/neovim/plugins.lib.nix).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/vim-plugins/generated.nix    | 10 ++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49879
-base-commit: efe6322ce4cbae8427e202518736b7cd10529873
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index d9ceb20e9412..7da7f0931901 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -436,6 +436,16 @@
+     };
+   };
+ 
++  direnv-vim = buildVimPluginFrom2Nix {
++    name = "direnv-vim-2017-12-29";
++    src = fetchFromGitHub {
++      owner = "direnv";
++      repo = "direnv.vim";
++      rev = "4d6271f0facd57a478c0d02895775dc01f577c5c";
++      sha256 = "1vfg4hrxbqc96w694cn9gzjvwkscd111fp6dqlh7wpd2z3ciw07h";
++    };
++  };
++
+   echodoc-vim = buildVimPluginFrom2Nix {
+     name = "echodoc-vim-2018-10-20";
+     src = fetchFromGitHub {
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 33049c834a26..74a7b06b4dd7 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -42,6 +42,7 @@ derekelkins/agda-vim
+ derekwyatt/vim-scala
+ dhruvasagar/vim-table-mode
+ digitaltoad/vim-jade
++direnv/direnv.vim
+ dleonard0/pony-vim-syntax
+ dracula/vim
+ drmingdrmer/xptemplate
