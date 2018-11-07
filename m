@@ -1,33 +1,47 @@
-From: "bartelsielski" <bartelsielski@users.noreply.github.com>
+From: "Bartel Sielski" <bartel.sielski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcpcd: add extraFlags option
-Date: Wed, 07 Nov 2018 21:24:52 +0000
-Message-ID: <49885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcpcd: add extraFlags option
+Date: Wed, 07 Nov 2018 21:24:53 +0000
+Message-ID: <49885.patch.3047e2f38b8e@nixpkgs.nixlore.dev>
+In-Reply-To: <49885@nixpkgs.nixlore.dev>
+References: <49885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885/commits/3047e2f38b8e3aad20e08652a0d21afc506cb9d7
 X-GitHub-Login: bartelsielski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow passing of additional command line flags to the dhcpcd daemon.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/dhcpcd.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49885
-base-commit: 83aad784a78a06f7f40a8a797f499bc0507c1c25
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index efdbca5d52e8..0f878d0c4253 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -136,6 +136,15 @@ in
+       '';
+     };
+ 
++    networking.dhcpcd.extraFlags = mkOption {
++      type = types.listOf types.str;
++      default = [];
++      example = [ "--ipv6only" ];
++      description = ''
++         Additional command line flags to be passed to the dhcpcd daemon.
++      '';
++    };
++
+     networking.dhcpcd.runHook = mkOption {
+       type = types.lines;
+       default = "";
+@@ -177,7 +186,7 @@ in
+         serviceConfig =
+           { Type = "forking";
+             PIDFile = "/run/dhcpcd.pid";
+-            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
++            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf} ${toString cfg.extraFlags}";
+             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
+             Restart = "always";
+           };
