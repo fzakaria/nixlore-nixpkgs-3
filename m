@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-synapse: prepare for python3 switch
-Date: Wed, 07 Nov 2018 06:20:11 +0000
-Message-ID: <48695.c436516818@nixpkgs.nixlore.dev>
-In-Reply-To: <48695@nixpkgs.nixlore.dev>
-References: <48695@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud doesn't create the needed groups
+Date: Wed, 07 Nov 2018 07:21:03 +0000
+Message-ID: <48881.c436528354@nixpkgs.nixlore.dev>
+In-Reply-To: <48881@nixpkgs.nixlore.dev>
+References: <48881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48695#issuecomment-436516818
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48881#issuecomment-436528354
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48695&attempt_id=783d2535-b850-4ea3-bae4-cd97ed073cfb)
-
-Attempted: matrix-synapse
-
-Partial log (click to expand)
+I've enabled nginx and deployed nextcloud on one of my machine. A quick run in journalctl shows no error (and nextcloud yet I can't access the webUI. Is there anything required to enable the webui ?
 ```
-wrapping `/nix/store/f81rsdr39nwnlxjl730zj52jdyaj2f78-matrix-synapse-0.33.8/bin/move_remote_media_to_new_store.py'...
-wrapping `/nix/store/f81rsdr39nwnlxjl730zj52jdyaj2f78-matrix-synapse-0.33.8/bin/register_new_matrix_user'...
-wrapping `/nix/store/f81rsdr39nwnlxjl730zj52jdyaj2f78-matrix-synapse-0.33.8/bin/synapse_port_db'...
-wrapping `/nix/store/f81rsdr39nwnlxjl730zj52jdyaj2f78-matrix-synapse-0.33.8/bin/synctl'...
-running install tests
+           └─phpfpm.slice
+             └─phpfpm-nextcloud.service
+               ├─683 php-fpm: master process (/nix/store/1645dgx0032hqsf0m923miz55nsd86fv-phpfpm-nextcloud.conf)
+               ├─690 php-fpm: pool nextcloud
+               └─691 php-fpm: pool nextcloud
 
--------------------------------------------------------------------------------
-
-PASSED
-pytestcachePhase
 ```
+I've used a fake domainName "toto.com" since my server has no domain. Could that be it ? should I address it by its IP instead ?
