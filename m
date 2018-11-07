@@ -1,44 +1,31 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numpy: fix high cpu count bug
-Date: Wed, 07 Nov 2018 21:30:27 +0000
-Message-ID: <49888.patch.0d2483f0593e@nixpkgs.nixlore.dev>
-In-Reply-To: <49888@nixpkgs.nixlore.dev>
-References: <49888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtmanager: 1.5.1 -> 2.0.0
+Date: Wed, 07 Nov 2018 21:35:28 +0000
+Message-ID: <49886.c436785708@nixpkgs.nixlore.dev>
+In-Reply-To: <49886@nixpkgs.nixlore.dev>
+References: <49886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49888/commits/0d2483f0593ed795e6fbf14e71549a1103e331f1
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49886#issuecomment-436785708
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numpy/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49886&attempt_id=89a8a096-9a2a-45ce-843b-70d39b63c4f6)
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index c66650c0abf2..f6c9b859e4a9 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchPypi, python, buildPythonPackage, isPyPy, gfortran, pytest, blas }:
-+{ stdenv, lib, fetchPypi, fetchpatch, python, buildPythonPackage, isPyPy, gfortran, pytest, blas }:
- 
- buildPythonPackage rec {
-   pname = "numpy";
-@@ -14,7 +14,14 @@ buildPythonPackage rec {
-   nativeBuildInputs = [ gfortran pytest ];
-   buildInputs = [ blas ];
- 
--  patches = lib.optionals (python.hasDistutilsCxxPatch or false) [
-+  patches = [
-+    # fix a bug with high cpu count (https://github.com/numpy/numpy/issues/12087)
-+    (fetchpatch {
-+      name = "limit-default-for-get_num_build_jobs-to-8.patch";
-+      url = "https://github.com/numpy/numpy/commit/4c05fed01c68a305abf62135695bc61606746683.patch";
-+      sha256 = "1j2jlaibbx1fjszxzkgxrz7k8id34kg3gbc2fh4ib6y7hfnbqqz5";
-+    })
-+  ] ++ lib.optionals (python.hasDistutilsCxxPatch or false) [
-     # We patch cpython/distutils to fix https://bugs.python.org/issue1222585
-     # Patching of numpy.distutils is needed to prevent it from undoing the
-     # patch to distutils.
+Attempted: virtmanager
+
+Partial log (click to expand)
+```
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/share/virt-manager/virt-install: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python3"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/share/virt-manager/virt-manager: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python3"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/share/virt-manager/virt-xml: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python3"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/bin/.virt-xml-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/bin/.virt-manager-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/bin/.virt-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/bin/.virt-convert-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0/bin/.virt-clone-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0...
+/nix/store/d7a68103pri7447bhyvfd131dc5jl0fr-virt-manager-2.0.0
+```
