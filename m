@@ -1,18 +1,31 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bazel: support tools/bazel workspace bootstrap scripts
-Date: Wed, 07 Nov 2018 21:27:47 +0000
-Message-ID: <49799.c436783524@nixpkgs.nixlore.dev>
+Date: Wed, 07 Nov 2018 21:28:01 +0000
+Message-ID: <49799.c436783595@nixpkgs.nixlore.dev>
 In-Reply-To: <49799@nixpkgs.nixlore.dev>
 References: <49799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49799#issuecomment-436783524
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49799#issuecomment-436783595
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the changes, that seems like a necessary feature.
-I refactored things a bit. Feel free to review.
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49799&attempt_id=c94dfb2f-2dc8-4a18-a574-d83f95565ba0)
 
-@GrahamcOfBorg build bazel
+The following builds were skipped because they don't evaluate on aarch64-linux: bazel
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
