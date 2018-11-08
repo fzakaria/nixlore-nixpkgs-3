@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xidlehook: 0.5.0 -> 0.6.0
-Date: Thu, 08 Nov 2018 17:17:01 +0000
-Message-ID: <49916.c437082841@nixpkgs.nixlore.dev>
-In-Reply-To: <49916@nixpkgs.nixlore.dev>
-References: <49916@nixpkgs.nixlore.dev>
+Subject: firefox.unwrapped.updateScript seems to fail
+Date: Thu, 08 Nov 2018 17:21:56 +0000
+Message-ID: <49920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49916#issuecomment-437082841
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49920
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49916&attempt_id=365496ec-b39c-467a-9c48-9906177b0192)
+## Issue description
 
-Attempted: xidlehook
+Updater script tries to build `firefox-unwrapped` as an attribute name and fails, to the best of my knowledge.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0
-shrinking /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0/bin/xidlehook
-shrinking RPATHs of ELF executables and libraries in /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0
-shrinking /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0/bin/xidlehook
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0/bin
-patching script interpreter paths in /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0
-checking for references to /build in /nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0...
-/nix/store/z1wav3ay5dfvqpjym2skldfivcsdzhzx-xidlehook-0.6.0
-```
+### Steps to reproduce
+
+Build and run `firefox.unwrapped.updateScript`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(raskin): `""`
+ - nixpkgs: `/home/repos/nixpkgs`
+
+Indeed I do not use channels now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49920
