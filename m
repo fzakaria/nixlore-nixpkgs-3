@@ -1,16 +1,15 @@
-From: "ilius" <ilius@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtbase: qmake binary is not linked to ~/.nix-profile/bin/
-Date: Thu, 08 Nov 2018 10:13:27 +0000
-Message-ID: <49847.c436942975@nixpkgs.nixlore.dev>
-In-Reply-To: <49847@nixpkgs.nixlore.dev>
-References: <49847@nixpkgs.nixlore.dev>
+Subject: Re: fprintd-enroll can't use fprintd.conf
+Date: Thu, 08 Nov 2018 10:19:45 +0000
+Message-ID: <49872.c436944829@nixpkgs.nixlore.dev>
+In-Reply-To: <49872@nixpkgs.nixlore.dev>
+References: <49872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49847#issuecomment-436942975
-X-GitHub-Login: ilius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49872#issuecomment-436944829
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess build tools like qmake, make, gcc and g++ are not meant to be run outside nix packages in Nix world (like we compile programs in typical Linux distros)
-I that correct?
+The missing config shouldn't be a problem — it's only necessary for specifying alternative storage types, and if missing it will use the default settings. Do you have any problems other than this warning showing up?
