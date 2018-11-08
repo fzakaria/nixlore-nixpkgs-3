@@ -1,35 +1,29 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] tradcpp: add license
-Date: Thu, 08 Nov 2018 20:06:49 +0000
-Message-ID: <49937.patch.e707443caa7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] xcbuild: add license
+Date: Thu, 08 Nov 2018 20:06:50 +0000
+Message-ID: <49937.patch.361f3cb2fa13@nixpkgs.nixlore.dev>
 In-Reply-To: <49937@nixpkgs.nixlore.dev>
 References: <49937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/e707443caa7ab1d6535416d6e2a0aa359d57030d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/361f3cb2fa13a1328d9470a612417a48fffe7bf5
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/tradcpp/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/tools/xcbuild/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/tradcpp/default.nix b/pkgs/development/tools/tradcpp/default.nix
-index 8cde662b14c3..64a97ad00873 100644
---- a/pkgs/development/tools/tradcpp/default.nix
-+++ b/pkgs/development/tools/tradcpp/default.nix
-@@ -13,9 +13,10 @@ stdenv.mkDerivation {
-   preConfigure = "autoconf";
-   patches = [ ./tradcpp-configure.patch ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A traditional (K&R-style) C macro preprocessor";
--    platforms = stdenv.lib.platforms.all;
-+    platforms = platforms.all;
-+    license = licenses.bsd2;
+diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+index 3f7b21be005d..e71375402c70 100644
+--- a/pkgs/development/tools/xcbuild/default.nix
++++ b/pkgs/development/tools/xcbuild/default.nix
+@@ -62,5 +62,6 @@ in stdenv.mkDerivation rec {
+     homepage = https://github.com/facebook/xcbuild;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ copumpkin matthewbauer ];
++    license = with licenses; [ bsd2 bsd3 ];
    };
- 
  }
