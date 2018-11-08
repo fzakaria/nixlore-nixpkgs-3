@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rspamd: add hyperscan, drop obsoleted dependencies
-Date: Thu, 08 Nov 2018 16:35:56 +0000
-Message-ID: <49915.c437062486@nixpkgs.nixlore.dev>
-In-Reply-To: <49915@nixpkgs.nixlore.dev>
-References: <49915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xidlehook: 0.5.0 -> 0.6.0
+Date: Thu, 08 Nov 2018 16:36:59 +0000
+Message-ID: <49916.c437062880@nixpkgs.nixlore.dev>
+In-Reply-To: <49916@nixpkgs.nixlore.dev>
+References: <49916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#issuecomment-437062486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49916#issuecomment-437062880
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49915&attempt_id=b7a0acaf-4c6a-4dab-b24a-964543c8b60b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49916&attempt_id=018bb12d-e389-4553-b0ab-a69a19535c67)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: rspamd
+Attempted: xidlehook
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0
+shrinking /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0/bin/xidlehook
+shrinking RPATHs of ELF executables and libraries in /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0
+shrinking /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0/bin/xidlehook
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0/bin
+patching script interpreter paths in /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0
+checking for references to /build in /nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0...
+warning: working around a Linux kernel bug by creating a hole of 1822720 bytes in ‘/nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0/bin/xidlehook’
+/nix/store/n8f7c9j63mv3zd8hliy5vp6sskzmp802-xidlehook-0.6.0
 ```
