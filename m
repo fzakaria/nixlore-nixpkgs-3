@@ -1,36 +1,38 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] rspamd: add hyperscan, drop obsoleted dependencies
-Date: Thu, 08 Nov 2018 16:07:31 +0000
-Message-ID: <49915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] rspamd: drop gmime dependency, it is not used anymore
+Date: Thu, 08 Nov 2018 16:07:32 +0000
+Message-ID: <49915.patch.ff5eba906ae7@nixpkgs.nixlore.dev>
+In-Reply-To: <49915@nixpkgs.nixlore.dev>
+References: <49915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915/commits/ff5eba906ae727d7b1d08190b5b8b124a53998e6
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add hyperscan support on x86_64 (and package hyperscan as well)
-Drop obsoleted gmime dependency
-Add options to enable fann/gd/openblas
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/rspamd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49915
-base-commit: be2e63edc46d79fd23e19aedde80d8ee062a4936
+diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+index b9dd07adde98..9cbe0a654142 100644
+--- a/pkgs/servers/mail/rspamd/default.nix
++++ b/pkgs/servers/mail/rspamd/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, cmake, perl
+-, file, glib, gmime, libevent, luajit, openssl, pcre, pkgconfig, sqlite, ragel, icu, libfann }:
++, file, glib, libevent, luajit, openssl, pcre, pkgconfig, sqlite, ragel, icu, libfann }:
+ 
+ let libmagic = file;  # libmagic provided by file package ATM
+ in
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
+-  buildInputs = [ glib gmime libevent libmagic luajit openssl pcre sqlite ragel icu libfann ];
++  buildInputs = [ glib libevent libmagic luajit openssl pcre sqlite ragel icu libfann ];
+ 
+   cmakeFlags = [
+     "-DDEBIAN_BUILD=ON"
