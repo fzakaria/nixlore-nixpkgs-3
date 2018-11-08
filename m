@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsyslog: 8.38.0 -> 8.39.0
-Date: Thu, 08 Nov 2018 22:49:25 +0000
-Message-ID: <49951.c437184771@nixpkgs.nixlore.dev>
-In-Reply-To: <49951@nixpkgs.nixlore.dev>
-References: <49951@nixpkgs.nixlore.dev>
+Subject: elmPackages.elm-0.19 is elm-0.18
+Date: Thu, 08 Nov 2018 22:50:16 +0000
+Message-ID: <49953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49951#issuecomment-437184771
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49953
+X-GitHub-Login: mrVanDalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49951&attempt_id=c8fe1fc5-9a89-4397-9e5f-c6a1494b9f16)
+## Issue description
 
-Attempted: rsyslog
+When I want to install elm-0.19 from 18.09 nix says it is version 0.19 but it is 0.18
 
-Partial log (click to expand)
+
+### Steps to reproduce
+
 ```
-shrinking /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/bin/logctl
-shrinking /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/bin/rscryutil
-shrinking /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/sbin/rsyslogd
-gzipping man pages under /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/lib  /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/bin  /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/sbin
-patching script interpreter paths in /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0
-checking for references to /build in /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0...
-moving /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/sbin/* to /nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0/bin
-/nix/store/803gdyj6j0l1jfni7kbbnz0ra3b64836-rsyslog-8.39.0
+$> nix-shell -p elmPackages.elm -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/18.09.tar.gz
+unpacking 'https://github.com/NixOS/nixpkgs/archive/18.09.tar.gz'...
+these paths will be fetched (2.18 MiB download, 13.70 MiB unpacked):
+  /nix/store/m4mx8yhbfscq34gfpplgn6f47l710i79-elm-0.19.0
+copying path '/nix/store/m4mx8yhbfscq34gfpplgn6f47l710i79-elm-0.19.0' from 'https://cache.nixos.org'...
+
+$> elm --version
+0.18.0
 ```
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.78, NixOS, 18.09.git.06fb025 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(palo): `""`
+ - channels(root): `"nixos-18.03.133245.d16a7abceb7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/49953
