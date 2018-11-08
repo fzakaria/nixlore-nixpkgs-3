@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spoofer: 1.3.3 -> 1.4.0
-Date: Thu, 08 Nov 2018 19:08:59 +0000
-Message-ID: <49930.c437119417@nixpkgs.nixlore.dev>
+Date: Thu, 08 Nov 2018 19:10:42 +0000
+Message-ID: <49930.c437119920@nixpkgs.nixlore.dev>
 In-Reply-To: <49930@nixpkgs.nixlore.dev>
 References: <49930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49930#issuecomment-437119417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49930#issuecomment-437119920
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49930&attempt_id=087c0ca4-b26c-443f-8f58-09e0023c338a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49930&attempt_id=9b40152c-c22d-4cd9-8221-1858bbe1c929)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: spoofer
+Attempted: spoofer
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[2]: Leaving directory '/build/spoofer-1.4.0'
+make[1]: Leaving directory '/build/spoofer-1.4.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0
+shrinking /nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0/bin/spoofer-prober
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0/bin
+patching script interpreter paths in /nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0
+checking for references to /build in /nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0...
+/nix/store/khav76p8zlbh0yzfiyqvy8zaqqs3qgzl-spoofer-1.4.0
 ```
