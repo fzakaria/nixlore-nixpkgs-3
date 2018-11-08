@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP?] ispc: use libcxxStdenv
-Date: Sat, 27 Oct 2018 09:26:35 +0000
-Message-ID: <28898.closed.1540632395@nixpkgs.nixlore.dev>
-In-Reply-To: <28898@nixpkgs.nixlore.dev>
-References: <28898@nixpkgs.nixlore.dev>
+Subject: Re: Installing vimNox still brings in lots of X libraries
+Date: Thu, 08 Nov 2018 09:21:55 +0000
+Message-ID: <28566.c436927277@nixpkgs.nixlore.dev>
+In-Reply-To: <28566@nixpkgs.nixlore.dev>
+References: <28566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/28898
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/28566#issuecomment-436927277
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+```vimNox``` no longer exists.
