@@ -1,28 +1,33 @@
-From: "maljub01" <maljub01@users.noreply.github.com>
+From: "Marwan Aljubeh" <marwan.aljubeh@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gem-config: add iconv
-Date: Thu, 08 Nov 2018 15:34:48 +0000
-Message-ID: <49910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gem-config: add iconv
+Date: Thu, 08 Nov 2018 15:34:49 +0000
+Message-ID: <49910.patch.f21c541666db@nixpkgs.nixlore.dev>
+In-Reply-To: <49910@nixpkgs.nixlore.dev>
+References: <49910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49910/commits/f21c541666db89dc4bdcb8b5ceda8a1907b747ad
 X-GitHub-Login: maljub01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49910
-base-commit: 57cb7663869b900d07f1f20b3cbd42b30c19db8c
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index b5aa0933c2e8..6f22b30f35fc 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -191,6 +191,10 @@ in
+         [ darwin.apple_sdk.frameworks.CoreServices ];
+   };
+ 
++  iconv = attrs: {
++    buildFlags = lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
++  };
++
+   # disable bundle install as it can't install anything in addition to what is
+   # specified in pkgs/applications/misc/jekyll/Gemfile anyway. Also do chmod_R
+   # to compensate for read-only files in site_template in nix store.
