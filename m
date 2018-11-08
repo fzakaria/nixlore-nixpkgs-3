@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skopeo: 0.1.31 -> 0.1.32
-Date: Thu, 08 Nov 2018 09:32:32 +0000
-Message-ID: <49897.c436930589@nixpkgs.nixlore.dev>
+Date: Thu, 08 Nov 2018 09:32:41 +0000
+Message-ID: <49897.c436930632@nixpkgs.nixlore.dev>
 In-Reply-To: <49897@nixpkgs.nixlore.dev>
 References: <49897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49897#issuecomment-436930589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49897#issuecomment-436930632
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49897&attempt_id=1ebfd41b-3d09-4089-9982-fc6c7d248986)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49897&attempt_id=0eaf5070-be7c-4af2-b0bf-4c07dda8f9c2)
 
 Attempted: skopeo
 
 Partial log (click to expand)
 ```
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-find: '/nix/store/v8fbs6rjqcnkrikyw15hkd49yhq5l2vp-skopeo-0.1.32': No such file or directory
-/nix/store/xb8z83abg9va9hhaldb28mfr94nzy6ss-skopeo-0.1.32-bin
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2dhrahil24gnniv5m9phfz7vykr50rlh-skopeo-0.1.32-bin/bin
+patching script interpreter paths in /nix/store/2dhrahil24gnniv5m9phfz7vykr50rlh-skopeo-0.1.32-bin
+checking for references to /build in /nix/store/2dhrahil24gnniv5m9phfz7vykr50rlh-skopeo-0.1.32-bin...
+shrinking RPATHs of ELF executables and libraries in /nix/store/k5kx8ii5al35fp8012k2hy6bgafxhhrk-skopeo-0.1.32-man
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/k5kx8ii5al35fp8012k2hy6bgafxhhrk-skopeo-0.1.32-man
+checking for references to /build in /nix/store/k5kx8ii5al35fp8012k2hy6bgafxhhrk-skopeo-0.1.32-man...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+/nix/store/2dhrahil24gnniv5m9phfz7vykr50rlh-skopeo-0.1.32-bin
 ```
