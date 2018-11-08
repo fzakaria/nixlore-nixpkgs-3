@@ -1,60 +1,19 @@
-From: "alesya-h" <alesya-h@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fixing ue4 package
-Date: Wed, 24 Oct 2018 06:12:22 +0000
-Message-ID: <17162.c432525890@nixpkgs.nixlore.dev>
-In-Reply-To: <17162@nixpkgs.nixlore.dev>
-References: <17162@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Thu, 08 Nov 2018 04:53:32 +0000
+Message-ID: <17126.c436873068@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17162#issuecomment-432525890
-X-GitHub-Login: alesya-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-436873068
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After spending some time trying to fix it myself I think the best approach is to use nix-shell rather than doing proper packaging. The furthest I got is the following shell.nix:
-```
-with import <nixpkgs> {};
-stdenv.mkDerivation rec {
-  name = "env";
+I was just hit by this. I spent quite some time trying to figure out how to enable ImageMagick to use the `Arial` font required by my software (which was a task by itself, because Linux font management still looks like purple magic to me).
 
-  # UE4_LINUX_USE_LIBCXX = "0";
-  UE_USE_SYSTEM_MONO = "1";
-  # SDL_VIDEO_X11_VISUALID = "";
+Eventually I found out that on my Gentoo system (which works with Arial just fine) it's provided by `corefonts` package, but I failed to find it in NixOS by looking at https://nixos.org/nixos/packages.html, and only discovered it by a series of searches on github and in a local `nixpkgs` repository.
 
-  common = [
-    libdrm
-    libGL libGL_driver mesa_noglu
-
-    xorg.libX11
-    xorg.libXau
-    xorg.libxcb
-    xorg.libXcursor
-    xorg.libXext
-    xorg.libXfixes
-    xorg.libXi
-    xorg.libXinerama
-    xorg.libXrandr
-    xorg.libXrender
-    xorg.libXScrnSaver
-    xorg.libXxf86vm
-    xorg.xextproto
-    xorg.xineramaproto
-  ];
-
-  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath([
-    stdenv.cc.cc.lib
-  ] ++ common);
-
-  buildInputs = ([
-    libtool
-    xdg-user-dirs
-    bashInteractive
-    pkgconfig
-    clang mono which
-
-    SDL2.dev
-  ] ++ common);
-}
-```
-On my laptop I can build the engine in that shell, it displays loading screen, and then exits with a message that it can't initialize opengl 4 window. It could be that it's purely because my laptop's intel gpu is not good enough for UE4. `SDL_VIDEO_X11_VISUALID=0x020 ./Engine/Binaries/Linux/UE4Editor -opengl3` didn't solve the problem as it were trying to initialize opengl 3.3 or something, and max supported version for my gpu was 3.2 if I figured it out correctly.
+On top of this, https://nixos.org/nixos/options.html doesn't list `nixpkgs.config.allowUnfree`.
