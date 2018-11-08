@@ -1,36 +1,15 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] postgresql_11: 11.0 -> 11.1
-Date: Thu, 08 Nov 2018 14:41:31 +0000
-Message-ID: <49906.patch.3cbc20e8c408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update all supported postgresql versions (Fixes CVE-2018-16850)
+Date: Thu, 08 Nov 2018 14:47:13 +0000
+Message-ID: <49906.c437018345@nixpkgs.nixlore.dev>
 In-Reply-To: <49906@nixpkgs.nixlore.dev>
 References: <49906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906/commits/3cbc20e8c408328afa1ff05a46679a2abbe417e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906#issuecomment-437018345
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://www.postgresql.org/about/news/1905/ for release information.
-Fixes CVE-2018-16850
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 7f9ccff10e23..ee302b48ee42 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -130,9 +130,9 @@ in {
-   };
- 
-   postgresql_11 = common {
--    version = "11.0";
-+    version = "11.1";
-     psqlSchema = "11.0";
--    sha256 = "0szk9ssfych1wlpyqxz3z6dllg1l6m5labpii8c2r463s01vm6xz";
-+    sha256 = "026v0sicsh7avzi45waf8shcbhivyxmi7qgn9fd1x0vl520mx0ch";
-   };
- 
- }
+postgresql-10 (and less probable postgresql-11) users using `pg_stat_statements` will need to run `ALTER EXTENSION pg_stat_statements UPDATE;`. I am not sure if we have way to notify users about that…
