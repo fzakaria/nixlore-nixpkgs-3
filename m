@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: prepare for python3 switch
-Date: Thu, 08 Nov 2018 08:25:09 +0000
-Message-ID: <49858.c436911576@nixpkgs.nixlore.dev>
-In-Reply-To: <49858@nixpkgs.nixlore.dev>
-References: <49858@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 51: libtasn1-4.13
+Date: Thu, 08 Nov 2018 08:26:51 +0000
+Message-ID: <49785.c436912038@nixpkgs.nixlore.dev>
+In-Reply-To: <49785@nixpkgs.nixlore.dev>
+References: <49785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49858#issuecomment-436911576
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49785#issuecomment-436912038
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this iteration is more to everyone's liking.
-
-Please note that from 0.34.0, py3 is the recommended python ref https://github.com/matrix-org/synapse/issues/4036
+Then we shouldn't bother
