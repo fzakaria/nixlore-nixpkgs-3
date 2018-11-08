@@ -1,46 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] eggdbus: add license
-Date: Thu, 08 Nov 2018 20:06:41 +0000
-Message-ID: <49937.patch.247e3b308259@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] icon-naming-utils: add license
+Date: Thu, 08 Nov 2018 20:06:42 +0000
+Message-ID: <49937.patch.aeaf15dc68c3@nixpkgs.nixlore.dev>
 In-Reply-To: <49937@nixpkgs.nixlore.dev>
 References: <49937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/247e3b30825957572cbee9446b5a766edd15739b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/aeaf15dc68c32349bf18667fe834def6deffcef9
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/eggdbus/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/icon-naming-utils/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/eggdbus/default.nix b/pkgs/development/tools/misc/eggdbus/default.nix
-index 3b1c70b4ac33..7c7e53404343 100644
---- a/pkgs/development/tools/misc/eggdbus/default.nix
-+++ b/pkgs/development/tools/misc/eggdbus/default.nix
-@@ -2,18 +2,19 @@
- 
- stdenv.mkDerivation rec {
-   name = "eggdbus-0.6";
--  
-+
-   src = fetchurl {
-     url = "https://hal.freedesktop.org/releases/${name}.tar.gz";
-     sha256 = "118hj63ac65zlg71kydv4607qcg1qpdlql4kvhnwnnhar421jnq4";
+diff --git a/pkgs/development/tools/misc/icon-naming-utils/default.nix b/pkgs/development/tools/misc/icon-naming-utils/default.nix
+index 37bc73172da2..5fd0fe8be2f2 100644
+--- a/pkgs/development/tools/misc/icon-naming-utils/default.nix
++++ b/pkgs/development/tools/misc/icon-naming-utils/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+     url = "http://tango.freedesktop.org/releases/${name}.tar.gz";
+     sha256 = "071fj2jm5kydlz02ic5sylhmw6h2p3cgrm3gwdfabinqkqcv4jh4";
    };
 -  
 +
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ glib dbus dbus-glib ];
+   buildInputs = [perl XMLSimple librsvg];
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://hal.freedesktop.org/releases/;
-     description = "D-Bus bindings for GObject";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-+    license = licenses.lgpl2;
+   postInstall =
+@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     homepage = http://tango.freedesktop.org/Standard_Icon_Naming_Specification;
+     platforms = with platforms; linux ++ darwin;
++    license = licenses.gpl2;
    };
  }
