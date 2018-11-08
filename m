@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gitea: fix mysql issue, add mysql socket auth, and add a nixos test
-Date: Thu, 08 Nov 2018 03:32:38 +0000
-Message-ID: <49814.c436861782@nixpkgs.nixlore.dev>
-In-Reply-To: <49814@nixpkgs.nixlore.dev>
-References: <49814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim wrapper: build with nodejs support
+Date: Thu, 08 Nov 2018 04:26:12 +0000
+Message-ID: <49884.c436869369@nixpkgs.nixlore.dev>
+In-Reply-To: <49884@nixpkgs.nixlore.dev>
+References: <49884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49814#issuecomment-436861782
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49884#issuecomment-436869369
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@etu if you're happy with this I'll look for someone to merge.
+not familiar with nodeJs but looks fine.
