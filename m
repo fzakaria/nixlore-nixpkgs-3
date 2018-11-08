@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] darwin cf-private fixes
-Date: Thu, 08 Nov 2018 00:07:28 +0000
-Message-ID: <49880.c436824243@nixpkgs.nixlore.dev>
-In-Reply-To: <49880@nixpkgs.nixlore.dev>
-References: <49880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ssh-agents: init at 1.0.1
+Date: Thu, 08 Nov 2018 00:14:13 +0000
+Message-ID: <49892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49880#issuecomment-436824243
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49892
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49880&attempt_id=324668b8-cf46-4b6d-92ea-f9d8d6dbbb03)
+###### Motivation for this change
 
-Attempted: alacritty, darwin.trash, emacs25, emacsMacport, fltk, glfw, keybase, libui, noti, opencv
+I have created this script many years ago, and I finally managed to extract it as a separate project. I'm hoping it'll help someone as frustrated as I was trying to use multiple SSH agents across many terminal sessions.
 
-Partial log (click to expand)
-```
-/nix/store/0h73q9qx1iq6sy8g7hd1vxx2mjnci0sd-apple-framework-Foundation/Library/Frameworks/Foundation.framework/Headers/NSObjCRuntime.h:253:9: note: macro 'NS_DEPRECATED' defined here
-#define NS_DEPRECATED(_macIntro, _macDep, _iosIntro, _iosDep, ...) CF_DEPRECATED(_macIntro, _macDep, _iosIntro, _iosDep, __VA_ARGS__)
-        ^
-In file included from /tmp/nix-build-libui-3.1a.drv-0/libui-6ebdc96/darwin/util.m:2:
-In file included from /tmp/nix-build-libui-3.1a.drv-0/libui-6ebdc96/darwin/uipriv_darwin.h:4:
-In file included from /nix/store/89ghqmf8kph6pn66vj7crkp6ixaqc0y5-apple-framework-Cocoa/Library/Frameworks/Cocoa.framework/Headers/Cocoa.h:12:
-In file included from /nix/store/0h73q9qx1iq6sy8g7hd1vxx2mjnci0sd-apple-framework-Foundation/Library/Frameworks/Foundation.framework/Headers/Foundation.h:74:
-In file included from /nix/store/0h73q9qx1iq6sy8g7hd1vxx2mjnci0sd-apple-framework-Foundation/Library/Frameworks/Foundation.framework/Headers/NSURL.h:9:
-building of '/nix/store/8z7z5bx8kjxfn016dfa2avpd72qiala3-libui-3.1a.drv' timed out after 3600 seconds
-error: build of '/nix/store/8z7z5bx8kjxfn016dfa2avpd72qiala3-libui-3.1a.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49892
+base-commit: 2bf16cbbc35e9ca459e0fed99ab7e2134c5e17f9
