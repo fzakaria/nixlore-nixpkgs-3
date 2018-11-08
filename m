@@ -1,56 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pam_mount: do not re-prompt for password
-Date: Thu, 08 Nov 2018 08:03:26 +0000
-Message-ID: <49896.patch.fe01fa4b7b5a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_mount: do not re-prompt for password
+Date: Thu, 08 Nov 2018 08:16:01 +0000
+Message-ID: <49896.c436909352@nixpkgs.nixlore.dev>
 In-Reply-To: <49896@nixpkgs.nixlore.dev>
 References: <49896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49896/commits/fe01fa4b7b5a1460cfe8a5add01b1617b15c79e4
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49896#issuecomment-436909352
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-rebuild test causes pam_mount to prompt for a password when running with
-an encrypted home:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49896&attempt_id=cd05dd87-0d21-4214-aaf6-a2634d422818)
 
-building '/nix/store/p6bflh7n5zy2dql8l45mix9qnzq65hbk-nixos-system-mildred-18.09.git.98592c5da79M.drv'...
-activating the configuration...
-setting up /etc...
-reenter password for pam_mount:
-(mount.c:68): Messages from underlying mount program:
-(mount.c:72): crypt_activate_by_passphrase: File exists
-(pam_mount.c:522): mount of /dev/mapper/vg0-lv_home_peter failed
-kbuildsycoca5 running...
+Attempted: pam_mount
 
-This change makes pam_mount not prompt. It still tries to remount (and fails in
-the process) but that message can be ignored.
-
-Fixes: #44586
----
- nixos/modules/security/pam.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 688344852aeb..4364bacd0693 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -378,7 +378,7 @@ let
-               ${optionalString config.security.pam.enableEcryptfs
-                 "auth optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so unwrap"}
-               ${optionalString cfg.pamMount
--                "auth optional ${pkgs.pam_mount}/lib/security/pam_mount.so"}
-+                "auth optional ${pkgs.pam_mount}/lib/security/pam_mount.so disable_interactive"}
-               ${optionalString cfg.enableKwallet
-                 ("auth optional ${pkgs.plasma5.kwallet-pam}/lib/security/pam_kwallet5.so" +
-                  " kwalletd=${pkgs.libsForQt5.kwallet.bin}/bin/kwalletd5")}
-@@ -437,7 +437,7 @@ let
-           ${optionalString config.security.pam.enableEcryptfs
-               "session optional ${pkgs.ecryptfs}/lib/security/pam_ecryptfs.so"}
-           ${optionalString cfg.pamMount
--              "session optional ${pkgs.pam_mount}/lib/security/pam_mount.so"}
-+              "session optional ${pkgs.pam_mount}/lib/security/pam_mount.so disable_interactive"}
-           ${optionalString use_ldap
-               "session optional ${pam_ldap}/lib/security/pam_ldap.so"}
-           ${optionalString config.services.sssd.enable
+Partial log (click to expand)
+```
+  /nix/store/4v5nkv8hkilimfxvmwkfl0mlry3qqzk9-popt-1.16
+  /nix/store/cnf1jgv1x1d7wry1iihq3hfpmkw7m6kd-cryptsetup-2.0.4
+  /nix/store/k82pz2skh0nkka51q1mbd5yz6nzy2fxd-pam_mount-2.16
+  /nix/store/y2j8pmv853n1a67bll402gnrg9j6hbby-json-c-0.13.1
+copying path '/nix/store/y2j8pmv853n1a67bll402gnrg9j6hbby-json-c-0.13.1' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/27lqfbkwss1z2wqqvfv1nqbfypcarsr5-libHX-3.22' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/4v5nkv8hkilimfxvmwkfl0mlry3qqzk9-popt-1.16' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/cnf1jgv1x1d7wry1iihq3hfpmkw7m6kd-cryptsetup-2.0.4' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/k82pz2skh0nkka51q1mbd5yz6nzy2fxd-pam_mount-2.16' from 'https://nix-cache.s3.amazonaws.com'...
+/nix/store/k82pz2skh0nkka51q1mbd5yz6nzy2fxd-pam_mount-2.16
+```
