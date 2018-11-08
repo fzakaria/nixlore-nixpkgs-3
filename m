@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] you-get: 0.4.1148 -> 0.4.1167
-Date: Thu, 08 Nov 2018 17:02:13 +0000
-Message-ID: <49917.c437077658@nixpkgs.nixlore.dev>
-In-Reply-To: <49917@nixpkgs.nixlore.dev>
-References: <49917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update all supported postgresql versions (Fixes CVE-2018-16850)
+Date: Thu, 08 Nov 2018 17:08:25 +0000
+Message-ID: <49906.c437079834@nixpkgs.nixlore.dev>
+In-Reply-To: <49906@nixpkgs.nixlore.dev>
+References: <49906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49917#issuecomment-437077658
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906#issuecomment-437079834
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49917&attempt_id=e0fda1b7-1e50-4709-bd46-1cd0aa3e3588)
+Yes, sure, it is quite standard to do on when updating postgresql with extensions.
 
-Attempted: you-get
+While reading the update recommendations on the release note, I just told myself that when ported to `release-18.09`, users might end runing a `nixos-rebuild switch --upgrade` or equivalent and miss it. But there is nothing new under the sun here, it happened already and will happen again !
 
-Partial log (click to expand)
-```
-Successfully installed you-get-0.4.1167
-/build/you-get-0.4.1167
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167/lib  /nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167/bin
-patching script interpreter paths in /nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167
-checking for references to /build in /nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167...
-wrapping `/nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167/bin/you-get'...
-/nix/store/basvdcm9hi0q63yk4sc94rgkgf0l43a3-you-get-0.4.1167
-```
+This was just a remark, and I’ll probably drop a discourse comment about that.
