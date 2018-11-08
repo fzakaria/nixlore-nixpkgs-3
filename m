@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay: 1.5.5 -> 1.6.0
-Date: Thu, 08 Nov 2018 18:28:43 +0000
-Message-ID: <49928.c437106139@nixpkgs.nixlore.dev>
-In-Reply-To: <49928@nixpkgs.nixlore.dev>
-References: <49928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texmaker: 5.0.2 -> 5.0.3
+Date: Thu, 08 Nov 2018 18:29:08 +0000
+Message-ID: <49926.c437106274@nixpkgs.nixlore.dev>
+In-Reply-To: <49926@nixpkgs.nixlore.dev>
+References: <49926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49928#issuecomment-437106139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49926#issuecomment-437106274
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49928&attempt_id=8c795f70-892e-4e3e-ba64-eec3e51c8857)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49926&attempt_id=586015c1-4705-4b35-b656-528ccc3cdcfa)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: syncplay
+Attempted: texmaker
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3
+shrinking /nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3/bin/texmaker
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3/bin
+patching script interpreter paths in /nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3
+checking for references to /build in /nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/zwwbnjnlsdw0mscqij5c215j4bkjvkg1-texmaker-5.0.3
 ```
