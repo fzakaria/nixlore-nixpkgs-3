@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rspamd: add hyperscan, drop obsoleted dependencies
-Date: Thu, 08 Nov 2018 17:36:16 +0000
-Message-ID: <49915.c437089238@nixpkgs.nixlore.dev>
-In-Reply-To: <49915@nixpkgs.nixlore.dev>
-References: <49915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 1.3.1 -> 1.5
+Date: Thu, 08 Nov 2018 17:37:39 +0000
+Message-ID: <49919.c437089691@nixpkgs.nixlore.dev>
+In-Reply-To: <49919@nixpkgs.nixlore.dev>
+References: <49919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#issuecomment-437089238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49919#issuecomment-437089691
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49915&attempt_id=9eca691b-c620-4a42-a704-16a5d7431828)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49919&attempt_id=414bfa4b-2e61-4269-9bc8-7504fbc3eaa7)
 
-Attempted: rspamd
+Attempted: visidata
 
 Partial log (click to expand)
 ```
-[ 55%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/limex_64.c.o
-[ 55%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/limex_simd128.c.o
-[ 55%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/limex_simd256.c.o
-[ 55%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/limex_simd384.c.o
-[ 55%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/limex_simd512.c.o
-[ 56%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/mcclellan.c.o
-[ 56%] Building C object CMakeFiles/hs_exec_corei7.dir/src/nfa/mcsheng.c.o
-building of '/nix/store/5x8m26fj9z8vsrhk6rf0170x8an0pgvc-hyperscan-5.0.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/zcms8z88jmh5hiavbdhsnsbjkamb3ll5-rspamd-1.8.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/zcms8z88jmh5hiavbdhsnsbjkamb3ll5-rspamd-1.8.1.drv' failed
+  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    return self.values[slicer]
+  /nix/store/qfdbglqq4rmjv33y3nhi5qlifgxyg34m-python3.6-pandas-0.23.4/lib/python3.6/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    result = getitem(key)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 5 failed, 16897 passed, 1027 skipped, 11896 deselected, 37 xfailed, 2 xpassed, 10 warnings in 607.13 seconds
+builder for '/nix/store/k37vq3id2j6pmwr9dc64gghdk5yidw7x-python3.6-pandas-0.23.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/lh6df2yxi0xxg0jx4l0qwgfdqf4d8awj-visidata-1.5.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/lh6df2yxi0xxg0jx4l0qwgfdqf4d8awj-visidata-1.5.drv' failed
 ```
