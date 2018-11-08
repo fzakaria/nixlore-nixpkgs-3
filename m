@@ -1,41 +1,21 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: syncthing for multiple users
-Date: Thu, 08 Nov 2018 16:46:00 +0000
-Message-ID: <31826.c437071881@nixpkgs.nixlore.dev>
-In-Reply-To: <31826@nixpkgs.nixlore.dev>
-References: <31826@nixpkgs.nixlore.dev>
+Subject: Re: rngd: Fails to start with "can't open any entropy source"
+Date: Thu, 08 Nov 2018 19:44:57 +0000
+Message-ID: <31648.c437130897@nixpkgs.nixlore.dev>
+In-Reply-To: <31648@nixpkgs.nixlore.dev>
+References: <31648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31826#issuecomment-437071881
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31648#issuecomment-437130897
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up duplicating the code from the main syncthing module in a function
-
-~~~
-  mkJob = user: {
-    "syncthing-${user}" = {
-      description = "Syncthing service for user ${user}";
-      after = [ "network.target" ];
-      environment = { STNOUPGRADE = "yes"; };
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig = {
-        Restart = "on-failure";
-        SuccessExitStatus = "2 3 4";
-        RestartForceExitStatus="3 4";
-        User = user;
-        Group = "users";
-        PermissionsStartOnly = true;
-        ExecStart = "${config.services.syncthing.package}/bin/syncthing -no-restart -no-browser -home=/var/lib/syncthing/${user}";
-      };
-    };
-  };
-~~~
-
-than can define services per user, like so:
-
-    systemd.services = mkJob "foo" // mkJob "bar";
-
-It's not pretty, but it works fine. Now, what's missing is a way to configure the listen addresses for the actual sync service declaratively. I ended up editing lots of `config.xml` files ...
+Can confirm that the service is failing to start and this is on bare-metal:
+```
+Available entropy sources:
+	Intel/AMD hardware rng
+	DRNG
+```
+I'm on unstable.
