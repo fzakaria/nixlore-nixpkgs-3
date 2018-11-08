@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapper: 0.7.2 -> 0.8.0
-Date: Thu, 08 Nov 2018 18:42:09 +0000
-Message-ID: <49929.c437110406@nixpkgs.nixlore.dev>
-In-Reply-To: <49929@nixpkgs.nixlore.dev>
-References: <49929@nixpkgs.nixlore.dev>
+Subject: Re: fprintd-enroll can't use fprintd.conf
+Date: Thu, 08 Nov 2018 18:42:34 +0000
+Message-ID: <49872.c437110537@nixpkgs.nixlore.dev>
+In-Reply-To: <49872@nixpkgs.nixlore.dev>
+References: <49872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49929#issuecomment-437110406
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49872#issuecomment-437110537
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49929&attempt_id=239146df-14ce-487d-b9bb-f15d46d7b0d3)
+Ho ! @zimbatm you're right !
+```
+--> systemctl status fprintd.service        
+● fprintd.service - Fingerprint Authentication Daemon
+   Loaded: loaded (/nix/store/a6p2nf7d891iip6qbya8im4zhdqi9sp4-unit-fprintd.service/fprintd.service; linked; vendor preset: enabled)
+   Active: inactive (dead)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: snapper
-
-Partial log (click to expand)
+nov. 08 17:53:13 systemd[1]: Starting Fingerprint Authentication Daemon...
+nov. 08 17:53:13 systemd[1]: Started Fingerprint Authentication Daemon.
+nov. 08 17:53:13 fprintd[1773]: Could not open fprintd.conf: No such file or directory
+nov. 08 18:33:27 systemd[1]: Starting Fingerprint Authentication Daemon...
+nov. 08 18:33:27 systemd[1]: Started Fingerprint Authentication Daemon.
+nov. 08 18:33:27 fprintd[3935]: Could not open fprintd.conf: No such file or directory
+nov. 08 19:35:52 systemd[1]: Starting Fingerprint Authentication Daemon...
+nov. 08 19:35:52 systemd[1]: Started Fingerprint Authentication Daemon.
+nov. 08 19:35:52 fprintd[5943]: Could not open fprintd.conf: No such file or directory
 ```
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+But I try to start it and enroll fingerprint but it the same : 
+```
+found 1 devices
+Device at /net/reactivated/Fprint/Device/0
+Using device /net/reactivated/Fprint/Device/0
+User vskilet has no fingers enrolled for Validity VFS5011.
 ```
