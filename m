@@ -1,29 +1,32 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] xcbuild: add license
-Date: Thu, 08 Nov 2018 20:06:50 +0000
-Message-ID: <49937.patch.361f3cb2fa13@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] ltrace: remove aarch64 from platforms
+Date: Thu, 08 Nov 2018 20:06:51 +0000
+Message-ID: <49937.patch.f6e85785522e@nixpkgs.nixlore.dev>
 In-Reply-To: <49937@nixpkgs.nixlore.dev>
 References: <49937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/361f3cb2fa13a1328d9470a612417a48fffe7bf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/f6e85785522eae598c3d7db97380703e5922a7e1
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ltrace does not support ARM
 ---
- pkgs/development/tools/xcbuild/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/tools/misc/ltrace/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
-index 3f7b21be005d..e71375402c70 100644
---- a/pkgs/development/tools/xcbuild/default.nix
-+++ b/pkgs/development/tools/xcbuild/default.nix
-@@ -62,5 +62,6 @@ in stdenv.mkDerivation rec {
-     homepage = https://github.com/facebook/xcbuild;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ copumpkin matthewbauer ];
-+    license = with licenses; [ bsd2 bsd3 ];
+diff --git a/pkgs/development/tools/misc/ltrace/default.nix b/pkgs/development/tools/misc/ltrace/default.nix
+index 27bbaf7b9c40..77d4c5771f90 100644
+--- a/pkgs/development/tools/misc/ltrace/default.nix
++++ b/pkgs/development/tools/misc/ltrace/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   meta = with stdenv.lib; {
+     description = "Library call tracer";
+     homepage = https://www.ltrace.org/;
+-    platforms = platforms.linux;
++    platforms = [ "i686-linux" "x86_64-linux" ];
+     license = licenses.gpl2;
    };
  }
