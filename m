@@ -1,27 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/rspamd: Multiple workers, extraConfig priority & postfix integration
-Date: Thu, 08 Nov 2018 23:17:58 +0000
-Message-ID: <49809.rc232095814@nixpkgs.nixlore.dev>
-In-Reply-To: <49809.patch.e01605be1539@nixpkgs.nixlore.dev>
-References: <49809@nixpkgs.nixlore.dev> <49809.patch.e01605be1539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] archiver: init at 3.0.0
+Date: Thu, 08 Nov 2018 23:18:12 +0000
+Message-ID: <49956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r232095814
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49956
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
-> @@ -284,22 +302,65 @@ in
-> [...]
->  
->  
->    ###### implementation
->  
->    config = mkIf cfg.enable {
-> +    services.rspamd.overrides = configOverrides;
-> +    services.rspamd.workers = mkIf cfg.postfix.enable {
-> +      normal = {};
+###### Motivation for this change
 
-Note that when using the proxy worker with postfix, the normal worker isn't strictly needed. We might want do drop it here.
+Archiver is a pretty useful tool with no dependencies for creating and extracting many types of archives.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49956
+base-commit: 1652c30c3b3c9afaf828a124e9940ef304d31ed5
