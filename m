@@ -1,17 +1,17 @@
-From: "silverhook" <silverhook@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] lutris: init at 0.4.18
-Date: Wed, 07 Nov 2018 17:24:31 +0000
-Message-ID: <42075.c436706296@nixpkgs.nixlore.dev>
-In-Reply-To: <42075@nixpkgs.nixlore.dev>
-References: <42075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Log stage-{1,2} output to secondary consoles
+Date: Thu, 08 Nov 2018 00:25:46 +0000
+Message-ID: <42255.c436827774@nixpkgs.nixlore.dev>
+In-Reply-To: <42255@nixpkgs.nixlore.dev>
+References: <42255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42075#issuecomment-436706296
-X-GitHub-Login: silverhook
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42255#issuecomment-436827774
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd be willing to send $10 PayPal to anyone who can successfully get this package fully working as intended, since I think this point we're basically stuck on Lutris versions of Wine not being able to find the libraries correctly.
+(triage) @dezgeg If I read correctly, this is already working except it doesn't encompass the systemd output yet.
 
-I’m also wiling to chip in 10 € for a box of beer.
+If so, maybe it'd make sense to merge this first, and when you find time to come back to systemd's output, do this one?
