@@ -1,33 +1,46 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Add licenses
-Date: Thu, 08 Nov 2018 20:06:39 +0000
-Message-ID: <49937@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] cwebbin: add license
+Date: Thu, 08 Nov 2018 20:06:40 +0000
+Message-ID: <49937.patch.e9da929e410d@nixpkgs.nixlore.dev>
+In-Reply-To: <49937@nixpkgs.nixlore.dev>
+References: <49937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49937/commits/e9da929e410db4cc5474fc4048b43d16cbc9f103
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix                                | 5 +++++
+ pkgs/development/tools/misc/cwebbin/default.nix | 1 +
+ 2 files changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/49937
-base-commit: d8f4f61a66973846099921ab032876ae74580b9c
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 092cbbbdb25a..e3803c098c72 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -13,6 +13,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+    * add it to this list. The URL mentioned above is a good source for inspiration.
+    */
+ 
++  abstyles = spdx {
++    spdxId = "Abstyles";
++    fullName = "Abstyles License";
++  };
++
+   afl21 = spdx {
+     spdxId = "AFL-2.1";
+     fullName = "Academic Free License v2.1";
+diff --git a/pkgs/development/tools/misc/cwebbin/default.nix b/pkgs/development/tools/misc/cwebbin/default.nix
+index a952475b9673..d8deb75d2d41 100644
+--- a/pkgs/development/tools/misc/cwebbin/default.nix
++++ b/pkgs/development/tools/misc/cwebbin/default.nix
+@@ -46,5 +46,6 @@ stdenv.mkDerivation rec {
+     description = "Literate Programming in C/C++";
+     platforms = with platforms; unix;
+     maintainers = with maintainers; [ vrthra ];
++    license = licenses.abstyles;
+   };
+ }
