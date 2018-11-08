@@ -1,15 +1,35 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update all supported postgresql versions (Fixes CVE-2018-16850)
-Date: Thu, 08 Nov 2018 14:47:13 +0000
-Message-ID: <49906.c437018345@nixpkgs.nixlore.dev>
-In-Reply-To: <49906@nixpkgs.nixlore.dev>
-References: <49906@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: remove obsolete `aggregate-commands` patch
+Date: Thu, 08 Nov 2018 14:48:16 +0000
+Message-ID: <49907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906#issuecomment-437018345
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49907
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postgresql-10 (and less probable postgresql-11) users using `pg_stat_statements` will need to run `ALTER EXTENSION pg_stat_statements UPDATE;`. I am not sure if we have way to notify users about that…
+###### Motivation for this change
+
+This was the rebased version of a patch which landed in WeeChat 2.3
+which is now used on nixpkgs master (see 2702772d2d10dc482cbe20d766d214bf89d1ed71).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49907
+base-commit: ff2b0316b4d0c861790fb407aa827a8eaf2634c5
