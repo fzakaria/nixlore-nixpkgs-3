@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wcslib: 5.20 -> 6.2
-Date: Thu, 08 Nov 2018 15:51:48 +0000
-Message-ID: <49911.c437045268@nixpkgs.nixlore.dev>
-In-Reply-To: <49911@nixpkgs.nixlore.dev>
-References: <49911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dwm-status: 1.1.2 -> 1.2.0
+Date: Thu, 08 Nov 2018 15:53:26 +0000
+Message-ID: <49913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49911#issuecomment-437045268
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49913
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49911&attempt_id=bbbaa3c2-1639-4907-8787-34215daf9530)
+###### Motivation for this change
 
-Attempted: wcslib
+###### Things done
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2
-shrinking /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2/bin/fitshdr
-shrinking /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2/lib/libwcs.so.6.2
-gzipping man pages under /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2/lib  /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2/bin
-patching script interpreter paths in /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2
-checking for references to /build in /nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2...
-/nix/store/dkajiwk2l68g9dbzxc5x7w1x7xih1xvv-wcslib-6.2
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/49913
+base-commit: 57cb7663869b900d07f1f20b3cbd42b30c19db8c
