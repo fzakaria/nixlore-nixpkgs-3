@@ -1,102 +1,31 @@
-From: "EdPrado4" <EdPrado4@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to start docker service on nix vagrant VM
-Date: Thu, 08 Nov 2018 15:32:30 +0000
-Message-ID: <49904.c437037843@nixpkgs.nixlore.dev>
-In-Reply-To: <49904@nixpkgs.nixlore.dev>
-References: <49904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish6: 6.1.0 -> 6.1.1
+Date: Thu, 08 Nov 2018 15:32:45 +0000
+Message-ID: <49908.c437037940@nixpkgs.nixlore.dev>
+In-Reply-To: <49908@nixpkgs.nixlore.dev>
+References: <49908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49904#issuecomment-437037843
-X-GitHub-Login: EdPrado4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49908#issuecomment-437037940
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently running a vagrant nixbox (`nixos/nixos-18.03-i686`) machine. I already added that line on my `configuration.nix` (among others) without any luck I just can't track what it's wrong with my docker config, my `configuration.nix` looks like this:
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49908&attempt_id=f591f97c-2f8c-43c0-982b-a977a3769200)
+
+Attempted: varnish6
+
+Partial log (click to expand)
 ```
-{ config, pkgs, ... }:
-
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./vagrant.nix
-    ];
-
-  # Use the GRUB 2 boot loader.
-  boot.loader.grub.enable = true;
-  boot.loader.grub.version = 2;
-  boot.loader.grub.device = "/dev/sda";
-
-  # remove the fsck that runs at startup. It will always fail to run, stopping
-  # your boot until you press *. 
-  boot.initrd.checkJournalingFS = false;
-
-  # Services to enable:
-
-  # Enable the OpenSSH daemon.
-  services.openssh.enable = true;
-
-  # Enable DBus
-  services.dbus.enable    = true;
-
-  # Replace nptd by timesyncd
-  services.timesyncd.enable = true;
-
-  # Enable guest additions.
-  virtualisation.virtualbox.guest.enable = true;
-  virtualisation.docker.enable = true;
-  virtualisation.docker.liveRestore = false;
-
-  # Packages for Vagrant
-  environment.systemPackages = with pkgs; [
-    findutils
-    gnumake
-    iputils
-    jq
-    nettools
-    netcat
-    nfs-utils
-    rsync
-  ];
-
-  # Creates a "vagrant" users with password-less sudo access
-  users = {
-    extraGroups = [ { name = "vagrant"; } { name = "vboxsf"; } { name = "docker"; } ];
-    extraUsers  = [
-      # Try to avoid ask password
-      { name = "root"; password = "vagrant"; }
-      {
-        description     = "Vagrant User";
-        name            = "vagrant";
-        group           = "vagrant";
-        extraGroups     = [ "users" "vboxsf" "wheel" "docker" ];
-        password        = "vagrant";
-        home            = "/home/vagrant";
-        createHome      = true;
-        useDefaultShell = true;
-        openssh.authorizedKeys.keys = [
-          "ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQEA6NF8iallvQVp22WDkTkyrtvp9eWW6A8YVr+kz4TjGYe7gHzIw+niNltGEFHzD8+v1I2YJ6oXevct1YeS0o9HZyN1Q9qgCgzUFtdOKLv6IedplqoPkcmF0aYet2PkEDo3MlTBckFXPITAMzF8dJSIFo9D8HfdOV0IAdx4O7PtixWKn5y2hMNG0zQPyUecp4pzC6kivAIhyfHilFR61RGL+GPXQ2MWZWFYbAGjyiYJnAmCP3NOTd0jMZEnDkbUvxhMmBYSdETk1rRgm+R4LOzFUGaHqHDLKLX+FIPKcF96hrucXzcWyLbIbEgE98OHlnVYCzRdK8jlqm8tehUc9c9WhQ== vagrant insecure public key"
-        ];
-      }
-    ];
-  };
-
-  security.sudo.configFile =
-    ''
-      Defaults:root,%wheel env_keep+=LOCALE_ARCHIVE
-      Defaults:root,%wheel env_keep+=NIX_PATH
-      Defaults:root,%wheel env_keep+=TERMINFO_DIRS
-      Defaults env_keep+=SSH_AUTH_SOCK
-      Defaults lecture = never
-      root   ALL=(ALL) SETENV: ALL
-      %wheel ALL=(ALL) NOPASSWD: ALL, SETENV: ALL
-    '';
-
-      virtualisation.docker.enable = true;
-      users.users.<myuser>.extraGroups = [ "docker" ];
-
-}
-
+/nix/store/l1ahbyvjjaqdm64l635i9cibvxbgkxka-varnish-6.1.1/share/varnish/vmodtool.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python"
+/nix/store/l1ahbyvjjaqdm64l635i9cibvxbgkxka-varnish-6.1.1/share/varnish/vsctool.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python"
+moving /nix/store/l1ahbyvjjaqdm64l635i9cibvxbgkxka-varnish-6.1.1/sbin/* to /nix/store/l1ahbyvjjaqdm64l635i9cibvxbgkxka-varnish-6.1.1/bin
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rzhvs6l31bdarvd71vfacg51ky7nf2db-varnish-6.1.1-dev/lib
+patching script interpreter paths in /nix/store/rzhvs6l31bdarvd71vfacg51ky7nf2db-varnish-6.1.1-dev
+gzipping man pages under /nix/store/51maj364l66362r4fqib219sk0zpyzph-varnish-6.1.1-man/share/man/
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/51maj364l66362r4fqib219sk0zpyzph-varnish-6.1.1-man
+/nix/store/l1ahbyvjjaqdm64l635i9cibvxbgkxka-varnish-6.1.1
 ```
-Many thanks in advance
