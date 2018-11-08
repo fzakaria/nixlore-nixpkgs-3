@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
-Date: Thu, 08 Nov 2018 09:29:56 +0000
-Message-ID: <49318.c436929798@nixpkgs.nixlore.dev>
-In-Reply-To: <49318@nixpkgs.nixlore.dev>
-References: <49318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: add fkill-cli
+Date: Thu, 08 Nov 2018 15:26:54 +0000
+Message-ID: <49308.c437035655@nixpkgs.nixlore.dev>
+In-Reply-To: <49308@nixpkgs.nixlore.dev>
+References: <49308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-436929798
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49308#issuecomment-437035655
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you using 18.09 or unstable?
+please regenerate the nodejs package set using the `generate.sh` script in the same directory. Otherwise the package won't be available in the package set.
