@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archiver: init at 3.0.0
-Date: Thu, 08 Nov 2018 23:18:54 +0000
-Message-ID: <49956.c437192261@nixpkgs.nixlore.dev>
-In-Reply-To: <49956@nixpkgs.nixlore.dev>
-References: <49956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: 4.1.0 -> 4.2.0
+Date: Thu, 08 Nov 2018 23:20:05 +0000
+Message-ID: <49955.c437192510@nixpkgs.nixlore.dev>
+In-Reply-To: <49955@nixpkgs.nixlore.dev>
+References: <49955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49956#issuecomment-437192261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49955#issuecomment-437192510
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49956&attempt_id=28c8b5fe-8535-4602-9cdf-6a9340b6ab13)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49955&attempt_id=03b98b1e-e7de-4465-8da5-d8552cdc6081)
 
-Attempted: archiver
+The following builds were skipped because they don't evaluate on x86_64-darwin: quodlibet
 
 Partial log (click to expand)
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin
-shrinking /nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin/bin/arc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin/bin
-patching script interpreter paths in /nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin
-checking for references to /build in /nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/f5hdh6zigf4vsds8bgb71s5br22syqr7-archiver-3.0.0-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
