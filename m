@@ -1,19 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Wed, 07 Nov 2018 23:54:24 +0000
-Message-ID: <48637.c436821543@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpuset: init at 1.5.8
+Date: Thu, 08 Nov 2018 00:58:50 +0000
+Message-ID: <48765.merged.1541638730@nixpkgs.nixlore.dev>
+In-Reply-To: <48765@nixpkgs.nixlore.dev>
+References: <48765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-436821543
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48765
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Btw what state exactly was plank/system in prior to when it was started?
-
-I installed NixOS fresh a day ago with GNOME3. Maybe i have started plank once manually, but not configured anything.
-
-Playing games using steam (in fullscreen mode) works without problems.
+Merged into master as 2bdec61194bcbea1403b5d9fe72205f230bb6c57.
