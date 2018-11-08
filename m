@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgt: 1.0.73 -> 1.0.74
-Date: Thu, 08 Nov 2018 19:14:30 +0000
-Message-ID: <49932.c437121122@nixpkgs.nixlore.dev>
-In-Reply-To: <49932@nixpkgs.nixlore.dev>
-References: <49932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transmission-remote-gtk: 1.3.1 -> 1.4.0
+Date: Thu, 08 Nov 2018 19:14:59 +0000
+Message-ID: <49931.c437121254@nixpkgs.nixlore.dev>
+In-Reply-To: <49931@nixpkgs.nixlore.dev>
+References: <49931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49932#issuecomment-437121122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49931#issuecomment-437121254
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49932&attempt_id=e73afe24-5d98-4f71-bca7-b93973bcc465)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49931&attempt_id=1f84f6e2-ea7c-4f19-9ab6-1778bc4830be)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: tgt
+The following builds were skipped because they don't evaluate on x86_64-darwin: transmission-remote-gtk
 
 Partial log (click to expand)
 ```
