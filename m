@@ -1,17 +1,31 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update all supported postgresql versions (Fixes CVE-2018-16850)
-Date: Thu, 08 Nov 2018 16:59:39 +0000
-Message-ID: <49906.r173069160@nixpkgs.nixlore.dev>
-In-Reply-To: <49906@nixpkgs.nixlore.dev>
-References: <49906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] you-get: 0.4.1148 -> 0.4.1167
+Date: Thu, 08 Nov 2018 17:01:36 +0000
+Message-ID: <49917.c437077465@nixpkgs.nixlore.dev>
+In-Reply-To: <49917@nixpkgs.nixlore.dev>
+References: <49917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906#pullrequestreview-173069160
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49917#issuecomment-437077465
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49917&attempt_id=9e72196a-bd5e-4ee0-bc97-5cf56c94267e)
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+Attempted: you-get
+
+Partial log (click to expand)
+```
+Successfully installed you-get-0.4.1167
+/build/you-get-0.4.1167
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167/lib  /nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167/bin
+patching script interpreter paths in /nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167
+checking for references to /build in /nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167...
+wrapping `/nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167/bin/you-get'...
+/nix/store/ccjxvjgl7452d8xjh03ib70hx4v0lp5d-you-get-0.4.1167
+```
