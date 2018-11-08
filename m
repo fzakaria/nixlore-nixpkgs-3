@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gin-config: init
-Date: Thu, 08 Nov 2018 16:35:56 +0000
-Message-ID: <49676.rc231969600@nixpkgs.nixlore.dev>
-In-Reply-To: <49676.rc231496332@nixpkgs.nixlore.dev>
-References: <49676@nixpkgs.nixlore.dev> <49676.rc231496332@nixpkgs.nixlore.dev>
+Subject: Re: nix-delegate: need fix for darwin build
+Date: Thu, 08 Nov 2018 16:38:59 +0000
+Message-ID: <49709.c437064723@nixpkgs.nixlore.dev>
+In-Reply-To: <49709@nixpkgs.nixlore.dev>
+References: <49709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676#discussion_r231969600
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49709#issuecomment-437064723
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gin-config/default.nix b/pkgs/development/python-modules/gin-config/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1zqzhg8nqdqjx0sjrsrs9bpyiaqqlyihqhhy2ijrpp62x9rjllga";
-> +
-> +  };
-> +
-> +  buildInputs = [ six enum34 tensorflow ];
-
-I wrote a separate comment already, but no, there should not be an option for it.
+Updates take place by running https://github.com/NixOS/cabal2nix/blob/master/update-nixpkgs.sh once per day. The new versions go to the `haskell-updates` branch and are merged from there to `master` manually, whenever someone thinks of doing it.
