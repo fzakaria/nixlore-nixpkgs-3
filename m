@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.12.1 -> 1.12.2
-Date: Fri, 09 Nov 2018 21:58:02 +0000
-Message-ID: <50071.c437507837@nixpkgs.nixlore.dev>
-In-Reply-To: <50071@nixpkgs.nixlore.dev>
-References: <50071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libestr: 0.1.10 -> 0.1.11
+Date: Fri, 09 Nov 2018 22:01:47 +0000
+Message-ID: <50074.c437508710@nixpkgs.nixlore.dev>
+In-Reply-To: <50074@nixpkgs.nixlore.dev>
+References: <50074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50071#issuecomment-437507837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50074#issuecomment-437508710
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50071&attempt_id=650a622b-a443-4bee-8009-9a5f410a94b9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50074&attempt_id=77717c17-7870-400d-b2d8-ba106f8d755c)
 
-Attempted: kubernetes
+Attempted: libestr
 
 Partial log (click to expand)
 ```
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hpppg3gls7ijdr2040k6mq7pcz9x4li4-kubernetes-1.12.2/bin
-patching script interpreter paths in /nix/store/hpppg3gls7ijdr2040k6mq7pcz9x4li4-kubernetes-1.12.2
-gzipping man pages under /nix/store/mdkvpygv78lhq8cidj1qd3mifb6sci7c-kubernetes-1.12.2-man/share/man/
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/mdkvpygv78lhq8cidj1qd3mifb6sci7c-kubernetes-1.12.2-man
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6i4979297bzilcn1msi8skfzdvbk7njc-kubernetes-1.12.2-pause/bin
-patching script interpreter paths in /nix/store/6i4979297bzilcn1msi8skfzdvbk7njc-kubernetes-1.12.2-pause
-/nix/store/hpppg3gls7ijdr2040k6mq7pcz9x4li4-kubernetes-1.12.2
+make[2]: Leaving directory '/build/libestr-0.1.11'
+make[1]: Leaving directory '/build/libestr-0.1.11'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11
+shrinking /nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11/lib/libestr.so.0.0.0
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11/lib
+patching script interpreter paths in /nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11
+checking for references to /build in /nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11...
+/nix/store/4gfr63jvwp4a97pyvqy3w1hg4gmkivin-libestr-0.1.11
 ```
