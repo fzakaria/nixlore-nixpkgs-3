@@ -1,29 +1,27 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
-Date: Fri, 09 Nov 2018 08:59:57 +0000
-Message-ID: <49866.rc232180536@nixpkgs.nixlore.dev>
-In-Reply-To: <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
-References: <49866@nixpkgs.nixlore.dev> <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
+Date: Fri, 09 Nov 2018 09:00:06 +0000
+Message-ID: <50003.rc232180580@nixpkgs.nixlore.dev>
+In-Reply-To: <50003.rc232179212@nixpkgs.nixlore.dev>
+References: <50003@nixpkgs.nixlore.dev> <50003.rc232179212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232180536
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232180580
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -1,12 +1,173 @@
+> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+> @@ -1,9 +1,142 @@
 > [...]
-> +  enableParallelBuilding = true;
-> +
-> +  outputs = [ "out" "lib" "dev" "doc" "client" "man" ];
-> +
-> +  meta = {
-> +    homepage = https://ceph.com/;
-> +    description = "Distributed storage system";
-> +    license = licenses.lgpl21;
+> +, "fetch-bower"
+> +, "forever"
+> +, "git-run"
+> +, "git-ssb"
+> +, "git-standup"
+> +, "graphql-cli"
+>  , "grunt-cli"
+> +, { "guifi-earth": "https://github.com/jmendeth/guifi-earth/tarball/f3ee96835fd4fb0e3e12fadbd2cb782770d64854 " }
 
-The license situation appears to have become a bit more complex since last I checked... Can you make sure this is still true?
-
-https://github.com/ceph/ceph/blob/master/COPYING
+cc @viric
