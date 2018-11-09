@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
-Date: Fri, 09 Nov 2018 19:30:44 +0000
-Message-ID: <49817.merged.1541791844@nixpkgs.nixlore.dev>
-In-Reply-To: <49817@nixpkgs.nixlore.dev>
-References: <49817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: 20180809 -> 20181024
+Date: Fri, 09 Nov 2018 19:33:53 +0000
+Message-ID: <50055.c437470575@nixpkgs.nixlore.dev>
+In-Reply-To: <50055@nixpkgs.nixlore.dev>
+References: <50055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50055#issuecomment-437470575
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f97911566ef7f30769e2069f1d21345c219da49.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50055&attempt_id=52691443-7161-4b76-af83-d8eba6d419e1)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: libdwarf
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
