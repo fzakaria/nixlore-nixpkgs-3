@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.pyotp: 2.2.6 -> 2.2.7
-Date: Fri, 09 Nov 2018 06:35:25 +0000
-Message-ID: <49990.c437264757@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 06:35:31 +0000
+Message-ID: <49990.c437264779@nixpkgs.nixlore.dev>
 In-Reply-To: <49990@nixpkgs.nixlore.dev>
 References: <49990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49990#issuecomment-437264757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49990#issuecomment-437264779
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49990&attempt_id=e8ac19b2-acc3-4e4b-b0ae-7085231db297)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49990&attempt_id=5eaec6e3-cd9b-444b-81f0-60953f510d54)
 
 Attempted: python36Packages.pyotp
 
@@ -24,8 +24,8 @@ test_validate_totp_with_digit_length (test.TOTPExampleValuesFromTheRFC) ... ok
 test_valid_window (test.ValidWindowTest) ... ok
 
 ----------------------------------------------------------------------
-Ran 19 tests in 0.013s
+Ran 19 tests in 0.029s
 
 OK
-/nix/store/8hl3aak11raxls69kw3aixa72pbbrkjw-python3.6-pyotp-2.2.7
+/nix/store/r1wvhczi42qyy1spj9jk7qnbbm4rhy5a-python3.6-pyotp-2.2.7
 ```
