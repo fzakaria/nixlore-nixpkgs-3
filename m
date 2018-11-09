@@ -1,25 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nodePackages: regenerate
-Date: Fri, 09 Nov 2018 08:52:48 +0000
-Message-ID: <50003.patch.3c032bbadd22@nixpkgs.nixlore.dev>
-In-Reply-To: <50003@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 08:52:56 +0000
+Message-ID: <49866.rc232178484@nixpkgs.nixlore.dev>
+In-Reply-To: <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev> <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003/commits/3c032bbadd22a9cafd23b32149cd3bf7166b1f5f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232178484
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node-packages/node-packages-v10.nix       | 65616 ++++++++++++++--
- .../node-packages/node-packages-v8.nix        | 61352 +--------------
- 2 files changed, 62180 insertions(+), 64788 deletions(-)
+> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+> @@ -313,54 +328,54 @@ in
+> [...]
+>        uid = config.ids.uids.ceph;
+>        description = "Ceph daemon user";
+> +      group = "ceph";
+> +      extraGroups = [ "disk" ];
+>      };
+> -
+> -    users.groups = singleton {
+> +    users.extraGroups = singleton {
 
-[nixlore: this patch is 4585565 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/3c032bbadd22a9cafd23b32149cd3bf7166b1f5f.patch
+`extraGroups` vs `groups` question again
