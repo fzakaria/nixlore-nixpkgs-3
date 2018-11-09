@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "garrett-hopper" <garrett-hopper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
-Date: Wed, 07 Nov 2018 16:22:25 +0000
-Message-ID: <44439.c436683004@nixpkgs.nixlore.dev>
-In-Reply-To: <44439@nixpkgs.nixlore.dev>
-References: <44439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumo: init at 1.9.0-alpha
+Date: Fri, 09 Nov 2018 02:38:46 +0000
+Message-ID: <44076.c437230335@nixpkgs.nixlore.dev>
+In-Reply-To: <44076@nixpkgs.nixlore.dev>
+References: <44076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-436683004
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437230335
+X-GitHub-Login: garrett-hopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not letting me comment inline for some reason, but `nixpkgs = pkgs` is also wrong. `nixpkgs` is supposed to be unimported nixpkgs, which `release.nix` will them import various ways. Really all relating to the NixOS tests needs some refactoring, both for correctness, and for performance in not evaluating nixpkgs too many times. The best thing to do is separate the tests from `release.nix`
+@hlolli, it probably makes more sense to use a patch.
+[fix-comma.patch.txt](https://github.com/NixOS/nixpkgs/files/2564369/fix-comma.patch.txt)
