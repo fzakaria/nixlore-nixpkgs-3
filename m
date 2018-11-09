@@ -1,15 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pgloader was removed without replacement
-Date: Fri, 09 Nov 2018 14:53:12 +0000
-Message-ID: <49478.c437382825@nixpkgs.nixlore.dev>
-In-Reply-To: <49478@nixpkgs.nixlore.dev>
-References: <49478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages: add fkill-cli
+Date: Fri, 09 Nov 2018 14:53:46 +0000
+Message-ID: <49308.c437383015@nixpkgs.nixlore.dev>
+In-Reply-To: <49308@nixpkgs.nixlore.dev>
+References: <49308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49478#issuecomment-437382825
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49308#issuecomment-437383015
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh well, I would accept a PR that would temporarily readd SBCL expression from an old expression as `sbcl_1_4_…` and use it for pgloader. Waiting for upstream is also a solid plan, of course.
+I can add it in https://github.com/NixOS/nixpkgs/pull/50003
+as well.
