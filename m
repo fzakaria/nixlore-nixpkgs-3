@@ -1,17 +1,15 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack is out of date
-Date: Fri, 09 Nov 2018 23:04:30 +0000
-Message-ID: <50009.c437523039@nixpkgs.nixlore.dev>
-In-Reply-To: <50009@nixpkgs.nixlore.dev>
-References: <50009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] now-cli: 11.4.6 -> 11.5.2
+Date: Fri, 09 Nov 2018 23:06:38 +0000
+Message-ID: <50032.merged.1541804798@nixpkgs.nixlore.dev>
+In-Reply-To: <50032@nixpkgs.nixlore.dev>
+References: <50032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50009#issuecomment-437523039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50032
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace I'd be happy to have nixpkgs-update/r-ryantm upgrade nonfree packages, but they don't appear in https://nixos.org/nixpkgs/packages-unstable.json.gz so Repology doesn't pick them up. You can also see how your Repology link isn't tracking nixpkgs/nixpkgs-unstable for Slack.
-
-Here is the issue tracking this problem: https://github.com/NixOS/nixpkgs/issues/17126
+Merged into master as 9de1902b84f7d94467e3d5d09910d89329a238e4.
