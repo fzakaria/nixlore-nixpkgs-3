@@ -1,15 +1,35 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.12.2 -> 1.12.3
-Date: Fri, 09 Nov 2018 21:31:50 +0000
-Message-ID: <50056.closed.1541799110@nixpkgs.nixlore.dev>
-In-Reply-To: <50056@nixpkgs.nixlore.dev>
-References: <50056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keepass-keepassrpc: v1.7.3 -> v.1.8.0
+Date: Fri, 09 Nov 2018 21:32:51 +0000
+Message-ID: <50072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50056
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50072
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Following #47042 keepassrpc needs to be updated or it can lead to incompatibility issue.
+
+###### Things done
+
+Update keepassrpc plugin to latest version.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50072
+base-commit: 5ff4b359e20b9afa692a442d5db9dfdbe73e84c3
