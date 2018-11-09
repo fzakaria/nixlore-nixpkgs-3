@@ -1,15 +1,31 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] client-ip-echo: 0.1.0.1 -> 0.1.0.3
-Date: Fri, 09 Nov 2018 03:43:35 +0000
-Message-ID: <49893.c437240293@nixpkgs.nixlore.dev>
-In-Reply-To: <49893@nixpkgs.nixlore.dev>
-References: <49893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.peppercorn: 0.5 -> 0.6
+Date: Fri, 09 Nov 2018 03:46:40 +0000
+Message-ID: <49973.c437240686@nixpkgs.nixlore.dev>
+In-Reply-To: <49973@nixpkgs.nixlore.dev>
+References: <49973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49893#issuecomment-437240293
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49973#issuecomment-437240686
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64-linux failure looks like some kind of GHC bug ... ?
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49973&attempt_id=31cb7d62-48f4-4ed3-aa4c-76303f244800)
+
+Attempted: python36Packages.peppercorn
+
+Partial log (click to expand)
+```
+test_insufficient_end_markers (peppercorn.tests.TestParse) ... ok
+test_rename (peppercorn.tests.TestParse) ... ok
+test_rename_no_subelements (peppercorn.tests.TestParse) ... ok
+test_unnamed_start_marker (peppercorn.tests.TestParse) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.003s
+
+OK
+/nix/store/nvlqx3l4qg6zx88ks50ingbix5w9mapk-python3.6-peppercorn-0.6
+```
