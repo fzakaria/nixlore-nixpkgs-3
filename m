@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toxic: 0.8.2 -> 0.8.3
-Date: Fri, 09 Nov 2018 13:02:41 +0000
-Message-ID: <49925.merged.1541768561@nixpkgs.nixlore.dev>
-In-Reply-To: <49925@nixpkgs.nixlore.dev>
-References: <49925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresqlBackup: set to umask to 0077
+Date: Fri, 09 Nov 2018 13:04:19 +0000
+Message-ID: <49840.c437353508@nixpkgs.nixlore.dev>
+In-Reply-To: <49840@nixpkgs.nixlore.dev>
+References: <49840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49925
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49840#issuecomment-437353508
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfab4b162365c67a6e083cb8386ec4ab4b00af7c.
+I can't get it to work with the systemd UMask setting. If I set `UMask=0077` or `UMask=0007` in the service config, then the service script fails with `Permission denied` when it tries to write the backup. I do not understand why it behaves different to setting the umask directly in the shell script.
