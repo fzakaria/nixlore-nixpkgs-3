@@ -1,31 +1,31 @@
-From: "krav" <krav@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
-Date: Fri, 09 Nov 2018 13:37:34 +0000
-Message-ID: <49866.rc232254944@nixpkgs.nixlore.dev>
-In-Reply-To: <49866.rc232178414@nixpkgs.nixlore.dev>
-References: <49866@nixpkgs.nixlore.dev> <49866.rc232178414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] up: init at 0.3.1
+Date: Fri, 09 Nov 2018 13:37:56 +0000
+Message-ID: <50018.c437361705@nixpkgs.nixlore.dev>
+In-Reply-To: <50018@nixpkgs.nixlore.dev>
+References: <50018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232254944
-X-GitHub-Login: krav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50018#issuecomment-437361705
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
-> @@ -313,54 +328,54 @@ in
-> [...]
->  
-> -    users.users = singleton {
-> +    users.extraUsers = singleton {
->        name = "ceph";
->        uid = config.ids.uids.ceph;
->        description = "Ceph daemon user";
-> +      group = "ceph";
-> +      extraGroups = [ "disk" ];
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50018&attempt_id=4d7e2478-9153-4103-bca9-47386bd76d04)
 
-Most of these `extra`s are caused by debugging while learning NixOS, but this one is needed. As far as I can tell there is no `users.groups`, and auxiliary groups are specified in `users.extraGroups`.
+Attempted: up
 
-The `osd` daemon needs `disk` permissions as it's the component that accesses disks, which it why it also has `PrivateDevices = "no"` set below. The others will happily run as `ceph:ceph`. I see now that every daemon runs as `ceph:disk`, I'll fix that. (Specifying the `--group <group>` option will drop all other group privileges, so as long as the systemd service starts as `root` I can't see how to make ceph run with both groups).
-
-Thank you for your extensive feedback, I'll make a commit addressing it soon.
+Partial log (click to expand)
+```
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+find: '/nix/store/rhiz9wh15a4f9pkn8j66l5qni38ra0i5-up-0.3.1': No such file or directory
+/nix/store/r63sk6z4k3qrrc54i4nzyjma7rrq0dc2-up-0.3.1-bin
+```
