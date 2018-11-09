@@ -1,104 +1,31 @@
-From: "MGregoire" <gregoire@martinache.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] standardnotes: init at 2.3.12
-Date: Fri, 09 Nov 2018 20:50:37 +0000
-Message-ID: <50069.patch.db8f4ff49c35@nixpkgs.nixlore.dev>
-In-Reply-To: <50069@nixpkgs.nixlore.dev>
-References: <50069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.59 -> 0.9.60
+Date: Fri, 09 Nov 2018 20:51:38 +0000
+Message-ID: <50066.c437491375@nixpkgs.nixlore.dev>
+In-Reply-To: <50066@nixpkgs.nixlore.dev>
+References: <50066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50069/commits/db8f4ff49c35828f9d39f55ef9de9a7ac7dbf27e
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50066#issuecomment-437491375
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  5 ++
- .../editors/standardnotes/default.nix         | 48 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 55 insertions(+)
- create mode 100644 pkgs/applications/editors/standardnotes/default.nix
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50066&attempt_id=c197f506-3d7b-4f3e-93f0-097528bbed53)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 225370288b4d..c73cda5ea1cf 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2695,6 +2695,11 @@
-     github = "mgdelacroix";
-     name = "Miguel de la Cruz";
-   };
-+  mgregoire = {
-+    email = "gregoire@martinache.net";
-+    github = "M-Gregoire";
-+    name = "Gregoire Martinache";
-+  };
-   mgttlinger = {
-     email = "megoettlinger@gmail.com";
-     github = "mgttlinger";
-diff --git a/pkgs/applications/editors/standardnotes/default.nix b/pkgs/applications/editors/standardnotes/default.nix
-new file mode 100644
-index 000000000000..d9bca5309489
---- /dev/null
-+++ b/pkgs/applications/editors/standardnotes/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv, appimage-run, fetchurl }:
-+
-+let
-+  version = "2.3.12";
-+
-+  plat = {
-+    "i386-linux" = "i386";
-+    "x86_64-linux" = "x86_64";
-+  }.${stdenv.hostPlatform.system};
-+
-+  sha256 = {
-+    "i386-linux" = "0q7izk20r14kxn3n4pn92jgnynfnlnylg55brz8n1lqxc0dc3v24";
-+    "x86_64-linux" = "0myg4qv0vrwh8s9sckb12ld9f86ymx4yypvpy0w5qn1bxk5hbafc";
-+  }.${stdenv.hostPlatform.system};
-+in
-+
-+stdenv.mkDerivation rec {
-+  name = "standardnotes-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/standardnotes/desktop/releases/download/v${version}/standard-notes-${version}-${plat}.AppImage";
-+    inherit sha256;
-+  };
-+
-+  buildInputs = [ appimage-run ];
-+
-+  unpackPhase = ":";
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,share}
-+    cp $src $out/share/standardNotes.AppImage
-+    echo "#!/bin/sh" > $out/bin/standardnotes
-+    echo "${appimage-run}/bin/appimage-run $out/share/standardNotes.AppImage" >> $out/bin/standardnotes
-+    chmod +x $out/bin/standardnotes $out/share/standardNotes.AppImage
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A simple and private notes app";
-+    longDescription = ''
-+      Standard Notes is a private notes app that features unmatched simplicity,
-+      end-to-end encryption, powerful extensions, and open-source applications.
-+    '';
-+    homepage = https://standardnotes.org;
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ mgregoire ];
-+    platforms = [ "i386-linux" "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b4aeab6c0e3c..f046f1b8ba0e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12421,6 +12421,8 @@ with pkgs;
-     ncurses = null;
-   });
- 
-+  standardnotes = callPackage ../applications/editors/standardnotes { };
-+
-   stfl = callPackage ../development/libraries/stfl { };
- 
-   stlink = callPackage ../development/tools/misc/stlink { };
+Attempted: libmicrohttpd
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/4h2d3nm1s05bx8xba783nqig744z6bll-xnu-osx-10.11.6.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/ys3lkb12hz9ydvz89y57zbkhzvdbfqv8-IOKit-osx-10.11.6.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/81b29l1c9fr6clmp8fsg4xa2hh55dwv6-curl-7.62.0.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/sq2fms8kxyg61i9z2xnvs5x1pfr125im-configd-osx-10.8.5.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/25q2f6p05mxmxn2d4h56ynqc8idgb6cx-python-2.7.15.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/09zjlncaym6wlhdwaky8xqc8hpfcv2p3-libxml2-2.9.8.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/f5ffsz7sxbx1vcmgvx70ncppmdrc2i2p-autogen-5.18.12.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/whs3isp5h2rnmwjlnnbri4xlysj2vcbd-gnutls-3.5.10.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/q6c2vh0a56vg4kyyibkcj9bcbdk9sm89-libmicrohttpd-0.9.60.drv': 7 dependencies couldn't be built
+error: build of '/nix/store/q6c2vh0a56vg4kyyibkcj9bcbdk9sm89-libmicrohttpd-0.9.60.drv' failed
+```
