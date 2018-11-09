@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing a lot of translation in plasma5-based system.
-Date: Sat, 20 Oct 2018 08:35:52 +0000
-Message-ID: <37741.c431561139@nixpkgs.nixlore.dev>
-In-Reply-To: <37741@nixpkgs.nixlore.dev>
-References: <37741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages_8_x.re-natal: init at 0.8.2
+Date: Fri, 09 Nov 2018 14:53:15 +0000
+Message-ID: <37701.c437382843@nixpkgs.nixlore.dev>
+In-Reply-To: <37701@nixpkgs.nixlore.dev>
+References: <37701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37741#issuecomment-431561139
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37701#issuecomment-437382843
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That seems like a bug; the localizations should probably go in `bin`.
-
-When package contains both library and a executables, I would expect the localizations to be in the library output (`out`). The other way around would cause a cyclic dependency.
+Outdated. Please open a new pull request if you are still interested.
