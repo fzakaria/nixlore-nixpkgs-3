@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mixxx: 2.1.4 -> 2.1.5
-Date: Fri, 09 Nov 2018 18:18:46 +0000
-Message-ID: <50043.c437448334@nixpkgs.nixlore.dev>
-In-Reply-To: <50043@nixpkgs.nixlore.dev>
-References: <50043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimon-ng: 1.1.5 -> 1.1.6
+Date: Fri, 09 Nov 2018 18:22:24 +0000
+Message-ID: <50046.c437449388@nixpkgs.nixlore.dev>
+In-Reply-To: <50046@nixpkgs.nixlore.dev>
+References: <50046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50043#issuecomment-437448334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50046#issuecomment-437449388
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50043&attempt_id=40f0ad80-3c91-4361-be3b-c578ef4b8bbe)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50046&attempt_id=e59cc4f3-ae10-45de-8a2e-c30cb32554b8)
 
-Attempted: mixxx
+Attempted: multimon-ng
 
 Partial log (click to expand)
 ```
-Install file: "README" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/share/doc/mixxx/README"
-Install file: "Mixxx-Manual.pdf" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/share/doc/mixxx/Mixxx-Manual.pdf"
-Install file: "res/linux/mixxx.desktop" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/share/applications/mixxx.desktop"
-Install file: "res/linux/mixxx.appdata.xml" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/share/appdata/mixxx.appdata.xml"
-Install file: "res/images/mixxx-icon.png" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/share/pixmaps/mixxx-icon.png"
-Install file: "lin64_build/vamp-plugins/libmixxxminimal.so" as "/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5/lib/mixxx/plugins/vamp/libmixxxminimal.so"
-scons: done building targets.
+installing
 glibPreFixupPhase
 post-installation fixup
-/nix/store/y7lzvswfn0siab97mgrbiqvbvl9nqv5b-mixxx-2.1.5
+shrinking RPATHs of ELF executables and libraries in /nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6
+shrinking /nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6/bin/multimon-ng
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6/bin
+patching script interpreter paths in /nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6
+checking for references to /build in /nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6...
+/nix/store/g5z9y7bkwcg9zc6y4kcqf49j3aki4c0w-multimon-ng-1.1.6
 ```
