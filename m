@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python36Packages.cvxopt: 1.2.1 -> 1.2.2
-Date: Fri, 09 Nov 2018 07:43:35 +0000
-Message-ID: <49994.c437276678@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 07:44:31 +0000
+Message-ID: <49994.c437276870@nixpkgs.nixlore.dev>
 In-Reply-To: <49994@nixpkgs.nixlore.dev>
 References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-437276678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-437276870
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=c98f24c9-f81e-4030-9fcd-cd2b3f17490f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=e433bdba-9590-4990-af57-d387b05a059c)
 
 Attempted: python36Packages.cvxopt
 
 Partial log (click to expand)
 ```
-removing redundant constraint 'LF1100B4'
-removing redundant constraint 'LF1100B5'
-removing redundant constraint 'LF1102B1'
-removing redundant constraint 'LF1102B2'
-removing redundant constraint 'LF1102B3'
-removing redundant constraint 'LF1102B4'
-removing redundant constraint 'LF1200B1'
-removing redundant constraint 'LF1201B1'
-builder for '/nix/store/zx2sg6xf9ifkwsp7wsj7vya6i1k30023-python3.6-cvxopt-1.2.2.drv' failed with exit code 1
-error: build of '/nix/store/zx2sg6xf9ifkwsp7wsj7vya6i1k30023-python3.6-cvxopt-1.2.2.drv' failed
+21: -3.1605e+02 -3.1621e+02  2e+00  4e-06  3e-04  5e-03
+22: -3.1548e+02 -3.1553e+02  7e-01  1e-06  8e-05  1e-03
+23: -3.1537e+02 -3.1540e+02  5e-01  7e-07  5e-05  9e-04
+24: -3.1536e+02 -3.1540e+02  9e-01  9e-07  7e-05  2e-03
+25: -3.1533e+02 -3.1536e+02  5e-01  7e-07  6e-05  1e-03
+26: -3.1515e+02 -3.1517e+02  3e-01  3e-07  2e-05  7e-04
+27: -3.1503e+02 -3.1504e+02  3e-02  3e-08  2e-06  8e-05
+28: -3.1502e+02 -3.1502e+02  3e-04  3e-10  3e-08  8e-07
+29: -3.1502e+02 -3.1502e+02  3e-06  3e-12  3e-10  8e-09
+Optimal solution found.
 ```
