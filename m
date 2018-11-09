@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krop: 0.5.0 -> 0.5.1
-Date: Fri, 09 Nov 2018 19:53:11 +0000
-Message-ID: <50058.c437476415@nixpkgs.nixlore.dev>
-In-Reply-To: <50058@nixpkgs.nixlore.dev>
-References: <50058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.8.1 -> 0.8.2
+Date: Fri, 09 Nov 2018 19:56:49 +0000
+Message-ID: <50059.c437477393@nixpkgs.nixlore.dev>
+In-Reply-To: <50059@nixpkgs.nixlore.dev>
+References: <50059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50058#issuecomment-437476415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50059#issuecomment-437477393
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50058&attempt_id=18dbca25-cf50-4438-9895-81ef8022b502)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50059&attempt_id=76e996d3-434d-4a75-977d-7343e8733401)
 
-Attempted: krop
+The following builds were skipped because they don't evaluate on x86_64-darwin: latte-dock
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1/lib  /nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1/bin
-patching script interpreter paths in /nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1
-checking for references to /build in /nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1...
-wrapping `/nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1/bin/krop'...
-postPatchMkspecs
-/nix/store/sy9aplp9wghdl058si3jkhyand3m7k2a-krop-0.5.1
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
