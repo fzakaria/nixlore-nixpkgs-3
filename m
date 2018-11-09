@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
-Date: Fri, 09 Nov 2018 09:18:47 +0000
-Message-ID: <50003.rc232185682@nixpkgs.nixlore.dev>
-In-Reply-To: <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev> <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 09:19:20 +0000
+Message-ID: <50003.rc232185807@nixpkgs.nixlore.dev>
+In-Reply-To: <50003.rc232185682@nixpkgs.nixlore.dev>
+References: <50003@nixpkgs.nixlore.dev> <50003.rc232185682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232185682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232185807
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, { "fast-cli": "1.x" }
 > +, "fetch-bower"
 
-@rvl does fetch-bower still work?
+Ah it was replaced by bower2nix
