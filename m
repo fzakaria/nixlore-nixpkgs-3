@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
-Date: Fri, 09 Nov 2018 08:57:50 +0000
-Message-ID: <50003.rc232179846@nixpkgs.nixlore.dev>
-In-Reply-To: <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev> <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 08:58:29 +0000
+Message-ID: <49866.rc232180055@nixpkgs.nixlore.dev>
+In-Reply-To: <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev> <49866.patch.b26df49660af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232179846
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232180055
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-> @@ -1,9 +1,142 @@
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -1,12 +1,173 @@
 > [...]
->  , "node-gyp-build"
-> +, "node-inspector"
->  , "node-pre-gyp"
-> +, "nodemon"
-> +, "node-red"
-> +, { "node-uptime": "https://github.com/fzaninotto/uptime/tarball/1c65756575f90f563a752e2a22892ba2981c79b7" }
-> +, "npm"
-> +, { "npm2nix": "git://github.com/NixOS/npm2nix.git#5.12.0" }
+> +    wrapPythonProgramsIn "$out/bin" "$out $pythonPath"
+> +    wrapPythonProgramsIn "$client/bin" "$client $out $pythonPath"
+> +    wrapProgram $out/bin/ceph-mgr --prefix PYTHONPATH ":" "$out/lib/ceph/mgr:$out/lib/python2.7/site-packages/"
+> +  '';
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  outputs = [ "out" "lib" "dev" "doc" "client" "man" ];
 
-Here we might want to have an https link
+I understand the use of a `client` output, but it's a bit unidiomatic. It might be worth leaving these things in `out` and providing a separate drv that copies these out? Not sure...
