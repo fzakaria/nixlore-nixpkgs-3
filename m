@@ -1,31 +1,93 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20181011 -> 20181101
-Date: Fri, 09 Nov 2018 13:51:28 +0000
-Message-ID: <50021.c437365265@nixpkgs.nixlore.dev>
-In-Reply-To: <50021@nixpkgs.nixlore.dev>
-References: <50021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
+Date: Fri, 09 Nov 2018 13:51:53 +0000
+Message-ID: <49817.rc232258851@nixpkgs.nixlore.dev>
+In-Reply-To: <49817.patch.d45590b839f5@nixpkgs.nixlore.dev>
+References: <49817@nixpkgs.nixlore.dev> <49817.patch.d45590b839f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50021#issuecomment-437365265
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817#discussion_r232258851
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50021&attempt_id=8c4b347a-f771-4bb7-8db6-6fe33b7c7d8e)
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -371,6 +371,8 @@ in
+>      postPatch = ''
+>        substituteInPlace lib/rbreadline.rb \
+>          --replace 'infocmp' '${ncurses.dev}/bin/infocmp'
+> +
+> +      export HOME=$TEMPDIR
 
-Attempted: osinfo-db
+Mhm, no idea what I tested actually, maybe your patch even work before?
 
-Partial log (click to expand)
+Nevertheless, the following does now work. It is a bit more general
+since it will also work if something else is using `metasploit-framework` in its dependency closure.
+
+
+```diff
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index dc8643adec8..e7d1156acff 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -226,6 +226,12 @@ in
+     '';
+   };
+
++  metasploit-framework = attrs: {
++    preInstall = ''
++      export HOME=$TMPDIR
++    '';
++  };
++
+   msgpack = attrs: {
+     buildInputs = [ msgpack ];
+   };
+@@ -371,8 +377,6 @@ in
+     postPatch = ''
+       substituteInPlace lib/rbreadline.rb \
+         --replace 'infocmp' '${ncurses.dev}/bin/infocmp'
+-
+-      export HOME=$TEMPDIR
+     '';
+   };
 ```
-copying path '/nix/store/3fwh9wjrirh3xjn02gq20c4z5md1h4r6-perl5.28.0-XML-Parser-2.44' from 'https://cache.nixos.org'...
-copying path '/nix/store/4sar7jbvzs3ws1y094w29yz56i4j9ch8-intltool-0.51.0' from 'https://cache.nixos.org'...
 
-trying https://releases.pagure.org/libosinfo/osinfo-db-20181101.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 78916  100 78916    0     0  89473      0 --:--:-- --:--:-- --:--:-- 89372
-building '/nix/store/cl469mzvmca1pa112yv8sxl86ii9gcfn-osinfo-db-20181101.drv'...
-installing
-/nix/store/hc3xjsz49zgmp9n91d6x73f0s8jw547h-osinfo-db-20181101
+proof:
+
+```console
+$ msfconsole
+/nix/store/faki24ajn5xawxxlpb7yz79cz3aflwy0-ruby2.5.3-rbnacl-4.0.2/lib/ruby/gems/2.5.0/gems/rbnacl-4.0.2/lib/rbnacl.rb:3: warning: already initialized constant RBNACL_LIBSODIUM_GEM_LIB_PATH
+/nix/store/k0am0cicdcb4bg25ird59xjvkhf8s3is-ruby2.5.3-rbnacl-libsodium-1.0.13/lib/ruby/gems/2.5.0/gems/rbnacl-libsodium-1.0.13/lib/rbnacl/libsodium.rb:13: warning: previous definition of RBNACL_LIBSODIUM_GEM_LIB_PATH was here
+
+  +-------------------------------------------------------+
+  |  METASPLOIT by Rapid7                                 |
+  +---------------------------+---------------------------+
+  |      __________________   |                           |
+  |  ==c(______(o(______(_()  | |""""""""""""|======[***  |
+  |             )=\           | |  EXPLOIT   \            |
+  |            // \\          | |_____________\_______    |
+  |           //   \\         | |==[msf >]============\   |
+  |          //     \\        | |______________________\  |
+  |         // RECON \\       | \(@)(@)(@)(@)(@)(@)(@)/   |
+  |        //         \\      |  *********************    |
+  +---------------------------+---------------------------+
+  |      o O o                |        \'\/\/\/'/         |
+  |              o O          |         )======(          |
+  |                 o         |       .'  LOOT  '.        |
+  | |^^^^^^^^^^^^^^|l___      |      /    _||__   \       |
+  | |    PAYLOAD     |""\___, |     /    (_||_     \      |
+  | |________________|__|)__| |    |     __||_)     |     |
+  | |(@)(@)"""**|(@)(@)**|(@) |    "       ||       "     |
+  |  = = = = = = = = = = = =  |     '--------------'      |
+  +---------------------------+---------------------------+
+
+
+       =[ metasploit v4.16.1-dev                          ]
++ -- --=[ 1678 exploits - 961 auxiliary - 296 post        ]
++ -- --=[ 495 payloads - 40 encoders - 9 nops             ]
++ -- --=[ Free Metasploit Pro trial: http://r-7.co/trymsp ]
+
+msf >
 ```
