@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasm: 2.13.03 -> 2.14
-Date: Fri, 09 Nov 2018 13:36:55 +0000
-Message-ID: <50020.c437361456@nixpkgs.nixlore.dev>
-In-Reply-To: <50020@nixpkgs.nixlore.dev>
-References: <50020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 13:37:34 +0000
+Message-ID: <49866.rc232254944@nixpkgs.nixlore.dev>
+In-Reply-To: <49866.rc232178414@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev> <49866.rc232178414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50020#issuecomment-437361456
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232254944
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50020&attempt_id=94714deb-0380-4b5e-9c55-cfedd2c60fba)
+> diff --git a/nixos/modules/services/network-filesystems/ceph.nix b/nixos/modules/services/network-filesystems/ceph.nix
+> @@ -313,54 +328,54 @@ in
+> [...]
+>  
+> -    users.users = singleton {
+> +    users.extraUsers = singleton {
+>        name = "ceph";
+>        uid = config.ids.uids.ceph;
+>        description = "Ceph daemon user";
+> +      group = "ceph";
+> +      extraGroups = [ "disk" ];
 
-Attempted: nasm
+Most of these `extra`s are caused by debugging while learning NixOS, but this one is needed. As far as I can tell there is no `users.groups`, and auxiliary groups are specified in `users.extraGroups`.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/q8s6r1pmv08vnnbfc6502z5cyk0pr8kw-libev-4.24.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/i89brzqsfjip10s60irwm32hr4kdf3yv-perl-5.28.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/x78krlrw49vyx94h56pz9xpv5b35f0vz-pkg-config-0.29.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/yw9kqqc6ff7y51717wd1kk38gcc9f7xa-openssl-1.0.2p.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/g2m72k1b1ydj2psdvh9fb1qjl0qzd4ym-libssh2-1.8.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/vw48bfni11di4b9z6c9w8sas3hjl5rd8-nghttp2-1.34.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/givzp014g5pdngsz3d5jpxdlrfnmdcd2-curl-7.62.0.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/6z69kqvqz27i67vyirkvbg6kb9lwrwy0-nasm-2.14.tar.bz2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/mz2mvy24m1f94b7h38fdrrd2y2y74yna-nasm-2.14.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/mz2mvy24m1f94b7h38fdrrd2y2y74yna-nasm-2.14.drv' failed
-```
+The `osd` daemon needs `disk` permissions as it's the component that accesses disks, which it why it also has `PrivateDevices = "no"` set below. The others will happily run as `ceph:ceph`. I see now that every daemon runs as `ceph:disk`, I'll fix that. (Specifying the `--group <group>` option will drop all other group privileges, so as long as the systemd service starts as `root` I can't see how to make ceph run with both groups).
+
+Thank you for your extensive feedback, I'll make a commit addressing it soon.
