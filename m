@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
-Date: Fri, 09 Nov 2018 09:15:17 +0000
-Message-ID: <50003.rc232184700@nixpkgs.nixlore.dev>
-In-Reply-To: <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev> <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 5.2.2 -> 5.2.4 (18.09)
+Date: Fri, 09 Nov 2018 09:15:28 +0000
+Message-ID: <49851.merged.1541754928@nixpkgs.nixlore.dev>
+In-Reply-To: <49851@nixpkgs.nixlore.dev>
+References: <49851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232184700
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49851
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-> @@ -1,9 +1,142 @@
-> [...]
-> +, "create-react-native-app"
-> +, "csslint"
-> +, "dat"
-> +, "dhcp"
-> +, "dnschain"
-> +, "docker-registry-server"
-> +, "elasticdump"
-> +, "elm-oracle"
-
-@jmackie @ahstro @domenkozar is `elm-oracle` still state of the art in elm land?
+Merged into release-18.09 as e97b663dba9598cf221ebb2c1d62195c9c6ce46c.
