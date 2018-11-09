@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liblcf: 0.5.3 -> 0.5.4
-Date: Fri, 09 Nov 2018 20:43:40 +0000
-Message-ID: <50061.c437489387@nixpkgs.nixlore.dev>
-In-Reply-To: <50061@nixpkgs.nixlore.dev>
-References: <50061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libinput: 1.12.2 -> 1.12.3
+Date: Fri, 09 Nov 2018 20:46:25 +0000
+Message-ID: <50056.c437490043@nixpkgs.nixlore.dev>
+In-Reply-To: <50056@nixpkgs.nixlore.dev>
+References: <50056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50061#issuecomment-437489387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50056#issuecomment-437490043
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50061&attempt_id=ebfbb397-03c7-4e77-8cae-fa1bfc0f0a91)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50056&attempt_id=b93596d7-2080-4c6b-b8c1-b0c56ef9447d)
 
-Attempted: easyrpg-player
+Attempted: libinput
 
 Partial log (click to expand)
 ```
-                ^~~~~~~~~~~~~
-/build/source/src/game_actor.cpp: In member function 'virtual int Game_Actor::GetBattleAnimationId() const':
-/build/source/src/game_actor.cpp:1114:17: error: 'class RPG::SaveActor' has no member named 'changed_class'
-   if (GetData().changed_class && GetClass()) {
-                 ^~~~~~~~~~~~~
-make[2]: *** [CMakeFiles/EasyRPG_Player_Static.dir/build.make:427: CMakeFiles/EasyRPG_Player_Static.dir/src/game_actor.cpp.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:184: CMakeFiles/EasyRPG_Player_Static.dir/all] Error 2
-make: *** [Makefile:141: all] Error 2
-builder for '/nix/store/fjdc4qjl45v0ai6ws3ac0826ll2pfmy7-easyrpg-player-0.5.3.drv' failed with exit code 2
-error: build of '/nix/store/fjdc4qjl45v0ai6ws3ac0826ll2pfmy7-easyrpg-player-0.5.3.drv' failed
+strip is /nix/store/426i2d272x6c8j4shwl1377xj2cf1ijj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/375rpvxib82732vrz533v94fx1f5ya19-libinput-1.12.3/lib
+patching script interpreter paths in /nix/store/375rpvxib82732vrz533v94fx1f5ya19-libinput-1.12.3
+checking for references to /build in /nix/store/375rpvxib82732vrz533v94fx1f5ya19-libinput-1.12.3...
+shrinking RPATHs of ELF executables and libraries in /nix/store/hrqn7qb0sr07z0xqwsrmn6ain4zk7ifd-libinput-1.12.3-dev
+strip is /nix/store/426i2d272x6c8j4shwl1377xj2cf1ijj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hrqn7qb0sr07z0xqwsrmn6ain4zk7ifd-libinput-1.12.3-dev/lib
+patching script interpreter paths in /nix/store/hrqn7qb0sr07z0xqwsrmn6ain4zk7ifd-libinput-1.12.3-dev
+checking for references to /build in /nix/store/hrqn7qb0sr07z0xqwsrmn6ain4zk7ifd-libinput-1.12.3-dev...
+/nix/store/4wgp5xs2pb12iphxpc46zv89h8wsdwgh-libinput-1.12.3-bin
 ```
