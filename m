@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.shippai: 0.2.4 -> 0.3.0
-Date: Fri, 09 Nov 2018 05:29:53 +0000
-Message-ID: <49964.c437254740@nixpkgs.nixlore.dev>
-In-Reply-To: <49964@nixpkgs.nixlore.dev>
-References: <49964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.pyhomematic: 0.1.50 -> 0.1.51
+Date: Fri, 09 Nov 2018 05:36:50 +0000
+Message-ID: <49984.c437255711@nixpkgs.nixlore.dev>
+In-Reply-To: <49984@nixpkgs.nixlore.dev>
+References: <49984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49964#issuecomment-437254740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49984#issuecomment-437255711
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49964&attempt_id=c1021668-4af7-483e-85cb-62d6f4d7d14f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49984&attempt_id=52642a59-3336-45ee-ab25-40bbb1db8a73)
 
-Attempted: vdirsyncer
+Attempted: python36Packages.pyhomematic
 
 Partial log (click to expand)
 ```
-    'shippai_cast_error_{}'.format(name)
-E   AttributeError: cffi library '/nix/store/g5fpg3d0mgsym5c0pdvb1rykmq67n5gw-vdirsyncer-0.17.0a3/lib/python3.6/site-packages/vdirsyncer/_native__lib.so' has no function, constant or global variable named 'shippai_cast_error_DavError'
-=========================== slowest 3 test durations ===========================
-0.24s call     tests/storage/test_singlefile.py::TestSingleFileStorage::test_generic[VCARD]
-0.19s call     tests/storage/test_singlefile.py::TestSingleFileStorage::test_generic[VTODO]
-0.18s call     tests/storage/test_singlefile.py::TestSingleFileStorage::test_generic[VEVENT]
-============== 30 failed, 163 passed, 102 skipped in 4.41 seconds ==============
-make: *** [Makefile:78: storage-test] Error 1
-builder for '/nix/store/dzsfl0c5mai9lzghrya35rf8si1dz085-vdirsyncer-0.17.0a3.drv' failed with exit code 2
-error: build of '/nix/store/dzsfl0c5mai9lzghrya35rf8si1dz085-vdirsyncer-0.17.0a3.drv' failed
+/private/tmp/nix-build-python3.6-pyhomematic-0.1.51.drv-0/pyhomematic-0.1.51/dist /private/tmp/nix-build-python3.6-pyhomematic-0.1.51.drv-0/pyhomematic-0.1.51
+Processing ./pyhomematic-0.1.51-py3-none-any.whl
+Installing collected packages: pyhomematic
+Successfully installed pyhomematic-0.1.51
+/private/tmp/nix-build-python3.6-pyhomematic-0.1.51.drv-0/pyhomematic-0.1.51
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z1djl5g1zvwcrgs8v53kx1l0x18bgmn9-python3.6-pyhomematic-0.1.51/lib
+patching script interpreter paths in /nix/store/z1djl5g1zvwcrgs8v53kx1l0x18bgmn9-python3.6-pyhomematic-0.1.51
+/nix/store/z1djl5g1zvwcrgs8v53kx1l0x18bgmn9-python3.6-pyhomematic-0.1.51
 ```
