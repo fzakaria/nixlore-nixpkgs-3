@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmd: 6.8.0 -> 6.9.0
-Date: Fri, 09 Nov 2018 12:51:37 +0000
-Message-ID: <50015.c437350721@nixpkgs.nixlore.dev>
-In-Reply-To: <50015@nixpkgs.nixlore.dev>
-References: <50015@nixpkgs.nixlore.dev>
+Subject: Re: zathura-with-plugins fails: mupdfthird not found
+Date: Fri, 09 Nov 2018 12:53:18 +0000
+Message-ID: <50001.c437351084@nixpkgs.nixlore.dev>
+In-Reply-To: <50001@nixpkgs.nixlore.dev>
+References: <50001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50015#issuecomment-437350721
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50001#issuecomment-437351084
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50015&attempt_id=a737dc81-a149-43a1-88f2-740b8a79cdcc)
-
-Attempted: pmd
-
-Partial log (click to expand)
-```
-/nix/store/xam9wrkffzxjisz2l842qn51v4mx7gaw-pmd-6.9.0
-```
+Alright then, thanks for the info!
