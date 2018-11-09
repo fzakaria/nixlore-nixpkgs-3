@@ -1,33 +1,18 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nscd: disable by default
-Date: Fri, 09 Nov 2018 17:42:04 +0000
-Message-ID: <50042.c437437615@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 17:43:20 +0000
+Message-ID: <50042.c437437999@nixpkgs.nixlore.dev>
 In-Reply-To: <50042@nixpkgs.nixlore.dev>
 References: <50042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50042#issuecomment-437437615
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50042#issuecomment-437437999
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50042&attempt_id=542ce2fe-f426-406c-adfa-8f5aa5f39520)
+Agreed, I figure this isn't a trivial merge and would appreciate if we could understand why it's been enabled by default up to now. Git archaeology has revealed that its existence goes way way back to 2007 (9963b263d3ac3ee2a4fa9fcc7efb9f97ad5d4b41) and it wasn't even possible to disable it until 2009 (3f6ca969671addd4e80a7c93c7cfc6434388a2b3).
+cc @viric who introduced the enable option, @edolstra who introduced it in the first place.
 
-Attempted: tests.networking, tests.nsd
-
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.avahi
-
-Partial log (click to expand)
-```
-clientv6: exit status 0
-2 out of 2 tests succeeded
-test script finished in 36.66s
-cleaning up
-killing server (pid 597)
-killing clientv4 (pid 609)
-killing clientv6 (pid 621)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/qnh1wy07m30bkwsamw45r2g0snmv9qab-vm-test-run-nsd
-```
+Also cc @fpletz who gave me the idea that it might not actually be necessary.
