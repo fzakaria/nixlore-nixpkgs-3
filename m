@@ -1,47 +1,50 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] suitesparse: fixup darwin libraries
-Date: Fri, 09 Nov 2018 07:30:02 +0000
-Message-ID: <49994.patch.5b8c4b0646db@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.cvxopt: mark as broken on darwin
+Date: Fri, 09 Nov 2018 07:30:03 +0000
+Message-ID: <49994.patch.5e3af1255b03@nixpkgs.nixlore.dev>
 In-Reply-To: <49994@nixpkgs.nixlore.dev>
 References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994/commits/5b8c4b0646db59c0ce798aaccf1fd11bb4be1141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994/commits/5e3af1255b032e48cb6f18398bac3434658fa151
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build created libraries with an install_name that points to the
-build directory instead of the installation prefix.  Causing errors like
-this when other packages try to link against it's libraries.
-
-    Library not loaded: /private/tmp/nix-build-suitesparse-5.3.0.drv-0/SuiteSparse/lib/libcholmod.3.0.12.dylib
+See https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-437589336.
 ---
- .../libraries/science/math/suitesparse/default.nix       | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/cvxopt/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
-index 644b3545916c..528fe5ed0739 100644
---- a/pkgs/development/libraries/science/math/suitesparse/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gfortran, openblas, cmake
-+{ stdenv, fetchurl, gfortran, openblas, cmake, fixDarwinDylibNames
- , enableCuda  ? false, cudatoolkit
- }:
- 
-@@ -96,8 +96,11 @@ stdenv.mkDerivation rec {
-     runHook postInstall
+diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
+index 067a39712688..2411e8251a0d 100644
+--- a/pkgs/development/python-modules/cvxopt/default.nix
++++ b/pkgs/development/python-modules/cvxopt/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ stdenv
++, lib
+ , buildPythonPackage
+ , fetchPypi
+ , isPyPy
+@@ -50,7 +51,7 @@ buildPythonPackage rec {
+     ${python.interpreter} -m unittest discover -s tests
    '';
  
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [ openblas gfortran.cc.lib ] ++ stdenv.lib.optionals enableCuda [cudatoolkit];
-+  nativeBuildInputs = [ cmake ]
-+    ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
-+
-+  buildInputs = [ openblas gfortran.cc.lib ]
-+    ++ stdenv.lib.optional enableCuda cudatoolkit;
- 
-   meta = with stdenv.lib; {
-     homepage = http://faculty.cse.tamu.edu/davis/suitesparse.html;
+-  meta = {
++  meta = with lib; {
+     homepage = http://cvxopt.org/;
+     description = "Python Software for Convex Optimization";
+     longDescription = ''
+@@ -63,7 +64,8 @@ buildPythonPackage rec {
+       standard library and on the strengths of Python as a high-level
+       programming language.
+     '';
+-    maintainers = with lib.maintainers; [ edwtjo ];
+-    license = lib.licenses.gpl3Plus;
++    maintainers = with maintainers; [ edwtjo ];
++    broken = stdenv.targetPlatform.isDarwin;
++    license = licenses.gpl3Plus;
+   };
+ }
