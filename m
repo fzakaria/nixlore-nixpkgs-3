@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.qtconsole: 4.4.1 -> 4.4.2
-Date: Fri, 09 Nov 2018 01:01:36 +0000
-Message-ID: <49963.c437212387@nixpkgs.nixlore.dev>
-In-Reply-To: <49963@nixpkgs.nixlore.dev>
-References: <49963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.toml: 0.9.6 -> 0.10.0
+Date: Fri, 09 Nov 2018 01:09:28 +0000
+Message-ID: <49965.c437214013@nixpkgs.nixlore.dev>
+In-Reply-To: <49965@nixpkgs.nixlore.dev>
+References: <49965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49963#issuecomment-437212387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49965#issuecomment-437214013
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49963&attempt_id=308d1910-fb19-4187-bae7-d28947c72543)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49965&attempt_id=980bdbc1-9f67-497e-89e6-e574c6d38337)
 
-Attempted: python36Packages.qtconsole
+Attempted: python36Packages.toml
 
 Partial log (click to expand)
 ```
-  CMakeLists.txt:137 (include)
-
-
--- Configuring incomplete, errors occurred!
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
-See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
-builder for '/nix/store/vyy4bhr3qvy2ydwksvz2kc8wm4m78ni4-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
-cannot build derivation '/nix/store/pf617h0z25khrnxpklpgzj22rk688vfs-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/mjrfkdal3bpx08fi6bw0k8sxvyzdvf5p-python3.6-qtconsole-4.4.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/mjrfkdal3bpx08fi6bw0k8sxvyzdvf5p-python3.6-qtconsole-4.4.2.drv' failed
+/private/tmp/nix-build-python3.6-toml-0.10.0.drv-0/toml-0.10.0/dist /private/tmp/nix-build-python3.6-toml-0.10.0.drv-0/toml-0.10.0
+Processing ./toml-0.10.0-py2.py3-none-any.whl
+Installing collected packages: toml
+Successfully installed toml-0.10.0
+/private/tmp/nix-build-python3.6-toml-0.10.0.drv-0/toml-0.10.0
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/323czq273vgwga6lr7his2brar8ppfk3-python3.6-toml-0.10.0/lib
+patching script interpreter paths in /nix/store/323czq273vgwga6lr7his2brar8ppfk3-python3.6-toml-0.10.0
+/nix/store/323czq273vgwga6lr7his2brar8ppfk3-python3.6-toml-0.10.0
 ```
