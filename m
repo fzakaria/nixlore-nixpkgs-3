@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasm: 2.13.03 -> 2.14
-Date: Fri, 09 Nov 2018 13:38:35 +0000
-Message-ID: <50020.c437361873@nixpkgs.nixlore.dev>
-In-Reply-To: <50020@nixpkgs.nixlore.dev>
-References: <50020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rack: 1.6.* -> 1.6.11, 2.0.* -> 2.0.6 (CVE-2018-16470, CVE-2018-16471)
+Date: Fri, 09 Nov 2018 13:38:47 +0000
+Message-ID: <49817.c437361920@nixpkgs.nixlore.dev>
+In-Reply-To: <49817@nixpkgs.nixlore.dev>
+References: <49817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50020#issuecomment-437361873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49817#issuecomment-437361920
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50020&attempt_id=58cf9bf4-172f-465f-9c7c-5822c6addc74)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49817&attempt_id=5c9f1cd0-e6b1-4d11-bfed-8d0ba96aec87)
 
-Attempted: nasm
+Attempted: metasploit
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14
-shrinking /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14/bin/ndisasm
-shrinking /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14/bin/nasm
-gzipping man pages under /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14/share/man/
-strip is /nix/store/xzn29jrdk6czmx5qai15v6hwsrxviw4c-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14/bin
-patching script interpreter paths in /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14
-checking for references to /build in /nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14...
-/nix/store/gd12zfphf8v9xx95sb3hcikqlng4893z-nasm-2.14
+        from /nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
+        from /nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
+        from /nix/store/5g8di5ch5vw05fgg3xvn9mni52vz39lr-bundler-1.16.4/lib/ruby/gems/2.5.0/gems/bundler-1.16.4/lib/bundler/vendored_thor.rb:8:in `<top (required)>'
+        from /nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
+        from /nix/store/7q6hflyldr1yay11rl3hqb7yl42242s7-ruby-2.5.3/lib/ruby/site_ruby/2.5.0/rubygems/core_ext/kernel_require.rb:59:in `require'
+        from /nix/store/6g99037s460cbv2drh4l7hrny09lc19q-nix-bundle-install.rb:2:in `<main>'
+builder for '/nix/store/hma4j396x9lm5pnvp5xkd435a8blwy9v-ruby2.5.3-metasploit-framework-4.16.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/w9dbpz81l60hqsdvk1vx6rpvdm2bxxxq-metasploit-bundler-env.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/84najw603rjbyrcg2ii8vbyx9hs5avsg-metasploit-framework-4.16.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/84najw603rjbyrcg2ii8vbyx9hs5avsg-metasploit-framework-4.16.1.drv' failed
 ```
