@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.pytest-datafiles: 1.0 -> 2.0
-Date: Fri, 09 Nov 2018 04:06:54 +0000
-Message-ID: <49974.c437243560@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 04:07:37 +0000
+Message-ID: <49974.c437243650@nixpkgs.nixlore.dev>
 In-Reply-To: <49974@nixpkgs.nixlore.dev>
 References: <49974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49974#issuecomment-437243560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49974#issuecomment-437243650
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49974&attempt_id=8fa8adab-83a1-46fd-838c-5d60278b7d79)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49974&attempt_id=b4ed9d45-e3a6-4ed4-bfa8-2789d8084676)
 
 Attempted: python36Packages.pytest-datafiles
 
@@ -27,5 +27,5 @@ Ran 0 tests in 0.000s
 
 OK
 pytestcachePhase
-/nix/store/nhxx9jszwvg18d7b36vc662mvbpdjv9m-python3.6-pytest-datafiles-2.0
+/nix/store/7myvbq530acpmqicx0bmm9jra9v4wn3c-python3.6-pytest-datafiles-2.0
 ```
