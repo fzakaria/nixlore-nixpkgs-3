@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.gphoto2: 1.8.3 -> 1.8.5
-Date: Fri, 09 Nov 2018 08:33:00 +0000
-Message-ID: <49999.c437287383@nixpkgs.nixlore.dev>
-In-Reply-To: <49999@nixpkgs.nixlore.dev>
-References: <49999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.django_2_1: 2.1.2 -> 2.1.3
+Date: Fri, 09 Nov 2018 08:33:46 +0000
+Message-ID: <50000.c437287574@nixpkgs.nixlore.dev>
+In-Reply-To: <50000@nixpkgs.nixlore.dev>
+References: <50000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49999#issuecomment-437287383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50000#issuecomment-437287574
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49999&attempt_id=06a0a506-4285-4bfe-b885-5e61f7d43cda)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50000&attempt_id=16e337bc-f454-49ae-bb6e-29b2a71affdf)
 
-Attempted: python36Packages.gphoto2
+Attempted: python36Packages.django_2_1
 
 Partial log (click to expand)
 ```
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/list-cameras.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/list-files-oo.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/list-files.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/log_events.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/preview-image.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/read-exif-exifread.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/read-exif-gexiv2.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5/share/python-gphoto2/examples/set-camera-clock.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/16wqq9ihrkdim3x8xs1lkxa3f4l3p3ir-python3-3.6.6/bin/python"
-checking for references to /build in /nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5...
-/nix/store/rwx7j0fsgzk7rzcj9y0x2p04fl05iz2n-python3.6-gphoto2-1.8.5
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/lib  /nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/bin
+patching script interpreter paths in /nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3
+/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/lib/python3.6/site-packages/django/bin/django-admin.py: interpreter directive changed from "/usr/bin/env python" to "/nix/store/0mha803yql9q7b6h93m8940z3sjbhiy8-python3-3.6.6/bin/python"
+/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/lib/python3.6/site-packages/django/conf/project_template/manage.py-tpl: interpreter directive changed from "/usr/bin/env python" to "/nix/store/0mha803yql9q7b6h93m8940z3sjbhiy8-python3-3.6.6/bin/python"
+wrapping `/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/bin/django-admin'...
+wrapping `/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/bin/django-admin.py'...
+wrapping `/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/bin/.django-admin-wrapped'...
+wrapping `/nix/store/gc7xasgs6wkhvhpmvc7p36gz7ssg1fd1-python3.6-Django-2.1.3/bin/.django-admin.py-wrapped'...
 ```
