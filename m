@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
-Date: Fri, 09 Nov 2018 09:21:16 +0000
-Message-ID: <50003.rc232186290@nixpkgs.nixlore.dev>
-In-Reply-To: <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev> <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.zmq: fix build with non-default OCaml
+Date: Fri, 09 Nov 2018 09:24:58 +0000
+Message-ID: <49921.rc232187186@nixpkgs.nixlore.dev>
+In-Reply-To: <49921.rc232185837@nixpkgs.nixlore.dev>
+References: <49921@nixpkgs.nixlore.dev> <49921.rc232185837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232186290
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49921#discussion_r232187186
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-> @@ -1,9 +1,142 @@
+> diff --git a/pkgs/development/ocaml-modules/zmq/default.nix b/pkgs/development/ocaml-modules/zmq/default.nix
+> @@ -1,9 +1,16 @@
 > [...]
-> +, "git-ssb"
-> +, "git-standup"
-> +, "graphql-cli"
->  , "grunt-cli"
-> +, { "guifi-earth": "https://github.com/jmendeth/guifi-earth/tarball/f3ee96835fd4fb0e3e12fadbd2cb782770d64854 " }
-> +, "gulp"
-> +, "gulp-cli"
-> +, "hipache"
+> -  pname = "zmq";
+> -  version = "20180726";
+> +if !stdenv.lib.versionAtLeast ocaml.version "4.03"
+> +then throw "zmq is not available for OCaml ${ocaml.version}"
+> +else
+> +
+> +let __dune = dune; in
+> +let dune = __dune.override { ocamlPackages = { inherit ocaml findlib; }; };
 
-This project was deprecated upstream: https://github.com/hipache/hipache
+Dune is changing fast these days…
+
+https://dune.readthedocs.io/en/latest/configurator.html
