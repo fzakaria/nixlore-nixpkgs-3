@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bamf: 2018-02-07 -> 0.5.4
-Date: Fri, 09 Nov 2018 20:26:03 +0000
-Message-ID: <50052.c437484914@nixpkgs.nixlore.dev>
-In-Reply-To: <50052@nixpkgs.nixlore.dev>
-References: <50052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mlterm: 3.8.6 -> 3.8.7
+Date: Fri, 09 Nov 2018 20:27:44 +0000
+Message-ID: <50053.merged.1541795264@nixpkgs.nixlore.dev>
+In-Reply-To: <50053@nixpkgs.nixlore.dev>
+References: <50053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50052#issuecomment-437484914
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50053
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50052&attempt_id=e2348332-bb17-490f-9015-743728ab585a)
-
-Attempted: bamf
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/k2ln33wq8mzh5aan3pp7sr44q5yg8z1b-bamf-0.5.4-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/k2ln33wq8mzh5aan3pp7sr44q5yg8z1b-bamf-0.5.4-dev/lib
-patching script interpreter paths in /nix/store/k2ln33wq8mzh5aan3pp7sr44q5yg8z1b-bamf-0.5.4-dev
-checking for references to /build in /nix/store/k2ln33wq8mzh5aan3pp7sr44q5yg8z1b-bamf-0.5.4-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/xdryk6d9x172sp6h9iwzcvi0qbp4gbjq-bamf-0.5.4-devdoc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/xdryk6d9x172sp6h9iwzcvi0qbp4gbjq-bamf-0.5.4-devdoc
-checking for references to /build in /nix/store/xdryk6d9x172sp6h9iwzcvi0qbp4gbjq-bamf-0.5.4-devdoc...
-/nix/store/94q5k9130if655m4654gwz6n59nhjbxr-bamf-0.5.4
-```
+Merged into master as 82eb47d4489aee7dca01bf60182d574f323cf86a.
