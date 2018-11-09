@@ -1,17 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Log stage-{1,2} output to secondary consoles
-Date: Thu, 08 Nov 2018 00:25:46 +0000
-Message-ID: <42255.c436827774@nixpkgs.nixlore.dev>
-In-Reply-To: <42255@nixpkgs.nixlore.dev>
-References: <42255@nixpkgs.nixlore.dev>
+Subject: Re: sign bootloader to make it compatible with UEFI secure boot?
+Date: Fri, 09 Nov 2018 10:51:05 +0000
+Message-ID: <42127.c437323695@nixpkgs.nixlore.dev>
+In-Reply-To: <42127@nixpkgs.nixlore.dev>
+References: <42127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42255#issuecomment-436827774
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42127#issuecomment-437323695
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @dezgeg If I read correctly, this is already working except it doesn't encompass the systemd output yet.
-
-If so, maybe it'd make sense to merge this first, and when you find time to come back to systemd's output, do this one?
+Has anyone tried getting something working by using one of the signed shim bootloaders other distros are using?
