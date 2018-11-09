@@ -1,37 +1,133 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove enabling of logToFile for every display manager
-Date: Fri, 09 Nov 2018 15:58:54 +0000
-Message-ID: <50033@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/{lightdm,sddm,xpra}: remove enabling of logToFile
+Date: Fri, 09 Nov 2018 15:58:55 +0000
+Message-ID: <50033.patch.4839403dd61f@nixpkgs.nixlore.dev>
+In-Reply-To: <50033@nixpkgs.nixlore.dev>
+References: <50033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50033/commits/4839403dd61fd5054f623846bc82f568a33eec66
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I don't like to log simultaneously to a file and the journal and I can't understand why `services.xserver.displayManager.job.logToFile` is set to `true` for these three display managers.
-It is inconsistent, that this option is only set for a subset of all display managers. To disable `logToFile` I have to use `lib.mkForce` which is ugly because I am resetting the value to the default.
-
-###### Things done
-
-I have removed all occurences of `services.xserver.displayManager.job.logToFile = true;` in every display manager config.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1903.xml    |  8 ++++
+ .../services/x11/display-managers/lightdm.nix | 14 +++---
+ .../services/x11/display-managers/sddm.nix    |  2 -
+ .../services/x11/display-managers/xpra.nix    | 44 +++++++++----------
+ 4 files changed, 33 insertions(+), 35 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50033
-base-commit: 2823b5e698cbf34d8ac210b7321ab996b0e54b2f
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index dafd62e8779b..a1f715a3adf1 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -212,6 +212,14 @@
+      <literal>hardware.ckb-next.*</literal>.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The option <literal>services.xserver.displayManager.job.logToFile</literal> which was
++     previously set to <literal>true</literal> when using the display managers
++     <literal>lightdm</literal>, <literal>sddm</literal> or <literal>xpra</literal> has been
++     reset to the default value (<literal>false</literal>).
++    </para>
++   </listitem>
+   </itemizedlist>
+  </section>
+ 
+diff --git a/nixos/modules/services/x11/display-managers/lightdm.nix b/nixos/modules/services/x11/display-managers/lightdm.nix
+index a685dbfff2a0..e1688c451045 100644
+--- a/nixos/modules/services/x11/display-managers/lightdm.nix
++++ b/nixos/modules/services/x11/display-managers/lightdm.nix
+@@ -208,15 +208,11 @@ in
+       }
+     ];
+ 
+-    services.xserver.displayManager.job = {
+-      logToFile = true;
+-
+-      # lightdm relaunches itself via just `lightdm`, so needs to be on the PATH
+-      execCmd = ''
+-        export PATH=${lightdm}/sbin:$PATH
+-        exec ${lightdm}/sbin/lightdm
+-      '';
+-    };
++    # lightdm relaunches itself via just `lightdm`, so needs to be on the PATH
++    services.xserver.displayManager.job.execCmd = ''
++      export PATH=${lightdm}/sbin:$PATH
++      exec ${lightdm}/sbin/lightdm
++    '';
+ 
+     environment.etc."lightdm/lightdm.conf".source = lightdmConf;
+     environment.etc."lightdm/users.conf".source = usersConf;
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index 522a0dc92d6f..b7511dfd5a8b 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -209,8 +209,6 @@ in
+     ];
+ 
+     services.xserver.displayManager.job = {
+-      logToFile = true;
+-
+       environment = {
+         # Load themes from system environment
+         QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
+diff --git a/nixos/modules/services/x11/display-managers/xpra.nix b/nixos/modules/services/x11/display-managers/xpra.nix
+index b46ede550c16..a4b57cfdab64 100644
+--- a/nixos/modules/services/x11/display-managers/xpra.nix
++++ b/nixos/modules/services/x11/display-managers/xpra.nix
+@@ -219,30 +219,26 @@ in
+       VideoRam 192000
+     '';
+ 
+-    services.xserver.displayManager.job = {
+-      logToFile = true;
+-
+-      execCmd = ''
+-        ${optionalString (cfg.pulseaudio)
+-          "export PULSE_COOKIE=/var/run/pulse/.config/pulse/cookie"}
+-        exec ${pkgs.xpra}/bin/xpra start \
+-          --daemon=off \
+-          --log-dir=/var/log \
+-          --log-file=xpra.log \
+-          --opengl=on \
+-          --clipboard=on \
+-          --notifications=on \
+-          --speaker=yes \
+-          --mdns=no \
+-          --pulseaudio=no \
+-          ${optionalString (cfg.pulseaudio) "--sound-source=pulse"} \
+-          --socket-dirs=/var/run/xpra \
+-          --xvfb="xpra_Xdummy ${concatStringsSep " " dmcfg.xserverArgs}" \
+-          ${optionalString (cfg.bindTcp != null) "--bind-tcp=${cfg.bindTcp}"} \
+-          --auth=${cfg.auth} \
+-          ${concatStringsSep " " cfg.extraOptions}
+-      '';
+-    };
++    services.xserver.displayManager.job.execCmd = ''
++      ${optionalString (cfg.pulseaudio)
++        "export PULSE_COOKIE=/var/run/pulse/.config/pulse/cookie"}
++      exec ${pkgs.xpra}/bin/xpra start \
++        --daemon=off \
++        --log-dir=/var/log \
++        --log-file=xpra.log \
++        --opengl=on \
++        --clipboard=on \
++        --notifications=on \
++        --speaker=yes \
++        --mdns=no \
++        --pulseaudio=no \
++        ${optionalString (cfg.pulseaudio) "--sound-source=pulse"} \
++        --socket-dirs=/var/run/xpra \
++        --xvfb="xpra_Xdummy ${concatStringsSep " " dmcfg.xserverArgs}" \
++        ${optionalString (cfg.bindTcp != null) "--bind-tcp=${cfg.bindTcp}"} \
++        --auth=${cfg.auth} \
++        ${concatStringsSep " " cfg.extraOptions}
++    '';
+ 
+     services.xserver.terminateOnReset = false;
+ 
