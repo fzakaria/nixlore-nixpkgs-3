@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
-Date: Fri, 09 Nov 2018 09:00:06 +0000
-Message-ID: <50003.rc232180580@nixpkgs.nixlore.dev>
-In-Reply-To: <50003.rc232179212@nixpkgs.nixlore.dev>
-References: <50003@nixpkgs.nixlore.dev> <50003.rc232179212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 09:01:29 +0000
+Message-ID: <49866.c437294490@nixpkgs.nixlore.dev>
+In-Reply-To: <49866@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r232180580
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#issuecomment-437294490
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-> @@ -1,9 +1,142 @@
-> [...]
-> +, "fetch-bower"
-> +, "forever"
-> +, "git-run"
-> +, "git-ssb"
-> +, "git-standup"
-> +, "graphql-cli"
->  , "grunt-cli"
-> +, { "guifi-earth": "https://github.com/jmendeth/guifi-earth/tarball/f3ee96835fd4fb0e3e12fadbd2cb782770d64854 " }
-
-cc @viric
+cc @lejonet if you're still Ceph-knowledgeable. :)
