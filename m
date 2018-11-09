@@ -1,27 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] deepin: add update script and update some packages
-Date: Fri, 09 Nov 2018 02:25:15 +0000
-Message-ID: <49499.rc232126318@nixpkgs.nixlore.dev>
-In-Reply-To: <49499.rc229997977@nixpkgs.nixlore.dev>
-References: <49499@nixpkgs.nixlore.dev> <49499.rc229997977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopus: 1.2.1 -> 1.3
+Date: Fri, 09 Nov 2018 05:15:14 +0000
+Message-ID: <49208.c437252697@nixpkgs.nixlore.dev>
+In-Reply-To: <49208@nixpkgs.nixlore.dev>
+References: <49208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#discussion_r232126318
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49208#issuecomment-437252697
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/deepin/update.nix b/pkgs/desktops/deepin/update.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +in
-> +
-> +writeScript "update-${packageName}" ''
-> +  set -o errexit
-> +  set -x
-> +
-> +  # search for the latest version of the package on github
-> +  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep jq ]}
+Darwin failure appears to be due to a dependency, I think this is safe to update. Tested and worked fine. Due to it causing mass rebuilds I'm a bit hesitant to push to master, so:
 
-@jtojnar I have added `gnupg`.
+pushed to staging as of d836c6ad5727872d20b53b4519398a7690a02512
