@@ -1,18 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gin-config: init
-Date: Fri, 09 Nov 2018 00:47:43 +0000
-Message-ID: <49676.c437209897@nixpkgs.nixlore.dev>
-In-Reply-To: <49676@nixpkgs.nixlore.dev>
-References: <49676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
+Date: Fri, 09 Nov 2018 09:14:52 +0000
+Message-ID: <49557.c437297993@nixpkgs.nixlore.dev>
+In-Reply-To: <49557@nixpkgs.nixlore.dev>
+References: <49557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676#issuecomment-437209897
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#issuecomment-437297993
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jethrokuan what @FRidh wanted to say is that `tensorflow` isn't needed as propagated build input. It's optional (as I mentioned), if you need it, you can add this to your python environment as well.
+> @alyssais do you know if they install a jemalloc by default in homebrew?
 
-Sorry, I didn't think of this, that was clearly my mistake!
-Regarding the Python3 issue, I'll have a deeper look into this tomorrow ok? :)
+Homebrew doesn't install anything "by default". The only things that'll get a Homebrew jemalloc are formulae that have `depends_on "jemalloc"` (`brew uses jemalloc`).
+
+I don't [see](https://github.com/Homebrew/homebrew-core/search?q=jemalloc&unscoped_q=jemalloc) anything Rust or LLVM-related.
