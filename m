@@ -1,31 +1,25 @@
-From: "Aaron Janse" <gitduino@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] nodePackages: add fkill-clifix
-Date: Fri, 09 Nov 2018 08:52:47 +0000
-Message-ID: <50003.patch.fba452f55696@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nodePackages: regenerate
+Date: Fri, 09 Nov 2018 08:52:48 +0000
+Message-ID: <50003.patch.3c032bbadd22@nixpkgs.nixlore.dev>
 In-Reply-To: <50003@nixpkgs.nixlore.dev>
 References: <50003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003/commits/fba452f55696cd01995dd891ef545cee48c3b5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003/commits/3c032bbadd22a9cafd23b32149cd3bf7166b1f5f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #49308
 ---
- pkgs/development/node-packages/node-packages-v10.json | 1 +
- 1 file changed, 1 insertion(+)
+ .../node-packages/node-packages-v10.nix       | 65616 ++++++++++++++--
+ .../node-packages/node-packages-v8.nix        | 61352 +--------------
+ 2 files changed, 62180 insertions(+), 64788 deletions(-)
 
-diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-index 9a5d2dc51940..b183589142ad 100644
---- a/pkgs/development/node-packages/node-packages-v10.json
-+++ b/pkgs/development/node-packages/node-packages-v10.json
-@@ -28,6 +28,7 @@
- , "eslint_d"
- , "emojione"
- , { "fast-cli": "1.x" }
-+, "fkill-cli"
- , "forever"
- , "git-run"
- , "git-ssb"
+[nixlore: this patch is 4585565 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3c032bbadd22a9cafd23b32149cd3bf7166b1f5f.patch
