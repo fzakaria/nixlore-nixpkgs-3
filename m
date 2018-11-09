@@ -1,32 +1,31 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] update to latest version
-Date: Fri, 09 Nov 2018 18:13:51 +0000
-Message-ID: <50047.patch.884192af3a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <50047@nixpkgs.nixlore.dev>
-References: <50047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multimon-ng: 1.1.5 -> 1.1.6
+Date: Fri, 09 Nov 2018 18:17:47 +0000
+Message-ID: <50046.c437448023@nixpkgs.nixlore.dev>
+In-Reply-To: <50046@nixpkgs.nixlore.dev>
+References: <50046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50047/commits/884192af3a1e826c3f9de8f24c75386f03a01a03
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50046#issuecomment-437448023
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/data.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50046&attempt_id=b73e32f4-1516-4b55-aeb9-ee9c14c4d7bf)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/data.nix b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-index 885558c5dd88..5c30ceffe6df 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/data.nix
-+++ b/pkgs/applications/networking/cluster/terraform-providers/data.nix
-@@ -669,7 +669,7 @@
-     {
-       owner   = "sumologic";
-       repo    = "sumologic-terraform-provider";
--      version = "0.2.1";
--      sha256  = "0i44wr13qpbdbl8f3596jqhlzsfdl29y8vw8x4ghwc99xfrn5v6y";
-+      version = "1.0.0";
-+      sha256  = "1mfa83glz2i98nsg6x2dnc9ymxnpbh5vrlh280zjajs0cbrr57vs";
-     };
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: multimon-ng
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
