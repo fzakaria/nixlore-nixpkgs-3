@@ -1,15 +1,15 @@
-From: "brendan-hall" <brendan-hall@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] now-cli: 11.4.6 -> 11.5.2
-Date: Fri, 09 Nov 2018 21:44:35 +0000
-Message-ID: <50032.c437504587@nixpkgs.nixlore.dev>
-In-Reply-To: <50032@nixpkgs.nixlore.dev>
-References: <50032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python36Packages.plyvel: 0.9 -> 1.0.5
+Date: Fri, 09 Nov 2018 21:46:06 +0000
+Message-ID: <49987.merged.1541799966@nixpkgs.nixlore.dev>
+In-Reply-To: <49987@nixpkgs.nixlore.dev>
+References: <49987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50032#issuecomment-437504587
-X-GitHub-Login: brendan-hall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49987
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed working, but the latest appears to be 12.0.1, so should we just skip this PR?
+Merged into master as 428cb89bc656a41ff5a57cda799448b2388de35d.
