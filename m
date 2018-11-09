@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.filelock: 3.0.9 -> 3.0.10
-Date: Fri, 09 Nov 2018 07:32:30 +0000
-Message-ID: <49993.c437274573@nixpkgs.nixlore.dev>
-In-Reply-To: <49993@nixpkgs.nixlore.dev>
-References: <49993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.cvxopt: 1.2.1 -> 1.2.2
+Date: Fri, 09 Nov 2018 07:43:34 +0000
+Message-ID: <49994.c437276675@nixpkgs.nixlore.dev>
+In-Reply-To: <49994@nixpkgs.nixlore.dev>
+References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49993#issuecomment-437274573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-437276675
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49993&attempt_id=8cdfda7f-367d-4234-92ff-dca4b9e41e30)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=23cdadd2-3174-4589-8243-759bcc68390f)
 
-Attempted: python36Packages.filelock
+Attempted: python36Packages.cvxopt
 
 Partial log (click to expand)
 ```
-reading manifest file 'filelock.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'filelock.egg-info/SOURCES.txt'
-running build_ext
 
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/swyjvmrf8qd1gxxk4jqrwzhq0al8sw73-python3.6-filelock-3.0.10
+22: -3.1548e+02 -3.1553e+02  7e-01  1e-06  8e-05  1e-03
+23: -3.1537e+02 -3.1540e+02  5e-01  7e-07  5e-05  9e-04
+24: -3.1536e+02 -3.1540e+02  9e-01  9e-07  7e-05  2e-03
+25: -3.1533e+02 -3.1536e+02  5e-01  7e-07  6e-05  1e-03
+26: -3.1515e+02 -3.1517e+02  3e-01  3e-07  2e-05  7e-04
+27: -3.1503e+02 -3.1504e+02  3e-02  3e-08  2e-06  8e-05
+28: -3.1502e+02 -3.1502e+02  3e-04  3e-10  3e-08  8e-07
+29: -3.1502e+02 -3.1502e+02  3e-06  3e-12  3e-10  8e-09
+Optimal solution found.
 ```
