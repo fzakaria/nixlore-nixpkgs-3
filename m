@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "krav" <krav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osinfo-db: 20181011 -> 20181101
-Date: Fri, 09 Nov 2018 13:52:53 +0000
-Message-ID: <50021.c437365634@nixpkgs.nixlore.dev>
-In-Reply-To: <50021@nixpkgs.nixlore.dev>
-References: <50021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 13:54:26 +0000
+Message-ID: <49866.rc232259570@nixpkgs.nixlore.dev>
+In-Reply-To: <49866.rc232180536@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev> <49866.rc232180536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50021#issuecomment-437365634
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#discussion_r232259570
+X-GitHub-Login: krav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50021&attempt_id=fb91514c-d64e-4bda-95da-fa19bc96d60e)
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -1,12 +1,173 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  outputs = [ "out" "lib" "dev" "doc" "client" "man" ];
+> +
+> +  meta = {
+> +    homepage = https://ceph.com/;
+> +    description = "Distributed storage system";
+> +    license = licenses.lgpl21;
 
-Attempted: osinfo-db
-
-Partial log (click to expand)
-```
-building '/nix/store/y4s1vgaqkwj45s5vjh1rsz3a17khk5df-osinfo-db-20181101.tar.xz.drv'...
-copying path '/nix/store/yn0g46bhwgplzink04yg0crmf4if1s05-intltool-0.51.0' from 'https://cache.nixos.org'...
-
-trying https://releases.pagure.org/libosinfo/osinfo-db-20181101.tar.xz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100 78916  100 78916    0     0   152k      0 --:--:-- --:--:-- --:--:--  152k
-building '/nix/store/gzmk49cm8qbwgkzxk1zc0bigmn3wkilg-osinfo-db-20181101.drv'...
-installing
-/nix/store/nqq0ba029q7m35fyx76xxlzzpff4a8hy-osinfo-db-20181101
-```
+Is there a nixpkgs way of specifying compound licensing? It's mostly LGPL and more permissive licenses, but the README notes "There are a handful of headers included here that are licensed under the GPL". Should the least permissive win out?
