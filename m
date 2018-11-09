@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.fonttools: 3.29.1 -> 3.32.0
-Date: Fri, 09 Nov 2018 09:20:37 +0000
-Message-ID: <50004.c437299542@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 09:21:10 +0000
+Message-ID: <50004.c437299682@nixpkgs.nixlore.dev>
 In-Reply-To: <50004@nixpkgs.nixlore.dev>
 References: <50004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50004#issuecomment-437299542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50004#issuecomment-437299682
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50004&attempt_id=5f7fcc21-b228-4798-b1fb-355081092fe3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50004&attempt_id=7d2a1bf5-5013-4973-9735-82cca737d3b4)
 
 Attempted: python36Packages.fonttools
 
@@ -27,5 +27,5 @@ Ran 0 tests in 0.000s
 
 OK
 pytestcachePhase
-/nix/store/gkq2n5r3v05ggf29f701l6hs5l12vc5v-python3.6-fonttools-3.32.0
+/nix/store/wn18xh1775i9scyfn9rh6mq6nhbmms8z-python3.6-fonttools-3.32.0
 ```
