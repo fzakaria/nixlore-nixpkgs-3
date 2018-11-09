@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lejonet" <lejonet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mercurialFull: 4.7.2 -> 4.8
-Date: Fri, 09 Nov 2018 17:16:12 +0000
-Message-ID: <50037.c437429618@nixpkgs.nixlore.dev>
-In-Reply-To: <50037@nixpkgs.nixlore.dev>
-References: <50037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ceph: 12.2.7->13.2.4
+Date: Fri, 09 Nov 2018 17:16:19 +0000
+Message-ID: <49866.c437429661@nixpkgs.nixlore.dev>
+In-Reply-To: <49866@nixpkgs.nixlore.dev>
+References: <49866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50037#issuecomment-437429618
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49866#issuecomment-437429661
+X-GitHub-Login: lejonet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50037&attempt_id=e0793237-c09a-4cf2-8ee9-904126408baa)
+I've gone through the PR and see no shenaningans you haven't addressed. I fully agree with the name changes on the variables in the service module and thank you for removing the mgr requirement that I have forgotten to fix with a PR of my own (@srhb and I have talked about that one before, it was a naive assumption from my part when making the module, because I was only testing single node configuration).
 
-Attempted: mercurialFull
-
-Partial log (click to expand)
-```
-shrinking /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/lib/python2.7/site-packages/mercurial/thirdparty/zope/interface/_zope_interface_coptimizations.so
-shrinking /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/lib/python2.7/site-packages/hgext/fsmonitor/pywatchman/bser.so
-gzipping man pages under /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/lib  /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/bin
-patching script interpreter paths in /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8
-/nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/share/cgi-bin/hgweb.cgi: interpreter directive changed from "/usr/bin/env python" to "/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8...
-wrapping `/nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8/bin/.hg-wrapped'...
-/nix/store/2yn22pdy1q7pwiyblj9ljrman16a91j3-mercurial-4.8
-```
+I'd ofc also like an answer of the extraUsers vs users, because from my understanding, they should be the same and equivalent to each other but I never found any docs telling which should be preferred, which is why I chose the ones without extra.
