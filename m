@@ -1,15 +1,16 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "jascase901" <jascase901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skopeo: 0.1.31 -> 0.1.32
-Date: Fri, 09 Nov 2018 21:17:37 +0000
-Message-ID: <49897.merged.1541798257@nixpkgs.nixlore.dev>
-In-Reply-To: <49897@nixpkgs.nixlore.dev>
-References: <49897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuda 9.2+ supports gcc7
+Date: Fri, 09 Nov 2018 21:22:48 +0000
+Message-ID: <50041.c437499268@nixpkgs.nixlore.dev>
+In-Reply-To: <50041@nixpkgs.nixlore.dev>
+References: <50041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49897
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50041#issuecomment-437499268
+X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a214f38477a09eea448b54bb3d36877b6f8b2a13.
+@worldofpeace 
+I did a force push with a new commit message.
