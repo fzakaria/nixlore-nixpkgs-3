@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] standardnotes: init at 2.3.12
-Date: Fri, 09 Nov 2018 20:50:56 +0000
-Message-ID: <49370.c437491169@nixpkgs.nixlore.dev>
-In-Reply-To: <49370@nixpkgs.nixlore.dev>
-References: <49370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] activation-script: add libc to path to provide nscd when needed
+Date: Fri, 09 Nov 2018 22:24:14 +0000
+Message-ID: <49513.c437513902@nixpkgs.nixlore.dev>
+In-Reply-To: <49513@nixpkgs.nixlore.dev>
+References: <49513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370#issuecomment-437491169
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49513#issuecomment-437513902
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, wrong branch, reopened at https://github.com/NixOS/nixpkgs/pull/50069
+Hopefully we can move to unscd and totally get rid of that!
