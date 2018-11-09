@@ -1,34 +1,31 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trim trailing whitespace from top-level/all-packages
-Date: Fri, 09 Nov 2018 19:28:16 +0000
-Message-ID: <50057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trim trailing whitespace from top-level/all-packages
+Date: Fri, 09 Nov 2018 19:28:17 +0000
+Message-ID: <50057.patch.205960e1d134@nixpkgs.nixlore.dev>
+In-Reply-To: <50057@nixpkgs.nixlore.dev>
+References: <50057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50057/commits/205960e1d134e83ad1edff0addd6d3fa868e327c
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trimming a trailing whitespace that keeps popping up in my PRs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50057
-base-commit: c93d1760a92853dd68fcf19c790da385ed04c947
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9373b71b3ba3..d11a90b14d71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19025,7 +19025,7 @@ with pkgs;
+ 
+   lightdm-mini-greeter = callPackage ../applications/display-managers/lightdm-mini-greeter { };
+ 
+-  ly = callPackage ../applications/display-managers/ly { }; 
++  ly = callPackage ../applications/display-managers/ly { };
+ 
+   slic3r = callPackage ../applications/misc/slic3r { };
+ 
