@@ -1,60 +1,53 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] sage: unpin nodePackage version
-Date: Fri, 09 Nov 2018 08:52:42 +0000
-Message-ID: <50003.patch.131f2e93b6c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] doc/node: document the new preferred node version
+Date: Fri, 09 Nov 2018 08:52:43 +0000
+Message-ID: <50003.patch.552b2955d379@nixpkgs.nixlore.dev>
 In-Reply-To: <50003@nixpkgs.nixlore.dev>
 References: <50003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003/commits/131f2e93b6c3bf0cfa6280e84ee0f50f1bd1bdd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003/commits/552b2955d37914f24872163d90992894103faf6a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/sage/default.nix | 10 +++++-----
+ doc/languages-frameworks/node.section.md | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 7e62f0cf75ee..cf8515283cd2 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/doc/languages-frameworks/node.section.md b/doc/languages-frameworks/node.section.md
+index f6701c1ab9c4..c6dce04c7b8b 100644
+--- a/doc/languages-frameworks/node.section.md
++++ b/doc/languages-frameworks/node.section.md
+@@ -14,7 +14,7 @@ project.
  
- let
--  inherit (nixpkgs) fetchpatch fetchurl symlinkJoin callPackage nodePackages_8_x;
-+  inherit (nixpkgs) fetchpatch fetchurl symlinkJoin callPackage nodePackages;
+ The package set also provides support for multiple Node.js versions. The policy
+ is that a new package should be added to the collection for the latest stable LTS
+-release (which is currently 8.x), unless there is an explicit reason to support
++release (which is currently 10.x), unless there is an explicit reason to support
+ a different release.
  
-   # https://trac.sagemath.org/ticket/15980 for tracking of python3 support
-   python = nixpkgs.python2.override {
-@@ -26,7 +26,7 @@ let
-       };
+ If your package uses native addons, you need to examine what kind of native
+@@ -26,7 +26,7 @@ build system it uses. Here are some examples:
  
-       sagenb = self.callPackage ./sagenb.nix {
--        mathjax = nodePackages_8_x.mathjax;
-+        mathjax = nodePackages.mathjax;
-       };
+ After you have identified the correct system, you need to override your package
+ expression while adding in build system as a build input. For example, `dat`
+-requires `node-gyp-build`, so we override its expression in `default-v8.nix`:
++requires `node-gyp-build`, so we override its expression in `default-v10.nix`:
  
-       sagedoc = self.callPackage ./sagedoc.nix {
-@@ -36,8 +36,8 @@ let
-       env-locations = self.callPackage ./env-locations.nix {
-         inherit pari_data ecl;
-         inherit singular;
--        three = nodePackages_8_x.three;
--        mathjax = nodePackages_8_x.mathjax;
-+        three = nodePackages.three;
-+        mathjax = nodePackages.mathjax;
-       };
+ ```nix
+ dat = nodePackages.dat.override (oldAttrs: {
+@@ -36,9 +36,9 @@ dat = nodePackages.dat.override (oldAttrs: {
  
-       sage-env = self.callPackage ./sage-env.nix {
-@@ -49,7 +49,7 @@ let
-         inherit pythonEnv;
-         inherit sage-src openblas-blas-pc openblas-cblas-pc openblas-lapack-pc pynac singular;
-         pkg-config = nixpkgs.pkgconfig; # not to confuse with pythonPackages.pkgconfig
--        three = nodePackages_8_x.three;
-+        three = nodePackages.three;
-       };
+ To add a package from NPM to nixpkgs:
  
-       sage = self.callPackage ./sage.nix { };
+- 1. Modify `pkgs/development/node-packages/node-packages-v8.json` to add, update
+-    or remove package entries. (Or `pkgs/development/node-packages/node-packages-v10.json`
+-    for packages depending on Node.js 10.x)
++ 1. Modify `pkgs/development/node-packages/node-packages-v10.json` to add, update
++    or remove package entries. (Or `pkgs/development/node-packages/node-packages-v8.json`
++    for packages depending on Node.js 8.x)
+  2. Run the script: `(cd pkgs/development/node-packages && ./generate.sh)`.
+  3. Build your new package to test your changes:
+     `cd /path/to/nixpkgs && nix-build -A nodePackages.<new-or-updated-package>`.
