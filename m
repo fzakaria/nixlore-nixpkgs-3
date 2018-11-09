@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.shippai: 0.2.4 -> 0.3.0
-Date: Fri, 09 Nov 2018 01:00:33 +0000
-Message-ID: <49964.c437212193@nixpkgs.nixlore.dev>
+Date: Fri, 09 Nov 2018 01:00:48 +0000
+Message-ID: <49964.c437212236@nixpkgs.nixlore.dev>
 In-Reply-To: <49964@nixpkgs.nixlore.dev>
 References: <49964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49964#issuecomment-437212193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49964#issuecomment-437212236
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49964&attempt_id=e8ffc43b-89c9-4e3e-805b-3e0c8c981846)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49964&attempt_id=333c6d5f-6915-4962-8f40-60c4e05b23d6)
 
 Attempted: python36Packages.shippai
 
@@ -27,5 +27,5 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/5i9sgsdaf29q4qnxfsq97i7h3dzn4v3f-python3.6-shippai-0.3.0
+/nix/store/56vka0cmn5cfp22wr64n7jnbbspbfybx-python3.6-shippai-0.3.0
 ```
