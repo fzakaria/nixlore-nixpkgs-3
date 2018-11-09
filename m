@@ -1,23 +1,33 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] standardnotes: init at 2.3.12
-Date: Fri, 09 Nov 2018 08:11:32 +0000
-Message-ID: <49370.c437282574@nixpkgs.nixlore.dev>
-In-Reply-To: <49370@nixpkgs.nixlore.dev>
-References: <49370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] deepin: add update script and update some packages
+Date: Fri, 09 Nov 2018 08:44:22 +0000
+Message-ID: <49499.rc232176244@nixpkgs.nixlore.dev>
+In-Reply-To: <49499.rc229997977@nixpkgs.nixlore.dev>
+References: <49499@nixpkgs.nixlore.dev> <49499.rc229997977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49370#issuecomment-437282574
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49499#discussion_r232176244
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your answer. The [release page](https://github.com/standardnotes/desktop/releases/tag/v2.3.11) of standardnotes offers multiple files in the release.
+> diff --git a/pkgs/desktops/deepin/update.nix b/pkgs/desktops/deepin/update.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +in
+> +
+> +writeScript "update-${packageName}" ''
+> +  set -o errexit
+> +  set -x
+> +
+> +  # search for the latest version of the package on github
+> +  PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep jq ]}
 
-By default, `fetchFromGithub` takes the source archive (`.tar.gz`) but I would like to specify another file instead (the `.AppImage` which is different between architecture). I first thought `fetchFromGithub` would use the sha256 in order do find the correct file but this is not the case (which seems quite normal after thinking about it...).
+I suggest to also append the old PATH:
 
-Anyway, is there a way to specify which file to download from the release with `fetchFromGithub` or do I have to use `fetchUrl` ?
+```bash
+PATH=${lib.makeBinPath [ common-updater-scripts coreutils curl gnugrep jq ]}:$PATH
+```
 
-Thank you for your help
-
-EDIT: I will edit my package so It compiles standardnotes from source but I'm still interested of knowing whether It's actually possible to specify a file to `fetchFromGithub`.
+There might be other just as password asking agents if we start with gnupg.
