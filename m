@@ -1,31 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hyx: limit to linux
-Date: Fri, 09 Nov 2018 22:58:19 +0000
-Message-ID: <50084.patch.80318523af61@nixpkgs.nixlore.dev>
-In-Reply-To: <50084@nixpkgs.nixlore.dev>
-References: <50084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeconnect: 1.3.1 -> 1.3.3
+Date: Fri, 09 Nov 2018 23:01:33 +0000
+Message-ID: <50083.c437522399@nixpkgs.nixlore.dev>
+In-Reply-To: <50083@nixpkgs.nixlore.dev>
+References: <50083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50084/commits/80318523af612a0ccc0e3c685e1fcba96c76f7c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50083#issuecomment-437522399
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clock_gettime is not available on macOS
----
- pkgs/tools/text/hyx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50083&attempt_id=f61d222f-70a0-4a94-bb15-0d6374c76c32)
 
-diff --git a/pkgs/tools/text/hyx/default.nix b/pkgs/tools/text/hyx/default.nix
-index 85085f6627e6..70745266fe55 100644
---- a/pkgs/tools/text/hyx/default.nix
-+++ b/pkgs/tools/text/hyx/default.nix
-@@ -19,6 +19,6 @@ stdenv.mkDerivation rec {
-     homepage = https://yx7.cc/code/;
-     license = licenses.mit;
-     maintainers = with maintainers; [ fpletz ];
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: kdeconnect
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
