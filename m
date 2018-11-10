@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_11: 1.11 -> 1.11.2
-Date: Sat, 10 Nov 2018 15:40:31 +0000
-Message-ID: <50180.c437592569@nixpkgs.nixlore.dev>
-In-Reply-To: <50180@nixpkgs.nixlore.dev>
-References: <50180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.81.5 -> 0.82.0
+Date: Sat, 10 Nov 2018 15:40:54 +0000
+Message-ID: <50166.c437592589@nixpkgs.nixlore.dev>
+In-Reply-To: <50166@nixpkgs.nixlore.dev>
+References: <50166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50180#issuecomment-437592569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50166#issuecomment-437592589
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50180&attempt_id=10fb480d-44fb-4fbe-80d5-630267ccfe56)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50166&attempt_id=0ddb473c-16a2-482e-ab71-4a749d8800f8)
 
-Attempted: go_1_11
+Attempted: home-assistant
 
 Partial log (click to expand)
 ```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-/nix/store/h7l4482shf91qs4wiaaiv8hajpy71537-go-1.11.2
+tests/components/test_init.py .................                          [ 87%]
+tests/components/test_introduction.py .                                  [ 88%]
+tests/components/test_logger.py ......                                   [ 90%]
+tests/components/test_script.py .....                                    [ 91%]
+tests/components/test_shell_command.py ........                          [ 94%]
+tests/components/test_system_log.py ................                     [100%]
+
+========================= 297 passed in 25.69 seconds ==========================
+pytestcachePhase
+/nix/store/6gxd5hmqlmslp81x2zg77w6wbi09f41b-homeassistant-0.82.0
 ```
