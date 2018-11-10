@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.12.2-P2 -> 9.12.3
-Date: Sat, 10 Nov 2018 18:16:21 +0000
-Message-ID: <50189.merged.1541873781@nixpkgs.nixlore.dev>
-In-Reply-To: <50189@nixpkgs.nixlore.dev>
-References: <50189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.16.0 -> 0.16.2
+Date: Sat, 10 Nov 2018 18:17:19 +0000
+Message-ID: <50185.c437604782@nixpkgs.nixlore.dev>
+In-Reply-To: <50185@nixpkgs.nixlore.dev>
+References: <50185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50189
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50185#issuecomment-437604782
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eba2033c47c35d62fa6cae244681f3b9ccb915cc.
+> Changes:
+> 
+>     Fix memory leak in copy-on-write pointer (e.g. used by caf::message)
