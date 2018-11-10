@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bdf2psf: 1.185 -> 1.187
-Date: Sat, 10 Nov 2018 16:38:33 +0000
-Message-ID: <50187.c437596815@nixpkgs.nixlore.dev>
-In-Reply-To: <50187@nixpkgs.nixlore.dev>
-References: <50187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell-opencv: fix build and #47595
+Date: Sat, 10 Nov 2018 16:42:58 +0000
+Message-ID: <50192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50187#issuecomment-437596815
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50192
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50187&attempt_id=80c4d433-3f81-45f6-9af4-ebaeaf788dd9)
+applied patch can be removed, when
+https://github.com/LumiGuide/haskell-opencv/commit/cd613e200aa20887ded83256cf67d6903c207a60
+hits hackage and later nixpkgs.
 
-Attempted: bdf2psf
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-configuring
-no configure script, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lvqym4j7xf3s1rk9xk7qyc455i9pg4qx-bdf2psf-1.187
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lvqym4j7xf3s1rk9xk7qyc455i9pg4qx-bdf2psf-1.187/bin
-patching script interpreter paths in /nix/store/lvqym4j7xf3s1rk9xk7qyc455i9pg4qx-bdf2psf-1.187
-checking for references to /build in /nix/store/lvqym4j7xf3s1rk9xk7qyc455i9pg4qx-bdf2psf-1.187...
-/nix/store/lvqym4j7xf3s1rk9xk7qyc455i9pg4qx-bdf2psf-1.187
-```
+get opencv to build again and fix #47595
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50192
+base-commit: b6b4f702ff48f9549cdbe5c1e7ea3059b99324a9
