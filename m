@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lynis: 2.6.9 -> 2.7.0
-Date: Sat, 10 Nov 2018 13:48:26 +0000
-Message-ID: <50045.merged.1541857706@nixpkgs.nixlore.dev>
-In-Reply-To: <50045@nixpkgs.nixlore.dev>
-References: <50045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] falkon: enable qtwayland
+Date: Sat, 10 Nov 2018 13:52:40 +0000
+Message-ID: <49806.merged.1541857960@nixpkgs.nixlore.dev>
+In-Reply-To: <49806@nixpkgs.nixlore.dev>
+References: <49806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50045
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49806
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5179c6d1a3234b142351a4f10e3bba18c3ba4cd.
+Merged into master as bed0e8b08952b00e1c7bb370feecc6433618c7fc.
