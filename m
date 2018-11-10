@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duplicity: 0.7.18.1 -> 0.7.18.2
-Date: Sat, 10 Nov 2018 07:37:49 +0000
-Message-ID: <50138.c437565295@nixpkgs.nixlore.dev>
-In-Reply-To: <50138@nixpkgs.nixlore.dev>
-References: <50138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheat: 2.2.3 -> 2.3.1
+Date: Sat, 10 Nov 2018 07:37:52 +0000
+Message-ID: <50139.c437565299@nixpkgs.nixlore.dev>
+In-Reply-To: <50139@nixpkgs.nixlore.dev>
+References: <50139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50138#issuecomment-437565295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50139#issuecomment-437565299
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50138&attempt_id=fbe11e27-bfb9-4770-bbb5-1d6bd390aac2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50139&attempt_id=3921ef16-2c4b-4b73-a67f-b8b195f944e4)
 
-Attempted: duplicity
+Attempted: cheat
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2
-shrinking /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/lib/python2.7/site-packages/duplicity/_librsync.so
-gzipping man pages under /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/lib  /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/bin
-patching script interpreter paths in /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2
-checking for references to /build in /nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2...
-wrapping `/nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/bin/.rdiffdir-wrapped'...
-wrapping `/nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2/bin/..duplicity-wrapped-wrapped'...
-/nix/store/6dla0f8cn3vynar2jzsn33nrf0fdv1fs-duplicity-0.7.18.2
+Requirement already satisfied: pygments>=1.6.0 in /nix/store/xawkkdflkmsi2zmp2h1dg6lx1sff3l12-python3.6-Pygments-2.2.0/lib/python3.6/site-packages (from cheat==2.3.1) (2.2.0)
+Installing collected packages: cheat
+Successfully installed cheat-2.3.1
+/private/tmp/nix-build-cheat-2.3.1.drv-0/source
+post-installation fixup
+gzipping man pages under /nix/store/3sbana7d69kf6m52cq1lwyankzanwqqp-cheat-2.3.1/share/man/
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3sbana7d69kf6m52cq1lwyankzanwqqp-cheat-2.3.1/lib  /nix/store/3sbana7d69kf6m52cq1lwyankzanwqqp-cheat-2.3.1/bin
+patching script interpreter paths in /nix/store/3sbana7d69kf6m52cq1lwyankzanwqqp-cheat-2.3.1
+wrapping `/nix/store/3sbana7d69kf6m52cq1lwyankzanwqqp-cheat-2.3.1/bin/cheat'...
 ```
