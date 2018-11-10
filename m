@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eudev: 3.2.6 -> 3.2.7
-Date: Sat, 10 Nov 2018 06:30:40 +0000
-Message-ID: <50130.c437562389@nixpkgs.nixlore.dev>
-In-Reply-To: <50130@nixpkgs.nixlore.dev>
-References: <50130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 1.1.11 -> 2.0.1
+Date: Sat, 10 Nov 2018 06:31:31 +0000
+Message-ID: <50129.c437562413@nixpkgs.nixlore.dev>
+In-Reply-To: <50129@nixpkgs.nixlore.dev>
+References: <50129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50130#issuecomment-437562389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50129#issuecomment-437562413
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50130&attempt_id=63acc3d8-6b87-48c6-a7c2-85c7b319192c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50129&attempt_id=5fd53552-6635-4f58-a16a-e458476efc10)
 
-Attempted: eudev
+Attempted: fluidsynth
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/lib/udev/cdrom_id
-shrinking /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/lib/libudev.so.1.6.3
-shrinking /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/bin/udevadm
-shrinking /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/sbin/udevd
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/lib  /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/bin  /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/sbin
-patching script interpreter paths in /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7
-checking for references to /build in /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7...
-moving /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/sbin/* to /nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7/bin
-/nix/store/vf539rxd5acy7r90x25yqigw4yvba2wp-eudev-3.2.7
+shrinking RPATHs of ELF executables and libraries in /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1
+shrinking /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/lib64/libfluidsynth.so.2.0.1
+shrinking /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/bin/fluidsynth
+gzipping man pages under /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/share/man/
+strip is /nix/store/xzn29jrdk6czmx5qai15v6hwsrxviw4c-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/lib64  /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/bin
+patching script interpreter paths in /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1
+checking for references to /build in /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1...
+moving /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/lib64/* to /nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1/lib
+/nix/store/5xc70imicv4fsf8ds7vsygy1ixhw0k6q-fluidsynth-2.0.1
 ```
