@@ -1,15 +1,35 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chirp: 20181009 -> 20181018
-Date: Sat, 10 Nov 2018 14:06:11 +0000
-Message-ID: <50152.merged.1541858771@nixpkgs.nixlore.dev>
-In-Reply-To: <50152@nixpkgs.nixlore.dev>
-References: <50152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: rename from docker_compose, python3 by default
+Date: Sat, 10 Nov 2018 14:06:42 +0000
+Message-ID: <50176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50152
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50176
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d11846f189c3bc0e573e343ef373a088b94ccda.
+The command is called docker-compose hence the package should be called the same.
+Also prefer python3.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50176
+base-commit: 0a7d20ece5f0d75e22cda4e2d665aec356310707
