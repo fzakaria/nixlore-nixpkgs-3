@@ -1,48 +1,67 @@
 From: "Jason Hilton" <jhilton@toyon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cuda 9.2+ supports gcc7
-Date: Sat, 10 Nov 2018 02:29:00 +0000
-Message-ID: <50106.patch.f59340f1f715@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] catch2: 2.4.2
+Date: Sat, 10 Nov 2018 02:29:01 +0000
+Message-ID: <50106.patch.019477a191ba@nixpkgs.nixlore.dev>
 In-Reply-To: <50106@nixpkgs.nixlore.dev>
 References: <50106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50106/commits/f59340f1f7155647ba8a7b6f9cd624cabcede7d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50106/commits/019477a191bad3caab7b9e55599a1c3b09e4ab95
 X-GitHub-Login: jascase901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes issue #50040
 ---
- pkgs/development/compilers/cudatoolkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/catch2/default.nix | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/catch2/default.nix
 
-diff --git a/pkgs/development/compilers/cudatoolkit/default.nix b/pkgs/development/compilers/cudatoolkit/default.nix
-index 7a062a552150..6fdbde242f32 100644
---- a/pkgs/development/compilers/cudatoolkit/default.nix
-+++ b/pkgs/development/compilers/cudatoolkit/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, makeWrapper, fetchurl, requireFile, perl, ncurses, expat, python27, zlib
--, gcc48, gcc49, gcc5, gcc6
-+, gcc48, gcc49, gcc5, gcc6, gcc7
- , xorg, gtk2, glib, fontconfig, freetype, unixODBC, alsaLib, glibc
- }:
+diff --git a/pkgs/development/libraries/catch2/default.nix b/pkgs/development/libraries/catch2/default.nix
+new file mode 100644
+index 000000000000..6542de06c5e1
+--- /dev/null
++++ b/pkgs/development/libraries/catch2/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, cmake, python }:
++
++stdenv.mkDerivation rec {
++  name = "catch-${version}";
++  version = "2.4.2";
++
++  src = fetchFromGitHub {
++    owner = "catchorg";
++    repo = "Catch2";
++    rev = "v${version}";
++    sha256="1105bxbvh1xxl4yxjjp6l6w6hgsh8xbdiwlnga9di5y2x92b9bjd";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++	  "-H.."
++	  "-DBUILD_TESTING=OFF"];
++
++  meta = with stdenv.lib; {
++    description = "A multi-paradigm automated test framework for C++ and Objective-C (and, maybe, C)";
++    homepage = http://catch-lib.net;
++    license = licenses.boost;
++    maintainers = with maintainers; [ edwtjo knedlsepp ];
++    platforms = with platforms; unix;
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 92fbb02aea48..186db5677a9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1107,6 +1107,8 @@ with pkgs;
  
-@@ -229,7 +229,7 @@ in rec {
-         sha256 = "1kx6l4yzsamk6q1f4vllcpywhbfr2j5wfl4h5zx8v6dgfpsjm2lw";
-       })
-     ];
--    gcc = gcc6;
-+    gcc = gcc7;
-   };
+   catch = callPackage ../development/libraries/catch { };
  
-   cudatoolkit_9 = cudatoolkit_9_2;
-@@ -239,7 +239,7 @@ in rec {
-     url = "https://developer.nvidia.com/compute/cuda/10.0/Prod/local_installers/cuda_10.0.130_410.48_linux";
-     sha256 = "16p3bv1lwmyqpxil8r951h385sy9asc578afrc7lssa68c71ydcj";
++  catch2 = callPackage ../development/libraries/catch2 { };
++
+   catdoc = callPackage ../tools/text/catdoc { };
  
--    gcc = gcc6;
-+    gcc = gcc7;
-   };
- 
-   cudatoolkit_10 = cudatoolkit_10_0;
+   catdocx = callPackage ../tools/text/catdocx { };
