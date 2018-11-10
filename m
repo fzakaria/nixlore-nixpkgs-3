@@ -1,77 +1,90 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python.pkgs.protobuf3_1: drop
-Date: Sat, 10 Nov 2018 12:58:11 +0000
-Message-ID: <50166.patch.b230ad0e2939@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.ruamel_yaml: refactor move to python-modules
+Date: Sat, 10 Nov 2018 12:58:12 +0000
+Message-ID: <50166.patch.484a5c6152e9@nixpkgs.nixlore.dev>
 In-Reply-To: <50166@nixpkgs.nixlore.dev>
 References: <50166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50166/commits/b230ad0e293985d8f8e3ebc575cb36b9d20e686d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50166/commits/484a5c6152e908d15754260e8b7bcd8330593250
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the specific version of protobuf can be achieved by a simple
-`python.pkgs.protobuf.override { protobuf = protobuf3_1; }`.
 ---
- pkgs/applications/misc/ola/default.nix | 5 ++++-
- pkgs/top-level/all-packages.nix        | 6 +++---
- pkgs/top-level/python-packages.nix     | 6 ------
- 3 files changed, 7 insertions(+), 10 deletions(-)
+ .../python-modules/ruamel_yaml/default.nix    | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +------------
+ 2 files changed, 32 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ruamel_yaml/default.nix
 
-diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
-index 792cff818655..fce6b8426cbf 100644
---- a/pkgs/applications/misc/ola/default.nix
-+++ b/pkgs/applications/misc/ola/default.nix
-@@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig perl ];
-   buildInputs = [ libuuid cppunit protobuf3_1 zlib avahi libmicrohttpd python3 ];
--  propagatedBuildInputs = [ python3Packages.protobuf3_1 python3Packages.numpy ];
-+  propagatedBuildInputs = [
-+    (python3Packages.protobuf.override { protobuf = protobuf3_1; })
-+    python3Packages.numpy
-+  ];
- 
-   configureFlags = [ "--enable-python-libs" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 018bba2aff81..b62d820e35f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21679,14 +21679,14 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Accelerate CoreGraphics CoreVideo;
-   };
- 
--  caffe2 = callPackage ../development/libraries/science/math/caffe2 {
-+  caffe2 = callPackage ../development/libraries/science/math/caffe2 (rec {
-     eigen3 = eigen3_3;
-     inherit (python3Packages) python future six numpy pydot;
-     protobuf = protobuf3_1;
--    python-protobuf = python3Packages.protobuf3_1;
-+    python-protobuf = python3Packages.protobuf.override { inherit protobuf; };
-     # Used only for image loading.
-     opencv3 = opencv3WithoutCuda;
--  };
-+  });
- 
-   cntk = callPackage ../applications/science/math/cntk rec {
-     cudaSupport = pkgs.config.cudaSupport or false;
+diff --git a/pkgs/development/python-modules/ruamel_yaml/default.nix b/pkgs/development/python-modules/ruamel_yaml/default.nix
+new file mode 100644
+index 000000000000..59674d82c90c
+--- /dev/null
++++ b/pkgs/development/python-modules/ruamel_yaml/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, ruamel_base
++, typing
++, ruamel_ordereddict
++, isPy3k
++}:
++
++buildPythonPackage rec {
++  pname = "ruamel.yaml";
++  version = "0.15.35";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0xggyfaj6vprggahf7cq8kp9j79rb7hn8ndk3bxj2sxvwhhliiwd";
++  };
++
++  # Tests cannot load the module to test
++  doCheck = false;
++
++  propagatedBuildInputs = [ ruamel_base typing ]
++    ++ stdenv.lib.optional (!isPy3k) ruamel_ordereddict;
++
++  meta = with stdenv.lib; {
++    description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
++    homepage = https://bitbucket.org/ruamel/yaml;
++    license = licenses.mit;
++  };
++
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4e561682bf0..1a03ea3ad0b5 100644
+index 1a03ea3ad0b5..2e96e23f968b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3771,12 +3771,6 @@ in {
-     protobuf = pkgs.protobuf;
-   };
+@@ -5987,27 +5987,7 @@ in {
  
--  protobuf3_1 = callPackage ../development/python-modules/protobuf {
--    disabled = isPyPy;
--    doCheck = !isPy3k;
--    protobuf = pkgs.protobuf3_1;
--  };
+   typeguard = callPackage ../development/python-modules/typeguard { };
+ 
+-  ruamel_yaml = buildPythonPackage rec {
+-    name = "ruamel.yaml-${version}";
+-    version = "0.15.35";
 -
-   psd-tools = callPackage ../development/python-modules/psd-tools { };
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/r/ruamel.yaml/${name}.tar.gz";
+-      sha256 = "0xggyfaj6vprggahf7cq8kp9j79rb7hn8ndk3bxj2sxvwhhliiwd";
+-    };
+-
+-    # Tests cannot load the module to test
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [ ruamel_base typing ] ++
+-    (optional (!isPy3k) self.ruamel_ordereddict);
+-
+-    meta = {
+-      description = "YAML parser/emitter that supports roundtrip preservation of comments, seq/map flow style, and map key order";
+-      homepage = https://bitbucket.org/ruamel/yaml;
+-      license = licenses.mit;
+-    };
+-  };
++  ruamel_yaml = callPackage ../development/python-modules/ruamel_yaml { };
  
-   psutil = callPackage ../development/python-modules/psutil { };
+   runsnakerun = buildPythonPackage rec {
+     name = "runsnakerun-2.0.4";
