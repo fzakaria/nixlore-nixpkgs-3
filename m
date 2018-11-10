@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] chromedriver: 2.42 -> 2.43
-Date: Sat, 10 Nov 2018 10:41:43 +0000
-Message-ID: <50157.c437574745@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 10:41:49 +0000
+Message-ID: <50157.c437574751@nixpkgs.nixlore.dev>
 In-Reply-To: <50157@nixpkgs.nixlore.dev>
 References: <50157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50157#issuecomment-437574745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50157#issuecomment-437574751
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50157&attempt_id=80494ff0-5d3d-455e-ae77-6884aabc841f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50157&attempt_id=dcb5673b-7da3-411a-a7d6-3361074f8a02)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: chromedriver
+Attempted: chromedriver
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dr4r7l6vw9i5rvcmr2j5v9sclw5nylsl-chromedriver-2.43/bin
+patching script interpreter paths in /nix/store/dr4r7l6vw9i5rvcmr2j5v9sclw5nylsl-chromedriver-2.43
+/nix/store/dr4r7l6vw9i5rvcmr2j5v9sclw5nylsl-chromedriver-2.43
 ```
