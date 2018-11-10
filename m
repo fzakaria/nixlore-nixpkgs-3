@@ -1,39 +1,31 @@
-From: "kyren" <kyren@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gitlab startup errors since eadb998
-Date: Sat, 10 Nov 2018 11:34:44 +0000
-Message-ID: <50163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmasq: 2.79 -> 2.80
+Date: Sat, 10 Nov 2018 11:35:32 +0000
+Message-ID: <50160.c437577677@nixpkgs.nixlore.dev>
+In-Reply-To: <50160@nixpkgs.nixlore.dev>
+References: <50160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50163
-X-GitHub-Login: kyren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50160#issuecomment-437577677
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50160&attempt_id=4afb83eb-8a0a-4a00-aa1b-4e1836d8c6f7)
 
-I believe commit eadb9985819327f6bce7da87730d32e5018ee848 broke gitlab startup.
+Attempted: dnsmasq
 
-On [this line](https://github.com/NixOS/nixpkgs/commit/eadb9985819327f6bce7da87730d32e5018ee848#diff-a8187202c46aeec728e5b8818fdce3c8L569), the pre-start script attempts to link an smtp settings file into the 'initializers' subdirectory of '/var/gitlab/state/config/', but at the time the target directory doesn't exist so this errors.
-
-Before eadb9985819327f6bce7da87730d32e5018ee848, [this line](https://github.com/NixOS/nixpkgs/commit/eadb9985819327f6bce7da87730d32e5018ee848#diff-a8187202c46aeec728e5b8818fdce3c8R571) would have created the 'initializers' directory, but it now happens too late.
-
-I can make a PR that simply adds a 'mkdir' to make it work, if that's the right solution.
-
-### Steps to reproduce
-
-Enable the gitlab service in nixos, set `services.gitlab.smtp.enable` to `true`, and try to start gitlab.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.79, NixOS, 18.09.1228.a4c4cbb613c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(catherine): `"nixpkgs-18.09.810.59fe4c7f17a"`
- - channels(root): `""`
- - nixpkgs: `/home/catherine/.nix-defexpr/channels/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50163
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/yw9kqqc6ff7y51717wd1kk38gcc9f7xa-openssl-1.0.2p.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/g2m72k1b1ydj2psdvh9fb1qjl0qzd4ym-libssh2-1.8.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vw48bfni11di4b9z6c9w8sas3hjl5rd8-nghttp2-1.34.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/givzp014g5pdngsz3d5jpxdlrfnmdcd2-curl-7.62.0.drv': 6 dependencies couldn't be built
+output '/nix/store/f0ilrya5bvi8g8xhsk85317vy226y643-stdenv-darwin' is not allowed to refer to the following paths:
+     /nix/store/2ws9cmamvr7xyvdg4d2nnd1bmr1zjrrq-bootstrap-tools
+cannot build derivation '/nix/store/rr7blj1byprpbqs9p2yn8vblay301j10-mirrors-list.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5wk04gv20d26p2xrhcn4fh0hr6xi8dvb-dnsmasq-2.80.tar.xz.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9jzrnwczfbj6qxkqb2p3js2q3aq0mknb-dnsmasq-2.80.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/9jzrnwczfbj6qxkqb2p3js2q3aq0mknb-dnsmasq-2.80.drv' failed
+```
