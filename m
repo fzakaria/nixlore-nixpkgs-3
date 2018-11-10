@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hyx: 0.1.4 -> 0.1.5
-Date: Sat, 10 Nov 2018 09:53:47 +0000
-Message-ID: <50084.c437572169@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 09:53:50 +0000
+Message-ID: <50084.c437572174@nixpkgs.nixlore.dev>
 In-Reply-To: <50084@nixpkgs.nixlore.dev>
 References: <50084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50084#issuecomment-437572169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50084#issuecomment-437572174
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50084&attempt_id=95380e56-f20d-4aaf-93a2-d7fb795180b6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50084&attempt_id=ab5a5e39-e3ba-47a2-8cd5-56496e6f2a7c)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: hyx
+Attempted: hyx
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/zjpjysfx5056gzjxywjx6v4rkkqq6lzs-hyx-0.1.5
 ```
