@@ -1,29 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss2email module: init
-Date: Sat, 10 Nov 2018 03:48:47 +0000
-Message-ID: <49228.rc232440341@nixpkgs.nixlore.dev>
-In-Reply-To: <49228.rc231689689@nixpkgs.nixlore.dev>
-References: <49228@nixpkgs.nixlore.dev> <49228.rc231689689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam: patch missing udev option
+Date: Sat, 10 Nov 2018 09:19:36 +0000
+Message-ID: <49367.c437570391@nixpkgs.nixlore.dev>
+In-Reply-To: <49367@nixpkgs.nixlore.dev>
+References: <49367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#discussion_r232440341
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-437570391
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
-> @@ -0,0 +1,214 @@
-> [...]
-> +            imap-auth = false;
-> +            imap-username = "username";
-> +            imap-password = "password";
-> +            imap-server = "imap.yourisp.net";
-> +            imap-port = 143;
-> +            imap-ssl = false;
-> +            imap-mailbox = "INBOX";
-> +            verbose = "warning";
+This is really strange, I am using the unstable channel patched with only this commit and the Steam Controller is working as expected.
 
-Indeed, and actually these are in the manpage… or should be, if rss2email had had a release in the last 3 years. Well, with @Profpatsch we now have access to rss2email, so should be able to cleanup and make a release as soon as we get some time :)
-
-I've pointed to the online `r2e.1` for the time being.
+Does using an extraRule work for you ?
