@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-hocon: 0.2.0 -> 0.2.1
-Date: Sat, 10 Nov 2018 14:00:29 +0000
-Message-ID: <50140.merged.1541858429@nixpkgs.nixlore.dev>
-In-Reply-To: <50140@nixpkgs.nixlore.dev>
-References: <50140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.13 -> 0.7.14
+Date: Sat, 10 Nov 2018 14:01:09 +0000
+Message-ID: <50171.c437585899@nixpkgs.nixlore.dev>
+In-Reply-To: <50171@nixpkgs.nixlore.dev>
+References: <50171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50140
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50171#issuecomment-437585899
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88d7246ee12a6b163998780b64ac69fafb6d82b8.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50171&attempt_id=0d54d1ad-b9f4-47e3-af1f-099418ade7a2)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: appstream-glib
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
