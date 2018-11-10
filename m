@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream: 0.12.2 -> 0.12.3
-Date: Sat, 10 Nov 2018 17:58:47 +0000
-Message-ID: <50196.c437603357@nixpkgs.nixlore.dev>
-In-Reply-To: <50196@nixpkgs.nixlore.dev>
-References: <50196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: fix default python interpreter
+Date: Sat, 10 Nov 2018 18:01:32 +0000
+Message-ID: <50201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50196#issuecomment-437603357
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50201
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50196&attempt_id=6623833e-fcbf-457b-870b-c3e8b0a8f394)
+The default for `python3` is currently `python36`.
 
-Attempted: appstream
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3
-shrinking /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3/bin/appstreamcli
-shrinking /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3/lib/libappstream.so.0.12.2
-gzipping man pages under /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3/lib  /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3/bin
-patching script interpreter paths in /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3
-checking for references to /build in /nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3...
-/nix/store/n9v2zxh7wgg8srwvrf1qmwjysi8yvww2-appstream-0.12.3
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50201
+base-commit: 7d96c33bbd14aa6c2beb8ac299b7667be177e858
