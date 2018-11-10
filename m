@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: 6.11.0 -> 6.12.0
-Date: Sat, 10 Nov 2018 13:59:32 +0000
-Message-ID: <50136.c437585789@nixpkgs.nixlore.dev>
-In-Reply-To: <50136@nixpkgs.nixlore.dev>
-References: <50136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-hocon: 0.2.0 -> 0.2.1
+Date: Sat, 10 Nov 2018 14:00:29 +0000
+Message-ID: <50140.merged.1541858429@nixpkgs.nixlore.dev>
+In-Reply-To: <50140@nixpkgs.nixlore.dev>
+References: <50140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50136#issuecomment-437585789
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50140
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50136&attempt_id=9740c440-0d44-46c9-ab07-eaa4e4acb86a)
-
-Attempted: faust2csound, liquidwar, solfege
-
-Partial log (click to expand)
-```
-++ local hookName=exitHook
-++ case "$(type -t "$hookName")" in
-+++ type -t exitHook
-++ '[' -z '' ']'
-++ return 0
-+ set -u
-+ eval 'set +o nounset'
-++ set +o nounset
-+ return 0
-+ exit 0
-```
+Merged into master as 88d7246ee12a6b163998780b64ac69fafb6d82b8.
