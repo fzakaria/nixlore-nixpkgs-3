@@ -1,15 +1,18 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.click-repl: init at 0.1.6
-Date: Sat, 10 Nov 2018 14:03:49 +0000
-Message-ID: <49827.merged.1541858629@nixpkgs.nixlore.dev>
-In-Reply-To: <49827@nixpkgs.nixlore.dev>
-References: <49827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.4 -> 4.1.6
+Date: Sat, 10 Nov 2018 14:10:12 +0000
+Message-ID: <50016.c437586475@nixpkgs.nixlore.dev>
+In-Reply-To: <50016@nixpkgs.nixlore.dev>
+References: <50016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49827
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50016#issuecomment-437586475
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5c5c5c4d19d294b613a161c22dddaa72145f4cc.
+/!\ there is already v4.1.7 published with one more CVE fix:
+https://blog.powerdns.com/2018/11/09/powerdns-recursor-4-1-7-released/
+
+PR incoming
