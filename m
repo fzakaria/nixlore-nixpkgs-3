@@ -1,32 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hdf5: update meta.license
-Date: Sat, 10 Nov 2018 01:12:14 +0000
-Message-ID: <50100.patch.1918dc8ea9e7@nixpkgs.nixlore.dev>
-In-Reply-To: <50100@nixpkgs.nixlore.dev>
-References: <50100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: 1.47.7 -> 1.47.8
+Date: Sat, 10 Nov 2018 01:17:42 +0000
+Message-ID: <50094.c437544055@nixpkgs.nixlore.dev>
+In-Reply-To: <50094@nixpkgs.nixlore.dev>
+References: <50094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50100/commits/1918dc8ea9e7c1e0bd760e1db707e54dab6c2b17
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50094#issuecomment-437544055
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HDF5 is licensed under a BSD 3-clause variant
----
- pkgs/tools/misc/hdf5/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50094&attempt_id=2b1b7c3c-f8d7-4b31-bcff-d3ca756bf04a)
 
-diff --git a/pkgs/tools/misc/hdf5/default.nix b/pkgs/tools/misc/hdf5/default.nix
-index 74b60ac70c0d..3d50b068cc49 100644
---- a/pkgs/tools/misc/hdf5/default.nix
-+++ b/pkgs/tools/misc/hdf5/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-       applications to evolve in their use of HDF5. The HDF5 Technology suite includes tools and
-       applications for managing, manipulating, viewing, and analyzing data in the HDF5 format.
-     '';
--    license = stdenv.lib.licenses.free; # BSD-like
-+    license = stdenv.lib.licenses.bsd3; # Lawrence Berkeley National Labs BSD 3-Clause variant
-     homepage = https://www.hdfgroup.org/HDF5/;
-     platforms = stdenv.lib.platforms.unix;
-     broken = (gfortran != null) && stdenv.isDarwin;
+Attempted: help2man
+
+Partial log (click to expand)
+```
+mkdir -p -- /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8/share/man/ru/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8
+shrinking /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8/lib/help2man/bindtextdomain.so
+gzipping man pages under /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8/share/man/
+strip is /nix/store/426i2d272x6c8j4shwl1377xj2cf1ijj-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8/lib  /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8/bin
+patching script interpreter paths in /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8
+checking for references to /build in /nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8...
+/nix/store/16j5dxjmjg8imzx7l1q5cf6fxwi8prqh-help2man-1.47.8
+```
