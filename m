@@ -1,36 +1,31 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud module: document process for using with pgsql unix auth
-Date: Sat, 10 Nov 2018 03:31:41 +0000
-Message-ID: <50115.patch.221e0fae38f5@nixpkgs.nixlore.dev>
-In-Reply-To: <50115@nixpkgs.nixlore.dev>
-References: <50115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpxsee: 6.2 -> 6.3
+Date: Sat, 10 Nov 2018 03:34:32 +0000
+Message-ID: <50111.c437555107@nixpkgs.nixlore.dev>
+In-Reply-To: <50111@nixpkgs.nixlore.dev>
+References: <50111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50115/commits/221e0fae38f5cd370821d1b451cf105f58a64b2d
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50111#issuecomment-437555107
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50111&attempt_id=06cc2b19-2b8c-4dfc-bef8-04e411dc655d)
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index c7e97bbeba9a..d0efdf88d73c 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -171,7 +171,12 @@ in {
-       dbhost = mkOption {
-         type = types.nullOr types.str;
-         default = "localhost";
--        description = "Database host.";
-+        description = ''
-+          Database host.
-+
-+          Note: for using Unix authentication with PostgreSQL, this should be
-+          set to <literal>/tmp</literal>.
-+        '';
-       };
-       dbport = mkOption {
-         type = with types; nullOr (either int str);
+The following builds were skipped because they don't evaluate on x86_64-darwin: gpxsee
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
