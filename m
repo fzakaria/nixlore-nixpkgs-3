@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.18 -> 1.18.1
-Date: Sat, 10 Nov 2018 05:19:15 +0000
-Message-ID: <50124.c437559440@nixpkgs.nixlore.dev>
-In-Reply-To: <50124@nixpkgs.nixlore.dev>
-References: <50124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eventstat: 0.04.04 -> 0.04.05
+Date: Sat, 10 Nov 2018 05:30:01 +0000
+Message-ID: <50125.c437559901@nixpkgs.nixlore.dev>
+In-Reply-To: <50125@nixpkgs.nixlore.dev>
+References: <50125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50124#issuecomment-437559440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50125#issuecomment-437559901
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50124&attempt_id=48f2129a-a659-4a7c-a2c0-bb083f417404)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50125&attempt_id=23d26fa2-8004-416c-89f9-a7a738f424dd)
 
-Attempted: gdbm
+Attempted: eventstat
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/lib/libgdbm_compat.so.4.0.0
-shrinking /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/bin/gdbm_dump
-shrinking /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/bin/gdbmtool
-shrinking /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/bin/gdbm_load
-gzipping man pages under /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/share/man/
-strip is /nix/store/xzn29jrdk6czmx5qai15v6hwsrxviw4c-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/lib  /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1/bin
-patching script interpreter paths in /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1
-checking for references to /build in /nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1...
-/nix/store/ls2axq3n6dyhbv5zirbkjxahhkl50w3v-gdbm-1.18.1
+cp eventstat.8.gz /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05/usr/share/man/man8
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05
+shrinking /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05/bin/eventstat
+gzipping man pages under /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05/bin
+patching script interpreter paths in /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05
+checking for references to /build in /nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05...
+/nix/store/3pdvq3lwcvzxnbihzzilv0x4yrnpqgh4-eventstat-0.04.05
 ```
