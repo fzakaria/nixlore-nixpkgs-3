@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-keepassrpc: v1.7.3 -> v.1.8.0
-Date: Sat, 10 Nov 2018 14:49:07 +0000
-Message-ID: <50072.c437588959@nixpkgs.nixlore.dev>
-In-Reply-To: <50072@nixpkgs.nixlore.dev>
-References: <50072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go_1_11: 1.11 -> 1.11.2
+Date: Sat, 10 Nov 2018 14:50:02 +0000
+Message-ID: <50180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50072#issuecomment-437588959
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50180
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50072&attempt_id=5bcf0fdd-cbbb-4453-adc8-b312873f5859)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Attempted: keepass-keepassrpc
+---
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/kzpp3ax6dbx8anlmj765xm1bffxkr0yc-keepassrpc-1.8.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/kzpp3ax6dbx8anlmj765xm1bffxkr0yc-keepassrpc-1.8.0/lib
-patching script interpreter paths in /nix/store/kzpp3ax6dbx8anlmj765xm1bffxkr0yc-keepassrpc-1.8.0
-checking for references to /build in /nix/store/kzpp3ax6dbx8anlmj765xm1bffxkr0yc-keepassrpc-1.8.0...
-building '/nix/store/2w1cbk7gqrn5vm6zr8z000h1jsv7qyig-keepassrpc-1.8.0.drv'...
-created 62 symlinks in user environment
-/nix/store/m3yd47dh182y4bnf58mbacbyfglpyd08-keepassrpc-1.8.0
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50180
+base-commit: 1d261945c7f715631efb00c1d45e1f327418a06b
