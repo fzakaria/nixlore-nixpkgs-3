@@ -1,10 +1,12 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/monit: change type of 'config' option to lines
-Date: Sat, 10 Nov 2018 03:22:17 +0000
-Message-ID: <50113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/monit: change type of 'config' option to lines
+Date: Sat, 10 Nov 2018 03:22:18 +0000
+Message-ID: <50113.patch.8d0b95dc09f9@nixpkgs.nixlore.dev>
+In-Reply-To: <50113@nixpkgs.nixlore.dev>
+References: <50113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50113/commits/8d0b95dc09f9aa6d75378d3375d98785cbca5e3f
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +18,60 @@ with newlines. This is desireable because different modules might want
 to each specify the small monitoring task specific to their service.
 
 This commit also updates the module to use current idioms.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/monitoring/monit.nix | 33 ++++++++++-----------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50113
-base-commit: 2a842a1386b81159801086e53032d0cf2f580968
+diff --git a/nixos/modules/services/monitoring/monit.nix b/nixos/modules/services/monitoring/monit.nix
+index d48e5c550abb..32e14ab21ffc 100644
+--- a/nixos/modules/services/monitoring/monit.nix
++++ b/nixos/modules/services/monitoring/monit.nix
+@@ -1,33 +1,30 @@
+-# Monit system watcher
+-# http://mmonit.org/monit/
+-
+ {config, pkgs, lib, ...}:
+ 
+-let inherit (lib) mkOption mkIf;
++with lib;
++
++let
++  cfg = config.services.monit;
+ in
+ 
+ {
+-  options = {
+-    services.monit = {
+-      enable = mkOption {
+-        default = false;
+-        description = ''
+-          Whether to run Monit system watcher.
+-        '';
+-      };
+-      config = mkOption {
+-        default = "";
+-        description = "monitrc content";
+-      };
++  options.services.monit = {
++
++    enable = mkEnableOption "Monit";
++
++    config = mkOption {
++      type = types.lines;
++      default = "";
++      description = "monitrc content";
+     };
++
+   };
+ 
+-  config = mkIf config.services.monit.enable {
++  config = mkIf cfg.enable {
+ 
+     environment.systemPackages = [ pkgs.monit ];
+ 
+     environment.etc."monitrc" = {
+-      text = config.services.monit.config;
++      text = cfg.config;
+       mode = "0400";
+     };
+ 
