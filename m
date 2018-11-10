@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hyx: 0.1.4 -> 0.1.5
-Date: Sat, 10 Nov 2018 09:54:42 +0000
-Message-ID: <50084.c437572228@nixpkgs.nixlore.dev>
-In-Reply-To: <50084@nixpkgs.nixlore.dev>
-References: <50084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copyq: 3.6.1 -> 3.7.0
+Date: Sat, 10 Nov 2018 09:56:12 +0000
+Message-ID: <50151.c437572301@nixpkgs.nixlore.dev>
+In-Reply-To: <50151@nixpkgs.nixlore.dev>
+References: <50151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50084#issuecomment-437572228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50151#issuecomment-437572301
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50084&attempt_id=a4a88a87-69d1-4a6a-a842-23c005584b06)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50151&attempt_id=e39eff36-d611-43f5-82ad-5952e5ece89f)
 
-Attempted: hyx
+Attempted: copyq
 
 Partial log (click to expand)
 ```
-install: creating directory '/nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5/bin'
-'hyx' -> '/nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5/bin/hyx'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5
-shrinking /nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5/bin/hyx
+shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitemsync.so
+shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitemimage.so
+shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitempinned.so
+gzipping man pages under /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/share/man/
 strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5/bin
-patching script interpreter paths in /nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5
-checking for references to /build in /nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5...
-/nix/store/mxssl6a5vac3mzwz3qs2852bw850ifc8-hyx-0.1.5
+stripping (with command strip and flags -S) in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib  /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/bin
+patching script interpreter paths in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0
+checking for references to /build in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0...
+postPatchMkspecs
+/nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0
 ```
