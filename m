@@ -1,32 +1,36 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-iris: 3.28.1 -> 3.29.2
-Date: Sat, 10 Nov 2018 09:17:54 +0000
-Message-ID: <50149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-iris: 3.28.1 -> 3.29.2
+Date: Sat, 10 Nov 2018 09:17:55 +0000
+Message-ID: <50149.patch.cd670dff0b6e@nixpkgs.nixlore.dev>
+In-Reply-To: <50149@nixpkgs.nixlore.dev>
+References: <50149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50149/commits/cd670dff0b6eeac6c79b760891b7d279a6e85adf
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/mopidy/iris.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50149
-base-commit: ea8d7940265a8ca34ea2e6ad4ae885414d8922e6
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index 3649a0a68863..c89bb2e897ba 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.28.1";
++  version = "3.29.2";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "0yph01z8lw0r5bw3aa14w0l7z1ymxvpmb131gbaw3ib0srssgz64";
++    sha256 = "1v767a2j6lzp5yppfjna0ifv8psj60pphzd7njcdkx71dvpswpi2";
+   };
+ 
+   propagatedBuildInputs = [
