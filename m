@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fio: 3.11 -> 3.12
-Date: Sat, 10 Nov 2018 04:36:09 +0000
-Message-ID: <50122.c437557667@nixpkgs.nixlore.dev>
-In-Reply-To: <50122@nixpkgs.nixlore.dev>
-References: <50122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: 1.1.2 -> 1.1.4
+Date: Sat, 10 Nov 2018 04:39:31 +0000
+Message-ID: <50121.c437557812@nixpkgs.nixlore.dev>
+In-Reply-To: <50121@nixpkgs.nixlore.dev>
+References: <50121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50122#issuecomment-437557667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50121#issuecomment-437557812
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50122&attempt_id=c76c866f-9f15-4af8-8f55-48a80f0abc45)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50121&attempt_id=819fbf28-a200-4cb4-af3b-f643c880b5e9)
 
-Attempted: fio
+Attempted: fwupd
 
 Partial log (click to expand)
 ```
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin
-patching script interpreter paths in /nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/fio2gnuplot: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python2.7"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/fio_generate_plots: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/fio_jsonplus_clat2csv: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python2.7"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/fiologparser.py: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python2.7"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/fiologparser_hist.py: interpreter directive changed from "/usr/bin/python2.7" to "/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15/bin/python2.7"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12/bin/genfio: interpreter directive changed from "/usr/bin/bash" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/bash"
-/nix/store/30p8c7gjhvvw80xv6ygnfrsxgpb67xzl-fio-3.12
+shrinking RPATHs of ELF executables and libraries in /nix/store/2sdvlcgw1qwfqn2xvhn65xmfsd5caa0j-fwupd-1.1.4-installedTests
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/2sdvlcgw1qwfqn2xvhn65xmfsd5caa0j-fwupd-1.1.4-installedTests
+checking for references to /build in /nix/store/2sdvlcgw1qwfqn2xvhn65xmfsd5caa0j-fwupd-1.1.4-installedTests...
+Wrapping program /nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4/bin/dfu-tool
+Wrapping program /nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4/bin/fwupdmgr
+Wrapping program /nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4/libexec/fwupd/fwupdate
+Wrapping program /nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4/libexec/fwupd/fwupd
+Wrapping program /nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4/libexec/fwupd/fwupdtool
+/nix/store/qjdp4gjdx8yb13gg1xmc5j8i9n9bf0xk-fwupd-1.1.4
 ```
