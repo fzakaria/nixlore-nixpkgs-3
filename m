@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lumo: init at 1.9.0-alpha
-Date: Sat, 10 Nov 2018 15:02:05 +0000
-Message-ID: <44076.c437589824@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 15:04:23 +0000
+Message-ID: <44076.c437590001@nixpkgs.nixlore.dev>
 In-Reply-To: <44076@nixpkgs.nixlore.dev>
 References: <44076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437589824
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437590001
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hlolli I said two separate *commits*. PR's are annoying for that because then one depends on the other :)
+ah I see :) should be quick fix, 1min...
