@@ -1,31 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nailgun: official GitHub repo is now facebook
-Date: Sat, 10 Nov 2018 23:07:28 +0000
-Message-ID: <50211.patch.a7c6047e015d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nailgun: 0.9.1 -> 1.0.0
+Date: Sat, 10 Nov 2018 23:21:29 +0000
+Message-ID: <50211.c437629682@nixpkgs.nixlore.dev>
 In-Reply-To: <50211@nixpkgs.nixlore.dev>
 References: <50211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50211/commits/a7c6047e015d172e3dfb0642b906b1daadfca06a
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50211#issuecomment-437629682
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/nailgun/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50211&attempt_id=61108153-a682-4130-b909-abace5d5de76)
 
-diff --git a/pkgs/development/tools/nailgun/default.nix b/pkgs/development/tools/nailgun/default.nix
-index a0a516951dea..07005131fb5e 100644
---- a/pkgs/development/tools/nailgun/default.nix
-+++ b/pkgs/development/tools/nailgun/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
-   name = "nailgun-${version}";
- 
-   src = fetchFromGitHub {
--    owner = "martylamb";
-+    owner = "facebook";
-     repo = "nailgun";
-     rev = "nailgun-all-v${version}";
-     sha256 = "1syyk4ss5vq1zf0ma00svn56lal53ffpikgqgzngzbwyksnfdlh6";
+The following builds were skipped because they don't evaluate on aarch64-linux: nailgun
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
