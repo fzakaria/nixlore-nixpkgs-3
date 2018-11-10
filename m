@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmpi: 3.1.2 -> 3.1.3
-Date: Sat, 10 Nov 2018 12:38:35 +0000
-Message-ID: <50164.c437581040@nixpkgs.nixlore.dev>
-In-Reply-To: <50164@nixpkgs.nixlore.dev>
-References: <50164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/CODEOWNERS: Add infinisil to NixOS modules
+Date: Sat, 10 Nov 2018 12:46:18 +0000
+Message-ID: <50118.c437581472@nixpkgs.nixlore.dev>
+In-Reply-To: <50118@nixpkgs.nixlore.dev>
+References: <50118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50164#issuecomment-437581040
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50118#issuecomment-437581472
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50164&attempt_id=10f60d15-03d2-44f8-ab24-bb82491914d1)
+Ah yes, some links
 
-Attempted: openmpi
+These only include ones with the "has: module (update)" label:
+- [67 labeled PR's I reviewed](https://github.com/NixOS/nixpkgs/pulls?page=1&q=is%3Apr+sort%3Aupdated-desc+reviewed-by%3AInfinisil+label%3A%228.has%3A+module+%28update%29%22&utf8=%E2%9C%93)
+- [16 labeled PR's by me](https://github.com/NixOS/nixpkgs/pulls?utf8=%E2%9C%93&q=is%3Apr+sort%3Aupdated-desc+author%3AInfinisil+label%3A%228.has%3A+module+%28update%29%22+)
 
-Partial log (click to expand)
-```
-shrinking /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/bin/orterun
-shrinking /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/bin/orte-ps
-shrinking /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/bin/prun
-shrinking /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/bin/ompi_info
-gzipping man pages under /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/lib  /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3/bin
-patching script interpreter paths in /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3
-checking for references to /build in /nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3...
-/nix/store/ys0zaa30qm2h46iac99af87w8w7bfywq-openmpi-3.1.3
-```
+My non-trivial NixOS module PR's (manually looked through all my PR's):
+- https://github.com/NixOS/nixpkgs/pull/45470
+- https://github.com/NixOS/nixpkgs/pull/27826
+- https://github.com/NixOS/nixpkgs/pull/32914
+- https://github.com/nix-community/NUR/pull/27 (not nixpkgs, but still relevant)
+- https://github.com/NixOS/nixpkgs/pull/30518
+- https://github.com/NixOS/nixpkgs/pull/25782
+
+I've spent a lot of time diving into the module system internals and know pretty much everything about it too :3.
