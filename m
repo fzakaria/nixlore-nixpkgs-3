@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cuda 9_2+ supports gcc7
-Date: Sat, 10 Nov 2018 18:47:42 +0000
-Message-ID: <50040.closed.1541875662@nixpkgs.nixlore.dev>
-In-Reply-To: <50040@nixpkgs.nixlore.dev>
-References: <50040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.03] backport trezord: 2.0.19 -> 2.0.24
+Date: Sat, 10 Nov 2018 19:08:08 +0000
+Message-ID: <49833.c437612127@nixpkgs.nixlore.dev>
+In-Reply-To: <49833@nixpkgs.nixlore.dev>
+References: <49833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50040
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49833#issuecomment-437612127
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build trezord
