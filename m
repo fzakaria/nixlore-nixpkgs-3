@@ -1,35 +1,63 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Allow cloud-init to support creating btrfs partitions
-Date: Sat, 10 Nov 2018 16:10:01 +0000
-Message-ID: <50186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] allow cloud-init to support creating btrfs partitions
+Date: Sat, 10 Nov 2018 16:10:02 +0000
+Message-ID: <50186.patch.a965921af958@nixpkgs.nixlore.dev>
+In-Reply-To: <50186@nixpkgs.nixlore.dev>
+References: <50186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50186/commits/a965921af95859ec78f8f5b59f94e78a87d2d57b
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`cloud-init` does not know where is `btrfs` programmes. It makes `btrfs` partition creation fails sometimes. This PR includes `btrfs-progs` into the `PATH` environment variable.
-
-Request for comment: should we: 1. survey the all possible configurations and add in other missing runtime dependencies of `cloud-init`; 2. or, we add one option to allow users to supply additional runtime dependencies?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/system/cloud-init.nix | 27 +++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50186
-base-commit: 237285295764fb063ec1ca509c36b17c4990eeb4
+diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
+index 1a700828ce77..59f57307098b 100644
+--- a/nixos/modules/services/system/cloud-init.nix
++++ b/nixos/modules/services/system/cloud-init.nix
+@@ -3,7 +3,16 @@
+ with lib;
+ 
+ let cfg = config.services.cloud-init;
+-    path = with pkgs; [ cloud-init nettools utillinux e2fsprogs shadow openssh iproute ];
++    path = with pkgs; [
++      cloud-init
++      iproute
++      nettools
++      openssh
++      shadow
++      utillinux
++    ] ++ optional config.services.cloud-init.btrfs btrfs-progs
++      ++ optional config.services.cloud-init.ext4 e2fsprogs
++    ;
+ in
+ {
+   options = {
+@@ -29,6 +38,22 @@ in
+         '';
+       };
+ 
++      btrfs = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Allow the cloud-init service to operate `btrfs` filesystem.
++        '';
++      };
++
++      ext4 = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Allow the cloud-init service to operate `ext4` filesystem.
++        '';
++      };
++
+       config = mkOption {
+         type = types.str;
+         default = ''
