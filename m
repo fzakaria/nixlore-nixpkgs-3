@@ -1,42 +1,45 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "Tom Hall" <tahall256@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtwebglplugin: init at 5.11
-Date: Sat, 10 Nov 2018 19:27:02 +0000
-Message-ID: <50207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtwebglplugin: init at 5.11
+Date: Sat, 10 Nov 2018 19:27:03 +0000
+Message-ID: <50207.patch.230f71477bdd@nixpkgs.nixlore.dev>
+In-Reply-To: <50207@nixpkgs.nixlore.dev>
+References: <50207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50207/commits/230f71477bdd051e203d63c123b2a5cb7fed65a4
 X-GitHub-Login: Thra11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Note: As with all Qt plugins, must set QT_QPA_PLATFORM_PLUGIN_PATH=~/.nix-profile/lib/qt-5.11/plugins for it to be found.
-
-###### Motivation for this change
-qtwebglplugin wasn't packaged
-
-###### Things done
-Added a Qt module
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.11/default.nix          | 1 +
+ pkgs/development/libraries/qt-5/modules/qtwebglplugin.nix | 6 ++++++
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/modules/qtwebglplugin.nix
 
-Note: To test/use this, you need to:
-Set `QT_QPA_PLATFORM_PLUGIN_PATH=~/.nix-profile/lib/qt-5.11/plugins`
-Run a Qt Quick application, either with the environment variable `QT_QPA_PLATFORM=webgl` or with the argument `-platform webgl`
-Point a WebGL-capable browser at `<IP address>:8080`.
-I tested it with a number of the examples in the qt sources in qtdeclarative/examples.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50207
-base-commit: b90bc0b2e3343e5c609163e3ae8c185dfc8ff1c7
+diff --git a/pkgs/development/libraries/qt-5/5.11/default.nix b/pkgs/development/libraries/qt-5/5.11/default.nix
+index bc4b0a8f33be..57300878e49d 100644
+--- a/pkgs/development/libraries/qt-5/5.11/default.nix
++++ b/pkgs/development/libraries/qt-5/5.11/default.nix
+@@ -113,6 +113,7 @@ let
+       qtwayland = callPackage ../modules/qtwayland.nix {};
+       qtwebchannel = callPackage ../modules/qtwebchannel.nix {};
+       qtwebengine = callPackage ../modules/qtwebengine.nix {};
++      qtwebglplugin = callPackage ../modules/qtwebglplugin.nix {};
+       qtwebkit = callPackage ../modules/qtwebkit.nix {};
+       qtwebsockets = callPackage ../modules/qtwebsockets.nix {};
+       qtx11extras = callPackage ../modules/qtx11extras.nix {};
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebglplugin.nix b/pkgs/development/libraries/qt-5/modules/qtwebglplugin.nix
+new file mode 100644
+index 000000000000..444d0c1beae8
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/modules/qtwebglplugin.nix
+@@ -0,0 +1,6 @@
++{ qtModule, qtbase, qtwebsockets }:
++
++qtModule {
++  name = "qtwebglplugin";
++  qtInputs = [ qtbase qtwebsockets ];
++}
