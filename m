@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-jena-fuseki: 3.8.0 -> 3.9.0
-Date: Fri, 09 Nov 2018 23:55:53 +0000
-Message-ID: <50088.c437531856@nixpkgs.nixlore.dev>
-In-Reply-To: <50088@nixpkgs.nixlore.dev>
-References: <50088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.m17n: 1.3.4 -> 1.4.1
+Date: Sat, 10 Nov 2018 00:01:48 +0000
+Message-ID: <50089.c437532702@nixpkgs.nixlore.dev>
+In-Reply-To: <50089@nixpkgs.nixlore.dev>
+References: <50089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50088#issuecomment-437531856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50089#issuecomment-437532702
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50088&attempt_id=86412659-64d5-4a08-b5e1-4827889171ae)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50089&attempt_id=56b75f55-2121-4509-be83-6eb12fd69d7e)
 
-Attempted: apache-jena-fuseki
+The following builds were skipped because they don't evaluate on x86_64-darwin: ibus-engines.m17n
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0/bin
-patching script interpreter paths in /nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0
-/nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0/fuseki: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-/nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0/fuseki-server: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0/fuseki-backup: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0...
-/nix/store/njc4rkx32hg2lv2hsyspka4imirp5nqi-apache-jena-fuseki-3.9.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
