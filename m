@@ -1,15 +1,31 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpica-tools: 20180927 -> 20181031
-Date: Sat, 10 Nov 2018 14:08:06 +0000
-Message-ID: <50162.merged.1541858886@nixpkgs.nixlore.dev>
-In-Reply-To: <50162@nixpkgs.nixlore.dev>
-References: <50162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aha: 0.4.10.6 -> 0.5
+Date: Sat, 10 Nov 2018 14:09:08 +0000
+Message-ID: <50172.c437586405@nixpkgs.nixlore.dev>
+In-Reply-To: <50172@nixpkgs.nixlore.dev>
+References: <50172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50162
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50172#issuecomment-437586405
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfa37c55d6fc7f25a30d472ff15248ea002f1c72.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50172&attempt_id=51fec986-3d5c-4aad-95b3-6ba16b207d83)
+
+Attempted: aha
+
+Partial log (click to expand)
+```
+install -m 644 aha.1 /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/share/man/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
+shrinking /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/bin/aha
+gzipping man pages under /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/bin
+patching script interpreter paths in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
+checking for references to /build in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5...
+/nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
+```
