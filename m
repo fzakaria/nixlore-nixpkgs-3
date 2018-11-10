@@ -1,19 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to start docker service on nix vagrant VM
-Date: Sat, 10 Nov 2018 03:08:04 +0000
-Message-ID: <49904.c437553682@nixpkgs.nixlore.dev>
-In-Reply-To: <49904@nixpkgs.nixlore.dev>
-References: <49904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: use hostPlatform.system instead of builtins.currentSystem
+Date: Sat, 10 Nov 2018 03:18:18 +0000
+Message-ID: <50028.c437554267@nixpkgs.nixlore.dev>
+In-Reply-To: <50028@nixpkgs.nixlore.dev>
+References: <50028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49904#issuecomment-437553682
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50028#issuecomment-437554267
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so... with enabled `dockerd` and your user being part of the `docker` group the most obvious causes can be excluded :+1: 
+OK so `targetPlatform` was apparently a bad pick, let's try with `buildPlatform` (I really don't understand what `targetPlatform` means for NixOS tests build, I guess, and I initially assumed `builtins.currentSystem` would be the same as `buildPlatform`… which may be wrong?)
 
-So, the `nixbox` is the one from here, right? https://github.com/nix-community/nixbox
-
-I'll see if I have sufficient time on one of the next weekends to have a closer look at this, then we'll see how we proceed ok? :)
+Let's see if ofborg eval passes this time.
