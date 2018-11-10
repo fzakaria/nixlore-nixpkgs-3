@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroku: 7.16.0 -> 7.18.2
-Date: Sat, 10 Nov 2018 01:24:47 +0000
-Message-ID: <50096.c437544842@nixpkgs.nixlore.dev>
-In-Reply-To: <50096@nixpkgs.nixlore.dev>
-References: <50096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hdf5-threadsafe: 1.10.3 -> 1.10.4
+Date: Sat, 10 Nov 2018 01:25:57 +0000
+Message-ID: <50100.c437545015@nixpkgs.nixlore.dev>
+In-Reply-To: <50100@nixpkgs.nixlore.dev>
+References: <50100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50096#issuecomment-437544842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50100#issuecomment-437545015
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50096&attempt_id=b91fd91e-9471-4a35-ba32-d36ff14d37af)
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50100&attempt_id=6e54095e-394b-4a42-bd25-225f7fbe1f33)
 
-Attempted: heroku
+Attempted: hdf5-threadsafe
 
 Partial log (click to expand)
 ```
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-install-checks/index.js
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-install-checks/CHANGELOG.md
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-cache-filename/test.js
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-cache-filename/README.md
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-cache-filename/package.json
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-cache-filename/LICENSE
-installing /nix/store/7yy0pk97zzpl7462nkb1c27axik44356-nodejs-10.12.0/lib/node_modules/npm/node_modules/npm-ca
-builder for '/nix/store/3fj2nalx4xkjqsi5xg4288n1c7w1kwzv-nodejs-10.12.0.drv' failed with exit code 2
-cannot build derivation '/nix/store/z770rh2mjknkrdqgq1v758wrj0fi23p7-heroku-7.18.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/z770rh2mjknkrdqgq1v758wrj0fi23p7-heroku-7.18.2.drv' failed
+cannot build derivation '/nix/store/g2m72k1b1ydj2psdvh9fb1qjl0qzd4ym-libssh2-1.8.0.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vw48bfni11di4b9z6c9w8sas3hjl5rd8-nghttp2-1.34.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/givzp014g5pdngsz3d5jpxdlrfnmdcd2-curl-7.62.0.drv': 6 dependencies couldn't be built
+output '/nix/store/f0ilrya5bvi8g8xhsk85317vy226y643-stdenv-darwin' is not allowed to refer to the following paths:
+     /nix/store/2ws9cmamvr7xyvdg4d2nnd1bmr1zjrrq-bootstrap-tools
+cannot build derivation '/nix/store/rr7blj1byprpbqs9p2yn8vblay301j10-mirrors-list.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pcwf282y47nbd11hc2j5abwsn88i9lsm-remove-references-to.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wipb34wh2z8gkgwgmclwr8s21r6q5chl-hdf5-1.10.4.tar.bz2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/j72d1r276mcfadgvcmg3aapksycxplp7-hdf5-1.10.4.drv': 3 dependencies couldn't be built
+error: build of '/nix/store/j72d1r276mcfadgvcmg3aapksycxplp7-hdf5-1.10.4.drv' failed
 ```
