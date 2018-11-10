@@ -1,19 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nodePackages: add fkill-cli
-Date: Sat, 10 Nov 2018 03:23:06 +0000
-Message-ID: <49308.c437554506@nixpkgs.nixlore.dev>
-In-Reply-To: <49308@nixpkgs.nixlore.dev>
-References: <49308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rss2email module: init
+Date: Sat, 10 Nov 2018 03:48:47 +0000
+Message-ID: <49228.rc232440341@nixpkgs.nixlore.dev>
+In-Reply-To: <49228.rc231689689@nixpkgs.nixlore.dev>
+References: <49228@nixpkgs.nixlore.dev> <49228.rc231689689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49308#issuecomment-437554506
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49228#discussion_r232440341
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could not get nix-build -A nodePackages.fkill to run; it couldn't find the package.
+> diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +            imap-auth = false;
+> +            imap-username = "username";
+> +            imap-password = "password";
+> +            imap-server = "imap.yourisp.net";
+> +            imap-port = 143;
+> +            imap-ssl = false;
+> +            imap-mailbox = "INBOX";
+> +            verbose = "warning";
 
-As far as I can tell you only added a part of the changed `node-packages.nix`, right? Because at the bottom of the file you have `buildNodePackage` statements that actually define the package build and they appear to be missing.
+Indeed, and actually these are in the manpage… or should be, if rss2email had had a release in the last 3 years. Well, with @Profpatsch we now have access to rss2email, so should be able to cleanup and make a release as soon as we get some time :)
 
-I recommend to simply commit the full change (although this makes the patch fairly big, I know), but then you can be sure that you have a working package set of NodeJS packages. Otherwise it can't be guaranteed that all definitions are compatible with each other.
+I've pointed to the online `r2e.1` for the time being.
