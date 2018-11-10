@@ -1,24 +1,34 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Renames stateVersion to stateEpoch
-Date: Sat, 10 Nov 2018 03:30:38 +0000
-Message-ID: <50112.c437554931@nixpkgs.nixlore.dev>
-In-Reply-To: <50112@nixpkgs.nixlore.dev>
-References: <50112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud module: document process for using with pgsql unix auth
+Date: Sat, 10 Nov 2018 03:31:40 +0000
+Message-ID: <50115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50112#issuecomment-437554931
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50115
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[From IRC](https://logs.nix.samueldr.com/nixos-dev/2018-11-10#1541820328-1541820433;):
+###### Motivation for this change
 
-> [22:25:28] &lt;ekleog> potential issue: release notes were done for releases, now the “manual steps for upgrading” needs to be done in a stateEpoch log which needs to be somewhere
-> [22:25:42] &lt;samueldr> ekleog: right!
-> [22:26:01] &lt;samueldr> but thos possibly can be coupled with the release notes
-> [22:27:13] &lt;samueldr> describing that for 101, foo's stateful directory will move from /dev/null to /dev/urandom, and for 102 bar's configuration file needs to be written in COBOL
+Had to fiddle around for a bit before finding the solution, so let's make it more discoverable :)
 
-So yeah, good point there, this makes it a tad harder to describe the changes in the release notes. Though, while the number itself is uncoupled from the releases, the notes about incompatible changes could realistically still be described in the release notes.
+###### Things done
 
-Though, since not *all* changes requiring an increase in `stateEpoch` requires to increment it, it's entirely possible  that during a single release only one epoch is going to be used. Even possible through two releases, while the following could have three, or more!
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50115
+base-commit: 38b2520b96d2ee0abf98c4024c0e888824c2789d
