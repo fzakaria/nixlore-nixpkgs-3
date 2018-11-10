@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lynis: 2.6.9 -> 2.7.0
-Date: Sat, 10 Nov 2018 13:35:36 +0000
-Message-ID: <50045.c437584248@nixpkgs.nixlore.dev>
-In-Reply-To: <50045@nixpkgs.nixlore.dev>
-References: <50045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencpn: 4.8.4 -> 4.8.8
+Date: Sat, 10 Nov 2018 13:47:50 +0000
+Message-ID: <50019.c437584995@nixpkgs.nixlore.dev>
+In-Reply-To: <50019@nixpkgs.nixlore.dev>
+References: <50019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50045#issuecomment-437584248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50019#issuecomment-437584995
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50045&attempt_id=f52df44f-6a8a-4745-97ae-3f460bcf2c11)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50019&attempt_id=fb26b4e5-66af-41ed-b9e7-51ee9fcc863b)
 
-Attempted: lynis
+The following builds were skipped because they don't evaluate on aarch64-linux: opencpn
 
 Partial log (click to expand)
 ```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0/bin
-patching script interpreter paths in /nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0
-/nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0/bin/.lynis-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0...
-/nix/store/rca93i66rc3pbp0h8kxyvfm1q4kj5ysl-lynis-2.7.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
