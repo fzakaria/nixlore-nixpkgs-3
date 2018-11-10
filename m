@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dnsmasq: 2.79 -> 2.80
-Date: Sat, 10 Nov 2018 11:35:33 +0000
-Message-ID: <50160.c437577679@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 11:35:45 +0000
+Message-ID: <50160.c437577697@nixpkgs.nixlore.dev>
 In-Reply-To: <50160@nixpkgs.nixlore.dev>
 References: <50160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50160#issuecomment-437577679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50160#issuecomment-437577697
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50160&attempt_id=5581594e-80f4-41f3-86af-0276c7d5ea40)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50160&attempt_id=451457a5-1449-46a2-b125-a35e709b0aaa)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.dnscrypt-proxy
+Attempted: dnsmasq
 
 Partial log (click to expand)
 ```
-while evaluating the attribute 'X-Restart-Triggers' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/modules/system/boot/systemd.nix:216:13:
-while evaluating the attribute 'serviceDirectories' of the derivation 'dbus-1' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/pkgs/stdenv/generic/make-derivation.nix:189:11:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/types.nix:254:14, called from undefined position:
-while evaluating the attribute 'value' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:377:27:
-while evaluating anonymous function at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:369:32, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:369:19:
-while evaluating 'check' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/types.nix:242:15, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/modules.nix:370:10:
-while evaluating the attribute 'passAsFile' of the derivation 'system-path' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/pkgs/stdenv/generic/make-derivation.nix:189:11:
-while evaluating the derivation attribute 'name' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/pkgs/stdenv/generic/make-derivation.nix:189:11:
-assertion failed at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/pkgs/stdenv/generic/make-derivation.nix:189:18
-
+shrinking /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/bin/dnsmasq
+shrinking /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/bin/dhcp_release
+shrinking /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/bin/dhcp_lease_time
+shrinking /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/bin/dhcp_release6
+gzipping man pages under /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/share/man/
+strip is /nix/store/xzn29jrdk6czmx5qai15v6hwsrxviw4c-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80/bin
+patching script interpreter paths in /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80
+checking for references to /build in /nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80...
+/nix/store/mkhnhqnzz8f6s5nkh3s7n115iivq331n-dnsmasq-2.80
 ```
