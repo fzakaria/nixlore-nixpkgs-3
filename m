@@ -1,17 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [RFC] Use `meta.tests` to link from packages to the tests that test them
-Date: Fri, 09 Nov 2018 14:47:40 +0000
-Message-ID: <44439.c437381176@nixpkgs.nixlore.dev>
-In-Reply-To: <44439@nixpkgs.nixlore.dev>
-References: <44439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lumo: init at 1.9.0-alpha
+Date: Sat, 10 Nov 2018 01:16:51 +0000
+Message-ID: <44076.c437543969@nixpkgs.nixlore.dev>
+In-Reply-To: <44076@nixpkgs.nixlore.dev>
+References: <44076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44439#issuecomment-437381176
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437543969
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 I've opened https://github.com/NixOS/nixpkgs/pull/50028 to (hopefully) handle your first comment.
+@yegortimoshenko saga continues, I bumped to 1.9.0 release, added patch for that comma thingy plus some fs promises that were only recently added in node version 10.7.0 (and are experimental). It compiles in nodejs 8 (the current nodejs version on nixpkgs) and all later versions, if you are testing this on a node version lower than 8, then I can only cross fingers that it will compile and run (are we supposed to support so old node versions anyway?).
 
-The second appears like a much larger refactoring. Do you think we should go back on this change until we get it exactly right, or is it “good enough” for now and can it be improved upon once we manage to do the refactoring?
+I had to prevent strip, this is an issue from the binary bundler and npm package `nexe`, the solution not to prevent to strip is way to hacky. I won't have much time to look into this in next weeks, so I hope this gets finally accepted.
