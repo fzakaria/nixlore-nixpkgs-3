@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwd: 0.9 -> 0.11
-Date: Sat, 10 Nov 2018 17:26:35 +0000
-Message-ID: <50195.c437600682@nixpkgs.nixlore.dev>
-In-Reply-To: <50195@nixpkgs.nixlore.dev>
-References: <50195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmpi: 3.1.2 -> 3.1.3
+Date: Sat, 10 Nov 2018 17:27:55 +0000
+Message-ID: <50164.c437600782@nixpkgs.nixlore.dev>
+In-Reply-To: <50164@nixpkgs.nixlore.dev>
+References: <50164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50195#issuecomment-437600682
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50164#issuecomment-437600782
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50195&attempt_id=5fffc213-607d-4fe1-8428-eb7f6b273acb)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: iwd
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+aarch64 build fails the ghc dependency
