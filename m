@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fio: 3.11 -> 3.12
-Date: Sat, 10 Nov 2018 13:49:36 +0000
-Message-ID: <50122.c437585122@nixpkgs.nixlore.dev>
-In-Reply-To: <50122@nixpkgs.nixlore.dev>
-References: <50122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: 2.0.4 -> 2.0.5
+Date: Sat, 10 Nov 2018 13:50:15 +0000
+Message-ID: <50156.merged.1541857815@nixpkgs.nixlore.dev>
+In-Reply-To: <50156@nixpkgs.nixlore.dev>
+References: <50156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50122#issuecomment-437585122
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50156
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50122&attempt_id=9585b50e-e1ed-4f33-a712-c10b46f7189e)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: xfstests
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Merged into master as d78cb8c2c7d02b821d8b1236c661c7cb28168d70.
