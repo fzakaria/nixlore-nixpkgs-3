@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Fri, 09 Nov 2018 17:07:35 +0000
-Message-ID: <48814.c437426686@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] ghc: add new 8.4.4 version
+Date: Sat, 10 Nov 2018 02:34:48 +0000
+Message-ID: <48806.merged.1541817288@nixpkgs.nixlore.dev>
+In-Reply-To: <48806@nixpkgs.nixlore.dev>
+References: <48806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-437426686
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48806
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-whats the problem with the sync? A missing library as well or is there a reported upstream bug? I guess for now it's the best solution IMHO to override `targetPkgs` of the FHS expression until somebody (maybe me in the next weeks, hopefully) actually implements a source build for this package.
-
-Regarding nextcloud: we can talk in the IRC if you're experiencing issues, I may help (running nextcloud for ~2 months successfully on one of my NixOS servers :))
+Merged into release-18.09 as aa8c4f38eaf12558a7c359cb12d99c87cb8a7eb3.
