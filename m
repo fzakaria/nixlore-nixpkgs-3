@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_gimp:_2.10.6_=E2=86=92_2.10.8?=
-Date: Sat, 10 Nov 2018 13:55:27 +0000
-Message-ID: <50116.c437585510@nixpkgs.nixlore.dev>
-In-Reply-To: <50116@nixpkgs.nixlore.dev>
-References: <50116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.brotli: 1.0.5 -> 1.0.7
+Date: Sat, 10 Nov 2018 13:55:51 +0000
+Message-ID: <50169.c437585526@nixpkgs.nixlore.dev>
+In-Reply-To: <50169@nixpkgs.nixlore.dev>
+References: <50169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50116#issuecomment-437585510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50169#issuecomment-437585526
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50116&attempt_id=a9f25dcb-dc94-4ca9-bdd8-be2e1a44aeb2)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50169&attempt_id=d300d519-82ab-40d6-b7e2-5b7b30b2ac0d)
 
-Attempted: babl, gegl_0_4, gimp
+Attempted: python36Packages.brotli
 
 Partial log (click to expand)
 ```
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/python-eval/python-eval.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/histogram-export/histogram-export.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/palette-offset/palette-offset.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/gradients-save-as-css/gradients-save-as-css.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/file-openraster/file-openraster.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/palette-sort/palette-sort.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/python-console/python-console.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/py-slice/py-slice.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/foggify/foggify.py'...
-wrapping `/nix/store/xnjjzbaljqz9g1ylm3bprhikh7d68g6l-gimp-2.10.8/lib/gimp/2.0/plug-ins/palette-to-gradient/palette-to-gradient.py'...
+python/tests/compress_test.py .......................................... [ 63%]
+......................................                                   [ 73%]
+python/tests/compressor_test.py ........................................ [ 84%]
+....................                                                     [ 89%]
+python/tests/decompress_test.py ...................                      [ 94%]
+python/tests/decompressor_test.py ...................                    [100%]
+
+========================= 376 passed in 52.91 seconds ==========================
+pytestcachePhase
+/nix/store/iimwq935ccy3rqps2iw8vxd3ax1y1wxb-python3.6-brotli-1.0.7
 ```
