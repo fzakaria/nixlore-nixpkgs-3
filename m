@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: patch missing udev option
-Date: Sat, 10 Nov 2018 09:19:36 +0000
-Message-ID: <49367.c437570391@nixpkgs.nixlore.dev>
-In-Reply-To: <49367@nixpkgs.nixlore.dev>
-References: <49367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
+Date: Sat, 10 Nov 2018 09:58:41 +0000
+Message-ID: <49318.c437572417@nixpkgs.nixlore.dev>
+In-Reply-To: <49318@nixpkgs.nixlore.dev>
+References: <49318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49367#issuecomment-437570391
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-437572417
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really strange, I am using the unstable channel patched with only this commit and the Steam Controller is working as expected.
-
-Does using an extraRule work for you ?
+@peterhoeg it might have loaded the wrong qt from your nix profile.
