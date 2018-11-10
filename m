@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] armadillo: 9.100.5 -> 9.200.4
-Date: Sat, 10 Nov 2018 17:43:21 +0000
-Message-ID: <50199.c437601932@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 17:43:36 +0000
+Message-ID: <50199.c437601951@nixpkgs.nixlore.dev>
 In-Reply-To: <50199@nixpkgs.nixlore.dev>
 References: <50199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50199#issuecomment-437601932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50199#issuecomment-437601951
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50199&attempt_id=4acc36fa-8a94-4bb6-8a33-448604b971f5)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50199&attempt_id=ebf4d3fd-dc76-41e9-88e9-9739577a22dd)
 
 Attempted: armadillo
 
 Partial log (click to expand)
 ```
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/lib/libarmadillo.dylib
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloLibraryDepends.cmake
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloLibraryDepends-release.cmake
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloConfig.cmake
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloConfigVersion.cmake
--- Installing: /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/lib/pkgconfig/armadillo.pc
+-- Installing: /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloConfig.cmake
+-- Installing: /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4/share/Armadillo/CMake/ArmadilloConfigVersion.cmake
+-- Installing: /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4/lib/pkgconfig/armadillo.pc
 post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4/lib
-patching script interpreter paths in /nix/store/5xbla01ilyv1vmqg9nmsvrzba8svxqs8-armadillo-9.200.4
+shrinking RPATHs of ELF executables and libraries in /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4
+shrinking /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4/lib/libarmadillo.so.9.200.4
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4/lib
+patching script interpreter paths in /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4
+checking for references to /build in /nix/store/rlg4ddci0anx99fn9q3rqc93fcswnnrz-armadillo-9.200.4...
 ```
