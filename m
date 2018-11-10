@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.bos: 0.1.6 -> 0.2.0
-Date: Sat, 10 Nov 2018 10:31:10 +0000
-Message-ID: <50030.c437574160@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 10:31:18 +0000
+Message-ID: <50030.r173657697@nixpkgs.nixlore.dev>
 In-Reply-To: <50030@nixpkgs.nixlore.dev>
 References: <50030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50030#issuecomment-437574160
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50030#pullrequestreview-173657697
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50030&attempt_id=d697b6fe-9152-4548-b301-890a271a629f)
+Approved.
 
-Attempted: ocamlPackages.bos
-
-Partial log (click to expand)
-```
-findlib: [WARNING] Interface topdirs.cmi occurs in several directories: /nix/store/bnnim7p5y62yfmbqna7hh0x3prl38x51-ocaml-4.06.1/lib/ocaml, /nix/store/bnnim7p5y62yfmbqna7hh0x3prl38x51-ocaml-4.06.1/lib/ocaml/compiler-libs
-# No parallelism done
-installing
-Processing file bos.install as bos.
-post-installation fixup
-moving /nix/store/9zzak10ddfx0qjrk9mad9y8cv9gbpayx-ocaml4.06.1-bos-0.2.0/doc to /nix/store/9zzak10ddfx0qjrk9mad9y8cv9gbpayx-ocaml4.06.1-bos-0.2.0/share/doc
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9zzak10ddfx0qjrk9mad9y8cv9gbpayx-ocaml4.06.1-bos-0.2.0/lib
-patching script interpreter paths in /nix/store/9zzak10ddfx0qjrk9mad9y8cv9gbpayx-ocaml4.06.1-bos-0.2.0
-/nix/store/9zzak10ddfx0qjrk9mad9y8cv9gbpayx-ocaml4.06.1-bos-0.2.0
-```
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
