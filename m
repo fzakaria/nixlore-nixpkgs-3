@@ -1,23 +1,31 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/system: More Types of CPUs Added
-Date: Sat, 10 Nov 2018 02:54:16 +0000
-Message-ID: <49588.rc232439082@nixpkgs.nixlore.dev>
-In-Reply-To: <49588.rc232265888@nixpkgs.nixlore.dev>
-References: <49588@nixpkgs.nixlore.dev> <49588.rc232265888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uriparser: 0.9.0 backport to 18.09
+Date: Sat, 10 Nov 2018 02:56:03 +0000
+Message-ID: <49586.c437552962@nixpkgs.nixlore.dev>
+In-Reply-To: <49586@nixpkgs.nixlore.dev>
+References: <49586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49588#discussion_r232439082
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49586#issuecomment-437552962
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
-> @@ -112,11 +112,26 @@ rec {
->      config = "aarch64-none-elf";
->      libc = "newlib";
->    };
-> +  
-> +  aarch64be-embedded = {
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49586&attempt_id=b4a9abdb-dd7c-4b16-8be6-78459de0a07f)
 
-Not really! The only thing would be trying to keep the `config`s unique.
+Attempted: uriparser, mumble, mxnet
+
+Partial log (click to expand)
+```
+[ 34%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/control_flow_op.cc.o
+[ 34%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/dot.cc.o
+[ 35%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_broadcast_op_basic.cc.o
+[ 35%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_broadcast_op_extended.cc.o
+[ 35%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_broadcast_op_logic.cc.o
+[ 35%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_op.cc.o
+[ 36%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_op_basic.cc.o
+[ 36%] Building CXX object CMakeFiles/mxnet_static.dir/src/operator/tensor/elemwise_binary_op_extended.cc.o
+building of '/nix/store/b13n8gjz82ipbj5g0yw8pdy1wp3xgnh7-mxnet-1.2.1.drv' timed out after 3600 seconds
+error: build of '/nix/store/b13n8gjz82ipbj5g0yw8pdy1wp3xgnh7-mxnet-1.2.1.drv' failed
+```
