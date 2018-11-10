@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deepin.deepin-icon-theme: 15.12.59 -> 15.12.60
-Date: Sat, 10 Nov 2018 10:11:48 +0000
-Message-ID: <50153.c437573087@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 10:12:37 +0000
+Message-ID: <50153.c437573133@nixpkgs.nixlore.dev>
 In-Reply-To: <50153@nixpkgs.nixlore.dev>
 References: <50153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50153#issuecomment-437573087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50153#issuecomment-437573133
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50153&attempt_id=2c550d8b-c22c-4718-958a-58dcea737f88)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50153&attempt_id=6f5ab923-0994-43f9-827e-a549f3ee6a65)
 
 Attempted: deepin.deepin-icon-theme
 
 Partial log (click to expand)
 ```
-
-trying https://github.com/linuxdeepin/deepin-icon-theme/archive/15.12.60.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   139    0   139    0     0    780      0 --:--:-- --:--:-- --:--:--   780
-100 11.6M    0 11.6M    0     0  7160k      0 --:--:--  0:00:01 --:--:--  9.9M
-unpacking source archive /private/tmp/nix-build-source.drv-0/15.12.60.tar.gz
-fixed-output derivation produced path '/nix/store/d3ikfbiaxfv61nfaxq3pc4yman0p98lm-source' with sha256 hash '01phj73njrivpjxf33q6v3gyzbbal6mhxkrjxdcc8ai2wsv3bmsh' instead of the expected hash '01iaxi4x4zic67yz9khjwl516wb3rnajcfqrkwaich8209isk6yf'
-cannot build derivation '/nix/store/mbnjb2zc15vjc70vhrxnfslf6gdk71d8-deepin-icon-theme-15.12.60.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/mbnjb2zc15vjc70vhrxnfslf6gdk71d8-deepin-icon-theme-15.12.60.drv' failed
+create link /nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60/share/icons/deepin/apps/48/media-player.svg to //nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60/share/icons/hicolor/48x48/apps/media-player.svg
+Fix icon files permission
+find /nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60/share/icons -type f -exec chmod 644 {} \;
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60
+checking for references to /build in /nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60...
+/nix/store/4gvgqf08vbrpjr1cz9g8qyjfxyhhf5x1-deepin-icon-theme-15.12.60
 ```
