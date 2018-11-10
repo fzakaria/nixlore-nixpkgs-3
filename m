@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: 3.6.1 -> 3.7.0
-Date: Sat, 10 Nov 2018 09:56:12 +0000
-Message-ID: <50151.c437572301@nixpkgs.nixlore.dev>
-In-Reply-To: <50151@nixpkgs.nixlore.dev>
-References: <50151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 20181009 -> 20181018
+Date: Sat, 10 Nov 2018 10:01:41 +0000
+Message-ID: <50152.c437572558@nixpkgs.nixlore.dev>
+In-Reply-To: <50152@nixpkgs.nixlore.dev>
+References: <50152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50151#issuecomment-437572301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50152#issuecomment-437572558
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50151&attempt_id=e39eff36-d611-43f5-82ad-5952e5ece89f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50152&attempt_id=df759e72-c9b5-48ca-a824-a8173533ff91)
 
-Attempted: copyq
+Attempted: chirp
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitemsync.so
-shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitemimage.so
-shrinking /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib/copyq/plugins/libitempinned.so
-gzipping man pages under /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/share/man/
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018
 strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/lib  /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0/bin
-patching script interpreter paths in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0
-checking for references to /build in /nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0...
-postPatchMkspecs
-/nix/store/7jwf5x7fpiycjbxm3niyv0v9hk078vvy-CopyQ-3.7.0
+stripping (with command strip and flags -S) in /nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018/bin
+patching script interpreter paths in /nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018
+/nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018/share/chirp/rpttool: interpreter directive changed from "/usr/bin/env python" to "/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15/bin/python"
+/nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018/share/chirp/chirpw: interpreter directive changed from "/usr/bin/env python" to "/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15/bin/python"
+checking for references to /build in /nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018...
+/nix/store/zwydcjwip3wjspv5jskhizszzpqqxhxc-chirp-daily-20181018
 ```
