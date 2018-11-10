@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lumo: init at 1.9.0-alpha
-Date: Sat, 10 Nov 2018 12:12:27 +0000
-Message-ID: <44076.c437579687@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 12:59:39 +0000
+Message-ID: <44076.c437582214@nixpkgs.nixlore.dev>
 In-Reply-To: <44076@nixpkgs.nixlore.dev>
 References: <44076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437579687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44076#issuecomment-437582214
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44076&attempt_id=02bfc3e1-f5f3-4da7-bf00-b887a51d70b8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44076&attempt_id=b3ced16a-e563-452e-b61f-98b5471aa907)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lumo
+Attempted: lumo
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+- Entry: 'LUMO__INTERNAL__CLASSPATH/bundle.min.js' written to: build/lumo
+✔ Entry: 'LUMO__INTERNAL__CLASSPATH/bundle.min.js' written to: build/lumo
+- Finished in 7.199s
+✔ Finished in 7.199s
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gk8fvb9m508162c9665v7jc2abn82blj-lumo-1.9.0
+shrinking /nix/store/gk8fvb9m508162c9665v7jc2abn82blj-lumo-1.9.0/bin/lumo
+patching script interpreter paths in /nix/store/gk8fvb9m508162c9665v7jc2abn82blj-lumo-1.9.0
+checking for references to /build in /nix/store/gk8fvb9m508162c9665v7jc2abn82blj-lumo-1.9.0...
 ```
