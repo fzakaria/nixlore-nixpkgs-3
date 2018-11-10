@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aha: 0.4.10.6 -> 0.5
-Date: Sat, 10 Nov 2018 14:09:08 +0000
-Message-ID: <50172.c437586405@nixpkgs.nixlore.dev>
+Date: Sat, 10 Nov 2018 14:09:21 +0000
+Message-ID: <50172.c437586419@nixpkgs.nixlore.dev>
 In-Reply-To: <50172@nixpkgs.nixlore.dev>
 References: <50172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50172#issuecomment-437586405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50172#issuecomment-437586419
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50172&attempt_id=51fec986-3d5c-4aad-95b3-6ba16b207d83)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50172&attempt_id=6f72a934-9829-424a-a4cf-bfbb5099f42b)
 
-Attempted: aha
+The following builds were skipped because they don't evaluate on x86_64-darwin: aha
 
 Partial log (click to expand)
 ```
-install -m 644 aha.1 /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/share/man/man1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
-shrinking /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/bin/aha
-gzipping man pages under /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5/bin
-patching script interpreter paths in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
-checking for references to /build in /nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5...
-/nix/store/jaqz0bc1k7wwdx1gi9f52x9bw8r9c57v-aha-0.5
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
