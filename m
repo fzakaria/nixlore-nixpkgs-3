@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smem: 1.4 -> 1.5
-Date: Sat, 10 Nov 2018 19:27:38 +0000
-Message-ID: <50206.c437613446@nixpkgs.nixlore.dev>
-In-Reply-To: <50206@nixpkgs.nixlore.dev>
-References: <50206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzflag: 2.4.16 -> 2.4.18
+Date: Sat, 10 Nov 2018 19:28:09 +0000
+Message-ID: <50205.c437613476@nixpkgs.nixlore.dev>
+In-Reply-To: <50205@nixpkgs.nixlore.dev>
+References: <50205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50206#issuecomment-437613446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50205#issuecomment-437613476
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50206&attempt_id=4b706340-4a8d-4ce9-8a0e-f6c959c8fdd3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50205&attempt_id=afff1ae6-d6b8-415a-8200-6460473f009c)
 
-Attempted: smem
+The following builds were skipped because they don't evaluate on x86_64-darwin: bzflag
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5
-shrinking /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5/bin/smemcap
-gzipping man pages under /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5/bin
-patching script interpreter paths in /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5
-/nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5/bin/smem: interpreter directive changed from "/usr/bin/env python" to "/nix/store/2brlr94ahy3a9mvcjy0qbqpv8zrb7b7s-python-2.7.15/bin/python"
-checking for references to /build in /nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5...
-/nix/store/wlzgick6m65cas07fqbbr7fszn08k417-smem-1.5
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
