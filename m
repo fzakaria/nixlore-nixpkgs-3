@@ -1,32 +1,31 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/CODEOWNERS: Add infinisil to NixOS modules
-Date: Sat, 10 Nov 2018 03:47:15 +0000
-Message-ID: <50118.patch.90ad9dc646d9@nixpkgs.nixlore.dev>
-In-Reply-To: <50118@nixpkgs.nixlore.dev>
-References: <50118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flacon: 4.1.0 -> 5.0.0
+Date: Sat, 10 Nov 2018 03:47:44 +0000
+Message-ID: <50114.c437555715@nixpkgs.nixlore.dev>
+In-Reply-To: <50114@nixpkgs.nixlore.dev>
+References: <50114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50118/commits/90ad9dc646d9f07d760e6f757c61d1154f076316
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50114#issuecomment-437555715
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50114&attempt_id=a999aefe-6ed7-4239-96a1-c64e9f4f6bbd)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 17b830e5fad0..5c2b495fa8e1 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -47,6 +47,9 @@
- /nixos/doc/manual/man-nixos-option.xml                @nbp
- /nixos/modules/installer/tools/nixos-option.sh        @nbp
- 
-+# NixOS modules
-+/nixos/modules @Infinisil
-+
- # Python-related code and docs
- /maintainers/scripts/update-python-libraries	@FRidh
- /pkgs/top-level/python-packages.nix     @FRidh
+The following builds were skipped because they don't evaluate on x86_64-darwin: flacon
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
