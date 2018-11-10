@@ -1,27 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hovercraft: 2.0 -> 2.6
-Date: Sat, 10 Nov 2018 21:52:56 +0000
-Message-ID: <49841.rc232467221@nixpkgs.nixlore.dev>
-In-Reply-To: <49841.rc232463359@nixpkgs.nixlore.dev>
-References: <49841@nixpkgs.nixlore.dev> <49841.rc232463359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 1.1.2 -> 1.2.0
+Date: Sat, 10 Nov 2018 21:54:01 +0000
+Message-ID: <49913.merged.1541886841@nixpkgs.nixlore.dev>
+In-Reply-To: <49913@nixpkgs.nixlore.dev>
+References: <49913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49841#discussion_r232467221
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49913
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hovercraft/default.nix b/pkgs/applications/misc/hovercraft/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "hovercraft";
-> +  version = "2.6";
-> +  disabled = ! isPy3k;
-> +
-> +  src = fetchFromGitHub {
-
-exactly, i was using pypi before
+Merged into master as 7e84486f8650bb599e5864ccf1057291eacf238c.
