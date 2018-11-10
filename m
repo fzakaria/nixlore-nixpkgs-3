@@ -1,33 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autofs5: refresh meta
-Date: Sat, 10 Nov 2018 15:37:31 +0000
-Message-ID: <50184.patch.c89b45d43e07@nixpkgs.nixlore.dev>
-In-Reply-To: <50184@nixpkgs.nixlore.dev>
-References: <50184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.81.5 -> 0.82.0
+Date: Sat, 10 Nov 2018 15:39:48 +0000
+Message-ID: <50166.c437592517@nixpkgs.nixlore.dev>
+In-Reply-To: <50166@nixpkgs.nixlore.dev>
+References: <50166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50184/commits/c89b45d43e079feb1b5e109c2ec622b77a8ed100
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50166#issuecomment-437592517
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/autofs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50166&attempt_id=f3087543-508d-4abc-a78d-ab748d88dcb0)
 
-diff --git a/pkgs/os-specific/linux/autofs/default.nix b/pkgs/os-specific/linux/autofs/default.nix
-index eba7d5f9a734..38e2fa9bd344 100644
---- a/pkgs/os-specific/linux/autofs/default.nix
-+++ b/pkgs/os-specific/linux/autofs/default.nix
-@@ -40,8 +40,8 @@ in stdenv.mkDerivation {
- 
-   meta = {
-     description = "Kernel-based automounter";
--    homepage = http://www.linux-consulting.com/Amd_AutoFS/autofs.html;
--    license = stdenv.lib.licenses.gpl2;
-+    homepage = https://www.kernel.org/pub/linux/daemons/autofs/;
-+    license = stdenv.lib.licenses.gpl2Plus;
-     executables = [ "automount" ];
-     platforms = stdenv.lib.platforms.linux;
-   };
+Attempted: home-assistant
+
+Partial log (click to expand)
+```
+tests/components/test_init.py .................                          [ 87%]
+tests/components/test_introduction.py .                                  [ 88%]
+tests/components/test_logger.py ......                                   [ 90%]
+tests/components/test_script.py .....                                    [ 91%]
+tests/components/test_shell_command.py ........                          [ 94%]
+tests/components/test_system_log.py ................                     [100%]
+
+========================= 297 passed in 14.10 seconds ==========================
+pytestcachePhase
+/nix/store/h7igjbxhvxv7v3gmrx4gnnl9g2h5h01c-homeassistant-0.82.0
+```
