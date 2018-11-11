@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 0.25.2 -> 0.56.12
-Date: Sun, 11 Nov 2018 05:27:07 +0000
-Message-ID: <49685.c437644965@nixpkgs.nixlore.dev>
+Date: Sun, 11 Nov 2018 07:11:33 +0000
+Message-ID: <49685.c437648781@nixpkgs.nixlore.dev>
 In-Reply-To: <49685@nixpkgs.nixlore.dev>
 References: <49685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437644965
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437648781
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh it needs `dontPatchELF = true;` and it's fine.
+Yep, adding `dontPatchELF = true;` to the package fixed it. Thanks, @worldofpeace
