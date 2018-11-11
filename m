@@ -1,41 +1,88 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] ffmpeg: misc cleanups
-Date: Sun, 11 Nov 2018 03:03:33 +0000
-Message-ID: <50220@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] acoustid-fingerprinter: switch to ffmpeg_2
+Date: Sun, 11 Nov 2018 03:03:34 +0000
+Message-ID: <50220.patch.12298ba68db8@nixpkgs.nixlore.dev>
+In-Reply-To: <50220@nixpkgs.nixlore.dev>
+References: <50220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220/commits/12298ba68db826fbf7e881ae1461691f19cb8035
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There are 5 versions of ffmpeg included in nixpkgs, 2 of which are not supported upstream as I understand it. This attempts to switch packages to a more up to date version where possible. As a result `ffmpeg_1` can be dropped; `ffmpeg_0` still remains :/ with a single reverse dependency `gst-ffmpeg`. The packages depending on `gst-ffmpeg` are:
-
-- [x] `miro` - depends on other deps marked as insecure already - `webkitgtk24x-gtk2` - so perhaps could be dropped? - https://github.com/NixOS/nixpkgs/pull/50354
-- [x] `gnash` - as per https://github.com/NixOS/nixpkgs/pull/26620 gstreamer support is not enabled by default and some parts of it don't work well? Could the gstreamer support be removed here? - https://github.com/NixOS/nixpkgs/pull/50481
-- [x] `transcribe` - I think it should be possible to update the package and switch to new gstreamer and drop the `gst-ffmpeg` dependency - https://github.com/NixOS/nixpkgs/pull/50337
-- [x] `tor-browser-bundle{-bin}` - don't know what to do with those.. - https://github.com/NixOS/nixpkgs/pull/50373
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/acoustid-fingerprinter/default.nix  | 11 +++++---
+ .../audio/acoustid-fingerprinter/ffmpeg.patch | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 34 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/tools/audio/acoustid-fingerprinter/ffmpeg.patch
 
-I verified things build on `x86_64-linux` but not tested much beyond that.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50220
-base-commit: cc74c0399ecee6291b25084c17a5e355671263d9
+diff --git a/pkgs/tools/audio/acoustid-fingerprinter/default.nix b/pkgs/tools/audio/acoustid-fingerprinter/default.nix
+index f68671bc6fba..4c28c4f3458f 100644
+--- a/pkgs/tools/audio/acoustid-fingerprinter/default.nix
++++ b/pkgs/tools/audio/acoustid-fingerprinter/default.nix
+@@ -15,10 +15,13 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DTAGLIB_MIN_VERSION=${(builtins.parseDrvName taglib.name).version}" ];
+ 
+-  patches = [ (fetchpatch {
+-    url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/commits/632e87969c3a5562a5d4842b03613267ba6236b2/raw";
+-    sha256 = "15hm9knrpqn3yqrwyjz4zh2aypwbcycd0c5svrsy1fb2h2rh05jk";
+-  }) ];
++  patches = [
++    (fetchpatch {
++      url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/commits/632e87969c3a5562a5d4842b03613267ba6236b2/raw";
++      sha256 = "15hm9knrpqn3yqrwyjz4zh2aypwbcycd0c5svrsy1fb2h2rh05jk";
++    })
++    ./ffmpeg.patch
++  ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://acoustid.org/fingerprinter;
+diff --git a/pkgs/tools/audio/acoustid-fingerprinter/ffmpeg.patch b/pkgs/tools/audio/acoustid-fingerprinter/ffmpeg.patch
+new file mode 100644
+index 000000000000..f3eacae26f77
+--- /dev/null
++++ b/pkgs/tools/audio/acoustid-fingerprinter/ffmpeg.patch
+@@ -0,0 +1,26 @@
++diff --git a/decoder.h b/decoder.h
++index 028f58f..4428ac1 100644
++--- a/decoder.h
+++++ b/decoder.h
++@@ -39,6 +39,8 @@ extern "C" {
++ #define AV_SAMPLE_FMT_S16 SAMPLE_FMT_S16
++ #endif
++ 
+++#define AVCODEC_MAX_AUDIO_FRAME_SIZE 192000
+++
++ class Decoder
++ {
++ public:
++diff --git a/ffmpeg/audioconvert.h b/ffmpeg/audioconvert.h
++index 2b28e2e..a699986 100644
++--- a/ffmpeg/audioconvert.h
+++++ b/ffmpeg/audioconvert.h
++@@ -79,7 +79,7 @@ int avcodec_channel_layout_num_channels(int64_t channel_layout);
++  * @param fmt_name Format name, or NULL if unknown
++  * @return Channel layout mask
++  */
++-uint64_t avcodec_guess_channel_layout(int nb_channels, enum CodecID codec_id, const char *fmt_name);
+++uint64_t avcodec_guess_channel_layout(int nb_channels, enum AVCodecID codec_id, const char *fmt_name);
++ 
++ struct AVAudioConvert;
++ typedef struct AVAudioConvert AVAudioConvert;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22b41d9468ea..764e238699f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -458,7 +458,7 @@ in
+   acme-sh = callPackage ../tools/admin/acme.sh { };
+ 
+   acoustidFingerprinter = callPackage ../tools/audio/acoustid-fingerprinter {
+-    ffmpeg = ffmpeg_1;
++    ffmpeg = ffmpeg_2;
+   };
+ 
+   acpica-tools = callPackage ../tools/system/acpica-tools { };
