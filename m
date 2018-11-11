@@ -1,23 +1,19 @@
-From: "tathougies" <tathougies@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable cross compilation for cpython 2.7
-Date: Sun, 11 Nov 2018 21:33:38 +0000
-Message-ID: <50245.rc232505304@nixpkgs.nixlore.dev>
-In-Reply-To: <50245.rc232503526@nixpkgs.nixlore.dev>
-References: <50245@nixpkgs.nixlore.dev> <50245.rc232503526@nixpkgs.nixlore.dev>
+Subject: Re: python-msgpack test fails when building on my machine due to encoding
+Date: Sun, 11 Nov 2018 21:35:56 +0000
+Message-ID: <50231.c437707175@nixpkgs.nixlore.dev>
+In-Reply-To: <50231@nixpkgs.nixlore.dev>
+References: <50231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50245#discussion_r232505304
-X-GitHub-Login: tathougies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50231#issuecomment-437707175
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -176,10 +178,15 @@ let
->      LIBRARY_PATH = makeLibraryPath paths;
->    };
->  
-> +  # Python 2.7 needs this
-> +  crossCompileEnv = if stdenv.hostPlatform != stdenv.buildPlatform
+> To test this hypothesis, I'm now recompiling everything up from glibc with the sandbox on, and will report when that's done.
 
-Thanks. Will do!
+DIdn't work :( still getting the same error.
+
+https://github.com/NixOS/nixpkgs/issues/32656 also suggests the sandbox as the issue, and at some point the problem just went away for them. So odd ...
