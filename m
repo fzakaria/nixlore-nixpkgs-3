@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armadillo: 9.100.5 -> 9.200.4
-Date: Sun, 11 Nov 2018 00:50:49 +0000
-Message-ID: <50199.c437634132@nixpkgs.nixlore.dev>
-In-Reply-To: <50199@nixpkgs.nixlore.dev>
-References: <50199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appstream-glib: 0.7.13 -> 0.7.14
+Date: Sun, 11 Nov 2018 00:51:42 +0000
+Message-ID: <50171.c437634168@nixpkgs.nixlore.dev>
+In-Reply-To: <50171@nixpkgs.nixlore.dev>
+References: <50171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50199#issuecomment-437634132
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50171#issuecomment-437634168
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50199&attempt_id=15217f9a-ba32-4757-84ad-333e78cbb72a)
+Forgot Transporter  is broken on master, see https://github.com/NixOS/nixpkgs/pull/49648#issuecomment-435452543.
 
-Attempted: gnss-sdr, openmolcas
-
-Partial log (click to expand)
-```
-shrinking /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9/bin/volk_gnsssdr-config-info
-shrinking /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9/bin/gnss-sdr
-shrinking /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9/bin/front-end-cal
-gzipping man pages under /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9/bin
-patching script interpreter paths in /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9
-checking for references to /build in /nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9...
-/nix/store/j0a08jwlvmw4s3s9km7sshnbrqlr0zif-gnss-sdr-0.0.9
-/nix/store/1v3zmck3fr8j17lilsdv4c6sxah051c9-openmolcas-18.09
-```
+@GrahamcOfBorg fwupd gnome3.gpaste gnome3.gnome-music gnome3.polari cozy
