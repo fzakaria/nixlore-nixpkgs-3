@@ -1,24 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.makeOverridable: Propagate function arguments
-Date: Sat, 10 Nov 2018 11:39:52 +0000
-Message-ID: <47535.rc232449997@nixpkgs.nixlore.dev>
-In-Reply-To: <47535.rc223209776@nixpkgs.nixlore.dev>
-References: <47535@nixpkgs.nixlore.dev> <47535.rc223209776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/network-interfaces-scripted: fix a container networking bug
+Date: Sun, 11 Nov 2018 12:33:54 +0000
+Message-ID: <47252.c437666507@nixpkgs.nixlore.dev>
+In-Reply-To: <47252@nixpkgs.nixlore.dev>
+References: <47252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47535#discussion_r232449997
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47252#issuecomment-437666507
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -68,16 +68,17 @@ rec {
->      let
->        ff = f origArgs;
->        overrideWith = newArgs: origArgs // (if lib.isFunction newArgs then newArgs origArgs else newArgs);
-> +      override = lib.setFunctionArgs (newArgs: makeOverridable f (overrideWith newArgs)) (lib.functionArgs f);
-
-I do not consider `overrideDerivation` / `overrideAttrs` to be any lower level than `override`. Both are dealing with making changes at different stages of the evaluation.
-
-Having an argument to recall what are the argument should not make any difference. Why do you think it would make a difference?
+@xeji  This commit actually causes bridges not to appear after `nixos-rebuild switch` if they have no preconfigured interfaces that they bridge (which is the case when doing container networking).  I think it should be reverted and we need to think of another way to fix this. #50208
