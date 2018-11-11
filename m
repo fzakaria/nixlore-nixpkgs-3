@@ -1,43 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 0.25.2 -> 0.56.12
-Date: Sun, 11 Nov 2018 20:28:15 +0000
-Message-ID: <49685.c437701895@nixpkgs.nixlore.dev>
+Date: Sun, 11 Nov 2018 20:43:46 +0000
+Message-ID: <49685.c437703087@nixpkgs.nixlore.dev>
 In-Reply-To: <49685@nixpkgs.nixlore.dev>
 References: <49685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437701895
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437703087
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rht Currently you need to be recognized as a [trusted user or known user](https://github.com/NixOS/ofborg#trusted-users-vs-known-users) to use the ofborg tooling that way.
-
-Also I just noticed that they're shipping icons but they're not installed to the correct locations.
-So this should fix that
-
-```diff
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index fff87025197..3c0993d8733 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -115,6 +115,15 @@ in stdenv.mkDerivation rec {
-         substituteInPlace $out/opt/brave.com/brave/default-app-block \
-             --replace /opt/brave.com $out/opt/brave.com
- 
-+        # Correct icons location
-+        icon_sizes=("16" "22" "24" "32" "48" "64" "128" "256")
-+
-+        for icon in ''${icon_sizes[*]}
-+        do
-+            mkdir -p $out/share/icons/hicolor/$icon\x$icon/apps
-+            ln -s $out/opt/brave.com/brave/product_logo_$icon.png $out/share/icons/hicolor/$icon\x$icon/apps/brave-browser.png
-+        done
-+
-         # Replace xdg-settings and xdg-mime
-         ln -sf ${xdg_utils}/bin/xdg-settings $out/opt/brave.com/brave/xdg-settings
-         ln -sf ${xdg_utils}/bin/xdg-mime $out/opt/brave.com/brave/xdg-mime
+@worldofpeace I added your latest patch, which is a lot more succinct than how it is being done in chromium/google-chrome,
+```bash
+    for icon_file in chrome/app/theme/chromium/product_logo_*[0-9].png; do
+      num_and_suffix="''${icon_file##*logo_}"
+      icon_size="''${num_and_suffix%.*}"
+      expr "$icon_size" : "^[0-9][0-9]*$" || continue
+      logo_output_prefix="$out/share/icons/hicolor"
+      logo_output_path="$logo_output_prefix/''${icon_size}x''${icon_size}/apps"
+      mkdir -vp "$logo_output_path"
+      cp -v "$icon_file" "$logo_output_path/$packageName.png"
+    done
 ```
-
-I didn't move them because I'm not sure they expect them to be there.
