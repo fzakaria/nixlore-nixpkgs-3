@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat: 0.8.0 -> 0.9.0
-Date: Sun, 11 Nov 2018 18:36:25 +0000
-Message-ID: <50236.r173709123@nixpkgs.nixlore.dev>
-In-Reply-To: <50236@nixpkgs.nixlore.dev>
-References: <50236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-wrapper should use runtimeShell, not $SHELL, for cross-compilation
+Date: Sun, 11 Nov 2018 18:48:49 +0000
+Message-ID: <50244.c437694431@nixpkgs.nixlore.dev>
+In-Reply-To: <50244@nixpkgs.nixlore.dev>
+References: <50244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50236#pullrequestreview-173709123
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50244#issuecomment-437694431
+X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and executed on NixOS and everything is fine :+1:
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+@grahamc sure, but you should be using `buildPackages` for wrappers that will be used in build context, in which case `runtimeShell` would be the build machine runtime shell.
