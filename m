@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.5.2 -> 1.5.3
-Date: Sun, 11 Nov 2018 14:26:39 +0000
-Message-ID: <50229.merged.1541946399@nixpkgs.nixlore.dev>
-In-Reply-To: <50229@nixpkgs.nixlore.dev>
-References: <50229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix meta.tests system
+Date: Sun, 11 Nov 2018 14:26:44 +0000
+Message-ID: <50233.c437674571@nixpkgs.nixlore.dev>
+In-Reply-To: <50233@nixpkgs.nixlore.dev>
+References: <50233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50229
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50233#issuecomment-437674571
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090bd931e1087948a29d48bf2f3b4297571af6c1.
+Any reason to do this all in one PR? I think we could merge the relatively urgent `meta -> passthru` right now without much discussion, the rest maybe not. At least I don't know enough about it to thoroughly review it.
