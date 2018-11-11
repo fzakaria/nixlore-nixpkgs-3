@@ -1,28 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "hyphon81" <hyphon81@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: Remove jdk dependency on aarch32/64
-Date: Sun, 11 Nov 2018 03:47:44 +0000
-Message-ID: <50179.rc232473533@nixpkgs.nixlore.dev>
-In-Reply-To: <50179.patch.b51018ed2ed1@nixpkgs.nixlore.dev>
-References: <50179@nixpkgs.nixlore.dev> <50179.patch.b51018ed2ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.gym: init at 0.9.6
+Date: Sun, 11 Nov 2018 04:15:25 +0000
+Message-ID: <50221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50179#discussion_r232473533
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50221
+X-GitHub-Login: hyphon81
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -4,6 +4,7 @@
->  , curl, Cocoa, Foundation, libobjc, libcxx, tzdata
->  , withRecommendedPackages ? true
->  , enableStrictBarrier ? false
-> +, javaSupport ? (!stdenv.hostPlatform.isAarch32 && !stdenv.hostPlatform.isAarch64)
+###### Motivation for this change
 
-I am okay with either way here, but some have objected in the past to using meta.available (#45727). I think there are also some cases where meta.available breaks for some unclear reason. I think the "correct" way to do this would be to use meta.platforms:
+###### Things done
 
-```
-stdenv.lib.any (stdenv.lib.meta.platformMatch stdenv.hostPlatform) jdk.meta.platforms
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But as I said I am okay with it as is.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50221
+base-commit: 4b5ffcb964b48c2754aa8964699b339840f507d3
