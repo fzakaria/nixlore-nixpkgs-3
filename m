@@ -1,22 +1,35 @@
-From: "ryan4729" <ryan4729@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: make compiler usable for cross compiles
-Date: Sun, 11 Nov 2018 22:39:37 +0000
-Message-ID: <50223.rc232507882@nixpkgs.nixlore.dev>
-In-Reply-To: <50223.rc232504243@nixpkgs.nixlore.dev>
-References: <50223@nixpkgs.nixlore.dev> <50223.rc232504243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notepadqq: 1.2.0 -> 1.4.8
+Date: Sun, 11 Nov 2018 22:43:00 +0000
+Message-ID: <50250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50223#discussion_r232507882
-X-GitHub-Login: ryan4729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50250
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -133,12 +133,12 @@ stdenv.mkDerivation rec {
->  
->    GOOS = if stdenv.isDarwin then "darwin" else "linux";
->    GOARCH = if stdenv.isDarwin then "amd64"
-> -           else if stdenv.targetPlatform.isi686 then "386"
+###### Motivation for this change
 
-Updated to use the switch-case version
+Editor update
+/cc @rszibele
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50250
+base-commit: 9997a3dc16827abb535c1f3e5cad12fe6ffdfa83
