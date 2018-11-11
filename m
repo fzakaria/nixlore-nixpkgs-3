@@ -1,27 +1,35 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uftrace: 0.9 -> 0.9.1
-Date: Sun, 11 Nov 2018 10:41:48 +0000
-Message-ID: <50228.rc232482651@nixpkgs.nixlore.dev>
-In-Reply-To: <50228.rc232482472@nixpkgs.nixlore.dev>
-References: <50228@nixpkgs.nixlore.dev> <50228.rc232482472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.5.2 -> 1.5.3
+Date: Sun, 11 Nov 2018 10:48:26 +0000
+Message-ID: <50229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50228#discussion_r232482651
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50229
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/uftrace/default.nix b/pkgs/development/tools/uftrace/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
-> +  version = "0.9.1";
->  
->    src = fetchFromGitHub {
->      owner = "namhyung";
->      repo = "uftrace";
-> -    rev = "f0fed0b24a9727ffed04673b62f66baad21a1f99";
-> -    sha256 = "0rn2xwd87qy5ihn5zq9pwq8cs1vfmcqqz0wl70wskkgp2ccsd9x8";
-> +    rev = "5766876f56b1bfcad76370d20f9f8b002a01e57d";
+###### Motivation for this change
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.5.3
 
-Good tip. Thanks, @timokau!
+This is a security related release and should be backported.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50229
+base-commit: 7e345e064b2e429ae0bf50309efa1b1e69927083
