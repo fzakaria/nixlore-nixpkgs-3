@@ -1,31 +1,27 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] spdlib: init at 3.3.0
-Date: Sun, 11 Nov 2018 23:38:54 +0000
-Message-ID: <45446.rc232510544@nixpkgs.nixlore.dev>
-In-Reply-To: <45446.patch.926bb30c3964@nixpkgs.nixlore.dev>
-References: <45446@nixpkgs.nixlore.dev> <45446.patch.926bb30c3964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: init at 2018-03-20
+Date: Sun, 11 Nov 2018 23:41:22 +0000
+Message-ID: <45359.rc232510646@nixpkgs.nixlore.dev>
+In-Reply-To: <45359.rc212793891@nixpkgs.nixlore.dev>
+References: <45359@nixpkgs.nixlore.dev> <45359.rc212793891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45446#discussion_r232510544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45359#discussion_r232510646
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/LAStools/default.nix b/pkgs/development/libraries/LAStools/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/libraries/tdlib/default.nix b/pkgs/development/libraries/tdlib/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> +    sha256 = "117c9csbfwsx424ha695l7d99cswi316k8q338mzk1lxlk8p3xbz";
-> +  };
+> +stdenv.mkDerivation rec {
+> +  version = "2018-03-20";
+> +  name = "tdlib-${version}";
 > +
-> +  nativeBuildInputs = [cmake];
-> +
-> +  meta = {
-> +    description = "Efficient tools for LiDAR processing.";
-> +    homepage = https://www.laszip.org;
+> +  src = fetchFromGitHub {
+> +    owner = "tdlib";
+> +    repo = "td";
+> +    rev = "cfe4d9bdcee9305632eb228a46a95407d05b5c7a";
 
-Isn't it http://lastools.org?
-
-From their [README](https://github.com/LAStools/LAStools/blob/master/README.txt):
-
-> latest updates:  http://lastools.org
+Furthermore, they themselves have tagged it as [v1.2.0](https://github.com/tdlib/td/releases/tag/v1.2.0) which probably should be the version instead of the date.
