@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Sun, 11 Nov 2018 02:41:13 +0000
-Message-ID: <49776.c437638817@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: 6.1 -> 6.1-20181027
+Date: Sun, 11 Nov 2018 03:19:36 +0000
+Message-ID: <49859.c437640369@nixpkgs.nixlore.dev>
+In-Reply-To: <49859@nixpkgs.nixlore.dev>
+References: <49859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-437638817
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49859#issuecomment-437640369
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=49ee0452-9a10-4279-82b4-080bb8b8481e)
+@c0bw3b - Yeah, I tried to apply just that patch, but the ncurses patches have a `Prereq:` line that prevents them from being applied out-of-order, and forcing it with `patchFlags = "-p1 -f";` doesn't help due to actual patch conflicts.  Given that, I think there's a few options:
 
-Attempted: colpack, liblapack, scalapack, shogun
+1. Apply all 11 patches between 6.1 and the fixed version (see below)
+2. Given that we're already applying a bunch of patches, bump to the latest version (there are 37 total patches between 6.1 and the version in this PR).
+3. Try to backport the specific security fixes in a custom patch. I'm less confident in this approach, given the potential impact, so I'd prefer to avoid this one, but it's an option.
 
-Partial log (click to expand)
+The 11 patches that we'd need to apply are:
 ```
-cannot build derivation '/nix/store/by5p7vlw6p1hsixyliy85dim5r8xqzq5-conduit-1.3.1.drv': 14 dependencies couldn't be built
-cannot build derivation '/nix/store/q3pv07v48jyh8qzgpm1r8wjv6yc5va57-tls-1.4.1.drv': 17 dependencies couldn't be built
-cannot build derivation '/nix/store/x94qhdgjjn6pi5zhcnbxp6csmndvyvrh-connection-0.2.8.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/793ymrxpa1nmc0h9qbyb705hzaqpc6aa-yaml-0.8.32.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/qcpay92v35qx4jgpckq7krz513ah3sdv-http-client-tls-0.3.5.3.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/a1snaj0bpwzl00skil0a6xz97i0mkilf-pandoc-2.2.1.drv': 40 dependencies couldn't be built
-cannot build derivation '/nix/store/2r6n4ij8p62869sx23fkhd6w9jy9nmap-rdma-core-20.1.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lbbwcz4vcny5s1byc5r3q09078ww6db6-openmpi-3.1.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/84m4d732z0bljyk7n92z56km3hqvzxwz-scalapack-2.0.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/84m4d732z0bljyk7n92z56km3hqvzxwz-scalapack-2.0.2.drv', '/nix/store/yfwy7ndnk7viw6fwlahmfycjm81w883d-shogun-6.0.0.drv' failed
+ncurses-6.1-20180129.patch.gz                                                                                                                                                      
+ncurses-6.1-20180203.patch.gz
+ncurses-6.1-20180210.patch.gz
+ncurses-6.1-20180217.patch.gz
+ncurses-6.1-20180224.patch.gz
+ncurses-6.1-20180303.patch.gz
+ncurses-6.1-20180317.patch.gz
+ncurses-6.1-20180324.patch.gz
+ncurses-6.1-20180331.patch.gz
+ncurses-6.1-20180407.patch.gz
+ncurses-6.1-20180414.patch.gz
 ```
