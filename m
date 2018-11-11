@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "elmarx" <elmarx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Solve GConf errors when running GNOME applications
-Date: Tue, 30 Oct 2018 16:50:06 +0000
-Message-ID: <13287.c434381109@nixpkgs.nixlore.dev>
-In-Reply-To: <13287@nixpkgs.nixlore.dev>
-References: <13287@nixpkgs.nixlore.dev>
+Subject: Re: ranger: can't open tar files (less -R: command not found)
+Date: Sun, 11 Nov 2018 17:24:03 +0000
+Message-ID: <13436.c437688071@nixpkgs.nixlore.dev>
+In-Reply-To: <13436@nixpkgs.nixlore.dev>
+References: <13436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13287#issuecomment-434381109
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13436#issuecomment-437688071
+X-GitHub-Login: elmarx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 do you have a nixpkgs commit that necessitated that change?
+Ranger is now at 1.9.2 in master, so should be fixed now, and this issue may be closed IMO: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/ranger/default.nix#L10
