@@ -1,34 +1,34 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Disable more X libraries for no-x-libs options
-Date: Sun, 11 Nov 2018 18:17:32 +0000
-Message-ID: <50240.patch.a91cb07f46cf@nixpkgs.nixlore.dev>
-In-Reply-To: <50240@nixpkgs.nixlore.dev>
-References: <50240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_custom should accept a list of kernel patches
+Date: Sun, 11 Nov 2018 18:19:03 +0000
+Message-ID: <50241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50240/commits/a91cb07f46cf2f86cdca0f61780b79db5bb14f10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/no-x-libs.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index d9ecaa4818ba..b5533370ac43 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -27,6 +27,11 @@ with lib;
-     fonts.fontconfig.enable = false;
- 
-     nixpkgs.overlays = singleton (const (super: {
-+      cairo = super.cairo.override { glSupport = false; };
-+      libdevil = super.libdevil.override { libGL = null; libX11 = null; };
-+      gnupg22 = super.gnupg22.override { guiSupport = false; };
-+      gnupg = self.gnupg22;
-+
-       dbus = super.dbus.override { x11Support = false; };
-       networkmanager-fortisslvpn = super.networkmanager-fortisslvpn.override { withGnome = false; };
-       networkmanager-l2tp = super.networkmanager-l2tp.override { withGnome = false; };
+When building a custom kernel, it is often nice to be able to supply custom patches. This simply allows `linuxPackages_custom` to be called with a `kernelPatches` list, which is passed on to the manual configurator.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50241
+base-commit: 1de9c8a023a4000e250e07f18d42b900c6db6cf8
