@@ -1,32 +1,42 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dosbox: 0.74 -> 0.74-2
-Date: Sun, 11 Nov 2018 02:44:43 +0000
-Message-ID: <50216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] SDL_sound: enable on Darwin
+Date: Sun, 11 Nov 2018 02:44:44 +0000
+Message-ID: <50216.patch.b3e2a484531a@nixpkgs.nixlore.dev>
+In-Reply-To: <50216@nixpkgs.nixlore.dev>
+References: <50216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50216/commits/b3e2a484531a57fa903f094ce8614a198c3bc6ff
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog: https://sourceforge.net/projects/dosbox/files/dosbox/0.74-2/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50216
-base-commit: 316ad962564899e7cd80edb780a5d43ec7b76a1b
+ pkgs/development/libraries/SDL_sound/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/SDL_sound/default.nix b/pkgs/development/libraries/SDL_sound/default.nix
+index 2a009a3b7104..0e717c530357 100644
+--- a/pkgs/development/libraries/SDL_sound/default.nix
++++ b/pkgs/development/libraries/SDL_sound/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, SDL, libvorbis, flac, libmikmod }:
++{ stdenv, lib, fetchurl, SDL, libvorbis, flac, libmikmod }:
+ 
+ stdenv.mkDerivation rec {
+   name = "SDL_sound-${version}";
+@@ -11,9 +11,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ SDL libvorbis flac libmikmod ];
+ 
+-  meta = with stdenv.lib; {
++  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
++
++  meta = with lib; {
+     description = "SDL sound library";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.lgpl21;
+     homepage = https://www.icculus.org/SDL_sound/;
+   };
