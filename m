@@ -1,79 +1,31 @@
-From: "fuerbringer" <severin@protonmail.ch>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diskus: init at 0.4.0
-Date: Sun, 11 Nov 2018 23:20:54 +0000
-Message-ID: <50252.patch.fa4aa7989228@nixpkgs.nixlore.dev>
-In-Reply-To: <50252@nixpkgs.nixlore.dev>
-References: <50252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notepadqq: 1.2.0 -> 1.4.8
+Date: Sun, 11 Nov 2018 23:25:14 +0000
+Message-ID: <50250.c437715312@nixpkgs.nixlore.dev>
+In-Reply-To: <50250@nixpkgs.nixlore.dev>
+References: <50250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50252/commits/fa4aa7989228d24c2fe2bfb2e6ce2c89ea337df0
-X-GitHub-Login: fuerbringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50250#issuecomment-437715312
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix    |  5 +++++
- pkgs/tools/misc/diskus/default.nix | 23 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 3 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/misc/diskus/default.nix
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50250&attempt_id=5f9f671e-ced4-46fa-9021-3ed52f5cd193)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 08ff5e9108a8..f339c93ef0b8 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1527,6 +1527,11 @@
-     github = "ftrvxmtrx";
-     name = "Siarhei Zirukin";
-   };
-+  fuerbringer = {
-+    email = "severin@fuerbringer.info";
-+    github = "fuerbringer";
-+    name = "Severin Fürbringer";
-+  };
-   funfunctor = {
-     email = "eocallaghan@alterapraxis.com";
-     name = "Edward O'Callaghan";
-diff --git a/pkgs/tools/misc/diskus/default.nix b/pkgs/tools/misc/diskus/default.nix
-new file mode 100644
-index 000000000000..55489aec32a2
---- /dev/null
-+++ b/pkgs/tools/misc/diskus/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchFromGitHub, rustPlatform }:
-+
-+rustPlatform.buildRustPackage rec {
-+  name = "diskus-${version}";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sharkdp";
-+    repo = "diskus";
-+    rev = "cf4a5e0dc5bf3daedabe4b25343e7eb6238930c0";
-+    sha256 = "1w5fnpwdsfaca2177qn0clf8j7zwgzhdckjdl2zdbs5qrdwdqrd2";
-+  };
-+
-+  cargoSha256 = "08wm85cs0fi03a75wp276w5hgch3kd787py51jjcxdanm2viq7zv";
-+
-+  meta = with stdenv.lib; {
-+    description = "A minimal, fast alternative to 'du -sh'";
-+    homepage = https://github.com/sharkdp/diskus;
-+    license = with licenses; [ asl20 /* or */ mit ];
-+    maintainers = [ maintainers.fuerbringer ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bfddbd965d13..f57921c57887 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -691,6 +691,8 @@ with pkgs;
- 
-   cozy = callPackage ../applications/audio/cozy-audiobooks { };
- 
-+  diskus = callPackage ../tools/misc/diskus { };
-+
-   djmount = callPackage ../tools/filesystems/djmount { };
- 
-   dgsh = callPackage ../shells/dgsh { };
+Attempted: notepadqq
+
+Partial log (click to expand)
+```
+shrinking /nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8/lib/notepadqq/notepadqq-bin
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8/lib  /nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8/bin
+patching script interpreter paths in /nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8
+/nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8/bin/notepadqq: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8...
+postPatchMkspecs
+postPatchMkspecs
+postPatchMkspecs
+/nix/store/419ng8bw0xjg5y9xlr4j5pcxawr58d81-notepadqq-1.4.8
+```
