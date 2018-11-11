@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Enable musl support for ebtables
-Date: Sun, 11 Nov 2018 20:47:13 +0000
-Message-ID: <50242.rc232503770@nixpkgs.nixlore.dev>
-In-Reply-To: <50242.patch.8a8698608cf0@nixpkgs.nixlore.dev>
-References: <50242@nixpkgs.nixlore.dev> <50242.patch.8a8698608cf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jxrlib: init at 1.1
+Date: Sun, 11 Nov 2018 20:48:27 +0000
+Message-ID: <50247.c437703447@nixpkgs.nixlore.dev>
+In-Reply-To: <50247@nixpkgs.nixlore.dev>
+References: <50247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242#discussion_r232503770
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50247#issuecomment-437703447
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
-> @@ -12,16 +23,28 @@ stdenv.mkDerivation rec {
-> [...]
-> +
->    preBuild =
->      ''
->        substituteInPlace Makefile --replace '-o root -g root' ""
->      '';
->  
-> -  NIX_CFLAGS_COMPILE = "-Wno-error";
-> +  NIX_CFLAGS_COMPILE = lib.concatStringsSep " " (
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50247&attempt_id=aa30cf0d-df62-415a-b513-617856226895)
 
-NIX_CFLAGS_COMPILE can just be made a list. Nix will do the concating for you.
+The following builds were skipped because they don't evaluate on x86_64-darwin: jxrlib
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
