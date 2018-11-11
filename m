@@ -1,19 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: 0.9.3 -> 0.9.4
-Date: Sun, 11 Nov 2018 02:21:50 +0000
-Message-ID: <49816.r173682206@nixpkgs.nixlore.dev>
-In-Reply-To: <49816@nixpkgs.nixlore.dev>
-References: <49816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] atlas: remove
+Date: Sun, 11 Nov 2018 02:41:13 +0000
+Message-ID: <49776.c437638817@nixpkgs.nixlore.dev>
+In-Reply-To: <49776@nixpkgs.nixlore.dev>
+References: <49776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49816#pullrequestreview-173682206
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776#issuecomment-437638817
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49776&attempt_id=49ee0452-9a10-4279-82b4-080bb8b8481e)
 
-I've deployed this to one of my machines and it boots up fine. :+1:
+Attempted: colpack, liblapack, scalapack, shogun
 
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/by5p7vlw6p1hsixyliy85dim5r8xqzq5-conduit-1.3.1.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/q3pv07v48jyh8qzgpm1r8wjv6yc5va57-tls-1.4.1.drv': 17 dependencies couldn't be built
+cannot build derivation '/nix/store/x94qhdgjjn6pi5zhcnbxp6csmndvyvrh-connection-0.2.8.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/793ymrxpa1nmc0h9qbyb705hzaqpc6aa-yaml-0.8.32.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/qcpay92v35qx4jgpckq7krz513ah3sdv-http-client-tls-0.3.5.3.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/a1snaj0bpwzl00skil0a6xz97i0mkilf-pandoc-2.2.1.drv': 40 dependencies couldn't be built
+cannot build derivation '/nix/store/2r6n4ij8p62869sx23fkhd6w9jy9nmap-rdma-core-20.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/lbbwcz4vcny5s1byc5r3q09078ww6db6-openmpi-3.1.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/84m4d732z0bljyk7n92z56km3hqvzxwz-scalapack-2.0.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/84m4d732z0bljyk7n92z56km3hqvzxwz-scalapack-2.0.2.drv', '/nix/store/yfwy7ndnk7viw6fwlahmfycjm81w883d-shogun-6.0.0.drv' failed
+```
