@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] libredirect: Add support for Darwin
-Date: Sun, 11 Nov 2018 23:29:09 +0000
-Message-ID: <50246.c437715612@nixpkgs.nixlore.dev>
+Date: Sun, 11 Nov 2018 23:29:13 +0000
+Message-ID: <50246.c437715616@nixpkgs.nixlore.dev>
 In-Reply-To: <50246@nixpkgs.nixlore.dev>
 References: <50246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#issuecomment-437715612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#issuecomment-437715616
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50246&attempt_id=81a1d5bf-6279-4dcd-a379-2a9db28dabc1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50246&attempt_id=b8a9e5d6-e428-46e7-9f70-7b5cbbb12c47)
 
 Attempted: libredirect
 
 Partial log (click to expand)
 ```
-/nix/store/l928iaj0m48lfb7dib6h7p22d50l566x-clang-wrapper-5.0.2/resource-root/include/stdarg.h:35:50: note: expanded from macro 'va_arg'
-#define va_arg(ap, type)    __builtin_va_arg(ap, type)
-                                                 ^~~~
-2 warnings generated.
-installing
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zjv2hq60zi44r0f2bjlh6nm1216yfrmy-libredirect-0/lib
-patching script interpreter paths in /nix/store/zjv2hq60zi44r0f2bjlh6nm1216yfrmy-libredirect-0
-/nix/store/zjv2hq60zi44r0f2bjlh6nm1216yfrmy-libredirect-0
+/nix/store/kqwp4p56pnrnpwq16rjcfsb4dfxc97g4-libredirect-0
 ```
