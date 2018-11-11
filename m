@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libredirect: Add support for Darwin
-Date: Sun, 11 Nov 2018 18:59:34 +0000
-Message-ID: <50246.c437695245@nixpkgs.nixlore.dev>
-In-Reply-To: <50246@nixpkgs.nixlore.dev>
-References: <50246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable more X libraries for no-x-libs options
+Date: Sun, 11 Nov 2018 19:12:30 +0000
+Message-ID: <50240.rc232500562@nixpkgs.nixlore.dev>
+In-Reply-To: <50240.patch.a91cb07f46cf@nixpkgs.nixlore.dev>
+References: <50240@nixpkgs.nixlore.dev> <50240.patch.a91cb07f46cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#issuecomment-437695245
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50240#discussion_r232500562
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50246&attempt_id=a47cb309-adba-4321-8c3c-f8dd5969cd6c)
+> diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+> @@ -27,6 +27,11 @@ with lib;
+>      fonts.fontconfig.enable = false;
+>  
+>      nixpkgs.overlays = singleton (const (super: {
+> +      cairo = super.cairo.override { glSupport = false; };
+> +      libdevil = super.libdevil.override { libGL = null; libX11 = null; };
+> +      gnupg22 = super.gnupg22.override { guiSupport = false; };
 
-Attempted: libredirect
-
-Partial log (click to expand)
-```
-building
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0
-shrinking /nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0/lib/libredirect.so
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0/lib
-patching script interpreter paths in /nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0
-checking for references to /build in /nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0...
-/nix/store/h1z3mhdvxa44xb6nb7wygpxrgz6ci9hi-libredirect-0
-```
+See https://github.com/NixOS/nixpkgs/pull/49270
