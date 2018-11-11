@@ -1,22 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jxrlib: init at 1.1
-Date: Sun, 11 Nov 2018 20:48:38 +0000
-Message-ID: <50247.c437703460@nixpkgs.nixlore.dev>
-In-Reply-To: <50247@nixpkgs.nixlore.dev>
-References: <50247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable musl support for ebtables
+Date: Sun, 11 Nov 2018 20:50:07 +0000
+Message-ID: <50242.rc232503852@nixpkgs.nixlore.dev>
+In-Reply-To: <50242.patch.8a8698608cf0@nixpkgs.nixlore.dev>
+References: <50242@nixpkgs.nixlore.dev> <50242.patch.8a8698608cf0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50247#issuecomment-437703460
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242#discussion_r232503852
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50247&attempt_id=cecc8057-0e10-4928-a2ed-a643b8c7c5e1)
+> diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
+> @@ -1,6 +1,17 @@
+> -{ stdenv, fetchurl }:
+> +{ lib, stdenv, fetchurl, enableDebug ? false, enableStatic ? false }:
+>  
+> -stdenv.mkDerivation rec {
+> +let staticBuildOpts = {
 
-Attempted: jxrlib
+I think it would be more clear to put these inside of mkDerivation. For instance:
 
-Partial log (click to expand)
 ```
-/nix/store/hz6g3apks11d1zkhsjcqcc1ssc19s1vn-jxrlib-1.1
+  buildFlags = if enableStatic then "static" else null;
+  installPhase = if enableStatic then ''
+    ...
+  '' else null;
 ```
