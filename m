@@ -1,24 +1,32 @@
-From: "Thra11" <Thra11@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: Remove jdk dependency on aarch32/64
-Date: Sun, 11 Nov 2018 20:29:09 +0000
-Message-ID: <50179.rc232503146@nixpkgs.nixlore.dev>
-In-Reply-To: <50179.patch.b51018ed2ed1@nixpkgs.nixlore.dev>
-References: <50179@nixpkgs.nixlore.dev> <50179.patch.b51018ed2ed1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-frameworks: 5.51 -> 5.52
+Date: Sun, 11 Nov 2018 20:33:14 +0000
+Message-ID: <50248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50179#discussion_r232503146
-X-GitHub-Login: Thra11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50248
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
-> @@ -4,6 +4,7 @@
->  , curl, Cocoa, Foundation, libobjc, libcxx, tzdata
->  , withRecommendedPackages ? true
->  , enableStrictBarrier ? false
-> +, javaSupport ? (!stdenv.hostPlatform.isAarch32 && !stdenv.hostPlatform.isAarch64)
+###### Motivation for this change
 
-Nixpkgs doesn't really seem to support optional dependencies. Having a javaSupport parameter works fine, but doesn't seem to be the norm. Indeed, having a similar parameter for every optional dependency would add a lot of complexity. That said, removing the repeated conditionals and replacing them with a named parameter is easier to understand and tells you why something is conditional.
+###### Things done
 
-I assume that once a version of OpenJDK is packaged for aarch32/64, we'll revert the R package to depend on jdk once more.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50248
+base-commit: b529b81be3f7e17864e38d6111ae9f7f7d16b020
