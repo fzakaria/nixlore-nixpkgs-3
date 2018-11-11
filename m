@@ -1,44 +1,34 @@
-From: "Travis Athougies" <travis@athougies.net>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix up ebtables derivation
-Date: Sun, 11 Nov 2018 18:23:17 +0000
-Message-ID: <50242.patch.8a8698608cf0@nixpkgs.nixlore.dev>
-In-Reply-To: <50242@nixpkgs.nixlore.dev>
-References: <50242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perlPackages.HashDiff: init at 0.010
+Date: Sun, 11 Nov 2018 18:24:30 +0000
+Message-ID: <50243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242/commits/8a8698608cf037967ef4636189e26247fa0fc631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50243
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ebtables/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/ebtables/default.nix b/pkgs/os-specific/linux/ebtables/default.nix
-index 520ef218c3b7..71f6f9017501 100644
---- a/pkgs/os-specific/linux/ebtables/default.nix
-+++ b/pkgs/os-specific/linux/ebtables/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, enableStatic ? false }:
- 
--stdenv.mkDerivation (rec {
-+stdenv.mkDerivation rec {
-   name = "ebtables-${version}";
-   version = "2.0.10-4";
- 
-@@ -41,7 +41,6 @@ stdenv.mkDerivation (rec {
-       "-Du_int32_t=uint32_t"
-     ];
- 
--  dontStrip = enableDebug;
-   preInstall = "mkdir -p $out/etc/sysconfig";
- 
-   meta = with stdenv.lib; {
-@@ -50,4 +49,4 @@ stdenv.mkDerivation (rec {
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-   };
--};
-+}
+What the title says.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50243
+base-commit: 1de9c8a023a4000e250e07f18d42b900c6db6cf8
