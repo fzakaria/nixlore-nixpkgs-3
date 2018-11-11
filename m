@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matplotlib: 2.2.3 -> 3.0.0
-Date: Sun, 11 Nov 2018 09:14:46 +0000
-Message-ID: <49686.closed.1541927686@nixpkgs.nixlore.dev>
-In-Reply-To: <49686@nixpkgs.nixlore.dev>
-References: <49686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 0.25.2 -> 0.56.12
+Date: Sun, 11 Nov 2018 10:53:47 +0000
+Message-ID: <49685.c437660041@nixpkgs.nixlore.dev>
+In-Reply-To: <49685@nixpkgs.nixlore.dev>
+References: <49685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49686
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437660041
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Added `dontPatchELF = true;`.
