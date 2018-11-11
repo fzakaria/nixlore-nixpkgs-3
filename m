@@ -1,34 +1,34 @@
-From: "tathougies" <tathougies@users.noreply.github.com>
+From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages_custom should accept a list of kernel patches
-Date: Sun, 11 Nov 2018 18:19:03 +0000
-Message-ID: <50241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages_custom should accept a list of kernel patches
+Date: Sun, 11 Nov 2018 18:19:04 +0000
+Message-ID: <50241.patch.247030f264b4@nixpkgs.nixlore.dev>
+In-Reply-To: <50241@nixpkgs.nixlore.dev>
+References: <50241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241/commits/247030f264b47076937d42909a53ac08098112af
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-When building a custom kernel, it is often nice to be able to supply custom patches. This simply allows `linuxPackages_custom` to be called with a `kernelPatches` list, which is passed on to the manual configurator.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50241
-base-commit: 1de9c8a023a4000e250e07f18d42b900c6db6cf8
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfddbd965d13..68f016182240 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14577,9 +14577,9 @@ with pkgs;
+   # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
+   linuxPackages_testing = linuxPackagesFor pkgs.linux_testing;
+ 
+-  linuxPackages_custom = { version, src, configfile, allowImportFromDerivation ? true }:
++  linuxPackages_custom = { version, src, configfile, allowImportFromDerivation ? true, kernelPatches ? [] }:
+     recurseIntoAttrs (linuxPackagesFor (pkgs.linuxManualConfig {
+-      inherit version src configfile stdenv allowImportFromDerivation;
++      inherit version src configfile stdenv allowImportFromDerivation kernelPatches;
+     }));
+ 
+   # This serves as a test for linuxPackages_custom
