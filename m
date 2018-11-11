@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brave: 0.25.2 -> 0.56.12
-Date: Sun, 11 Nov 2018 01:58:33 +0000
-Message-ID: <49685.rc232472140@nixpkgs.nixlore.dev>
-In-Reply-To: <49685.patch.e46f25addcd6@nixpkgs.nixlore.dev>
-References: <49685@nixpkgs.nixlore.dev> <49685.patch.e46f25addcd6@nixpkgs.nixlore.dev>
+Date: Sun, 11 Nov 2018 02:03:27 +0000
+Message-ID: <49685.rc232472255@nixpkgs.nixlore.dev>
+In-Reply-To: <49685.rc232472140@nixpkgs.nixlore.dev>
+References: <49685@nixpkgs.nixlore.dev> <49685.rc232472140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#discussion_r232472140
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#discussion_r232472255
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Fix paths
 > +        substituteAllInPlace $out/applications/brave-browser.desktop \
 
-Shouldn't this still be `$out/share/applications/brave-browser.desktop`
+Fixed.
