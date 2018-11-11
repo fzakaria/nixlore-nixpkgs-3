@@ -1,31 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Scripted network doesn't bring bridges up
-Date: Sun, 11 Nov 2018 11:15:11 +0000
-Message-ID: <50208.c437661412@nixpkgs.nixlore.dev>
-In-Reply-To: <50208@nixpkgs.nixlore.dev>
-References: <50208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-compose: rename from docker_compose, python3 by default
+Date: Sun, 11 Nov 2018 11:16:13 +0000
+Message-ID: <50176.rc232483628@nixpkgs.nixlore.dev>
+In-Reply-To: <50176.rc232479489@nixpkgs.nixlore.dev>
+References: <50176@nixpkgs.nixlore.dev> <50176.rc232479489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50208#issuecomment-437661412
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50176#discussion_r232483628
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it actually does on reboot. So I guess that is a bug then right?
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -2220,7 +2220,8 @@ in {
+>  
+>    pyfribidi = callPackage ../development/python-modules/pyfribidi { };
+>  
+> -  docker_compose = callPackage ../development/python-modules/docker_compose {};
+> +  docker-compose = callPackage ../development/python-modules/docker_compose {};
+> +  docker_compose = self.docker-compose; # legacy alias
 
-On Sun, Nov 11, 2018, 11:45 volth <notifications@github.com wrote:
-
-> As far as I understand it, networking.interfaces.arian is obligatory, it
-> has settings like IP addresses, while networking.bridges.arian.interfaces
-> is a list of enslaved interfaces. So the latter alone should not create a
-> bridge.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/50208#issuecomment-437659606>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAmWo2DY8Xs1s8Iv38UsCje1lZJklid8ks5ut__hgaJpZM4YYKRW>
-> .
->
+I moved it out of python-packages.nix since it is not a library.
