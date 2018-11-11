@@ -1,30 +1,33 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] opencv: switch to default ffmpeg
-Date: Sun, 11 Nov 2018 03:03:40 +0000
-Message-ID: <50220.patch.3293800babc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] xineLib: switch to default ffmpeg
+Date: Sun, 11 Nov 2018 03:03:41 +0000
+Message-ID: <50220.patch.22d92d62457d@nixpkgs.nixlore.dev>
 In-Reply-To: <50220@nixpkgs.nixlore.dev>
 References: <50220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220/commits/3293800babc67a339fa2bf72c2d15eb153df6a81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220/commits/22d92d62457daa2bf1db856506b0dc6d7682087c
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4edf39d064d6..e4b0b63e9e5a 100644
+index e4b0b63e9e5a..2c7c70d6257d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11892,7 +11892,6 @@ in
-   openct = callPackage ../development/libraries/openct { };
+@@ -13088,9 +13088,7 @@ in
  
-   opencv = callPackage ../development/libraries/opencv {
+   xdo = callPackage ../tools/misc/xdo { };
+ 
+-  xineLib = callPackage ../development/libraries/xine-lib {
 -    ffmpeg = ffmpeg_2;
-     inherit (darwin) cf-private;
-     inherit (darwin.apple_sdk.frameworks) Cocoa QTKit;
-   };
+-  };
++  xineLib = callPackage ../development/libraries/xine-lib { };
+ 
+   xautolock = callPackage ../misc/screensavers/xautolock { };
+ 
