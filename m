@@ -1,17 +1,32 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerd fails to find containerd
-Date: Sun, 11 Nov 2018 01:03:08 +0000
-Message-ID: <50170.c437634733@nixpkgs.nixlore.dev>
-In-Reply-To: <50170@nixpkgs.nixlore.dev>
-References: <50170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: Fixes default python interpreter.
+Date: Sun, 11 Nov 2018 01:04:35 +0000
+Message-ID: <50214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50170#issuecomment-437634733
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50214
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So on non-NixOS systems, they just potentially switched users from a known-good version of `docker-containerd` to whatever version of standalone `containerd` they might be running? Ouch.
+This is equivalent to the change in
+a649f1c0cdb7b618ab64c6bf33a66fbbc1507116, which cannot apply cleanly as
+cherry-picked. The stable (18.09) nixpkgs still has python34.
 
-Anyway, I see the fix is nice and elegant for NixOS. Thank you!
+###### Motivation for this change
+
+#50201
+
+cc @bhipple, @Infinisil (merger)
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50214
+base-commit: f9820a0a4bb3bc1416855c46c14460a9ea972523
