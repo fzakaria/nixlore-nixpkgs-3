@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] handbrake: 1.1.0 -> 1.1.2
-Date: Sun, 11 Nov 2018 15:58:55 +0000
-Message-ID: <50226.c437681931@nixpkgs.nixlore.dev>
-In-Reply-To: <50226@nixpkgs.nixlore.dev>
-References: <50226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bat: 0.8.0 -> 0.9.0
+Date: Sun, 11 Nov 2018 16:12:44 +0000
+Message-ID: <50236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50226#issuecomment-437681931
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50236
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50226&attempt_id=c47eac7b-293c-4b94-afd5-1b7f7e39a319)
+https://github.com/sharkdp/bat/releases/tag/v0.9.0
 
-Attempted: handbrake
+###### Things done
 
-Partial log (click to expand)
-```
-Wrapping program /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2/bin/ghb
-Wrapping program /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2/bin/HandBrakeCLI
-shrinking RPATHs of ELF executables and libraries in /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2
-shrinking /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2/bin/.ghb-wrapped
-shrinking /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2/bin/.HandBrakeCLI-wrapped
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2/bin
-patching script interpreter paths in /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2
-checking for references to /build in /nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2...
-/nix/store/gkym3zcqgjgq49p0j1sv6vk44cm19k73-handbrake-1.1.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50236
+base-commit: e2bae133a70fe5a8978a71016c2118a49c9f540d
