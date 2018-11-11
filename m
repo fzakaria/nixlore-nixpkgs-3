@@ -1,37 +1,33 @@
-From: "Andy Chun @noneucat" <andy@lolc.at>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] polar-bookshelf: 1.0.11 -> 1.0.13
-Date: Sun, 11 Nov 2018 17:51:13 +0000
-Message-ID: <50238.patch.83a2792f5fec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] polar-bookshelf: fix desktop file
+Date: Sun, 11 Nov 2018 17:51:14 +0000
+Message-ID: <50238.patch.db93256bb764@nixpkgs.nixlore.dev>
 In-Reply-To: <50238@nixpkgs.nixlore.dev>
 References: <50238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50238/commits/83a2792f5fec225d2407c201e9db25e73a2bf06c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50238/commits/db93256bb764ee06f630dd3bc0f7b42bee3de1f4
 X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/polar-bookshelf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/polar-bookshelf/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
-index 1a46b275a5e3..445dd84c7074 100644
+index 445dd84c7074..157c1158ac63 100644
 --- a/pkgs/applications/misc/polar-bookshelf/default.nix
 +++ b/pkgs/applications/misc/polar-bookshelf/default.nix
-@@ -10,12 +10,12 @@
+@@ -70,6 +70,10 @@ stdenv.mkDerivation rec {
+     mv usr/share/* $out/share/
  
- stdenv.mkDerivation rec {
-   name = "polar-bookshelf-${version}";
--  version = "1.0.11";
-+  version = "1.0.13";
+     ln -s $out/share/polar-bookshelf/polar-bookshelf $out/bin/polar-bookshelf
++    
++    # Correct desktop file `Exec`
++    substituteInPlace $out/share/applications/polar-bookshelf.desktop \
++      --replace "/opt/Polar Bookshelf/polar-bookshelf" "$out/bin/polar-bookshelf"
+   '';
  
-   # fetching a .deb because there's no easy way to package this Electron app
-   src = fetchurl {
-     url = "https://github.com/burtonator/polar-bookshelf/releases/download/v${version}/polar-bookshelf-${version}-amd64.deb";
--    sha256 = "11rrwd5cr984nhgrib12hx6k74hzgmb3cfk6qnr1l604dk9pqfqx";
-+    sha256 = "0dh7pw8ncm8kr9anb6jqw7rr4lxgmq8a40c9zlrhzyswdpvnp1g7";
-   };
- 
-   buildInputs = [
+   preFixup = ''
