@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests: use hostPlatform.system instead of builtins.currentSystem
-Date: Sun, 11 Nov 2018 13:22:25 +0000
-Message-ID: <50028.closed.1541942545@nixpkgs.nixlore.dev>
-In-Reply-To: <50028@nixpkgs.nixlore.dev>
-References: <50028@nixpkgs.nixlore.dev>
+Subject: Re: QGroundControl .desktop does not work
+Date: Sun, 11 Nov 2018 13:30:11 +0000
+Message-ID: <49870.c437670382@nixpkgs.nixlore.dev>
+In-Reply-To: <49870@nixpkgs.nixlore.dev>
+References: <49870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50028
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49870#issuecomment-437670382
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sure
