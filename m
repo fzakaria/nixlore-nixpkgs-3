@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncplay: 1.5.5 -> 1.6.0
-Date: Sun, 11 Nov 2018 01:14:52 +0000
-Message-ID: <50213.c437635262@nixpkgs.nixlore.dev>
-In-Reply-To: <50213@nixpkgs.nixlore.dev>
-References: <50213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spaceship-prompt: init at 3.7.1
+Date: Sun, 11 Nov 2018 01:17:57 +0000
+Message-ID: <50177.merged.1541899077@nixpkgs.nixlore.dev>
+In-Reply-To: <50177@nixpkgs.nixlore.dev>
+References: <50177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50213#issuecomment-437635262
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50177
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :+1:
+Merged into master as 0f21becbabc8c2a2d2106b7f855830a2567ef4a1.
