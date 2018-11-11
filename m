@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.03] backport trezord: 2.0.19 -> 2.0.24
-Date: Sun, 11 Nov 2018 00:10:17 +0000
-Message-ID: <49833.closed.1541895017@nixpkgs.nixlore.dev>
-In-Reply-To: <49833@nixpkgs.nixlore.dev>
-References: <49833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glusterfs: 3.12.12 -> 4.0.0
+Date: Sun, 11 Nov 2018 00:42:49 +0000
+Message-ID: <49743.merged.1541896969@nixpkgs.nixlore.dev>
+In-Reply-To: <49743@nixpkgs.nixlore.dev>
+References: <49743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49743
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e888a997d0234d554cdf255743f2551c47221608.
