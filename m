@@ -1,31 +1,19 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spaceship-prompt: correct homepage url
-Date: Sun, 11 Nov 2018 09:55:29 +0000
-Message-ID: <50227.patch.fb3d15c34c86@nixpkgs.nixlore.dev>
-In-Reply-To: <50227@nixpkgs.nixlore.dev>
-References: <50227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] home-assistant: 0.81.5 -> 0.82.0
+Date: Sun, 11 Nov 2018 10:02:25 +0000
+Message-ID: <50166.c437657162@nixpkgs.nixlore.dev>
+In-Reply-To: <50166@nixpkgs.nixlore.dev>
+References: <50166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50227/commits/fb3d15c34c8661e64ffe077b95ad04d9f638dee2
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50166#issuecomment-437657162
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/spaceship-prompt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Does anyone know of a NixOS user who's running Home Assistant to control ZWave devices and might be able to test this?
 
-diff --git a/pkgs/shells/zsh/spaceship-prompt/default.nix b/pkgs/shells/zsh/spaceship-prompt/default.nix
-index 312b1e79f49c..28b116523ac0 100644
---- a/pkgs/shells/zsh/spaceship-prompt/default.nix
-+++ b/pkgs/shells/zsh/spaceship-prompt/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec{
- 
-   meta = with stdenv.lib; {
-     description = "Zsh prompt for Astronauts";
--    homepage = https://github.com/halfo/lambda-mod-zsh-theme/;
-+    homepage = https://github.com/denysdovhan/spaceship-prompt/;
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ nyanloutre ];
+I'm probably able to test it whenever you have it packaged up. My box that I run hass on with my openzwave is a raspberry though so it may take some time to build things if it needs building because I don't have any hydra or nixops set up for that yet.
+
+My system is running on 18.09 stable, but it should be easy to test without changing too much since the modules supports specifying which hass-package to use.
