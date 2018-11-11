@@ -1,31 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jxrlib: init at 1.1
-Date: Sun, 11 Nov 2018 20:48:27 +0000
-Message-ID: <50247.c437703447@nixpkgs.nixlore.dev>
+Date: Sun, 11 Nov 2018 20:48:31 +0000
+Message-ID: <50247.c437703452@nixpkgs.nixlore.dev>
 In-Reply-To: <50247@nixpkgs.nixlore.dev>
 References: <50247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50247#issuecomment-437703447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50247#issuecomment-437703452
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50247&attempt_id=aa30cf0d-df62-415a-b513-617856226895)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50247&attempt_id=0c205dcf-cb2b-4aaa-90b4-d1707d64f407)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: jxrlib
+Attempted: jxrlib
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+/nix/store/g11qvb3dw9d2z6wl8n18zna6zdfmrkc2-jxrlib-1.1
 ```
