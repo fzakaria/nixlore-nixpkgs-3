@@ -1,34 +1,45 @@
-From: "tathougies" <tathougies@users.noreply.github.com>
+From: "Travis Athougies" <travis@athougies.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] make-wrapper should use runtimeShell, not $SHELL, for cross-compilation
-Date: Sun, 11 Nov 2018 18:27:12 +0000
-Message-ID: <50244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] make-wrapper should use runtimeShell, not bash, for cross-compilation
+Date: Sun, 11 Nov 2018 18:27:13 +0000
+Message-ID: <50244.patch.9531a32b6074@nixpkgs.nixlore.dev>
+In-Reply-To: <50244@nixpkgs.nixlore.dev>
+References: <50244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50244/commits/9531a32b6074fe25728b7466831e9007870ac1eb
 X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`make-wrapper.sh` is used to wrap python programs (and others perhaps). Write now it uses the value of $SHELL to get the shell it should use to build its wrapper. However, this only works if the shell being used is the same one as the shell the script will be executed under. This assumption does not hold for cross-compilation. Without this patch, cross-compiled python scripts get a shebang asking to be executed using the build architecture's shell.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/make-wrapper.sh | 2 +-
+ pkgs/top-level/all-packages.nix                | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50244
-base-commit: ced37f708e07d130ad03898fb49af17fe2e255cf
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index 5d5ddcaa8d72..bc12be0fa36c 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -40,7 +40,7 @@ makeWrapper() {
+ 
+     mkdir -p "$(dirname "$wrapper")"
+ 
+-    echo "#! $SHELL -e" > "$wrapper"
++    echo "#! @shell@ -e" > "$wrapper"
+ 
+     params=("$@")
+     for ((n = 2; n < ${#params[*]}; n += 1)); do
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bfddbd965d13..1491d62c5a8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -356,7 +356,7 @@ with pkgs;
+       inherit contents compressor prepend;
+     };
+ 
+-  makeWrapper = makeSetupHook { deps = [ dieHook ]; }
++  makeWrapper = makeSetupHook { deps = [ dieHook ]; substitutions = { shell = pkgs.runtimeShell; }; }
+                               ../build-support/setup-hooks/make-wrapper.sh;
+ 
+   makeModulesClosure = { kernel, firmware, rootModules, allowMissing ? false }:
