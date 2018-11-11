@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: use of meta.tests causes evaluation errors
-Date: Sun, 11 Nov 2018 13:21:31 +0000
-Message-ID: <50230.c437669788@nixpkgs.nixlore.dev>
-In-Reply-To: <50230@nixpkgs.nixlore.dev>
-References: <50230@nixpkgs.nixlore.dev>
+Subject: Re: python-msgpack test fails when building on my machine due to encoding
+Date: Sun, 11 Nov 2018 13:23:12 +0000
+Message-ID: <50231.c437669889@nixpkgs.nixlore.dev>
+In-Reply-To: <50231@nixpkgs.nixlore.dev>
+References: <50231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50230#issuecomment-437669788
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50231#issuecomment-437669889
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I'll include the switch to `passthru` in the refactoring I'm doing to address the cross-building issues.
+Looks like I can make the test pass by setting `PYTHONIOENCODING=utf-8` (got it from [here](https://stackoverflow.com/questions/492483/setting-the-correct-encoding-when-piping-stdout-in-python/6362647#6362647) before running the test.
