@@ -1,31 +1,31 @@
-From: "Michael Eden" <themichaeleden@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix FHSUserEnv blacklists
-Date: Sun, 11 Nov 2018 15:39:44 +0000
-Message-ID: <50235.patch.a3488fb9acf9@nixpkgs.nixlore.dev>
-In-Reply-To: <50235@nixpkgs.nixlore.dev>
-References: <50235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] handbrake: 1.1.0 -> 1.1.2
+Date: Sun, 11 Nov 2018 15:53:36 +0000
+Message-ID: <50226.c437681513@nixpkgs.nixlore.dev>
+In-Reply-To: <50226@nixpkgs.nixlore.dev>
+References: <50226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50235/commits/a3488fb9acf9d9648db3eca4dbf5cf63354fd78b
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50226#issuecomment-437681513
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50226&attempt_id=2344efaa-372d-4032-9541-be2595cdc154)
 
-diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-index 7e49e9e78d78..0e9e36bc3014 100644
---- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-+++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
-@@ -19,7 +19,7 @@
- #include <sys/types.h>
- #include <sys/wait.h>
- 
--const gchar *bind_blacklist[] = {"bin", "etc", "host", "usr", NULL};
-+const gchar *bind_blacklist[] = {"bin", "etc", "host", "usr", "lib", "lib64", "lib32", "sbin", NULL};
- 
- void bind_mount(const gchar *source, const gchar *target) {
-   fail_if(g_mkdir(target, 0755));
+Attempted: handbrake
+
+Partial log (click to expand)
+```
+Wrapping program /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2/bin/ghb
+Wrapping program /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2/bin/HandBrakeCLI
+shrinking RPATHs of ELF executables and libraries in /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2
+shrinking /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2/bin/.HandBrakeCLI-wrapped
+shrinking /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2/bin/.ghb-wrapped
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2/bin
+patching script interpreter paths in /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2
+checking for references to /build in /nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2...
+/nix/store/fz5409sqvqxd961s6m88q8mc0gxx48zy-handbrake-1.1.2
+```
