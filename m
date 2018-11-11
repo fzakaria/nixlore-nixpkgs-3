@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gin-config: init
-Date: Sun, 11 Nov 2018 03:37:41 +0000
-Message-ID: <49676.c437641112@nixpkgs.nixlore.dev>
-In-Reply-To: <49676@nixpkgs.nixlore.dev>
-References: <49676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 0.25.2 -> 0.56.12
+Date: Sun, 11 Nov 2018 03:38:03 +0000
+Message-ID: <49685.c437641128@nixpkgs.nixlore.dev>
+In-Reply-To: <49685@nixpkgs.nixlore.dev>
+References: <49685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49676#issuecomment-437641112
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49685#issuecomment-437641128
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49676&attempt_id=dcf74f7b-7a14-479d-8eeb-743e9ef18173)
+> Still think that quoting anything that had a variable in would be a good idea.
 
-Attempted: pythonPackages.gin-config, python3Packages.gin-config
-
-Partial log (click to expand)
-```
-Successfully installed gin-config-0.1.1.2
-/build/gin-config-0.1.1.2
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/v2bpgmx1qy40a9id26njspx4qagdsnbb-python3.6-gin-config-0.1.1.2
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v2bpgmx1qy40a9id26njspx4qagdsnbb-python3.6-gin-config-0.1.1.2/lib
-patching script interpreter paths in /nix/store/v2bpgmx1qy40a9id26njspx4qagdsnbb-python3.6-gin-config-0.1.1.2
-checking for references to /build in /nix/store/v2bpgmx1qy40a9id26njspx4qagdsnbb-python3.6-gin-config-0.1.1.2...
-/nix/store/b11gmlsyk7jknbbdg580p7869kyw8ls4-python2.7-gin-config-0.1.1.2
-/nix/store/v2bpgmx1qy40a9id26njspx4qagdsnbb-python3.6-gin-config-0.1.1.2
-```
+All the `$out` in https://nixos.org/nixpkgs/manual are unquoted btw. The corner case that might lead to quoting having to be enforced was raised in #26951, but there was no resolution to it.
