@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python: pyunifi: 2.14 -> 2.15
-Date: Mon, 12 Nov 2018 13:20:03 +0000
-Message-ID: <50269.patch.29f8140db5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] python: pyutil: 2.0.0 -> 3.1.0
+Date: Mon, 12 Nov 2018 13:20:04 +0000
+Message-ID: <50269.patch.8ebc1bfc753e@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/29f8140db5e4cd38fdf78595623a02e4cf120c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/8ebc1bfc753e703efdd5324fde340b083d987a02
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyunifi/default.nix | 4 ++--
+ pkgs/development/python-modules/pyutil/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyunifi/default.nix b/pkgs/development/python-modules/pyunifi/default.nix
-index e0bc32746e39..4169c2a22f9b 100644
---- a/pkgs/development/python-modules/pyunifi/default.nix
-+++ b/pkgs/development/python-modules/pyunifi/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/pyutil/default.nix b/pkgs/development/python-modules/pyutil/default.nix
+index 8f875acac1bc..6b458904e328 100644
+--- a/pkgs/development/python-modules/pyutil/default.nix
++++ b/pkgs/development/python-modules/pyutil/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
-   pname = "pyunifi";
--  version = "2.14";
-+  version = "2.15";
+   pname = "pyutil";
+-  version = "2.0.0";
++  version = "3.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9439ffc992ce381a39d64b5e3f4460e53872faa9cca60dcf5cee94fc0eba7fca";
-+    sha256 = "cf2f9f538722447bded6b319a35c26ea088c51ccdbd3dec887210946c7992ebf";
+-    sha256 = "1fsg9yz5mi2sb0h6c1vvcqchx56i89nbvdb5gfgv1ia3b2w5ra8c";
++    sha256 = "8e254aa0a3b59e90515f7bca7ebc467b20a8d3fd2e26b63d196655c075da8d38";
    };
  
-   propagatedBuildInputs = [ requests ];
+   buildInputs = [ setuptoolsDarcs setuptoolsTrial ] ++ (if doCheck then [ simplejson ] else []);
