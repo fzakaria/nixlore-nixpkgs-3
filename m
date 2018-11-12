@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Update jupyter packages to python 3 only packages with 27 support
-Date: Mon, 12 Nov 2018 18:56:23 +0000
-Message-ID: <49721.c437991406@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 19:00:31 +0000
+Message-ID: <49721.c437992667@nixpkgs.nixlore.dev>
 In-Reply-To: <49721@nixpkgs.nixlore.dev>
 References: <49721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721#issuecomment-437991406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49721#issuecomment-437992667
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49721&attempt_id=9136e8e7-2f0e-4024-bf11-ee0eace62fc6)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49721&attempt_id=641b2ab8-9538-42e8-89db-3bd3d6ab8564)
 
-Attempted: python27Packages.ipython, python36Packages.jupyter_console
+Attempted: python36Packages.ipython, python36Packages.prompt_toolkit, python36Packages.notebook, python36Packages.prompt_toolkit, python36Packages.ipykernel, python36Packages.jupyterlab_server, python36Packages.jupyterlab, python36Packages.jupyterhub
 
 Partial log (click to expand)
 ```
-/build/jupyter_console-6.0.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0/lib  /nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0/bin
-patching script interpreter paths in /nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0
-checking for references to /build in /nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0...
-wrapping `/nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0/bin/jupyter-console'...
-/nix/store/l085qn94y2q27j47cyjk3rcfr3lsibh1-python2.7-ipython-5.8.0
-/nix/store/g6sclsvvgnjbkbm1xd7cfpy1a58pi22n-python3.6-jupyter_console-6.0.0
+wrapping `/nix/store/x0g0i3y075mvcsj3n43s36nd7hjmgc2y-python3.6-jupyterlab-0.35.4/bin/jupyter-lab'...
+wrapping `/nix/store/x0g0i3y075mvcsj3n43s36nd7hjmgc2y-python3.6-jupyterlab-0.35.4/bin/jlpm'...
+/nix/store/7l5p0w4821cnyf0g3qpri4sq1mmclza5-python3.6-ipython-7.1.1
+/nix/store/hl13kcjqdj2p60qyrrmkzlklkl3nh07j-python3.6-prompt_toolkit-2.0.7
+/nix/store/2658f1j7yrcbkfw126wmxflpva0ccirl-python3.6-notebook-5.7.0
+/nix/store/hl13kcjqdj2p60qyrrmkzlklkl3nh07j-python3.6-prompt_toolkit-2.0.7
+/nix/store/kshdyxn4cda7bdh8iq3603y9bw4wsk1l-python3.6-ipykernel-5.1.0
+/nix/store/kfhhhi11fzhls9pf79n9nqysycpgys8c-python3.6-jupyterlab_server-0.2.0
+/nix/store/x0g0i3y075mvcsj3n43s36nd7hjmgc2y-python3.6-jupyterlab-0.35.4
+/nix/store/f9c1sjc2vk30h1sqb76jf6q03slm647s-python3.6-jupyterhub-0.9.4
 ```
