@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python: pyacoustid: 1.1.0 -> 1.1.5
-Date: Mon, 12 Nov 2018 13:19:14 +0000
-Message-ID: <50269.patch.00384a2d5d81@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python: pyalgotrade: 0.16 -> 0.20
+Date: Mon, 12 Nov 2018 13:19:15 +0000
+Message-ID: <50269.patch.a0a599212245@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/00384a2d5d81ff7210ef2b8eff0c914563220bce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/a0a599212245595034d2f09553813bc83fb100a2
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyacoustid/default.nix | 4 ++--
+ pkgs/development/python-modules/pyalgotrade/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyacoustid/default.nix b/pkgs/development/python-modules/pyacoustid/default.nix
-index ba7879554a83..2b23ef7b8c76 100644
---- a/pkgs/development/python-modules/pyacoustid/default.nix
-+++ b/pkgs/development/python-modules/pyacoustid/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/pyalgotrade/default.nix b/pkgs/development/python-modules/pyalgotrade/default.nix
+index b9752a71f515..1d4564e9f17a 100644
+--- a/pkgs/development/python-modules/pyalgotrade/default.nix
++++ b/pkgs/development/python-modules/pyalgotrade/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "pyacoustid";
--  version = "1.1.0";
-+  version = "1.1.5";
+   pname = "pyalgotrade";
+-  version = "0.16";
++  version = "0.20";
+   disabled = isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0117039cb116af245e6866e8e8bf3c9c8b2853ad087142bd0c2dfc0acc09d452";
-+    sha256 = "efb6337a470c9301a108a539af7b775678ff67aa63944e9e04ce4216676cc777";
+-    sha256 = "a253617254194b91cfebae7bfd184cb109d4e48a8c70051b9560000a2c0f94b3";
++    sha256 = "7927c87af202869155280a93ff6ee934bb5b46cdb1f20b70f7407337f8541cbd";
    };
  
-   propagatedBuildInputs = [ requests audioread ];
+   propagatedBuildInputs = [ numpy scipy pytz ];
