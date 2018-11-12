@@ -1,37 +1,35 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netselect: 0.3 -> 0.4
-Date: Mon, 12 Nov 2018 22:25:57 +0000
-Message-ID: <50283.rc232833746@nixpkgs.nixlore.dev>
-In-Reply-To: <50283.rc232819767@nixpkgs.nixlore.dev>
-References: <50283@nixpkgs.nixlore.dev> <50283.rc232819767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minixml: 2.9 -> 2.12
+Date: Mon, 12 Nov 2018 22:32:10 +0000
+Message-ID: <50288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50283#discussion_r232833746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50288
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/netselect/default.nix b/pkgs/tools/networking/netselect/default.nix
-> @@ -1,19 +1,28 @@
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace netselect-apt \
-> +      --replace "/usr/bin/" ""
-> +  '';
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  installPhase = ''
+###### Motivation for this change
 
-The makefile has an install target but it needs to be heavily patched for nixpkgs. It would have been something like:
-```shell
-    substituteInPlace Makefile \
-      --replace "chown root netselect && chmod u+s netselect" "" \
-      --replace "-o root" "" \
-      --replace "-g root" "" \
-      --replace "4755" "0755"
-```
+Old v2.9 source url is dead + version bump
+/cc @cillianderoiste
 
-In the end it's actually more efficient to write 2 `install` lines! :)
-I was careful to run pre and post hooks when overriding a full phase.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50288
+base-commit: 964d01a5caa788425a4936f097bf7aa0ed62bb4b
