@@ -1,36 +1,40 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python: pynisher: 0.4.2 -> 0.5.0
-Date: Mon, 12 Nov 2018 13:19:34 +0000
-Message-ID: <50269.patch.791cf8d2b58c@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python: pyobjc: 4.2.2 -> 5.1.1
+Date: Mon, 12 Nov 2018 13:19:35 +0000
+Message-ID: <50269.patch.6c7202d714fb@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/791cf8d2b58c9a8c7678a27997612ed2faeb1a56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/6c7202d714fb015b4f8c9812fa1e54e16bea71be
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pynisher/default.nix | 4 ++--
+ pkgs/development/python-modules/pyobjc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynisher/default.nix b/pkgs/development/python-modules/pynisher/default.nix
-index f389bee21586..5f877fd90d26 100644
---- a/pkgs/development/python-modules/pynisher/default.nix
-+++ b/pkgs/development/python-modules/pynisher/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pyobjc/default.nix b/pkgs/development/python-modules/pyobjc/default.nix
+index ad1f656eb145..96a546e694c0 100644
+--- a/pkgs/development/python-modules/pyobjc/default.nix
++++ b/pkgs/development/python-modules/pyobjc/default.nix
+@@ -2,7 +2,7 @@
  
  buildPythonPackage rec {
-   pname = "pynisher";
--  version = "0.4.2";
-+  version = "0.5.0";
+   pname = "pyobjc";
+-  version = "4.2.2";
++  version = "5.1.1";
+ 
+   # Gives "No matching distribution found for
+   # pyobjc-framework-Collaboration==4.0b1 (from pyobjc==4.0b1)"
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0sqa3zzqcr4vl5yhnafw1y187z62m4alajggc7dm2riw2ihd9kxl";
-+    sha256 = "1b1079315ad1009de108c9ad701f6ae5274264e64503fc22c2de366d99953f34";
+-    sha256 = "24be63e394e8e66c1131e2b8e67e44f6c28ceb4329af01e9c10824044be8adbc";
++    sha256 = "2b094596e8bd36be1f63c8c0501dc4ac7899299224111a5877648774a92eec45";
    };
  
-   propagatedBuildInputs = [ psutil docutils ];
+   meta = {
