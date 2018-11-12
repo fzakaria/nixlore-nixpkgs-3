@@ -1,29 +1,24 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser is broken
-Date: Mon, 12 Nov 2018 17:35:16 +0000
-Message-ID: <50273.c437966714@nixpkgs.nixlore.dev>
-In-Reply-To: <50273@nixpkgs.nixlore.dev>
-References: <50273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
+Date: Mon, 12 Nov 2018 17:43:36 +0000
+Message-ID: <50262.rc232752412@nixpkgs.nixlore.dev>
+In-Reply-To: <50262.rc232611387@nixpkgs.nixlore.dev>
+References: <50262@nixpkgs.nixlore.dev> <50262.rc232611387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273#issuecomment-437966714
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232752412
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so it actually does seem to load the libraries, after suggestion from @dezgeg 
+> diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
+> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+>      inherit src;
+>  
+>      nodejs = nodejs-8_x;
+> -    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
+> +    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
 
-```
-[arian@t430s:~]$ sudo strace -E LD_LIBRARY_PATH=/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib  nscd -d 2>&1 | grep nss
-openat(AT_FDCWD, "/etc/nsswitch.conf", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib/libnss_files.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/fg4yq8i8wd08xg3fy58l6q73cjy8hjr2-glibc-2.27/lib/libnss_files.so.2", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib/libnss_mymachines.so.2", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib/libnss_systemd.so.2", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib/libnss_dns.so.2", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/fg4yq8i8wd08xg3fy58l6q73cjy8hjr2-glibc-2.27/lib/libnss_dns.so.2", O_RDONLY|O_CLOEXEC) = 4
-openat(AT_FDCWD, "/nix/store/pb1vvbzzm0q9axbcbv9989mbz10f881z-systemd-239/lib/libnss_myhostname.so.2", O_RDONLY|O_CLOEXEC) = 4
-```
-
-Then why  is `DynamicUser` not working?
+Oh no, not good if those things happen: @yegortimoshenko 
+It should really not depend on the node version.
