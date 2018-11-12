@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python: queuelib: 1.4.2 -> 1.5.0
-Date: Mon, 12 Nov 2018 13:20:09 +0000
-Message-ID: <50269.patch.490891709425@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python: rabbitpy: 0.26.2 -> 1.0.0
+Date: Mon, 12 Nov 2018 13:20:10 +0000
+Message-ID: <50269.patch.b360de74e582@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/4908917094255af6e0b1627129098f33ebe6114b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/b360de74e582903ad8bb823bc94bf33ac05622ba
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/queuelib/default.nix | 4 ++--
+ pkgs/development/python-modules/rabbitpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/queuelib/default.nix b/pkgs/development/python-modules/queuelib/default.nix
-index e80235bcdad6..dbcdd4c5924e 100644
---- a/pkgs/development/python-modules/queuelib/default.nix
-+++ b/pkgs/development/python-modules/queuelib/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/rabbitpy/default.nix b/pkgs/development/python-modules/rabbitpy/default.nix
+index b9ec712759bd..9e6b9dc0d673 100644
+--- a/pkgs/development/python-modules/rabbitpy/default.nix
++++ b/pkgs/development/python-modules/rabbitpy/default.nix
+@@ -7,12 +7,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "queuelib";
--  version = "1.4.2";
-+  version = "1.5.0";
+-  version = "0.26.2";
++  version = "1.0.0";
+   pname = "rabbitpy";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a6829918157ed433fafa87b0bb1e93e3e63c885270166db5884a02c34c86f914";
-+    sha256 = "42b413295551bdc24ed9376c1a2cd7d0b1b0fa4746b77b27ca2b797a276a1a17";
+-    sha256 = "0pgijv7mgxc4sm7p9s716dhl600l8isisxzyg4hz7ng1sk09p1w3";
++    sha256 = "54d33746d0c6a686417cd354346803945df0740b39fb92842d259387100db126";
    };
  
-   buildInputs = [ pytest ];
+   buildInputs = [ mock nose ];
