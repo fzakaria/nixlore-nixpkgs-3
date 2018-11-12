@@ -1,38 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python: python_openzwave: 0.4.10 -> 0.4.11
-Date: Mon, 12 Nov 2018 13:19:59 +0000
-Message-ID: <50269.patch.435198627ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python: python-statsd: 1.6.0 -> 2.1.0
+Date: Mon, 12 Nov 2018 13:20:00 +0000
+Message-ID: <50269.patch.7d835a39a89c@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/435198627ed7ad43bab8317cc9f2fda8ef0c2ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/7d835a39a89c309b3b50964c948d7c384541e1ce
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python_openzwave/default.nix | 4 ++--
+ pkgs/development/python-modules/python_statsd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python_openzwave/default.nix b/pkgs/development/python-modules/python_openzwave/default.nix
-index a7973501bf74..04348ed2ecb5 100644
---- a/pkgs/development/python-modules/python_openzwave/default.nix
-+++ b/pkgs/development/python-modules/python_openzwave/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/python_statsd/default.nix b/pkgs/development/python-modules/python_statsd/default.nix
+index 744894212c71..d6b262d9aa35 100644
+--- a/pkgs/development/python-modules/python_statsd/default.nix
++++ b/pkgs/development/python-modules/python_statsd/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
-   pname = "python_openzwave";
--  version = "0.4.10";
-+  version = "0.4.11";
- 
-   disabled = !isPy3k;
+   pname = "python-statsd";
+-  version = "1.6.0";
++  version = "2.1.0";
+   disabled = isPy3k;  # next release will be py3k compatible
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "4bde7afd6c97637b59ee37a1c432c285daf179e535eb9a0d5dd95a65600b0cc8";
-+    sha256 = "2464c364929acaee5da39eda60976a3efa40bb1f7a5d9362531d53cfa5c3bd09";
-     extension = "zip";
+-    sha256 = "3d2fc153e0d894aa9983531ef47d20d75bd4ee9fd0e46a9d82f452dde58a0a71";
++    sha256 = "d2c573d325d0f015b4d79f0d0f8c88dd8413d7b9ef890c09076a9b6089ab301c";
    };
  
+   buildInputs = [ mock nose coverage ];
