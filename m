@@ -1,24 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minixml: 2.9 -> 2.12
-Date: Mon, 12 Nov 2018 22:49:32 +0000
-Message-ID: <50288.c438056484@nixpkgs.nixlore.dev>
-In-Reply-To: <50288@nixpkgs.nixlore.dev>
-References: <50288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcec: 4.0.2 -> 4.0.3
+Date: Mon, 12 Nov 2018 22:50:08 +0000
+Message-ID: <50289.c438056659@nixpkgs.nixlore.dev>
+In-Reply-To: <50289@nixpkgs.nixlore.dev>
+References: <50289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50288#issuecomment-438056484
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50289#issuecomment-438056659
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completed a `nox-review` successfully on x64-linux :
-```shell
-Result in /[...]/nox-review-958dq8u6
-total 0
-lrwxrwxrwx 1 zzzz users 53 12 nov.  23:47 result -> /nix/store/ca0bc3yzi8vw0c0z3ivn3027hxyzmpdp-mxml-2.12
-lrwxrwxrwx 1 zzzz users 61 12 nov.  23:47 result-2 -> /nix/store/4qg4lji7qhi9p4b72br0cjj9q26pmcq8-zynaddsubfx-3.0.3
-lrwxrwxrwx 1 zzzz users 62 12 nov.  23:47 result-3 -> /nix/store/mnxpfwcf1m791f3qkhy59jdan8gz3mih-purple-lurch-0.6.7
-lrwxrwxrwx 1 zzzz users 57 12 nov.  23:47 result-4 -> /nix/store/147gmfqz09b9r5mrc3yfaww7918hg212-yoshimi-1.5.9
-lrwxrwxrwx 1 zzzz users 61 12 nov.  23:47 result-5 -> /nix/store/4jm2xmncl8608khsd4di6v18ngj51z7g-aj-snapshot-0.9.8
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50289&attempt_id=4663a851-5fe7-4ae4-b1f4-cd0eb84be538)
+
+Attempted: libcec
+
+Partial log (click to expand)
+```
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3
+shrinking /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3/lib/libcec.so.4.0.3
+shrinking /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3/bin/cecc-client-4.0.3
+shrinking /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3/bin/cec-client-4.0.3
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3/lib  /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3/bin
+patching script interpreter paths in /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3
+checking for references to /build in /nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3...
+/nix/store/4y0r3wrkkb5chk3r0simni201rl5nbcf-libcec-4.0.3
 ```
