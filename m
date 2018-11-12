@@ -1,17 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] argp-standalone: init at 1.3
-Date: Mon, 12 Nov 2018 04:10:15 +0000
-Message-ID: <48738.c437747694@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 04:10:24 +0000
+Message-ID: <48738.c437747722@nixpkgs.nixlore.dev>
 In-Reply-To: <48738@nixpkgs.nixlore.dev>
 References: <48738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48738#issuecomment-437747694
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48738#issuecomment-437747722
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's see how well it builds (as a formality)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48738&attempt_id=fe067a24-3196-4c07-9a2b-b8189f94e9e8)
 
-@GrahamcOfBorg build argp-standalone
+The following builds were skipped because they don't evaluate on x86_64-linux: argp-standalone
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
