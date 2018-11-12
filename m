@@ -1,39 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python: pycryptodomex: 3.6.6 -> 3.7.0
-Date: Mon, 12 Nov 2018 13:19:19 +0000
-Message-ID: <50269.patch.1d5f620188eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python: pycryptopp: 0.6.0.1206569328141510525648634803928199668821045408958 -> 0.7.1.869544967005693312591928092448767568728501330214
+Date: Mon, 12 Nov 2018 13:19:20 +0000
+Message-ID: <50269.patch.389d863b72c9@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/1d5f620188ebf114b115faf3e96e3f118ce11c6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/389d863b72c9e086f448f2e3d029e50386f4bfdc
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycryptodomex/default.nix | 4 ++--
+ pkgs/development/python-modules/pycryptopp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
-index f3f439bc4a5c..27dfd64648cc 100644
---- a/pkgs/development/python-modules/pycryptodomex/default.nix
-+++ b/pkgs/development/python-modules/pycryptodomex/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/python-modules/pycryptopp/default.nix b/pkgs/development/python-modules/pycryptopp/default.nix
+index 785da4f6dc88..06045a58393a 100644
+--- a/pkgs/development/python-modules/pycryptopp/default.nix
++++ b/pkgs/development/python-modules/pycryptopp/default.nix
+@@ -10,12 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "pycryptodomex";
--  version = "3.6.6";
-+  version = "3.7.0";
- 
-   meta = {
-     description = "A self-contained cryptographic library for Python";
-@@ -12,6 +12,6 @@ buildPythonPackage rec {
+   pname = "pycryptopp";
+-  version = "0.6.0.1206569328141510525648634803928199668821045408958";
++  version = "0.7.1.869544967005693312591928092448767568728501330214";
+   disabled = isPy3k || isPyPy;  # see https://bitbucket.org/pypy/pypy/issue/1190/
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d0d448484e161786922b41e112b5d7cf76ef5f0c725ea5107ef866bb14a38b12";
-+    sha256 = "9f11823636128acbe4e17c35ff668f4d0a9f3133450753a0675525b6413aa1b0";
+-    sha256 = "0n90h1yg7bfvlbhnc54xb6dbqm286ykaksyg04kxlhyjgf8mhq8i";
++    sha256 = "08ad57a1a39b7ed23c173692281da0b8d49d98ad3dcc09f8cca6d901e142699f";
    };
- }
+ 
+   # Prefer crypto++ library from the Nix store over the one that's included
