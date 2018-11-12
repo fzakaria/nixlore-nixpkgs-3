@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Cross-Compiling: alpha-embedded Support Added
-Date: Mon, 12 Nov 2018 20:57:24 +0000
-Message-ID: <50282.merged.1542056244@nixpkgs.nixlore.dev>
-In-Reply-To: <50282@nixpkgs.nixlore.dev>
-References: <50282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netselect: 0.3 -> 0.4
+Date: Mon, 12 Nov 2018 21:05:08 +0000
+Message-ID: <50283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50282
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50283
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffa75ae405839dec9971938f50b48c445a388696.
+###### Motivation for this change
+
+Pkg update
+and fetch from GH repo since http://alumnit.ca/~apenwarr/netselect/ is gone
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50283
+base-commit: ffa75ae405839dec9971938f50b48c445a388696
