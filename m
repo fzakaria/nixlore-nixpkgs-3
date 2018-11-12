@@ -1,25 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nextcloud: add openFirewall setting
-Date: Mon, 12 Nov 2018 06:12:09 +0000
-Message-ID: <50256.c437768042@nixpkgs.nixlore.dev>
-In-Reply-To: <50256@nixpkgs.nixlore.dev>
-References: <50256@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 06:21:10 +0000
+Message-ID: <50256.rc232544352@nixpkgs.nixlore.dev>
+In-Reply-To: <50256.patch.bc11a5dc2431@nixpkgs.nixlore.dev>
+References: <50256@nixpkgs.nixlore.dev> <50256.patch.bc11a5dc2431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256#issuecomment-437768042
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256#discussion_r232544352
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50256&attempt_id=7a450081-1fe5-496b-8e99-0362d6ca7697)
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -50,6 +53,13 @@ in {
+>        default = false;
+>        description = "Enable if there is a TLS terminating proxy in front of nextcloud.";
+>      };
+> +    openFirewall = mkOption {
+> +      type = types.bool;
+> +      default = true;
 
-Attempted: nextcloud
-
-Partial log (click to expand)
-```
-these paths will be fetched (39.44 MiB download, 164.62 MiB unpacked):
-  /nix/store/q437s4v9456ppvfyq8wndp5c6rdq563g-nextcloud-14.0.3
-copying path '/nix/store/q437s4v9456ppvfyq8wndp5c6rdq563g-nextcloud-14.0.3' from 'https://cache.nixos.org'...
-/nix/store/q437s4v9456ppvfyq8wndp5c6rdq563g-nextcloud-14.0.3
-```
+I'm pretty sure we don't want `openFirewall` to default to `true`: sshd is the exception to the rule, and while it could make sense to provide the `openFirewall` option, having it defaulting to opening the firewall would be unexpected and potentially a source of security issues (because people wouldn't expect their nextcloud to be opened to the whole internet).
