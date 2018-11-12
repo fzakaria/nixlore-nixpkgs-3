@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python: QtAwesome: 0.5.1 -> 0.5.2
-Date: Mon, 12 Nov 2018 13:20:08 +0000
-Message-ID: <50269.patch.af974d9f2d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python: queuelib: 1.4.2 -> 1.5.0
+Date: Mon, 12 Nov 2018 13:20:09 +0000
+Message-ID: <50269.patch.490891709425@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/af974d9f2d6e1961ce7aa1ad6d91e2bbccf10f1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/4908917094255af6e0b1627129098f33ebe6114b
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qtawesome/default.nix | 4 ++--
+ pkgs/development/python-modules/queuelib/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtawesome/default.nix b/pkgs/development/python-modules/qtawesome/default.nix
-index 69dd88f6a6c5..cf292b56f644 100644
---- a/pkgs/development/python-modules/qtawesome/default.nix
-+++ b/pkgs/development/python-modules/qtawesome/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/queuelib/default.nix b/pkgs/development/python-modules/queuelib/default.nix
+index e80235bcdad6..dbcdd4c5924e 100644
+--- a/pkgs/development/python-modules/queuelib/default.nix
++++ b/pkgs/development/python-modules/queuelib/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "QtAwesome";
--  version = "0.5.1";
-+  version = "0.5.2";
+   pname = "queuelib";
+-  version = "1.4.2";
++  version = "1.5.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "15n6ywfkx5vap0bvayh6n572kw5fkqnzpq5ga4a4d7v52nnxbba1";
-+    sha256 = "f415688877b65822d65cb2d9e9e198b37992f4e0ce7778439d14fbea6b4fb4ac";
+-    sha256 = "a6829918157ed433fafa87b0bb1e93e3e63c885270166db5884a02c34c86f914";
++    sha256 = "42b413295551bdc24ed9376c1a2cd7d0b1b0fa4746b77b27ca2b797a276a1a17";
    };
  
-   propagatedBuildInputs = [ qtpy six pyside ];
+   buildInputs = [ pytest ];
