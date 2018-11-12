@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nextcloud: add openFirewall setting
-Date: Mon, 12 Nov 2018 06:40:38 +0000
-Message-ID: <50256.rc232547041@nixpkgs.nixlore.dev>
-In-Reply-To: <50256.rc232544352@nixpkgs.nixlore.dev>
-References: <50256@nixpkgs.nixlore.dev> <50256.rc232544352@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 06:46:55 +0000
+Message-ID: <50256.rc232547871@nixpkgs.nixlore.dev>
+In-Reply-To: <50256.rc232544749@nixpkgs.nixlore.dev>
+References: <50256@nixpkgs.nixlore.dev> <50256.rc232544749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256#discussion_r232547041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256#discussion_r232547871
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,5 @@ Content-Transfer-Encoding: 8bit
 >        description = "Enable if there is a TLS terminating proxy in front of nextcloud.";
 >      };
 > +    openFirewall = mkOption {
-> +      type = types.bool;
-> +      default = true;
 
-Oh my bad I definitely wanted to set it to false but forgot.
+IMO it would make sense th have the setting for both modules (with nextcloud passing it to nginx if nginx is enabled). Now if that slows evaluation, that looks bad xD
