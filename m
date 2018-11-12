@@ -1,23 +1,21 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
-Date: Mon, 12 Nov 2018 10:51:25 +0000
-Message-ID: <50262.rc232611387@nixpkgs.nixlore.dev>
-In-Reply-To: <50262.patch.cf693f71f511@nixpkgs.nixlore.dev>
-References: <50262@nixpkgs.nixlore.dev> <50262.patch.cf693f71f511@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "androidsdk: 25.2.5 -> 26.1.1, license agreement"
+Date: Mon, 12 Nov 2018 11:03:02 +0000
+Message-ID: <50263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232611387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50263
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
->      inherit src;
->  
->      nodejs = nodejs-8_x;
-> -    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
-> +    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
+This reverts commit 950608bae0b4fd15d603c5ec4686c170df85a1d3.
 
-I got: 0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0
+This broke the emulator: https://github.com/NixOS/nixpkgs/pull/49515#issuecomment-435571663
+
+cc @clefru @nicknovitski
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50263
+base-commit: 7cedee3c792404362b4adb93b1dd540029780e4c
