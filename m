@@ -1,34 +1,32 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-build-vms: fix syntax error
-Date: Mon, 12 Nov 2018 15:41:21 +0000
-Message-ID: <50275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-build-vms: fix syntax error
+Date: Mon, 12 Nov 2018 15:41:22 +0000
+Message-ID: <50275.patch.27a5427526b5@nixpkgs.nixlore.dev>
+In-Reply-To: <50275@nixpkgs.nixlore.dev>
+References: <50275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50275/commits/27a5427526b5544496535703ce78c7c1da1eb153
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Introduced by https://github.com/NixOS/nixpkgs/commit/6c68fbd4e1f8beac39cb1f499ff90c78256262d6
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/installer/tools/nixos-build-vms/build-vms.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50275
-base-commit: 1b35b1c73a47280cffa1ab256ababdbe5b021eaa
+diff --git a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+index 4d6da849f237..2625f7661b78 100644
+--- a/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
++++ b/nixos/modules/installer/tools/nixos-build-vms/build-vms.nix
+@@ -7,7 +7,7 @@ let nodes = import networkExpr; in
+ 
+ with import ../../../../lib/testing.nix {
+   inherit system;
+-  pkgs = import ../.. { inherit system config; }
++  pkgs = import ../.. { inherit system config; };
+ };
+ 
+ (makeTest { inherit nodes; testScript = ""; }).driver
