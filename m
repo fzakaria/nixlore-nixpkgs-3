@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] pythonPackages.google-cloud-*: init all 37 modules
-Date: Mon, 12 Nov 2018 19:02:24 +0000
-Message-ID: <49657.c437993182@nixpkgs.nixlore.dev>
-In-Reply-To: <49657@nixpkgs.nixlore.dev>
-References: <49657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openshift: 3.10 -> 3.11
+Date: Mon, 12 Nov 2018 23:41:10 +0000
+Message-ID: <49613.c438071896@nixpkgs.nixlore.dev>
+In-Reply-To: <49613@nixpkgs.nixlore.dev>
+References: <49613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49657#issuecomment-437993182
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49613#issuecomment-438071896
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. Ready for merge. Only added new packages and will allow access to the newer `google-cloud` python apis.
+@GrahamcOfBorg build openshift
