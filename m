@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python: pymatgen: 2018.9.30 -> 2018.10.18
-Date: Mon, 12 Nov 2018 13:19:31 +0000
-Message-ID: <50269.patch.b76470436085@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python: pymongo: 3.7.1 -> 3.7.2
+Date: Mon, 12 Nov 2018 13:19:32 +0000
+Message-ID: <50269.patch.b3fa416bb912@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/b764704360850999191464a04d140cb4fcb9c4f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/b3fa416bb91236350a5f4e2980518272f3a681c2
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymatgen/default.nix | 4 ++--
+ pkgs/development/python-modules/pymongo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymatgen/default.nix b/pkgs/development/python-modules/pymatgen/default.nix
-index 1365cc4aeb64..8e64d5cb11d5 100644
---- a/pkgs/development/python-modules/pymatgen/default.nix
-+++ b/pkgs/development/python-modules/pymatgen/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index 9c8bf84e7c55..392a0ec580fe 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -2,12 +2,12 @@
  
  buildPythonPackage rec {
-   pname = "pymatgen";
--  version = "2018.9.30";
-+  version = "2018.10.18";
+   pname = "pymongo";
+-  version = "3.7.1";
++  version = "3.7.2";
+   name  = "${pname}-${version}";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "08c8da84beec153c0ad7acc47e67245e2d6598169e9803b82bd53131a67293be";
-+    sha256 = "cf9e030abafc4cd7c33847acf4bf0677bfc707f68fed48469c672d1980a8ceb9";
+-    sha256 = "f14fb6c4058772a0d74d82874d3b89d7264d89b4ed7fa0413ea0ef8112b268b9";
++    sha256 = "8c74e2a9b594f7962c62cef7680a4cb92a96b4e6e3c2f970790da67cc0213a7e";
    };
  
-   nativeBuildInputs = [ glibcLocales ];
+   doCheck = false;
