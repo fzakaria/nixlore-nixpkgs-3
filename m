@@ -1,15 +1,21 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.async_generator: fix build on python3.5
-Date: Mon, 12 Nov 2018 23:26:28 +0000
-Message-ID: <50285.c438067806@nixpkgs.nixlore.dev>
-In-Reply-To: <50285@nixpkgs.nixlore.dev>
-References: <50285@nixpkgs.nixlore.dev>
+Subject: Re: python-msgpack test fails when building on my machine due to encoding
+Date: Mon, 12 Nov 2018 23:26:37 +0000
+Message-ID: <50231.c438067850@nixpkgs.nixlore.dev>
+In-Reply-To: <50231@nixpkgs.nixlore.dev>
+References: <50231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50285#issuecomment-438067806
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50231#issuecomment-438067850
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python35Packages.async_generator
+OK, here I have a thing for people to try.
+
+`NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/19fc6daa537.tar.gz nix-build -E 'with import <nixpkgs> {}; python27Packages.pyopenssl' --check`
+
+fails for me, but leaving away `--check` downloads it from cache.nixos.org.
+
+Can anybody try whether they can reproduce that?
