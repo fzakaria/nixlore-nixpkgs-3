@@ -1,64 +1,43 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DynamicUser is broken
-Date: Mon, 12 Nov 2018 15:39:25 +0000
-Message-ID: <50273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] home-assistant: add support for waze, bluetooth tracker and IFTTT
+Date: Mon, 12 Nov 2018 15:39:32 +0000
+Message-ID: <50274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50274
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Currently, `DynamicUser` seems to be broken.  I thought this was a systemd
-issue, but they claim it's because we misconfigured `nss-systemd`. 
-https://github.com/systemd/systemd/issues/10740
+A few missing python modules needed for HA.
 
-However, I thought we configured this correctly since `18.09` since this commit
-https://github.com/NixOS/nixpkgs/commit/72a64ea4f1f32d77b1fd34eb07efc904ae415f6b
+Status:
+ - waze works
+ - IFTTT was tested ages ago and worked but I'm no longer using it
+ - bluetooth has not been tested yet
 
-and 
+Cc: @dotlambda
 
-```
-[arian@t430s:~/Projects/rfcs]$ cat /etc/nsswitch.conf 
-passwd:    files mymachines systemd
-group:     files mymachines systemd
-shadow:    files
+The ```bt_proximity``` package is pulled from GH instead of pypi as pypi only has a precompiled wheel.
 
-hosts:     files mymachines dns myhostname
-networks:  files
+###### Things done
 
-ethers:    files
-services:  files
-protocols: files
-rpc:       files
-```
-
-seems to indeed confirm this. Yet `DynamicUser` is still currently broken in `18.09`.
-
-I have a feeling `nscd` isn't correctly loading `nss_modules` that aren't shipped with `glibc`.
-This would mean `mymachines` and `myhostname` aren't loaded either if that's the case
-
-
-
-### Steps to reproduce
-
-```
-$ sudo systemd-run --pty --property=DynamicUser=yes --property=User=iamatest whoami
-Running as unit: run-u347.service
-Press ^] three times within 1s to disconnect TTY.
-/run/current-system/sw/bin/whoami: cannot find name for user ID 63915
-
-```
-
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50273
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50274
+base-commit: 5b4044ab55a544c5e690e174619aae07c1ef06f2
