@@ -1,19 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minecraft-server: 1.12.2 -> 1.13.2 + service refactor
-Date: Mon, 12 Nov 2018 20:57:30 +0000
-Message-ID: <45412.c438025977@nixpkgs.nixlore.dev>
-In-Reply-To: <45412@nixpkgs.nixlore.dev>
-References: <45412@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 23:16:56 +0000
+Message-ID: <45412.rc232845181@nixpkgs.nixlore.dev>
+In-Reply-To: <45412.patch.58c89ec26a5d@nixpkgs.nixlore.dev>
+References: <45412@nixpkgs.nixlore.dev> <45412.patch.58c89ec26a5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45412#issuecomment-438025977
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45412#discussion_r232845181
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil I have made all of the changes that you requested. I have also tested that it works on my local machine.
+> diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
+> @@ -36,6 +73,34 @@ in
+> [...]
+> +          defaultServerProperties
+> +        '';
+> +      };
+> +
+> +      package = mkOption {
+> +        type = types.package;
+> +        default = pkgs.minecraft-server;
+> +        example = pkgs.minecraft-server_1_12_2;
 
-Support for all most recent minecraft versions: 1.12.2, 1.13.0, 1.13.1, 1.13.2
-
-Adding options for setting server properties. Everything is backed up if overwritten. Can easily control the version of minecraft-server running with `services.minecraft-server.package`. Assertion to ensure that eula is agreed to.
+use `literalExample "pkgs.minecraft-server_1_12_2"` otherwise this will turn into a store path and cause the manual to depend on the package.
