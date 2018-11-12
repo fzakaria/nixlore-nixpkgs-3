@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python: pydenticon: 0.2 -> 0.3.1
-Date: Mon, 12 Nov 2018 13:19:21 +0000
-Message-ID: <50269.patch.a9619528c56a@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python: pydot_ng: 1.0.0 -> 2.0.0
+Date: Mon, 12 Nov 2018 13:19:22 +0000
+Message-ID: <50269.patch.ebaaccbd2d44@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/a9619528c56a50462048cbae05a6d61ac1a40fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/ebaaccbd2d4434cdb5b64b46c29620b9c3ece54b
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydenticon/default.nix | 4 ++--
+ pkgs/development/python-modules/pydot_ng/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydenticon/default.nix b/pkgs/development/python-modules/pydenticon/default.nix
-index f217b68808c5..9b650181e8ca 100644
---- a/pkgs/development/python-modules/pydenticon/default.nix
-+++ b/pkgs/development/python-modules/pydenticon/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/pydot_ng/default.nix b/pkgs/development/python-modules/pydot_ng/default.nix
+index a96c03bed4f1..ba754e9959bf 100644
+--- a/pkgs/development/python-modules/pydot_ng/default.nix
++++ b/pkgs/development/python-modules/pydot_ng/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "pydenticon";
--  version = "0.2";
-+  version = "0.3.1";
+   pname = "pydot_ng";
+-  version = "1.0.0";
++  version = "2.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "035dawcspgjw2rksbnn863s7b0i9ac8cc1nshshvd1l837ir1czp";
-+    sha256 = "2ef363cdd6f4f0193ce62257486027e36884570f6140bbde51de72df321b77f1";
+-    sha256 = "0h8k8wlzvnb40v4js7afgfyhp3wasmb1kg4gr6z7ck63iv8fq864";
++    sha256 = "8c8073b97aa7030c28118961e2c6c92f046e4cb57aeba7df87146f7baa6530c5";
    };
  
-   propagatedBuildInputs = [ pillow mock ];
+   buildInputs = [ pytest unittest2 ];
