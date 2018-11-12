@@ -1,43 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polar-bookshelf: 1.0.11 -> 1.0.13
-Date: Mon, 12 Nov 2018 01:06:57 +0000
-Message-ID: <50238.c437723570@nixpkgs.nixlore.dev>
-In-Reply-To: <50238@nixpkgs.nixlore.dev>
-References: <50238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_custom should accept a list of kernel patches
+Date: Mon, 12 Nov 2018 01:28:26 +0000
+Message-ID: <50241.c437725778@nixpkgs.nixlore.dev>
+In-Reply-To: <50241@nixpkgs.nixlore.dev>
+References: <50241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50238#issuecomment-437723570
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50241#issuecomment-437725778
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@noneucat
-
-Currently the desktop files `Exec` is
-```
- Exec="/opt/Polar Bookshelf/polar-bookshelf" %U
-```
-
-Which is a non-existent path.
-
-This can be patched easily within the `installPhase` thusly:
-```diff
-diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
-index 445dd84c707..cf5dd679f68 100644
---- a/pkgs/applications/misc/polar-bookshelf/default.nix
-+++ b/pkgs/applications/misc/polar-bookshelf/default.nix
-@@ -70,6 +70,10 @@ stdenv.mkDerivation rec {
-     mv usr/share/* $out/share/
- 
-     ln -s $out/share/polar-bookshelf/polar-bookshelf $out/bin/polar-bookshelf
-+
-+    # Correct desktop file `Exec`
-+    substituteInPlace $out/share/applications/polar-bookshelf.desktop \
-+      --replace "/opt/Polar Bookshelf/polar-bookshelf" "$out/bin/polar-bookshelf"
-   '';
- 
-   preFixup = ''
-```
-
-Other than that the binary executes properly.
+I feel like for this kind of more advanced stuff you should directly use ` linuxPackagesFor (pkgs.linuxManualConfig {` or instead forward all arguments` { ... } @ args:  ... pkgs.linuxManualConfig { inherit args; }`, the function being small, it should be easy for its users to look for what parameters are available.
