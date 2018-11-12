@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python: pycparser: 2.18 -> 2.19
-Date: Mon, 12 Nov 2018 13:19:17 +0000
-Message-ID: <50269.patch.14a94a202ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python: pycryptodome: 3.6.6 -> 3.7.0
+Date: Mon, 12 Nov 2018 13:19:18 +0000
+Message-ID: <50269.patch.a06ca0aa34ae@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/14a94a202ad5ccd3da09bf35ddc3983920a3992b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/a06ca0aa34ae2a301232cfd6cf4425813fba3883
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycparser/default.nix | 4 ++--
+ pkgs/development/python-modules/pycryptodome/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycparser/default.nix b/pkgs/development/python-modules/pycparser/default.nix
-index 4a0dbe878f66..4845c625652f 100644
---- a/pkgs/development/python-modules/pycparser/default.nix
-+++ b/pkgs/development/python-modules/pycparser/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index 5b729182ca87..59446a4dc485 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchPypi, buildPythonPackage }:
  
  buildPythonPackage rec {
-   pname = "pycparser";
--  version = "2.18";
-+  version = "2.19";
+-  version = "3.6.6";
++  version = "3.7.0";
+   pname = "pycryptodome";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "99a8ca03e29851d96616ad0404b4aad7d9ee16f25c9f9708a11faf2810f7b226";
-+    sha256 = "a988718abfad80b6b157acce7bf130a30876d27603738ac39f140993246b25b3";
+-    sha256 = "b3cb4af317d9b84f6df50f0cfa6840ba69556af637a83fd971537823e13d601a";
++    sha256 = "4444a26fc3830c0d438bca6975ff10d1eb9c0b88f747fdc25b5ab81fb46713d7";
    };
  
-   checkPhase = ''
+   meta = {
