@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libredirect: Add preload wrapper for stat()
-Date: Mon, 12 Nov 2018 12:28:39 +0000
-Message-ID: <50267.c437861333@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 12:29:04 +0000
+Message-ID: <50267.c437861470@nixpkgs.nixlore.dev>
 In-Reply-To: <50267@nixpkgs.nixlore.dev>
 References: <50267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50267#issuecomment-437861333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50267#issuecomment-437861470
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50267&attempt_id=9485129b-a143-4133-8684-18fec1bc51d7)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50267&attempt_id=381853c5-aa54-49d7-a58c-a8d4efef6f22)
 
 Attempted: libredirect
 
 Partial log (click to expand)
 ```
-'libredirect.so' -> '/nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0/lib/libredirect.so'
+installing
+install: creating directory '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0'
+install: creating directory '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib'
+'libredirect.dylib' -> '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib/libredirect.dylib'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0
-shrinking /nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0/lib/libredirect.so
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0/lib
-patching script interpreter paths in /nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0
-checking for references to /build in /nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0...
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib
+patching script interpreter paths in /nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0
 running install tests
-/nix/store/by7v7vghrs0qk4wbcqmh0rsycw8dvbpj-libredirect-0
+/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0
 ```
