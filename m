@@ -1,34 +1,48 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nextcloud: add openFirewall setting
-Date: Mon, 12 Nov 2018 05:53:31 +0000
-Message-ID: <50256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloud: add an openFirewall boolean
+Date: Mon, 12 Nov 2018 05:53:32 +0000
+Message-ID: <50256.patch.9ba26d2f4f6a@nixpkgs.nixlore.dev>
+In-Reply-To: <50256@nixpkgs.nixlore.dev>
+References: <50256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256/commits/9ba26d2f4f6ae1c0b63dd81a0373e274d8db375c
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-adding openFirewall setting as is done for sshd so that the firewall ports get coupled with nextcloud (they get removed along with nextcloud => more secure).
-https://github.com/NixOS/nixpkgs/issues/48881
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+...similarly to sshd module.
 ---
+ nixos/modules/services/web-apps/nextcloud.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50256
-base-commit: 49df3150c71aee580c9a04c3482ad4b7d0552516
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index c7e97bbeba9a..f3590773376e 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -50,6 +50,13 @@ in {
+       default = false;
+       description = "Enable if there is a TLS terminating proxy in front of nextcloud.";
+     };
++    openFirewall = mkOption {
++      type = types.bool;
++      default = true;
++      description = ''
++        Whether to automatically open the specified ports in the firewall.
++      '';
++    };
+ 
+     maxUploadSize = mkOption {
+       default = "512M";
+@@ -256,6 +263,10 @@ in {
+       ];
+     }
+ 
++    {
++      networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ 80 443 ] else [];
++    }
++
+     { systemd.timers."nextcloud-cron" = {
+         wantedBy = [ "timers.target" ];
+         timerConfig.OnBootSec = "5m";
