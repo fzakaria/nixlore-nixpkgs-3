@@ -1,15 +1,27 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools.buildImageWithNixDb: simplifications and switch to closure info
-Date: Mon, 12 Nov 2018 17:33:22 +0000
-Message-ID: <49414.merged.1542044002@nixpkgs.nixlore.dev>
-In-Reply-To: <49414@nixpkgs.nixlore.dev>
-References: <49414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NetLogo: init 6.0.4
+Date: Mon, 12 Nov 2018 17:45:25 +0000
+Message-ID: <49376.rc232752943@nixpkgs.nixlore.dev>
+In-Reply-To: <49376.rc232574536@nixpkgs.nixlore.dev>
+References: <49376@nixpkgs.nixlore.dev> <49376.rc232574536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49414
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49376#discussion_r232752943
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4456ce49c1e93aa54d4a1562f04aebc706fa8d.
+> diff --git a/pkgs/applications/science/misc/netlogo/default.nix b/pkgs/applications/science/misc/netlogo/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    sha256 = "0dcd9df4dfb218826a74f9df42163fa588908a1dfe58864106936f8dfb76acec";
+> +  };
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    mkdir -pv $out/share/netlogo
+> +    cp -rv app readme.md $out/share/netlogo
+
+It is some useful documentation, so maybe it can go to `$out/share/doc`.
