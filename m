@@ -1,17 +1,31 @@
-From: "bennylb" <bennylb@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inkscape: add scour as optional dependency
-Date: Mon, 12 Nov 2018 19:36:13 +0000
-Message-ID: <49903.c438003048@nixpkgs.nixlore.dev>
-In-Reply-To: <49903@nixpkgs.nixlore.dev>
-References: <49903@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 19:53:33 +0000
+Message-ID: <49903.rc232791267@nixpkgs.nixlore.dev>
+In-Reply-To: <49903.patch.d11a9b9a583c@nixpkgs.nixlore.dev>
+References: <49903@nixpkgs.nixlore.dev> <49903.patch.d11a9b9a583c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49903#issuecomment-438003048
-X-GitHub-Login: bennylb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49903#discussion_r232791267
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `scour` is available as a Python library since [961180a](https://github.com/NixOS/nixpkgs/commit/961180afc8ef4efd94487e2fc9d86b10a6099d93), so please rebase onto that.
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -3,10 +3,12 @@
+> [...]
+>  , libvisio, libcdr, libexif, potrace, cmake, hicolor-icon-theme
+> +, scourSupport ? false
+>  }:
+>  
+>  let
+> -  python2Env = python2.withPackages(ps: with ps; [ numpy lxml ]);
+> +  python2Env = python2.withPackages(ps: with ps;
+> +    [ numpy lxml ] ++ stdenv.lib.optional scourSupport ps.scour);
 
-Optional scour dependency now included in existing `python2Env` and rebased against current master
+I think this can be
+```
+stdenv.lib.optional scourSupport scour
+```
+because there's `with ps;`
