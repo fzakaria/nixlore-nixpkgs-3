@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.go-x11-client: init at 0.0.4.1
-Date: Sat, 10 Nov 2018 10:41:20 +0000
-Message-ID: <46885.closed.1541846480@nixpkgs.nixlore.dev>
-In-Reply-To: <46885@nixpkgs.nixlore.dev>
-References: <46885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.plyplus: init at 0.7.5
+Date: Mon, 12 Nov 2018 03:29:19 +0000
+Message-ID: <46845.c437741599@nixpkgs.nixlore.dev>
+In-Reply-To: <46845@nixpkgs.nixlore.dev>
+References: <46845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46885
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46845#issuecomment-437741599
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Built fine locally, can't see anything wrong, and all asked-for changes were made.
+
+Let's see how it copes on other platforms, as a formality.
+
+@GrahamcOfBorg build python2Packages.plyplus
