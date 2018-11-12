@@ -1,23 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.30.0 -> 1.30.1
-Date: Mon, 12 Nov 2018 23:34:01 +0000
-Message-ID: <50006.rc232848442@nixpkgs.nixlore.dev>
-In-Reply-To: <50006.patch.934e48940199@nixpkgs.nixlore.dev>
-References: <50006@nixpkgs.nixlore.dev> <50006.patch.934e48940199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.cvxopt: 1.2.1 -> 1.2.2
+Date: Mon, 12 Nov 2018 23:40:08 +0000
+Message-ID: <49994.c438071584@nixpkgs.nixlore.dev>
+In-Reply-To: <49994@nixpkgs.nixlore.dev>
+References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50006#discussion_r232848442
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-438071584
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/bootstrap.nix b/pkgs/development/compilers/rust/bootstrap.nix
-> @@ -3,16 +3,16 @@
->  let
->    # Note: the version MUST be one version prior to the version we're
->    # building
-> -  version = "1.29.2";
-> +  version = "1.30.0";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=9f36deee-bf59-483f-a801-2b9ef1b5c070)
 
-@grahamc  one major version? You said people from `#rust` told you that.
+Attempted: python36Packages.cvxopt, suitesparse
+
+Partial log (click to expand)
+```
+21: -3.1605e+02 -3.1621e+02  2e+00  4e-06  3e-04  5e-03
+22: -3.1548e+02 -3.1553e+02  7e-01  1e-06  8e-05  1e-03
+23: -3.1537e+02 -3.1540e+02  5e-01  7e-07  5e-05  9e-04
+24: -3.1536e+02 -3.1540e+02  9e-01  9e-07  7e-05  2e-03
+25: -3.1533e+02 -3.1536e+02  5e-01  7e-07  6e-05  1e-03
+26: -3.1515e+02 -3.1517e+02  3e-01  3e-07  2e-05  7e-04
+27: -3.1503e+02 -3.1504e+02  3e-02  3e-08  2e-06  8e-05
+28: -3.1502e+02 -3.1502e+02  3e-04  3e-10  3e-08  8e-07
+29: -3.1502e+02 -3.1502e+02  3e-06  3e-12  3e-10  8e-09
+Optimal solution found.
+```
