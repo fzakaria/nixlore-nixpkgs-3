@@ -1,37 +1,17 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-filters: add all needed execve runtime paths
-Date: Mon, 12 Nov 2018 17:12:23 +0000
-Message-ID: <50277.patch.2d90c04dfe4f@nixpkgs.nixlore.dev>
-In-Reply-To: <50277@nixpkgs.nixlore.dev>
-References: <50277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "androidsdk: 25.2.5 -> 26.1.1, license agreement"
+Date: Mon, 12 Nov 2018 17:13:45 +0000
+Message-ID: <50263.c437959724@nixpkgs.nixlore.dev>
+In-Reply-To: <50263@nixpkgs.nixlore.dev>
+References: <50263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50277/commits/2d90c04dfe4f305adbcc51954b497175a1aa5c2b
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50263#issuecomment-437959724
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise cupsd reports errors that e.g. `gs` cannot be
-found (provided it’s not available in the system closure PATH).
----
- pkgs/misc/cups/filters.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@Mic92 #50276 has the changes from #49515 with my fixup applied.
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index bc4fec959263..9eeadda73fc8 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -35,8 +35,12 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   configureFlags = [
-+    # TODO(Profpatsch): mupdf support
-     "--with-pdftops=pdftops"
-     "--with-pdftops-path=${poppler_utils}/bin/pdftops"
-+    "--with-gs-path=${ghostscript}/bin/gs"
-+    "--with-pdftocairo-path=${poppler_utils}/bin/pdftocairo"
-+    "--with-ippfind-path=${cups}/bin/ippfind"
-     "--enable-imagefilters"
-     "--with-rcdir=no"
-     "--with-shell=${stdenv.shell}"
+I've been using the emulator quite a bit without any serious problems, so it may be a good alternative to reverting.
