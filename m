@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python: pytest-rerunfailures: 4.1 -> 4.2
-Date: Mon, 12 Nov 2018 13:19:52 +0000
-Message-ID: <50269.patch.c0fc75e2714b@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] python: pytest-xdist: 1.23.2 -> 1.24.0
+Date: Mon, 12 Nov 2018 13:19:53 +0000
+Message-ID: <50269.patch.61d1f39aacac@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/c0fc75e2714b71128e82a5fa28fbd318f6692e1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/61d1f39aacaca9dd88470088f96d3e2b15a5c838
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-rerunfailures/default.nix           | 4 ++--
+ pkgs/development/python-modules/pytest-xdist/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-rerunfailures/default.nix b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-index d71cc420d59b..756bd19933dd 100644
---- a/pkgs/development/python-modules/pytest-rerunfailures/default.nix
-+++ b/pkgs/development/python-modules/pytest-rerunfailures/default.nix
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index 71d4df4a0c55..d592411aa780 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
 @@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "pytest-rerunfailures";
--  version = "4.1";
-+  version = "4.2";
+   pname = "pytest-xdist";
+-  version = "1.23.2";
++  version = "1.24.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "be6bf93ed618c8899aeb6721c24f8009c769879a3b4931e05650f3c173ec17c5";
-+    sha256 = "97216f8a549f74da3cc786236d9093fbd43150a6fbe533ba622cb311f7431774";
+-    sha256 = "1ef0d05c905cfa0c5442c90e9e350e65c6ada120e33a00a066ca51c89f5f869a";
++    sha256 = "8e188d13ce6614c7a678179a76f46231199ffdfe6163de031c17e62ffa256917";
    };
  
-   checkInputs = [ mock ];
+   nativeBuildInputs = [ setuptools_scm ];
