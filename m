@@ -1,63 +1,40 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.pyfttt: init at 0.3.2
-Date: Mon, 12 Nov 2018 15:39:33 +0000
-Message-ID: <50274.patch.ff795bd45fa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] home-assistant: use pyfttt
+Date: Mon, 12 Nov 2018 15:39:34 +0000
+Message-ID: <50274.patch.f535f7e2a119@nixpkgs.nixlore.dev>
 In-Reply-To: <50274@nixpkgs.nixlore.dev>
 References: <50274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50274/commits/ff795bd45fa0ad6f40d3606c604c471da6f78ea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50274/commits/f535f7e2a119236ef8b2aa5c6005247f7782254c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyfttt/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyfttt/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyfttt/default.nix b/pkgs/development/python-modules/pyfttt/default.nix
-new file mode 100644
-index 000000000000..44d6679e47c3
---- /dev/null
-+++ b/pkgs/development/python-modules/pyfttt/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, requests }:
-+
-+buildPythonPackage rec {
-+  pname = "pyfttt";
-+  version = "0.3.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10iq7c9c832ssl2xrvf62xf7znfvqzax6sq8ppsibq6wpb8dlnj5";
-+  };
-+
-+  propagatedBuildInputs = [ requests ];
-+
-+  # tests need a server to run against
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Package for sending events to the IFTTT Webhooks Channel";
-+    homepage = https://github.com/briandconnelly/pyfttt;
-+    maintainers = with maintainers; [ peterhoeg ];
-+    license = licenses.bsd2;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 05ac04a22bce..bb338bcc5a24 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -512,6 +512,8 @@ in {
- 
-   pyfakefs = callPackage ../development/python-modules/pyfakefs {};
- 
-+  pyfttt = callPackage ../development/python-modules/pyfttt { };
-+
-   pygame = callPackage ../development/python-modules/pygame { };
- 
-   pygame-git = callPackage ../development/python-modules/pygame/git.nix { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 01232bd94704..35790edf9d36 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -20,7 +20,7 @@
+     "alarm_control_panel.envisalink" = ps: with ps; [  ];
+     "alarm_control_panel.homematicip_cloud" = ps: with ps; [  ];
+     "alarm_control_panel.ialarm" = ps: with ps; [  ];
+-    "alarm_control_panel.ifttt" = ps: with ps; [ aiohttp-cors ];
++    "alarm_control_panel.ifttt" = ps: with ps; [ aiohttp-cors pyfttt ];
+     "alarm_control_panel.manual" = ps: with ps; [  ];
+     "alarm_control_panel.manual_mqtt" = ps: with ps; [ paho-mqtt ];
+     "alarm_control_panel.mqtt" = ps: with ps; [ paho-mqtt ];
+@@ -477,7 +477,7 @@
+     "hue.const" = ps: with ps; [  ];
+     "hue.errors" = ps: with ps; [  ];
+     "hydrawise" = ps: with ps; [  ];
+-    "ifttt" = ps: with ps; [ aiohttp-cors ];
++    "ifttt" = ps: with ps; [ aiohttp-cors pyfttt ];
+     "ihc" = ps: with ps; [  ];
+     "ihc.const" = ps: with ps; [  ];
+     "ihc.ihcdevice" = ps: with ps; [  ];
