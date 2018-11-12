@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python: sexpdata: 0.0.2 -> 0.0.3
-Date: Mon, 12 Nov 2018 13:20:34 +0000
-Message-ID: <50269.patch.a93242cfab86@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python: shippai: 0.2.4 -> 0.3.2
+Date: Mon, 12 Nov 2018 13:20:35 +0000
+Message-ID: <50269.patch.3eeeb8d30055@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/a93242cfab864a58225fda6ec4385c01c0bfb500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/3eeeb8d30055a1a8fa36a11c3f5caf7234f18b4d
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sexpdata/default.nix | 4 ++--
+ pkgs/development/python-modules/shippai/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sexpdata/default.nix b/pkgs/development/python-modules/sexpdata/default.nix
-index 97bb5b35b197..1e282f9660a8 100644
---- a/pkgs/development/python-modules/sexpdata/default.nix
-+++ b/pkgs/development/python-modules/sexpdata/default.nix
-@@ -5,11 +5,11 @@
- 
+diff --git a/pkgs/development/python-modules/shippai/default.nix b/pkgs/development/python-modules/shippai/default.nix
+index ffb221ffdc51..e038de58eff6 100644
+--- a/pkgs/development/python-modules/shippai/default.nix
++++ b/pkgs/development/python-modules/shippai/default.nix
+@@ -3,11 +3,11 @@
  buildPythonPackage rec {
-   pname = "sexpdata";
--  version = "0.0.2";
-+  version = "0.0.3";
+   pname = "shippai";
+   # Please make sure that vdirsyncer still builds if you update this package.
+-  version = "0.2.4";
++  version = "0.3.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "eb696bc66b35def5fb356de09481447dff4e9a3ed926823134e1d0f35eade428";
-+    sha256 = "1ac827a616c5e87ebb60fd6686fb86f8a166938c645f4089d92de3ffbdd494e0";
+-    sha256 = "87cc9899212d917031853becd7cb14808181289c3c329b1418e9b4b6aae93c80";
++    sha256 = "f27bdae352f696b0d86214b899cfbcae92aad2ccd2df12aab0cf23afeae6d164";
    };
  
-   doCheck = false;
+   meta = with stdenv.lib; {
