@@ -1,15 +1,23 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 3.1 -> 3.2
-Date: Mon, 12 Nov 2018 10:49:51 +0000
-Message-ID: <50261.merged.1542019791@nixpkgs.nixlore.dev>
-In-Reply-To: <50261@nixpkgs.nixlore.dev>
-References: <50261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
+Date: Mon, 12 Nov 2018 10:51:25 +0000
+Message-ID: <50262.rc232611387@nixpkgs.nixlore.dev>
+In-Reply-To: <50262.patch.cf693f71f511@nixpkgs.nixlore.dev>
+References: <50262@nixpkgs.nixlore.dev> <50262.patch.cf693f71f511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50261
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232611387
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cedee3c792404362b4adb93b1dd540029780e4c.
+> diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
+> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+>      inherit src;
+>  
+>      nodejs = nodejs-8_x;
+> -    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
+> +    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
+
+I got: 0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0
