@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] sphinx_1_2: use uppercase for override
-Date: Mon, 12 Nov 2018 13:22:24 +0000
-Message-ID: <50269.r173895602@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 13:23:12 +0000
+Message-ID: <50269.c437878050@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269#pullrequestreview-173895602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269#issuecomment-437878050
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Are you sure this version of sphinx is still needed? Maybe we can get rid of it by updating Arelle?
