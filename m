@@ -1,48 +1,47 @@
 From: "Matthieu Coudron" <mattator@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud: add an openFirewall boolean
-Date: Mon, 12 Nov 2018 05:53:32 +0000
-Message-ID: <50256.patch.9ba26d2f4f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud: improve doc around hostName
+Date: Mon, 12 Nov 2018 05:53:33 +0000
+Message-ID: <50256.patch.bc11a5dc2431@nixpkgs.nixlore.dev>
 In-Reply-To: <50256@nixpkgs.nixlore.dev>
 References: <50256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256/commits/9ba26d2f4f6ae1c0b63dd81a0373e274d8db375c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50256/commits/bc11a5dc24317df37d55b779d49145a82303743a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...similarly to sshd module.
+fix spelling hostName vs hostname.
+Mention nextcloud blocking if hostName wrongly set.
 ---
- nixos/modules/services/web-apps/nextcloud.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/modules/services/web-apps/nextcloud.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index c7e97bbeba9a..f3590773376e 100644
+index f3590773376e..1655992bcb1f 100644
 --- a/nixos/modules/services/web-apps/nextcloud.nix
 +++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -50,6 +50,13 @@ in {
-       default = false;
-       description = "Enable if there is a TLS terminating proxy in front of nextcloud.";
-     };
-+    openFirewall = mkOption {
-+      type = types.bool;
-+      default = true;
+@@ -38,7 +38,10 @@ in {
+     enable = mkEnableOption "nextcloud";
+     hostName = mkOption {
+       type = types.str;
+-      description = "FQDN for the nextcloud instance.";
 +      description = ''
-+        Whether to automatically open the specified ports in the firewall.
++        FQDN for the nextcloud instance. Automatically added to
++        <literal>extraTrustedDomains</literal> are accepted.
 +      '';
-+    };
- 
-     maxUploadSize = mkOption {
-       default = "512M";
-@@ -256,6 +263,10 @@ in {
-       ];
-     }
- 
-+    {
-+      networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ 80 443 ] else [];
-+    }
-+
-     { systemd.timers."nextcloud-cron" = {
-         wantedBy = [ "timers.target" ];
-         timerConfig.OnBootSec = "5m";
+     };
+     home = mkOption {
+       type = types.str;
+@@ -216,8 +219,8 @@ in {
+         default = [];
+         description = ''
+           Trusted domains, from which the nextcloud installation will be
+-          acessible.  You don't need to add
+-          <literal>services.nextcloud.hostname</literal> here.
++          acessible.  You don't need to add either localhost or
++          <literal>services.nextcloud.hostName</literal> here.
+         '';
+       };
+     };
