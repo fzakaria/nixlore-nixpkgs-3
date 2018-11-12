@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: sphinxcontrib-spelling: 2.2.0 -> 4.2.0
-Date: Mon, 12 Nov 2018 13:20:49 +0000
-Message-ID: <50269.patch.700a8ad99a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: sphinxcontrib-httpdomain: 1.5.0 -> 1.7.0
+Date: Mon, 12 Nov 2018 13:20:50 +0000
+Message-ID: <50269.patch.a97d7e4d9f16@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/700a8ad99a9bccf18e4c0a8a462fcbf920e194c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/a97d7e4d9f1678d08e6ca240e41561cd5670ffff
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinxcontrib-spelling/default.nix         | 4 ++--
+ .../python-modules/sphinxcontrib_httpdomain/default.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
-index 4d9a4b2ba94c..a67787f69336 100644
---- a/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-spelling/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix b/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
+index 8416e9b3d8d9..5173c54be34f 100644
+--- a/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib_httpdomain/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "sphinxcontrib-spelling";
--  version = "2.2.0";
-+  version = "4.2.0";
+   pname = "sphinxcontrib-httpdomain";
+-  version = "1.5.0";
++  version = "1.7.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1f0fymrk4kvhqs0vj9gay4lhacxkfrlrpj4gvg0p4wjdczplxd3z";
-+    sha256 = "44a9445b237ade895ae1fccbe6f41422489b1ffb2a026c1b78b0c1c1c229f9bf";
+-    sha256 = "0srg8lwf4m1hyhz942fcdfxh689xphndngiidb575qmfbi89gc7a";
++    sha256 = "ac40b4fba58c76b073b03931c7b8ead611066a6aebccafb34dc19694f4eb6335";
    };
  
-   propagatedBuildInputs = [ sphinx pyenchant pbr ];
+   propagatedBuildInputs = [ sphinx ];
