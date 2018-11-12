@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.bignums: enable for Coq version 8.9
-Date: Mon, 12 Nov 2018 11:50:29 +0000
-Message-ID: <50264.c437852022@nixpkgs.nixlore.dev>
-In-Reply-To: <50264@nixpkgs.nixlore.dev>
-References: <50264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] scikitlearn: 0.19.2 -> 0.20.0
+Date: Mon, 12 Nov 2018 12:07:43 +0000
+Message-ID: <50266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50264#issuecomment-437852022
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50266
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50264&attempt_id=a3ae1d0e-8f17-4e59-89ae-135a6c95df32)
+Re-enable tests, as upstream now uses pytest and it works.
 
-Attempted: coqPackages_8_9.bignums
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums
-shrinking /nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums/lib/coq/8.9/user-contrib/Bignums/bignums_syntax_plugin.cmxs
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums/lib
-patching script interpreter paths in /nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums
-checking for references to /build in /nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums...
-/nix/store/svkgkxf8y1m25z1lyw669r31w095yvdj-coq8.9-bignums
-```
+I needed the `output_dict` option for `sklearn.metrics.classification_report`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50266
+base-commit: 22a802584f1a77acfbb82ae6d04dc72c10d4fdd7
