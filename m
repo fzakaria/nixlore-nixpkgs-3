@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python: rabbitpy: 0.26.2 -> 1.0.0
-Date: Mon, 12 Nov 2018 13:20:10 +0000
-Message-ID: <50269.patch.b360de74e582@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python: rainbowstream: 1.3.7 -> 1.4.0
+Date: Mon, 12 Nov 2018 13:20:11 +0000
+Message-ID: <50269.patch.172d2029b63e@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/b360de74e582903ad8bb823bc94bf33ac05622ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/172d2029b63e5a159caad0fe60990f26ec0fab0c
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rabbitpy/default.nix | 4 ++--
+ pkgs/development/python-modules/rainbowstream/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rabbitpy/default.nix b/pkgs/development/python-modules/rabbitpy/default.nix
-index b9ec712759bd..9e6b9dc0d673 100644
---- a/pkgs/development/python-modules/rabbitpy/default.nix
-+++ b/pkgs/development/python-modules/rabbitpy/default.nix
-@@ -7,12 +7,12 @@
- }:
+diff --git a/pkgs/development/python-modules/rainbowstream/default.nix b/pkgs/development/python-modules/rainbowstream/default.nix
+index 53c0c148eea4..ca6e4614f33d 100644
+--- a/pkgs/development/python-modules/rainbowstream/default.nix
++++ b/pkgs/development/python-modules/rainbowstream/default.nix
+@@ -15,11 +15,11 @@
  
  buildPythonPackage rec {
--  version = "0.26.2";
-+  version = "1.0.0";
-   pname = "rabbitpy";
+   pname = "rainbowstream";
+-  version = "1.3.7";
++  version = "1.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0pgijv7mgxc4sm7p9s716dhl600l8isisxzyg4hz7ng1sk09p1w3";
-+    sha256 = "54d33746d0c6a686417cd354346803945df0740b39fb92842d259387100db126";
+-    sha256 = "0zpi1x3b535pwx8rkq57nnrb5d5ma65vvlalar9vi6ilp124x1w2";
++    sha256 = "16881d8bb15416389eeaf4ceee7a588069060c216b55e7602dbcff5134feb7cc";
    };
  
-   buildInputs = [ mock nose ];
+   patches = [ ./image.patch ];
