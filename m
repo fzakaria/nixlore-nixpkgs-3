@@ -1,25 +1,23 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python36Packages.cvxopt: 1.2.1 -> 1.2.2
-Date: Mon, 12 Nov 2018 23:40:08 +0000
-Message-ID: <49994.c438071584@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 23:40:57 +0000
+Message-ID: <49994.c438071830@nixpkgs.nixlore.dev>
 In-Reply-To: <49994@nixpkgs.nixlore.dev>
 References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-438071584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-438071830
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=9f36deee-bf59-483f-a801-2b9ef1b5c070)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=2f46452b-3560-43e4-b0bd-c43c7e708177)
 
 Attempted: python36Packages.cvxopt, suitesparse
 
 Partial log (click to expand)
 ```
-21: -3.1605e+02 -3.1621e+02  2e+00  4e-06  3e-04  5e-03
-22: -3.1548e+02 -3.1553e+02  7e-01  1e-06  8e-05  1e-03
 23: -3.1537e+02 -3.1540e+02  5e-01  7e-07  5e-05  9e-04
 24: -3.1536e+02 -3.1540e+02  9e-01  9e-07  7e-05  2e-03
 25: -3.1533e+02 -3.1536e+02  5e-01  7e-07  6e-05  1e-03
@@ -28,4 +26,6 @@ Partial log (click to expand)
 28: -3.1502e+02 -3.1502e+02  3e-04  3e-10  3e-08  8e-07
 29: -3.1502e+02 -3.1502e+02  3e-06  3e-12  3e-10  8e-09
 Optimal solution found.
+/nix/store/11zvbpdga7yh2mkx6jb5acax1xylim8i-python3.6-cvxopt-1.2.2
+/nix/store/ggh3f0kgm987ccryhwxspzzal0jr6jrb-suitesparse-5.3.0
 ```
