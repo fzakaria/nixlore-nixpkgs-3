@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libredirect: Add preload wrapper for stat()
-Date: Mon, 12 Nov 2018 12:29:04 +0000
-Message-ID: <50267.c437861470@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 12:29:30 +0000
+Message-ID: <50267.c437861615@nixpkgs.nixlore.dev>
 In-Reply-To: <50267@nixpkgs.nixlore.dev>
 References: <50267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50267#issuecomment-437861470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50267#issuecomment-437861615
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50267&attempt_id=381853c5-aa54-49d7-a58c-a8d4efef6f22)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50267&attempt_id=d5c17e33-958b-49d6-9c9c-607d81901f4e)
 
 Attempted: libredirect
 
 Partial log (click to expand)
 ```
-installing
-install: creating directory '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0'
-install: creating directory '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib'
-'libredirect.dylib' -> '/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib/libredirect.dylib'
+'libredirect.so' -> '/nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0/lib/libredirect.so'
 post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0/lib
-patching script interpreter paths in /nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0
+shrinking RPATHs of ELF executables and libraries in /nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0
+shrinking /nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0/lib/libredirect.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0/lib
+patching script interpreter paths in /nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0
+checking for references to /build in /nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0...
 running install tests
-/nix/store/828lrnr37riwy9i2pfgnp44b2kl43d2q-libredirect-0
+/nix/store/4bymfdk8a65xcdca17lfm9hxic03ibn1-libredirect-0
 ```
