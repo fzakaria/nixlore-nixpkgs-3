@@ -1,36 +1,27 @@
-From: "Valentin Heidelberger" <github@valentinsblog.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtube-dl: 2018.10.29 -> 2018.11.07
-Date: Mon, 12 Nov 2018 08:39:24 +0000
-Message-ID: <50260.patch.297149bacbf8@nixpkgs.nixlore.dev>
-In-Reply-To: <50260@nixpkgs.nixlore.dev>
-References: <50260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libredirect: Add support for Darwin
+Date: Mon, 12 Nov 2018 08:44:37 +0000
+Message-ID: <50246.rc232570844@nixpkgs.nixlore.dev>
+In-Reply-To: <50246.rc232567705@nixpkgs.nixlore.dev>
+References: <50246@nixpkgs.nixlore.dev> <50246.rc232567705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50260/commits/297149bacbf83f443318ef283ec85988d3695cc5
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#discussion_r232570844
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
+> @@ -5,15 +5,14 @@ stdenv.mkDerivation {
+> [...]
+>    unpackPhase = "cp ${./libredirect.c} libredirect.c";
+>  
+> -  buildPhase =
+> -    ''
+> -      gcc -Wall -std=c99 -O3 -shared libredirect.c -o libredirect.so -fPIC -ldl
+> -    '';
+> +  buildPhase = ''
+> +    $CC -Wall -std=c99 -O3 -shared libredirect.c -o libredirect.so -fPIC -ldl
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 8c08ee65805c..450d5c68245f 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -19,11 +19,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2018.10.29";
-+  version = "2018.11.07";
- 
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1ndkkpnmjdyz5gjjmvaf18761lxa2c0kypicm9bpqpaj7sdr9s27";
-+    sha256 = "1rvc2m2kbm2kycqsa7fkcg5gql9f0w3hn1a7jg48zzl06ayggxk9";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+We could use `stdenv.targetPlatform.extensions.sharedLibrary` here and at runtime we could use `stdenv.hostPlatform.extensions.sharedLibrary`. That way we at least don't need conditions.
