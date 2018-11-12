@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud doesn't create the needed groups
-Date: Mon, 12 Nov 2018 06:01:47 +0000
-Message-ID: <48881.reopened.1542002507@nixpkgs.nixlore.dev>
-In-Reply-To: <48881@nixpkgs.nixlore.dev>
-References: <48881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: init at 11.5.0
+Date: Mon, 12 Nov 2018 15:49:58 +0000
+Message-ID: <48911.c437930248@nixpkgs.nixlore.dev>
+In-Reply-To: <48911@nixpkgs.nixlore.dev>
+References: <48911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48881
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48911#issuecomment-437930248
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@selaux can you give this a try 👆?
