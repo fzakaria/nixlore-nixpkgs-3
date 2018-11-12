@@ -1,15 +1,15 @@
-From: "krav" <krav@users.noreply.github.com>
+From: "kbdave314" <kbdave314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to Ceph 13
-Date: Mon, 05 Nov 2018 09:30:32 +0000
-Message-ID: <42830.c435809284@nixpkgs.nixlore.dev>
-In-Reply-To: <42830@nixpkgs.nixlore.dev>
-References: <42830@nixpkgs.nixlore.dev>
+Subject: Re: Purescript fail to build on darwin
+Date: Mon, 12 Nov 2018 21:25:48 +0000
+Message-ID: <42833.c438033855@nixpkgs.nixlore.dev>
+In-Reply-To: <42833@nixpkgs.nixlore.dev>
+References: <42833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42830#issuecomment-435809284
-X-GitHub-Login: krav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42833#issuecomment-438033855
+X-GitHub-Login: kbdave314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good. I'll submit a PR for what I've got with the dashboard disabled, then we can revisit it when this makes it into a release.
+This isn't a solution, but I wrote [derivation](https://gist.github.com/kbdave314/53d699f2eda11fe0c5621e1e0603de37) for the Linux binary release to continue work until this gets fixed.
