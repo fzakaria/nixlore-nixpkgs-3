@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python: robotframework-selenium2library: 1.6.0 -> 3.0.0
-Date: Mon, 12 Nov 2018 13:20:24 +0000
-Message-ID: <50269.patch.06b39c2f6749@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python: ropper: 1.11.6 -> 1.11.8
+Date: Mon, 12 Nov 2018 13:20:25 +0000
+Message-ID: <50269.patch.c6228e69fb64@nixpkgs.nixlore.dev>
 In-Reply-To: <50269@nixpkgs.nixlore.dev>
 References: <50269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/06b39c2f6749fb4523ea3ca80f8cb73429955c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50269/commits/c6228e69fb6408583a02b8f9e961499589f99381
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotframework-selenium2library/default.nix               | 4 ++--
+ pkgs/development/python-modules/ropper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-selenium2library/default.nix b/pkgs/development/python-modules/robotframework-selenium2library/default.nix
-index 15fd977936bc..5b91129d39c0 100644
---- a/pkgs/development/python-modules/robotframework-selenium2library/default.nix
-+++ b/pkgs/development/python-modules/robotframework-selenium2library/default.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/development/python-modules/ropper/default.nix b/pkgs/development/python-modules/ropper/default.nix
+index 82b809a1e917..95f948dde4ba 100644
+--- a/pkgs/development/python-modules/ropper/default.nix
++++ b/pkgs/development/python-modules/ropper/default.nix
+@@ -8,11 +8,11 @@
  
- buildPythonPackage rec {
--  version = "1.6.0";
-+  version = "3.0.0";
-   pname = "robotframework-selenium2library";
+ buildPythonApplication rec {
+   pname = "ropper";
+-  version = "1.11.6";
++  version = "1.11.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1asdwrpb4s7q08bx641yrh3yicgba14n3hxmsqs58mqf86ignwly";
-+    sha256 = "2a8e942b0788b16ded253039008b34d2b46199283461b294f0f41a579c70fda7";
+-    sha256 = "33777d0c3ddd9ca7bc48f53dbe2c4a222a567f1125c43b1c34fb1b360d0b19dc";
++    sha256 = "f2ba5ff34ebc5faaa87d34b58178706a13a08e848126197c0fdb0af7822f93a2";
    };
- 
-   # error: invalid command 'test'
+   # XXX tests rely on user-writeable /dev/shm to obtain process locks and return PermissionError otherwise
+   # workaround: sudo chmod 777 /dev/shm
