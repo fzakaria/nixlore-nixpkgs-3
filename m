@@ -1,21 +1,36 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmmer: 3.1b2 -> 3.2.1
-Date: Mon, 12 Nov 2018 21:39:27 +0000
-Message-ID: <50284.c438037569@nixpkgs.nixlore.dev>
-In-Reply-To: <50284@nixpkgs.nixlore.dev>
-References: <50284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.async_generator: fix build on python3.5
+Date: Mon, 12 Nov 2018 21:46:00 +0000
+Message-ID: <50285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50284#issuecomment-438037569
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50285
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build on aarch64 [worked before](https://hydra.nixos.org/job/nixpkgs/trunk/hmmer.aarch64-linux).
+###### Motivation for this change
 
-Upstreams stataement in the changelog:
+fixes #50271
 
-> HMMER3 now strictly requires either SSE2 or bigendian Altivec/VMX SIMD vector support, meaning we only support x86 AMD/Intel (Linux, OS/X) and PowerPC AIX. Previously we also had a “dummy” implementation in portable pure C, so if your platform didn’t have support for our SIMD vectorization code, you could still at least build HMMER and use it for non-compute-intensive stuff. Maybe that’d be useful to someone, I thought. Instead, though I plastered health warnings all over it — the dummy is >100x slower, don’t use the dummy implementation, it was written by trolls —  packagers packaged it, and benchmarkers benchmarked it and published papers that used it. I decided it was causing more trouble than good.
+async_generator is supported on python3.5 https://pypi.org/project/async_generator/
 
-So its probably reasonable to just drop aarch64 support if upstream doesn't support it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50285
+base-commit: d3bdf3fe985aa637fac79bac55a21f1f7a655269
