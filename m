@@ -1,27 +1,34 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libredirect: Add support for Darwin
-Date: Mon, 12 Nov 2018 08:35:23 +0000
-Message-ID: <50246.rc232568233@nixpkgs.nixlore.dev>
-In-Reply-To: <50246.rc232503415@nixpkgs.nixlore.dev>
-References: <50246@nixpkgs.nixlore.dev> <50246.rc232503415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2018.10.29 -> 2018.11.07 (release-18.09 backport)
+Date: Mon, 12 Nov 2018 08:39:23 +0000
+Message-ID: <50260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#discussion_r232568233
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50260
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
-> @@ -5,15 +5,14 @@ stdenv.mkDerivation {
-> [...]
-> +    cc -Wall -std=c99 -O3 -shared libredirect.c -o libredirect.so -fPIC -ldl
-> +  '';
->  
->    installPhase = "mkdir -p $out/lib; cp libredirect.so $out/lib";
->  
->    meta = {
-> -    platforms = stdenv.lib.platforms.linux;
-> +    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+###### Motivation for this change
 
-Not all Unix systems have `LD_PRELOAD` or `DYLD_INSERT_LIBRARIES`, only those that use ELF (and well, Mach-O).
+Backport of #50082 to `release-18.09` replacing a version that no longer works.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50260
+base-commit: ee7b0dbaef28318b6f739da04f65b30691b74480
