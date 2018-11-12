@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
-Date: Mon, 12 Nov 2018 17:43:36 +0000
-Message-ID: <50262.rc232752412@nixpkgs.nixlore.dev>
+Date: Mon, 12 Nov 2018 17:44:40 +0000
+Message-ID: <50262.rc232752720@nixpkgs.nixlore.dev>
 In-Reply-To: <50262.rc232611387@nixpkgs.nixlore.dev>
 References: <50262@nixpkgs.nixlore.dev> <50262.rc232611387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232752412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232752720
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
 > +    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
 
-Oh no, not good if those things happen: @yegortimoshenko 
-It should really not depend on the node version.
+In the long run we should switch to a model like in: https://github.com/NixOS/nixpkgs/pull/44076
