@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/xserver: add option to install custom xkb layouts
-Date: Sun, 11 Nov 2018 22:03:40 +0000
-Message-ID: <47764.c437709254@nixpkgs.nixlore.dev>
-In-Reply-To: <47764@nixpkgs.nixlore.dev>
-References: <47764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
+Date: Mon, 12 Nov 2018 03:50:10 +0000
+Message-ID: <47887.c437744498@nixpkgs.nixlore.dev>
+In-Reply-To: <47887@nixpkgs.nixlore.dev>
+References: <47887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47764#issuecomment-437709254
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#issuecomment-437744498
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update? I don't think it's possibile to do that because the file `base.xml` and others must be modified to account for the added layouts.
+Let's have a last ofborg build, since there was a push since the last builds, as a formality. From here, everything looks good IMHO.
+
+@GrahamcOfBorg build python2Packages.dpath python3Packages.dpath
