@@ -1,23 +1,64 @@
-From: "jeremie-lesage" <jeremie-lesage@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
-Date: Mon, 12 Nov 2018 15:28:26 +0000
-Message-ID: <50262.rc232701239@nixpkgs.nixlore.dev>
-In-Reply-To: <50262.rc232611387@nixpkgs.nixlore.dev>
-References: <50262@nixpkgs.nixlore.dev> <50262.rc232611387@nixpkgs.nixlore.dev>
+Subject: DynamicUser is broken
+Date: Mon, 12 Nov 2018 15:39:25 +0000
+Message-ID: <50273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#discussion_r232701239
-X-GitHub-Login: jeremie-lesage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/rambox/bare.nix b/pkgs/applications/networking/instant-messengers/rambox/bare.nix
-> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
->      inherit src;
->  
->      nodejs = nodejs-8_x;
-> -    sha256 = "0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0";
-> +    sha256 = "0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr";
+## Issue description
 
-I set nodejs to 8.12.0, that change the hash
+Currently, `DynamicUser` seems to be broken.  I thought this was a systemd
+issue, but they claim it's because we misconfigured `nss-systemd`. 
+https://github.com/systemd/systemd/issues/10740
+
+However, I thought we configured this correctly since `18.09` since this commit
+https://github.com/NixOS/nixpkgs/commit/72a64ea4f1f32d77b1fd34eb07efc904ae415f6b
+
+and 
+
+```
+[arian@t430s:~/Projects/rfcs]$ cat /etc/nsswitch.conf 
+passwd:    files mymachines systemd
+group:     files mymachines systemd
+shadow:    files
+
+hosts:     files mymachines dns myhostname
+networks:  files
+
+ethers:    files
+services:  files
+protocols: files
+rpc:       files
+```
+
+seems to indeed confirm this. Yet `DynamicUser` is still currently broken in `18.09`.
+
+I have a feeling `nscd` isn't correctly loading `nss_modules` that aren't shipped with `glibc`.
+This would mean `mymachines` and `myhostname` aren't loaded either if that's the case
+
+
+
+### Steps to reproduce
+
+```
+$ sudo systemd-run --pty --property=DynamicUser=yes --property=User=iamatest whoami
+Running as unit: run-u347.service
+Press ^] three times within 1s to disconnect TTY.
+/run/current-system/sw/bin/whoami: cannot find name for user ID 63915
+
+```
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50273
