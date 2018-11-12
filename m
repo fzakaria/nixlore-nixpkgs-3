@@ -1,187 +1,75 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "jeremie-lesage" <jeremie-lesage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "androidsdk: 25.2.5 -> 26.1.1, license agreement"
-Date: Mon, 12 Nov 2018 11:03:03 +0000
-Message-ID: <50263.patch.5f2c133a95d3@nixpkgs.nixlore.dev>
-In-Reply-To: <50263@nixpkgs.nixlore.dev>
-References: <50263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rambox: 0.6.1 -> 0.6.2
+Date: Mon, 12 Nov 2018 11:07:23 +0000
+Message-ID: <50262.c437841310@nixpkgs.nixlore.dev>
+In-Reply-To: <50262@nixpkgs.nixlore.dev>
+References: <50262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50263/commits/5f2c133a95d3cd2535a91802f82f14fc1acc5baa
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50262#issuecomment-437841310
+X-GitHub-Login: jeremie-lesage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 950608bae0b4fd15d603c5ec4686c170df85a1d3.
+I got this error with rambox-0.6.1
+```
+building '/nix/store/m14qmj6wk26cfk4i59x63wfg33c9l1ja-SenchaCmd-6.6.0.13-linux-amd64.sh.zip.drv'...
 
-This broke the emulator: https://github.com/NixOS/nixpkgs/pull/49515#issuecomment-435571663
----
- .../mobile/androidenv/androidsdk.nix          | 61 ++++++++++---------
- .../development/mobile/androidenv/default.nix |  4 +-
- pkgs/top-level/all-packages.nix               |  1 -
- 3 files changed, 33 insertions(+), 33 deletions(-)
+trying https://cdn.sencha.com/cmd/6.6.0.13/no-jre/SenchaCmd-6.6.0.13-linux-amd64.sh.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 85.5M  100 85.5M    0     0  5480k      0  0:00:15  0:00:15 --:--:-- 5183k
+building '/nix/store/2g11q8p52csggdrp29p9rjl21c13wpsk-source.drv'...
 
-diff --git a/pkgs/development/mobile/androidenv/androidsdk.nix b/pkgs/development/mobile/androidenv/androidsdk.nix
-index a463adaf731f..89b015eef18b 100644
---- a/pkgs/development/mobile/androidenv/androidsdk.nix
-+++ b/pkgs/development/mobile/androidenv/androidsdk.nix
-@@ -4,18 +4,10 @@
- , freetype, fontconfig, glib, gtk2, atk, file, jdk, coreutils, libpulseaudio, dbus
- , zlib, glxinfo, xkeyboardconfig
- , includeSources
--, licenseAccepted
- }:
- { platformVersions, abiVersions, useGoogleAPIs, buildToolsVersions ? [], useExtraSupportLibs ? false
- , useGooglePlayServices ? false, useInstantApps ? false }:
- 
--if !licenseAccepted then throw ''
--    You must accept the Android Software Development Kit License Agreement at
--    https://developer.android.com/studio/terms
--    by setting nixpkgs config option 'android_sdk.accept_license = true;'
--  ''
--else assert licenseAccepted;
--
- let inherit (stdenv.lib) makeLibraryPath;
- 
-     googleRepository = let version = "gms_v9_rc41_wear_2_0_rc6";
-@@ -28,16 +20,16 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "android-sdk-${version}";
--  version = "26.1.1";
-+  version = "25.2.5";
- 
-   src = if (stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux")
-     then fetchurl {
--      url = "https://dl.google.com/android/repository/sdk-tools-linux-4333796.zip";
--      sha256 = "1yfy0qqxz1ixpsci1pizls1nrncmi8p16wcb9rimdn4q3mdfxzwj";
-+      url = "https://dl.google.com/android/repository/tools_r${version}-linux.zip";
-+      sha256 = "0gnk49pkwy4m0nqwm1xnf3w4mfpi9w0kk7841xlawpwbkj0icxap";
-     }
-     else if stdenv.hostPlatform.system == "x86_64-darwin" then fetchurl {
--      url = "https://dl.google.com/android/repository/sdk-tools-darwin-4333796.zip";
--      sha256 = "0gl5c30m40kx0vvrpbaa8cw8wq2vb89r14hgzb1df4qgpic97cpc";
-+      url = "http://dl.google.com/android/repository/tools_r${version}-macosx.zip";
-+      sha256 = "0yg7wjmyw70xsh8k4hgbqb5rilam2a94yc8dwbh7fjwqcmpxgwqb";
-     }
-     else throw "platform not ${stdenv.hostPlatform.system} supported!";
- 
-@@ -47,7 +39,7 @@ stdenv.mkDerivation rec {
-     unpackFile $src
-     cd tools
- 
--    for f in monitor bin/monkeyrunner bin/uiautomatorviewer
-+    for f in android traceview draw9patch hierarchyviewer monitor ddms screenshot2 uiautomatorviewer monkeyrunner jobb lint
-     do
-         sed -i -e "s|/bin/ls|${coreutils}/bin/ls|" "$f"
-     done
-@@ -62,6 +54,24 @@ stdenv.mkDerivation rec {
-           patchelf --set-rpath ${stdenv_32bit.cc.cc.lib}/lib $i
-       done
- 
-+      ${stdenv.lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-+        for i in bin64/{mkfs.ext4,fsck.ext4,e2fsck,tune2fs,resize2fs}
-+        do
-+            patchelf --set-interpreter ${stdenv.cc.libc.out}/lib/ld-linux-x86-64.so.2 $i
-+            patchelf --set-rpath ${stdenv.cc.cc.lib}/lib64 $i
-+        done
-+      ''}
-+
-+      ${stdenv.lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-+        # We must also patch the 64-bit emulator instances, if needed
-+
-+        for i in emulator emulator64-arm emulator64-mips emulator64-x86 emulator64-crash-service emulator-check qemu/linux-x86_64/qemu-system-*
-+        do
-+            patchelf --set-interpreter ${stdenv.cc.libc.out}/lib/ld-linux-x86-64.so.2 $i
-+            patchelf --set-rpath ${stdenv.cc.cc.lib}/lib64 $i
-+        done
-+      ''}
-+
-       # The following scripts used SWT and wants to dynamically load some GTK+ stuff.
-       # Creating these wrappers ensure that they can be found:
- 
-@@ -69,18 +79,22 @@ stdenv.mkDerivation rec {
-         --prefix PATH : ${jdk}/bin \
-         --prefix LD_LIBRARY_PATH : ${makeLibraryPath [ glib gtk2 libXtst ]}
- 
--      wrapProgram `pwd`/bin/uiautomatorviewer \
-+      wrapProgram `pwd`/uiautomatorviewer \
-+        --prefix PATH : ${jdk}/bin \
-+        --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ glib gtk2 libXtst ]}
-+
-+      wrapProgram `pwd`/hierarchyviewer \
-         --prefix PATH : ${jdk}/bin \
-         --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ glib gtk2 libXtst ]}
- 
-       # The emulators need additional libraries, which are dynamically loaded => let's wrap them
- 
-       ${stdenv.lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
--        for i in emulator emulator-check
-+        for i in emulator emulator64-arm emulator64-mips emulator64-x86 emulator64-crash-service
-         do
-             wrapProgram `pwd`/$i \
-               --prefix PATH : ${stdenv.lib.makeBinPath [ file glxinfo ]} \
--              --suffix LD_LIBRARY_PATH : `pwd`/lib:${makeLibraryPath [ stdenv.cc.cc libX11 libxcb libXau libXdmcp libXext libGLU_combined alsaLib zlib libpulseaudio dbus.lib ]} \
-+              --suffix LD_LIBRARY_PATH : `pwd`/lib64:`pwd`/lib64/qt/lib:${makeLibraryPath [ stdenv.cc.cc libX11 libxcb libXau libXdmcp libXext libGLU_combined alsaLib zlib libpulseaudio dbus.lib ]} \
-               --suffix QT_XKB_CONFIG_ROOT : ${xkeyboardconfig}/share/X11/xkb
-         done
-       ''}
-@@ -239,14 +253,6 @@ stdenv.mkDerivation rec {
-         fi
-     done
- 
--    for i in $out/libexec/tools/bin/*
--    do
--        if [ ! -d $i ] && [ -x $i ]
--        then
--            ln -sf $i $out/bin/$(basename $i)
--        fi
--    done
--
-     for i in $out/libexec/platform-tools/*
-     do
-         if [ ! -d $i ] && [ -x $i ]
-@@ -262,11 +268,6 @@ stdenv.mkDerivation rec {
-             ln -sf $i $out/bin/$(basename $i)
-         fi
-     done
--
--    wrapProgram $out/bin/sdkmanager \
--      --set JAVA_HOME ${jdk}
--
--    yes | ANDROID_SDK_HOME=$(mktemp -d) $out/bin/sdkmanager --licenses || true
-   '';
- 
-   buildInputs = [ unzip makeWrapper ];
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index 9058da1c50a0..9405dd62b5fd 100644
---- a/pkgs/development/mobile/androidenv/default.nix
-+++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -1,5 +1,5 @@
- { buildPackages, pkgs, pkgs_i686, targetPackages
--, includeSources ? true, licenseAccepted ? false
-+, includeSources ? true
- }:
- 
- # TODO: use callPackage instead of import to avoid so many inherits
-@@ -68,7 +68,7 @@ rec {
- 
-     inherit platformTools buildTools support
-             supportRepository platforms sysimages
--            addons sources includeSources licenseAccepted;
-+            addons sources includeSources;
- 
-     stdenv_32bit = pkgs_i686.stdenv;
-   };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e60dbf8837a..acffc0e1fe40 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -794,7 +794,6 @@ with pkgs;
- 
-   androidenv = callPackage ../development/mobile/androidenv {
-     pkgs_i686 = pkgsi686Linux;
--    licenseAccepted = (config.android_sdk.accept_license or false);
-   };
- 
-   inherit (androidenv) androidndk;
+trying https://github.com/saenzramiro/rambox/archive/0.6.1.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   133    0   133    0     0    420      0 --:--:-- --:--:-- --:--:--   419
+100   134    0   134    0     0    191      0 --:--:-- --:--:-- --:--:--   191
+100 22.7M    0 22.7M    0     0  2585k      0 --:--:--  0:00:09 --:--:-- 3433k
+unpacking source archive /tmp/nix-build-source.drv-0/0.6.1.tar.gz
+building '/nix/store/x1980470v4nvak33nbqlm9kkqsq5p3qm-sencha-bare-6.6.0.13.drv'...
+unpacking sources
+unpacking source archive /nix/store/3jq720ymwfnjspc28a43p9mr2q1294ks-SenchaCmd-6.6.0.13-linux-amd64.sh.zip
+source root is .
+setting SOURCE_DATE_EPOCH to timestamp 1528368918 of file ./SenchaCmd-6.6.0.13-linux-amd64.sh
+patching sources
+configuring
+building
+no Makefile, doing nothing
+installing
+Starting Installer ...
+Fontconfig warning: "/etc/fonts/fonts.conf", line 5: unknown element "its:rules"
+Fontconfig warning: "/etc/fonts/fonts.conf", line 6: unknown element "its:translateRule"
+Fontconfig error: "/etc/fonts/fonts.conf", line 6: invalid attribute 'translate'
+Fontconfig error: "/etc/fonts/fonts.conf", line 6: invalid attribute 'selector'
+Fontconfig error: "/etc/fonts/fonts.conf", line 7: invalid attribute 'xmlns:its'
+Fontconfig error: "/etc/fonts/fonts.conf", line 7: invalid attribute 'version'
+Fontconfig warning: "/etc/fonts/fonts.conf", line 9: unknown element "description"
+Fontconfig error: Cannot load config file from /etc/fonts/fonts.conf
+The installation directory has been set to /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13.
+Extracting files ...
+Finishing installation ...
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13
+shrinking /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/bin/linux-x64/phantomjs/phantomjs
+shrinking /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/bin/linux-x64/vcdiff/vcdiff
+shrinking /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/bin/linux-x64/node/node
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/lib  /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/bin 
+patching script interpreter paths in /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13
+/nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13/sencha: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /tmp/nix-build-sencha-bare-6.6.0.13.drv-1 in /nix/store/4648mv8if12ad8h68ighl1k0ph97hlfr-sencha-bare-6.6.0.13...
+building '/nix/store/gvmqm4ln0asdypdqwhkywwi5ihsfzkx4-node_modules.drv'...
+npm WARN using --force I sure hope you know what you are doing.
+added 158 packages from 137 contributors and audited 2671 packages in 3.783s
+found 4 vulnerabilities (2 low, 2 high)
+  run `npm audit fix` to fix them, or `npm audit` for details
+fixed-output derivation produced path '/nix/store/a2k3r60q5q5qqdffwvzpv5aiqhd23qad-node_modules' with sha256 hash '0mg1ilz65qyxgh5zg1f8fhx7ygz10w8ifamflpwbk8mrvqpkjlvr' instead of the expected hash '0hbw47653wh159c34f0rlj3p7xy0lvsyp0wh2hl35kv3fnsfbbm0'
+cannot build derivation '/nix/store/554gh4926hm52s7kmimb751f7z7b345d-rambox-bare-0.6.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/nsg74qbzn9lyw79g30iminxsmwhixx3k-rambox-0.6.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/nsg74qbzn9lyw79g30iminxsmwhixx3k-rambox-0.6.1.drv' failed
+```
+
+Sorry if I do it wrong
