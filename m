@@ -1,15 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libredirect: Add support for Darwin
-Date: Mon, 12 Nov 2018 14:29:43 +0000
-Message-ID: <50246.c437901318@nixpkgs.nixlore.dev>
-In-Reply-To: <50246@nixpkgs.nixlore.dev>
-References: <50246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sqlite: 3.24.0 -> 3.25.3
+Date: Mon, 12 Nov 2018 14:31:38 +0000
+Message-ID: <50272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50246#issuecomment-437901318
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50272
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am going to back-port this to 18.09 unless there are objections
+###### Motivation for this change
+Update sqlite
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50272
+base-commit: a815f53c60b95716309bd711cbc9bf6de4050bcd
