@@ -1,16 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
-Date: Tue, 13 Nov 2018 03:59:27 +0000
-Message-ID: <50293.c438126028@nixpkgs.nixlore.dev>
-In-Reply-To: <50293@nixpkgs.nixlore.dev>
-References: <50293@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 04:01:09 +0000
+Message-ID: <50293.rc232891060@nixpkgs.nixlore.dev>
+In-Reply-To: <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
+References: <50293@nixpkgs.nixlore.dev> <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#issuecomment-438126028
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#discussion_r232891060
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you missed ns-3 but that's lucky since I've changed the package a bit, I can take care of updating it. I've meant to do something like this for waf but never found the time. Very happy you did it. Waf does break its interface on a regular basis, how easy is it to specify a different waf version ?
-I will try to review it this week.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6280,7 +6282,6 @@ with pkgs;
+>    xtitle = callPackage ../tools/misc/xtitle { };
+>  
+>    xdelta = callPackage ../tools/compression/xdelta { };
+> -  xdeltaUnstable = callPackage ../tools/compression/xdelta/unstable.nix { };
+
+No, this is xdelta 3.1, and from the cursory glance it should coexist with xdelta 3.0.
