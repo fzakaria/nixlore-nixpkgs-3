@@ -1,19 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-opencv: fix build and #47595
-Date: Tue, 13 Nov 2018 13:59:20 +0000
-Message-ID: <50192.c438275165@nixpkgs.nixlore.dev>
-In-Reply-To: <50192@nixpkgs.nixlore.dev>
-References: <50192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.arelle: 2017-08-24 -> 18.3
+Date: Tue, 13 Nov 2018 13:59:27 +0000
+Message-ID: <50308.c438275212@nixpkgs.nixlore.dev>
+In-Reply-To: <50308@nixpkgs.nixlore.dev>
+References: <50308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50192#issuecomment-438275165
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50308#issuecomment-438275212
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, now I understand what is going on. Thank you!
+> > Ran 0 tests in 0.000s
+> 
+> Please provide an appropriate `checkPhase`.
 
-I modified `cabal2nix` in https://github.com/NixOS/cabal2nix/commit/1b0c0c3a24b48f7cd89f9c7558498d3ffd356d0f and merged (a slightly modified version of) this PR into `haskell-updates` as 7fee1034ef7. These changes allow me to build `opencv` and will be merged into `master` in a minute. I could not build `opencv-extra`, however, because `ghc` crashed trying to compile this code. The result may depend on the exact version of the compiler that's being used, though. I'm inclined to just ignore this issue.
-
-On a side note, it might be a good idea to open a ticket with upstream to make sure that they are aware that their test suite does not compile.
+Tests _are_ actually being ran, but it's not reporting the output. I'll see what I can do
