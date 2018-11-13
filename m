@@ -1,25 +1,32 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser is broken
-Date: Tue, 13 Nov 2018 14:55:33 +0000
-Message-ID: <50273.c438294576@nixpkgs.nixlore.dev>
-In-Reply-To: <50273@nixpkgs.nixlore.dev>
-References: <50273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wl-clipboard: init at 1.0.0
+Date: Tue, 13 Nov 2018 14:56:05 +0000
+Message-ID: <50314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273#issuecomment-438294576
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50314
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After hacking around with @Mic92 this turns out to be a cache invalidation problem.
-See https://github.com/systemd/systemd/issues/10740#issuecomment-438237734
+https://github.com/bugaevc/wl-clipboard#wl-clipboard-wayland-clipboard-utilities
 
-Since we only use `nscd` for tricking `libc` to load nss modules from an absolute path, and actually
-not for its caching behaviour  the recommended course of action seems to be to disable all caching that `nscd` provides (at least for passwd and group, perhaps not for host)
+###### Things done
 
-This is already disabled when `sssd` is enabled (https://github.com/NixOS/nixpkgs/blob/61d125b8425da501f07765197186ed7351a55f48/nixos/modules/services/misc/nscd-sssd.conf)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So the simplest option seems to be to also use this config when `sssd` is _disabled_.
+---
 
-**Note (this should probably be documented somewhere)**  we can't fully disable the cache, as then `nscd` will not preload the `nss-modules`,  and delegate that to `glibc` instead, which will cause  `glibc` to not be able to find the modules, as they are not in the global `LD_LIBRARY_PATH`.   To trick `nscd` into loading these modules from a pure path, we _enable_ caching but set all `ttls` to `0`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50314
+base-commit: a81befbf08d18f24e5f4befed75ee68c17b18a09
