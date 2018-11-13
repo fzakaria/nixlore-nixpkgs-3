@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 13 Nov 2018 22:23:09 +0000
-Message-ID: <50212.c438461217@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] welle-io: 1.0-rc2 -> 1.0
+Date: Tue, 13 Nov 2018 22:29:05 +0000
+Message-ID: <50332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438461217
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50332
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=b766c8db-4b2e-4e18-9577-d3d19d9d9eaa)
+###### Motivation for this change
+Update to stable release. The next version should be picked up by the auto updater.
+CC @ck3d
 
-Attempted: libxml2, qemu, talloc, unscd, vde2
+###### Things done
+Test with a RTL-SDR USB Stick
 
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-/nix/store/sfvr5ib3yqyxj2vzr832in3dsihqsriy-libxml2-2.9.8-bin
-/nix/store/w013xvvqwcps0gnh3zqbxir76b5sdykf-qemu-3.0.0
-/nix/store/0hnlzq0rhnbiz6j2f1yjx3hhv91hx3x0-talloc-2.1.14
-/nix/store/384xr2d5y2bshbyl28r7g20raj0r0j2l-unscd-0.53
-/nix/store/6s5w6k37xg6qkssn24mdwgb4mwxfsz1v-vde2-2.3.2
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50332
+base-commit: 0249f7d48afcab7b8e4e73c9444718f28f5f68a2
