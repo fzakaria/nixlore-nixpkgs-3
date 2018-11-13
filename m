@@ -1,36 +1,34 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-resolved: link networkd resolv.conf to dynamic stub resolver
-Date: Tue, 13 Nov 2018 18:22:39 +0000
-Message-ID: <50321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-resolved: link resolv.conf to dynamic stub resolver version as recommended by upstream (since systemd 236): https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
+Date: Tue, 13 Nov 2018 18:22:40 +0000
+Message-ID: <50321.patch.e80cdb2bac7d@nixpkgs.nixlore.dev>
+In-Reply-To: <50321@nixpkgs.nixlore.dev>
+References: <50321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50321/commits/e80cdb2bac7dc9dec58bd7fbe76a7ae9dfda782e
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version as recommended by upstream (since systemd 236):
-https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
-
-###### Motivation for this change
-This dynamically adds the current search domains to the `resolv.conf`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/networking.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50321
-base-commit: da65cfca0242beed8182b5c8592f890f95a7e5ca
+diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
+index 627cce67e97d..e6b49d4c2194 100644
+--- a/nixos/modules/config/networking.nix
++++ b/nixos/modules/config/networking.nix
+@@ -260,9 +260,9 @@ in
+             '';
+ 
+       } // optionalAttrs config.services.resolved.enable {
+-        # symlink the static version of resolv.conf as recommended by upstream:
++        # symlink the dynamic stub resolver of resolv.conf as recommended by upstream:
+         # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
+-        "resolv.conf".source = "${pkgs.systemd}/lib/systemd/resolv.conf";
++        "resolv.conf".source = "/run/systemd/resolve/stub-resolv.conf";
+       } // optionalAttrs (config.services.resolved.enable && dnsmasqResolve) {
+         "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
+       } // optionalAttrs (pkgs.stdenv.hostPlatform.libc == "glibc") {
