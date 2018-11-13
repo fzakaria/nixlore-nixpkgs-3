@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] welle-io: 1.0-rc2 -> 1.0
-Date: Tue, 13 Nov 2018 22:48:45 +0000
-Message-ID: <50332.c438468259@nixpkgs.nixlore.dev>
-In-Reply-To: <50332@nixpkgs.nixlore.dev>
-References: <50332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opengrok: 0.12.1.5 -> 1.0
+Date: Tue, 13 Nov 2018 22:50:10 +0000
+Message-ID: <50334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50332#issuecomment-438468259
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50334
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50332&attempt_id=d630c303-07dd-419c-affb-26bb59b558db)
+###### Motivation for this change
 
-Attempted: welle-io
+Follow up to #36639 which changed the version in derivation name but we were still fetching the source tarball of v0.12.1.5
+The SHA hash was the same, just changed from base16 to base32.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0
-shrinking /nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0/bin/welle-io
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0/bin
-patching script interpreter paths in /nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0
-checking for references to /build in /nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0...
-postPatchMkspecs
-/nix/store/07g5p032gc60cy8y7y1b0ajs9icg0ahl-welle-io-1.0
-```
+This PR actually updates opengrok to v1.0
+/cc @lethalman
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50334
+base-commit: e922a458ca13563890d8c1d671a99812f2e98085
