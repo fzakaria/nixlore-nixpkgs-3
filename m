@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Allow cloud-init to support creating btrfs partitions
-Date: Tue, 13 Nov 2018 13:57:06 +0000
-Message-ID: <50186.c438274413@nixpkgs.nixlore.dev>
-In-Reply-To: <50186@nixpkgs.nixlore.dev>
-References: <50186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] ffmpeg: misc cleanups
+Date: Tue, 13 Nov 2018 13:57:19 +0000
+Message-ID: <50220.rc233046617@nixpkgs.nixlore.dev>
+In-Reply-To: <50220.patch.c626c85dce94@nixpkgs.nixlore.dev>
+References: <50220@nixpkgs.nixlore.dev> <50220.patch.c626c85dce94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50186#issuecomment-438274413
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220#discussion_r233046617
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50186&attempt_id=1d424d4c-9595-4430-94f4-9453b85066e2)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -9525,9 +9525,6 @@ with pkgs;
+>    ffmpeg_0_10 = callPackage ../development/libraries/ffmpeg/0.10.nix {
+>      inherit (darwin.apple_sdk.frameworks) Cocoa;
+>    };
+> -  ffmpeg_1_2 = callPackage ../development/libraries/ffmpeg/1.2.nix {
 
-Attempted: nixosTests.cloud-init
-
-Partial log (click to expand)
-```
-machine: exit status 1
-syncing
-machine: running command: sync
-machine: exit status 0
-test script finished in 282.71s
-cleaning up
-killing machine (pid 600)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/1cdnipy7a708h95knqw29ij4pkv6nfx8-vm-test-run-unnamed
-```
+Could you delete the file as well?
