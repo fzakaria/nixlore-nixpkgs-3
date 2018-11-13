@@ -1,15 +1,17 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-opencv: fix build and #47595
-Date: Tue, 13 Nov 2018 14:07:11 +0000
-Message-ID: <50192.c438277771@nixpkgs.nixlore.dev>
-In-Reply-To: <50192@nixpkgs.nixlore.dev>
-References: <50192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twemoji-color-font: 1.4 -> 11.2.0
+Date: Tue, 13 Nov 2018 14:08:01 +0000
+Message-ID: <50305.c438278053@nixpkgs.nixlore.dev>
+In-Reply-To: <50305@nixpkgs.nixlore.dev>
+References: <50305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50192#issuecomment-438277771
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50305#issuecomment-438278053
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I wasn't aware that there is package specific knowledge in `cabal2nix` already.
+Write error? Sounds like just a random failure.
+
+@GrahamcOfBorg build isso
