@@ -1,17 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Security Update: pythonPackages.moinmoin: 1.9.9 -> 1.9.10
-Date: Tue, 13 Nov 2018 13:14:26 +0000
-Message-ID: <48589.c438261298@nixpkgs.nixlore.dev>
-In-Reply-To: <48589@nixpkgs.nixlore.dev>
-References: <48589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: init at 11.5.0
+Date: Tue, 13 Nov 2018 14:20:13 +0000
+Message-ID: <48911.c438282230@nixpkgs.nixlore.dev>
+In-Reply-To: <48911@nixpkgs.nixlore.dev>
+References: <48911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48589#issuecomment-438261298
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48911#issuecomment-438282230
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, one month later, my local `nix-build nixpkgs/nixos -A pkgs.pythonPackages.moinmoin` still runs 0 tests, but at least GrahamcOfBorg now agrees with my local machine.
-
-Still no idea why the tests are not executed though, even inserting a manual `doCheck = true;` makes no difference.
+Increasing timeouts does not work for me either. Here is a build log of a failing build using `nix-build --timeout 7200  -A nodejs-11_x .`: https://gist.github.com/selaux/aa517b4798fa27acb2b915dc22b9a72a
