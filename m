@@ -1,41 +1,34 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Image looks different in Chromium/GNOME Image Viewer and Firefox/Gimp
-Date: Tue, 13 Nov 2018 08:23:57 +0000
-Message-ID: <50297@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocp-index: 1.1.6 -> 1.1.7
+Date: Tue, 13 Nov 2018 08:40:17 +0000
+Message-ID: <50298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50297
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50298
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-![screenshot from 2018-11-13 09-11-29](https://user-images.githubusercontent.com/91113/48399535-33481100-e724-11e8-89d0-0c13f7948bea.png)
+Fix build with OCaml 4.07
 
-Any idea what's the reason for this and how to solve it? Maybe it's related to color profiles or something like that.
+###### Things done
 
-It could be a problem for people who want to use NixOS for graphic design work.
-
-### Steps to reproduce
-
-The image is a screenshot i took using GNOMEs integrated screenshot shortcut.
-
-Here it is:
-![screenshot from 2018-11-13 08-50-18](https://user-images.githubusercontent.com/91113/48399723-b9645780-e724-11e8-8513-1f46be065106.png)
-
-## Technical details
-
-GNOME desktop. see whole config at https://github.com/davidak/nixos-config/blob/00108154648513d076bfc335f1cc94a1d4ccb869/machines/ethmoid/configuration.nix
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.78, NixOS, 18.09.1023.06fb0253afa (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.1023.06fb0253afa, nixos-hardware, nixos-unstable-19.03pre156996.c70ad805d21"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50297
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50298
+base-commit: 5189877d348a98c092828211f535dc8365c4dc6e
