@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 13 Nov 2018 21:38:28 +0000
-Message-ID: <50212.c438447551@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.2.1 -> 0.2.3
+Date: Tue, 13 Nov 2018 21:41:03 +0000
+Message-ID: <50326.c438448387@nixpkgs.nixlore.dev>
+In-Reply-To: <50326@nixpkgs.nixlore.dev>
+References: <50326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438447551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50326#issuecomment-438448387
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=b2cb1203-f698-4683-98b0-c68b70f7291f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50326&attempt_id=21559c0a-2466-4f76-b798-5cb50437c4b8)
 
-Attempted: libxml2, qemu, talloc, vde2
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: unscd
+Attempted: alacritty
 
 Partial log (click to expand)
 ```
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-find: '/nix/store/k6fb10fq5k24zxrpyxd0dngxiam3vf7j-qemu-3.0.0-ga': No such file or directory
-/nix/store/fy1lmal54cgkr714fv1iy3m5wprjks2h-libxml2-2.9.8-bin
-/nix/store/4fmxd0cc5ajjlxzna0yhixga3z93zi8l-qemu-3.0.0
-/nix/store/aaq57h07ph8fxj1aqlwhzpwhszwqjmzr-talloc-2.1.14
-/nix/store/kg78ci82c8z55qwgyazgvxwkcaf5v8y9-vde2-2.3.2
+post-installation fixup
+gzipping man pages under /nix/store/9iqlnqllx3ia30ajkx88yin2bqpv7339-alacritty-0.2.3/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/9iqlnqllx3ia30ajkx88yin2bqpv7339-alacritty-0.2.3/bin
+patching script interpreter paths in /nix/store/9iqlnqllx3ia30ajkx88yin2bqpv7339-alacritty-0.2.3
+checking for references to /build in /nix/store/9iqlnqllx3ia30ajkx88yin2bqpv7339-alacritty-0.2.3...
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/kwlapizql3fqy33p4a05zmcxfnzvlvvw-alacritty-0.2.3-terminfo
+checking for references to /build in /nix/store/kwlapizql3fqy33p4a05zmcxfnzvlvvw-alacritty-0.2.3-terminfo...
+/nix/store/9iqlnqllx3ia30ajkx88yin2bqpv7339-alacritty-0.2.3
 ```
