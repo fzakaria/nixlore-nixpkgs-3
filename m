@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk/icons: (re)build icon theme caches
-Date: Tue, 13 Nov 2018 12:42:56 +0000
-Message-ID: <48116.rc233021309@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 13:34:13 +0000
+Message-ID: <48116.rc233038162@nixpkgs.nixlore.dev>
 In-Reply-To: <48116.rc232966236@nixpkgs.nixlore.dev>
 References: <48116@nixpkgs.nixlore.dev> <48116.rc232966236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#discussion_r233021309
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#discussion_r233038162
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # rebuilds the cache taking into account the icons provided all
 > +    # packages.
 
-I suppose this change would need a git amend or rebase. I do not know how to accomplish it once the PR has been committed.
+New PR.
