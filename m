@@ -1,31 +1,19 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Tue, 13 Nov 2018 11:27:46 +0000
-Message-ID: <45950.c438232935@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 14:57:43 +0000
+Message-ID: <45950.c438295424@nixpkgs.nixlore.dev>
 In-Reply-To: <45950@nixpkgs.nixlore.dev>
 References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-438232935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-438295424
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These builds passes locally for me;
-- `arelle`
-- `atlas`
-- `openscad`
-- `python27Packages.django_pipeline`
-- `python27Packages.pyparted`
-- `python36Packages.dlib`
-- `python27Packages.clustershell`
-- `libretro.mame` haven't finished building yet, but pretty sure I'm past the point of fau
+I've done a `nix-shell maintainers/scripts/update.nix --argstr path gnome3` and did a bunch of squash commits as upstream is doing a 3.30.2 release these days. Updated spidermonkey too which builds fine locally (tested `gjs` binary).
 
-[`deepin.dde-api`](https://hydra.nixos.org/build/83991895) is fixed by [upstream patch](https://github.com/linuxdeepin/go-gir-generator/commit/a7ab229201e28d1be727f5021b3588fa4a1acf5f) of `deepin.go-gir-generator`,
+Currently doing some sanity building. I did encounter a non--reproducable test failure in `gnome-keyring` I'm assuming that's not new?
 
-So there's only one remaining failure (for x86_linux):
-
-- [`mikutter`](https://hydra.nixos.org/build/84011366) @midchildan if you want to take a look at it, I wouldn't consider this a blocker though
-
-I'm currently using this branch on live hardware and haven't seen any problems. So hopefully we should be able to merge soon.
+This hopefully shouldn't cause any more breakage., but if we want to be on the safe side and freeze things I could just push the `deepin.dde-api` fix and tracker update (tracker failed non-deterministically on hydra) in order to hurry things up?
