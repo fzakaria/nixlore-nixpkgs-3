@@ -1,13 +1,13 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk/icons: (re)build icon theme caches
-Date: Tue, 13 Nov 2018 10:42:15 +0000
-Message-ID: <48116.rc232983754@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 12:40:00 +0000
+Message-ID: <48116.rc233020319@nixpkgs.nixlore.dev>
 In-Reply-To: <48116.rc232963891@nixpkgs.nixlore.dev>
 References: <48116@nixpkgs.nixlore.dev> <48116.rc232963891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#discussion_r232983754
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#discussion_r233020319
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,6 +23,12 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.bool;
 > +      default = true;
 
-We could set it to true in `xserver.nix`. I did something similar for the XDG modules, but I wasn't brave enough to make the default be false, because no doubt some people are running with weird systems but still want GTK icons.
+Before this PR, in the `system-path` module, there was not an explicit dependency on `gtk3`, and the `hicolor` icon theme cache was being built with
+```
+          if [ -x $out/bin/gtk-update-icon-cache -a -f $out/share/icons/hicolor/index.theme ]; then
+              $out/bin/gtk-update-icon-cache $out/share/icons/hicolor
+          fi
+```
+That is, the cache was being built only if `gtk-update-icon-cache` was available on the system.
 
-Could we not just set it to false in the installer?
+Would it be reasonable to keep this approach in the new `gtk` module? I am not sure.
