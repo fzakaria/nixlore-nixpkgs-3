@@ -1,27 +1,29 @@
 From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No such interface 'org.freedesktop.DisplayManager.AccountsService
-Date: Tue, 13 Nov 2018 22:16:43 +0000
-Message-ID: <50330@nixpkgs.nixlore.dev>
+Subject: Technical details command does not work everywhere
+Date: Tue, 13 Nov 2018 22:19:24 +0000
+Message-ID: <50331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50331
 X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-@jtojnar thought he had fixed the following issue in #45059, but that's not accurate.
+```
+nix-shell -p nix-info --run "nix-info -m"
+```
 
-After a reboot of a 18.09 system, I see in `journalctl -xe`:
+returns 
 
-> lightdm[5227]: Error updating user /org/freedesktop/Accounts/User<XXXX>: GDBus.Error:org.freedesktop.DBus.Error.InvalidArgs: No such interface 'org.freedesktop.DisplayManager.AccountsService'
-
-### Steps to reproduce
-Unknown, but enabling lightdm is relevant.
+```
+error: undefined variable 'nix-info' at (string):1:94
+(use '--show-trace' to show detailed location information)
+```
 
 ## Technical details
-Channel `nixos-18.09`
+Impossible to run command, but nixos-18.09
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50330
+GitHub: https://github.com/NixOS/nixpkgs/issues/50331
