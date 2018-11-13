@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libredirect: misc changes
-Date: Tue, 13 Nov 2018 15:21:45 +0000
-Message-ID: <50302.c438304402@nixpkgs.nixlore.dev>
-In-Reply-To: <50302@nixpkgs.nixlore.dev>
-References: <50302@nixpkgs.nixlore.dev>
+Subject: Re: Systemctl kexec always boots /nix/var/nix/profiles/system even if custom profile is selected in nixos-rebuild
+Date: Tue, 13 Nov 2018 15:24:22 +0000
+Message-ID: <50300.c438305392@nixpkgs.nixlore.dev>
+In-Reply-To: <50300@nixpkgs.nixlore.dev>
+References: <50300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50302#issuecomment-438304402
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50300#issuecomment-438305392
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50302&attempt_id=7f041ca0-2794-4097-8d15-1f7eb35bdef0)
-
-Attempted: libredirect
-
-Partial log (click to expand)
-```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/i4bdgqqqq4dbr1s8gyj0l6iac2vhikbf-libredirect-0/lib
-patching script interpreter paths in /nix/store/i4bdgqqqq4dbr1s8gyj0l6iac2vhikbf-libredirect-0
-checking for references to /build in /nix/store/i4bdgqqqq4dbr1s8gyj0l6iac2vhikbf-libredirect-0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/fi13dclgy1l294x96rda0rr2qggjs87x-libredirect-0-hook
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/fi13dclgy1l294x96rda0rr2qggjs87x-libredirect-0-hook
-checking for references to /build in /nix/store/fi13dclgy1l294x96rda0rr2qggjs87x-libredirect-0-hook...
-running install tests
-/nix/store/i4bdgqqqq4dbr1s8gyj0l6iac2vhikbf-libredirect-0
-```
+Some hints in https://wiki.archlinux.org/index.php/kexec  with a templated `kexec-load@.service`. However this is a bit problematic as `/etc/systemd` is read-only in our case. So it's not clear how to adapt this.
