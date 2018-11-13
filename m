@@ -1,35 +1,34 @@
 From: "Ben Sima" <ben@bsima.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] pythonPackages.py-gfm: Add meta
-Date: Tue, 13 Nov 2018 21:44:53 +0000
-Message-ID: <50328.patch.f0bd0fc0949c@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] pythonPackages.sshpubkeys: Add meta
+Date: Tue, 13 Nov 2018 21:44:54 +0000
+Message-ID: <50328.patch.089ec38b00f3@nixpkgs.nixlore.dev>
 In-Reply-To: <50328@nixpkgs.nixlore.dev>
 References: <50328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/f0bd0fc0949c9b86e52178ae394e581d713cafe0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/089ec38b00f3668d43492f8c0edfcda93feb67cb
 X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-gfm/default.nix | 6 ++++++
+ pkgs/development/python-modules/sshpubkeys/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/py-gfm/default.nix b/pkgs/development/python-modules/py-gfm/default.nix
-index 4fe5e5bfc39d..1a706458b3d4 100644
---- a/pkgs/development/python-modules/py-gfm/default.nix
-+++ b/pkgs/development/python-modules/py-gfm/default.nix
-@@ -18,6 +18,12 @@ buildPythonPackage rec {
-   meta = with lib; {
-     homepage = https://github.com/zopieux/py-gfm;
-     description = "GitHub-Flavored Markdown as an extension to the Python Markdown library.";
-+    longDescription = ''
-+      This is an implementation of GitHub-Flavored Markdown written as an
-+      extension to the Python Markdown library. It aims for maximal
-+      compatibility with GitHub's rendering.
-+    '';
+diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
+index 7dbcdedb0397..c22ad9da443c 100644
+--- a/pkgs/development/python-modules/sshpubkeys/default.nix
++++ b/pkgs/development/python-modules/sshpubkeys/default.nix
+@@ -23,5 +23,11 @@ buildPythonPackage rec {
+     homepage = https://github.com/ojarva/python-sshpubkeys;
+     description = "OpenSSH public key parser for Python";
      license = licenses.bsd3;
++    longDescription = ''
++      Native implementation for validating OpenSSH public keys.  Currently
++      ssh-rsa, ssh-dss (DSA), ssh-ed25519 and ecdsa keys with NIST curves are
++      supported.
++    '';
 +    maintainers = [ maintainers.bsima ];
    };
  }
