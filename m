@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libredirect: misc changes
-Date: Tue, 13 Nov 2018 23:20:42 +0000
-Message-ID: <50302.c438476206@nixpkgs.nixlore.dev>
-In-Reply-To: <50302@nixpkgs.nixlore.dev>
-References: <50302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-resolved: link networkd resolv.conf to dynamic stub resolver
+Date: Tue, 13 Nov 2018 23:21:58 +0000
+Message-ID: <50321.c438476498@nixpkgs.nixlore.dev>
+In-Reply-To: <50321@nixpkgs.nixlore.dev>
+References: <50321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50302#issuecomment-438476206
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50321#issuecomment-438476498
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50302&attempt_id=9efa352c-0c2f-4ca5-aabd-8c32380bf24d)
-
-Attempted: libredirect
-
-Partial log (click to expand)
-```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vjq2rjv45qbpck23bnk7lcy04g6qny9p-libredirect-0/lib
-patching script interpreter paths in /nix/store/vjq2rjv45qbpck23bnk7lcy04g6qny9p-libredirect-0
-checking for references to /build in /nix/store/vjq2rjv45qbpck23bnk7lcy04g6qny9p-libredirect-0...
-shrinking RPATHs of ELF executables and libraries in /nix/store/pshppj62szkyvw97vr2iskslr96k40al-libredirect-0-hook
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pshppj62szkyvw97vr2iskslr96k40al-libredirect-0-hook
-checking for references to /build in /nix/store/pshppj62szkyvw97vr2iskslr96k40al-libredirect-0-hook...
-running install tests
-/nix/store/vjq2rjv45qbpck23bnk7lcy04g6qny9p-libredirect-0
-```
+thanks! :)
