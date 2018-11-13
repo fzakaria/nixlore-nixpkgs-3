@@ -1,39 +1,103 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/murmur: log to systemd journal, expose wrapper
-Date: Tue, 13 Nov 2018 22:30:30 +0000
-Message-ID: <50333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/murmur: log to systemd journal instead of /var/log/murmur/murmurd.log. Achieved by having systemd run the daemon in foreground instead of letting it fork to background.
+Date: Tue, 13 Nov 2018 22:30:31 +0000
+Message-ID: <50333.patch.3bb11d81bae0@nixpkgs.nixlore.dev>
+In-Reply-To: <50333@nixpkgs.nixlore.dev>
+References: <50333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50333/commits/3bb11d81bae02a500d143ffc25f9ebcfd08cb04f
 X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Everything I have on my server logs to systemd journal by default - except murmur.
-This takes murmur in line with all other services by changing that.
-
-On the very first start, murmur writes the password of the SuperUser into the log file.
-To change this if desired or if that entry is not available anymore, this exposes a wrapper combining the binary and the service config file as the `murmurd-service` executable. (open to better naming propositions!).
-
-As long as it's in the journal, the initial SuperUser password is now readable for all users in the `journal` group instead of `root` and `murmur` only. In case that group is not equal with the murmur administrators, the password can be changed with the new wrapper.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-1903.xml   |  9 +++++++
+ nixos/modules/services/networking/murmur.nix | 27 ++++++++++----------
+ 2 files changed, 23 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50333
-base-commit: 0249f7d48afcab7b8e4e73c9444718f28f5f68a2
+diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+index dafd62e8779b..9938f91f144f 100644
+--- a/nixos/doc/manual/release-notes/rl-1903.xml
++++ b/nixos/doc/manual/release-notes/rl-1903.xml
+@@ -205,6 +205,15 @@
+       these changes. Please review http://lucene.apache.org/solr/ carefully before upgrading.
+     </para>
+    </listitem>
++   <listitem>
++    <para>
++     The <option>services.murmur</option> now logs to the systemd journal
++     instead of <filename>/var/log/murmur/murmurd.log</filename>.
++     This is achieved by having systemd run the daemon in foreground
++     instead of letting it fork to the background.
++     Therefore, the <option>services.murmur.pidfile</option> is now deprecated.
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      Package <literal>ckb</literal> is renamed to <literal>ckb-next</literal>,
+diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
+index a6e90feff7ea..693189493045 100644
+--- a/nixos/modules/services/networking/murmur.nix
++++ b/nixos/modules/services/networking/murmur.nix
+@@ -12,8 +12,9 @@ let
+     autobanTimeframe=${toString cfg.autobanTimeframe}
+     autobanTime=${toString cfg.autobanTime}
+ 
+-    logfile=/var/log/murmur/murmurd.log
+-    pidfile=${cfg.pidfile}
++    # setting the logfile to blank makes murmur log on its stdout,
++    # and therefore to journald.
++    logfile=
+ 
+     welcometext="${cfg.welcometext}"
+     port=${toString cfg.port}
+@@ -79,9 +80,9 @@ in
+       };
+ 
+       pidfile = mkOption {
+-        type = types.path;
+-        default = "/run/murmur/murmurd.pid";
+-        description = "Path to PID file for Murmur daemon.";
++        type = types.nullOr types.path;
++        default = null;
++        visible = false;
+       };
+ 
+       welcometext = mkOption {
+@@ -238,6 +239,12 @@ in
+   };
+ 
+   config = mkIf cfg.enable {
++    warnings = optional (cfg.pidfile != null) ''
++      config.services.murmur.pidfile is deprecated.
++      As the service does now run the daemon in foreground intead of letting it fork to the background,
++      the file is not required anymore.
++    '';
++
+     users.users.murmur = {
+       description     = "Murmur Service user";
+       home            = "/var/lib/murmur";
+@@ -251,19 +258,13 @@ in
+       after       = [ "network-online.target "];
+ 
+       serviceConfig = {
+-        Type      = "forking";
++        Type      = "simple";
+         RuntimeDirectory = "murmur";
+-        PIDFile   = cfg.pidfile;
+         Restart   = "always";
+         User      = "murmur";
+-        ExecStart = "${pkgs.murmur}/bin/murmurd -ini ${configFile}";
++        ExecStart = "${pkgs.murmur}/bin/murmurd -ini ${configFile} -fg";
+         PermissionsStartOnly = true;
+       };
+-
+-      preStart = ''
+-        mkdir -p /var/log/murmur
+-        chown -R murmur /var/log/murmur
+-      '';
+     };
+   };
+ }
