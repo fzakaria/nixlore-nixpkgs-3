@@ -1,44 +1,34 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: 0.2.1 -> 0.2.3
-Date: Tue, 13 Nov 2018 20:56:51 +0000
-Message-ID: <50326.patch.0a1bb6d00f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <50326@nixpkgs.nixlore.dev>
-References: <50326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teamspeak_server: 3.4.0 -> 3.5.0
+Date: Tue, 13 Nov 2018 21:01:03 +0000
+Message-ID: <50327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50326/commits/0a1bb6d00f4f855d82d1045563311781b748d3d5
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50327
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/alacritty/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 5237e02f15c0..4b8657c55c9a 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -42,17 +42,17 @@ let
-     libXi
-   ];
- in buildRustPackage rec {
--  name = "alacritty-unstable-${version}";
--  version = "0.2.1";
-+  name = "alacritty-${version}";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "jwilm";
-     repo = "alacritty";
-     rev = "v${version}";
--    sha256 = "1402axwjz70gg6ylhhm82f1rl6xvxkr1qy0jx3r4r32vzfap1l67";
-+    sha256 = "0p9q5cpxw5v2ka1ylaa009sfbncnlrva9yam4hag6npcnd8x4f95";
-   };
- 
--  cargoSha256 = "0slcyn77svj0686g1vk7kgndzirpkba9jwwybgsdl755r53dswk0";
-+  cargoSha256 = "0664fi16kyly8hhfj0hgddsnfdk3y0z31758gvb0xq13ssdb6sv6";
- 
-   nativeBuildInputs = [
-     cmake
+Update teamspeak3 server.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50327
+base-commit: 2823b5e698cbf34d8ac210b7321ab996b0e54b2f
