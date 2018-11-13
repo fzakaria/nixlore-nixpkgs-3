@@ -1,23 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] ffmpeg: misc cleanups
-Date: Tue, 13 Nov 2018 13:56:27 +0000
-Message-ID: <50220.rc233046319@nixpkgs.nixlore.dev>
-In-Reply-To: <50220.patch.336cd48da991@nixpkgs.nixlore.dev>
-References: <50220@nixpkgs.nixlore.dev> <50220.patch.336cd48da991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow cloud-init to support creating btrfs partitions
+Date: Tue, 13 Nov 2018 13:57:06 +0000
+Message-ID: <50186.c438274413@nixpkgs.nixlore.dev>
+In-Reply-To: <50186@nixpkgs.nixlore.dev>
+References: <50186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220#discussion_r233046319
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50186#issuecomment-438274413
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-> @@ -23,7 +23,7 @@ let
->      curl
->      dbus
->      expat
-> -    ffmpeg_0_10
-> +    ffmpeg
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50186&attempt_id=1d424d4c-9595-4430-94f4-9453b85066e2)
 
-Does this really work (can local files be played)? Arch package requires https://aur.archlinux.org/packages/ffmpeg-compat-54/
+Attempted: nixosTests.cloud-init
+
+Partial log (click to expand)
+```
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 282.71s
+cleaning up
+killing machine (pid 600)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/1cdnipy7a708h95knqw29ij4pkv6nfx8-vm-test-run-unnamed
+```
