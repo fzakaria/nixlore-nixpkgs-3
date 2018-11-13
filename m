@@ -1,24 +1,27 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dhcpcd: add extraFlags option
-Date: Tue, 13 Nov 2018 23:55:59 +0000
-Message-ID: <49885.c438484275@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 23:57:27 +0000
+Message-ID: <49885.c438484622@nixpkgs.nixlore.dev>
 In-Reply-To: <49885@nixpkgs.nixlore.dev>
 References: <49885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885#issuecomment-438484275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885#issuecomment-438484622
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49885&attempt_id=6f4d58f8-1414-4930-9a4d-a57541918f72)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49885&attempt_id=7ec951f6-dfe1-42ad-983f-64bbd380a0c2)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.nixosTests.networking.scripted.dhcpSimple
+The following builds were skipped because they don't evaluate on x86_64-linux: tests.networking.scripted.dhcpSimple
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `tests.nixosTests.networking.scripted.dhcpSimple' because:
-error: attribute 'nixosTests' in selection path 'tests.nixosTests.networking.scripted.dhcpSimple' not found
+Cannot nix-instantiate `tests.networking.scripted.dhcpSimple' because:
+error: while evaluating anonymous function at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/attrsets.nix:386:24, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/attrsets.nix:335:15:
+while evaluating 'handleTest' at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:17:22, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:142:25:
+while evaluating 'discoverTests' at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:13:19, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:18:5:
+access to path '/nix/store/ckq607zh70k858h7bv4v2lm1czr6sxa7-rbvermaa-spot' is forbidden in restricted mode
 
 ```
