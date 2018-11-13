@@ -1,31 +1,50 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scikitlearn: 0.19.2 -> 0.20.0
-Date: Tue, 13 Nov 2018 00:01:16 +0000
-Message-ID: <50266.c438076837@nixpkgs.nixlore.dev>
-In-Reply-To: <50266@nixpkgs.nixlore.dev>
-References: <50266@nixpkgs.nixlore.dev>
+Subject: Weird DNS resolutions with NixOS + NetworkManager
+Date: Tue, 13 Nov 2018 00:11:02 +0000
+Message-ID: <50290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50266#issuecomment-438076837
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50290
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50266&attempt_id=aee3d033-227f-4b4a-97ab-fbafa794b941)
+## Issue description
+Hi. This isn't my best bug report, but I'm at my wit's end and am hoping for some debugging suggestions.
 
-Attempted: python27Packages.scikitlearn, python36Packages.scikitlearn
+I regularly find myself in situations where DNS resolution is not working in my browser despite it working just fine with `dig` in my terminal.
 
-Partial log (click to expand)
+The screenshot here shows this: 
+![whatthefuck](https://user-images.githubusercontent.com/327028/48382271-2a5c2e80-e695-11e8-8151-84a9d944808b.png)
+
+This will persist for some number of minutes and then all of the sudden it will start working.
+
+I don't think it's browsers caching negative hits either, because I waited until the network was up and DNS was working before I opened Chrome and tried there.
+
+
+### Steps to reproduce
+
+Use `NetworkManager` with NixOS, Leaving other networking options alone. Leave the DNS servers in NM to be the default pushed over DHCP.
+
+Nothing special going on locally as far as DNS resolution is concerned.
+
+I've never experienced this issue on a non-NixOS distribution before when using NM, etc.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
 ```
-  /nix/store/zpn0d1gizyrr66dgmx7c5wm5sh3b6x0d-python2.7-scikit-learn-0.20.0/lib/python2.7/site-packages/sklearn/utils/random.py:191: RuntimeWarning: invalid value encountered in true_divide
-    np.sum(class_probability_nz))
-
-sklearn/utils/tests/test_validation.py::test_as_float_array_nan[X1]
-  /nix/store/sk8pfrw51m3586zwzzqxqjvpi4zhhshh-python2.7-scipy-1.1.0/lib/python2.7/site-packages/scipy/sparse/compressed.py:746: SparseEfficiencyWarning: Changing the sparsity structure of a csr_matrix is expensive. lil_matrix is more efficient.
-    SparseEfficiencyWarning)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
- 9912 passed, 109 skipped, 1 deselected, 1 xfailed, 175 warnings in 1386.22 seconds
-pytestcachePhase
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.1, NixOS, 19.03.git.79ac9c3f8da (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50290
