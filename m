@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmmer: 3.1b2 -> 3.2.1
-Date: Tue, 13 Nov 2018 14:43:45 +0000
-Message-ID: <50284.merged.1542120225@nixpkgs.nixlore.dev>
-In-Reply-To: <50284@nixpkgs.nixlore.dev>
-References: <50284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autospotting: init at unstable-2018-11-17
+Date: Tue, 13 Nov 2018 14:44:36 +0000
+Message-ID: <50313.c438290724@nixpkgs.nixlore.dev>
+In-Reply-To: <50313@nixpkgs.nixlore.dev>
+References: <50313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50284
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50313#issuecomment-438290724
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf05da0967408ab71f05e51bb901ce1b1e72fa5b.
+Since you don't seem to use this package, would @coretemp maintain this package?
