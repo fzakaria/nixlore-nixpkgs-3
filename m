@@ -1,33 +1,33 @@
 From: "Ben Sima" <ben@bsima.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] pythonPackages.flexmock: add meta
-Date: Tue, 13 Nov 2018 21:44:44 +0000
-Message-ID: <50328.patch.7402b87d4043@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] pythonPackages.sshpubkeys: add meta
+Date: Tue, 13 Nov 2018 21:44:45 +0000
+Message-ID: <50328.patch.774fd4729c1b@nixpkgs.nixlore.dev>
 In-Reply-To: <50328@nixpkgs.nixlore.dev>
 References: <50328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/7402b87d404330c1925eb33e993b1b8e29b6b271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/774fd4729c1bb5a2641e25c864509e5ca014fe75
 X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/flexmock/default.nix | 6 ++++++
+ pkgs/development/python-modules/sshpubkeys/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/flexmock/default.nix b/pkgs/development/python-modules/flexmock/default.nix
-index 70ffa37b08cf..48882fce9ab2 100644
---- a/pkgs/development/python-modules/flexmock/default.nix
-+++ b/pkgs/development/python-modules/flexmock/default.nix
-@@ -15,4 +15,10 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/sshpubkeys/default.nix b/pkgs/development/python-modules/sshpubkeys/default.nix
+index 8db4452235b6..7dbcdedb0397 100644
+--- a/pkgs/development/python-modules/sshpubkeys/default.nix
++++ b/pkgs/development/python-modules/sshpubkeys/default.nix
+@@ -18,4 +18,10 @@ buildPythonPackage rec {
  
-   buildInputs = [ nose pytest ];
+   # For some reason nix can't find the "tests" module.
+   doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = https://flexmock.readthedocs.io/en/latest/;
-+    description = "flexmock is a testing library for Python.";
-+    license = licenses.bsd2;
++    homepage = https://github.com/ojarva/python-sshpubkeys;
++    description = "OpenSSH public key parser for Python";
++    license = licenses.bsd3;
 +  };
  }
