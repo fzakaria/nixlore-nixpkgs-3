@@ -1,36 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to override glibc with a patch for a specific package?
-Date: Tue, 13 Nov 2018 23:39:55 +0000
-Message-ID: <50329.c438480709@nixpkgs.nixlore.dev>
-In-Reply-To: <50329@nixpkgs.nixlore.dev>
-References: <50329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "emulator" function to systems
+Date: Tue, 13 Nov 2018 23:40:02 +0000
+Message-ID: <50212.c438480726@nixpkgs.nixlore.dev>
+In-Reply-To: <50212@nixpkgs.nixlore.dev>
+References: <50212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50329#issuecomment-438480709
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438480726
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you don't need stdenvOverrides, actually. I think something like this should work:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=aa983281-7fb1-45cb-96ae-d15e739496be)
 
+Attempted: libxml2, qemu, talloc, unscd, vde2
+
+Partial log (click to expand)
 ```
-self: super: {
-  libc = super.glibc.override {
-    inherit (super) stdenv;
-  };
-  linuxHeaders = (super.callPackage "${super.path}/pkgs/os-specific/linux/kernel-headers" {
-    inherit (super) stdenv;
-  }).linuxHeaders;
-
-  stdenv = if super.stdenv.isLinux && super.stdenv.cc != null && super.stdenv.cc ? override then super.stdenv.override {
-    cc = super.stdenv.cc.override {
-      inherit (self) libc;
-      bintools = if super.stdenv.cc.bintools ? override then
-        (super.stdenv.cc.bintools.override {
-          inherit (self) libc;
-        }) else super.stdenv.cc.bintools;
-    };
-  } else super.stdenv;
-}
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+cannot find section .dynamic
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+/nix/store/sfvr5ib3yqyxj2vzr832in3dsihqsriy-libxml2-2.9.8-bin
+/nix/store/5bw1y54qnssfrjzj7sp8j48ygqiigyc5-qemu-3.0.0
+/nix/store/0hnlzq0rhnbiz6j2f1yjx3hhv91hx3x0-talloc-2.1.14
+/nix/store/384xr2d5y2bshbyl28r7g20raj0r0j2l-unscd-0.53
+/nix/store/6s5w6k37xg6qkssn24mdwgb4mwxfsz1v-vde2-2.3.2
 ```
