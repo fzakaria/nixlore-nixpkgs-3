@@ -1,33 +1,33 @@
 From: "Ben Sima" <ben@bsima.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] pythonPackages.py-gfm: add meta
-Date: Tue, 13 Nov 2018 21:44:42 +0000
-Message-ID: <50328.patch.615677774ce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] pythonPackages.pgpy: add meta
+Date: Tue, 13 Nov 2018 21:44:43 +0000
+Message-ID: <50328.patch.59110e02eeae@nixpkgs.nixlore.dev>
 In-Reply-To: <50328@nixpkgs.nixlore.dev>
 References: <50328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/615677774ce7c0d5c0fd6f2faf91d5f595c64edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/59110e02eeae39b0fa1c928d28c826d850720edb
 X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/py-gfm/default.nix | 6 ++++++
+ pkgs/development/python-modules/pgpy/default.nix | 6 ++++++
  1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/python-modules/py-gfm/default.nix b/pkgs/development/python-modules/py-gfm/default.nix
-index 920872469b21..ecdbae69411c 100644
---- a/pkgs/development/python-modules/py-gfm/default.nix
-+++ b/pkgs/development/python-modules/py-gfm/default.nix
-@@ -14,4 +14,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pgpy/default.nix b/pkgs/development/python-modules/pgpy/default.nix
+index d0a5b6c835af..1e0015308f32 100644
+--- a/pkgs/development/python-modules/pgpy/default.nix
++++ b/pkgs/development/python-modules/pgpy/default.nix
+@@ -17,4 +17,10 @@ buildPythonPackage rec {
    };
  
-   buildInputs = [ markdown ];
+   buildInputs = [ cryptography pyasn1 six singledispatch ];
 +
 +  meta = with lib; {
-+    homepage = https://github.com/zopieux/py-gfm;
-+    description = "This is an implementation of GitHub-Flavored Markdown written as an extension to the Python Markdown library. It aims for maximal compatibility with GitHub's rendering.";
++    homepage = https://github.com/SecurityInnovation/PGPy;
++    description = "PGPy is a Python (2 and 3) library for implementing Pretty Good Privacy into Python programs, conforming to the OpenPGP specification per RFC 4880.";
 +    license = licenses.bsd3;
 +  };
  }
