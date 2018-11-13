@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero can't open pdf/open links
-Date: Tue, 13 Nov 2018 07:08:30 +0000
-Message-ID: <48814.c438160232@nixpkgs.nixlore.dev>
-In-Reply-To: <48814@nixpkgs.nixlore.dev>
-References: <48814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: init at 11.5.0
+Date: Tue, 13 Nov 2018 11:51:26 +0000
+Message-ID: <48911.c438239444@nixpkgs.nixlore.dev>
+In-Reply-To: <48911@nixpkgs.nixlore.dev>
+References: <48911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48814#issuecomment-438160232
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48911#issuecomment-438239444
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-no problem, just you are limited to 300M in the freeplan and I needed more space but I don't want to pay for it. I managed to make nextcloud work, just need to try it with zotero now.
+> Yes, on NixOS with sandbox enabled. Rebuild it today and again the same result (yay determinism).
+
+I made a different experience. I built this PR multiple times on different machines and at one point the build succeeded on a machine where it previously failed. But this happened only a single time out of about 10 builds.
