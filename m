@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk/icons: (re)build icon theme caches
-Date: Mon, 12 Nov 2018 22:30:54 +0000
-Message-ID: <48116.c438051180@nixpkgs.nixlore.dev>
-In-Reply-To: <48116@nixpkgs.nixlore.dev>
-References: <48116@nixpkgs.nixlore.dev>
+Subject: Re: Collision of mimeinfo.cache
+Date: Tue, 13 Nov 2018 08:20:58 +0000
+Message-ID: <48295.c438176738@nixpkgs.nixlore.dev>
+In-Reply-To: <48295@nixpkgs.nixlore.dev>
+References: <48295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#issuecomment-438051180
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48295#issuecomment-438176738
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer Maybe you can merge https://github.com/NixOS/nixpkgs/pull/47690 too. It is related.
+I have the same problem between `gnome3.file-roller` and `hexchat`.
