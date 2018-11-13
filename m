@@ -1,28 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package at tries to call non-existing mail command
-Date: Tue, 13 Nov 2018 16:21:31 +0000
-Message-ID: <50317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Disable nscd caching
+Date: Tue, 13 Nov 2018 16:23:01 +0000
+Message-ID: <50316.c438332343@nixpkgs.nixlore.dev>
+In-Reply-To: <50316@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50317
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-438332343
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-atd[28327]: Exec failed for mail command: No such file or directory
-```
-
-It would be nice to get an assertion failure by default when no mail configuration has been done in a NixOS module. 
-
-## Steps to reproduce
-`echo ls | at now` 
-`systemctl status atd.service`
-## Technical details
-
-Any version of NixOS
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50317
+CC @Mic92 . We could also replace it with `unscd` while we're at it.
