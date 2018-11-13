@@ -1,34 +1,57 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "Ben Sima" <ben@bsima.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
-Date: Tue, 13 Nov 2018 21:44:35 +0000
-Message-ID: <50328@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] pythonPackages.flexmock: -> 0.10.2
+Date: Tue, 13 Nov 2018 21:44:36 +0000
+Message-ID: <50328.patch.ea6e853332a9@nixpkgs.nixlore.dev>
+In-Reply-To: <50328@nixpkgs.nixlore.dev>
+References: <50328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328/commits/ea6e853332a91b2d9a40e37689be1c65042fc886
 X-GitHub-Login: bsima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to build [core.sr.ht](https://git.sr.ht/~sircmpwn/core.sr.ht) for NixOS and running into missing packages, figured I would add them upstream. I tested each one with `nix-build -A pythonPackages.<pkgname>` to make sure they built.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flexmock/default.nix        | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flexmock/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50328
-base-commit: 19532f2ba24358eb5e6fbbb8efa18f803b33a6a0
+diff --git a/pkgs/development/python-modules/flexmock/default.nix b/pkgs/development/python-modules/flexmock/default.nix
+new file mode 100644
+index 000000000000..70ffa37b08cf
+--- /dev/null
++++ b/pkgs/development/python-modules/flexmock/default.nix
+@@ -0,0 +1,18 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, nose
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "flexmock";
++  version = "0.10.2";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "fe95c8727f4db73dc8f2f7b4548bffe7992440a965fefd60da291abda5352c2b";
++  };
++
++  buildInputs = [ nose pytest ];
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cbb69c702699..5304213d3f26 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2322,6 +2322,8 @@ in {
+ 
+   flask_wtf = callPackage ../development/python-modules/flask-wtf { };
+ 
++  flexmock = callPackage ../development/python-modules/flexmock { };
++
+   wtforms = callPackage ../development/python-modules/wtforms { };
+ 
+   graph-tool = callPackage ../development/python-modules/graph-tool/2.x.x.nix { };
