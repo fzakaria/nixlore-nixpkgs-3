@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonota: init at 2018-10-07
-Date: Tue, 13 Nov 2018 04:28:50 +0000
-Message-ID: <50257.rc232894217@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 04:30:01 +0000
+Message-ID: <50257.rc232894335@nixpkgs.nixlore.dev>
 In-Reply-To: <50257.patch.2167b4e1bf54@nixpkgs.nixlore.dev>
 References: <50257@nixpkgs.nixlore.dev> <50257.patch.2167b4e1bf54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r232894217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50257#discussion_r232894335
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,22 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/sonota/default.nix b/pkgs/tools/misc/sonota/default.nix
 > @@ -0,0 +1,53 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner  = "mirko";
-> +    repo   = "SonOTA";
-> +    rev    = "d7f4b353858aae7ac403f95475a35560fb7ffeae";
-> +    sha256 = "0jd9xrhcyk8d2plbjnrlpn87536zr6n708797n0k5blf109q3c1z";
-> +  };
-> +
-> +  patches = [ ./set_resource_path.patch ];
+> +{ fetchFromGitHub, fetchurl, lib, python3Packages
+> +, coreVersion ? "1.13.3"
 
-Couldn't this and the 'postPatch' be simplified with `substituteAll`?
-```
-patches = [
-  (substituteAll {
-     src = ./set_resource_path.patch;
-     out = "$out";
-  })
-];
-```
+Maybe a comment explaining this?
