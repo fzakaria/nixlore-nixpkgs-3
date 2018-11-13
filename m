@@ -1,30 +1,32 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyopenssl: Disable flaky test_wantWriteError test.
-Date: Tue, 13 Nov 2018 02:40:17 +0000
-Message-ID: <50294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyopenssl: Disable flaky test_wantWriteError test.
+Date: Tue, 13 Nov 2018 02:40:18 +0000
+Message-ID: <50294.patch.04f8732b77d0@nixpkgs.nixlore.dev>
+In-Reply-To: <50294@nixpkgs.nixlore.dev>
+References: <50294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50294/commits/04f8732b77d094539a044ca28d1e75c4535ae727
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works around https://github.com/pyca/pyopenssl/issues/768
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See added comment for details.
 ---
+ pkgs/development/python-modules/pyopenssl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50294
-base-commit: 69b233e7047504d8708e7f40445874bf7245dc0b
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index d6b966b6df3c..a8b94531419e 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -37,6 +37,8 @@ let
+     # These tests, we disable always.
+     "test_set_default_verify_paths"
+     "test_fallback_default_verify_paths"
++    # https://github.com/pyca/pyopenssl/issues/768
++    "test_wantWriteError"
+   ] ++ (optionals (hasPrefix "libressl" openssl.meta.name) failingLibresslTests);
+ 
+   # Compose the final string expression, including the "-k" and the single quotes.
