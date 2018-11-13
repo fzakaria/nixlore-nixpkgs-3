@@ -1,29 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 13 Nov 2018 23:40:06 +0000
-Message-ID: <50212.c438480741@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.arelle: 2017-08-24 -> 18.3
+Date: Tue, 13 Nov 2018 23:44:44 +0000
+Message-ID: <50308.c438481805@nixpkgs.nixlore.dev>
+In-Reply-To: <50308@nixpkgs.nixlore.dev>
+References: <50308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438480741
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50308#issuecomment-438481805
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=9b01d4ac-cbf9-4889-8a22-ad7016f38850)
+> > > Ran 0 tests in 0.000s
+> > 
+> > 
+> > Please provide an appropriate `checkPhase`.
+> 
+> Tests _are_ actually being ran, but it's not reporting the output. I'll see what I can do
 
-Attempted: libxml2, qemu, talloc, unscd, vde2
-
-Partial log (click to expand)
-```
-these derivations will be built:
-  /nix/store/4l7z42arkjbdhcvj1fxnms1gppyyaqgm-qemu-3.0.0.drv
-waiting for locks or build slots...
-/nix/store/sfvr5ib3yqyxj2vzr832in3dsihqsriy-libxml2-2.9.8-bin
-/nix/store/5bw1y54qnssfrjzj7sp8j48ygqiigyc5-qemu-3.0.0
-/nix/store/0hnlzq0rhnbiz6j2f1yjx3hhv91hx3x0-talloc-2.1.14
-/nix/store/384xr2d5y2bshbyl28r7g20raj0r0j2l-unscd-0.53
-/nix/store/6s5w6k37xg6qkssn24mdwgb4mwxfsz1v-vde2-2.3.2
-```
+That gave me no end of encoding problems, so the answer seems to be "nothing"
