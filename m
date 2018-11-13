@@ -1,15 +1,32 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arangodb: 3.3.16 -> 3.3.19
-Date: Tue, 13 Nov 2018 18:59:54 +0000
-Message-ID: <50202.c438394835@nixpkgs.nixlore.dev>
-In-Reply-To: <50202@nixpkgs.nixlore.dev>
-References: <50202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: add ctest support to setup hook
+Date: Tue, 13 Nov 2018 19:07:02 +0000
+Message-ID: <50323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50202#issuecomment-438394835
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50323
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am I reading the log wrong or is this rebuilding `zlib`, `snappy`, `libcurl`, `jemalloc`, `linenoise-ng`, `rocksdb` _aaaaannnddd_ `V8` as part of its build process?! :roll_eyes:
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50323
+base-commit: ced37f708e07d130ad03898fb49af17fe2e255cf
