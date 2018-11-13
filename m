@@ -1,15 +1,30 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
-Date: Tue, 13 Nov 2018 02:35:18 +0000
-Message-ID: <50293.c438107742@nixpkgs.nixlore.dev>
-In-Reply-To: <50293@nixpkgs.nixlore.dev>
-References: <50293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyopenssl: Disable flaky test_wantWriteError test.
+Date: Tue, 13 Nov 2018 02:40:17 +0000
+Message-ID: <50294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#issuecomment-438107742
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50294
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build jackmix klick mixxx nova-filters rhvoice giv mypaint swift-im bombono mapnik serf pythonPackages.Nuitka pythonPackages.pyexiv2 godot hammer toluapp btanks dxx-rebirth endless-sky globulation2 the-powder-toy fceux gpsd mongodb mariadb lprof a2jmidid ams-lv2 ardour fomp guitarix ingen jalv mda_lv2 non patchage hamster-time-tracker kupfer xiphos xfce.xfce4-dockbarx-plugin xfce.xfce4-namebar-plugin dropbox clasp aubio lilv lv2 lvtk ntk raul sratom suil ganv ndn-cxx ns-3 serd sord termbox wxmupen64plus jackaudio pflask blockhash glmark2 weighttp stp ingen
+Works around https://github.com/pyca/pyopenssl/issues/768
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50294
+base-commit: 69b233e7047504d8708e7f40445874bf7245dc0b
