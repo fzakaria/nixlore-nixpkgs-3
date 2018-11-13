@@ -1,25 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
-Date: Tue, 13 Nov 2018 06:31:56 +0000
-Message-ID: <50293.rc232910871@nixpkgs.nixlore.dev>
-In-Reply-To: <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
-References: <50293@nixpkgs.nixlore.dev> <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-opencv: fix build and #47595
+Date: Tue, 13 Nov 2018 07:22:19 +0000
+Message-ID: <50192.c438162959@nixpkgs.nixlore.dev>
+In-Reply-To: <50192@nixpkgs.nixlore.dev>
+References: <50192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#discussion_r232910871
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50192#issuecomment-438162959
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6203,6 +6201,10 @@ with pkgs;
->    volumeicon = callPackage ../tools/audio/volumeicon { };
->  
->    waf = callPackage ../development/tools/build-managers/waf { python = python3; };
-> +  wafHook = makeSetupHook {
-> +    deps = [ python ];
-> +    substitutions = { inherit waf; };
-> +  } ../development/tools/build-managers/waf/setup-hook.sh;
+On hackage the `--with-ld=c++` is still in the `Setup.hs` file.
 
-should wafHook live in pythonPackages ? or provide waf2Hook for python2 ? Maybe it's ok if you had no problem so far but I know at least one waf-based program (outside nixpkgs) that only supports python2
+if you want to wait, until that gets updated on hackage and the patch is unnecessary, I can change my pull request to just strip the configure flags cabal2nix generates.
+
+If you want to update cabal2nix to not generate those configure flags in this case any more and wait
+for that, I can close the pull request.
+
+So, what shall it be?
