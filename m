@@ -1,40 +1,39 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] welle-io: 1.0-rc2 -> 1.0
-Date: Tue, 13 Nov 2018 22:29:06 +0000
-Message-ID: <50332.patch.705f87d6162e@nixpkgs.nixlore.dev>
-In-Reply-To: <50332@nixpkgs.nixlore.dev>
-References: <50332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/murmur: log to systemd journal, expose wrapper
+Date: Tue, 13 Nov 2018 22:30:30 +0000
+Message-ID: <50333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50332/commits/705f87d6162eaf1f851acb811bbe0bfb1efde175
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50333
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/welle-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Everything I have on my server logs to systemd journal by default - except murmur.
+This takes murmur in line with all other services by changing that.
 
-diff --git a/pkgs/applications/misc/welle-io/default.nix b/pkgs/applications/misc/welle-io/default.nix
-index 410346bce9ad..fae591d7ee03 100644
---- a/pkgs/applications/misc/welle-io/default.nix
-+++ b/pkgs/applications/misc/welle-io/default.nix
-@@ -3,7 +3,7 @@
- , faad2, rtl-sdr, soapysdr-with-plugins, libusb, fftwSinglePrec }:
- let
- 
--  version = "1.0-rc2";
-+  version = "1.0";
- 
- in stdenv.mkDerivation {
- 
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     owner = "AlbrechtL";
-     repo = "welle.io";
-     rev = "V${version}";
--    sha256 = "01x4ldq6lvmdrmxi857594nj9xpn2h7848vvf3f54sh1zrawn4k4";
-+    sha256 = "1fsr0c2w16z45mcr85sqmllw1xf2gn6hp6f6fmgx2zfprq8gdmcr";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig ];
+On the very first start, murmur writes the password of the SuperUser into the log file.
+To change this if desired or if that entry is not available anymore, this exposes a wrapper combining the binary and the service config file as the `murmurd-service` executable. (open to better naming propositions!).
+
+As long as it's in the journal, the initial SuperUser password is now readable for all users in the `journal` group instead of `root` and `murmur` only. In case that group is not equal with the murmur administrators, the password can be changed with the new wrapper.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50333
+base-commit: 0249f7d48afcab7b8e4e73c9444718f28f5f68a2
