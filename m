@@ -1,22 +1,27 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] ffmpeg: misc cleanups
-Date: Tue, 13 Nov 2018 23:23:39 +0000
-Message-ID: <50220.rc233261938@nixpkgs.nixlore.dev>
-In-Reply-To: <50220.rc233046617@nixpkgs.nixlore.dev>
-References: <50220@nixpkgs.nixlore.dev> <50220.rc233046617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
+Date: Tue, 13 Nov 2018 23:23:50 +0000
+Message-ID: <50293.rc233261979@nixpkgs.nixlore.dev>
+In-Reply-To: <50293.rc232892347@nixpkgs.nixlore.dev>
+References: <50293@nixpkgs.nixlore.dev> <50293.rc232892347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220#discussion_r233261938
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#discussion_r233261979
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9525,9 +9525,6 @@ with pkgs;
->    ffmpeg_0_10 = callPackage ../development/libraries/ffmpeg/0.10.nix {
->      inherit (darwin.apple_sdk.frameworks) Cocoa;
->    };
-> -  ffmpeg_1_2 = callPackage ../development/libraries/ffmpeg/1.2.nix {
+> diff --git a/pkgs/development/tools/build-managers/scons/setup-hook.sh b/pkgs/development/tools/build-managers/scons/setup-hook.sh
+> @@ -0,0 +1,90 @@
+> [...]
+> +            checkTarget=check
+> +        elif scons test >/dev/null 2>&1; then
+> +            checkTarget=test
+> +        fi
+> +    fi
+> +
+> +    if [ -z "${checkTarget:-}" ]; then
+> +        echo "no check/test target in ${makefile:-Makefile}, doing nothing"
 
-Done, thanks for the catch.
+Thanks, fixed.
