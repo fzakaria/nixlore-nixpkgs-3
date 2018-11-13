@@ -1,17 +1,18 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmw: 0.43.0 -> 0.44.0
-Date: Sun, 11 Nov 2018 23:10:14 +0000
-Message-ID: <46153.c437714294@nixpkgs.nixlore.dev>
-In-Reply-To: <46153@nixpkgs.nixlore.dev>
-References: <46153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: Fix macos shared lib paths
+Date: Tue, 13 Nov 2018 05:34:46 +0000
+Message-ID: <46310.c438142723@nixpkgs.nixlore.dev>
+In-Reply-To: <46310@nixpkgs.nixlore.dev>
+References: <46310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46153#issuecomment-437714294
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46310#issuecomment-438142723
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Forgot about this account sorry... & thanks for the comment. I'm probably capable of those changes after reviewing a bunch of stuff, but I am considering refraining from touching master until I am more familiar with a large code base like this (just a hobbyist/student now).
+@matthewbauer @hamishmack @jtojnar 
+Any update on this PR or #46312?
 
-Would you mind advising me on good practices re: closing the PR or maybe pointing me to pertinent project guidelines if you can? Thanks for your time
+The `gi-atk` Haskell package is not building for me on darwin, and I think either this PR or #46312 would fix it.
