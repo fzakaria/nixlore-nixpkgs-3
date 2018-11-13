@@ -1,19 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] ffmpeg: misc cleanups
-Date: Tue, 13 Nov 2018 13:51:47 +0000
-Message-ID: <50220.c438272679@nixpkgs.nixlore.dev>
-In-Reply-To: <50220@nixpkgs.nixlore.dev>
-References: <50220@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 13:55:43 +0000
+Message-ID: <50220.rc233046039@nixpkgs.nixlore.dev>
+In-Reply-To: <50220.patch.12298ba68db8@nixpkgs.nixlore.dev>
+References: <50220@nixpkgs.nixlore.dev> <50220.patch.12298ba68db8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220#issuecomment-438272679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50220#discussion_r233046039
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related issues: https://github.com/NixOS/nixpkgs/issues/22372, https://github.com/NixOS/nixpkgs/issues/15930
+> diff --git a/pkgs/tools/audio/acoustid-fingerprinter/default.nix b/pkgs/tools/audio/acoustid-fingerprinter/default.nix
+> @@ -15,10 +15,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sha256 = "15hm9knrpqn3yqrwyjz4zh2aypwbcycd0c5svrsy1fb2h2rh05jk";
+> -  }) ];
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://bitbucket.org/acoustid/acoustid-fingerprinter/commits/632e87969c3a5562a5d4842b03613267ba6236b2/raw";
+> +      sha256 = "15hm9knrpqn3yqrwyjz4zh2aypwbcycd0c5svrsy1fb2h2rh05jk";
+> +    })
+> +    ./ffmpeg.patch
 
------
-
-:+1: for dropping Miro, for https://github.com/NixOS/nixpkgs/issues/39975
+Could you add source of the path in a comment?
