@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: apply pruneLibtoolFiles
-Date: Tue, 13 Nov 2018 06:23:50 +0000
-Message-ID: <50296.c438151870@nixpkgs.nixlore.dev>
-In-Reply-To: <50296@nixpkgs.nixlore.dev>
-References: <50296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
+Date: Tue, 13 Nov 2018 06:31:56 +0000
+Message-ID: <50293.rc232910871@nixpkgs.nixlore.dev>
+In-Reply-To: <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
+References: <50293@nixpkgs.nixlore.dev> <50293.patch.06c403e846dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50296#issuecomment-438151870
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#discussion_r232910871
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50296&attempt_id=139faeec-da59-4355-b92d-91b4cd6be31c)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6203,6 +6201,10 @@ with pkgs;
+>    volumeicon = callPackage ../tools/audio/volumeicon { };
+>  
+>    waf = callPackage ../development/tools/build-managers/waf { python = python3; };
+> +  wafHook = makeSetupHook {
+> +    deps = [ python ];
+> +    substitutions = { inherit waf; };
+> +  } ../development/tools/build-managers/waf/setup-hook.sh;
 
-Attempted: libvirt
-
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/var/lib/rc.d/init.d/libvirt-guests: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/var/lib/rc.d/init.d/libvirtd: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/var/lib/rc.d/init.d/virtlockd: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/var/lib/rc.d/init.d/virtlogd: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/bin/virt-xml-validate: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0...
-moving /nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/sbin/* to /nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0/bin
-/nix/store/krd29zwnx8mp44khf070p3zk1csxxdl7-libvirt-4.7.0
-```
+should wafHook live in pythonPackages ? or provide waf2Hook for python2 ? Maybe it's ok if you had no problem so far but I know at least one waf-based program (outside nixpkgs) that only supports python2
