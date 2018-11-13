@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hmmer: 3.1b2 -> 3.2.1
-Date: Tue, 13 Nov 2018 14:20:33 +0000
-Message-ID: <50284.c438282334@nixpkgs.nixlore.dev>
+Date: Tue, 13 Nov 2018 14:20:37 +0000
+Message-ID: <50284.c438282360@nixpkgs.nixlore.dev>
 In-Reply-To: <50284@nixpkgs.nixlore.dev>
 References: <50284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50284#issuecomment-438282334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50284#issuecomment-438282360
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50284&attempt_id=9c654739-9d5b-4869-908f-dbb87b70e22f)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50284&attempt_id=2c53d405-aca8-4617-b02d-f2323b4f7117)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: hmmer
+The following builds were skipped because they don't evaluate on x86_64-darwin: hmmer
 
 Partial log (click to expand)
 ```
