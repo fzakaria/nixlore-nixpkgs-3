@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: 0.9.3 -> 0.9.4
-Date: Wed, 14 Nov 2018 20:26:31 +0000
-Message-ID: <49816.merged.1542227191@nixpkgs.nixlore.dev>
-In-Reply-To: <49816@nixpkgs.nixlore.dev>
-References: <49816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerdns: 4.1.4 -> 4.1.5
+Date: Wed, 14 Nov 2018 21:14:31 +0000
+Message-ID: <50013.c438821052@nixpkgs.nixlore.dev>
+In-Reply-To: <50013@nixpkgs.nixlore.dev>
+References: <50013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49816
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50013#issuecomment-438821052
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1f0cd5b235c83e757fab75db17128babea07607.
+The NIST is not that fast... both CVEs didn't happend to have a structured record right now. But thanks for the heads-up anyway. :-)
