@@ -1,38 +1,33 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.2.0 -> 1.2.1
-Date: Wed, 14 Nov 2018 21:28:45 +0000
-Message-ID: <50370.patch.bf9d378d077c@nixpkgs.nixlore.dev>
-In-Reply-To: <50370@nixpkgs.nixlore.dev>
-References: <50370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fallout fixes from #50293
+Date: Wed, 14 Nov 2018 21:29:22 +0000
+Message-ID: <50363.c438825389@nixpkgs.nixlore.dev>
+In-Reply-To: <50363@nixpkgs.nixlore.dev>
+References: <50363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50370/commits/bf9d378d077ce4135e2d16f1361fd14753df2cee
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50363#issuecomment-438825389
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50363&attempt_id=f51ad742-43e6-45b4-b174-9ef0c6ae9393)
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index fb670d59bd12..ed37ad794a0b 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tiled-${version}";
--  version = "1.2.0";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "bjorn";
-     repo = "tiled";
-     rev = "v${version}";
--    sha256 = "15apv81c5h17ljrxvm7hlyqg5bw58dzgik8gfhmh97wpwnbz1bl9";
-+    sha256 = "077fv3kn3fy06z8f414r3ny4a04l05prppmkyvjqhnwf1i1jck1w";
-   };
- 
-   nativeBuildInputs = [ pkgconfig qmake ];
+Attempted: glib, mapnik
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: dxx-rebirth, xboxdrv
+
+Partial log (click to expand)
+```
+Install file: "fonts/dejavu-fonts-ttf-2.37/ttf/DejaVuSerifCondensed.ttf" as "/nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21/lib/mapnik/fonts/DejaVuSerifCondensed.ttf"
+scons: done building targets.
+glibPreFixupPhase
+post-installation fixup
+strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21/lib  /nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21/bin
+patching script interpreter paths in /nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21
+/nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21/bin/mapnik-config: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/ixr5kls084hdlrs1wcy4c1q9fyw3rxfb-bash-4.4-p23/bin/bash"
+/nix/store/plmkbq21375lm53pxpfvmhlbvfqk5awh-glib-2.56.0-bin
+/nix/store/0s792hfw5ps162qvsp3qlghyb0680lfb-mapnik-3.0.21
+```
