@@ -1,17 +1,18 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bazel: shrink output size / closure
-Date: Wed, 14 Nov 2018 05:02:47 +0000
-Message-ID: <43813.c438538464@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 15:24:56 +0000
+Message-ID: <43813.c438701075@nixpkgs.nixlore.dev>
 In-Reply-To: <43813@nixpkgs.nixlore.dev>
 References: <43813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-438538464
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-438701075
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think even with 0.18 Bazel uses the embedded JDK for running, so the closure doesn't need the jdk, we only need the jdk to build Bazel, not to run it.
+> If the --javabase flag is unset, Bazel locates a JDK using the JAVA_HOME environment variable and searching the PATH. If no JDK is found --javabase will be empty, and builds targeting Java will not be supported. Previously Bazel would fall back to using the embedded JDK as a --javabase, but this is no longer default behaviour. A JDK should be explicitly installed instead to enable Java development.
 
-Is it possible to declare a build time dependency in a derivation and exclude it from being a runtime dependency in the closure?
+From that description it is not clear to me that the embedded JDK isn’t used at runtime for the *bazel* tool. It only describes that no fallback for compilation of Java code *with* bazel.
+Does somebody here want to figure out whether that is true or false?
