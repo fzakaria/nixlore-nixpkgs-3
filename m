@@ -1,37 +1,34 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nss: 3.39 -> 3.40
-Date: Wed, 14 Nov 2018 23:45:11 +0000
-Message-ID: <50374.patch.376f4b9f0570@nixpkgs.nixlore.dev>
-In-Reply-To: <50374@nixpkgs.nixlore.dev>
-References: <50374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages: Add shell completion for 18.09
+Date: Wed, 14 Nov 2018 23:52:07 +0000
+Message-ID: <50375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50374/commits/376f4b9f0570d5609da6d5cc9a1e80de24a895a1
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50375
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nss/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
-index 8a3de28b7842..e559b9a076ac 100644
---- a/pkgs/development/libraries/nss/default.nix
-+++ b/pkgs/development/libraries/nss/default.nix
-@@ -8,11 +8,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "nss-${version}";
--  version = "3.39";
-+  version = "3.40";
- 
-   src = fetchurl {
--    url = "mirror://mozilla/security/nss/releases/NSS_3_39_RTM/src/${name}.tar.gz";
--    sha256 = "0jw6qlfl2g47hhx056nvnj6h92bk3sn46hy3ig61a911dzblvrkb";
-+    url = "mirror://mozilla/security/nss/releases/NSS_3_40_RTM/src/${name}.tar.gz";
-+    sha256 = "1p9jidi3nysirf3lhkrqkjjrf2cw3y2wz2jgjvsjn1ysidxhhqh5";
-   };
- 
-   buildInputs = [ perl zlib sqlite ]
+Backport of #49714
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50375
+base-commit: bedbba61380a4da0318de41fcb790c176e1f26d1
