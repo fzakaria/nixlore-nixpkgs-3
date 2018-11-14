@@ -1,22 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-cbindgen: 0.6.3 -> 0.6.7
-Date: Wed, 14 Nov 2018 20:10:25 +0000
-Message-ID: <50349.c438801394@nixpkgs.nixlore.dev>
-In-Reply-To: <50349@nixpkgs.nixlore.dev>
-References: <50349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Fallout fixes from #50293
+Date: Wed, 14 Nov 2018 20:10:33 +0000
+Message-ID: <50363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50349#issuecomment-438801394
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50363
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50349&attempt_id=73850e7e-acb4-45e2-8c41-10ef9b39e583)
+###### Motivation for this change
 
-Attempted: rust-cbindgen
+These are some fixes for issues that came up in #50293. Relevant eval is:
 
-Partial log (click to expand)
-```
-/nix/store/xxmj2rnqbjpmywg8hv4ar7nzynch1rh3-rust-cbindgen-0.6.7
-```
+https://hydra.nixos.org/eval/1489555/
+
+Still cannot find a fix for this one:
+
+https://hydra.nixos.org/build/84072885/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50363
+base-commit: 73951bc0c8c02fabe97e645838a52a12618dcd8f
