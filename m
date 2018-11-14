@@ -1,15 +1,16 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discover: init at 5.15.3
-Date: Wed, 14 Nov 2018 08:04:33 +0000
-Message-ID: <34756.c438572629@nixpkgs.nixlore.dev>
-In-Reply-To: <34756@nixpkgs.nixlore.dev>
-References: <34756@nixpkgs.nixlore.dev>
+Subject: Re: "Safe" auto-upgrades
+Date: Wed, 14 Nov 2018 12:48:54 +0000
+Message-ID: <34902.c438650523@nixpkgs.nixlore.dev>
+In-Reply-To: <34902@nixpkgs.nixlore.dev>
+References: <34902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-438572629
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-438650523
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not quite. It's currently blowing up complaining about packagekit but I haven't had the time to look at it.
+one can probably add nixos tests to system.extraDependencies.
+Then it is "only" a matter of writing nixos tests representative of a specific workflow.
