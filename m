@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
-Date: Tue, 13 Nov 2018 09:03:25 +0000
-Message-ID: <49557.c438188747@nixpkgs.nixlore.dev>
-In-Reply-To: <49557@nixpkgs.nixlore.dev>
-References: <49557@nixpkgs.nixlore.dev>
+Subject: Re: atlas fails to build
+Date: Wed, 14 Nov 2018 01:18:35 +0000
+Message-ID: <49594.closed.1542158315@nixpkgs.nixlore.dev>
+In-Reply-To: <49594@nixpkgs.nixlore.dev>
+References: <49594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#issuecomment-438188747
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49594
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can we enable tests for nix-index, alacritty and bat again?
-
-Only in staging, presumably.
+Closed.
