@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.checkseum: init at 0.0.3
-Date: Wed, 14 Nov 2018 06:55:47 +0000
-Message-ID: <49733.c438558013@nixpkgs.nixlore.dev>
-In-Reply-To: <49733@nixpkgs.nixlore.dev>
-References: <49733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Chromium build optimizations
+Date: Wed, 14 Nov 2018 06:59:35 +0000
+Message-ID: <49797.c438558738@nixpkgs.nixlore.dev>
+In-Reply-To: <49797@nixpkgs.nixlore.dev>
+References: <49797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49733#issuecomment-438558013
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49797#issuecomment-438558738
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49733&attempt_id=6fb9011e-7ed0-4410-8c63-41962709c46a)
+@bendlas  comment in source tells --
+    How many symbols to include in the build. This affects the performance of
+    the build since the symbols are large and dealing with them is slow.
+    2 means regular build with symbols.
+    1 means minimal symbols, usually enough for backtraces only. Symbols with
+    internal linkage (static functions or those in anonymous namespaces) may not
+    appear when using this level.
+    0 means no symbols.
+    -1 means auto-set according to debug/release and platform.
 
-Attempted: ocamlPackages.checkseum
-
-Partial log (click to expand)
-```
-The full test results are available in `_build/_tests`.
-Test Successful in 0.002s. 10 tests run.
-installing
-Processing file checkseum.install as checkseum.
-post-installation fixup
-moving /nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3/doc to /nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3/share/doc
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3/lib  /nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3/bin
-patching script interpreter paths in /nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3
-/nix/store/dz61yxip9xz5li6mx6yajq17r31iwvp7-ocaml4.06.1-checkseum-0.0.3
-```
+Actually setting was taken from arch build (and I aim more on build speedup, than executable size -- because 6-8 hours builds is annoying)
