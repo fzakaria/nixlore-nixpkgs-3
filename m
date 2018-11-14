@@ -1,37 +1,22 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] glib: only add gsettingsschemadir in make
-Date: Wed, 14 Nov 2018 20:10:37 +0000
-Message-ID: <50363.patch.df8ee064772e@nixpkgs.nixlore.dev>
-In-Reply-To: <50363@nixpkgs.nixlore.dev>
-References: <50363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-cbindgen: 0.6.3 -> 0.6.7
+Date: Wed, 14 Nov 2018 20:11:11 +0000
+Message-ID: <50349.c438801635@nixpkgs.nixlore.dev>
+In-Reply-To: <50349@nixpkgs.nixlore.dev>
+References: <50349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50363/commits/df8ee064772e6dde062a5fc91d96557eaec4f8a2
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50349#issuecomment-438801635
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gsettingsschemedir only works in make where you can set any variable
-from the command line as in “make VAR=VAL”. Other build systems may
-not support this kind of loose overriding of variables. This broke a
-scons build here:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50349&attempt_id=0665c563-a1bd-49ad-9e23-5a3f2fb6b549)
 
-  https://hydra.nixos.org/build/84073119/
----
- pkgs/development/libraries/glib/setup-hook.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Attempted: rust-cbindgen
 
-diff --git a/pkgs/development/libraries/glib/setup-hook.sh b/pkgs/development/libraries/glib/setup-hook.sh
-index 233845c6541f..5275529991f7 100644
---- a/pkgs/development/libraries/glib/setup-hook.sh
-+++ b/pkgs/development/libraries/glib/setup-hook.sh
-@@ -9,7 +9,7 @@ addEnvHooks "$hostOffset" make_glib_find_gsettings_schemas
- 
- # Install gschemas, if any, in a package-specific directory
- glibPreInstallPhase() {
--  installFlagsArray+=("gsettingsschemadir=${!outputLib}/share/gsettings-schemas/$name/glib-2.0/schemas/")
-+  makeFlagsArray+=("gsettingsschemadir=${!outputLib}/share/gsettings-schemas/$name/glib-2.0/schemas/")
- }
- preInstallPhases+=" glibPreInstallPhase"
- 
+Partial log (click to expand)
+```
+/nix/store/q5lrz7lq64yy0cqvzqhas6q7g4sy9xwx-rust-cbindgen-0.6.7
+```
