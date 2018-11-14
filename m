@@ -1,15 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
-Date: Wed, 14 Nov 2018 22:44:29 +0000
-Message-ID: <50342.c438847144@nixpkgs.nixlore.dev>
-In-Reply-To: <50342@nixpkgs.nixlore.dev>
-References: <50342@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Add licenses
+Date: Wed, 14 Nov 2018 22:47:49 +0000
+Message-ID: <50371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438847144
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using --arg doesn't influence imports right? one thing we do want to verify is that expressions don't depend on `<nixpkgs>` in unexpected places. Since that's usually available while testing but can lead to unexpected behaviour.
+###### Motivation for this change
+Another round for https://github.com/NixOS/nixpkgs/issues/43716
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50371
+base-commit: cd9780549649b80cc991d2e7e4385c2e6b3a594a
