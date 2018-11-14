@@ -1,21 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
-Date: Wed, 14 Nov 2018 08:23:09 +0000
-Message-ID: <50328.r174739287@nixpkgs.nixlore.dev>
-In-Reply-To: <50328@nixpkgs.nixlore.dev>
-References: <50328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg: init xf86-video-vboxvideo at 1.0.0
+Date: Wed, 14 Nov 2018 08:53:52 +0000
+Message-ID: <50280.c438585468@nixpkgs.nixlore.dev>
+In-Reply-To: <50280@nixpkgs.nixlore.dev>
+References: <50280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328#pullrequestreview-174739287
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50280#issuecomment-438585468
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi,
-
-Thanks for the PR.
-
-Could you add `meta` attributes for `flexmock`, `PGPy` and `py-gfm` ?
+It's X driver.  I can't see any relation to text-mode modesetting, if that's what you mean.
