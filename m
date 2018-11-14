@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gmsh: 4.0.2 -> 4.0.4
-Date: Wed, 14 Nov 2018 11:13:18 +0000
-Message-ID: <50101.c438626810@nixpkgs.nixlore.dev>
-In-Reply-To: <50101@nixpkgs.nixlore.dev>
-References: <50101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Disable nscd caching
+Date: Wed, 14 Nov 2018 11:21:56 +0000
+Message-ID: <50316.c438629103@nixpkgs.nixlore.dev>
+In-Reply-To: <50316@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50101#issuecomment-438626810
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-438629103
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50101&attempt_id=d2b3a9f3-2190-4d8e-a7dc-b6e4aed02879)
+I've disabled negative caching for hosts for now.  and left positive caching in.
 
-Attempted: gmsh
-
-Partial log (click to expand)
-```
--- Installing: /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4/share/doc/gmsh/demos/struct/struct.geo
--- Installing: /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4/share/man/man1/gmsh.1
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4
-shrinking /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4/bin/gmsh
-gzipping man pages under /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4/bin
-patching script interpreter paths in /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4
-checking for references to /build in /nix/store/44rsilavslh6ra7m9wawyccx6lr5wry0-gmsh-4.0.4...
-```
+ I'm not very familiar with the release process of NixOS. What should a release notes entry look like, and where do I put it?
