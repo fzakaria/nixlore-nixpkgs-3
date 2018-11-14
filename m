@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: Explicitly set datadir in my.cnf
-Date: Wed, 14 Nov 2018 01:52:54 +0000
-Message-ID: <49838.c438508117@nixpkgs.nixlore.dev>
-In-Reply-To: <49838@nixpkgs.nixlore.dev>
-References: <49838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php72Packages.apcu_bc: init at 1.0.4
+Date: Wed, 14 Nov 2018 02:26:26 +0000
+Message-ID: <49791.c438514253@nixpkgs.nixlore.dev>
+In-Reply-To: <49791@nixpkgs.nixlore.dev>
+References: <49791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49838#issuecomment-438508117
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49791#issuecomment-438514253
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49838&attempt_id=6dc7e250-896d-47c9-81d1-37ae18759ff4)
+@Gerschtli Looking through the log I see that 2 PHP unit tests failed:
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.mysql
+FAILED TEST SUMMARY
+---------------------------------------------------------------------
+APC: Bug #59938 APCIterator fails with large user cache [[tests/apc54_018.phpt]](https://github.com/krakjoe/apcu/blob/master/tests/apc54_018.phpt)
+APC: Bug #63224 error in __sleep whit reference to other classes [[tests/bug63224.phpt]](https://github.com/krakjoe/apcu/blob/master/tests/bug63224.phpt)
 
-Partial log (click to expand)
-```
-Cannot nix-instantiate `tests.mysql' because:
-error: while evaluating 'recursiveUpdate' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:415:26, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:148:28:
-while evaluating 'recursiveUpdateUntil' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:384:37, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:416:5:
-while evaluating 'zipAttrsWith' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:347:21, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:394:8:
-while evaluating 'zipAttrsWithNames' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:332:33, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/lib/attrsets.nix:347:27:
-while evaluating the attribute 'mysql' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/nixos/tests/all-tests.nix:134:3:
-while evaluating 'handleTest' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/nixos/tests/all-tests.nix:17:22, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/nixos/tests/all-tests.nix:134:11:
-while evaluating 'discoverTests' at /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/nixos/tests/all-tests.nix:13:19, called from /var/lib/gc-of-borg/nix-test-rs-9/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-9/nixos/tests/all-tests.nix:18:5:
-access to path '/nix/store/rk4asfribs44wpanjy05si196hbx6ngj-grahamc-aarch64-community-9' is forbidden in restricted mode
-
-```
+Seeing as these failed on php 7.1 version, I'm curious if the 7.2 would fail as well...
+@GrahamcOfBorg build php72Packages.apcu php72Packages.apcu_bc
