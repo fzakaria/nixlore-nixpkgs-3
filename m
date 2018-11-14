@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php72Packages.apcu_bc: init at 1.0.4
-Date: Wed, 14 Nov 2018 02:37:37 +0000
-Message-ID: <49791.c438516273@nixpkgs.nixlore.dev>
-In-Reply-To: <49791@nixpkgs.nixlore.dev>
-References: <49791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Use closureInfo for building system tarballs and Docker container
+Date: Wed, 14 Nov 2018 04:35:57 +0000
+Message-ID: <49855.rc233311897@nixpkgs.nixlore.dev>
+In-Reply-To: <49855.rc232923974@nixpkgs.nixlore.dev>
+References: <49855@nixpkgs.nixlore.dev> <49855.rc232923974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49791#issuecomment-438516273
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49855#discussion_r233311897
+X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49791&attempt_id=54096179-121a-42e1-ad51-a994cebf4c73)
+> diff --git a/nixos/lib/make-system-tarball.sh b/nixos/lib/make-system-tarball.sh
+> @@ -14,8 +13,6 @@ stripSlash() {
+>      if test "${res:0:1}" = /; then res=${res:1}; fi
+>  }
+>  
+> -touch pathlist
 
-Attempted: php72Packages.apcu, php72Packages.apcu_bc
-
-Partial log (click to expand)
-```
-Installing shared extensions:     /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4/lib/php/extensions/
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4
-shrinking /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4/lib/php/extensions/apc.so
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4/lib
-patching script interpreter paths in /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4
-checking for references to /build in /nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4...
-/nix/store/gs0li61r0qlyxg208g901z45z898gk6v-php-apcu-5.1.11
-/nix/store/9nx8y0wa330pxax5mix53vd60n94d0kx-php-apcu_bc-1.0.4
-```
+Original `nixos/lib/make-system-tarball.sh` does not have any further reference to `pathlist`. However, I have a theory that this script could have been written in tandem with `make-iso9660-image.sh`, since the function names and variables are very similar.
