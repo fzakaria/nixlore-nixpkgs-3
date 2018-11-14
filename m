@@ -1,34 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mtools: 4.0.19 -> 4.0.20
-Date: Wed, 14 Nov 2018 14:34:51 +0000
-Message-ID: <50351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mtools: 4.0.19 -> 4.0.20
+Date: Wed, 14 Nov 2018 14:34:52 +0000
+Message-ID: <50351.patch.c010a77cc968@nixpkgs.nixlore.dev>
+In-Reply-To: <50351@nixpkgs.nixlore.dev>
+References: <50351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50351/commits/c010a77cc968d77027635ae74626076724282950
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-http://lists.gnu.org/archive/html/info-gnu/2018-11/msg00007.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit afb109d01a23eba28bd2790120a14dd6be644830)
 ---
+ pkgs/tools/filesystems/mtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50351
-base-commit: 9b7c57cdc8d1cb8de17d0495494f50b634be0325
+diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+index 762368651d70..94769723969b 100644
+--- a/pkgs/tools/filesystems/mtools/default.nix
++++ b/pkgs/tools/filesystems/mtools/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mtools-4.0.19";
++  name = "mtools-4.0.20";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/mtools/${name}.tar.bz2";
+-    sha256 = "1pqhv5l4fqj1d3698vajkccz65xqxs3991wpylbw7hm1kqcrgh8v";
++    sha256 = "1vcahr9s6zv1hnrx2bgjnzcas2y951q90r1jvvv4q9v5kwfd6qb0";
+   };
+ 
+   # Prevents errors such as "mainloop.c:89:15: error: expected ')'"
