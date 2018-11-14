@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ssh: Add pkcs11 support for ssh agent
-Date: Wed, 14 Nov 2018 12:04:05 +0000
-Message-ID: <49755.rc233419536@nixpkgs.nixlore.dev>
-In-Reply-To: <49755.patch.1827202a31f2@nixpkgs.nixlore.dev>
-References: <49755@nixpkgs.nixlore.dev> <49755.patch.1827202a31f2@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 12:05:10 +0000
+Message-ID: <49755.rc233419835@nixpkgs.nixlore.dev>
+In-Reply-To: <49755.rc233419536@nixpkgs.nixlore.dev>
+References: <49755@nixpkgs.nixlore.dev> <49755.rc233419536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49755#discussion_r233419536
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49755#discussion_r233419835
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      agentPkcs11Whitelist = mkOption {
 
-Could it be named `agentPkcs11Modules` or are those not really loaded with this options?
+They are not loaded. They're only whitelisted.  One always has to manually specify the path when invoking `ssh-add -s <path to .so here>` unfortunately. See the linked OpenSSH issue.
