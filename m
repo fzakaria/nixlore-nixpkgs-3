@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.13.0.3 -> 0.13.0.4
-Date: Wed, 14 Nov 2018 20:04:40 +0000
-Message-ID: <50319.c438799601@nixpkgs.nixlore.dev>
-In-Reply-To: <50319@nixpkgs.nixlore.dev>
-References: <50319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust-cbindgen: 0.6.3 -> 0.6.7
+Date: Wed, 14 Nov 2018 20:10:24 +0000
+Message-ID: <50349.c438801388@nixpkgs.nixlore.dev>
+In-Reply-To: <50349@nixpkgs.nixlore.dev>
+References: <50349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50319#issuecomment-438799601
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50349#issuecomment-438801388
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the failures are unrelated. I will disable the support for darwin and aarch64 since they have been failing for a while. You could update monero-gui if you want.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50349&attempt_id=59ede5ec-5248-4a97-bd47-5989ce7be3fb)
+
+Attempted: rust-cbindgen
+
+Partial log (click to expand)
+```
+/nix/store/qx14dbajpkjn4pxpl5ypaj4fidkki414-rust-cbindgen-0.6.7
+```
