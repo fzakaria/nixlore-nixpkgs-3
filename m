@@ -1,34 +1,41 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "Kai Wohlfahrt" <kai@prodo.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] houdini: 16.5.439 -> 17.0.352
-Date: Wed, 14 Nov 2018 14:30:00 +0000
-Message-ID: <50350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] houdini: 16.5.439 -> 16.5.634
+Date: Wed, 14 Nov 2018 14:30:01 +0000
+Message-ID: <50350.patch.8f08a28b6c25@nixpkgs.nixlore.dev>
+In-Reply-To: <50350@nixpkgs.nixlore.dev>
+References: <50350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50350/commits/8f08a28b6c25680303e8bc3e6b39820841af7019
 X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The version currently used in nixpkgs is no longer available from upstream's website (though it can be found with some digging in their FTP archives). Also, a new major release is out.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/houdini/runtime.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50350
-base-commit: f0f0ec0734c6f57c289c1516d34c9bcd09c976ad
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index b92012a29ddb..251cf949810c 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -29,15 +29,15 @@ let
+   license_dir = "~/.config/houdini";
+ in
+ stdenv.mkDerivation rec {
+-  version = "16.5.439";
++  version = "16.5.634";
+   name = "houdini-runtime-${version}";
+   src = requireFile rec {
+     name = "houdini-${version}-linux_x86_64_gcc4.8.tar.gz";
+-    sha256 = "7e483072a0e6e751a93f2a2f968cccb2d95559c61106ffeb344c95975704321b";
++    sha256 = "1jl7i2arhwxz42wb872i6wxqxxgdj8rkgg5rn1phsljv5w4kqc68";
+     message = ''
+       This nix expression requires that ${name} is already part of the store.
+       Download it from https://sidefx.com and add it to the nix store with:
+-        
++
+           nix-prefetch-url <URL>
+ 
+       This can't be done automatically because you need to create an account on
