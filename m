@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add pkgs.nixosTest
-Date: Wed, 14 Nov 2018 17:20:47 +0000
-Message-ID: <47684.merged.1542216047@nixpkgs.nixlore.dev>
-In-Reply-To: <47684@nixpkgs.nixlore.dev>
-References: <47684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update metadata to reflect uncompyle6 and xdis relicensing to GPL (v3 and v2 respectively)
+Date: Wed, 14 Nov 2018 19:35:51 +0000
+Message-ID: <47578.r175041544@nixpkgs.nixlore.dev>
+In-Reply-To: <47578@nixpkgs.nixlore.dev>
+References: <47578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47684
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47578#pullrequestreview-175041544
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0874ee8f05539df1dd981274eb6f05f8d26c9239.
+Changes requested.
+
+Rebase onto staging-next because there are changes in these expressions there.
