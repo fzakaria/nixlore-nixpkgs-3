@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
-Date: Wed, 14 Nov 2018 02:21:44 +0000
-Message-ID: <50293.c438513408@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 02:27:10 +0000
+Message-ID: <50293.c438514394@nixpkgs.nixlore.dev>
 In-Reply-To: <50293@nixpkgs.nixlore.dev>
 References: <50293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#issuecomment-438513408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#issuecomment-438514394
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50293&attempt_id=edb8d53c-6af9-4d76-abef-41612d098331)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50293&attempt_id=a12c97e4-afde-4798-b906-58c65e302afe)
 
-Attempted: scons, wafHook, wxmupen64plus
+Attempted: btanks, mongodb, scons, wafHook
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: gpsd, swift-im, swiften, wxmupen64plus
 
 Partial log (click to expand)
 ```
-configuring
-no configure script, doing nothing
-building
-************************************ Building core library
-make: Entering directory '/build/mupen64plus-bundle-src-2.5/source/mupen64plus-core/projects/unix'
-Makefile:127: *** CPU type "aarch64" not supported.  Please file bug report at 'http://code.google.com/p/mupen64plus/issues'.  Stop.
-make: Leaving directory '/build/mupen64plus-bundle-src-2.5/source/mupen64plus-core/projects/unix'
-builder for '/nix/store/2q1q0d60qw0iv5lpk33mwkiapgidhzyh-mupen64plus-2.5.drv' failed with exit code 2
-cannot build derivation '/nix/store/dxpdqsq795anzqkab8cip82w61d79ipd-wxmupen64plus-0.3.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/dxpdqsq795anzqkab8cip82w61d79ipd-wxmupen64plus-0.3.drv' failed
+clang++ -o build/nixos/mongo/s/commands/run_on_all_shards_cmd.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/commands/run_on_all_shards_cmd.cpp
+clang++ -o build/nixos/mongo/s/commands/sharded_command_processing.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/commands/sharded_command_processing.cpp
+clang++ -o build/nixos/mongo/s/commands/strategy.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/commands/strategy.cpp
+Generating placeholder library build/nixos/mongo/s/commands/libcluster_commands.a
+Skipping ranlib for build/nixos/mongo/s/commands/libcluster_commands.a
+clang++ -o build/nixos/mongo/s/cluster_cursor_stats.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/cluster_cursor_stats.cpp
+clang++ -o build/nixos/mongo/s/mongos_options.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/mongos_options.cpp
+clang++ -o build/nixos/mongo/s/s_only.o -c -Woverloaded-virtual -Wpessimizing-move -Wredundant-move -Wno-undefined-var-template -std=c++11 -fno-omit-frame-pointer -fno-strict-aliasing -ggdb -pthread -Wall -Wsign-compare -Wno-unknown-pragmas -Winvalid-pch -O2 -Wno-unused-local-typedefs -Wno-unused-function -Wno-unused-private-field -Wno-deprecated-declarations -Wno-tautological-constant-out-of-range-compare -Wno-unused-const-variable -Wno-missing-braces -Wno-inconsistent-missing-override -Wno-potentially-evaluated-expression -fstack-protector-strong -fno-builtin-memcmp -DNDEBUG -DBOOST_THREAD_VERSION=4 -DBOOST_THREAD_DONT_PROVIDE_VARIADIC_THREAD -DBOOST_SYSTEM_NO_DEPRECATED -DBOOST_OPTIONAL_USE_SINGLETON_DEFINITION_OF_NONE -Isrc/third_party/asio-asio-1-11-0/asio/include -Isrc/third_party/s2 -Ibuild/nixos -Isrc src/mongo/s/s_only.cpp
+building of '/nix/store/7q47d2dwa95w0bbxy5h77jpjrk8xzs30-mongodb-3.4.10.drv' timed out after 3600 seconds
+error: build of '/nix/store/7q47d2dwa95w0bbxy5h77jpjrk8xzs30-mongodb-3.4.10.drv', '/nix/store/7zbnf7xvc7s21xsba76k669igr2lq399-battle-tanks-0.9.8083.drv' failed
 ```
