@@ -1,27 +1,23 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getdp: init at 3.0.4
-Date: Wed, 14 Nov 2018 12:07:29 +0000
-Message-ID: <49871.rc233420437@nixpkgs.nixlore.dev>
-In-Reply-To: <49871.rc232927655@nixpkgs.nixlore.dev>
-References: <49871@nixpkgs.nixlore.dev> <49871.rc232927655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: Add pkcs11 support for ssh agent
+Date: Wed, 14 Nov 2018 12:19:38 +0000
+Message-ID: <49755.rc233423902@nixpkgs.nixlore.dev>
+In-Reply-To: <49755.rc233419536@nixpkgs.nixlore.dev>
+References: <49755@nixpkgs.nixlore.dev> <49755.rc233419536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49871#discussion_r233420437
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49755#discussion_r233423902
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/getdp/default.nix b/pkgs/applications/science/math/getdp/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "http://getdp.info/src/getdp-${version}-source.tgz";
-> +    sha256 = "1ng96vrbcpb6f757mv9sz4pww7h6bhlwwkzxjapgmrjw2avq081z";
-> +  };
+> diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
+> @@ -84,6 +84,21 @@ in
+>          '';
+>        };
+>  
 > +
-> +  buildInputs = [ cmake gfortran blas liblapack openmpi ];
-> +
-> +  enableParallelBuilding = true;
+> +      agentPkcs11Whitelist = mkOption {
 
-Removed the `enableParallelBuilding = true;`, builds still with multiple cores. Thanks for the feedback!
+Sounds like a good idea. Just hadn't bothered yet because docbook confuses me :P I'll have to read up on docbook first before figuring out how to format it correctly
