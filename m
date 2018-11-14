@@ -1,37 +1,15 @@
-From: "Kai Wohlfahrt" <kai@prodo.ai>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] houdini: 16.5.634 -> 17.0.352
-Date: Wed, 14 Nov 2018 14:30:02 +0000
-Message-ID: <50350.patch.5732500bd2c5@nixpkgs.nixlore.dev>
-In-Reply-To: <50350@nixpkgs.nixlore.dev>
-References: <50350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exhibitor: fix paths for zookeeper shell scripts
+Date: Wed, 14 Nov 2018 14:32:09 +0000
+Message-ID: <50348.c438681653@nixpkgs.nixlore.dev>
+In-Reply-To: <50348@nixpkgs.nixlore.dev>
+References: <50348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50350/commits/5732500bd2c5a8d12b8d591c8e132ea611b09ff0
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50348#issuecomment-438681653
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/houdini/runtime.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
-index 251cf949810c..500f1df36a0c 100644
---- a/pkgs/applications/misc/houdini/runtime.nix
-+++ b/pkgs/applications/misc/houdini/runtime.nix
-@@ -29,11 +29,11 @@ let
-   license_dir = "~/.config/houdini";
- in
- stdenv.mkDerivation rec {
--  version = "16.5.634";
-+  version = "17.0.352";
-   name = "houdini-runtime-${version}";
-   src = requireFile rec {
--    name = "houdini-${version}-linux_x86_64_gcc4.8.tar.gz";
--    sha256 = "1jl7i2arhwxz42wb872i6wxqxxgdj8rkgg5rn1phsljv5w4kqc68";
-+    name = "houdini-${version}-linux_x86_64_gcc6.3.tar.gz";
-+    sha256 = "0cl5fkgaplb0cvv7mli06ffc9j4ngpy8hl5zqabj3d645gcgafjg";
-     message = ''
-       This nix expression requires that ${name} is already part of the store.
-       Download it from https://sidefx.com and add it to the nix store with:
+Not a huge fan of the hackery in the prestart script but it'll do for now, I guess, until someone decides to revamp it. Mind submitting a PR against 18.09 too for this? The service module is just broken, right?
