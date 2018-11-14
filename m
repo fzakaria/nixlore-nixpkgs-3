@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
-Date: Wed, 14 Nov 2018 05:35:30 +0000
-Message-ID: <50342.c438543683@nixpkgs.nixlore.dev>
-In-Reply-To: <50342@nixpkgs.nixlore.dev>
-References: <50342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix meta.tests system
+Date: Wed, 14 Nov 2018 05:35:35 +0000
+Message-ID: <50233.c438543698@nixpkgs.nixlore.dev>
+In-Reply-To: <50233@nixpkgs.nixlore.dev>
+References: <50233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438543683
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50233#issuecomment-438543698
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50342&attempt_id=08bc0bd7-73dd-47fb-8e6a-895e7cca9214)
-
-Attempted: tests.opensmtpd
-
-Partial log (click to expand)
-```
-smtp2: running command: sync
-smtp2: exit status 0
-test script finished in 19.19s
-cleaning up
-killing smtp1 (pid 597)
-killing client (pid 609)
-killing smtp2 (pid 621)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/j1c7vdfn4ij602lqck7594q94p5adfgh-vm-test-run-opensmtpd
-```
+@samueldr https://github.com/NixOS/nixpkgs/pull/50342 should solve this issue.
