@@ -1,26 +1,31 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg: init xf86-video-vboxvideo at 1.0.0
-Date: Wed, 14 Nov 2018 20:35:17 +0000
-Message-ID: <50280.c438808847@nixpkgs.nixlore.dev>
-In-Reply-To: <50280@nixpkgs.nixlore.dev>
-References: <50280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: Mark as broken
+Date: Wed, 14 Nov 2018 20:35:28 +0000
+Message-ID: <50365.c438808906@nixpkgs.nixlore.dev>
+In-Reply-To: <50365@nixpkgs.nixlore.dev>
+References: <50365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50280#issuecomment-438808847
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50365#issuecomment-438808906
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand correctly, [modesetting](https://linux.die.net/man/4/modesetting) is also a video driver of sorts that can draw on basic framebuffer.  But I haven't spent time configuring Xorg in years, so I'm very out of the loop.
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50365&attempt_id=646000fd-23c6-48bf-88cb-a8966d4d8065)
 
-```
-[    13.108] (II) VBoxVideo: guest driver for VirtualBox: vbox
-[    13.108] (II) modesetting: Driver for Modesetting Kernel Drivers: kms
-[    13.111] (II) vboxvideo: kernel driver found, not loading.
-[    13.112] (II) modeset(0): using drv /dev/dri/card0
+The following builds were skipped because they don't evaluate on x86_64-linux: xpra
+
+Partial log (click to expand)
 ```
 
-I don't understand the "kernel driver found" part.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
 
-This PR didn't make anything worse for me, X worked before and after it.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
