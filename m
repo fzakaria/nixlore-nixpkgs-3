@@ -1,15 +1,21 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] atlas: remove
-Date: Wed, 14 Nov 2018 01:18:35 +0000
-Message-ID: <49776.merged.1542158315@nixpkgs.nixlore.dev>
-In-Reply-To: <49776@nixpkgs.nixlore.dev>
-References: <49776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresqlBackup: set to umask to 0077
+Date: Wed, 14 Nov 2018 01:35:20 +0000
+Message-ID: <49840.c438504761@nixpkgs.nixlore.dev>
+In-Reply-To: <49840@nixpkgs.nixlore.dev>
+References: <49840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49776
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49840#issuecomment-438504761
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e18ba6c5af5d35e04ed71dac232f2469458c78c.
+@markuskowa I realize my mistake:
+
+UMask is being applied to both the preStart and the script code being executed. /var/backup doesn't exist so the UMask is being applied to that folder as root and hence unreadable by postgres in the script block of your code, hence the permission denied error.
+
+I was incorrect about using the systemd UMask here and what you were doing was perfectly correct. Sorry for that.
+
+Great patch, and given the security aspect this should definitely get back ported to 18.09 as well. Just need to find someone to merge now.
