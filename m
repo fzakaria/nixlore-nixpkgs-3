@@ -1,19 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plymouth: 0.9.3 -> 0.9.4
-Date: Wed, 14 Nov 2018 17:59:53 +0000
-Message-ID: <49816.c438758313@nixpkgs.nixlore.dev>
-In-Reply-To: <49816@nixpkgs.nixlore.dev>
-References: <49816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
+Date: Wed, 14 Nov 2018 18:09:24 +0000
+Message-ID: <50003.rc233559009@nixpkgs.nixlore.dev>
+In-Reply-To: <50003.rc232183586@nixpkgs.nixlore.dev>
+References: <50003@nixpkgs.nixlore.dev> <50003.rc232183586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49816#issuecomment-438758313
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#discussion_r233559009
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did it show the fancy boot graphics? If so I'd say we should merge.
+> diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+> @@ -1,9 +1,142 @@
+> [...]
+> +, "cordova"
+> +, "create-cycle-app"
+> +, "create-react-app"
+> +, "create-react-native-app"
+> +, "csslint"
+> +, "dat"
+> +, "dhcp"
+> +, "dnschain"
 
-@lheckemann I've been running it on a machine and it's quiet pretty :smile: 
-
-I think it's good to merge.
+@ts468 are you still using this?
