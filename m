@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gmsh: 4.0.2 -> 4.0.4
-Date: Wed, 14 Nov 2018 11:45:43 +0000
-Message-ID: <50101.c438634858@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 11:45:46 +0000
+Message-ID: <50101.c438634867@nixpkgs.nixlore.dev>
 In-Reply-To: <50101@nixpkgs.nixlore.dev>
 References: <50101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50101#issuecomment-438634858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50101#issuecomment-438634867
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50101&attempt_id=8e24ac7a-e1b0-46e2-a4d5-4fc9d10b68cd)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50101&attempt_id=d8f06578-1cac-4223-a5c2-fd838d764ace)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: gmsh
+The following builds were skipped because they don't evaluate on x86_64-darwin: gmsh
 
 Partial log (click to expand)
 ```
