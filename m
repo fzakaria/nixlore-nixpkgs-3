@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.dropbox: 9.0.0 -> 9.1.0
-Date: Wed, 14 Nov 2018 08:32:59 +0000
-Message-ID: <49996.c438579788@nixpkgs.nixlore.dev>
-In-Reply-To: <49996@nixpkgs.nixlore.dev>
-References: <49996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Update all supported postgresql versions (Fixes CVE-2018-16850)
+Date: Wed, 14 Nov 2018 08:49:51 +0000
+Message-ID: <49906.merged.1542185391@nixpkgs.nixlore.dev>
+In-Reply-To: <49906@nixpkgs.nixlore.dev>
+References: <49906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49996#issuecomment-438579788
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49906
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There isn't any policy regarding this, it's just that `update-python-libraries` fetches them using the PyPI API.
+Merged into staging as 8582a82ee866d456ccd12d43517dd80bb9a8a342.
