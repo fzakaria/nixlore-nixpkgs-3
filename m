@@ -1,33 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <infinisil@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpra: Mark as broken
-Date: Wed, 14 Nov 2018 20:20:35 +0000
-Message-ID: <50365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpra: Mark as broken
+Date: Wed, 14 Nov 2018 20:20:36 +0000
+Message-ID: <50365.patch.86b12cb8cabc@nixpkgs.nixlore.dev>
+In-Reply-To: <50365@nixpkgs.nixlore.dev>
+References: <50365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50365/commits/86b12cb8cabc1ea950b4b0310b8e6fd02a5ff0d7
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/48872#issuecomment-433559636
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xpra/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50365
-base-commit: 688ed6b82d2740ffba105f7119099e20c85605b8
+diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
+index 7f1552f91979..5f9c4accc72b 100644
+--- a/pkgs/tools/X11/xpra/default.nix
++++ b/pkgs/tools/X11/xpra/default.nix
+@@ -86,6 +86,8 @@ in buildPythonApplication rec {
+     description = "Persistent remote applications for X";
+     platforms = platforms.linux;
+     license = licenses.gpl2;
++    # https://github.com/NixOS/nixpkgs/pull/48872#issuecomment-433559636
++    broken = true;
+     maintainers = with maintainers; [ tstrobel offline numinit ];
+   };
+ }
