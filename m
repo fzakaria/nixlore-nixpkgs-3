@@ -1,26 +1,34 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
-Date: Wed, 14 Nov 2018 18:37:38 +0000
-Message-ID: <50328.c438770742@nixpkgs.nixlore.dev>
-In-Reply-To: <50328@nixpkgs.nixlore.dev>
-References: <50328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gurobi: install Java library files
+Date: Wed, 14 Nov 2018 18:40:49 +0000
+Message-ID: <50359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328#issuecomment-438770742
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50359
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lancelot SIX <notifications@github.com> writes:
+###### Motivation for this change
 
-> lsix requested changes on this pull request.
->
-> Hi,
->
-> Thanks for the PR.
->
-> Could you add `meta` attributes for `flexmock`, `PGPy` and `py-gfm` ?
+Support for Java development
 
-Okay, I added the `meta` attributes, and added one more package,
-'sshpubkeys'. Let me know if you need any more changes :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50359
+base-commit: 25864ec2b74cf79e99d212b9ef16057bfc79a895
