@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lammps: update, hoomd-blue, dl_poly: init
-Date: Tue, 13 Nov 2018 20:00:03 +0000
-Message-ID: <46667.merged.1542139203@nixpkgs.nixlore.dev>
-In-Reply-To: <46667@nixpkgs.nixlore.dev>
-References: <46667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prometheus-alertmanager module: implement meshing
+Date: Wed, 14 Nov 2018 17:59:39 +0000
+Message-ID: <46571.c438758238@nixpkgs.nixlore.dev>
+In-Reply-To: <46571@nixpkgs.nixlore.dev>
+References: <46571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46667
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46571#issuecomment-438758238
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2823b5e698cbf34d8ac210b7321ab996b0e54b2f.
+Behaviour changed in current alertmanager version, closing for now.
