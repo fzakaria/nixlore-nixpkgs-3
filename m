@@ -1,25 +1,47 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging] nss, libpng updates
-Date: Wed, 14 Nov 2018 23:45:09 +0000
-Message-ID: <50374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpng: 1.6.34 -> 1.6.35
+Date: Wed, 14 Nov 2018 23:45:10 +0000
+Message-ID: <50374.patch.e5deb04fedcc@nixpkgs.nixlore.dev>
+In-Reply-To: <50374@nixpkgs.nixlore.dev>
+References: <50374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50374/commits/e5deb04fedcc6dd775d10613ed56efb3aecd8949
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am trying to get all the dependencies for the next Firefox releasesup to date early this time.
-
-These changes are the ones that I could identify & bump so far.
-
-I did try these changes on top of master and they did compile fine. I am still building them based on the staging branch but do not expect breakage.
-
-At some point we should probably port them back to 18.09 so we can ship the FFX update there as well..
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50374
-base-commit: bdec3ed049477a0c2b0b615d0a6c5e5b79ea74cb
+ pkgs/development/libraries/libpng/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+index 0e5a4a866e8f..9c1ed80e51ed 100644
+--- a/pkgs/development/libraries/libpng/default.nix
++++ b/pkgs/development/libraries/libpng/default.nix
+@@ -3,20 +3,20 @@
+ assert zlib != null;
+ 
+ let
+-  patchVersion = "1.6.34";
++  patchVersion = "1.6.35";
+   patch_src = fetchurl {
+     url = "mirror://sourceforge/libpng-apng/libpng-${patchVersion}-apng.patch.gz";
+-    sha256 = "1ha4npf9mfrzp0srg8a5amks5ww84xzfpjbsj8k3yjjpai798qg6";
++    sha256 = "011fq5wgyz07pfrqs9albixbiksx3agx5nkcf3535gbvhlwv5khq";
+   };
+   whenPatched = stdenv.lib.optionalString apngSupport;
+ 
+ in stdenv.mkDerivation rec {
+   name = "libpng" + whenPatched "-apng" + "-${version}";
+-  version = "1.6.34";
++  version = "1.6.35";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/libpng/libpng-${version}.tar.xz";
+-    sha256 = "1xjr0v34fyjgnhvaa1zixcpx5yvxcg4zwvfh0fyklfyfj86rc7ig";
++    sha256 = "1mxwjf5cdzk7g0y51gl9w3f0j5ypcls05i89kgnifjaqr742x493";
+   };
+   postPatch = whenPatched "gunzip < ${patch_src} | patch -Np1";
+ 
