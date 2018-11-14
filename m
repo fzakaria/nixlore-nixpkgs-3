@@ -1,27 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhcpcd: add extraFlags option
-Date: Tue, 13 Nov 2018 23:57:27 +0000
-Message-ID: <49885.c438484622@nixpkgs.nixlore.dev>
-In-Reply-To: <49885@nixpkgs.nixlore.dev>
-References: <49885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.30.0 -> 1.30.1
+Date: Wed, 14 Nov 2018 00:21:55 +0000
+Message-ID: <50006.c438489875@nixpkgs.nixlore.dev>
+In-Reply-To: <50006@nixpkgs.nixlore.dev>
+References: <50006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49885#issuecomment-438484622
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50006#issuecomment-438489875
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49885&attempt_id=7ec951f6-dfe1-42ad-983f-64bbd380a0c2)
-
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.networking.scripted.dhcpSimple
-
-Partial log (click to expand)
-```
-Cannot nix-instantiate `tests.networking.scripted.dhcpSimple' because:
-error: while evaluating anonymous function at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/attrsets.nix:386:24, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/lib/attrsets.nix:335:15:
-while evaluating 'handleTest' at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:17:22, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:142:25:
-while evaluating 'discoverTests' at /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:13:19, called from /var/lib/gc-of-borg/.nix-test-rs/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/rbvermaa-spot/nixos/tests/all-tests.nix:18:5:
-access to path '/nix/store/ckq607zh70k858h7bv4v2lm1czr6sxa7-rbvermaa-spot' is forbidden in restricted mode
-
-```
+tested on x86_64.
