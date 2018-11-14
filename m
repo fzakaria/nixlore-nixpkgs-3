@@ -1,48 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] lkproof: add license
-Date: Wed, 14 Nov 2018 22:47:58 +0000
-Message-ID: <50371.patch.d190d8af0c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] pgfplots: add meta data
+Date: Wed, 14 Nov 2018 22:47:59 +0000
+Message-ID: <50371.patch.d458a1869f0f@nixpkgs.nixlore.dev>
 In-Reply-To: <50371@nixpkgs.nixlore.dev>
 References: <50371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371/commits/d190d8af0c9c06508e3a9085dbc048a5c61555ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371/commits/d458a1869f0f13ea978fbe1534dbc6416f043949
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/tex/lkproof/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/tools/typesetting/tex/pgfplots/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/typesetting/tex/lkproof/default.nix b/pkgs/tools/typesetting/tex/lkproof/default.nix
-index 844eadc4440d..db0ec6d9bead 100644
---- a/pkgs/tools/typesetting/tex/lkproof/default.nix
-+++ b/pkgs/tools/typesetting/tex/lkproof/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation {
-   name = "lkproof-3.1";
--  
-+
-   src = fetchurl {
-     url = http://mirror.ctan.org/macros/latex/contrib/lkproof.zip;
-     sha256 = "1qjkjhpc4rm62qxn18r83zdlwnj1wvnkcpdiqlv7w4bakh0gvjly";
-   };
--  
-+
-   buildInputs = [ unzip ];
- 
-   installPhase = "
-@@ -15,7 +15,8 @@ stdenv.mkDerivation {
-     cp -prd *.sty $out/share/texmf-nix/tex/generic/lkproof
+diff --git a/pkgs/tools/typesetting/tex/pgfplots/default.nix b/pkgs/tools/typesetting/tex/pgfplots/default.nix
+index 2fe3daee6991..fcdebedb7d87 100644
+--- a/pkgs/tools/typesetting/tex/pgfplots/default.nix
++++ b/pkgs/tools/typesetting/tex/pgfplots/default.nix
+@@ -19,7 +19,10 @@ stdenv.mkDerivation {
+     cp -prd * $out/share/texmf-nix
    ";
  
 -  meta = {
 -    platforms = stdenv.lib.platforms.unix;
 +  meta = with stdenv.lib; {
++    description = "TeX package to draw plots directly in TeX in two and three dimensions";
++    homepage = http://pgfplots.sourceforge.net;
 +    platforms = platforms.unix;
-+    license = licenses.gpl1Plus;
++    license = licenses.gpl3Plus;
    };
  }
