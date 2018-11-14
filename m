@@ -1,33 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Add licenses
-Date: Wed, 14 Nov 2018 23:26:29 +0000
-Message-ID: <50371.c438857354@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 23:26:33 +0000
+Message-ID: <50371.c438857372@nixpkgs.nixlore.dev>
 In-Reply-To: <50371@nixpkgs.nixlore.dev>
 References: <50371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371#issuecomment-438857354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371#issuecomment-438857372
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50371&attempt_id=52eb7e0b-7df0-4ebe-aa84-3677968c9e19)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50371&attempt_id=89b28339-fb28-4afd-b12a-06fe047252e7)
 
-Attempted: dash, lkproof, mysql, pgf, pgfplots, pyIRCt, pyMAILt
+Attempted: dash, lkproof, mysql, obexd, pgf, pgfplots, pgtap, pyIRCt, pyMAILt
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: obexd, pgtap, samba3
+The following builds were skipped because they don't evaluate on aarch64-linux: samba3
 
 Partial log (click to expand)
 ```
-to ~/.config/nixpkgs/config.nix.
 
-
-/nix/store/j9rsf4acr7yc56621c86pg1nwyc334s9-dash-0.5.10.2
-/nix/store/qd4w7yx5k75wj1pgr9006z43g6y036d8-lkproof-3.1
-/nix/store/av5d31dbx0prfa5jl5izx6vnv3z4y79r-mariadb-10.2.17
-/nix/store/9kvgvh1wphg1n0w09fdsf7qi2kaakfbq-pgf-2.00
-/nix/store/cjx9pkhkjwsjqj05ylfg51w5wh1aq55j-pgfplots-1.5.1
-/nix/store/gpcb20p3y3lxmp6xq24rm0i5i6mzvcxz-pyIRCt-0.4
-/nix/store/jgl40bvyf6y74accm84l2dimxbk1xf97-pyMAILt-20090101
+/nix/store/x6hhb7cdg12l4nhypjg0cq6zhvwrhww8-dash-0.5.10.2
+/nix/store/jmbc3byz04r3i8azqry3rhfzi54yr9g2-lkproof-3.1
+/nix/store/17k4f9346baw7yn54k3sycqinbb327zb-mariadb-10.2.17
+/nix/store/qll8jxncs0l7d8ijx09vw9r1ygkfcg0l-obexd-0.48
+/nix/store/4xv8r20lj0lra992zma31xjr6r926zlw-pgf-2.00
+/nix/store/s7khzym5pama92cvg3yhgp5f831h80m0-pgfplots-1.5.1
+/nix/store/cnh5lxa9yvygjjs66npm6lqzv9kmvs73-pgtap-0.99.0
+/nix/store/5phbvi6xc851jqryz99lp572q6p05msg-pyIRCt-0.4
+/nix/store/xpmmw4wnswb3n0hghvgbjd4dm0zss3y7-pyMAILt-20090101
 ```
