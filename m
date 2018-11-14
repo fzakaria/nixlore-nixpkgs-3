@@ -1,23 +1,31 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php72Packages.apcu_bc: init at 1.0.4
-Date: Wed, 14 Nov 2018 02:26:26 +0000
-Message-ID: <49791.c438514253@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 02:27:08 +0000
+Message-ID: <49791.c438514386@nixpkgs.nixlore.dev>
 In-Reply-To: <49791@nixpkgs.nixlore.dev>
 References: <49791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49791#issuecomment-438514253
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49791#issuecomment-438514386
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gerschtli Looking through the log I see that 2 PHP unit tests failed:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49791&attempt_id=e918c28b-42a0-4034-84e9-6a992aa5c3b2)
 
-FAILED TEST SUMMARY
----------------------------------------------------------------------
-APC: Bug #59938 APCIterator fails with large user cache [[tests/apc54_018.phpt]](https://github.com/krakjoe/apcu/blob/master/tests/apc54_018.phpt)
-APC: Bug #63224 error in __sleep whit reference to other classes [[tests/bug63224.phpt]](https://github.com/krakjoe/apcu/blob/master/tests/bug63224.phpt)
+Attempted: php72Packages.apcu, php72Packages.apcu_bc
 
-Seeing as these failed on php 7.1 version, I'm curious if the 7.2 would fail as well...
-@GrahamcOfBorg build php72Packages.apcu php72Packages.apcu_bc
+Partial log (click to expand)
+```
+Installing shared extensions:     /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4/lib/php/extensions/
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4
+shrinking /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4/lib/php/extensions/apc.so
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4/lib
+patching script interpreter paths in /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4
+checking for references to /build in /nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4...
+/nix/store/3gxzx72grgnhv7pyz8icd84rqfh4x79j-php-apcu-5.1.11
+/nix/store/aqqq3rpb3hgw0yg72hskwv8d5ywxhdx3-php-apcu_bc-1.0.4
+```
