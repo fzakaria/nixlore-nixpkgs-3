@@ -1,34 +1,38 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gurobi: install Java library files
-Date: Wed, 14 Nov 2018 18:40:49 +0000
-Message-ID: <50359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gurobi: install Java library files
+Date: Wed, 14 Nov 2018 18:40:50 +0000
+Message-ID: <50359.patch.b4e13e625726@nixpkgs.nixlore.dev>
+In-Reply-To: <50359@nixpkgs.nixlore.dev>
+References: <50359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50359/commits/b4e13e62572691805872f3ddb466af81b043d140
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for Java development
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/gurobi/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50359
-base-commit: 25864ec2b74cf79e99d212b9ef16057bfc79a895
+diff --git a/pkgs/applications/science/math/gurobi/default.nix b/pkgs/applications/science/math/gurobi/default.nix
+index 06d448f6252e..d4a4133d06e8 100644
+--- a/pkgs/applications/science/math/gurobi/default.nix
++++ b/pkgs/applications/science/math/gurobi/default.nix
+@@ -33,9 +33,15 @@ stdenv.mkDerivation rec {
+     cp include/gurobi*.h $out/include/
+ 
+     mkdir -p $out/lib
++    cp lib/*.jar $out/lib/
++    cp lib/libGurobiJni*.so $out/lib/
+     cp lib/libgurobi*.so* $out/lib/
+     cp lib/libgurobi*.a $out/lib/
+     cp src/build/*.a $out/lib/
++
++    mkdir -p $out/share/java
++    ln -s $out/lib/gurobi.jar $out/share/java/
++    ln -s $out/lib/gurobi-javadoc.jar $out/share/java/
+   '';
+ 
+   meta = with stdenv.lib; {
