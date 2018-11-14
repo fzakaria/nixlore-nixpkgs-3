@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gmsh: 4.0.2 -> 4.0.4
-Date: Wed, 14 Nov 2018 10:59:52 +0000
-Message-ID: <50101.c438623176@nixpkgs.nixlore.dev>
-In-Reply-To: <50101@nixpkgs.nixlore.dev>
-References: <50101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Allow cloud-init to support creating btrfs partitions
+Date: Wed, 14 Nov 2018 11:07:58 +0000
+Message-ID: <50186.c438625406@nixpkgs.nixlore.dev>
+In-Reply-To: <50186@nixpkgs.nixlore.dev>
+References: <50186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50101#issuecomment-438623176
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50186#issuecomment-438625406
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50101&attempt_id=2842b542-8db4-4473-aa8d-90864e1e9a85)
+Please have @edolstra review
 
-Attempted: gmsh
+Sent from my iPhone
 
-Partial log (click to expand)
-```
-/build/gmsh-4.0.4-source/contrib/hxt/hxt_linear_system_lu.c:113:10: fatal error: immintrin.h: No such file or directory
- #include <immintrin.h>
-          ^~~~~~~~~~~~~
-compilation terminated.
-make[2]: *** [CMakeFiles/gmsh.dir/build.make:9371: CMakeFiles/gmsh.dir/contrib/hxt/hxt_linear_system_lu.c.o] Error 1
-make[2]: *** Waiting for unfinished jobs....
-make[1]: *** [CMakeFiles/Makefile2:777: CMakeFiles/gmsh.dir/all] Error 2
-make: *** [Makefile:163: all] Error 2
-builder for '/nix/store/048c42nxdv29nyg41kbfz74rjgg4a90p-gmsh-4.0.4.drv' failed with exit code 2
-error: build of '/nix/store/048c42nxdv29nyg41kbfz74rjgg4a90p-gmsh-4.0.4.drv' failed
-```
+> On Nov 14, 2018, at 00:37, Léo Gaspard <notifications@github.com> wrote:
+>
+> @Mic92 @grahamc @roberth The issue with ofborg building tests (and hopefully hydra too) should be fixed with #50342. It appears, if I understand correctly what I've been doing, to have stemmed from an IFD that had stayed unnoticed until now because we never actually used it for the tests: the cleanSource at the top of release.nix
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub, or mute the thread.
