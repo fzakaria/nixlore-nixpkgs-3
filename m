@@ -1,56 +1,42 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xboxdrv: add dontUseSconsInstall flag
-Date: Wed, 14 Nov 2018 20:10:34 +0000
-Message-ID: <50363.patch.b6fce7201ed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mapnik: use provided configure script
+Date: Wed, 14 Nov 2018 20:10:35 +0000
+Message-ID: <50363.patch.9cac8feafb1e@nixpkgs.nixlore.dev>
 In-Reply-To: <50363@nixpkgs.nixlore.dev>
 References: <50363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50363/commits/b6fce7201ed29e601b0f7e4fd2f1fd0ce4faf042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50363/commits/9cac8feafb1e5607cd56e4b9019e2fb31038726c
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xboxdrv doesn’t use scons for installing, but instead using a
-makefile! Everything else is in scons so we have to keep that. I’ve
-added a dontUseSconsInstall flag to the scons setup-hook to skip the
-automatic overwrite of default “make install” call.
+This gives us support for the class autoconf “./configure && make &&
+make install” build-style.
 ---
- pkgs/development/tools/build-managers/scons/setup-hook.sh | 2 +-
- pkgs/misc/drivers/xboxdrv/default.nix                     | 8 +++-----
- 2 files changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/mapnik/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/scons/setup-hook.sh b/pkgs/development/tools/build-managers/scons/setup-hook.sh
-index bb5591c46203..55159aa5a93a 100644
---- a/pkgs/development/tools/build-managers/scons/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/scons/setup-hook.sh
-@@ -75,7 +75,7 @@ if [ -z "$buildPhase" ]; then
-     buildPhase=sconsBuildPhase
- fi
+diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
+index 5a6a44285ed6..0c88cff77732 100644
+--- a/pkgs/development/libraries/mapnik/default.nix
++++ b/pkgs/development/libraries/mapnik/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   # a distinct dev output makes python-mapnik fail
+   outputs = [ "out" ];
  
--if [ -z "$installPhase" ]; then
-+if [ -z "$dontUseSconsInstall" -a -z "$installPhase" ]; then
-     installPhase=sconsInstallPhase
- fi
+-  nativeBuildInputs = [ python scons ];
++  nativeBuildInputs = [ python ];
  
-diff --git a/pkgs/misc/drivers/xboxdrv/default.nix b/pkgs/misc/drivers/xboxdrv/default.nix
-index 3cc7869eb0a7..c942ec59f37e 100644
---- a/pkgs/misc/drivers/xboxdrv/default.nix
-+++ b/pkgs/misc/drivers/xboxdrv/default.nix
-@@ -11,12 +11,10 @@ in stdenv.mkDerivation {
-     sha256 = "0jx2wqmc7602dxyj19n3h8x0cpy929h7c0h39vcc5rf0q74fh3id";
-   };
+   buildInputs =
+     [ boost cairo freetype gdal harfbuzz icu libjpeg libpng libtiff
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
  
--  patchPhase = ''
--    substituteInPlace Makefile --replace /usr/local "$out"
--  '';
--
-+  makeFlags = "PREFIX=$(out)";
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ scons libX11 libusb1 boost glib dbus-glib];
-+  buildInputs = [ scons libX11 libusb1 boost glib dbus-glib ];
-+  dontUseSconsInstall = true;
+   prefixKey = "PREFIX=";
  
-   meta = with stdenv.lib; {
-     homepage = https://pingus.seul.org/~grumbel/xboxdrv/;
+-  sconsFlags = [
++  configureFlags = [
+     "BOOST_INCLUDES=${boost.dev}/include"
+     "BOOST_LIBS=${boost.out}/lib"
+     "CAIRO_INCLUDES=${cairo.dev}/include"
