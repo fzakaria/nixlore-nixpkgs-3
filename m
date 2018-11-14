@@ -1,22 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-cbindgen: 0.6.3 -> 0.6.7
-Date: Wed, 14 Nov 2018 20:11:11 +0000
-Message-ID: <50349.c438801635@nixpkgs.nixlore.dev>
-In-Reply-To: <50349@nixpkgs.nixlore.dev>
-References: <50349@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-version: use version_ instead of version
+Date: Wed, 14 Nov 2018 20:14:34 +0000
+Message-ID: <50364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50349#issuecomment-438801635
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50364
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50349&attempt_id=0665c563-a1bd-49ad-9e23-5a3f2fb6b549)
+Related: 1e99582eaff5605947b8e9cdef7d440df8cf7ba3
 
-Attempted: rust-cbindgen
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/nix/store/q5lrz7lq64yy0cqvzqhas6q7g4sy9xwx-rust-cbindgen-0.6.7
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50364
+base-commit: 9caab8ff4a1ad36fbc0ab866f1b0f7c15d35ba90
