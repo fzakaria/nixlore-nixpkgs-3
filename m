@@ -1,18 +1,19 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add support for burp client/server services
-Date: Tue, 13 Nov 2018 23:32:32 +0000
-Message-ID: <48762.c438478984@nixpkgs.nixlore.dev>
-In-Reply-To: <48762@nixpkgs.nixlore.dev>
-References: <48762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 2.3.4 -> 2.4
+Date: Wed, 14 Nov 2018 01:05:06 +0000
+Message-ID: <48872.c438498602@nixpkgs.nixlore.dev>
+In-Reply-To: <48872@nixpkgs.nixlore.dev>
+References: <48872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48762#issuecomment-438478984
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48872#issuecomment-438498602
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If systemd gives up or throttles on its own after a few attempts, that's probably good enough.
-I wasn't aware that systemd does that, if the service is set to restart automatically.
+@Lassulus and I also (separately) checked for xpra recently. (Pinging in case there's interest.)
 
-Looks good to me. I think it's ready for merge.
+Though, I thought xpra was only half-broken, but trying to use `xpra shadow` fails miserably right now. *Sighs*. Looks like there's a **bunch** of path hardcoding inside xpra (it tries to generate a `~/.xpra/run-xpra` helper, among others).
+
+ +1 for marking broken.
