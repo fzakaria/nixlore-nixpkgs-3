@@ -1,15 +1,33 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add setup-hooks for scons and waf
-Date: Wed, 14 Nov 2018 00:24:28 +0000
-Message-ID: <50293.c438490452@nixpkgs.nixlore.dev>
-In-Reply-To: <50293@nixpkgs.nixlore.dev>
-References: <50293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] refind: 0.11.3 -> 0.11.4
+Date: Wed, 14 Nov 2018 00:26:38 +0000
+Message-ID: <50336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50293#issuecomment-438490452
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50336
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jackmix klick mixxx nova-filters rhvoice giv mypaint swift-im bombono mapnik serf pythonPackages.Nuitka pythonPackages.pyexiv2 godot hammer toluapp btanks dxx-rebirth endless-sky globulation2 the-powder-toy fceux gpsd mongodb mariadb lprof a2jmidid ams-lv2 ardour fomp guitarix ingen jalv mda_lv2 non patchage hamster-time-tracker kupfer xiphos xfce.xfce4-dockbarx-plugin xfce.xfce4-namebar-plugin dropbox clasp aubio lilv lv2 lvtk ntk raul sratom suil ganv ndn-cxx ns-3 serd sord termbox wxmupen64plus jackaudio pflask blockhash glmark2 weighttp stp ingen
+###### Motivation for this change
+
+[New update](https://sourceforge.net/projects/refind/files/0.11.4/), [changes here](https://sourceforge.net/p/refind/code/ci/1e2c1f9fece3407afcd5b87056b2b8b1cfcdf891/tree/NEWS.txt).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - ⬜ macOS
+   - ⬜ other Linux distributions
+- ❌ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ❌ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ❌ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Also verified it works on my machine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50336
+base-commit: 695a3d4254545968fc3015142c5299c0da5ca0a9
