@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
-Date: Wed, 14 Nov 2018 06:02:23 +0000
-Message-ID: <50342.c438548329@nixpkgs.nixlore.dev>
-In-Reply-To: <50342@nixpkgs.nixlore.dev>
-References: <50342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.camlp5: 7.06 -> 7.07
+Date: Wed, 14 Nov 2018 07:32:14 +0000
+Message-ID: <50343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438548329
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50343
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50342&attempt_id=e703c8a7-4b8e-4194-b1f7-5e98d286d791)
+###### Motivation for this change
 
-Attempted: tests.opensmtpd
+Compatibility with OCaml 4.07
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/lj3mw0h813c2qi7kswwm9z3isvcdhqgw-closure-info.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/bdbqnna8pf6zvpn7dl5b6jz3dm88839a-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/j49rlrh6wx06rj06h9q8j9ly7cdksihf-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/nf8icilsjfadbnq02x7qj3iz5b66yyp3-run-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/0rxfqy5kvpjafl5ryn53qdjs1p13w2vw-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/1sdlvq13780aib6bg66ipb4jlxv6b0qk-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/nr6x4wfz32vqwj3l2flw51a5bh5ccnx0-nixos-vm.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/2d5w2kqrnym0gkdmbi44m9s954ch570d-nixos-test-driver-opensmtpd.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50343
+base-commit: 350aea893293ca6cbf37672314ea2bafc1904059
