@@ -1,36 +1,50 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: fix smtp setting
-Date: Wed, 14 Nov 2018 17:48:14 +0000
-Message-ID: <50356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: fix smtp setting
+Date: Wed, 14 Nov 2018 17:48:15 +0000
+Message-ID: <50356.patch.74df0823f302@nixpkgs.nixlore.dev>
+In-Reply-To: <50356@nixpkgs.nixlore.dev>
+References: <50356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50356/commits/74df0823f30218e25f2ea7908b98c0c0a93c1e79
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #50163
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - N/A macOS
-   - N/A other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- N/A Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- N/A Tested execution of all binary files (usually in `./result/bin/`)
-- N/A Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitlab.nix | 4 ++--
+ nixos/tests/gitlab.nix                 | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-cc @lheckemann @flokli @krav @fpletz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50356
-base-commit: 081f17f0d080af6e9777c87adcf50466764d9a83
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index aa72cda70453..07adf58c9b26 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -564,11 +564,11 @@ in {
+         [ -L /run/gitlab/log ] || ln -sf ${cfg.statePath}/log /run/gitlab/log
+         [ -L /run/gitlab/tmp ] || ln -sf ${cfg.statePath}/tmp /run/gitlab/tmp
+         [ -L /run/gitlab/uploads ] || ln -sf ${cfg.statePath}/uploads /run/gitlab/uploads
++        cp ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
++        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
+         ${optionalString cfg.smtp.enable ''
+           ln -sf ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+         ''}
+-        cp ${cfg.packages.gitlab}/share/gitlab/VERSION ${cfg.statePath}/VERSION
+-        cp -rf ${cfg.packages.gitlab}/share/gitlab/config.dist/* ${cfg.statePath}/config
+         ${pkgs.openssl}/bin/openssl rand -hex 32 > ${cfg.statePath}/config/gitlab_shell_secret
+ 
+         # JSON is a subset of YAML
+diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
+index 53675c375e31..661caa8aa832 100644
+--- a/nixos/tests/gitlab.nix
++++ b/nixos/tests/gitlab.nix
+@@ -27,6 +27,7 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
+         enable = true;
+         databasePassword = "dbPassword";
+         initialRootPassword = "notproduction";
++        smtp.enable = true;
+         secrets = {
+           secret = "secret";
+           otp = "otpsecret";
