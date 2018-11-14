@@ -1,33 +1,36 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Add licenses
-Date: Wed, 14 Nov 2018 22:47:49 +0000
-Message-ID: <50371@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] samba3: add license
+Date: Wed, 14 Nov 2018 22:47:50 +0000
+Message-ID: <50371.patch.b868f24475e2@nixpkgs.nixlore.dev>
+In-Reply-To: <50371@nixpkgs.nixlore.dev>
+References: <50371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50371/commits/b868f24475e26cce6edd73c280a8651a75043484
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Another round for https://github.com/NixOS/nixpkgs/issues/43716
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/samba/3.x.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50371
-base-commit: cd9780549649b80cc991d2e7e4385c2e6b3a594a
+diff --git a/pkgs/servers/samba/3.x.nix b/pkgs/servers/samba/3.x.nix
+index 4d9fc46dcf7f..1f432c189880 100644
+--- a/pkgs/servers/samba/3.x.nix
++++ b/pkgs/servers/samba/3.x.nix
+@@ -87,10 +87,11 @@ stdenv.mkDerivation rec {
+     '' # */
+     + stdenv.lib.optionalString (configDir == "") "touch $out/lib/smb.conf";
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://www.samba.org/;
+     description = "The standard Windows interoperability suite of programs for Linux and Unix";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
++    license = licenses.gpl3;
+     knownVulnerabilities = [
+       "Numerous CVEs and no patches from upstream for 3.x since 2014."
+     ];
