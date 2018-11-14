@@ -1,90 +1,26 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.camlp5: 7.06 -> 7.07
-Date: Wed, 14 Nov 2018 07:32:15 +0000
-Message-ID: <50343.patch.5441669f3f4f@nixpkgs.nixlore.dev>
-In-Reply-To: <50343@nixpkgs.nixlore.dev>
-References: <50343@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.nixosTests doesn't make sense
+Date: Wed, 14 Nov 2018 07:56:52 +0000
+Message-ID: <50301.c438570791@nixpkgs.nixlore.dev>
+In-Reply-To: <50301@nixpkgs.nixlore.dev>
+References: <50301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50343/commits/5441669f3f4f16fedf24796f4dbf89e473ee4586
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50301#issuecomment-438570791
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Keeping the legacy (7.06) version around, needed by hol_light
----
- .../tools/ocaml/camlp5/default.nix            | 24 ++++++++++++-------
- pkgs/top-level/ocaml-packages.nix             |  4 +++-
- 2 files changed, 19 insertions(+), 9 deletions(-)
+@roberth Sounds great, thank you!
 
-diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-index da88a09d7719..ca053138d800 100644
---- a/pkgs/development/tools/ocaml/camlp5/default.nix
-+++ b/pkgs/development/tools/ocaml/camlp5/default.nix
-@@ -1,21 +1,29 @@
--{ stdenv, fetchzip, ocaml, transitional ? false }:
-+{ stdenv, fetchzip, ocaml, legacy ? false }:
- 
--let
-+let params =
-+  if legacy then {
-+    minor-version = "06";
-+    sha256 = "02zg6qjkzx58zmp79364s5jyqhh56nclcz1jzhh53hk37g9f96qf";
-+  } else {
-+    minor-version = "07";
-+    sha256 = "1c8v45553ccbqha2ypfranqlgw06rr5wjr2hlnrx5bf9jfq0h0dn";
-+  };
-   metafile = ./META;
-+  opt = stdenv.lib.optionalString legacy;
- in
- 
- stdenv.mkDerivation {
- 
--  name = "camlp5${if transitional then "_transitional" else ""}-7.06";
-+  name = "camlp5-7.${params.minor-version}";
- 
-   src = fetchzip {
--    url = https://github.com/camlp5/camlp5/archive/rel706.tar.gz;
--    sha256 = "02zg6qjkzx58zmp79364s5jyqhh56nclcz1jzhh53hk37g9f96qf";
-+    url = "https://github.com/camlp5/camlp5/archive/rel7${params.minor-version}.tar.gz";
-+    inherit (params) sha256;
-   };
- 
-   buildInputs = [ ocaml ];
- 
--  postPatch = ''
-+  postPatch = opt ''
-     for p in compile/compile.sh config/Makefile.tpl test/Makefile test/check_ocaml_versions.sh
-     do
-       substituteInPlace $p --replace '/bin/rm' rm
-@@ -24,12 +32,12 @@ stdenv.mkDerivation {
- 
-   prefixKey = "-prefix ";
- 
--  preConfigure = "configureFlagsArray=(" +  (if transitional then "--transitional" else "--strict") +
-+  preConfigure = "configureFlagsArray=(--strict" +
-                   " --libdir $out/lib/ocaml/${ocaml.version}/site-lib)";
- 
-   buildFlags = "world.opt";
- 
--  postInstall = "cp ${metafile} $out/lib/ocaml/${ocaml.version}/site-lib/camlp5/META";
-+  postInstall = opt "cp ${metafile} $out/lib/ocaml/${ocaml.version}/site-lib/camlp5/META";
- 
-   dontStrip = true;
- 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1d0c14914362..cf06b52c5ba0 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1039,7 +1039,9 @@ let
-       enableX11 = config.unison.enableX11 or true;
-     };
- 
--    hol_light = callPackage ../applications/science/logic/hol_light { };
-+    hol_light = callPackage ../applications/science/logic/hol_light {
-+      camlp5 = callPackage ../development/tools/ocaml/camlp5 { legacy = true; };
-+    };
- 
-   };
-     in (ocamlPackages.janeStreet // ocamlPackages);
+About the way NixOS calls `all-tests.nix`, as I split `all-tests.nix` out of `release.nix` only a few days ago I think there's no better time than now to change it if it needs to :)
+But I also think that if `pkgs.nixosTest` means that the tests will actually use [their `pkgs` argument](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/make-test.nix#L3) without re-importing `nixpkgs`, then the evaluation-time gains should come in immediately: the refactor of `release.nix` to `all-tests.nix` already included passing the same imported `nixpkgs` as the `pkgs` argument (see commit message https://github.com/NixOS/nixpkgs/commit/83b27f60ceff23967e477c90bef8e78cc96d50a2, though I was wrong in that it actually only went from including `nixpkgs` twice per test to including it once per test plus twice globally). So the gain should come for free! Leading to actually including `nixpkgs` twice globally, and not once more per test.
+
+@LnL7 
+
+I think we totally agree that `nix-build nixos/tests/virtualbox.nix --arg enableUnfree true` makes the most sense for manually running the tests. The question is more for ofborg (which currently runs approx. `nix-build nixos/release.nix -A tests.virtualbox`), hydra (same thing but via `release-{small,combined}.nix`) and `meta.tests`, all of which “need to” take defaults and can't pass additional arguments.
+
+For all these, re-using the already-existing `nixpkgs` would be a gain both in purity (`nixpkgs` importing does quite some impure stuff, and even though `restrict-eval` prevents most or all of it most users won't run local builds as `restrict-eval`, so it impacts `meta.tests`) and evaluation time (importing `nixpkgs` was ~3s on my computer last I checked, multiplied by the number of tests that need to be run).
+
+But this doesn't prevent keeping the dual-interface `all-tests.nix` / direct `nix-build`, with tests taking in either a `pkgs` argument or fetching it themselves with the arguments they get provided :)
