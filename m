@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-cbindgen: 0.6.3 -> 0.6.7
-Date: Wed, 14 Nov 2018 19:58:57 +0000
-Message-ID: <50349.c438797720@nixpkgs.nixlore.dev>
-In-Reply-To: <50349@nixpkgs.nixlore.dev>
-References: <50349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monero: 0.13.0.3 -> 0.13.0.4
+Date: Wed, 14 Nov 2018 20:04:40 +0000
+Message-ID: <50319.c438799601@nixpkgs.nixlore.dev>
+In-Reply-To: <50319@nixpkgs.nixlore.dev>
+References: <50319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50349#issuecomment-438797720
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50319#issuecomment-438799601
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dywedir thanks for pointing me in the right direction. I picked the commit from the 63.0.3 release (pending) and applied it instead.
-
-Running the rebuilds just now.
+I think the failures are unrelated. I will disable the support for darwin and aarch64 since they have been failing for a while. You could update monero-gui if you want.
