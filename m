@@ -1,57 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] motion: 4.1.1 -> 4.2
-Date: Wed, 14 Nov 2018 02:56:02 +0000
-Message-ID: <50339.patch.cdd4d8b735c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] motion: 4.1.1 -> 4.2
+Date: Wed, 14 Nov 2018 03:09:50 +0000
+Message-ID: <50339.c438521900@nixpkgs.nixlore.dev>
 In-Reply-To: <50339@nixpkgs.nixlore.dev>
 References: <50339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50339/commits/cdd4d8b735c8cb48f18990f51afc46ac5be77c7a
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50339#issuecomment-438521900
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/motion/default.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50339&attempt_id=5907d8ed-cbc4-4631-adc5-37d62e30aecf)
 
-diff --git a/pkgs/applications/video/motion/default.nix b/pkgs/applications/video/motion/default.nix
-index 67c91168fa2d..000bebbc93cc 100644
---- a/pkgs/applications/video/motion/default.nix
-+++ b/pkgs/applications/video/motion/default.nix
-@@ -1,23 +1,25 @@
--{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libjpeg, ffmpeg }:
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig
-+, ffmpeg, libjpeg, libmicrohttpd }:
- 
- stdenv.mkDerivation rec {
-   name = "motion-${version}";
--  version = "4.1.1";
-+  version = "4.2";
- 
-   src = fetchFromGitHub {
--    owner = "Motion-Project";
--    repo = "motion";
--    rev = "release-${version}";
--    sha256 = "1prbgl9wb9q7igsb6n11c25m0p0z246fxr1q8n1vcjr4rcb65y38";
-+    owner  = "Motion-Project";
-+    repo   = "motion";
-+    rev    = "release-${version}";
-+    sha256 = "0c0q6dl4v561m5y8bp0c0h4p3s52fjgcdnsrrf5ygdi288d3rfxv";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
--  buildInputs = [ libjpeg ffmpeg ];
-+
-+  buildInputs = [ ffmpeg libjpeg libmicrohttpd ];
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.lavrsen.dk/foswiki/bin/view/Motion/WebHome;
-     description = "Monitors the video signal from cameras";
-+    homepage = https://motion-project.github.io/;
-     license = licenses.gpl2Plus;
--    maintainers = [ maintainers.puffnfresh ];
-+    maintainers = with maintainers; [ puffnfresh ];
-   };
- }
+Attempted: motion
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2
+shrinking /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2/bin/motion
+gzipping man pages under /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2/bin
+patching script interpreter paths in /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2
+/nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2/share/motion/examples/motion.init-FreeBSD.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2/share/motion/examples/motion.init-Debian: interpreter directive changed from " /bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2...
+/nix/store/zpzvv4sgpifqsdn8418w1f03nzmm8rij-motion-4.2
+```
