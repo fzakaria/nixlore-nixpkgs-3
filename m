@@ -1,19 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "Safe" auto-upgrades
-Date: Tue, 13 Nov 2018 21:59:54 +0000
-Message-ID: <34902.c438454352@nixpkgs.nixlore.dev>
-In-Reply-To: <34902@nixpkgs.nixlore.dev>
-References: <34902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discover: init at 5.15.3
+Date: Wed, 14 Nov 2018 08:04:33 +0000
+Message-ID: <34756.c438572629@nixpkgs.nixlore.dev>
+In-Reply-To: <34756@nixpkgs.nixlore.dev>
+References: <34756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/34902#issuecomment-438454352
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/34756#issuecomment-438572629
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A true safe upgrade would fully virtualize everything. For example, if a ZFS is upgraded I would like a VM started that tests whether running a program that reads every file on the file system runs correctly. Unless the outcome of this issue is something like that, I don't see the point.
-
-Similarly for changes like the change of naming schemes of networking devices. 
-
-If whatever solution you come up with doesn't account for these issues, I would consider it a useless feature.
+Not quite. It's currently blowing up complaining about packagekit but I haven't had the time to look at it.
