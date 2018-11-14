@@ -1,15 +1,31 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
-Date: Wed, 14 Nov 2018 05:53:31 +0000
-Message-ID: <50342.c438546785@nixpkgs.nixlore.dev>
+Date: Wed, 14 Nov 2018 06:02:23 +0000
+Message-ID: <50342.c438548329@nixpkgs.nixlore.dev>
 In-Reply-To: <50342@nixpkgs.nixlore.dev>
 References: <50342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438546785
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438548329
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well… these unexpected errors sure are weird (esp. as they usually appear as “Failure on […]”), but it appears to eval correctly, so I'd guess it's unrelated to the problem addressed here.
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50342&attempt_id=e703c8a7-4b8e-4194-b1f7-5e98d286d791)
+
+Attempted: tests.opensmtpd
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/lj3mw0h813c2qi7kswwm9z3isvcdhqgw-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bdbqnna8pf6zvpn7dl5b6jz3dm88839a-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/j49rlrh6wx06rj06h9q8j9ly7cdksihf-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nf8icilsjfadbnq02x7qj3iz5b66yyp3-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0rxfqy5kvpjafl5ryn53qdjs1p13w2vw-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1sdlvq13780aib6bg66ipb4jlxv6b0qk-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nr6x4wfz32vqwj3l2flw51a5bh5ccnx0-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/2d5w2kqrnym0gkdmbi44m9s954ch570d-nixos-test-driver-opensmtpd.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv' failed
+```
