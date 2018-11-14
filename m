@@ -1,33 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Wed, 14 Nov 2018 01:27:24 +0000
-Message-ID: <50212.c438503078@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanagerapplet: 1.8.16 -> 1.8.18.
+Date: Wed, 14 Nov 2018 01:28:14 +0000
+Message-ID: <50338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438503078
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50338
+X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=a2eb0e8e-a1b6-471a-8b1d-d1e0769330a7)
+###### Motivation for this change
+Mainly to get a fix for https://gitlab.gnome.org/GNOME/network-manager-applet/issues/20 which prevents me from using my work VPN.
 
-Attempted: pkgsCross.aarch64-multiplatform.talloc, pkgsCross.powernv.talloc, tests.cross.aarch64-multiplatform, tests.cross.musl64, tests.cross.fuloongminipc
+Also is it possible to cherry-pick this to 18.09 release ?
 
-The following builds were skipped because they don't evaluate on aarch64-linux: pkgsCross.mingwW64.talloc, tests.cross.mingwW64
+###### Things done
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/zihfs5b7zv1r7xr6zpgjznqynn51frx0-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-doc
-checking for references to /build in /nix/store/zihfs5b7zv1r7xr6zpgjznqynn51frx0-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-doc...
-Moving /nix/store/kk6xby9xzwlidsxvigidz3jif0x97cd7-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-bin/bin/xslt-config to /nix/store/qlk5kpcccnp9ir21b5xq1i4qr8g6k1ic-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-dev/bin/xslt-config
-rmdir: failed to remove '/nix/store/kk6xby9xzwlidsxvigidz3jif0x97cd7-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-bin/bin': Directory not empty
-Moving /nix/store/mp6g4wyjyqcx9yd69pv8fadx1z40kmqk-libxslt-1.1.32-powerpc64le-unknown-linux-gnu/lib/xsltConf.sh to /nix/store/qlk5kpcccnp9ir21b5xq1i4qr8g6k1ic-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-dev/lib/xsltConf.sh
-rmdir: failed to remove '/nix/store/mp6g4wyjyqcx9yd69pv8fadx1z40kmqk-libxslt-1.1.32-powerpc64le-unknown-linux-gnu/lib': Directory not empty
-Moving /nix/store/58gg9g6pahxz8v0rw35h5isja5zdk600-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-man/share/man/man1 to /nix/store/kk6xby9xzwlidsxvigidz3jif0x97cd7-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-bin/share/man/man1
-rmdir: failed to remove '/nix/store/58gg9g6pahxz8v0rw35h5isja5zdk600-libxslt-1.1.32-powerpc64le-unknown-linux-gnu-man/share/man': Directory not empty
-cannot build derivation '/nix/store/01f9nmy5gp93lccjjl5ljr7yqlhcyfyq-talloc-2.1.14-powerpc64le-unknown-linux-gnu.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/01f9nmy5gp93lccjjl5ljr7yqlhcyfyq-talloc-2.1.14-powerpc64le-unknown-linux-gnu.drv', '/nix/store/1s3dv1wpjvcnwnaw94rf9852s07hqimq-test-file-5.34-mipsel-unknown-linux-gnu.drv', '/nix/store/43lqykxfb8fi4apjclvj3f676sc93jml-test-hello-2.10-aarch64-unknown-linux-gnu.drv', '/nix/store/9vkq504ysxh7rba34nbls6yzx81zv8lp-test-hello-2.10-mipsel-unknown-linux-gnu.drv', '/nix/store/j3ir0zhc2mlpb6d8h5mzcsxsp0y69sbh-test-file-5.34-aarch64-unknown-linux-gnu.drv' failed
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50338
+base-commit: 2e18ba6c5af5d35e04ed71dac232f2469458c78c
