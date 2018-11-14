@@ -1,15 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Image looks different in Chromium/GNOME Image Viewer and Firefox/Gimp
-Date: Wed, 14 Nov 2018 05:44:56 +0000
-Message-ID: <50297.c438545321@nixpkgs.nixlore.dev>
-In-Reply-To: <50297@nixpkgs.nixlore.dev>
-References: <50297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix test evaluation in restrict-eval
+Date: Wed, 14 Nov 2018 05:45:23 +0000
+Message-ID: <50342.c438545396@nixpkgs.nixlore.dev>
+In-Reply-To: <50342@nixpkgs.nixlore.dev>
+References: <50342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50297#issuecomment-438545321
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50342#issuecomment-438545396
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eog depends on lcms2 so it should have some colour management support. Since it renders correctly (same as in Firefox) in eog on Ubuntu, I assume it is a bug.
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50342&attempt_id=34e13057-39fe-4f82-bca5-f71bddbfea4a)
+
+Attempted: opensmtpd.tests
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/lj3mw0h813c2qi7kswwm9z3isvcdhqgw-closure-info.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bdbqnna8pf6zvpn7dl5b6jz3dm88839a-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/j49rlrh6wx06rj06h9q8j9ly7cdksihf-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nf8icilsjfadbnq02x7qj3iz5b66yyp3-run-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/0rxfqy5kvpjafl5ryn53qdjs1p13w2vw-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/1sdlvq13780aib6bg66ipb4jlxv6b0qk-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/nr6x4wfz32vqwj3l2flw51a5bh5ccnx0-nixos-vm.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/2d5w2kqrnym0gkdmbi44m9s954ch570d-nixos-test-driver-opensmtpd.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/30ydhy2dn50bjfvqgji4plrmbbx12svh-vm-test-run-opensmtpd.drv' failed
+```
