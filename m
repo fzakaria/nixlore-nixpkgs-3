@@ -1,15 +1,15 @@
-From: "max-baz" <max-baz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: browserpass not working ("Error: Specified native messaging host not found.")
-Date: Thu, 15 Nov 2018 19:47:51 +0000
-Message-ID: <50425.c439167221@nixpkgs.nixlore.dev>
-In-Reply-To: <50425@nixpkgs.nixlore.dev>
-References: <50425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 0.6.1 -> 0.6.2
+Date: Thu, 15 Nov 2018 19:50:10 +0000
+Message-ID: <50408.merged.1542311410@nixpkgs.nixlore.dev>
+In-Reply-To: <50408@nixpkgs.nixlore.dev>
+References: <50408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50425#issuecomment-439167221
-X-GitHub-Login: max-baz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50408
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll add some details to help you investigate. You package installs [host.json](https://github.com/browserpass/browserpass/blob/master/chrome/host.json) file which defines `path` to the `browserpass` binary (in place of `%%replace%%` placeholder). The message "Specified native messaging host not found" very much suggests that the binary is not present at that location.
+Merged into master as 5eab94fdc37b828437602ae15c23854ffc87ca25.
