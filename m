@@ -1,104 +1,87 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] pythonPackages.neovim_gui: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:46 +0000
-Message-ID: <50421.patch.fcb1e3bbba3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] pythonPackages.typogrify: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:47 +0000
+Message-ID: <50421.patch.eb7fbb8c3764@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/fcb1e3bbba3cbf1d1b994b14e9023cfcad7f7952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/eb7fbb8c376491fe3bb02e0f3861b2998fe1a4ff
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/neovim_gui/default.nix     | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 32 +----------------
- 2 files changed, 36 insertions(+), 31 deletions(-)
- create mode 100644 pkgs/development/python-modules/neovim_gui/default.nix
+ .../python-modules/typogrify/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +----------
+ 2 files changed, 33 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/typogrify/default.nix
 
-diff --git a/pkgs/development/python-modules/neovim_gui/default.nix b/pkgs/development/python-modules/neovim_gui/default.nix
+diff --git a/pkgs/development/python-modules/typogrify/default.nix b/pkgs/development/python-modules/typogrify/default.nix
 new file mode 100644
-index 000000000000..da3a0591f7c3
+index 000000000000..85323cc77e71
 --- /dev/null
-+++ b/pkgs/development/python-modules/neovim_gui/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/typogrify/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, neovim
-+, click
-+, pygobject3
-+, isPy27
-+, pkgs
++, fetchPypi
++, isPyPy
++, django
++, smartypants
++, jinja2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "neovim-pygui";
-+  version = "0.1.3";
-+  disabled = !isPy27;
++  pname = "typogrify";
++  version = "2.0.7";
++  disabled = isPyPy;
 +
-+  src = fetchFromGitHub {
-+    owner = "neovim";
-+    repo = "python-gui";
-+    rev = version;
-+    sha256 = "1vpvr3zm3f9sxg1z1cl7f7gi8v1xksjdvxj62qnw65aqj3zqxnkz";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8be4668cda434163ce229d87ca273a11922cb1614cb359970b7dc96eed13cb38";
 +  };
 +
-+  propagatedBuildInputs = [ neovim click pygobject3 pkgs.gobjectIntrospection pkgs.makeWrapper pkgs.gtk3 ];
++  propagatedBuildInputs = [ django smartypants jinja2 ];
 +
-+  patchPhase = ''
-+    sed -i -e "s|entry_points=entry_points,|entry_points=dict(console_scripts=['pynvim=neovim.ui.cli:main [GUI]']),|" setup.py
-+  '';
++  # Wants to set up Django
++  doCheck = false;
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/pynvim \
-+      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
-+      --prefix PYTHONPATH : "${pygobject3}/lib/python2.7/site-packages:$PYTHONPATH"
-+  '';
++  meta = with stdenv.lib; {
++    description = "Filters to enhance web typography, including support for Django & Jinja templates";
++    homepage = "https://github.com/mintchaos/typogrify";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ garbas ];
++  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 84ac88918ed8..5f8cec39e4f8 100644
+index 5f8cec39e4f8..2c66822170ad 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4435,37 +4435,7 @@ in {
+@@ -4437,23 +4437,7 @@ in {
  
-   neovim = callPackage ../development/python-modules/neovim {};
+   neovim_gui = callPackage ../development/python-modules/neovim_gui { };
  
--  neovim_gui = buildPythonPackage rec {
--    name = "neovim-pygui-${self.neovim.version}";
--    version = "0.1.3";
--    disabled = !isPy27;
--
--    src = pkgs.fetchFromGitHub {
--      owner = "neovim";
--      repo = "python-gui";
--      rev = version;
--      sha256 = "1vpvr3zm3f9sxg1z1cl7f7gi8v1xksjdvxj62qnw65aqj3zqxnkz";
+-  typogrify = buildPythonPackage rec {
+-    name = "typogrify-2.0.7";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/typogrify/${name}.tar.gz";
+-      sha256 = "8be4668cda434163ce229d87ca273a11922cb1614cb359970b7dc96eed13cb38";
 -    };
--
--    propagatedBuildInputs = [
--      self.neovim
--      self.click
--      self.pygobject3
--      pkgs.gobjectIntrospection
--      pkgs.makeWrapper
--      pkgs.gtk3
--    ];
--
--    patchPhase = ''
--      sed -i -e "s|entry_points=entry_points,|entry_points=dict(console_scripts=['pynvim=neovim.ui.cli:main [GUI]']),|" setup.py
--    '';
--
--    postInstall = ''
--      wrapProgram $out/bin/pynvim \
--        --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
--        --prefix PYTHONPATH : "${self.pygobject3}/lib/python2.7/site-packages:$PYTHONPATH"
--    '';
+-    disabled = isPyPy;
+-    # Wants to set up Django
+-    doCheck = false;
+-    propagatedBuildInputs = with self; [ django smartypants jinja2 ];
+-    meta = {
+-      description = "Filters to enhance web typography, including support for Django & Jinja templates";
+-      homepage = "https://github.com/mintchaos/typogrify";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ garbas ];
+-    };
 -  };
-+  neovim_gui = callPackage ../development/python-modules/neovim_gui { };
++  typogrify = callPackage ../development/python-modules/typogrify { };
  
-   typogrify = buildPythonPackage rec {
-     name = "typogrify-2.0.7";
+   smartypants = buildPythonPackage rec {
+     version = "1.8.6";
