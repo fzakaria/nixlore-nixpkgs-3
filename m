@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 0.8.0-rc1 -> 0.8.0-rc2
-Date: Thu, 15 Nov 2018 23:44:39 +0000
-Message-ID: <50386.merged.1542325479@nixpkgs.nixlore.dev>
-In-Reply-To: <50386@nixpkgs.nixlore.dev>
-References: <50386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] jetbrains: 20181115
+Date: Thu, 15 Nov 2018 23:48:44 +0000
+Message-ID: <50433.merged.1542325724@nixpkgs.nixlore.dev>
+In-Reply-To: <50433@nixpkgs.nixlore.dev>
+References: <50433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50386
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50433
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9756e6bc747f9c8a68948fd75a3e8d0233da8193.
+Merged into master as e024989531ade83687afeedf868c6ea8f2f56e11.
