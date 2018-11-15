@@ -1,22 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux packages on stable channels
-Date: Thu, 15 Nov 2018 21:16:24 +0000
-Message-ID: <50412.c439192950@nixpkgs.nixlore.dev>
-In-Reply-To: <50412@nixpkgs.nixlore.dev>
-References: <50412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: 2.7 -> 2.9
+Date: Thu, 15 Nov 2018 21:24:53 +0000
+Message-ID: <50362.c439195482@nixpkgs.nixlore.dev>
+In-Reply-To: <50362@nixpkgs.nixlore.dev>
+References: <50362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50412#issuecomment-439192950
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50362#issuecomment-439195482
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removal for EOL'd kernels are not an issue IMHO, it's more about how a removal without a new kernel version causes a downgrade. And furthermore, new kernels are a generally (imho) good thing. Additionally, users seem [generally surprised](https://www.reddit.com/r/NixOS/comments/9x8kdr/why_the_latest_kernel_is_not_updated_in_repo/) that `_latest` doesn't point to the latest stable released kernel.
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50362&attempt_id=9ead2cf1-1a89-4d63-89a6-12636ca3ef47)
 
-So:
+Attempted: x265
 
-  * For current stable minus 1 (e.g. 18.03 right now) once it's past our EOL I have no strong opinions out of anything. Your additional updates can continue as they do, without adding new kernels. They already exceed the minimum efforts :+1:.
-  * For current stable (e.g. 18.09 right now) backporting all kernel updates and additions as they are on unstable is probably for the best.
-
-And finally, thanks!
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/qpbbbl92gjway1njn0g4aq2mv1nlyhgl-perl5.28.0-XML-Parser-2.44.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/xzzm12k5chpk375hn9w7xw6gwwda1dbi-intltool-0.51.0.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/f6ijni633qhqchhm91ya3vydx40c6c35-gnome-doc-utils-0.20.10.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/6d6hhx13bgycscchwm93yk49jpv97gpg-shadow-4.6.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/6fp6dsa7b3ijakxnpfg3gmsi14kbjrwz-util-linux-2.32.1.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/3w5xjfc1knd1mfghqh7l4dgmnn5lmnpn-e2fsprogs-1.44.4.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/rhxwkn2p6axz03z8whq5yb87dgy7yqc9-libarchive-3.3.3.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/71vhbpzk3acz0mpxxkxq5i95mc3lblpi-cmake-3.12.1.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/31536wpcgnznjs1mv3g8w50av7spix7m-x265-2.9.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/31536wpcgnznjs1mv3g8w50av7spix7m-x265-2.9.drv' failed
+```
