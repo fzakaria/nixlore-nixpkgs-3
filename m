@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hdf5-threadsafe: 1.10.3 -> 1.10.4
-Date: Thu, 15 Nov 2018 15:46:34 +0000
-Message-ID: <50100.c439086316@nixpkgs.nixlore.dev>
-In-Reply-To: <50100@nixpkgs.nixlore.dev>
-References: <50100@nixpkgs.nixlore.dev>
+Subject: Re: numpy built against buggy OpenBLAS in 18.09 - should we follow numpy builds?
+Date: Thu, 15 Nov 2018 15:47:18 +0000
+Message-ID: <50407.c439086601@nixpkgs.nixlore.dev>
+In-Reply-To: <50407@nixpkgs.nixlore.dev>
+References: <50407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50100#issuecomment-439086316
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50407#issuecomment-439086601
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50100&attempt_id=814cea46-75a9-4703-a7f5-6602cbf4fdf7)
+Some scientific user should just setup some tests and based on those tests some set of candidate combinations of versions would be computed. Finally, a simple heuristic to compute a combination of versions compatible with all should be computed and outputted. That's the version that should end up in a release or in `master` generally. 
 
-Attempted: hdf5, hdf5-threadsafe
+This procedure should be run every day in some CI system. 
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/share/hdf5_examples/run-all-ex.sh: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/share/hdf5_examples/hl/run-hl-ex.sh: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/share/hdf5_examples/hl/c/run-hlc-ex.sh: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/share/hdf5_examples/c/run-c-ex.sh: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/bin/h5redeploy: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4/bin/h5cc: interpreter directive changed from " /bin/sh" to "/nix/store/ld63nn7dfm03ky5sklsndh9cggi97q7a-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4...
-/nix/store/sb7vk5knwd2izby7cnynvxdhvv9g0caq-hdf5-1.10.4
-/nix/store/smhd0pja5k56xcv2ja1hnbxz8y0isn79-hdf5-1.10.4
-```
+Depending on others for such stuff is manual work and will never work in the long term. 
+
+In scientific communities, it's unfortunately the case that newer versions don't always mean "better" versions. There are some other software ecosystems for which a similar thing holds.
