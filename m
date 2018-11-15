@@ -1,31 +1,30 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fasm: init at 1.73.04
-Date: Thu, 15 Nov 2018 01:23:37 +0000
-Message-ID: <50378.c438880977@nixpkgs.nixlore.dev>
-In-Reply-To: <50378@nixpkgs.nixlore.dev>
-References: <50378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Renames stateVersion to stateEpoch
+Date: Thu, 15 Nov 2018 01:26:15 +0000
+Message-ID: <50112.c438881547@nixpkgs.nixlore.dev>
+In-Reply-To: <50112@nixpkgs.nixlore.dev>
+References: <50112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50378#issuecomment-438880977
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50112#issuecomment-438881547
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50378&attempt_id=8f063537-3519-46ac-8819-8843d8b2f781)
+> What we'd really need is a state version for everything that needs state separately. So nginx has its state version, postgresql, etc. These are 0 by default and increase on every state incompatible update. Advantages:
+> - Allows users to only update/migrate a single part
+> - We could implement automatic migrations for some parts and only provide manual ones for others
 
-Attempted: fasm
+This would be great! even though it might increase the burden of
+updating.
 
-Partial log (click to expand)
+> In addition, these state versions could be stored alongside the data itself, in `/var/lib/nixos/stateversion` preferably. To be able to access these values in the configuration, we should modify `nixos-rebuild` to read the target hosts `stateversion` file and pass it to the configuration at the start. This has the advantage that nobody needs to track this version in their configuration, which I always thought was a bit annoying and unnecessary.
+
+That would make building the configuration impure. I much rather have
+people who want that just have `/var/lib/nixos/stateversion.nix`
+defining their state versions and having a
 ```
-patching script interpreter paths in /nix/store/ifznmw83pafp2gx0135xb3z5zshm7a9g-fasm-1.73.04-doc
-checking for references to /build in /nix/store/ifznmw83pafp2gx0135xb3z5zshm7a9g-fasm-1.73.04-doc...
-wrong ELF type
-patchelf: patchelf.cc:320: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::parse() [with Elf_Ehdr = Elf32_Ehdr; Elf_Phdr = Elf32_Phdr; Elf_Shdr = Elf32_Shdr; Elf_Addr = unsigned int; Elf_Off = unsigned int; Elf_Dyn = Elf32_Dyn; Elf_Sym = Elf32_Sym]: Assertion `shstrtabIndex < shdrs.size()' failed.
-patchelf: patchelf.cc:320: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::parse() [with Elf_Ehdr = Elf64_Ehdr; Elf_Phdr = Elf64_Phdr; Elf_Shdr = Elf64_Shdr; Elf_Addr = long long unsigned int; Elf_Off = long long unsigned int; Elf_Dyn = Elf64_Dyn; Elf_Sym = Elf64_Sym]: Assertion `shstrtabIndex < shdrs.size()' failed.
-patchelf: patchelf.cc:320: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::parse() [with Elf_Ehdr = Elf32_Ehdr; Elf_Phdr = Elf32_Phdr; Elf_Shdr = Elf32_Shdr; Elf_Addr = unsigned int; Elf_Off = unsigned int; Elf_Dyn = Elf32_Dyn; Elf_Sym = Elf32_Sym]: Assertion `shstrtabIndex < shdrs.size()' failed.
-patchelf: patchelf.cc:320: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::parse() [with Elf_Ehdr = Elf64_Ehdr; Elf_Phdr = Elf64_Phdr; Elf_Shdr = Elf64_Shdr; Elf_Addr = long long unsigned int; Elf_Off = long long unsigned int; Elf_Dyn = Elf64_Dyn; Elf_Sym = Elf64_Sym]: Assertion `shstrtabIndex < shdrs.size()' failed.
-wrong ELF type
-wrong ELF type
-/nix/store/4kwvh2i4kcbh41x8xyc4ghdyw1x4xv02-fasm-1.73.04
+imports = [ /var/lib/nixos/stateversion.nix ];
 ```
+so that only people who want impurity will have it.
