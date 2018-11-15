@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.vim-go: use the correct motion derivation for the dependency
-Date: Thu, 15 Nov 2018 02:37:20 +0000
-Message-ID: <50381.c438895297@nixpkgs.nixlore.dev>
-In-Reply-To: <50381@nixpkgs.nixlore.dev>
-References: <50381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Add spruned application and nixos module
+Date: Thu, 15 Nov 2018 02:42:00 +0000
+Message-ID: <50382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50381#issuecomment-438895297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50381&attempt_id=b9eb209b-744c-4730-bd41-048e4ede1e93)
+###### Motivation for this change
 
-Attempted: go-motion, vimPlugins.vim-go
+spruned is a lightweight Bitcoin pseudonode with RPC that can fetch any block or transaction
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/bench-syntax: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/lint: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/install-vim: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/run-vim: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/test: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23/share/vim-plugins/vim-go/scripts/docker-test: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23...
-/nix/store/2f0jpcsdk5w53c0riipf2k63lbb542fg-motion-unstable-2018-04-09-bin
-/nix/store/mnr063f2dgp3sm1n0bj86gr4210wi12q-vimplugin-vim-go-2018-10-23
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50382
+base-commit: 1156427ac06b017c5589d2661c9a55032f705e3f
