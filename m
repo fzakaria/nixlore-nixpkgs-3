@@ -1,76 +1,89 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] pythonPackages.toposort: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:22 +0000
-Message-ID: <50421.patch.ae3f7898c67a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] pythonPackages.snapperGUI: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:23 +0000
+Message-ID: <50421.patch.a576b19efb4d@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/ae3f7898c67a59209049c079028f61f2f18d7c79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/a576b19efb4da479aad6dab73316c45423882f91
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/toposort/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +------------
- 2 files changed, 24 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/toposort/default.nix
+ .../python-modules/snappergui/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 2 files changed, 31 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/snappergui/default.nix
 
-diff --git a/pkgs/development/python-modules/toposort/default.nix b/pkgs/development/python-modules/toposort/default.nix
+diff --git a/pkgs/development/python-modules/snappergui/default.nix b/pkgs/development/python-modules/snappergui/default.nix
 new file mode 100644
-index 000000000000..67b946b352f7
+index 000000000000..43e942a95880
 --- /dev/null
-+++ b/pkgs/development/python-modules/toposort/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/snappergui/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchgit
++, pygobject3
++, dbus-python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "toposort";
-+  version = "1.1";
++  name = "Snapper-GUI";
++  version = "0.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1izmirbwmd9xrk7rq83p486cvnsslfa5ljvl7rijj1r64zkcnf3a";
++  src = fetchgit {
++    url = "https://github.com/ricardomv/snapper-gui";
++    rev = "11d98586b122180c75a86fccda45c4d7e3137591";
++    sha256 = "7a9f86fc17dbf130526e70c3e925eac30e2c74d6b932efbf7e7cd9fbba6dc4b1";
 +  };
 +
++  # no tests available
++  doCheck = false;
++
++  propagatedBuildInputs = [ pygobject3 dbus-python ];
++
 +  meta = with stdenv.lib; {
-+    description = "A topological sort algorithm";
-+    homepage = https://pypi.python.org/pypi/toposort/1.1;
++    homepage = https://github.com/ricardomv/snapper-gui;
++    description = "Graphical frontend for snapper";
++    license = licenses.gpl2;
 +    maintainers = with maintainers; [ tstrobel ];
-+    platforms = platforms.linux;
-+    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af1d8ed41622..c9ad25afa373 100644
+index c9ad25afa373..7825e58e5311 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4351,21 +4351,7 @@ in {
+@@ -4353,27 +4353,7 @@ in {
  
-   tlsh = callPackage ../development/python-modules/tlsh { };
+   toposort = callPackage ../development/python-modules/toposort { };
  
--  toposort = buildPythonPackage rec {
--    name = "toposort-${version}";
--    version = "1.1";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/toposort/toposort-1.1.tar.gz";
--      sha256 = "1izmirbwmd9xrk7rq83p486cvnsslfa5ljvl7rijj1r64zkcnf3a";
+-  snapperGUI = buildPythonPackage rec {
+-    name = "Snapper-GUI";
+-
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/ricardomv/snapper-gui";
+-      rev = "11d98586b122180c75a86fccda45c4d7e3137591";
+-      sha256 = "7a9f86fc17dbf130526e70c3e925eac30e2c74d6b932efbf7e7cd9fbba6dc4b1";
 -    };
+-
+-    # no tests available
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [ pygobject3 dbus-python ];
+-
 -    meta = {
--      description = "A topological sort algorithm";
--      homepage = https://pypi.python.org/pypi/toposort/1.1;
+-      homepage = https://github.com/ricardomv/snapper-gui;
+-      description = "Graphical frontend for snapper";
+-      license = licenses.gpl2;
 -      maintainers = with maintainers; [ tstrobel ];
--      platforms = platforms.linux;
--      #license = licenses.apache;
 -    };
 -  };
-+  toposort = callPackage ../development/python-modules/toposort { };
++  snapperGUI = callPackage ../development/python-modules/snappergui { };
  
-   snapperGUI = buildPythonPackage rec {
-     name = "Snapper-GUI";
+   uncertainties = callPackage ../development/python-modules/uncertainties { };
+ 
