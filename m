@@ -1,37 +1,31 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_x11: 410.73 -> 410.78
-Date: Thu, 15 Nov 2018 21:48:51 +0000
-Message-ID: <50431.patch.321a64d60752@nixpkgs.nixlore.dev>
-In-Reply-To: <50431@nixpkgs.nixlore.dev>
-References: <50431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solc: 0.4.25 -> 0.5.0
+Date: Thu, 15 Nov 2018 21:51:42 +0000
+Message-ID: <50324.c439203370@nixpkgs.nixlore.dev>
+In-Reply-To: <50324@nixpkgs.nixlore.dev>
+References: <50324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50431/commits/321a64d6075248f4bf3b8559d2427f48087a53c9
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50324#issuecomment-439203370
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50324&attempt_id=634369bc-40c1-4b36-ac67-76b2f55f1ccb)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 97e5b3aa70ad..9df789e8a2c7 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -19,10 +19,10 @@ rec {
-   stable = if stdenv.hostPlatform.system == "x86_64-linux" then stable_410 else stable_390;
- 
-   stable_410 = generic {
--    version = "410.73";
--    sha256_64bit = "07pzq8rvbsx3v8rgz98amyw0k1mn5mkygpd1q5gfn6r0h7vrrg5y";
--    settingsSha256 = "19xc10b0c074wb9fv9n04dvmi8hrwl6srvvyrjfyj92gch49x6hw";
--    persistencedSha256 = "0vhr7pysv4vk7v96yima0i9zsvvgxaxihjzxlfifpsdki57n2jz7";
-+    version = "410.78";
-+    sha256_64bit = "1ciabnmvh95gsfiaakq158x2yws3m9zxvnxws3p32lz9riblpdjx";
-+    settingsSha256 = "1677g7rcjbcs5fja1s4p0syhhz46g9x2qqzyn3wwwrjsj7rwaz77";
-+    persistencedSha256 = "01kvd3zp056i4n8vazj7gx1xw0h4yjdlpazmspnsmwg24ijb82x4";
-   };
- 
-   # Last one supporting x86
+Attempted: solc
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/lib/libsolidity.dylib
+-- Installing: /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/bin/solc
+-- Installing: /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/lib/liblll.dylib
+-- Installing: /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/bin/lllc
+post-installation fixup
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/lib  /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0/bin
+patching script interpreter paths in /nix/store/yzzmqzrj020v46dqlra0c3h4xiifr3kb-solc-0.5.0
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/48f1y9qkkmm3d7byb1zr1d2rlx07v0rm-solc-0.5.0-dev
+```
