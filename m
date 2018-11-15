@@ -1,31 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tbenst" <tbenst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.ClusterSSH: init at 4.13.2
-Date: Thu, 15 Nov 2018 01:50:08 +0000
-Message-ID: <48857.c438886243@nixpkgs.nixlore.dev>
-In-Reply-To: <48857@nixpkgs.nixlore.dev>
-References: <48857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: wrap with openmp in LD_LIBRARY_PATH
+Date: Thu, 15 Nov 2018 02:49:57 +0000
+Message-ID: <48926.c438897615@nixpkgs.nixlore.dev>
+In-Reply-To: <48926@nixpkgs.nixlore.dev>
+References: <48926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48857#issuecomment-438886243
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48926#issuecomment-438897615
+X-GitHub-Login: tbenst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48857&attempt_id=a063b422-c968-47d5-9aaa-e168001aaf45)
+I tried to use these changes to compile Julia with MKL, but I unfortunately I still see 
 
-Attempted: perlPackages.ClusterSSH
+```
+/build/source/usr/bin/julia: symbol lookup error: /nix/store/82brdma6j2yjfx8vi1mkm8v8fyx6h1rv-mkl-2019.0.117/lib/libmkl_intel_thread.so: undefined symbol: omp_get_num_procs
+```
 
-Partial log (click to expand)
-```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lqsvcdn8lpwzdivx458f4dbambqwxvhl-perl5.28.0-App-ClusterSSH-4.13.2/lib  /nix/store/lqsvcdn8lpwzdivx458f4dbambqwxvhl-perl5.28.0-App-ClusterSSH-4.13.2/bin
-patching script interpreter paths in /nix/store/lqsvcdn8lpwzdivx458f4dbambqwxvhl-perl5.28.0-App-ClusterSSH-4.13.2
-checking for references to /build in /nix/store/lqsvcdn8lpwzdivx458f4dbambqwxvhl-perl5.28.0-App-ClusterSSH-4.13.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/l0haqanl5825gypqfrdv5641xp6naid8-perl5.28.0-App-ClusterSSH-4.13.2-devdoc
-gzipping man pages under /nix/store/l0haqanl5825gypqfrdv5641xp6naid8-perl5.28.0-App-ClusterSSH-4.13.2-devdoc/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/l0haqanl5825gypqfrdv5641xp6naid8-perl5.28.0-App-ClusterSSH-4.13.2-devdoc
-checking for references to /build in /nix/store/l0haqanl5825gypqfrdv5641xp6naid8-perl5.28.0-App-ClusterSSH-4.13.2-devdoc...
-/nix/store/lqsvcdn8lpwzdivx458f4dbambqwxvhl-perl5.28.0-App-ClusterSSH-4.13.2
-```
+@bhipple any thoughts?
+
+https://github.com/tbenst/nixpkgs/blob/master/pkgs/development/compilers/julia-mkl/shared.nix
+
+Edit: I believe this happens during the test phase. It seems like Julia itself compiles ok, but when testing the various .jl files, Julia spits this out when it tries to compile .jl code using MKL
