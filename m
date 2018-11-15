@@ -1,30 +1,78 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sudo: 1.8.25p1 -> 1.8.26
-Date: Thu, 15 Nov 2018 19:07:42 +0000
-Message-ID: <50422@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] pythonPackages.zope_filerepresentation: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:07:43 +0000
+Message-ID: <50421.patch.1fd6cd9a5b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <50421@nixpkgs.nixlore.dev>
+References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/1fd6cd9a5b1d22afb405b519716411c7702075df
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../zope_filerepresentation/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-----------
+ 2 files changed, 26 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zope_filerepresentation/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50422
-base-commit: 8684ef15a12146dee4a1409bbfa364a8cb6c897e
+diff --git a/pkgs/development/python-modules/zope_filerepresentation/default.nix b/pkgs/development/python-modules/zope_filerepresentation/default.nix
+new file mode 100644
+index 000000000000..f77a018c0e2d
+--- /dev/null
++++ b/pkgs/development/python-modules/zope_filerepresentation/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, zope_schema
++}:
++
++buildPythonPackage rec {
++  pname = "zope.filerepresentation";
++  version = "3.6.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d775ebba4aff7687e0381f050ebda4e48ce50900c1438f3f7e901220634ed3e0";
++  };
++
++  propagatedBuildInputs = [ zope_schema ];
++
++  meta = with stdenv.lib; {
++    homepage = http://zopefilerepresentation.readthedocs.io/;
++    description = "File-system Representation Interfaces";
++    license = licenses.zpl20;
++    maintainers = with maintainers; [ goibhniu ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a278a0144d2c..cb25ffdf6860 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4198,21 +4198,7 @@ in {
+ 
+   zope_exceptions = callPackage ../development/python-modules/zope_exceptions { };
+ 
+-  zope_filerepresentation = buildPythonPackage rec {
+-    name = "zope.filerepresentation-3.6.1";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/z/zope.filerepresentation/${name}.tar.gz";
+-      sha256 = "d775ebba4aff7687e0381f050ebda4e48ce50900c1438f3f7e901220634ed3e0";
+-    };
+-
+-    propagatedBuildInputs = with self; [ zope_schema ];
+-
+-    meta = {
+-        maintainers = with maintainers; [ goibhniu ];
+-    };
+-  };
+-
++  zope_filerepresentation = callPackage ../development/python-modules/zope_filerepresentation { };
+ 
+   zope_i18n = buildPythonPackage rec {
+     name = "zope.i18n-3.8.0";
