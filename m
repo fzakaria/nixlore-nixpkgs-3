@@ -1,23 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmw: 0.43.0 -> 0.44.0
-Date: Wed, 14 Nov 2018 08:03:42 +0000
-Message-ID: <46153.c438572436@nixpkgs.nixlore.dev>
-In-Reply-To: <46153@nixpkgs.nixlore.dev>
-References: <46153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shorewall: init at 5.2.3.3
+Date: Thu, 15 Nov 2018 23:39:40 +0000
+Message-ID: <46131.rc234048146@nixpkgs.nixlore.dev>
+In-Reply-To: <46131.patch.56a73dfb35f5@nixpkgs.nixlore.dev>
+References: <46131@nixpkgs.nixlore.dev> <46131.patch.56a73dfb35f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46153#issuecomment-438572436
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46131#discussion_r234048146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am considering refraining from touching master
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5164,6 +5164,20 @@ with pkgs;
+> [...]
+>    shocco = callPackage ../tools/text/shocco { };
+>  
+> +  shorewall-core = callPackage ../tools/networking/shorewall-core { };
+> +
+> +  shorewall = callPackage ../tools/networking/shorewall {
+> +    # For the `logger' command, we can use either `utillinux' or
+> +    # GNU Inetutils.  The latter is more portable.
+> +    logger = if stdenv.isLinux then utillinux else inetutils;
 
-You are not able to merge directly to master - if you open a PR we will review it before it gets merged, so you do not have to worry about that.
-
-> pointing me to pertinent project guidelines
-
-If you have a look at the 2 commits I referenced above, you can see how qt4 -> qt5 could be done.
-
-We need all the contributors we can, so if you feel that you're up to it, please give it a go and feel free to ping me for input.
+Since this package depends on iptables it will not run on any other platform.
