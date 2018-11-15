@@ -1,109 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] pythonPackages.mps-youtube: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:57 +0000
-Message-ID: <50421.patch.42960fb742d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] pythonPackage.willow: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:58 +0000
+Message-ID: <50421.patch.f5ac53a2b55e@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/42960fb742d939c37be1fdd14d69ad51d0a852e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/f5ac53a2b55e3d75ce3f2170c9412668aa7d1b84
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mps-youtube/default.nix    | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 33 +---------------
- 2 files changed, 40 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/development/python-modules/mps-youtube/default.nix
+ .../python-modules/willow/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +-------------
+ 2 files changed, 33 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/willow/default.nix
 
-diff --git a/pkgs/development/python-modules/mps-youtube/default.nix b/pkgs/development/python-modules/mps-youtube/default.nix
+diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
 new file mode 100644
-index 000000000000..4a3ff00f8352
+index 000000000000..88e6838cf930
 --- /dev/null
-+++ b/pkgs/development/python-modules/mps-youtube/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/willow/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, isPy3k
-+, pafy
++, fetchPypi
++, pythonOlder
++, six
++, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  name = "mps-youtube-${version}";
-+  version = "0.2.7.1";
-+  disabled = (!isPy3k);
++  pname = "willow";
++  version = "0.2.2";
++  disabled = pythonOlder "2.7";
 +
-+  src = fetchFromGitHub {
-+    owner = "mps-youtube";
-+    repo = "mps-youtube";
-+    rev = "v${version}";
-+    sha256 = "16zn5gwb3568w95lr21b88zkqlay61p1541sa9c3x69zpi8v0pys";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "111c82fbfcda2710ce6201b0b7e0cfa1ff3c4f2f0dc788cc8dfc8db933c39c73";
 +  };
 +
-+  propagatedBuildInputs = [ pafy ];
++  propagatedBuildInputs = [ six pillow ];
 +
-+  # disabled due to error in loading unittest
-+  # don't know how to make test from: <mps_youtube. ...>
++  # Test data is not included
++  # https://github.com/torchbox/Willow/issues/34
 +  doCheck = false;
 +
-+  # before check create a directory and redirect XDG_CONFIG_HOME to it
-+  preCheck = ''
-+    mkdir -p check-phase
-+    export XDG_CONFIG_HOME=$(pwd)/check-phase
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Terminal based YouTube player and downloader";
-+    homepage = https://github.com/np1/mps-youtube;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ odi ];
++    description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
++    homepage = https://github.com/torchbox/Willow/;
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ desiderius ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8f3c5eb910c..cd1c39992051 100644
+index cd1c39992051..ebaa54a5049a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4471,38 +4471,7 @@ in {
+@@ -4477,29 +4477,7 @@ in {
  
-   maildir-deduplicate = callPackage ../development/python-modules/maildir-deduplicate { };
+   ovh = callPackage ../development/python-modules/ovh { };
  
--  mps-youtube = buildPythonPackage rec {
--    name = "mps-youtube-${version}";
--    version = "0.2.7.1";
+-  willow = buildPythonPackage rec {
+-    name = "willow-${version}";
+-    version = "0.2.2";
+-    disabled = pythonOlder "2.7";
 -
--    disabled = (!isPy3k);
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/W/Willow/Willow-${version}.tar.gz";
+-      sha256 = "111c82fbfcda2710ce6201b0b7e0cfa1ff3c4f2f0dc788cc8dfc8db933c39c73";
+-    };
 -
--    # disabled due to error in loading unittest
--    # don't know how to make test from: <mps_youtube. ...>
+-    propagatedBuildInputs = with self; [ six pillow ];
+-
+-    # Test data is not included
+-    # https://github.com/torchbox/Willow/issues/34
 -    doCheck = false;
 -
--    # before check create a directory and redirect XDG_CONFIG_HOME to it
--    preCheck = ''
--      mkdir -p check-phase
--      export XDG_CONFIG_HOME=$(pwd)/check-phase
--    '';
--
--    src = pkgs.fetchFromGitHub {
--      owner = "mps-youtube";
--      repo = "mps-youtube";
--      rev = "v${version}";
--      sha256 = "16zn5gwb3568w95lr21b88zkqlay61p1541sa9c3x69zpi8v0pys";
--    };
--
--    propagatedBuildInputs = with self; [ pafy ];
--
--    meta = with stdenv.lib; {
--      description = "Terminal based YouTube player and downloader";
--      homepage = https://github.com/np1/mps-youtube;
--      license = licenses.gpl3;
--      maintainers = with maintainers; [ odi ];
+-    meta = {
+-      description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
+-      homepage = https://github.com/torchbox/Willow/;
+-      license = licenses.bsd2;
+-      maintainers = with maintainers; [ desiderius ];
 -    };
 -  };
-+  mps-youtube = callPackage ../development/python-modules/mps-youtube { };
++  willow = callPackage ../development/python-modules/willow { };
  
-   d2to1 = callPackage ../development/python-modules/d2to1 { };
- 
+   importmagic = buildPythonPackage rec {
+     simpleName = "importmagic";
