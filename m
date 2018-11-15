@@ -1,79 +1,73 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] pythonPackages.datadiff: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:35 +0000
-Message-ID: <50421.patch.606d7c79e9c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] pythonPackages.termcolor: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:36 +0000
+Message-ID: <50421.patch.ec00d1aa543f@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/606d7c79e9c1b5cdf132875d6c24dfbb102cb6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/ec00d1aa543f8f2991fa033bdcdafa2214295d02
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datadiff/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 26 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/datadiff/default.nix
+ .../python-modules/termcolor/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 15 +------------
+ 2 files changed, 22 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/termcolor/default.nix
 
-diff --git a/pkgs/development/python-modules/datadiff/default.nix b/pkgs/development/python-modules/datadiff/default.nix
+diff --git a/pkgs/development/python-modules/termcolor/default.nix b/pkgs/development/python-modules/termcolor/default.nix
 new file mode 100644
-index 000000000000..72964e3d1f64
+index 000000000000..2931f0e51999
 --- /dev/null
-+++ b/pkgs/development/python-modules/datadiff/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/termcolor/default.nix
+@@ -0,0 +1,21 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, nose
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "datadiff";
-+  version = "1.1.6";
++  pname = "termcolor";
++  version = "1.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "f1402701063998f6a70609789aae8dc05703f3ad0a34882f6199653654c55543";
++    sha256 = "1d6d69ce66211143803fbc56652b41d73b4a400a2891d7bf7a1cdf4c02de613b";
 +  };
 +
-+  buildInputs = [ nose ];
-+
 +  meta = with stdenv.lib; {
-+    description = "DataDiff";
-+    homepage = https://sourceforge.net/projects/datadiff/;
-+    license = licenses.asl20;
++    description = "Termcolor";
++    homepage = https://pypi.python.org/pypi/termcolor;
++    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d9628552241c..f0a6d386151e 100644
+index f0a6d386151e..52f91d46fd89 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4397,22 +4397,7 @@ in {
+@@ -4399,20 +4399,7 @@ in {
  
-   weboob = callPackage ../development/python-modules/weboob { };
+   datadiff = callPackage ../development/python-modules/datadiff { };
  
--  datadiff = buildPythonPackage rec {
--    name = "datadiff-1.1.6";
+-  termcolor = buildPythonPackage rec {
+-    name = "termcolor-1.1.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/datadiff/datadiff-1.1.6.zip";
--      sha256 = "f1402701063998f6a70609789aae8dc05703f3ad0a34882f6199653654c55543";
+-      url = "mirror://pypi/t/termcolor/termcolor-1.1.0.tar.gz";
+-      sha256 = "1d6d69ce66211143803fbc56652b41d73b4a400a2891d7bf7a1cdf4c02de613b";
 -    };
--
--    buildInputs = with self; [ nose ];
 -
 -    meta = {
--      description = "DataDiff";
--      homepage = https://sourceforge.net/projects/datadiff/;
--      license = licenses.asl20;
+-      description = "Termcolor";
+-      homepage = https://pypi.python.org/pypi/termcolor;
+-      license = licenses.mit;
 -    };
 -  };
-+  datadiff = callPackage ../development/python-modules/datadiff { };
++  termcolor = callPackage ../development/python-modules/termcolor { };
  
-   termcolor = buildPythonPackage rec {
-     name = "termcolor-1.1.0";
+   html2text = buildPythonPackage rec {
+     name = "html2text-2016.9.19";
