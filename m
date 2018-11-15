@@ -1,27 +1,34 @@
-From: "ptrhlm" <ptrhlm@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.0.52 -> 2.1.6-beta1, fixes #46599, fixes #45726
-Date: Thu, 15 Nov 2018 22:22:35 +0000
-Message-ID: <50379.rc234030526@nixpkgs.nixlore.dev>
-In-Reply-To: <50379.rc233868593@nixpkgs.nixlore.dev>
-References: <50379@nixpkgs.nixlore.dev> <50379.rc233868593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cython: don't test codestyle
+Date: Thu, 15 Nov 2018 22:22:36 +0000
+Message-ID: <50432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50379#discussion_r234030526
-X-GitHub-Login: ptrhlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50432
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -38,25 +46,25 @@ in buildPythonApplication rec {
-> [...]
->  
->      checkInputs = [ pytest glibcLocales nose ];
->  
->      buildInputs = [ lame mplayer libpulseaudio  ];
->  
-> +    makeWrapperArgs = [
-> +        ''--prefix PATH ':' "${lame}/bin:${mplayer}/bin"''
-> +        ''--prefix QT_PLUGIN_PATH : "${qt5.qtbase.bin}/lib/qt-5.${lib.versions.minor qt5.qtbase.version}/plugins"''
+###### Motivation for this change
 
-I set the plugin path, because Anki required older version of Qt, but it is no longer needed if I update to version 2.1.6-beta1.
+When I did the 0.29 upgrade, I forgot to test python3. cython fails the tests on python3 because it tests the code style by default. It needs pycodestyle for that. When adding the pycodestyle dependencies the relevant tests fail. Since there is no reason to test code style on distro CI, I'm just disabling the tests.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50432
+base-commit: b82a493823745a3ceca881f47eacf945cb23f76b
