@@ -1,80 +1,72 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] pythonPackages.txamqp: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:09 +0000
-Message-ID: <50421.patch.35f95f05957a@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] pythonPackages.versiontools: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:10 +0000
+Message-ID: <50421.patch.dcd9daa561a8@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/35f95f05957a50ad0d78b0c25f3ccc1b08115a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/dcd9daa561a84db1e7e1b218d58596c06056828e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txamqp/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/txamqp/default.nix
+ .../python-modules/versiontools/default.nix   | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 11 +--------
+ 2 files changed, 25 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/development/python-modules/versiontools/default.nix
 
-diff --git a/pkgs/development/python-modules/txamqp/default.nix b/pkgs/development/python-modules/txamqp/default.nix
+diff --git a/pkgs/development/python-modules/versiontools/default.nix b/pkgs/development/python-modules/versiontools/default.nix
 new file mode 100644
-index 000000000000..2c3ee66663f6
+index 000000000000..e92dbae8138e
 --- /dev/null
-+++ b/pkgs/development/python-modules/txamqp/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/versiontools/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, twisted
++, fetchPypi
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "txamqp";
-+  version = "0.3";
++  pname = "versiontools";
++  version = "1.9.1";
 +
-+  src = fetchurl {
-+    url = "https://launchpad.net/txamqp/trunk/${version}/+download/python-txamqp_${version}.orig.tar.gz";
-+    sha256 = "1r2ha0r7g14i4b5figv2spizjrmgfpspdbl1m031lw9px2hhm463";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
 +  };
 +
-+  buildInputs = [ twisted ];
++  doCheck = (!isPy3k);
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://launchpad.net/txamqp;
-+    description = "Library for communicating with AMQP peers and brokers using Twisted";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ rickynils ];
++    homepage = https://launchpad.net/versiontools;
++    description = "Smart replacement for plain tuple used in __version__";
++    license = licenses.lgpl2;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 91d3d0830685..a0e8c3edc424 100644
+index a0e8c3edc424..32c4d4c3a328 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4292,23 +4292,7 @@ in {
+@@ -4294,16 +4294,7 @@ in {
  
-   txrequests = callPackage ../development/python-modules/txrequests { };
+   txamqp = callPackage ../development/python-modules/txamqp { };
  
--  txamqp = buildPythonPackage rec {
--    name = "txamqp-${version}";
--    version = "0.3";
+-  versiontools = buildPythonPackage rec {
+-    name = "versiontools-1.9.1";
+-    doCheck = (!isPy3k);
 -
--    src = pkgs.fetchurl rec {
--      url = "https://launchpad.net/txamqp/trunk/${version}/+download/python-txamqp_${version}.orig.tar.gz";
--      sha256 = "1r2ha0r7g14i4b5figv2spizjrmgfpspdbl1m031lw9px2hhm463";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/v/versiontools/${name}.tar.gz";
+-      sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
 -    };
 -
--    buildInputs = with self; [ twisted ];
--
--    meta = {
--      homepage = https://launchpad.net/txamqp;
--      description = "Library for communicating with AMQP peers and brokers using Twisted";
--      maintainers = with maintainers; [ rickynils ];
--    };
 -  };
-+  txamqp = callPackage ../development/python-modules/txamqp { };
++  versiontools = callPackage ../development/python-modules/versiontools { };
  
-   versiontools = buildPythonPackage rec {
-     name = "versiontools-1.9.1";
+   veryprettytable = buildPythonPackage rec {
+     name = "veryprettytable-${version}";
