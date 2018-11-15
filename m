@@ -1,35 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procdump: init at 1.0.1
-Date: Thu, 15 Nov 2018 23:19:13 +0000
-Message-ID: <50435.c439225717@nixpkgs.nixlore.dev>
-In-Reply-To: <50435@nixpkgs.nixlore.dev>
-References: <50435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] turtl-server: init at 2018-11-05
+Date: Thu, 15 Nov 2018 23:24:38 +0000
+Message-ID: <50409.rc234045301@nixpkgs.nixlore.dev>
+In-Reply-To: <50409.patch.ec604d60c69f@nixpkgs.nixlore.dev>
+References: <50409@nixpkgs.nixlore.dev> <50409.patch.ec604d60c69f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50435#issuecomment-439225717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50409#discussion_r234045301
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ sudo procdump -s 1 -M 1 -p4322
+> diff --git a/pkgs/servers/turtl-server/default.nix b/pkgs/servers/turtl-server/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  pkgs ? import <nixpkgs> {
+> +    inherit system;
+> +  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-8_x"}:
+> +
+> +let
+> +  nodePackages = import ./node.nix {
 
-ProcDump v1.0.1 - Sysinternals process dump utility
-Copyright (C) 2017 Microsoft Corporation. All rights reserved. Licensed under the MIT license.
-Mark Russinovich, Mario Hewardt, John Salem, Javid Habibi
-Monitors a process and writes a dump file when the process exceeds the
-specified criteria.
-
-Process:                firefox (4322)
-CPU Threshold:          n/a
-Commit Threshold:       >=1
-Threshold Seconds:      1
-Number of Dumps:        1
-
-Press Ctrl-C to end monitoring without terminating the process.
-
-[23:18:06 - INFO]: Commit: 299 MB
-```
-
-where are those stored?
+Can you try to put this into `pkgs/development/node-packages/node-packages-v8.json` so we can share its dependencies with the other node packages?
