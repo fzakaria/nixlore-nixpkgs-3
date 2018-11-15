@@ -1,87 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] pythonPackages.typogrify: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:47 +0000
-Message-ID: <50421.patch.eb7fbb8c3764@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] pythonPackages.smartypants: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:48 +0000
+Message-ID: <50421.patch.ff645155790b@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/eb7fbb8c376491fe3bb02e0f3861b2998fe1a4ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/ff645155790b52e600ccf6fb795c35882e537ba2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typogrify/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +----------
- 2 files changed, 33 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/typogrify/default.nix
+ .../python-modules/smartypants/default.nix    | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/smartypants/default.nix
 
-diff --git a/pkgs/development/python-modules/typogrify/default.nix b/pkgs/development/python-modules/typogrify/default.nix
+diff --git a/pkgs/development/python-modules/smartypants/default.nix b/pkgs/development/python-modules/smartypants/default.nix
 new file mode 100644
-index 000000000000..85323cc77e71
+index 000000000000..3c4735013ab1
 --- /dev/null
-+++ b/pkgs/development/python-modules/typogrify/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/smartypants/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchhg
 +, isPyPy
-+, django
-+, smartypants
-+, jinja2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "typogrify";
-+  version = "2.0.7";
++  version = "1.8.6";
++  pname = "smartypants";
 +  disabled = isPyPy;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "8be4668cda434163ce229d87ca273a11922cb1614cb359970b7dc96eed13cb38";
++  src = fetchhg {
++    url = "https://bitbucket.org/livibetter/smartypants.py";
++    rev = "v${version}";
++    sha256 = "1cmzz44d2hm6y8jj2xcq1wfr26760gi7iq92ha8xbhb1axzd7nq6";
 +  };
 +
-+  propagatedBuildInputs = [ django smartypants jinja2 ];
-+
-+  # Wants to set up Django
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    description = "Filters to enhance web typography, including support for Django & Jinja templates";
-+    homepage = "https://github.com/mintchaos/typogrify";
++    description = "Python with the SmartyPants";
++    homepage = "https://bitbucket.org/livibetter/smartypants.py";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ garbas ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f8cec39e4f8..2c66822170ad 100644
+index 2c66822170ad..0332127a7a08 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4437,23 +4437,7 @@ in {
+@@ -4439,23 +4439,7 @@ in {
  
-   neovim_gui = callPackage ../development/python-modules/neovim_gui { };
+   typogrify = callPackage ../development/python-modules/typogrify { };
  
--  typogrify = buildPythonPackage rec {
--    name = "typogrify-2.0.7";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/typogrify/${name}.tar.gz";
--      sha256 = "8be4668cda434163ce229d87ca273a11922cb1614cb359970b7dc96eed13cb38";
+-  smartypants = buildPythonPackage rec {
+-    version = "1.8.6";
+-    name = "smartypants-${version}";
+-    src = pkgs.fetchhg {
+-      url = "https://bitbucket.org/livibetter/smartypants.py";
+-      rev = "v${version}";
+-      sha256 = "1cmzz44d2hm6y8jj2xcq1wfr26760gi7iq92ha8xbhb1axzd7nq6";
 -    };
 -    disabled = isPyPy;
--    # Wants to set up Django
--    doCheck = false;
--    propagatedBuildInputs = with self; [ django smartypants jinja2 ];
+-    buildInputs = with self; [ ]; #docutils pygments ];
 -    meta = {
--      description = "Filters to enhance web typography, including support for Django & Jinja templates";
--      homepage = "https://github.com/mintchaos/typogrify";
+-      description = "Python with the SmartyPants";
+-      homepage = "https://bitbucket.org/livibetter/smartypants.py";
 -      license = licenses.bsd3;
 -      maintainers = with maintainers; [ garbas ];
 -    };
 -  };
-+  typogrify = callPackage ../development/python-modules/typogrify { };
++  smartypants = callPackage ../development/python-modules/smartypants { };
  
-   smartypants = buildPythonPackage rec {
-     version = "1.8.6";
+   pypeg2 = buildPythonPackage rec {
+     version = "2.15.2";
