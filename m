@@ -1,16 +1,20 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php: Fix CVE-2018-17082 (release-18.03)
-Date: Thu, 15 Nov 2018 01:09:48 +0000
-Message-ID: <50377.c438878162@nixpkgs.nixlore.dev>
+Date: Thu, 15 Nov 2018 01:09:57 +0000
+Message-ID: <50377.c438878210@nixpkgs.nixlore.dev>
 In-Reply-To: <50377@nixpkgs.nixlore.dev>
 References: <50377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50377#issuecomment-438878162
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50377#issuecomment-438878210
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php56 php70 php71 php72
-@GrahamcOfBorg test owncloud elk
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50377&attempt_id=fcdb604c-0bbd-4c90-9ea7-8ce429446373)
+
+Partial log (click to expand)
+```
+Merge failed
+```
