@@ -1,20 +1,15 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bashdb: 4.4-0.94 -> 4.4-1.0.0
-Date: Thu, 15 Nov 2018 14:01:31 +0000
-Message-ID: <49754.rc233851457@nixpkgs.nixlore.dev>
-In-Reply-To: <49754.rc233442073@nixpkgs.nixlore.dev>
-References: <49754@nixpkgs.nixlore.dev> <49754.rc233442073@nixpkgs.nixlore.dev>
+Date: Thu, 15 Nov 2018 14:15:35 +0000
+Message-ID: <49754.merged.1542291335@nixpkgs.nixlore.dev>
+In-Reply-To: <49754@nixpkgs.nixlore.dev>
+References: <49754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49754#discussion_r233851457
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49754
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bashdb/default.nix b/pkgs/development/tools/misc/bashdb/default.nix
-> @@ -1,13 +1,17 @@
-> -{ stdenv, fetchurl }:
-> +{ stdenv, fetchurl, python36Packages }:
-
-Good idea. Fixed that.
+Merged into master as dd569dab09818ee9a05c6a9e5e5a4ed5167d5cd1.
