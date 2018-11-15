@@ -1,68 +1,75 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] pythonPackages.daemonize: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:28 +0000
-Message-ID: <50421.patch.d4cf05070c28@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] pythonPackages.pydenticon: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:29 +0000
+Message-ID: <50421.patch.c5ae2c30475b@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/d4cf05070c2802310bc2b227a3b84a7ba81133ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/c5ae2c30475be4739345d35597653c5179266716
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/daemonize/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 10 +--------
- 2 files changed, 22 insertions(+), 9 deletions(-)
- create mode 100644 pkgs/development/python-modules/daemonize/default.nix
+ .../python-modules/pydenticon/default.nix     | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 13 +---------
+ 2 files changed, 26 insertions(+), 12 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pydenticon/default.nix
 
-diff --git a/pkgs/development/python-modules/daemonize/default.nix b/pkgs/development/python-modules/daemonize/default.nix
+diff --git a/pkgs/development/python-modules/pydenticon/default.nix b/pkgs/development/python-modules/pydenticon/default.nix
 new file mode 100644
-index 000000000000..68863c61ada0
+index 000000000000..f217b68808c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/daemonize/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/pydenticon/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
++, pillow
++, mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "daemonize";
-+  version = "2.4.2";
++  pname = "pydenticon";
++  version = "0.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0y139sq657bpzfv6k0aqm4071z4s40i6ybpni9qvngvdcz6r86n2";
++    sha256 = "035dawcspgjw2rksbnn863s7b0i9ac8cc1nshshvd1l837ir1czp";
 +  };
 +
++  propagatedBuildInputs = [ pillow mock ];
++
 +  meta = with stdenv.lib; {
-+    description = "Library to enable your code run as a daemon process on Unix-like systems";
-+    homepage = https://github.com/thesharp/daemonize;
-+    license = licenses.mit;
++    homepage = https://github.com/azaghal/pydenticon;
++    description = "Library for generating identicons. Port of Sigil (https://github.com/cupcake/sigil) with enhancements";
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8fdd339903ad..b44252464b8a 100644
+index b44252464b8a..9cf07452466f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4369,15 +4369,7 @@ in {
+@@ -4371,18 +4371,7 @@ in {
  
-   canonicaljson = callPackage ../development/python-modules/canonicaljson { };
+   daemonize = callPackage ../development/python-modules/daemonize { };
  
--  daemonize = buildPythonPackage rec {
--    name = "daemonize-${version}";
--    version = "2.4.2";
+-  pydenticon = buildPythonPackage rec {
+-    name = "pydenticon-${version}";
+-    version = "0.2";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/daemonize/daemonize-${version}.tar.gz";
--      sha256 = "0y139sq657bpzfv6k0aqm4071z4s40i6ybpni9qvngvdcz6r86n2";
+-      url = "mirror://pypi/p/pydenticon/pydenticon-0.2.tar.gz";
+-      sha256 = "035dawcspgjw2rksbnn863s7b0i9ac8cc1nshshvd1l837ir1czp";
 -    };
+-    propagatedBuildInputs = with self; [
+-      pillow mock
+-    ];
 -  };
-+  daemonize = callPackage ../development/python-modules/daemonize { };
++  pydenticon = callPackage ../development/python-modules/pydenticon { };
  
-   pydenticon = buildPythonPackage rec {
-     name = "pydenticon-${version}";
+   pynac = buildPythonPackage rec {
+     name = "pynac-${version}";
