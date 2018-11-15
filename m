@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rambox: 0.6.1 -> 0.6.2
-Date: Thu, 15 Nov 2018 16:36:18 +0000
-Message-ID: <50408.c439104328@nixpkgs.nixlore.dev>
+Date: Thu, 15 Nov 2018 16:36:27 +0000
+Message-ID: <50408.c439104394@nixpkgs.nixlore.dev>
 In-Reply-To: <50408@nixpkgs.nixlore.dev>
 References: <50408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50408#issuecomment-439104328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50408#issuecomment-439104394
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50408&attempt_id=f58905b6-59a9-4902-8d48-469b89b344e1)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50408&attempt_id=19850d3f-08de-4176-b19d-c1c2a17e1343)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: rambox
+The following builds were skipped because they don't evaluate on aarch64-linux: rambox
 
 Partial log (click to expand)
 ```
