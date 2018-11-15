@@ -1,78 +1,40 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] pythonPackages.zope_filerepresentation: refactor move to python-modules
+Subject: [PATCH 1/1] sudo: 1.8.25p1 -> 1.8.26
 Date: Thu, 15 Nov 2018 19:07:43 +0000
-Message-ID: <50421.patch.1fd6cd9a5b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <50421@nixpkgs.nixlore.dev>
-References: <50421@nixpkgs.nixlore.dev>
+Message-ID: <50422.patch.2a5eb5475570@nixpkgs.nixlore.dev>
+In-Reply-To: <50422@nixpkgs.nixlore.dev>
+References: <50422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/1fd6cd9a5b1d22afb405b519716411c7702075df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50422/commits/2a5eb5475570c14c59ad3b945e04f98a66bb3cd7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.sudo.ws/stable.html#1.8.26
 ---
- .../zope_filerepresentation/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-----------
- 2 files changed, 26 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_filerepresentation/default.nix
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_filerepresentation/default.nix b/pkgs/development/python-modules/zope_filerepresentation/default.nix
-new file mode 100644
-index 000000000000..f77a018c0e2d
---- /dev/null
-+++ b/pkgs/development/python-modules/zope_filerepresentation/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, zope_schema
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "zope.filerepresentation";
-+  version = "3.6.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "d775ebba4aff7687e0381f050ebda4e48ce50900c1438f3f7e901220634ed3e0";
-+  };
-+
-+  propagatedBuildInputs = [ zope_schema ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://zopefilerepresentation.readthedocs.io/;
-+    description = "File-system Representation Interfaces";
-+    license = licenses.zpl20;
-+    maintainers = with maintainers; [ goibhniu ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a278a0144d2c..cb25ffdf6860 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4198,21 +4198,7 @@ in {
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index 975e533d4771..56848af71f65 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -5,14 +5,14 @@
+ }:
  
-   zope_exceptions = callPackage ../development/python-modules/zope_exceptions { };
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.25p1";
++  name = "sudo-1.8.26";
  
--  zope_filerepresentation = buildPythonPackage rec {
--    name = "zope.filerepresentation-3.6.1";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zope.filerepresentation/${name}.tar.gz";
--      sha256 = "d775ebba4aff7687e0381f050ebda4e48ce50900c1438f3f7e901220634ed3e0";
--    };
--
--    propagatedBuildInputs = with self; [ zope_schema ];
--
--    meta = {
--        maintainers = with maintainers; [ goibhniu ];
--    };
--  };
--
-+  zope_filerepresentation = callPackage ../development/python-modules/zope_filerepresentation { };
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "0nqri46d4dpycj96zin2f2wszmhm7q9mr68hhj9sp81pgmx9rjcx";
++    sha256 = "1qpyyfga8rs02p3186sns8qvh2bzwa48ka845nrcqh83dyd23nj0";
+   };
  
-   zope_i18n = buildPythonPackage rec {
-     name = "zope.i18n-3.8.0";
+   prePatch = ''
