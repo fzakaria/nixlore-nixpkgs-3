@@ -1,15 +1,27 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/journaldriver: import module in top-level module list
-Date: Thu, 15 Nov 2018 11:52:13 +0000
-Message-ID: <50393.merged.1542282733@nixpkgs.nixlore.dev>
-In-Reply-To: <50393@nixpkgs.nixlore.dev>
-References: <50393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add spruned application and nixos module
+Date: Thu, 15 Nov 2018 11:54:40 +0000
+Message-ID: <50382.rc233813927@nixpkgs.nixlore.dev>
+In-Reply-To: <50382.patch.8311ab29521c@nixpkgs.nixlore.dev>
+References: <50382@nixpkgs.nixlore.dev> <50382.patch.8311ab29521c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#discussion_r233813927
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 428eef67fd9c9cf2b25a9aa0872d8215397937ff.
+> diff --git a/nixos/modules/services/networking/spruned.nix b/nixos/modules/services/networking/spruned.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Whether or not to enable the spruned lightweight Bitcoin pseudonode
+> +          daemon service.
+> +        '';
+> +      };
+> +      dataDir = mkOption {
+
+Also, this option needs a default, `/var/lib/spruned` or so
