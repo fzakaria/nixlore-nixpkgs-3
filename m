@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] nss, libpng updates
-Date: Thu, 15 Nov 2018 01:10:34 +0000
-Message-ID: <50374.c438878336@nixpkgs.nixlore.dev>
-In-Reply-To: <50374@nixpkgs.nixlore.dev>
-References: <50374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fasm: init at 1.73.04
+Date: Thu, 15 Nov 2018 01:11:45 +0000
+Message-ID: <50378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50374#issuecomment-438878336
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50378
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50374&attempt_id=69d1b7dd-7b1c-4196-9bc6-c3f144abc140)
+###### Motivation for this change
 
-Attempted: libpng, nss, sqlite
+See https://flatassembler.net/download.php . (This is the main page, not only downloads.)
 
-Partial log (click to expand)
-```
-Generate a DSA key pair ...
-Moving /nix/store/bjlyfflrqy1ygw2p6b5l8n7ycf8a07f8-nss-3.40/bin to /nix/store/48i9i7ra4d1h5w47jwcb1rigz1znbak3-nss-3.40-tools/bin
-rmdir: failed to remove '/nix/store/bjlyfflrqy1ygw2p6b5l8n7ycf8a07f8-nss-3.40': Directory not empty
-Moving /nix/store/48i9i7ra4d1h5w47jwcb1rigz1znbak3-nss-3.40-tools/bin/nss-config to /nix/store/88bz5fvdny9kpflswsm54cqx7j60vnm9-nss-3.40-dev/bin/nss-config
-rmdir: failed to remove '/nix/store/48i9i7ra4d1h5w47jwcb1rigz1znbak3-nss-3.40-tools/bin': Directory not empty
-Moving /nix/store/bjlyfflrqy1ygw2p6b5l8n7ycf8a07f8-nss-3.40/lib/libcrmf.a to /nix/store/88bz5fvdny9kpflswsm54cqx7j60vnm9-nss-3.40-dev/lib/libcrmf.a
-rmdir: failed to remove '/nix/store/bjlyfflrqy1ygw2p6b5l8n7ycf8a07f8-nss-3.40/lib': Directory not empty
-/nix/store/g8n7drgbnhfxbbjphkavbkzgb63yww79-libpng-apng-1.6.35
-/nix/store/bjlyfflrqy1ygw2p6b5l8n7ycf8a07f8-nss-3.40
-/nix/store/3zylldmwy2sn3yfdcgb90pmrhpjds6m3-sqlite-3.25.3-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50378
+base-commit: 1ed494367ae5baa649234cd9a725cb8f534a92f3
