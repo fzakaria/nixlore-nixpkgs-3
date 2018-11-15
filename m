@@ -1,23 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Thu, 15 Nov 2018 03:22:31 +0000
-Message-ID: <50212.c438903223@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add spruned application and nixos module
+Date: Thu, 15 Nov 2018 03:22:39 +0000
+Message-ID: <50382.c438903262@nixpkgs.nixlore.dev>
+In-Reply-To: <50382@nixpkgs.nixlore.dev>
+References: <50382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-438903223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#issuecomment-438903262
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=a9da8b73-4d60-49da-8039-c9dc752a27dc)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50382&attempt_id=796a041c-134c-4339-8d32-8dc8b885d4f7)
 
-Attempted: qemu, talloc
+Attempted: python
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: spruned
 
 Partial log (click to expand)
 ```
-/nix/store/6wnyr7qpcihmi725548z7m2v6m68j51b-qemu-3.0.0
-/nix/store/aaq57h07ph8fxj1aqlwhzpwhszwqjmzr-talloc-2.1.14
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/c6mnc84yva1wa85nzjfha6mxfsk6qbg7-python-2.7.15
 ```
