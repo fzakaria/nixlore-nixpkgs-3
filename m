@@ -1,78 +1,88 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonPackages.ofxparse: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:39 +0000
-Message-ID: <50421.patch.5083413b0048@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pythonPackages.ofxtools: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:40 +0000
+Message-ID: <50421.patch.b67cc15b3e39@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/5083413b004845ec18d96cf680bb67cbc2ba0f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/b67cc15b3e395b61f156693894971a63df77aeae
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ofxparse/default.nix       | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +-----------
- 2 files changed, 26 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/ofxparse/default.nix
+ .../python-modules/ofxtools/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +------------
+ 2 files changed, 31 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ofxtools/default.nix
 
-diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
+diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
 new file mode 100644
-index 000000000000..6308921aeab1
+index 000000000000..8490aae4f5c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/ofxparse/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/ofxtools/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
-+, beautifulsoup4
++, python
++, sqlalchemy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ofxparse";
-+  version = "0.14";
++  pname = "ofxtools";
++  version = "0.3.8";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d8c486126a94d912442d040121db44fbc4a646ea70fa935df33b5b4dbfbbe42a";
++    sha256 = "88f289a60f4312a1599c38a8fb3216e2b46d10cc34476f9a16a33ac8aac7ec35";
 +  };
 +
-+  propagatedBuildInputs = [ six beautifulsoup4 ];
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s ofxtools
++  '';
++
++  buildInputs = [ sqlalchemy ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "http://sites.google.com/site/ofxparse";
-+    description = "Tools for working with the OFX (Open Financial Exchange) file format";
++    homepage = "https://github.com/csingley/ofxtools";
++    description = "Library for working with Open Financial Exchange (OFX) formatted data used by financial institutions";
 +    license = licenses.mit;
++    broken = true;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 871dc8e44e6a..673465dfccb2 100644
+index 673465dfccb2..203bb5fdf97b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4413,21 +4413,7 @@ in {
+@@ -4415,26 +4415,7 @@ in {
  
-   ofxhome = callPackage ../development/python-modules/ofxhome { };
+   ofxparse = callPackage ../development/python-modules/ofxparse { };
  
--  ofxparse = buildPythonPackage rec {
--    name = "ofxparse-0.14";
+-  ofxtools = buildPythonPackage rec {
+-    name = "ofxtools-0.3.8";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/o/ofxparse/${name}.tar.gz";
--      sha256 = "d8c486126a94d912442d040121db44fbc4a646ea70fa935df33b5b4dbfbbe42a";
+-      url = "mirror://pypi/o/ofxtools/${name}.tar.gz";
+-      sha256 = "88f289a60f4312a1599c38a8fb3216e2b46d10cc34476f9a16a33ac8aac7ec35";
 -    };
 -
--    propagatedBuildInputs = with self; [ six beautifulsoup4 ];
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover -s ofxtools
+-    '';
+-
+-    buildInputs = with self; [ sqlalchemy ];
 -
 -    meta = {
--      homepage = "http://sites.google.com/site/ofxparse";
--      description = "Tools for working with the OFX (Open Financial Exchange) file format";
+-      homepage = "https://github.com/csingley/ofxtools";
+-      description = "Library for working with Open Financial Exchange (OFX) formatted data used by financial institutions";
 -      license = licenses.mit;
+-      broken = true;
 -    };
 -  };
-+  ofxparse = callPackage ../development/python-modules/ofxparse { };
++  ofxtools = callPackage ../development/python-modules/ofxtools { };
  
-   ofxtools = buildPythonPackage rec {
-     name = "ofxtools-0.3.8";
+   basemap = buildPythonPackage rec {
+     name = "basemap-1.0.7";
