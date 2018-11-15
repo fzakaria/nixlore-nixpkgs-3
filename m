@@ -1,27 +1,37 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: restart changed socket units
-Date: Thu, 15 Nov 2018 11:22:29 +0000
-Message-ID: <50340.rc233804839@nixpkgs.nixlore.dev>
-In-Reply-To: <50340.patch.c282114bc48e@nixpkgs.nixlore.dev>
-References: <50340@nixpkgs.nixlore.dev> <50340.patch.c282114bc48e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] nss, libpng updates
+Date: Thu, 15 Nov 2018 11:24:34 +0000
+Message-ID: <50374.c439008085@nixpkgs.nixlore.dev>
+In-Reply-To: <50374@nixpkgs.nixlore.dev>
+References: <50374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50340#discussion_r233804839
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50374#issuecomment-439008085
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/fcgiwrap.nix b/nixos/modules/services/web-servers/fcgiwrap.nix
-> @@ -20,28 +20,44 @@ in {
-> [...]
->        socketAddress = mkOption {
->          type = types.str;
->          default = "/run/fcgiwrap.sock";
->          example = "1.2.3.4:5678";
-> -        description = "Socket address. In case of a UNIX socket, this should be its filesystem path.";
-> +        description = ''
-> +          Socket address as defined in
-> +          <citerefentry><refentrytitle>systemd.socket</refentrytitle><manvolnum>5</manvolnum></citerefentry>
+Yes, they will all be required. There might be more but those seem like the
+"impactful" (massrebuild) ones.
 
-that docbook though :+1:
+I would even try to package the beta versions to make sure it
+compiles/works fine.
+
+On Thu, 15 Nov 2018, 11:33 Vladimír Čunát, <notifications@github.com> wrote:
+
+> These two (and sqlite) will be all needed for FF 64 in about four weeks
+> from now? If so, I expect we can delay cherry-picking them to 18.09 by a
+> couple weeks (to get even more confidence).
+>
+> Encrypted SNI support 🎉 we might actually get reasonable DNS/hostname
+> privacy in practice.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/50374#issuecomment-438994359>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAm_dHd7qDeNjVsmbjvAa_oo6zP-huP2ks5uvUMFgaJpZM4YezU7>
+> .
+>
