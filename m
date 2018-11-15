@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 2018-06-14 -> 2018-11-04
-Date: Thu, 15 Nov 2018 18:40:15 +0000
-Message-ID: <50394.closed.1542307215@nixpkgs.nixlore.dev>
-In-Reply-To: <50394@nixpkgs.nixlore.dev>
-References: <50394@nixpkgs.nixlore.dev>
+Subject: Re: nixops broken in master
+Date: Thu, 15 Nov 2018 18:56:44 +0000
+Message-ID: <50419.c439151306@nixpkgs.nixlore.dev>
+In-Reply-To: <50419@nixpkgs.nixlore.dev>
+References: <50419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50394
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50419#issuecomment-439151306
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+actually it is this commit introducing `pkgs`: 6c68fbd4e1f8beac39cb1f499ff90c78256262d6
