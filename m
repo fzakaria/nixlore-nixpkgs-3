@@ -1,55 +1,108 @@
-From: "Benjamin Hipple" <bhipple@protonmail.com>
+From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs: fix minor grammar issues in the manual
-Date: Thu, 15 Nov 2018 02:42:04 +0000
-Message-ID: <50383.patch.286e7a57c498@nixpkgs.nixlore.dev>
-In-Reply-To: <50383@nixpkgs.nixlore.dev>
-References: <50383@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] spruned: init at 0.0.4b4
+Date: Thu, 15 Nov 2018 02:42:05 +0000
+Message-ID: <50382.patch.e34041c3b766@nixpkgs.nixlore.dev>
+In-Reply-To: <50382@nixpkgs.nixlore.dev>
+References: <50382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50383/commits/286e7a57c4984eeb0d39bfac6e6078b404e07482
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382/commits/e34041c3b766cda2f0489ee7a7c6900c4ab256b9
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv.xml | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+spruned is a lightweight Bitcoin pseudonode designed to fetch any block or
+transaction.
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index ef45ec301a6b..d27adc0de5a6 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2077,7 +2077,7 @@ someVar=$(stripHash $name)
-    Nix itself considers a build-time dependency merely something that should
-    previously be built and accessible at build time—packages themselves are
-    on their own to perform any additional setup. In most cases, that is fine,
--   and the downstream derivation can deal with it's own dependencies. But for a
-+   and the downstream derivation can deal with its own dependencies. But for a
-    few common tasks, that would result in almost every package doing the same
-    sort of setup work---depending not on the package itself, but entirely on
-    which dependencies were used.
-@@ -2131,10 +2131,10 @@ someVar=$(stripHash $name)
-    <literal>n + 1</literal> dependencies, as only those ones match the
-    compiler's target platform. The <envar>hostOffset</envar> variable is
-    defined with the current dependency's host offset
--   <envar>targetOffset</envar> with its target offset, before it's setup hook
--   is sourced. Additionally, since most environment hooks don't care about the
--   target platform, That means the setup hook can append to the right bash
--   array by doing something like
-+   <envar>targetOffset</envar> with its target offset, before its setup hook is
-+   sourced. Additionally, since most environment hooks don't care about the
-+   target platform, That means the setup hook can append to the right bash array
-+   by doing something like
- <programlisting language="bash">
- addEnvHooks "$hostOffset" myBashFunction
-   </programlisting>
-@@ -2142,7 +2142,7 @@ addEnvHooks "$hostOffset" myBashFunction
+Signed-off-by: William Casarin <jb55@jb55.com>
+---
+ pkgs/applications/altcoins/default.nix        |  1 +
+ .../applications/altcoins/spruned/default.nix | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 55 insertions(+)
+ create mode 100644 pkgs/applications/altcoins/spruned/default.nix
+
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 15c768597eb2..85dd5803f6bb 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -7,6 +7,7 @@ rec {
+   bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
+   bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
+   clightning = callPackage ./clightning.nix { };
++  spruned = callPackage ./spruned { };
  
-   <para>
-    The <emphasis>existence</emphasis> of setups hooks has long been documented
--   and packages inside Nixpkgs are free to use these mechanism. Other packages,
-+   and packages inside Nixpkgs are free to use this mechanism. Other packages,
-    however, should not rely on these mechanisms not changing between Nixpkgs
-    versions. Because of the existing issues with this system, there's little
-    benefit from mandating it be stable for any period of time.
+   bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
+   bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
+diff --git a/pkgs/applications/altcoins/spruned/default.nix b/pkgs/applications/altcoins/spruned/default.nix
+new file mode 100644
+index 000000000000..b8e0339e6aaf
+--- /dev/null
++++ b/pkgs/applications/altcoins/spruned/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv, python3 }:
++
++let
++  pythonPackages = python3.pkgs;
++in
++with stdenv.lib;
++pythonPackages.buildPythonApplication rec {
++  pname = "spruned";
++  version = "0.0.4b4";
++
++  src = pythonPackages.fetchPypi {
++    inherit pname version;
++    sha256 = "b156ad410ae71651aafb4ffc639ad491614622a53b3cb8211fd49e2579642f18";
++  };
++
++  disabled = ! pythonPackages.pythonAtLeast "3.5";
++
++  propagatedBuildInputs =
++    with pythonPackages; [
++      async-timeout
++      jsonrpcserver
++      sqlalchemy
++      plyvel
++      daemonize
++      aiohttp
++      pycoin
++    ];
++
++  patchPhase = ''
++    sed -i 's,import spruned,,;s,spruned.__version__,"${version}",' setup.py
++
++    substituteInPlace spruned/application/tools.py \
++      --replace "subprocess.call(['ping" "subprocess.call(['/run/wrappers/bin/ping"
++
++    substituteInPlace requirements.txt \
++      --replace 'sqlalchemy==1.2.6' 'sqlalchemy==1.2.*' \
++      --replace 'aiohttp==3.0.0b0' aiohttp \
++      --replace 'daemonize==2.4.7' daemonize \
++      --replace 'async-timeout==2.0.1' async-timeout \
++      --replace 'jsonrpcserver==3.5.3' jsonrpcserver \
++      --replace 'plyvel==0.9.0' plyvel
++  '';
++
++  doCheck = false;
++
++  meta = {
++    description = "A Bitcoin lightweight pseudonode with RPC that can fetch any block or transaction";
++    homepage = https://github.com/gdassori/spruned;
++    maintainers = with maintainers; [ jb55 ];
++    license = licenses.mit;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef266154c076..523a83c2b945 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15819,6 +15819,7 @@ with pkgs;
+ 
+   bitcoin = altcoins.bitcoin;
+   clightning = altcoins.clightning;
++  spruned = altcoins.spruned;
+ 
+   bitcoin-xt = altcoins.bitcoin-xt;
+   cryptop = altcoins.cryptop;
