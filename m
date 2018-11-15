@@ -1,80 +1,119 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] pythonPackages.veryprettytable: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:11 +0000
-Message-ID: <50421.patch.d241cc3a650a@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] pythonPAckages.pyspotify: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:12 +0000
+Message-ID: <50421.patch.2cb75f82fcdc@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/d241cc3a650a2791d5490d96dad26961ede45c9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/2cb75f82fcdce3953745fce3a9f1c87edf53efb3
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../veryprettytable/default.nix               | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +------------
- 2 files changed, 26 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/veryprettytable/default.nix
+ .../python-modules/pyspotify/default.nix      | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 38 +---------------
+ 2 files changed, 45 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyspotify/default.nix
 
-diff --git a/pkgs/development/python-modules/veryprettytable/default.nix b/pkgs/development/python-modules/veryprettytable/default.nix
+diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
 new file mode 100644
-index 000000000000..8d71e6331f5b
+index 000000000000..39671041d8a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/veryprettytable/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/pyspotify/default.nix
+@@ -0,0 +1,44 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
-+, termcolor
-+, colorama
++, fetchurl
++, cffi
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "veryprettytable";
-+  version = "0.8.1";
++  pname = "pyspotify";
++  version = "2.0.5";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1k1rifz8x6qcicmx2is9vgxcj0qb2f5pvzrp7zhmvbmci3yack3f";
++  src = fetchurl {
++    url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
++    sha256 = "1ilbz2w1gw3f1bpapfa09p84dwh08bf7qcrkmd3aj0psz57p2rls";
 +  };
 +
-+  propagatedBuildInputs = [ termcolor colorama ];
++  propagatedBuildInputs = [ cffi ];
++  buildInputs = [ pkgs.libspotify ];
++
++  # python zip complains about old timestamps
++  preConfigure = ''
++    find -print0 | xargs -0 touch
++  '';
++
++  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
++    find "$out" -name _spotify.so -exec \
++        install_name_tool -change \
++        @loader_path/../Frameworks/libspotify.framework/libspotify \
++        ${pkgs.libspotify}/lib/libspotify.dylib \
++        {} \;
++  '';
++
++  # There are no tests
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "A simple Python library for easily displaying tabular data in a visually appealing ASCII table format";
-+    homepage = https://github.com/smeggingsmegger/VeryPrettyTable;
-+    license = licenses.free;
++    homepage    = http://pyspotify.mopidy.com;
++    description = "A Python interface to Spotify’s online music streaming service";
++    license     = licenses.unfree;
++    maintainers = with maintainers; [ lovek323 rickynils ];
++    platforms   = platforms.unix;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 32c4d4c3a328..21bd139edcf9 100644
+index 21bd139edcf9..80a0ca8b82ae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4296,23 +4296,7 @@ in {
+@@ -4308,43 +4308,7 @@ in {
  
-   versiontools = callPackage ../development/python-modules/versiontools { };
+   graphitepager = callPackage ../development/python-modules/graphitepager { };
  
--  veryprettytable = buildPythonPackage rec {
--    name = "veryprettytable-${version}";
--    version = "0.8.1";
+-  pyspotify = buildPythonPackage rec {
+-    name = "pyspotify-${version}";
+-
+-    version = "2.0.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/v/veryprettytable/${name}.tar.gz";
--      sha256 = "1k1rifz8x6qcicmx2is9vgxcj0qb2f5pvzrp7zhmvbmci3yack3f";
+-      url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
+-      sha256 = "1ilbz2w1gw3f1bpapfa09p84dwh08bf7qcrkmd3aj0psz57p2rls";
 -    };
 -
--    propagatedBuildInputs = [ self.termcolor self.colorama ];
+-    propagatedBuildInputs = with self; [ cffi ];
+-    buildInputs = [ pkgs.libspotify ];
+-
+-    # python zip complains about old timestamps
+-    preConfigure = ''
+-      find -print0 | xargs -0 touch
+-    '';
+-
+-    postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+-      find "$out" -name _spotify.so -exec \
+-          install_name_tool -change \
+-          @loader_path/../Frameworks/libspotify.framework/libspotify \
+-          ${pkgs.libspotify}/lib/libspotify.dylib \
+-          {} \;
+-    '';
+-
+-    # There are no tests
+-    doCheck = false;
 -
 -    meta = {
--      description = "A simple Python library for easily displaying tabular data in a visually appealing ASCII table format";
--      homepage = https://github.com/smeggingsmegger/VeryPrettyTable;
--      license = licenses.free;
+-      homepage    = http://pyspotify.mopidy.com;
+-      description = "A Python interface to Spotify’s online music streaming service";
+-      license     = licenses.unfree;
+-      maintainers = with maintainers; [ lovek323 rickynils ];
+-      platforms   = platforms.unix;
 -    };
 -  };
-+  veryprettytable = callPackage ../development/python-modules/veryprettytable { };
++  pyspotify = callPackage ../development/python-modules/pyspotify { };
  
-   graphite-web = callPackage ../development/python-modules/graphite-web { };
- 
+   pykka = buildPythonPackage rec {
+     name = "pykka-${version}";
