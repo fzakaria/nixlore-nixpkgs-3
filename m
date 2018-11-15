@@ -1,23 +1,31 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
-Date: Thu, 15 Nov 2018 16:33:44 +0000
-Message-ID: <50328.c439103408@nixpkgs.nixlore.dev>
-In-Reply-To: <50328@nixpkgs.nixlore.dev>
-References: <50328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rambox: 0.6.1 -> 0.6.2
+Date: Thu, 15 Nov 2018 16:36:18 +0000
+Message-ID: <50408.c439104328@nixpkgs.nixlore.dev>
+In-Reply-To: <50408@nixpkgs.nixlore.dev>
+References: <50408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328#issuecomment-439103408
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50408#issuecomment-439104328
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-worldofpeace <notifications@github.com> writes:
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50408&attempt_id=f58905b6-59a9-4902-8d48-469b89b344e1)
 
-> +  meta = with lib; {
-> +    homepage = https://github.com/zopieux/py-gfm;
-> +    description = "This is an implementation of GitHub-Flavored Markdown written as an extension to the Python Markdown library. It aims for maximal compatibility with GitHub's rendering.";
->
-> This description is too long.
+The following builds were skipped because they don't evaluate on x86_64-linux: rambox
 
-Fixed in 9e0430cb919
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
