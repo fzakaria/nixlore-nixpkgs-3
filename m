@@ -1,89 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] pythonPackages.snapperGUI: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:23 +0000
-Message-ID: <50421.patch.a576b19efb4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] pythonPackages.funcy: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:24 +0000
+Message-ID: <50421.patch.00eb722bf74e@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/a576b19efb4da479aad6dab73316c45423882f91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/00eb722bf74ec675c080602d61d7191a2cc5040f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/snappergui/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-------------
- 2 files changed, 31 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/snappergui/default.nix
+ .../python-modules/funcy/default.nix          | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +--------------
+ 2 files changed, 25 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/funcy/default.nix
 
-diff --git a/pkgs/development/python-modules/snappergui/default.nix b/pkgs/development/python-modules/snappergui/default.nix
+diff --git a/pkgs/development/python-modules/funcy/default.nix b/pkgs/development/python-modules/funcy/default.nix
 new file mode 100644
-index 000000000000..43e942a95880
+index 000000000000..ab7500466e04
 --- /dev/null
-+++ b/pkgs/development/python-modules/snappergui/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/funcy/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, pygobject3
-+, dbus-python
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  name = "Snapper-GUI";
-+  version = "0.1";
++  pname = "funcy";
++  version = "1.6";
 +
-+  src = fetchgit {
-+    url = "https://github.com/ricardomv/snapper-gui";
-+    rev = "11d98586b122180c75a86fccda45c4d7e3137591";
-+    sha256 = "7a9f86fc17dbf130526e70c3e925eac30e2c74d6b932efbf7e7cd9fbba6dc4b1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "511495db0c5660af18d3151b008c6ce698ae7fbf60887278e79675e35eed1f01";
 +  };
 +
-+  # no tests available
++  # No tests
 +  doCheck = false;
 +
-+  propagatedBuildInputs = [ pygobject3 dbus-python ];
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/ricardomv/snapper-gui;
-+    description = "Graphical frontend for snapper";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ tstrobel ];
++    description = "Collection of fancy functional tools focused on practicality";
++    homepage = "http://funcy.readthedocs.org/";
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9ad25afa373..7825e58e5311 100644
+index 7825e58e5311..5732d8490f35 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4353,27 +4353,7 @@ in {
- 
-   toposort = callPackage ../development/python-modules/toposort { };
- 
--  snapperGUI = buildPythonPackage rec {
--    name = "Snapper-GUI";
--
--    src = pkgs.fetchgit {
--      url = "https://github.com/ricardomv/snapper-gui";
--      rev = "11d98586b122180c75a86fccda45c4d7e3137591";
--      sha256 = "7a9f86fc17dbf130526e70c3e925eac30e2c74d6b932efbf7e7cd9fbba6dc4b1";
--    };
--
--    # no tests available
--    doCheck = false;
--
--    propagatedBuildInputs = with self; [ pygobject3 dbus-python ];
--
--    meta = {
--      homepage = https://github.com/ricardomv/snapper-gui;
--      description = "Graphical frontend for snapper";
--      license = licenses.gpl2;
--      maintainers = with maintainers; [ tstrobel ];
--    };
--  };
-+  snapperGUI = callPackage ../development/python-modules/snappergui { };
+@@ -4357,24 +4357,7 @@ in {
  
    uncertainties = callPackage ../development/python-modules/uncertainties { };
+ 
+-  funcy = buildPythonPackage rec {
+-    name = "funcy-1.6";
+-
+-    src = pkgs.fetchurl {
+-        url = "mirror://pypi/f/funcy/${name}.tar.gz";
+-        sha256 = "511495db0c5660af18d3151b008c6ce698ae7fbf60887278e79675e35eed1f01";
+-    };
+-
+-    # No tests
+-    doCheck = false;
+-
+-    meta = {
+-      description = "Collection of fancy functional tools focused on practicality";
+-      homepage = "http://funcy.readthedocs.org/";
+-      license = licenses.bsd3;
+-
+-    };
+-  };
++  funcy = callPackage ../development/python-modules/funcy { };
+ 
+   vxi11 = callPackage ../development/python-modules/vxi11 { };
  
