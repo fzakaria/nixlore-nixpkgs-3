@@ -1,63 +1,31 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] niftyseg: init at 1.0.0
-Date: Thu, 15 Nov 2018 22:38:06 +0000
-Message-ID: <50434.patch.cb6d819b9339@nixpkgs.nixlore.dev>
-In-Reply-To: <50434@nixpkgs.nixlore.dev>
-References: <50434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.0.52 -> 2.1.6-beta1, fixes #46599, fixes #45726
+Date: Thu, 15 Nov 2018 22:38:15 +0000
+Message-ID: <50379.c439216046@nixpkgs.nixlore.dev>
+In-Reply-To: <50379@nixpkgs.nixlore.dev>
+References: <50379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50434/commits/cb6d819b9339bc0854110d13a18a6c64f89ea4ad
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50379#issuecomment-439216046
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/niftyseg/default.nix      | 24 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/applications/science/biology/niftyseg/default.nix
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50379&attempt_id=b3411ca2-6670-4cc5-b708-0398ed9790c5)
 
-diff --git a/pkgs/applications/science/biology/niftyseg/default.nix b/pkgs/applications/science/biology/niftyseg/default.nix
-new file mode 100644
-index 000000000000..671ee4b95c65
---- /dev/null
-+++ b/pkgs/applications/science/biology/niftyseg/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchurl, cmake, eigen, zlib }:
-+
-+stdenv.mkDerivation rec {
-+  pname   = "niftyseg";
-+  version = "1.0";
-+  name = "${pname}-${version}";
-+  src = fetchurl {
-+    url    = "https://github.com/KCL-BMEIS/NiftySeg/archive/v${version}.tar.gz";
-+    sha256 = "11q6yldsxp3k6gfp94c0xhcan2y3finzv8lzizmrc79yps3wjkn0";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ eigen zlib ];
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://cmictig.cs.ucl.ac.uk/research/software/software-nifty/niftyseg;
-+    description = "Software for medical image segmentation, bias field correction, and cortical thickness calculation";
-+    maintainers = with maintainers; [ bcdarwin ];
-+    platforms = platforms.linux;
-+    license   = licenses.bsd3;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84d6af1aacbe..4522fb4fdd3b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21196,6 +21196,8 @@ with pkgs;
- 
-   niftyreg = callPackage ../applications/science/biology/niftyreg { };
- 
-+  niftyseg = callPackage ../applications/science/biology/niftyseg { };
-+
-   paml = callPackage ../applications/science/biology/paml { };
- 
-   picard-tools = callPackage ../applications/science/biology/picard-tools { };
+Attempted: anki
+
+Partial log (click to expand)
+```
+  CMakeLists.txt:137 (include)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/vyy4bhr3qvy2ydwksvz2kc8wm4m78ni4-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
+cannot build derivation '/nix/store/pf617h0z25khrnxpklpgzj22rk688vfs-python3.6-PyQt-5.10.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/j8i9v3r9p95yfhz8rppmibnbjh6pvldl-anki-2.1.6-beta1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/j8i9v3r9p95yfhz8rppmibnbjh6pvldl-anki-2.1.6-beta1.drv' failed
+```
