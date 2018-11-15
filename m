@@ -1,40 +1,79 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo: 1.8.25p1 -> 1.8.26
-Date: Thu, 15 Nov 2018 19:07:43 +0000
-Message-ID: <50422.patch.2a5eb5475570@nixpkgs.nixlore.dev>
-In-Reply-To: <50422@nixpkgs.nixlore.dev>
-References: <50422@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] pythonPackages.zope_i18n: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:07:44 +0000
+Message-ID: <50421.patch.c9a6836a8f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <50421@nixpkgs.nixlore.dev>
+References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50422/commits/2a5eb5475570c14c59ad3b945e04f98a66bb3cd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/c9a6836a8f0a7ea6e8bb670c80b9b9fcb8239990
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sudo.ws/stable.html#1.8.26
 ---
- pkgs/tools/security/sudo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/zope_i18n/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-----------
+ 2 files changed, 27 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zope_i18n/default.nix
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 975e533d4771..56848af71f65 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -5,14 +5,14 @@
- }:
+diff --git a/pkgs/development/python-modules/zope_i18n/default.nix b/pkgs/development/python-modules/zope_i18n/default.nix
+new file mode 100644
+index 000000000000..6f61bd0f99a8
+--- /dev/null
++++ b/pkgs/development/python-modules/zope_i18n/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, pytz
++, zope_component
++}:
++
++buildPythonPackage rec {
++  pname = "zope.i18n";
++  version = "3.8.0";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "045nnimmshibcq71yym2d8yrs6wzzhxq5gl7wxjnkpyjm5y0hfkm";
++  };
++
++  propagatedBuildInputs = [ pytz zope_component ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/zopefoundation/zope.i18n;
++    description = "Zope Internationalization Support";
++    license = licenses.zpl20;
++    maintainers = with maintainers; [ goibhniu ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb25ffdf6860..ccc1377439f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4200,21 +4200,7 @@ in {
  
- stdenv.mkDerivation rec {
--  name = "sudo-1.8.25p1";
-+  name = "sudo-1.8.26";
+   zope_filerepresentation = callPackage ../development/python-modules/zope_filerepresentation { };
  
-   src = fetchurl {
-     urls =
-       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
-         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
-       ];
--    sha256 = "0nqri46d4dpycj96zin2f2wszmhm7q9mr68hhj9sp81pgmx9rjcx";
-+    sha256 = "1qpyyfga8rs02p3186sns8qvh2bzwa48ka845nrcqh83dyd23nj0";
-   };
+-  zope_i18n = buildPythonPackage rec {
+-    name = "zope.i18n-3.8.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/z/zope.i18n/${name}.tar.gz";
+-      sha256 = "045nnimmshibcq71yym2d8yrs6wzzhxq5gl7wxjnkpyjm5y0hfkm";
+-    };
+-
+-    propagatedBuildInputs = with self; [ pytz zope_component ];
+-
+-    meta = {
+-        maintainers = with maintainers; [ goibhniu ];
+-    };
+-  };
+-
++  zope_i18n = callPackage ../development/python-modules/zope_i18n { };
  
-   prePatch = ''
+   zope_i18nmessageid = buildPythonPackage rec {
+     name = "zope.i18nmessageid-4.0.3";
