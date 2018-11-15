@@ -1,72 +1,80 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] pythonPackages.versiontools: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:10 +0000
-Message-ID: <50421.patch.dcd9daa561a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] pythonPackages.veryprettytable: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:11 +0000
+Message-ID: <50421.patch.d241cc3a650a@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/dcd9daa561a84db1e7e1b218d58596c06056828e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/d241cc3a650a2791d5490d96dad26961ede45c9d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/versiontools/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 11 +--------
- 2 files changed, 25 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/development/python-modules/versiontools/default.nix
+ .../veryprettytable/default.nix               | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 2 files changed, 26 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/veryprettytable/default.nix
 
-diff --git a/pkgs/development/python-modules/versiontools/default.nix b/pkgs/development/python-modules/versiontools/default.nix
+diff --git a/pkgs/development/python-modules/veryprettytable/default.nix b/pkgs/development/python-modules/veryprettytable/default.nix
 new file mode 100644
-index 000000000000..e92dbae8138e
+index 000000000000..8d71e6331f5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/versiontools/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/veryprettytable/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, isPy3k
++, termcolor
++, colorama
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "versiontools";
-+  version = "1.9.1";
++  pname = "veryprettytable";
++  version = "0.8.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
++    sha256 = "1k1rifz8x6qcicmx2is9vgxcj0qb2f5pvzrp7zhmvbmci3yack3f";
 +  };
 +
-+  doCheck = (!isPy3k);
++  propagatedBuildInputs = [ termcolor colorama ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://launchpad.net/versiontools;
-+    description = "Smart replacement for plain tuple used in __version__";
-+    license = licenses.lgpl2;
++    description = "A simple Python library for easily displaying tabular data in a visually appealing ASCII table format";
++    homepage = https://github.com/smeggingsmegger/VeryPrettyTable;
++    license = licenses.free;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0e8c3edc424..32c4d4c3a328 100644
+index 32c4d4c3a328..21bd139edcf9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4294,16 +4294,7 @@ in {
+@@ -4296,23 +4296,7 @@ in {
  
-   txamqp = callPackage ../development/python-modules/txamqp { };
+   versiontools = callPackage ../development/python-modules/versiontools { };
  
--  versiontools = buildPythonPackage rec {
--    name = "versiontools-1.9.1";
--    doCheck = (!isPy3k);
+-  veryprettytable = buildPythonPackage rec {
+-    name = "veryprettytable-${version}";
+-    version = "0.8.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/v/versiontools/${name}.tar.gz";
--      sha256 = "1xhl6kl7f4srgnw6zw4lr8j2z5vmrbaa83nzn2c9r2m1hwl36sd9";
+-      url = "mirror://pypi/v/veryprettytable/${name}.tar.gz";
+-      sha256 = "1k1rifz8x6qcicmx2is9vgxcj0qb2f5pvzrp7zhmvbmci3yack3f";
 -    };
 -
+-    propagatedBuildInputs = [ self.termcolor self.colorama ];
+-
+-    meta = {
+-      description = "A simple Python library for easily displaying tabular data in a visually appealing ASCII table format";
+-      homepage = https://github.com/smeggingsmegger/VeryPrettyTable;
+-      license = licenses.free;
+-    };
 -  };
-+  versiontools = callPackage ../development/python-modules/versiontools { };
++  veryprettytable = callPackage ../development/python-modules/veryprettytable { };
  
-   veryprettytable = buildPythonPackage rec {
-     name = "veryprettytable-${version}";
+   graphite-web = callPackage ../development/python-modules/graphite-web { };
+ 
