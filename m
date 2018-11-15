@@ -1,62 +1,61 @@
 From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python: pycoin: init at 0.80
-Date: Thu, 15 Nov 2018 02:42:02 +0000
-Message-ID: <50382.patch.e664d19cafff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python: apply-default: init at 0.1.1
+Date: Thu, 15 Nov 2018 02:42:03 +0000
+Message-ID: <50382.patch.03ee97f0d439@nixpkgs.nixlore.dev>
 In-Reply-To: <50382@nixpkgs.nixlore.dev>
 References: <50382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382/commits/e664d19cafffac601826dc2d0e5cf292e0200200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382/commits/03ee97f0d439c00f14c70f2934c993a2caccb4d7
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is needed by jsonrpcserver
+
 Signed-off-by: William Casarin <jb55@jb55.com>
 ---
- .../python-modules/pycoin/default.nix         | 22 +++++++++++++++++++
+ .../python-modules/apply-defaults/default.nix | 19 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycoin/default.nix
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/apply-defaults/default.nix
 
-diff --git a/pkgs/development/python-modules/pycoin/default.nix b/pkgs/development/python-modules/pycoin/default.nix
+diff --git a/pkgs/development/python-modules/apply-defaults/default.nix b/pkgs/development/python-modules/apply-defaults/default.nix
 new file mode 100644
-index 000000000000..3d48f0cfcf19
+index 000000000000..88d534f03e50
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycoin/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, tox, pytest }:
++++ b/pkgs/development/python-modules/apply-defaults/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi, pytest
++}:
 +
 +buildPythonPackage rec {
-+  pname = "pycoin";
-+  version = "0.80";
++  pname = "apply_defaults";
++  version = "0.1.1";
 +
-+  src = fetchPypi{
++  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "a79a7771c3f6ca2e35667e80983987f0c799c5db01e58016c22a12e8484b2034";
++    sha256 = "b8c1bc511a0368dabe1af4d80b97186296e25182d7e371d920a9633cf6a2a385";
 +  };
 +
-+  checkInputs = [ tox pytest ];
-+
-+  checkPhase = "tox";
-+
 +  meta = with stdenv.lib; {
-+    description = "Utilities for Bitcoin and altcoin addresses and transaction manipulation";
-+    homepage = https://github.com/richardkiss/pycoin;
-+    license = licenses.mit;
++    homepage = https://github.com/bcb/apply_defaults;
++    description = "Apply default values to functions";
++    license = licenses.free;
 +    maintainers = with maintainers; [ jb55 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4694362bfb93..15d6dc5105e4 100644
+index 15d6dc5105e4..3d691a85dbd8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1317,6 +1317,8 @@ in {
+@@ -182,6 +182,8 @@ in {
  
-   cffi = callPackage ../development/python-modules/cffi { };
+   ansicolor = callPackage ../development/python-modules/ansicolor { };
  
-+  pycoin = callPackage ../development/python-modules/pycoin { };
++  apply-defaults = callPackage ../development/python-modules/apply-defaults { };
 +
-   pycollada = callPackage ../development/python-modules/pycollada { };
+   argon2_cffi = callPackage ../development/python-modules/argon2_cffi { };
  
-   pycontracts = callPackage ../development/python-modules/pycontracts { };
+   asana = callPackage ../development/python-modules/asana { };
