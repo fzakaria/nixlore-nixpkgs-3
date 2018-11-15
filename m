@@ -1,74 +1,103 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] pythonPAckages.translationstring: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:01 +0000
-Message-ID: <50421.patch.7ab3b624866d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pythonPackages.ttystatus: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:02 +0000
+Message-ID: <50421.patch.9e52a735277d@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/7ab3b624866d4423dd3c85176b2bc27cfb7834b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/9e52a735277dcae6ccf4166831eaa778cee6c9db
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../translationstring/default.nix             | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 15 +------------
- 2 files changed, 23 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/translationstring/default.nix
+ .../python-modules/tracing/default.nix        |  2 +-
+ .../python-modules/ttystatus/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +-------------
+ 3 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ttystatus/default.nix
 
-diff --git a/pkgs/development/python-modules/translationstring/default.nix b/pkgs/development/python-modules/translationstring/default.nix
+diff --git a/pkgs/development/python-modules/tracing/default.nix b/pkgs/development/python-modules/tracing/default.nix
+index da9683e187ed..843f26508ae4 100644
+--- a/pkgs/development/python-modules/tracing/default.nix
++++ b/pkgs/development/python-modules/tracing/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   meta = with stdenv.lib; {
+     homepage = http://liw.fi/tracing/;
+     description = "Python debug logging helper";
+-    license = licenses.gpl30;
++    license = licenses.gpl3;
+     maintainers = with maintainers; [ rickynils ];
+   };
+ 
+diff --git a/pkgs/development/python-modules/ttystatus/default.nix b/pkgs/development/python-modules/ttystatus/default.nix
 new file mode 100644
-index 000000000000..56640a4c0677
+index 000000000000..042b4a196421
 --- /dev/null
-+++ b/pkgs/development/python-modules/translationstring/default.nix
-@@ -0,0 +1,22 @@
++++ b/pkgs/development/python-modules/ttystatus/default.nix
+@@ -0,0 +1,30 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchurl
++, sphinx
++, isPy3k
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "translationstring";
-+  version = "1.3";
++  pname = "ttystatus";
++  version = "0.23";
++  disabled = isPy3k;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "4ee44cfa58c52ade8910ea0ebc3d2d84bdcad9fa0422405b1801ec9b9a65b72d";
++  src = fetchurl {
++    url = "http://code.liw.fi/debian/pool/main/p/python-ttystatus/python-ttystatus_${version}.orig.tar.gz";
++    sha256 = "0ymimviyjyh2iizqilg88g4p26f5vpq1zm3cvg7dr7q4y3gmik8y";
 +  };
 +
++  buildInputs = [ sphinx ];
++
++  # error: invalid command 'test'
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    homepage = http://pylonsproject.org/;
-+    description = "Utility library for i18n relied on by various Repoze and Pyramid packages";
-+    license = licenses.bsd0;
-+    maintainers = with maintainers; [ garbas domenkozar ];
++    homepage = http://liw.fi/ttystatus/;
++    description = "Progress and status updates on terminals for Python";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ rickynils ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a4ae0feba5b9..1bde981011ff 100644
+index 1bde981011ff..c5fd09aa8b07 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4260,20 +4260,7 @@ in {
+@@ -4262,27 +4262,7 @@ in {
  
-   tracing = callPackage ../development/python-modules/tracing { };
+   translationstring = callPackage ../development/python-modules/translationstring { };
  
--  translationstring = buildPythonPackage rec {
--    name = "translationstring-1.3";
+-  ttystatus = buildPythonPackage rec {
+-    name = "ttystatus-${version}";
+-    version = "0.23";
+-    disabled = isPy3k;
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/translationstring/${name}.tar.gz";
--      sha256 = "4ee44cfa58c52ade8910ea0ebc3d2d84bdcad9fa0422405b1801ec9b9a65b72d";
+-    src = pkgs.fetchurl rec {
+-      url = "http://code.liw.fi/debian/pool/main/p/python-ttystatus/python-ttystatus_${version}.orig.tar.gz";
+-      sha256 = "0ymimviyjyh2iizqilg88g4p26f5vpq1zm3cvg7dr7q4y3gmik8y";
 -    };
+-
+-    buildInputs = with self; [ sphinx ];
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
 -
 -    meta = {
--      maintainers = with maintainers; [ garbas domenkozar ];
--      platforms = platforms.all;
+-      homepage = http://liw.fi/ttystatus/;
+-      description = "Progress and status updates on terminals for Python";
+-      maintainers = with maintainers; [ rickynils ];
 -    };
 -  };
--
-+  translationstring = callPackage ../development/python-modules/translationstring { };
++  ttystatus = callPackage ../development/python-modules/ttystatus { };
  
-   ttystatus = buildPythonPackage rec {
-     name = "ttystatus-${version}";
+   larch = buildPythonPackage rec {
+     name = "larch-${version}";
