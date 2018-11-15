@@ -1,37 +1,19 @@
-From: "Vincent Ambo" <mail@tazj.in>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/journaldriver: import module in top-level module list
-Date: Thu, 15 Nov 2018 10:02:49 +0000
-Message-ID: <50393.patch.d5ea09758db8@nixpkgs.nixlore.dev>
-In-Reply-To: <50393@nixpkgs.nixlore.dev>
-References: <50393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Disable nscd caching
+Date: Thu, 15 Nov 2018 10:06:47 +0000
+Message-ID: <50316.c438986504@nixpkgs.nixlore.dev>
+In-Reply-To: <50316@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50393/commits/d5ea09758db8851d7f6aea27028231ce0b3b5f8d
-X-GitHub-Login: tazjin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-438986504
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imports the `journaldriver` module into the top-level NixOS module
-list to make it usable without extra work.
+Couldn't we enable systemd-resolved (and add the `resolve` nss module in nsswitch) for that instead? It follows the caching rules from the DNS records instead of an arbitrary number in a config file. Seems like a more fool-proof approach to me.  
 
-This went unnoticed in #42134 (mostly because my setup imports modules
-explicitly from pinned versions).
+Caching of nscd should at least be disabled when systemd-resolved is enabled.
 
-Fixes #50390
----
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0869125b7127..2b7ee13ef71e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -303,6 +303,7 @@
-   ./services/logging/graylog.nix
-   ./services/logging/heartbeat.nix
-   ./services/logging/journalbeat.nix
-+  ./services/logging/journaldriver.nix
-   ./services/logging/journalwatch.nix
-   ./services/logging/klogd.nix
-   ./services/logging/logcheck.nix
+I would prefer to use nscd as little as possible and use caching behaviour of well-chosen nss modules instead (sssd , resolved , etc)
