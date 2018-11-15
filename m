@@ -1,19 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Disable nscd caching
-Date: Thu, 15 Nov 2018 10:06:47 +0000
-Message-ID: <50316.c438986504@nixpkgs.nixlore.dev>
-In-Reply-To: <50316@nixpkgs.nixlore.dev>
-References: <50316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umlet: 14.2 -> 14.3
+Date: Thu, 15 Nov 2018 10:07:57 +0000
+Message-ID: <50391.c438986825@nixpkgs.nixlore.dev>
+In-Reply-To: <50391@nixpkgs.nixlore.dev>
+References: <50391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-438986504
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50391#issuecomment-438986825
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couldn't we enable systemd-resolved (and add the `resolve` nss module in nsswitch) for that instead? It follows the caching rules from the DNS records instead of an arbitrary number in a config file. Seems like a more fool-proof approach to me.  
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50391&attempt_id=793da874-c914-465d-8231-91d104db525f)
 
-Caching of nscd should at least be disabled when systemd-resolved is enabled.
+The following builds were skipped because they don't evaluate on aarch64-linux: umlet
 
-I would prefer to use nscd as little as possible and use caching behaviour of well-chosen nss modules instead (sssd , resolved , etc)
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
