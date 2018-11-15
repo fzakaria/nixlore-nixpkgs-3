@@ -1,83 +1,78 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] pythonPAckages.parsimonious: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:38 +0000
-Message-ID: <50421.patch.04558f25d8f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.ofxparse: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:39 +0000
+Message-ID: <50421.patch.5083413b0048@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/04558f25d8f29f0e1d96599c3cfbd693a323d5cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/5083413b004845ec18d96cf680bb67cbc2ba0f2d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/parsimonious/default.nix   | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +------------
- 2 files changed, 28 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/parsimonious/default.nix
+ .../python-modules/ofxparse/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +-----------
+ 2 files changed, 26 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ofxparse/default.nix
 
-diff --git a/pkgs/development/python-modules/parsimonious/default.nix b/pkgs/development/python-modules/parsimonious/default.nix
+diff --git a/pkgs/development/python-modules/ofxparse/default.nix b/pkgs/development/python-modules/ofxparse/default.nix
 new file mode 100644
-index 000000000000..13fabd4cbf90
+index 000000000000..6308921aeab1
 --- /dev/null
-+++ b/pkgs/development/python-modules/parsimonious/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/ofxparse/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, nose
++, fetchPypi
 +, six
++, beautifulsoup4
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.7.0";
-+  pname = "parsimonious";
++  pname = "ofxparse";
++  version = "0.14";
 +
-+  src = fetchFromGitHub {
-+    repo = "parsimonious";
-+    owner = "erikrose";
-+    rev = version;
-+    sha256 = "087npc8ccryrxabmqifcz56w4wd0hzmv0mc91wrbhc1sil196j0a";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "d8c486126a94d912442d040121db44fbc4a646ea70fa935df33b5b4dbfbbe42a";
 +  };
 +
-+  propagatedBuildInputs = [ nose six ];
++  propagatedBuildInputs = [ six beautifulsoup4 ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = "https://github.com/erikrose/parsimonious";
-+    description = "Fast arbitrary-lookahead parser written in pure Python";
++    homepage = "http://sites.google.com/site/ofxparse";
++    description = "Tools for working with the OFX (Open Financial Exchange) file format";
 +    license = licenses.mit;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5bfe34ff0c9d..871dc8e44e6a 100644
+index 871dc8e44e6a..673465dfccb2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4405,24 +4405,7 @@ in {
+@@ -4413,21 +4413,7 @@ in {
  
-   pychart = callPackage ../development/python-modules/pychart {};
+   ofxhome = callPackage ../development/python-modules/ofxhome { };
  
--  parsimonious = buildPythonPackage rec {
--    version = "0.7.0";
--    name = "parsimonious-${version}";
--    src = pkgs.fetchFromGitHub {
--      repo = "parsimonious";
--      owner = "erikrose";
--      rev = version;
--      sha256 = "087npc8ccryrxabmqifcz56w4wd0hzmv0mc91wrbhc1sil196j0a";
+-  ofxparse = buildPythonPackage rec {
+-    name = "ofxparse-0.14";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/o/ofxparse/${name}.tar.gz";
+-      sha256 = "d8c486126a94d912442d040121db44fbc4a646ea70fa935df33b5b4dbfbbe42a";
 -    };
 -
--    propagatedBuildInputs = with self; [ nose six ];
+-    propagatedBuildInputs = with self; [ six beautifulsoup4 ];
 -
 -    meta = {
--      homepage = "https://github.com/erikrose/parsimonious";
--      description = "Fast arbitrary-lookahead parser written in pure Python";
+-      homepage = "http://sites.google.com/site/ofxparse";
+-      description = "Tools for working with the OFX (Open Financial Exchange) file format";
 -      license = licenses.mit;
 -    };
 -  };
-+  parsimonious = callPackage ../development/python-modules/parsimonious { };
++  ofxparse = callPackage ../development/python-modules/ofxparse { };
  
-   networkx = callPackage ../development/python-modules/networkx { };
- 
+   ofxtools = buildPythonPackage rec {
+     name = "ofxtools-0.3.8";
