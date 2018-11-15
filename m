@@ -1,27 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bts" <bts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki: 2.0.52 -> 2.1.6-beta1, fixes #46599, fixes #45726
-Date: Thu, 15 Nov 2018 14:42:22 +0000
-Message-ID: <50379.rc233868593@nixpkgs.nixlore.dev>
-In-Reply-To: <50379.patch.a30e30432da9@nixpkgs.nixlore.dev>
-References: <50379@nixpkgs.nixlore.dev> <50379.patch.a30e30432da9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixnote2: fix window icon and themes
+Date: Thu, 15 Nov 2018 14:50:27 +0000
+Message-ID: <50404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50379#discussion_r233868593
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50404
+X-GitHub-Login: bts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-> @@ -38,25 +46,25 @@ in buildPythonApplication rec {
-> [...]
->  
->      checkInputs = [ pytest glibcLocales nose ];
->  
->      buildInputs = [ lame mplayer libpulseaudio  ];
->  
-> +    makeWrapperArgs = [
-> +        ''--prefix PATH ':' "${lame}/bin:${mplayer}/bin"''
-> +        ''--prefix QT_PLUGIN_PATH : "${qt5.qtbase.bin}/lib/qt-5.${lib.versions.minor qt5.qtbase.version}/plugins"''
+###### Motivation for this change
 
-Usually this should come from the profile. I don't know what happens if it loads some plugins from here and then the rest from the profile.
+nixnote2 was missing a file that the upstream author recommends to manually install into `share` -- `themes.ini`. See https://github.com/baumgarr/nixnote2/issues/320. Without this change, the application does not support any theme except for the default.
+
+While making this change I noticed that `postInstall` was typo'd (as `postInstal`) preventing the application's icon from being installed correctly.
+
+###### Things done
+
+I tested the binary file via `nix-env -f . -iA nixnote2` on NixOS -- the application icon and selection of themes were fixed.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50404
+base-commit: 16ba91891d19b4b2083922bca5612aed8957cc67
