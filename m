@@ -1,79 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] pythonPackages.power: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:20 +0000
-Message-ID: <50421.patch.46d331ba8dd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] pythonPackges.tlsh: refacotr move to python-modules
+Date: Thu, 15 Nov 2018 19:08:21 +0000
+Message-ID: <50421.patch.f84db6dceee5@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/46d331ba8dd4601ca5e4fdabe73504bd3f8ec97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/f84db6dceee5fc7d6801153638825cc6c8b8073e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/power/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-------------
- 2 files changed, 25 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/power/default.nix
+ .../python-modules/tlsh/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +------------
+ 2 files changed, 38 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tlsh/default.nix
 
-diff --git a/pkgs/development/python-modules/power/default.nix b/pkgs/development/python-modules/power/default.nix
+diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
 new file mode 100644
-index 000000000000..a54bd025dc7c
+index 000000000000..893fe0240b60
 --- /dev/null
-+++ b/pkgs/development/python-modules/power/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/tlsh/default.nix
+@@ -0,0 +1,37 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "power";
-+  version = "1.4";
++  pname = "tlsh";
++  version = "3.4.5";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "7d7d60ec332acbe3a7d00379b45e39abf650bf7ee311d61da5ab921f52f060f0";
++  src = fetchFromGitHub {
++    owner = "trendmicro";
++    repo = "tlsh";
++    rev = "22fa9a62068b92c63f2b5a87004a7a7ceaac1930";
++    sha256 = "1ydliir308xn4ywy705mmsh7863ldlixdvpqwdhbipzq9vfpmvll";
 +  };
 +
-+  # Tests can't work because there is no power information available.
++  buildInputs = [ pkgs.cmake ];
++
++  # no test data
 +  doCheck = false;
 +
++  preConfigure = ''
++    mkdir build
++    cd build
++    cmake ..
++    cd ../py_ext
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "Cross-platform system power status information";
-+    homepage = https://github.com/Kentzo/Power;
-+    license = licenses.mit;
++    description = "Trend Micro Locality Sensitive Hash";
++    homepage = https://github.com/trendmicro/tlsh;
++    license = licenses.asl20;
++    platforms = platforms.linux;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 386e45d6c62e..8ddb79119193 100644
+index 8ddb79119193..af1d8ed41622 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4342,23 +4342,7 @@ in {
+@@ -4349,30 +4349,7 @@ in {
  
-   pushbullet = callPackage ../development/python-modules/pushbullet { };
+   pythonefl = callPackage ../development/python-modules/python-efl { };
  
--  power = buildPythonPackage rec {
--    name = "power-1.4";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/power/${name}.tar.gz";
--      sha256 = "7d7d60ec332acbe3a7d00379b45e39abf650bf7ee311d61da5ab921f52f060f0";
+-  tlsh = buildPythonPackage rec {
+-    name = "tlsh-3.4.5";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "trendmicro";
+-      repo = "tlsh";
+-      rev = "22fa9a62068b92c63f2b5a87004a7a7ceaac1930";
+-      sha256 = "1ydliir308xn4ywy705mmsh7863ldlixdvpqwdhbipzq9vfpmvll";
 -    };
--
--    # Tests can't work because there is no power information available.
+-    buildInputs = with pkgs; [ cmake ];
+-    # no test data
 -    doCheck = false;
--
--    meta = {
--      description = "Cross-platform system power status information";
--      homepage = https://github.com/Kentzo/Power;
--      license = licenses.mit;
+-    preConfigure = ''
+-      mkdir build
+-      cd build
+-      cmake ..
+-      cd ../py_ext
+-    '';
+-    meta = with stdenv.lib; {
+-      description = "Trend Micro Locality Sensitive Hash";
+-      homepage = https://github.com/trendmicro/tlsh;
+-      license = licenses.asl20;
+-      platforms = platforms.linux;
 -    };
 -  };
-+  power = callPackage ../development/python-modules/power { };
++  tlsh = callPackage ../development/python-modules/tlsh { };
  
-   # added 2018-05-23, can be removed once 18.09 is branched off
-   udiskie = throw "pythonPackages.udiskie has been replaced by udiskie";
+   toposort = buildPythonPackage rec {
+     name = "toposort-${version}";
