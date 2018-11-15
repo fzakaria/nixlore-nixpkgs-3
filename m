@@ -1,34 +1,40 @@
-From: "rafaelgg" <rafaelgg@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Garc=C3=ADa_Gallego?= <rafael.garcia.gallego@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] selfoss (service): fix port in service config
-Date: Thu, 15 Nov 2018 16:40:39 +0000
-Message-ID: <50411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] selfoss: fix port in service config
+Date: Thu, 15 Nov 2018 16:40:40 +0000
+Message-ID: <50411.patch.c145e818b085@nixpkgs.nixlore.dev>
+In-Reply-To: <50411@nixpkgs.nixlore.dev>
+References: <50411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50411/commits/c145e818b085ef0530e33d08dd00cdd84bca4cf4
 X-GitHub-Login: rafaelgg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `services.selfoss.database.port` option has type `types.nullOr types.int`. However it is then used as a string, which makes even the default config fail. This change fixes that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change ~~using `nix-shell -p nox --run "nox-review wip"`~~
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/selfoss.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50411
-base-commit: c48411a404a116e6f31948374fd94b3645af0f3a
+diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
+index 5571f77334cc..3fcbf8f3ef73 100644
+--- a/nixos/modules/services/web-apps/selfoss.nix
++++ b/nixos/modules/services/web-apps/selfoss.nix
+@@ -11,7 +11,7 @@ let
+   selfoss-config =
+   let
+     db_type = cfg.database.type;
+-    default_port = if (db_type == "mysql") then 3306 else 5342;
++    default_port = if (db_type == "mysql") then "3306" else "5342";
+   in
+   pkgs.writeText "selfoss-config.ini" ''
+     [globals]
+@@ -21,7 +21,7 @@ let
+       db_database=${cfg.database.name}
+       db_username=${cfg.database.user}
+       db_password=${cfg.database.password}
+-      db_port=${if (cfg.database.port != null) then cfg.database.port
++      db_port=${if (cfg.database.port != null) then (toString cfg.database.port)
+                     else default_port}
+     ''
+     }
