@@ -1,15 +1,27 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Various invalid MIME types
-Date: Thu, 15 Nov 2018 14:23:52 +0000
-Message-ID: <50402.c439056941@nixpkgs.nixlore.dev>
-In-Reply-To: <50402@nixpkgs.nixlore.dev>
-References: <50402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anki: 2.0.52 -> 2.1.6-beta1, fixes #46599, fixes #45726
+Date: Thu, 15 Nov 2018 14:31:55 +0000
+Message-ID: <50379.rc233863021@nixpkgs.nixlore.dev>
+In-Reply-To: <50379.patch.a30e30432da9@nixpkgs.nixlore.dev>
+References: <50379@nixpkgs.nixlore.dev> <50379.patch.a30e30432da9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50402#issuecomment-439056941
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50379#discussion_r233863021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it seems that upstream has not released a version with the fixed commit in. The last tagged release was `0.23`, they haven't tagged anything with the fix commit in. We could build from their git head, I guess, although I'm reluctant to do so. Perhaps complain [upstream](https://gitlab.freedesktop.org/xdg/desktop-file-utils)?
+> diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+> @@ -22,14 +26,18 @@
+> [...]
+> +      qmake = qt5.qmake;
+> +      qtbase = qt5.qtbase;
+> +      qtsvg = qt5.qtsvg;
+> +      qtwebkit = qt5.qtwebkit;
+> +      qtwebengine = qt5.qtwebengine;
+> +      qtwebsockets = qt5.qtwebsockets;
+> +      qtconnectivity = qt5.qtconnectivity;
+> +    };
+
+Why are these overrides necessary?
