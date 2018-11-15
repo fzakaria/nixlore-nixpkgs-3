@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perlPackages.HashDiff: init at 0.010
-Date: Thu, 15 Nov 2018 11:29:23 +0000
-Message-ID: <50243.c439009279@nixpkgs.nixlore.dev>
-In-Reply-To: <50243@nixpkgs.nixlore.dev>
-References: <50243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengrok: 0.12.1.5 -> 1.0
+Date: Thu, 15 Nov 2018 11:29:26 +0000
+Message-ID: <50334.rc233806620@nixpkgs.nixlore.dev>
+In-Reply-To: <50334.rc233690086@nixpkgs.nixlore.dev>
+References: <50334@nixpkgs.nixlore.dev> <50334.rc233690086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50243#issuecomment-439009279
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50334#discussion_r233806620
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50243&attempt_id=881cdaff-88f7-433e-872a-b0bfef185520)
+> diff --git a/pkgs/development/tools/misc/opengrok/default.nix b/pkgs/development/tools/misc/opengrok/default.nix
+> @@ -1,10 +1,10 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+>    name = "opengrok-${version}";
+>    version = "1.0";
+>  
+> -  # 1.0 is the latest distributed as a .tar.gz file.
+> +  # 0.12.1.5 is the latest distributed as a .tar.gz file.
+>    # Newer are distribued as .zip so a source build is required.
 
-Attempted: perlPackages.HashDiff
-
-Partial log (click to expand)
-```
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1whf5syfz6s0rpm6zhfqn4wn6dlszl65-perl5.28.0-Hash-Diff-0.010/lib
-patching script interpreter paths in /nix/store/1whf5syfz6s0rpm6zhfqn4wn6dlszl65-perl5.28.0-Hash-Diff-0.010
-checking for references to /build in /nix/store/1whf5syfz6s0rpm6zhfqn4wn6dlszl65-perl5.28.0-Hash-Diff-0.010...
-shrinking RPATHs of ELF executables and libraries in /nix/store/36cfy48p6agxcshz6v6700q3lflc9z6h-perl5.28.0-Hash-Diff-0.010-devdoc
-gzipping man pages under /nix/store/36cfy48p6agxcshz6v6700q3lflc9z6h-perl5.28.0-Hash-Diff-0.010-devdoc/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/36cfy48p6agxcshz6v6700q3lflc9z6h-perl5.28.0-Hash-Diff-0.010-devdoc
-checking for references to /build in /nix/store/36cfy48p6agxcshz6v6700q3lflc9z6h-perl5.28.0-Hash-Diff-0.010-devdoc...
-/nix/store/1whf5syfz6s0rpm6zhfqn4wn6dlszl65-perl5.28.0-Hash-Diff-0.010
-```
+Done
