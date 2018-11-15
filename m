@@ -1,76 +1,99 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] pythonPackages.thumborPexif: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:33 +0000
-Message-ID: <50421.patch.b9ad8d843d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] pythonPackages.pync: refacotr move to python-modules
+Date: Thu, 15 Nov 2018 19:08:34 +0000
+Message-ID: <50421.patch.8bbd8dcc1ffc@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/b9ad8d843d4b684f6e1eb9047e1175bd03df0fe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/8bbd8dcc1ffcfa23b1e11f06a34e17fac75a0a5e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/thumborpexif/default.nix   | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +------------
- 2 files changed, 24 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/thumborpexif/default.nix
+ .../python-modules/pync/default.nix           | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 28 +--------------
+ 2 files changed, 35 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pync/default.nix
 
-diff --git a/pkgs/development/python-modules/thumborpexif/default.nix b/pkgs/development/python-modules/thumborpexif/default.nix
+diff --git a/pkgs/development/python-modules/pync/default.nix b/pkgs/development/python-modules/pync/default.nix
 new file mode 100644
-index 000000000000..c3aa0136f338
+index 000000000000..ad02b3f2f2fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/thumborpexif/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/pync/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, isPy27
++, dateutil
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "thumbor-pexif";
-+  version = "0.14";
++  version  = "1.4";
++  pname = "pync";
 +  disabled = ! isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "715cd24760c7c28d6270c79c9e29b55b8d952a24e0e56833d827c2c62451bc3c";
++    sha256 = "0lc1x0pai85avm1r452xnvxc12wijnhz87xv20yp3is9fs6rnkrh";
 +  };
 +
++  buildInputs = [ pkgs.coreutils ];
++  propagatedBuildInputs = [ dateutil ];
++
++  preInstall = stdenv.lib.optionalString stdenv.isDarwin ''
++    sed -i 's|^\([ ]*\)self.bin_path.*$|\1self.bin_path = "${pkgs.terminal-notifier}/bin/terminal-notifier"|' build/lib/pync/TerminalNotifier.py
++  '';
++
 +  meta = with stdenv.lib; {
-+    description = "Module to parse and edit the EXIF data tags in a JPEG image";
-+    homepage = http://www.benno.id.au/code/pexif/;
-+    license = licenses.mit;
++    description = "Python Wrapper for Mac OS 10.8 Notification Center";
++    homepage    = https://pypi.python.org/pypi/pync/1.4;
++    license     = licenses.mit;
++    platforms   = platforms.darwin;
++    maintainers = with maintainers; [ lovek323 ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e31d98d20c00..545a72686f9b 100644
+index 545a72686f9b..d9628552241c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4391,21 +4391,7 @@ in {
+@@ -4393,33 +4393,7 @@ in {
  
-   thumbor = callPackage ../development/python-modules/thumbor { };
+   thumborPexif = callPackage ../development/python-modules/thumborpexif { };
  
--  thumborPexif = self.buildPythonPackage rec {
--    name = "thumbor-pexif-0.14";
+-  pync = buildPythonPackage rec {
+-    version  = "1.4";
+-    baseName = "pync";
+-    name     = "${baseName}-${version}";
 -    disabled = ! isPy27;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/thumbor-pexif/${name}.tar.gz";
--      sha256 = "715cd24760c7c28d6270c79c9e29b55b8d952a24e0e56833d827c2c62451bc3c";
+-      url = "mirror://pypi/p/${baseName}/${name}.tar.gz";
+-      sha256 = "0lc1x0pai85avm1r452xnvxc12wijnhz87xv20yp3is9fs6rnkrh";
 -    };
 -
+-    buildInputs = with self; [ pkgs.coreutils ];
+-
+-    propagatedBuildInputs = with self; [ dateutil ];
+-
+-    preInstall = stdenv.lib.optionalString stdenv.isDarwin ''
+-      sed -i 's|^\([ ]*\)self.bin_path.*$|\1self.bin_path = "${pkgs.terminal-notifier}/bin/terminal-notifier"|' build/lib/pync/TerminalNotifier.py
+-    '';
+-
 -    meta = {
--      description = "Module to parse and edit the EXIF data tags in a JPEG image";
--      homepage = http://www.benno.id.au/code/pexif/;
--      license = licenses.mit;
+-      description = "Python Wrapper for Mac OS 10.8 Notification Center";
+-      homepage    = https://pypi.python.org/pypi/pync/1.4;
+-      license     = licenses.mit;
+-      platforms   = platforms.darwin;
+-      maintainers = with maintainers; [ lovek323 ];
 -    };
 -  };
-+  thumborPexif = callPackage ../development/python-modules/thumborpexif { };
++  pync = callPackage ../development/python-modules/pync { };
  
-   pync = buildPythonPackage rec {
-     version  = "1.4";
+   weboob = callPackage ../development/python-modules/weboob { };
+ 
