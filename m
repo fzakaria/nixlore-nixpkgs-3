@@ -1,89 +1,109 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] pythonPackages.jenkinsapi: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:50 +0000
-Message-ID: <50421.patch.dae0571bc34e@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pythonPackages.jenkins-job-builder: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:51 +0000
+Message-ID: <50421.patch.8b8155facc22@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/dae0571bc34e59ec1877c2c5cc780ec138beda33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/8b8155facc22b8c76fabe1d4f060eeabfe5ae832
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jenkinsapi/default.nix     | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +------------
- 2 files changed, 32 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/jenkinsapi/default.nix
+ .../jenkins-job-builder/default.nix           | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 34 +----------------
+ 2 files changed, 39 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jenkins-job-builder/default.nix
 
-diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
+diff --git a/pkgs/development/python-modules/jenkins-job-builder/default.nix b/pkgs/development/python-modules/jenkins-job-builder/default.nix
 new file mode 100644
-index 000000000000..a80320707088
+index 000000000000..ac654498ac4a
 --- /dev/null
-+++ b/pkgs/development/python-modules/jenkinsapi/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/jenkins-job-builder/default.nix
+@@ -0,0 +1,38 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pytz
-+, requests
-+, coverage
++, pip
++, pbr
 +, mock
-+, nose
-+, unittest2
++, python-jenkins
++, pyyaml
++, six
++, stevedore
++, isPy27
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jenkinsapi";
-+  version = "0.2.32";
++  pname = "jenkins-job-builder";
++  version = "2.0.0.0b2";
++  disabled = !isPy27;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0fcc78b8dfc87237942aad2a8be54dbc08bc4afceaa7f6897f3d894e7d4bfd22";
++    sha256 = "1y0yl2w6c9c91f9xbjkvff1ag8p72r24nzparrzrw9sl8kn9632x";
 +  };
 +
-+  propagatedBuildInputs = [ pytz requests ];
-+  buildInputs = [ coverage mock nose unittest2 ];
++  patchPhase = ''
++    export HOME=$TMPDIR
++  '';
++
++  buildInputs = [ pip ];
++  propagatedBuildInputs = [ pbr mock python-jenkins pyyaml six stevedore ];
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python API for accessing resources on a Jenkins continuous-integration server";
-+    homepage = https://github.com/salimfadhley/jenkinsapi;
-+    maintainers = with maintainers; [ drets ];
-+    license = licenses.mit;
++    description = "Jenkins Job Builder is a system for configuring Jenkins jobs using simple YAML files stored in Git";
++    homepage = "https://docs.openstack.org/infra/system-config/jjb.html";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ garbas ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dbd15fd07049..613852d406d7 100644
+index 613852d406d7..2d0744c996b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4445,26 +4445,7 @@ in {
+@@ -4447,39 +4447,7 @@ in {
  
-   torchvision = callPackage ../development/python-modules/torchvision { };
+   jenkinsapi = callPackage ../development/python-modules/jenkinsapi { };
  
--  jenkinsapi = buildPythonPackage rec {
--    name = "jenkinsapi-${version}";
--    version = "0.2.32";
+-  jenkins-job-builder = buildPythonPackage rec {
+-    name = "jenkins-job-builder-2.0.0.0b2";
+-    disabled = !isPy27;
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/j/jenkinsapi/${name}.tar.gz";
--      sha256 = "0fcc78b8dfc87237942aad2a8be54dbc08bc4afceaa7f6897f3d894e7d4bfd22";
+-      url = "mirror://pypi/j/jenkins-job-builder/${name}.tar.gz";
+-      sha256 = "1y0yl2w6c9c91f9xbjkvff1ag8p72r24nzparrzrw9sl8kn9632x";
 -    };
 -
--    propagatedBuildInputs = with self; [ pytz requests ];
+-    patchPhase = ''
+-      export HOME=$TMPDIR
+-    '';
 -
--    buildInputs = with self; [ coverage mock nose unittest2 ];
+-    buildInputs = with self; [
+-      pip
+-    ];
+-
+-    propagatedBuildInputs = with self; [
+-      pbr
+-      mock
+-      python-jenkins
+-      pyyaml
+-      six
+-      stevedore
+-    ];
 -
 -    meta = {
--      description = "A Python API for accessing resources on a Jenkins continuous-integration server";
--      homepage = https://github.com/salimfadhley/jenkinsapi;
--      maintainers = with maintainers; [ drets ];
--      license = licenses.mit;
+-      description = "Jenkins Job Builder is a system for configuring Jenkins jobs using simple YAML files stored in Git";
+-      homepage = "https://docs.openstack.org/infra/system-config/jjb.html";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ garbas ];
 -    };
 -  };
-+  jenkinsapi = callPackage ../development/python-modules/jenkinsapi { };
++  jenkins-job-builder = callPackage ../development/python-modules/jenkins-job-builder { };
  
-   jenkins-job-builder = buildPythonPackage rec {
-     name = "jenkins-job-builder-2.0.0.0b2";
+   dot2tex = buildPythonPackage rec {
+     name = "dot2tex-2.9.0";
