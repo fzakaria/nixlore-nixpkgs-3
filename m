@@ -1,93 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] pythonPackage.willow: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:58 +0000
-Message-ID: <50421.patch.f5ac53a2b55e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] pythonPackages.importmagic: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:59 +0000
+Message-ID: <50421.patch.a80b2e35432c@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/f5ac53a2b55e3d75ce3f2170c9412668aa7d1b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/a80b2e35432cd1ee798fc9e02a18fda62b01d270
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/willow/default.nix         | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +-------------
- 2 files changed, 33 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/willow/default.nix
+ .../python-modules/importmagic/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-------------
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/importmagic/default.nix
 
-diff --git a/pkgs/development/python-modules/willow/default.nix b/pkgs/development/python-modules/willow/default.nix
+diff --git a/pkgs/development/python-modules/importmagic/default.nix b/pkgs/development/python-modules/importmagic/default.nix
 new file mode 100644
-index 000000000000..88e6838cf930
+index 000000000000..c708343818f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/willow/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/importmagic/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, pythonOlder
 +, six
-+, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "willow";
-+  version = "0.2.2";
-+  disabled = pythonOlder "2.7";
++  pname = "importmagic";
++  version = "0.1.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "111c82fbfcda2710ce6201b0b7e0cfa1ff3c4f2f0dc788cc8dfc8db933c39c73";
++    sha256 = "194bl8l8sc2ibwi6g5kz6xydkbngdqpaj6r2gcsaw1fc73iswwrj";
 +  };
 +
-+  propagatedBuildInputs = [ six pillow ];
++  propagatedBuildInputs = [ six ];
 +
-+  # Test data is not included
-+  # https://github.com/torchbox/Willow/issues/34
-+  doCheck = false;
++  doCheck = false;  # missing json file from tarball
 +
 +  meta = with stdenv.lib; {
-+    description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
-+    homepage = https://github.com/torchbox/Willow/;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ desiderius ];
++    description = "Python Import Magic - automagically add, remove and manage imports";
++    homepage = https://github.com/alecthomas/importmagic;
++    license = licenses.bsd0;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd1c39992051..ebaa54a5049a 100644
+index ebaa54a5049a..ca57d9371fd1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4477,29 +4477,7 @@ in {
+@@ -4479,25 +4479,7 @@ in {
  
-   ovh = callPackage ../development/python-modules/ovh { };
+   willow = callPackage ../development/python-modules/willow { };
  
--  willow = buildPythonPackage rec {
--    name = "willow-${version}";
--    version = "0.2.2";
--    disabled = pythonOlder "2.7";
+-  importmagic = buildPythonPackage rec {
+-    simpleName = "importmagic";
+-    name = "${simpleName}-${version}";
+-    version = "0.1.3";
+-    doCheck = false;  # missing json file from tarball
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/W/Willow/Willow-${version}.tar.gz";
--      sha256 = "111c82fbfcda2710ce6201b0b7e0cfa1ff3c4f2f0dc788cc8dfc8db933c39c73";
+-      url = "mirror://pypi/i/${simpleName}/${name}.tar.gz";
+-      sha256 = "194bl8l8sc2ibwi6g5kz6xydkbngdqpaj6r2gcsaw1fc73iswwrj";
 -    };
 -
--    propagatedBuildInputs = with self; [ six pillow ];
--
--    # Test data is not included
--    # https://github.com/torchbox/Willow/issues/34
--    doCheck = false;
+-    propagatedBuildInputs = with self; [ six ];
 -
 -    meta = {
--      description = "A Python image library that sits on top of Pillow, Wand and OpenCV";
--      homepage = https://github.com/torchbox/Willow/;
--      license = licenses.bsd2;
--      maintainers = with maintainers; [ desiderius ];
+-      description = "Python Import Magic - automagically add, remove and manage imports";
+-      homepage = https://github.com/alecthomas/importmagic;
+-      license = "bsd";
 -    };
 -  };
-+  willow = callPackage ../development/python-modules/willow { };
++  importmagic = callPackage ../development/python-modules/importmagic { };
  
-   importmagic = buildPythonPackage rec {
-     simpleName = "importmagic";
+   xgboost = callPackage ../development/python-modules/xgboost {
+     xgboost = pkgs.xgboost;
