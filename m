@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "oyren" <oyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umlet: 14.2 -> 14.3
-Date: Thu, 15 Nov 2018 12:27:25 +0000
-Message-ID: <50391.c439023549@nixpkgs.nixlore.dev>
-In-Reply-To: <50391@nixpkgs.nixlore.dev>
-References: <50391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] write_stylus: fix loading libGL.so with libglvnd
+Date: Thu, 15 Nov 2018 12:32:29 +0000
+Message-ID: <50395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50391#issuecomment-439023549
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50395
+X-GitHub-Login: oyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50391&attempt_id=c80f0358-840d-4a4e-a355-2c90f317a8b6)
+###### Motivation for this change
+./Write: error while loading shared libraries: libGL.so.1: cannot open shared object file: No such file or directory
 
-Attempted: umlet
+###### Things done
 
-Partial log (click to expand)
-```
-building
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0/lib  /nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0/bin
-patching script interpreter paths in /nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0
-checking for references to /build in /nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0...
-/nix/store/4mdd1x2q937lj5pg1krshp0vihran2sd-umlet-14.3.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50395
+base-commit: 428eef67fd9c9cf2b25a9aa0872d8215397937ff
