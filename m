@@ -1,83 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] pythonPackages.importmagic: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:59 +0000
-Message-ID: <50421.patch.a80b2e35432c@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] pythonPackages.xkcdpass: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:09:00 +0000
+Message-ID: <50421.patch.82878eaade2c@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/a80b2e35432cd1ee798fc9e02a18fda62b01d270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/82878eaade2cb9f4c6979b51edbf82a6b46c3731
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/importmagic/default.nix    | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-------------
- 2 files changed, 27 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/importmagic/default.nix
+ .../python-modules/xkcdpass/default.nix       | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +--------------
+ 2 files changed, 26 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xkcdpass/default.nix
 
-diff --git a/pkgs/development/python-modules/importmagic/default.nix b/pkgs/development/python-modules/importmagic/default.nix
+diff --git a/pkgs/development/python-modules/xkcdpass/default.nix b/pkgs/development/python-modules/xkcdpass/default.nix
 new file mode 100644
-index 000000000000..c708343818f8
+index 000000000000..d191ab859282
 --- /dev/null
-+++ b/pkgs/development/python-modules/importmagic/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/xkcdpass/default.nix
+@@ -0,0 +1,25 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
-+, six
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "importmagic";
-+  version = "0.1.3";
++  pname = "xkcdpass";
++  version = "1.4.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "194bl8l8sc2ibwi6g5kz6xydkbngdqpaj6r2gcsaw1fc73iswwrj";
++    sha256 = "4c1f8bee886820c42ccc64c15c3a2275dc6d01028cf6af7c481ded87267d8269";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
-+
-+  doCheck = false;  # missing json file from tarball
++  # No tests included
++  # https://github.com/redacted/XKCD-password-generator/issues/32
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Python Import Magic - automagically add, remove and manage imports";
-+    homepage = https://github.com/alecthomas/importmagic;
-+    license = licenses.bsd0;
++    homepage = https://pypi.python.org/pypi/xkcdpass/;
++    description = "Generate secure multiword passwords/passphrases, inspired by XKCD";
++    license = licenses.bsd3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebaa54a5049a..ca57d9371fd1 100644
+index ca57d9371fd1..eb826e61a131 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4479,25 +4479,7 @@ in {
+@@ -4485,25 +4485,7 @@ in {
+     xgboost = pkgs.xgboost;
+   };
  
-   willow = callPackage ../development/python-modules/willow { };
- 
--  importmagic = buildPythonPackage rec {
--    simpleName = "importmagic";
--    name = "${simpleName}-${version}";
--    version = "0.1.3";
--    doCheck = false;  # missing json file from tarball
--
+-  xkcdpass = buildPythonPackage rec {
+-    name = "xkcdpass-${version}";
+-    version = "1.4.2";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/${simpleName}/${name}.tar.gz";
--      sha256 = "194bl8l8sc2ibwi6g5kz6xydkbngdqpaj6r2gcsaw1fc73iswwrj";
+-      url = "mirror://pypi/x/xkcdpass/xkcdpass-1.4.2.tar.gz";
+-      sha256 = "4c1f8bee886820c42ccc64c15c3a2275dc6d01028cf6af7c481ded87267d8269";
 -    };
 -
--    propagatedBuildInputs = with self; [ six ];
+-    # No tests included
+-    # https://github.com/redacted/XKCD-password-generator/issues/32
+-    doCheck = false;
 -
 -    meta = {
--      description = "Python Import Magic - automagically add, remove and manage imports";
--      homepage = https://github.com/alecthomas/importmagic;
--      license = "bsd";
+-      homepage = https://pypi.python.org/pypi/xkcdpass/;
+-      description = "Generate secure multiword passwords/passphrases, inspired by XKCD";
+-      license = licenses.bsd3;
+-      maintainers = [ ];
 -    };
 -  };
-+  importmagic = callPackage ../development/python-modules/importmagic { };
++  xkcdpass = callPackage ../development/python-modules/xkcdpass { };
  
-   xgboost = callPackage ../development/python-modules/xgboost {
-     xgboost = pkgs.xgboost;
+   xlsx2csv = buildPythonPackage rec {
+     name = "xlsx2csv-${version}";
