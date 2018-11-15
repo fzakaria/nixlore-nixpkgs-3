@@ -1,36 +1,39 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] unicode-paracode: 2.5 -> 2.6, unicode 10 -> 11
-Date: Thu, 15 Nov 2018 16:30:06 +0000
-Message-ID: <50410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] unicode-paracode: 2.5 -> 2.6
+Date: Thu, 15 Nov 2018 16:30:07 +0000
+Message-ID: <50410.patch.ebbad6c86d92@nixpkgs.nixlore.dev>
+In-Reply-To: <50410@nixpkgs.nixlore.dev>
+References: <50410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50410/commits/ebbad6c86d921f5722539ae080cd58c7f3e93f32
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-```
-$ unicode 1F999
-```
-;)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/garabik/unicode/releases/tag/v2.6
 ---
+ pkgs/tools/misc/unicode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50410
-base-commit: c48411a404a116e6f31948374fd94b3645af0f3a
+diff --git a/pkgs/tools/misc/unicode/default.nix b/pkgs/tools/misc/unicode/default.nix
+index 58f5e54fc3a0..ea4eec221ddc 100644
+--- a/pkgs/tools/misc/unicode/default.nix
++++ b/pkgs/tools/misc/unicode/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   name = "unicode-${version}";
+-  version = "2.5";
++  version = "2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "garabik";
+     repo = "unicode";
+     rev = "v${version}";
+-    sha256 = "0vg1zshlzgdva8gzw6fya28fc4jhypjkj743x3q0yabx6934k0g2";
++    sha256 = "17hh4nwl5njsh7lnff583j2axn6rfvfbiqwp72n7vcsgkiszw4kg";
+   };
+ 
+   ucdtxt = fetchurl {
