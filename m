@@ -1,119 +1,84 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] pythonPAckages.pyspotify: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:08:12 +0000
-Message-ID: <50421.patch.2cb75f82fcdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] pythonPackges.pykka: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:13 +0000
+Message-ID: <50421.patch.f82b1b758002@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/2cb75f82fcdce3953745fce3a9f1c87edf53efb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/f82b1b758002842880873b68dc3792c1605d8754
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyspotify/default.nix      | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 38 +---------------
- 2 files changed, 45 insertions(+), 37 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyspotify/default.nix
+ .../python-modules/pykka/default.nix          | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------------
+ 2 files changed, 27 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pykka/default.nix
 
-diff --git a/pkgs/development/python-modules/pyspotify/default.nix b/pkgs/development/python-modules/pyspotify/default.nix
+diff --git a/pkgs/development/python-modules/pykka/default.nix b/pkgs/development/python-modules/pykka/default.nix
 new file mode 100644
-index 000000000000..39671041d8a6
+index 000000000000..4fe7816d4fdc
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyspotify/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pykka/default.nix
+@@ -0,0 +1,26 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchurl
-+, cffi
-+, pkgs
++, fetchgit
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyspotify";
-+  version = "2.0.5";
++  pname = "pykka";
++  version = "1.2.0";
 +
-+  src = fetchurl {
-+    url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
-+    sha256 = "1ilbz2w1gw3f1bpapfa09p84dwh08bf7qcrkmd3aj0psz57p2rls";
++  src = fetchgit {
++    url = "https://github.com/jodal/pykka.git";
++    rev = "refs/tags/v${version}";
++    sha256 = "0qlfw1054ap0cha1m6dbnq51kjxqxaf338g7jwnwy33b3gr8x0hg";
 +  };
-+
-+  propagatedBuildInputs = [ cffi ];
-+  buildInputs = [ pkgs.libspotify ];
-+
-+  # python zip complains about old timestamps
-+  preConfigure = ''
-+    find -print0 | xargs -0 touch
-+  '';
-+
-+  postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
-+    find "$out" -name _spotify.so -exec \
-+        install_name_tool -change \
-+        @loader_path/../Frameworks/libspotify.framework/libspotify \
-+        ${pkgs.libspotify}/lib/libspotify.dylib \
-+        {} \;
-+  '';
 +
 +  # There are no tests
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage    = http://pyspotify.mopidy.com;
-+    description = "A Python interface to Spotify’s online music streaming service";
-+    license     = licenses.unfree;
-+    maintainers = with maintainers; [ lovek323 rickynils ];
-+    platforms   = platforms.unix;
++    homepage = http://www.pykka.org;
++    description = "A Python implementation of the actor model";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ rickynils ];
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21bd139edcf9..80a0ca8b82ae 100644
+index 80a0ca8b82ae..d06351ce218e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4308,43 +4308,7 @@ in {
+@@ -4310,26 +4310,7 @@ in {
  
-   graphitepager = callPackage ../development/python-modules/graphitepager { };
+   pyspotify = callPackage ../development/python-modules/pyspotify { };
  
--  pyspotify = buildPythonPackage rec {
--    name = "pyspotify-${version}";
+-  pykka = buildPythonPackage rec {
+-    name = "pykka-${version}";
 -
--    version = "2.0.5";
+-    version = "1.2.0";
 -
--    src = pkgs.fetchurl {
--      url = "https://github.com/mopidy/pyspotify/archive/v${version}.tar.gz";
--      sha256 = "1ilbz2w1gw3f1bpapfa09p84dwh08bf7qcrkmd3aj0psz57p2rls";
+-    src = pkgs.fetchgit {
+-      url = "https://github.com/jodal/pykka.git";
+-      rev = "refs/tags/v${version}";
+-      sha256 = "0qlfw1054ap0cha1m6dbnq51kjxqxaf338g7jwnwy33b3gr8x0hg";
 -    };
--
--    propagatedBuildInputs = with self; [ cffi ];
--    buildInputs = [ pkgs.libspotify ];
--
--    # python zip complains about old timestamps
--    preConfigure = ''
--      find -print0 | xargs -0 touch
--    '';
--
--    postInstall = stdenv.lib.optionalString stdenv.isDarwin ''
--      find "$out" -name _spotify.so -exec \
--          install_name_tool -change \
--          @loader_path/../Frameworks/libspotify.framework/libspotify \
--          ${pkgs.libspotify}/lib/libspotify.dylib \
--          {} \;
--    '';
 -
 -    # There are no tests
 -    doCheck = false;
 -
 -    meta = {
--      homepage    = http://pyspotify.mopidy.com;
--      description = "A Python interface to Spotify’s online music streaming service";
--      license     = licenses.unfree;
--      maintainers = with maintainers; [ lovek323 rickynils ];
--      platforms   = platforms.unix;
+-      homepage = http://www.pykka.org;
+-      description = "A Python implementation of the actor model";
+-      maintainers = with maintainers; [ rickynils ];
 -    };
 -  };
-+  pyspotify = callPackage ../development/python-modules/pyspotify { };
++  pykka = callPackage ../development/python-modules/pykka { };
  
-   pykka = buildPythonPackage rec {
-     name = "pykka-${version}";
+   ws4py = callPackage ../development/python-modules/ws4py {};
+ 
