@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mysql: Explicitly set datadir in my.cnf
-Date: Thu, 15 Nov 2018 01:53:28 +0000
-Message-ID: <49838.c438886866@nixpkgs.nixlore.dev>
-In-Reply-To: <49838@nixpkgs.nixlore.dev>
-References: <49838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvtm-unstable: init at 2018-03-31
+Date: Thu, 15 Nov 2018 02:07:14 +0000
+Message-ID: <49770.rc233690630@nixpkgs.nixlore.dev>
+In-Reply-To: <49770.patch.9c37c5f4d322@nixpkgs.nixlore.dev>
+References: <49770@nixpkgs.nixlore.dev> <49770.patch.9c37c5f4d322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49838#issuecomment-438886866
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49770#discussion_r233690630
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49838&attempt_id=64d61b40-3d8c-45b2-be6e-b2bfd32ac395)
+> diff --git a/pkgs/tools/misc/dvtm/default.nix b/pkgs/tools/misc/dvtm/default.nix
+> @@ -1,20 +1,29 @@
+> [...]
+> +{ stdenv, fetchpatch, fetchurl, ncurses, customConfig ? null }:
+>  
+>  stdenv.mkDerivation rec {
+>  
+> -  name = "dvtm-0.15";
+> +  name = "dvtm-unstable-2018-03-31";
+>  
+>    src = fetchurl {
 
-Attempted: nixosTests.mysql
-
-Partial log (click to expand)
-```
-master: exit status 1
-syncing
-master: running command: sync
-master: exit status 0
-test script finished in 173.14s
-cleaning up
-killing master (pid 600)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/93m3mi74hfmgq6qazmygjd9y75wbmddi-vm-test-run-mysql
-```
+Why not use `fetchFromGitHub`?
