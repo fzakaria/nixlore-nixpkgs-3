@@ -1,91 +1,90 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pythonPackages.cliapp: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:07:53 +0000
-Message-ID: <50421.patch.8dded34d8ccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] pythonPackages.cmdtest: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:07:54 +0000
+Message-ID: <50421.patch.3ef39ecdb0a9@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/8dded34d8ccb084026a7113a9f21bfc4774e8a1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/3ef39ecdb0a90f4938ef5556e58ed279c73369e1
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cliapp/default.nix         | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +-------------
- 2 files changed, 32 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/cliapp/default.nix
+ .../python-modules/cmdtest/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +-----------
+ 2 files changed, 33 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/cmdtest/default.nix
 
-diff --git a/pkgs/development/python-modules/cliapp/default.nix b/pkgs/development/python-modules/cliapp/default.nix
+diff --git a/pkgs/development/python-modules/cmdtest/default.nix b/pkgs/development/python-modules/cmdtest/default.nix
 new file mode 100644
-index 000000000000..a7ae70a43795
+index 000000000000..605529b17470
 --- /dev/null
-+++ b/pkgs/development/python-modules/cliapp/default.nix
-@@ -0,0 +1,31 @@
++++ b/pkgs/development/python-modules/cmdtest/default.nix
+@@ -0,0 +1,32 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchgit
-+, sphinx
++, fetchurl
++, cliapp
++, ttystatus
++, markdown
 +, isPy3k
++, isPyPy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cliapp";
-+  version = "1.20150305";
-+  disabled = isPy3k;
++  name = "cmdtest-${version}";
++  version = "0.18";
++  disabled = isPy3k || isPyPy;
 +
-+  src = fetchgit {
-+      url = "http://git.liw.fi/cgi-bin/cgit/cgit.cgi/cliapp";
-+      rev = "569df8a5959cd8ef46f78c9497461240a5aa1123";
-+      sha256 = "882c5daf933e4cf089842995efc721e54361d98f64e0a075e7373b734cd899f3";
++  src = fetchurl {
++    url = "http://code.liw.fi/debian/pool/main/c/cmdtest/cmdtest_${version}.orig.tar.xz";
++    sha256 = "068f24k8ad520hcf8g3gj7wvq1wspyd46ay0k9xa360jlb4dv2mn";
 +  };
 +
-+  buildInputs = [ sphinx ];
++  propagatedBuildInputs = [ cliapp ttystatus markdown ];
 +
-+  # error: invalid command 'test'
++  # TODO: cmdtest tests must be run before the buildPhase
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://liw.fi/cliapp/;
-+    description = "Python framework for Unix command line programs";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ rickynils ];
++    homepage = http://liw.fi/cmdtest/;
++    description = "Black box tests Unix command line tools";
++    license = licenses.gpl3;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c9bfa2938ef2..fe2ffeb3f87a 100644
+index fe2ffeb3f87a..37498f4a44a7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4223,28 +4223,7 @@ in {
+@@ -4225,26 +4225,7 @@ in {
  
-   hgsvn = callPackage ../development/python-modules/hgsvn { };
+   cliapp = callPackage ../development/python-modules/cliapp { };
  
--  cliapp = buildPythonPackage rec {
--    name = "cliapp-${version}";
--    version = "1.20150305";
--    disabled = isPy3k;
+-  cmdtest = buildPythonPackage rec {
+-    name = "cmdtest-${version}";
+-    version = "0.18";
+-    disabled = isPy3k || isPyPy;
 -
--    src = pkgs.fetchgit {
--        url = "http://git.liw.fi/cgi-bin/cgit/cgit.cgi/cliapp";
--        rev = "569df8a5959cd8ef46f78c9497461240a5aa1123";
--        sha256 = "882c5daf933e4cf089842995efc721e54361d98f64e0a075e7373b734cd899f3";
--    };
+-    propagatedBuildInputs = with self; [ cliapp ttystatus markdown ];
 -
--    buildInputs = with self; [ sphinx ];
--
--    # error: invalid command 'test'
+-    # TODO: cmdtest tests must be run before the buildPhase
 -    doCheck = false;
 -
+-    src = pkgs.fetchurl {
+-      url = "http://code.liw.fi/debian/pool/main/c/cmdtest/cmdtest_0.18.orig.tar.xz";
+-      sha256 = "068f24k8ad520hcf8g3gj7wvq1wspyd46ay0k9xa360jlb4dv2mn";
+-    };
+-
 -    meta = {
--      homepage = http://liw.fi/cliapp/;
--      description = "Python framework for Unix command line programs";
--      maintainers = with maintainers; [ rickynils ];
+-      homepage = http://liw.fi/cmdtest/;
+-      description = "Black box tests Unix command line tools";
 -    };
 -  };
-+  cliapp = callPackage ../development/python-modules/cliapp { };
++  cmdtest = callPackage ../development/python-modules/cmdtest { };
  
-   cmdtest = buildPythonPackage rec {
-     name = "cmdtest-${version}";
+   tornado = callPackage ../development/python-modules/tornado { };
+   tornado_4 = callPackage ../development/python-modules/tornado { version = "4.5.3"; };
