@@ -1,31 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unicode-paracode: 2.5 -> 2.6, unicode 10 -> 11
-Date: Thu, 15 Nov 2018 16:45:22 +0000
-Message-ID: <50410.c439107574@nixpkgs.nixlore.dev>
-In-Reply-To: <50410@nixpkgs.nixlore.dev>
-References: <50410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] selfoss (service): fix port in service config
+Date: Thu, 15 Nov 2018 16:48:05 +0000
+Message-ID: <50411.rc233923145@nixpkgs.nixlore.dev>
+In-Reply-To: <50411.patch.45f1e3f0e4b9@nixpkgs.nixlore.dev>
+References: <50411@nixpkgs.nixlore.dev> <50411.patch.45f1e3f0e4b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50410#issuecomment-439107574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50411#discussion_r233923145
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50410&attempt_id=b2f1b975-1ab8-47c1-9e43-f48a64e39189)
+> diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
+> @@ -21,7 +21,7 @@ let
+>        db_database=${cfg.database.name}
+>        db_username=${cfg.database.user}
+>        db_password=${cfg.database.password}
+> -      db_port=${if (cfg.database.port != null) then cfg.database.port
+> +      db_port=${if (cfg.database.port != null) then (toString cfg.database.port)
+>                      else default_port}
 
-Attempted: unicode-paracode
+I would use:
 
-Partial log (click to expand)
 ```
-reading manifest file 'unicode.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'unicode.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/ibv1g258d7cmh7kbjvyl5ya0kc646mx6-unicode-2.6
+${toString (if (cfg.database.port != null) then cfg.database.port
+                    else default_port)}
 ```
+
+Then default_port has the same type as `cfg.database.port`
