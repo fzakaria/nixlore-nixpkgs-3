@@ -1,30 +1,88 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] (sudo 1.8.26 bump, but against wrong branch sorry)
-Date: Thu, 15 Nov 2018 19:07:22 +0000
-Message-ID: <50421@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.vmprof: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:07:23 +0000
+Message-ID: <50421.patch.79112e85225c@nixpkgs.nixlore.dev>
+In-Reply-To: <50421@nixpkgs.nixlore.dev>
+References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/79112e85225cab9f2a4b1d08b5bef78d2279a92d
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/vmprof/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +--------------
+ 2 files changed, 29 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/vmprof/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50421
-base-commit: 31d72972f7c0b42dd2754db4aa6834c502c704dc
+diff --git a/pkgs/development/python-modules/vmprof/default.nix b/pkgs/development/python-modules/vmprof/default.nix
+new file mode 100644
+index 000000000000..9a9693d770e7
+--- /dev/null
++++ b/pkgs/development/python-modules/vmprof/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++, requests
++, six
++}:
++
++buildPythonPackage rec {
++  version = "0.3.3";
++  pname = "vmprof";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "991bc2f1dc824c63e9b399f9e8606deded92a52378d0e449f258807d7556b039";
++  };
++
++  propagatedBuildInputs = [ requests six];
++
++  # No tests included
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    description = "A vmprof client";
++    license = licenses.mit;
++    homepage = https://vmprof.readthedocs.org/;
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8702d880f0d5..63df7057691b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4091,28 +4091,7 @@ in {
+ 
+   virtualenvwrapper = callPackage ../development/python-modules/virtualenvwrapper { };
+ 
+-  vmprof = buildPythonPackage rec {
+-    version = "0.3.3";
+-    name = "vmprof-${version}";
+-
+-    # Url using old scheme doesn't seem to work
+-    src = pkgs.fetchurl {
+-      url = "https://files.pythonhosted.org/packages/c3/f3/f039ca77e727c5c2d3e61967a2a5c9ecc0ef6ca235012fd5559febb77cd0/vmprof-0.3.3.tar.gz";
+-      sha256 = "991bc2f1dc824c63e9b399f9e8606deded92a52378d0e449f258807d7556b039";
+-    };
+-
+-    propagatedBuildInputs = with self; [ requests six];
+-
+-    # No tests included
+-    doCheck = false;
+-
+-    meta = {
+-      description = "A vmprof client";
+-      license = licenses.mit;
+-      homepage = https://vmprof.readthedocs.org/;
+-    };
+-
+-  };
++  vmprof = callPackage ../development/python-modules/vmprof { };
+ 
+   vultr = buildPythonPackage rec {
+     version = "0.1.2";
