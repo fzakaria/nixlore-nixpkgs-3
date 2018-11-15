@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libva{,-utils}: 2.1.0 -> 2.3.0, bump vaapiIntel to 2.2.0 since no 2.3.0
-Date: Thu, 15 Nov 2018 09:30:35 +0000
-Message-ID: <49493.merged.1542274235@nixpkgs.nixlore.dev>
-In-Reply-To: <49493@nixpkgs.nixlore.dev>
-References: <49493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] WIP: More multiple outputs
+Date: Thu, 15 Nov 2018 14:19:58 +0000
+Message-ID: <49294.c439055564@nixpkgs.nixlore.dev>
+In-Reply-To: <49294@nixpkgs.nixlore.dev>
+References: <49294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49493
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49294#issuecomment-439055564
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cb2a3bc577f50352c87da42ad7bc144ca9884766.
+This breaks the installer tests when they try to install procps in the user profile. I'm not sure exactly why this fails though, AFAIU all of procps's necessary outputs should be available in the system profile's closure.
