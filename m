@@ -1,17 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closh init at 0.2.2
-Date: Sun, 11 Nov 2018 23:05:36 +0000
-Message-ID: <44636.c437713962@nixpkgs.nixlore.dev>
-In-Reply-To: <44636@nixpkgs.nixlore.dev>
-References: <44636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudstack-image: initial import
+Date: Thu, 15 Nov 2018 02:02:21 +0000
+Message-ID: <44573.rc233689900@nixpkgs.nixlore.dev>
+In-Reply-To: <44573.rc208060410@nixpkgs.nixlore.dev>
+References: <44573@nixpkgs.nixlore.dev> <44573.rc208060410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44636#issuecomment-437713962
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44573#discussion_r233689900
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, quick response :).
+> diff --git a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +{
+> +  imports =
+> +    [ ../../../modules/virtualisation/cloudstack-config.nix ];
+> +
+> +  system.build.cloudstackImage = import ../../../lib/make-disk-image.nix {
+> +    inherit lib config;
+> +    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
 
-It's also possible this is a local error, or possibly from the issue with lumo; `lumo` imported `<nixpkgs>`, which in this case points to *another* branch of `nixpkgs`, (`release-18.09` on my system), while the `closh` and everything else was built on `master`.
+This forcing a re-import of nixpkgs sounds wrong, but… cc @nlewo? (will let you poke eelco if you just took the line from his commit)
