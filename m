@@ -1,27 +1,15 @@
-From: "aither64" <aither64@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] perlPackages.ClusterSSH: init at 4.13.2
-Date: Thu, 15 Nov 2018 16:41:31 +0000
-Message-ID: <48857.rc233920532@nixpkgs.nixlore.dev>
-In-Reply-To: <48857.rc233896318@nixpkgs.nixlore.dev>
-References: <48857@nixpkgs.nixlore.dev> <48857.rc233896318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundler: 1.16.3 -> 1.16.6
+Date: Thu, 15 Nov 2018 17:17:26 +0000
+Message-ID: <48629.c439118730@nixpkgs.nixlore.dev>
+In-Reply-To: <48629@nixpkgs.nixlore.dev>
+References: <48629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48857#discussion_r233920532
-X-GitHub-Login: aither64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48629#issuecomment-439118730
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -2327,6 +2327,37 @@ let
-> [...]
-> +  ClusterSSH = buildPerlPackage rec {
-> +    name = "App-ClusterSSH-4.13.2";
-> +    src = fetchurl {
-> +      url = mirror://cpan/authors/id/D/DU/DUNCS/App-ClusterSSH-v4.13.2.tar.gz;
-> +      sha256 = "0rmk2p3f2wz1h092anidjclh212rv3gxyk0c641qk3frlrjnw6mp";
-> +    };
-> +    propagatedBuildInputs = [ ExceptionClass FilePath GetoptLong LocaleMaketext Tk TryTiny X11Protocol X11ProtocolOther pkgs.coreutils pkgs.openssh pkgs.xterm ];
-> +    buildInputs = [ FileSlurp FileTemp FileWhich CPANChanges TestPerlTidy TestPod TestPodCoverage Readonly TestDifferences TestDistManifest TestTrap ];
-
-Done
+@zimbatm @alyssais It looks like this got merged as just upgrading bundler to `1.16.4`
