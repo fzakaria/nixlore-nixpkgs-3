@@ -1,108 +1,94 @@
 From: "William Casarin" <jb55@jb55.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] spruned: init at 0.0.4b4
-Date: Thu, 15 Nov 2018 02:42:05 +0000
-Message-ID: <50382.patch.e34041c3b766@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixos/spruned: init module
+Date: Thu, 15 Nov 2018 02:42:06 +0000
+Message-ID: <50382.patch.8311ab29521c@nixpkgs.nixlore.dev>
 In-Reply-To: <50382@nixpkgs.nixlore.dev>
 References: <50382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382/commits/e34041c3b766cda2f0489ee7a7c6900c4ab256b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382/commits/8311ab29521ced8a43ed2b0f78c7684f42923e73
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-spruned is a lightweight Bitcoin pseudonode designed to fetch any block or
-transaction.
+This adds a nixos module for spruned, the lightweight Bitcoin pseudonode
+
+Needs root because of ping.
 
 Signed-off-by: William Casarin <jb55@jb55.com>
 ---
- pkgs/applications/altcoins/default.nix        |  1 +
- .../applications/altcoins/spruned/default.nix | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 55 insertions(+)
- create mode 100644 pkgs/applications/altcoins/spruned/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/networking/spruned.nix | 51 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/modules/services/networking/spruned.nix
 
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index 15c768597eb2..85dd5803f6bb 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -7,6 +7,7 @@ rec {
-   bitcoin  = libsForQt5.callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = true; };
-   bitcoind = callPackage ./bitcoin.nix { miniupnpc = miniupnpc_2; withGui = false; };
-   clightning = callPackage ./clightning.nix { };
-+  spruned = callPackage ./spruned { };
- 
-   bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
-   bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
-diff --git a/pkgs/applications/altcoins/spruned/default.nix b/pkgs/applications/altcoins/spruned/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 9ccb6dd205e4..986d0da258e2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -609,6 +609,7 @@
+   ./services/networking/smokeping.nix
+   ./services/networking/softether.nix
+   ./services/networking/spiped.nix
++  ./services/networking/spruned.nix
+   ./services/networking/squid.nix
+   ./services/networking/sslh.nix
+   ./services/networking/ssh/lshd.nix
+diff --git a/nixos/modules/services/networking/spruned.nix b/nixos/modules/services/networking/spruned.nix
 new file mode 100644
-index 000000000000..b8e0339e6aaf
+index 000000000000..b23db78f878b
 --- /dev/null
-+++ b/pkgs/applications/altcoins/spruned/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv, python3 }:
++++ b/nixos/modules/services/networking/spruned.nix
+@@ -0,0 +1,51 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
 +
 +let
-+  pythonPackages = python3.pkgs;
-+in
-+with stdenv.lib;
-+pythonPackages.buildPythonApplication rec {
-+  pname = "spruned";
-+  version = "0.0.4b4";
++  cfg = config.services.spruned;
 +
-+  src = pythonPackages.fetchPypi {
-+    inherit pname version;
-+    sha256 = "b156ad410ae71651aafb4ffc639ad491614622a53b3cb8211fd49e2579642f18";
++  cliArgs = "--datadir ${cfg.dataDir} --network bitcoin.${cfg.network} ${cfg.extraArguments}";
++in
++{
++  options = {
++    services.spruned = {
++      enable = mkEnableOption "The spruned lightweight Bitcoin pseudonode daemon service";
++      dataDir = mkOption {
++        type = types.str;
++        default = "/var/lib/spruned";
++        description = ''
++          Directory to store cached block data and spruned logs.
++        '';
++      };
++      network = mkOption {
++        type = types.enum [ "mainnet" "testnet" ];
++        default = "mainnet";
++        description = ''
++          Whether to use Bitcoin mainnet or testnet.
++        '';
++      };
++      extraArguments = mkOption {
++        type = types.separatedString " ";
++        example = "--mempoolsize 20 --debug";
++        default = "";
++        description = ''
++          Additional arguments to be passed to spruned.
++        '';
++      };
++    };
 +  };
 +
-+  disabled = ! pythonPackages.pythonAtLeast "3.5";
++  config = mkIf cfg.enable {
++    systemd.user.services.spruned = {
++      description = "spruned service";
++      after = [ "local-fs.target" "network.target" ];
++      wantedBy = [ "multi-user.target" ];
 +
-+  propagatedBuildInputs =
-+    with pythonPackages; [
-+      async-timeout
-+      jsonrpcserver
-+      sqlalchemy
-+      plyvel
-+      daemonize
-+      aiohttp
-+      pycoin
-+    ];
-+
-+  patchPhase = ''
-+    sed -i 's,import spruned,,;s,spruned.__version__,"${version}",' setup.py
-+
-+    substituteInPlace spruned/application/tools.py \
-+      --replace "subprocess.call(['ping" "subprocess.call(['/run/wrappers/bin/ping"
-+
-+    substituteInPlace requirements.txt \
-+      --replace 'sqlalchemy==1.2.6' 'sqlalchemy==1.2.*' \
-+      --replace 'aiohttp==3.0.0b0' aiohttp \
-+      --replace 'daemonize==2.4.7' daemonize \
-+      --replace 'async-timeout==2.0.1' async-timeout \
-+      --replace 'jsonrpcserver==3.5.3' jsonrpcserver \
-+      --replace 'plyvel==0.9.0' plyvel
-+  '';
-+
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A Bitcoin lightweight pseudonode with RPC that can fetch any block or transaction";
-+    homepage = https://github.com/gdassori/spruned;
-+    maintainers = with maintainers; [ jb55 ];
-+    license = licenses.mit;
-+    platforms = platforms.linux;
++      serviceConfig = {
++        Restart = "on-abort";
++        ExecStart = "${pkgs.spruned}/bin/spruned ${cliArgs}";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef266154c076..523a83c2b945 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15819,6 +15819,7 @@ with pkgs;
- 
-   bitcoin = altcoins.bitcoin;
-   clightning = altcoins.clightning;
-+  spruned = altcoins.spruned;
- 
-   bitcoin-xt = altcoins.bitcoin-xt;
-   cryptop = altcoins.cryptop;
