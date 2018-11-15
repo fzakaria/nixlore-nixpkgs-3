@@ -1,34 +1,38 @@
-From: "EmJee13" <EmJee13@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to run applications depending on JavaFX?
-Date: Thu, 15 Nov 2018 18:13:57 +0000
-Message-ID: <50418@nixpkgs.nixlore.dev>
+Subject: nixops broken in master
+Date: Thu, 15 Nov 2018 18:20:02 +0000
+Message-ID: <50419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50418
-X-GitHub-Login: EmJee13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50419
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-I have an Application which needs JFX (SAP GUI).
-Debian already has a package for OpenJDK with JFX (https://packages.qa.debian.org/o/openjfx.html), which somewhat indicates the importance of having a way to run JFX applications.
-Am I missing something out or is there no way to run JFX Applications on NixOS atm?
- Maybe related to #16727.
 
+https://github.com/NixOS/nixpkgs/pull/47684 added a `pkgs` argument which is not passed in nixops: https://github.com/NixOS/nixops/blob/master/nix/eval-machine-info.nix#L9
+
+This results in the following failure:
+```
+error: anonymous function at /home/joerg/git/nixpkgs/nixos/lib/testing.nix:1:1 called without required argument 'pkgs', at /home/joerg/git/nixops/nix/eval-machine-info.nix:9:6
+error: evaluation of the deployment specification failed
+```
 ### Steps to reproduce
-
-1. Download app which needs JavaFX
-2. Try to run it
-
+```console
+$ nixops deploy -d <any-deployment>
+```
 ## Technical details
+
  - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 18.03.133366.1d8470b1640 (Impala)`
+ - host os: `Linux 4.14.80, NixOS, 19.03.git.b43a02a (Koi)`
  - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(root): `"nixos-18.03.133366.1d8470b1640"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nur"`
+ - channels(joerg): `"home-manager"`
+ - nixpkgs: `/home/joerg/git/nixpkgs`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50418
+GitHub: https://github.com/NixOS/nixpkgs/issues/50419
