@@ -1,27 +1,19 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add spruned application and nixos module
-Date: Thu, 15 Nov 2018 20:09:35 +0000
-Message-ID: <50382.rc233991021@nixpkgs.nixlore.dev>
-In-Reply-To: <50382.rc233814120@nixpkgs.nixlore.dev>
-References: <50382@nixpkgs.nixlore.dev> <50382.rc233814120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: init at 0.10.2
+Date: Thu, 15 Nov 2018 20:10:55 +0000
+Message-ID: <50191.c439174181@nixpkgs.nixlore.dev>
+In-Reply-To: <50191@nixpkgs.nixlore.dev>
+References: <50191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#discussion_r233991021
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50191#issuecomment-439174181
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spruned.nix b/nixos/modules/services/networking/spruned.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +        type = types.enum [ "mainnet" "testnet" ];
-> +        default = "mainnet";
-> +        description = ''
-> +          Whether to use Bitcoin mainnet or testnet.
-> +        '';
-> +      };
-> +      extraArguments = mkOption {
-> +        type = types.string;
+> For now I am simply using my DE for autostarting it.
 
-forgot this in v2, adding in v3
+@jfrankenau You're confirming that it works?
+
+I'm then assuming you did `sudo gpasswd -a $USER input` manually then.
