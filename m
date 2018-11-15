@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "1pakch" <1pakch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.16.4 -> 1.17.1
-Date: Thu, 15 Nov 2018 17:57:31 +0000
-Message-ID: <50416.c439132996@nixpkgs.nixlore.dev>
-In-Reply-To: <50416@nixpkgs.nixlore.dev>
-References: <50416@nixpkgs.nixlore.dev>
+Subject: Re: numpy built against buggy OpenBLAS in 18.09 - should we follow numpy builds?
+Date: Thu, 15 Nov 2018 18:07:55 +0000
+Message-ID: <50407.c439136238@nixpkgs.nixlore.dev>
+In-Reply-To: <50407@nixpkgs.nixlore.dev>
+References: <50407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50416#issuecomment-439132996
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50407#issuecomment-439136238
+X-GitHub-Login: 1pakch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50416&attempt_id=fb874fa1-8ca1-4196-bce3-c57592916d6f)
-
-Attempted: bundler
-
-Partial log (click to expand)
-```
-  Build root: /
-  Bin dir: /nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1/lib/ruby/gems/2.5.0/bin
-  Gem home: /nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1/lib/ruby/gems/2.5.0
-Successfully installed bundler-1.17.1
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1
-gzipping man pages under /nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1/share/man/
-checking for references to /build in /nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1...
-/nix/store/d4irh6xvz42r5nbii2rw6icfswj26gk4-bundler-1.17.1
-```
+The problem is indeed threading-related. I don't see errors if I tell OpenBLAS to use only one thread (`OMP_NUM_THREADS=1`).
