@@ -1,80 +1,93 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] pythonPackages.xcaplib: refactor move to python-modules
-Date: Thu, 15 Nov 2018 19:07:31 +0000
-Message-ID: <50421.patch.8bf7a83aae23@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] pythonPackages.xlib: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:07:32 +0000
+Message-ID: <50421.patch.6426e0f01eea@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/8bf7a83aae23c8833bd7662137e144ca158436c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/6426e0f01eea56cdd1040686af203363d98b226f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/xcaplib/default.nix        | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 15 +---------
- 2 files changed, 29 insertions(+), 14 deletions(-)
- create mode 100644 pkgs/development/python-modules/xcaplib/default.nix
+ .../python-modules/xlib/default.nix           | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +--------------
+ 2 files changed, 32 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/xlib/default.nix
 
-diff --git a/pkgs/development/python-modules/xcaplib/default.nix b/pkgs/development/python-modules/xcaplib/default.nix
+diff --git a/pkgs/development/python-modules/xlib/default.nix b/pkgs/development/python-modules/xlib/default.nix
 new file mode 100644
-index 000000000000..7dc670720465
+index 000000000000..0fe13917db43
 --- /dev/null
-+++ b/pkgs/development/python-modules/xcaplib/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/xlib/default.nix
+@@ -0,0 +1,31 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchdarcs
-+, isPy3k
-+, eventlib
-+, application
++, fetchFromGitHub
++, six
++, setuptools_scm
++, pkgs
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-xcaplib";
-+  version = "1.2.0";
-+  disabled = isPy3k;
++  pname = "xlib";
++  version = "0.17";
 +
-+  src = fetchdarcs {
-+    url = "http://devel.ag-projects.com/repositories/${pname}";
-+    rev = "release-${version}";
-+    sha256 = "0vna5r4ihv7z1yx6r93954jqskcxky77znzy1m9dg9vna1dgwfdn";
++  src = fetchFromGitHub {
++    owner = "python-xlib";
++    repo = "python-xlib";
++    rev = "${version}";
++    sha256 = "1iiz2nq2hq9x6laavngvfngnmxbgnwh54wdbq6ncx4va7v98liyi";
 +  };
 +
-+  propagatedBuildInputs = [ eventlib application ];
++  # Tests require `pyutil' so disable them to avoid circular references.
++  doCheck = false;
++
++  propagatedBuildInputs = [ six setuptools_scm pkgs.xorg.libX11 ];
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/AGProjects/python-xcaplib;
-+    description = "XCAP (RFC4825) client library";
-+    license = licenses.gpl2;
++    description = "Fully functional X client library for Python programs";
++    homepage = http://python-xlib.sourceforge.net/;
++    license = licenses.gpl2Plus;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 177e09f718c4..bf5a706587af 100644
+index bf5a706587af..2bb391de70e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4141,20 +4141,7 @@ in {
-     wxGTK = pkgs.wxGTK30;
-   };
+@@ -4143,30 +4143,7 @@ in {
  
--  xcaplib = buildPythonPackage rec {
--    pname = "python-xcaplib";
--    name = "${pname}-${version}";
--    version = "1.2.0";
--    disabled = isPy3k;
+   xcaplib = callPackage ../development/python-modules/xcaplib { };
+ 
+-  xlib = buildPythonPackage (rec {
+-    name = "xlib-${version}";
+-    version = "0.17";
 -
--    src = pkgs.fetchdarcs {
--      url = "http://devel.ag-projects.com/repositories/${pname}";
--      rev = "release-${version}";
--      sha256 = "0vna5r4ihv7z1yx6r93954jqskcxky77znzy1m9dg9vna1dgwfdn";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "python-xlib";
+-      repo = "python-xlib";
+-      rev = "${version}";
+-      sha256 = "1iiz2nq2hq9x6laavngvfngnmxbgnwh54wdbq6ncx4va7v98liyi";
 -    };
 -
--    propagatedBuildInputs = with self; [ eventlib application ];
--  };
-+  xcaplib = callPackage ../development/python-modules/xcaplib { };
+-    # Tests require `pyutil' so disable them to avoid circular references.
+-    doCheck = false;
+-
+-    propagatedBuildInputs = with self; [ six setuptools_scm pkgs.xorg.libX11 ];
+-
+-    meta = {
+-      description = "Fully functional X client library for Python programs";
+-
+-      homepage = http://python-xlib.sourceforge.net/;
+-
+-      license = licenses.gpl2Plus;
+-    };
+-  });
++  xlib = callPackage ../development/python-modules/xlib { };
  
-   xlib = buildPythonPackage (rec {
-     name = "xlib-${version}";
+   xml2rfc = callPackage ../development/python-modules/xml2rfc { };
+ 
