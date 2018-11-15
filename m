@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo: 1.8.25p1 -> 1.8.26
-Date: Thu, 15 Nov 2018 19:25:36 +0000
-Message-ID: <50422.c439160272@nixpkgs.nixlore.dev>
-In-Reply-To: <50422@nixpkgs.nixlore.dev>
-References: <50422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] glibc, ghc: disable PIE hardening when enabled by default (musl for now :))
+Date: Thu, 15 Nov 2018 19:26:23 +0000
+Message-ID: <50426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50422#issuecomment-439160272
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50426
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50422&attempt_id=1ed933d8-7d22-426d-80d1-e752d2ca9da4)
+###### Motivation for this change
 
-Attempted: sudo
+Unbreak after well-intentioned (and IMO the right direct long-term anyway) change
+enabling PIE by default when using musl.
 
-Partial log (click to expand)
-```
-shrinking /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/libexec/sudo/sudoers.so
-shrinking /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/libexec/sudo/group_file.so
-shrinking /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/libexec/sudo/libsudo_util.so.0.0.0
-gzipping man pages under /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/share/man/
-strip is /nix/store/s2azzxwmnjql93c8xwrdhp48xrmki1yz-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/libexec  /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/bin  /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/sbin
-patching script interpreter paths in /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26
-checking for references to /build in /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26...
-moving /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/sbin/* to /nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26/bin
-/nix/store/n0inzkdjj41fb1my53k348lqz7xckpl8-sudo-1.8.26
-```
+~Still testing that this fixes GHC, currently the build is past where it failed before
+but until it finishes who can say ;).~
+
+This fixes GHC! :)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50426
+base-commit: 8bf4fe85f10d488fa94a67366793b79526e2a878
