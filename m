@@ -1,99 +1,76 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pythonPackges.tlsh: refacotr move to python-modules
-Date: Thu, 15 Nov 2018 19:08:21 +0000
-Message-ID: <50421.patch.f84db6dceee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pythonPackages.toposort: refactor move to python-modules
+Date: Thu, 15 Nov 2018 19:08:22 +0000
+Message-ID: <50421.patch.ae3f7898c67a@nixpkgs.nixlore.dev>
 In-Reply-To: <50421@nixpkgs.nixlore.dev>
 References: <50421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/f84db6dceee5fc7d6801153638825cc6c8b8073e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/ae3f7898c67a59209049c079028f61f2f18d7c79
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tlsh/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +------------
- 2 files changed, 38 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/tlsh/default.nix
+ .../python-modules/toposort/default.nix       | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +------------
+ 2 files changed, 24 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/toposort/default.nix
 
-diff --git a/pkgs/development/python-modules/tlsh/default.nix b/pkgs/development/python-modules/tlsh/default.nix
+diff --git a/pkgs/development/python-modules/toposort/default.nix b/pkgs/development/python-modules/toposort/default.nix
 new file mode 100644
-index 000000000000..893fe0240b60
+index 000000000000..67b946b352f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/tlsh/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/toposort/default.nix
+@@ -0,0 +1,23 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pkgs
++, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tlsh";
-+  version = "3.4.5";
++  pname = "toposort";
++  version = "1.1";
 +
-+  src = fetchFromGitHub {
-+    owner = "trendmicro";
-+    repo = "tlsh";
-+    rev = "22fa9a62068b92c63f2b5a87004a7a7ceaac1930";
-+    sha256 = "1ydliir308xn4ywy705mmsh7863ldlixdvpqwdhbipzq9vfpmvll";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1izmirbwmd9xrk7rq83p486cvnsslfa5ljvl7rijj1r64zkcnf3a";
 +  };
 +
-+  buildInputs = [ pkgs.cmake ];
-+
-+  # no test data
-+  doCheck = false;
-+
-+  preConfigure = ''
-+    mkdir build
-+    cd build
-+    cmake ..
-+    cd ../py_ext
-+  '';
-+
 +  meta = with stdenv.lib; {
-+    description = "Trend Micro Locality Sensitive Hash";
-+    homepage = https://github.com/trendmicro/tlsh;
-+    license = licenses.asl20;
++    description = "A topological sort algorithm";
++    homepage = https://pypi.python.org/pypi/toposort/1.1;
++    maintainers = with maintainers; [ tstrobel ];
 +    platforms = platforms.linux;
++    license = licenses.asl20;
 +  };
 +
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ddb79119193..af1d8ed41622 100644
+index af1d8ed41622..c9ad25afa373 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4349,30 +4349,7 @@ in {
+@@ -4351,21 +4351,7 @@ in {
  
-   pythonefl = callPackage ../development/python-modules/python-efl { };
+   tlsh = callPackage ../development/python-modules/tlsh { };
  
--  tlsh = buildPythonPackage rec {
--    name = "tlsh-3.4.5";
--    src = pkgs.fetchFromGitHub {
--      owner = "trendmicro";
--      repo = "tlsh";
--      rev = "22fa9a62068b92c63f2b5a87004a7a7ceaac1930";
--      sha256 = "1ydliir308xn4ywy705mmsh7863ldlixdvpqwdhbipzq9vfpmvll";
+-  toposort = buildPythonPackage rec {
+-    name = "toposort-${version}";
+-    version = "1.1";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/toposort/toposort-1.1.tar.gz";
+-      sha256 = "1izmirbwmd9xrk7rq83p486cvnsslfa5ljvl7rijj1r64zkcnf3a";
 -    };
--    buildInputs = with pkgs; [ cmake ];
--    # no test data
--    doCheck = false;
--    preConfigure = ''
--      mkdir build
--      cd build
--      cmake ..
--      cd ../py_ext
--    '';
--    meta = with stdenv.lib; {
--      description = "Trend Micro Locality Sensitive Hash";
--      homepage = https://github.com/trendmicro/tlsh;
--      license = licenses.asl20;
+-    meta = {
+-      description = "A topological sort algorithm";
+-      homepage = https://pypi.python.org/pypi/toposort/1.1;
+-      maintainers = with maintainers; [ tstrobel ];
 -      platforms = platforms.linux;
+-      #license = licenses.apache;
 -    };
 -  };
-+  tlsh = callPackage ../development/python-modules/tlsh { };
++  toposort = callPackage ../development/python-modules/toposort { };
  
-   toposort = buildPythonPackage rec {
-     name = "toposort-${version}";
+   snapperGUI = buildPythonPackage rec {
+     name = "Snapper-GUI";
