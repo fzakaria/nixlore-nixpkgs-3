@@ -1,88 +1,30 @@
-From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] pythonPackages.zope_exceptions: refactor move to python-modules
+Subject: [PATCH 0/1] sudo: 1.8.25p1 -> 1.8.26
 Date: Thu, 15 Nov 2018 19:07:42 +0000
-Message-ID: <50421.patch.4a51ac687687@nixpkgs.nixlore.dev>
-In-Reply-To: <50421@nixpkgs.nixlore.dev>
-References: <50421@nixpkgs.nixlore.dev>
+Message-ID: <50422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50421/commits/4a51ac6876874538ce451c4183dc9779388017fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50422
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../zope_exceptions/default.nix               | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +--------------
- 2 files changed, 29 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_exceptions/default.nix
+###### Things done
 
-diff --git a/pkgs/development/python-modules/zope_exceptions/default.nix b/pkgs/development/python-modules/zope_exceptions/default.nix
-new file mode 100644
-index 000000000000..3afb936d48f2
---- /dev/null
-+++ b/pkgs/development/python-modules/zope_exceptions/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+, zope_interface
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "zope.exceptions";
-+  version = "4.0.8";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0zwxaaa66sqxg5k7zcrvs0fbg9ym1njnxnr28dfmchzhwjvwnfzl";
-+  };
-+
-+  propagatedBuildInputs = [ zope_interface ];
-+
-+  # circular deps
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Exception interfaces and implementations";
-+    homepage = https://pypi.python.org/pypi/zope.exceptions;
-+    license = licenses.zpl20;
-+    maintainers = with maintainers; [ goibhniu ];
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 287a75a20430..a278a0144d2c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4196,28 +4196,7 @@ in {
- 
-   zope_event = callPackage ../development/python-modules/zope_event { };
- 
--  zope_exceptions = buildPythonPackage rec {
--     name = "zope.exceptions-${version}";
--     version = "4.0.8";
--
--     src = pkgs.fetchurl {
--       url = "mirror://pypi/z/zope.exceptions/${name}.tar.gz";
--       sha256 = "0zwxaaa66sqxg5k7zcrvs0fbg9ym1njnxnr28dfmchzhwjvwnfzl";
--     };
--
--     propagatedBuildInputs = with self; [ zope_interface ];
--
--     # circular deps
--     doCheck = false;
--
--     meta = {
--       description = "Exception interfaces and implementations";
--       homepage = https://pypi.python.org/pypi/zope.exceptions;
--       license = licenses.zpl20;
--       maintainers = with maintainers; [ goibhniu ];
--     };
--   };
--
-+  zope_exceptions = callPackage ../development/python-modules/zope_exceptions { };
- 
-   zope_filerepresentation = buildPythonPackage rec {
-     name = "zope.filerepresentation-3.6.1";
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50422
+base-commit: 8684ef15a12146dee4a1409bbfa364a8cb6c897e
