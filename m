@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: fix smtp setting
-Date: Thu, 15 Nov 2018 11:13:18 +0000
-Message-ID: <50356.merged.1542280398@nixpkgs.nixlore.dev>
-In-Reply-To: <50356@nixpkgs.nixlore.dev>
-References: <50356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.vim-go: use the correct motion derivation for the dependency
+Date: Thu, 15 Nov 2018 11:14:49 +0000
+Message-ID: <50381.merged.1542280489@nixpkgs.nixlore.dev>
+In-Reply-To: <50381@nixpkgs.nixlore.dev>
+References: <50381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50356
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50381
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73afe6ccff7a7f357438af874aa65a60ea40b91.
+Merged into master as 9afa6f74e59af09bc47bf69217d72b9999bccdd7.
