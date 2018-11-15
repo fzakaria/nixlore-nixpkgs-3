@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mmlb" <mmlb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update metadata to reflect uncompyle6 and xdis relicensing to GPL (v3 and v2 respectively)
-Date: Wed, 14 Nov 2018 19:35:51 +0000
-Message-ID: <47578.r175041544@nixpkgs.nixlore.dev>
-In-Reply-To: <47578@nixpkgs.nixlore.dev>
-References: <47578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dpath: init at 1.4.2
+Date: Thu, 15 Nov 2018 00:00:47 +0000
+Message-ID: <47887.c438864411@nixpkgs.nixlore.dev>
+In-Reply-To: <47887@nixpkgs.nixlore.dev>
+References: <47887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47578#pullrequestreview-175041544
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47887#issuecomment-438864411
+X-GitHub-Login: mmlb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Rebase onto staging-next because there are changes in these expressions there.
+:+1:
