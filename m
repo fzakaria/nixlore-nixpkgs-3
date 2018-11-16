@@ -1,15 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rust build-support: fixing a compilation error in some crates
-Date: Fri, 16 Nov 2018 14:20:58 +0000
-Message-ID: <50452.c439407547@nixpkgs.nixlore.dev>
-In-Reply-To: <50452@nixpkgs.nixlore.dev>
-References: <50452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 2.1.1337.36-1 -> 2.1.1337.47-1
+Date: Fri, 16 Nov 2018 14:36:07 +0000
+Message-ID: <50457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50452#issuecomment-439407547
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50457
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the motivation for `NUM_JOBS=1`? Does that impact parallel building?
+###### Motivation for this change
+
+- Update `vivaldi` to version [2.1.1337.47-1](https://vivaldi.com/blog/minor-update-for-vivaldi-2-1/)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50457
+base-commit: d59307e54c63daf42d98288ba4c7132ccc02daf2
