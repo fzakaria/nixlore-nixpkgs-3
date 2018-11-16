@@ -1,32 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] theme-obsidian2: 2.7 -> 2.8
-Date: Fri, 16 Nov 2018 17:03:46 +0000
-Message-ID: <50465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] theme-obsidian2: 2.7 -> 2.8
+Date: Fri, 16 Nov 2018 17:03:47 +0000
+Message-ID: <50465.patch.65a5931ef56b@nixpkgs.nixlore.dev>
+In-Reply-To: <50465@nixpkgs.nixlore.dev>
+References: <50465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50465/commits/65a5931ef56b6e88a0768064ac92ad51927725d6
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update do version [2.8](https://github.com/madmaxms/theme-obsidian-2/releases)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50465
-base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
+ pkgs/misc/themes/obsidian2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/obsidian2/default.nix b/pkgs/misc/themes/obsidian2/default.nix
+index 571639a99014..8a8e88ff6f96 100644
+--- a/pkgs/misc/themes/obsidian2/default.nix
++++ b/pkgs/misc/themes/obsidian2/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "theme-obsidian2-${version}";
+-  version = "2.7";
++  version = "2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "madmaxms";
+     repo = "theme-obsidian-2";
+     rev = "v${version}";
+-    sha256 = "0my3q7xvi6m257x489wync0y5n8n1kig4xg5gfrb905avhxj5frs";
++    sha256 = "0qryqpyxbhr0kyar2cshwhzv4da6rfz9gi4wjb6xvcb6szxhlcaq";
+   };
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
