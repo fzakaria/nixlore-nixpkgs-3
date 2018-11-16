@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS services: When to have a package option
-Date: Fri, 16 Nov 2018 22:08:04 +0000
-Message-ID: <50476.c439544164@nixpkgs.nixlore.dev>
-In-Reply-To: <50476@nixpkgs.nixlore.dev>
-References: <50476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] turtl-server: init at 2018-11-05
+Date: Fri, 16 Nov 2018 22:08:24 +0000
+Message-ID: <50409.rc234362486@nixpkgs.nixlore.dev>
+In-Reply-To: <50409.patch.bb414f38fdb2@nixpkgs.nixlore.dev>
+References: <50409@nixpkgs.nixlore.dev> <50409.patch.bb414f38fdb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-439544164
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50409#discussion_r234362486
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I favor the idea of using overlays here. You should be able to accomplish the same thing as the package option with a simple overlay of pkgs. This works without the extra code of implementing and documenting extra options.
+> diff --git a/nixos/modules/services/web-apps/turtl-server.nix b/nixos/modules/services/web-apps/turtl-server.nix
+> @@ -0,0 +1,385 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +
+> +  cfg = config.services.turtl-server;
+> +
+> +  turtlServerConfYAML = pkgs.writeTextFile {
+> +    name = "turtl-server-config.yaml";
+
+Use `pkgs.writeText` instead.
