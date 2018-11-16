@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 7.2.11 -> 7.2.12
-Date: Fri, 16 Nov 2018 18:11:29 +0000
-Message-ID: <50014.c439479043@nixpkgs.nixlore.dev>
-In-Reply-To: <50014@nixpkgs.nixlore.dev>
-References: <50014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nodePackages: 8_x -> 10_x
+Date: Fri, 16 Nov 2018 18:28:35 +0000
+Message-ID: <50003.c439483534@nixpkgs.nixlore.dev>
+In-Reply-To: <50003@nixpkgs.nixlore.dev>
+References: <50003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50014#issuecomment-439479043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50003#issuecomment-439483534
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50014&attempt_id=b7186305-cbd9-4359-8eb9-c74d5e82d689)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50003&attempt_id=b63fe2c7-7765-4fb6-b986-ba528129c712)
 
-Attempted: php
+Attempted: create-cycle-app, sage
 
 Partial log (click to expand)
 ```
-/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/pear: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12...
-moving /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/sbin/* to /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev
-checking for references to /build in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev...
-/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12
+sage -t --long /nix/store/2wqxvpsn6fg2ajmpgsgmnqp2dzysfld2-sage-src-8.4/src/sage/combinat/designs/orthogonal_arrays_find_recursive.pyx
+    [60 tests, 12.33 s]
+sage -t --long /nix/store/2wqxvpsn6fg2ajmpgsgmnqp2dzysfld2-sage-src-8.4/src/sage/combinat/designs/ext_rep.py
+    [100 tests, 0.19 s]
+sage -t --long /nix/store/2wqxvpsn6fg2ajmpgsgmnqp2dzysfld2-sage-src-8.4/src/sage/combinat/designs/designs_pyx.pyx
+    [99 tests, 0.51 s]
+sage -t --long /nix/store/2wqxvpsn6fg2ajmpgsgmnqp2dzysfld2-sage-src-8.4/src/sage/combinat/designs/database.py
+building of '/nix/store/gmgg0yqfgsxfl4hfi77gvcqhr6is42n7-sage-tests-8.4.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/k9d6hncrk9sqxr8ggimnc2rv8zxrx63q-sage-8.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/k9d6hncrk9sqxr8ggimnc2rv8zxrx63q-sage-8.4.drv' failed
 ```
