@@ -1,17 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gtk.iconCache: Disable by default
-Date: Fri, 16 Nov 2018 23:03:50 +0000
-Message-ID: <50453.c439555516@nixpkgs.nixlore.dev>
-In-Reply-To: <50453@nixpkgs.nixlore.dev>
-References: <50453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [18.09] curl: 7.61.0 -> 7.62.0
+Date: Fri, 16 Nov 2018 23:04:10 +0000
+Message-ID: <50479.c439555571@nixpkgs.nixlore.dev>
+In-Reply-To: <50479@nixpkgs.nixlore.dev>
+References: <50479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50453#issuecomment-439555516
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50479#issuecomment-439555571
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize this would happen with that PR! I think the issue comes from the usage of ```${pkgs.gtk3.out}/bin/gtk-update-icon-cache``` in the new gtk module and the old usage of ```$out/bin/gtk-update-icon-cache```. So previously you needed gtk3 to be in your systemPackages to generate modules. This is a bad thing to do - you cannot assume that you can execute systemPackages on your build system! But it has the advantage of not pulling in gtk3 when you don't want it. It should be noted that you won't get gtk3 in your outputs, though, this is just a build time dependency.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50479&attempt_id=c2b32b46-8150-478f-b430-f29a952a839a)
 
-Thanks for tracking this down!  I think this PR is good as is, although it would be nice to have the module enabled when icons are expected to be in systemPackages though.
+Attempted: curl
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/k4rmbjx86cxs4g2f20wp3jhpyhbxghaf-curl-7.62.0-man
+checking for references to /build in /nix/store/k4rmbjx86cxs4g2f20wp3jhpyhbxghaf-curl-7.62.0-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ydgvlml8hf3f774qg3camjwj94mwi20w-curl-7.62.0-devdoc
+gzipping man pages under /nix/store/ydgvlml8hf3f774qg3camjwj94mwi20w-curl-7.62.0-devdoc/share/man/
+patching script interpreter paths in /nix/store/ydgvlml8hf3f774qg3camjwj94mwi20w-curl-7.62.0-devdoc
+checking for references to /build in /nix/store/ydgvlml8hf3f774qg3camjwj94mwi20w-curl-7.62.0-devdoc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/a21rqn2cq3m7b3acdxh5fb61691n9xkq-curl-7.62.0-debug
+patching script interpreter paths in /nix/store/a21rqn2cq3m7b3acdxh5fb61691n9xkq-curl-7.62.0-debug
+checking for references to /build in /nix/store/a21rqn2cq3m7b3acdxh5fb61691n9xkq-curl-7.62.0-debug...
+/nix/store/wk2sw9zlhxlfq4c8msggm91iw78lkdwx-curl-7.62.0-bin
+```
