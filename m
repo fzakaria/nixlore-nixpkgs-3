@@ -1,23 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud module: changing config doesn't propagate to the module
-Date: Fri, 16 Nov 2018 00:04:51 +0000
-Message-ID: <49783.c439235128@nixpkgs.nixlore.dev>
-In-Reply-To: <49783@nixpkgs.nixlore.dev>
-References: <49783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Integration of kernels and extensions with jupyter
+Date: Fri, 16 Nov 2018 01:35:07 +0000
+Message-ID: <49807.c439251568@nixpkgs.nixlore.dev>
+In-Reply-To: <49807@nixpkgs.nixlore.dev>
+References: <49807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49783#issuecomment-439235128
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807#issuecomment-439251568
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Now, I don't really know what nextcloud-occ exactly does, so maybe it's not actually possible to do this because eg. one would need to re-run maintenance:install on certain configuration changes?
-
-I don't recommend to do this, I just tried that (after upgrading one of my personal systems) and this tries to recreate a database schema which can end in very bad results.
-
-> This way the next time nextcloud-setup runs it can in addition check whether config.php points to the correct store path.
-
-Unfortunately I doubt that this will work properly, nextcloud wants to merge this during the runtime. E.g. it adds a `installed => true` after a successful `maintenance:install` or adds trusted domains when running the corresponding command.
-
-I'm using this as well now and hitting these issues, unfortunately I don't have useful ideas either ATM, but I'm happy to discuss better solutions :)
+This PR is ready for merge. Was checked with `nix-review`. Only `python36Packges.ansible-kernel` does not build. This package will build once `ansible` is given python 3 support in https://github.com/NixOS/nixpkgs/pull/49764.
