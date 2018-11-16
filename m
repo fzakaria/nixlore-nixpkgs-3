@@ -1,15 +1,32 @@
-From: "1pakch" <1pakch@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: numpy built against buggy OpenBLAS in 18.09 - should we follow numpy builds?
-Date: Fri, 16 Nov 2018 17:03:21 +0000
-Message-ID: <50407.c439459298@nixpkgs.nixlore.dev>
-In-Reply-To: <50407@nixpkgs.nixlore.dev>
-References: <50407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] theme-obsidian2: 2.7 -> 2.8
+Date: Fri, 16 Nov 2018 17:03:46 +0000
+Message-ID: <50465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50407#issuecomment-439459298
-X-GitHub-Login: 1pakch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50465
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One could probably fix 18.03 without backporting by making OpenBLAS use only one thread by default. It's probably a reasonable default for upcoming 0.3.4 as well until there's solid evidence that threading bugs were resolved.
+###### Motivation for this change
+
+Update do version [2.8](https://github.com/madmaxms/theme-obsidian-2/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50465
+base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
