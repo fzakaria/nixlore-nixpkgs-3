@@ -1,18 +1,17 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makemkv: 1.14.0 -> 1.14.1
-Date: Fri, 16 Nov 2018 19:57:43 +0000
-Message-ID: <50437.r175957412@nixpkgs.nixlore.dev>
-In-Reply-To: <50437@nixpkgs.nixlore.dev>
-References: <50437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Licence fixes
+Date: Fri, 16 Nov 2018 20:00:31 +0000
+Message-ID: <50464.c439510042@nixpkgs.nixlore.dev>
+In-Reply-To: <50464@nixpkgs.nixlore.dev>
+References: <50464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50437#pullrequestreview-175957412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50464#issuecomment-439510042
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+:) That's why I was asking in the first place: I thought you believed NPOSL to be unfree.
 
-I just tested rebuilding v1.14.0 with the suggested URL changes and it succeeded (404 on the first url then fetchurl tries the second one).
-It will prevent failure on the next release.
+But it is OSI approved and used by non-profit **licensors** but for the *licensee* the terms are similar to normal OSL.
