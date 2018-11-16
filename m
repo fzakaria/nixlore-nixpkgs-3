@@ -1,27 +1,24 @@
-From: "nek0" <nek0@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidiaLegacy390 Needed
-Date: Fri, 16 Nov 2018 20:19:26 +0000
-Message-ID: <49679.c439515179@nixpkgs.nixlore.dev>
-In-Reply-To: <49679@nixpkgs.nixlore.dev>
-References: <49679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: hardware.nvidia.package option for selecting nvidia package
+Date: Fri, 16 Nov 2018 23:55:00 +0000
+Message-ID: <49703.rc234380781@nixpkgs.nixlore.dev>
+In-Reply-To: <49703.patch.170ce1595ec5@nixpkgs.nixlore.dev>
+References: <49703@nixpkgs.nixlore.dev> <49703.patch.170ce1595ec5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49679#issuecomment-439515179
-X-GitHub-Login: nek0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49703#discussion_r234380781
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same Problem as described in this issue, but simply adding
-```
-hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable_390;
-```
-to my `configuration.nix ` yields following error:
-```
-error: The option `hardware.nvidia.package' defined in `/etc/nixos/configuration.nix' does not exist.
-```
-I need more Information to set this up correctly. Can anybody help me?
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+> @@ -96,6 +78,16 @@ in
+>          shows the Intel GPU at "00:02.0", set this option to "PCI:0:2:0".
+>        '';
+>      };
+> +
+> +    hardware.nvidia.package = lib.mkOption {
+> +      type = lib.types.package;
 
-**Edit:**
-
-Nevermind. I didn't notice the referenced pull-request still being open.
+`lib` is already `with`'d above.
