@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] php: 7.2.11 -> 7.2.12
-Date: Fri, 16 Nov 2018 18:06:40 +0000
-Message-ID: <50014.c439477730@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 18:11:29 +0000
+Message-ID: <50014.c439479043@nixpkgs.nixlore.dev>
 In-Reply-To: <50014@nixpkgs.nixlore.dev>
 References: <50014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50014#issuecomment-439477730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50014#issuecomment-439479043
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50014&attempt_id=01b7f775-36a9-46b5-b7b1-12803470c51b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50014&attempt_id=b7186305-cbd9-4359-8eb9-c74d5e82d689)
 
 Attempted: php
 
 Partial log (click to expand)
 ```
-these derivations will be built:
-  /nix/store/3ryjmsb2sfcclhs9y06v3kcjy6bglphh-php-7.2.12.drv
-waiting for locks or build slots...
-/nix/store/fwsncrrpccpjd1dq4jqqkwrz1b687hb8-php-7.2.12
+/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/pear: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/phpize: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin/php-config: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12...
+moving /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/sbin/* to /nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev
+checking for references to /build in /nix/store/38xykx7qnndkmfkwq0sgndmsdmh5yy19-php-7.2.12-dev...
+/nix/store/z38071vwz4kvhqiyv3qf89nqkjz185l5-php-7.2.12
 ```
