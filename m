@@ -1,43 +1,32 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssh-add doesn't work anymore
-Date: Fri, 16 Nov 2018 14:17:47 +0000
-Message-ID: <50455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] elfutils: 0.174 -> 0.175, clean a bit, fix and enable tests and hardening
+Date: Fri, 16 Nov 2018 14:18:06 +0000
+Message-ID: <50456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`ssh-add id_rsa` returns:
+###### Things done
 
-> Could not open a connection to your authentication agent.
-
-Service is running fine:
-
-> │   │ ├─ssh-agent.service
->         │   │ │ └─15643 /nix/store/d1apkn1yhlyc2nxy8nb92lz04a3w8i1f-openssh-7.7p1/bin/ssh-agent -a /run/user/1111/ssh-agent
-> 
-
-### Steps to reproduce
-
-configuration.nix:
-> programs.ssh.startAgent = true;
-
-
-`ssh-add id_rsa` # but it's unlikely this will also work on your machine
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.76, NixOS, 18.09.git.a4c4cbb (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50455
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50456
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
