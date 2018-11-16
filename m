@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] elfutils: 0.174 -> 0.175, clean a bit, fix and enable tests and hardening
-Date: Fri, 16 Nov 2018 14:56:01 +0000
-Message-ID: <50456.c439418141@nixpkgs.nixlore.dev>
-In-Reply-To: <50456@nixpkgs.nixlore.dev>
-References: <50456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] netdata: 1.10.0 -> 1.11.0
+Date: Fri, 16 Nov 2018 14:57:51 +0000
+Message-ID: <50459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456#issuecomment-439418141
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50459
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50456&attempt_id=e0e46636-a7b4-46e8-884b-52519d965f09)
+###### Motivation for this change
 
-Attempted: elfutils
+###### Things done
 
-Partial log (click to expand)
-```
-# TOTAL: 204
-# PASS:  200
-# SKIP:  4
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 0
-# ERROR: 0
-============================================================================
-make[1]: Nothing to be done for 'installcheck-am'.
-/nix/store/lg5z2kv2grd72dss0mbsw7w45wy9ds1b-elfutils-0.175
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50459
+base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
