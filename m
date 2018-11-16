@@ -1,32 +1,105 @@
 From: "Kevin Liu" <kevin@potatofrom.space>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ibus-table: fix FHS path default in tabcreatedb.py
-Date: Fri, 16 Nov 2018 20:57:13 +0000
-Message-ID: <50475.patch.95dee0d721cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ibus-table-chinese: init at 1.8.2
+Date: Fri, 16 Nov 2018 20:57:14 +0000
+Message-ID: <50475.patch.624966ab69de@nixpkgs.nixlore.dev>
 In-Reply-To: <50475@nixpkgs.nixlore.dev>
 References: <50475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50475/commits/95dee0d721cdc1869a1eb57680851da07a6cdd56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50475/commits/624966ab69de87d307ed9912af892c596a65b1b7
 X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It uses /usr/share as a default parameter, which errors out on NixOS.
-This replaces it with the path to the derivation.
 ---
- pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../ibus-table-chinese/default.nix            | 64 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
 
-diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
-index 0d467a6875b9..d09806402af7 100644
---- a/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
-+++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-         -e "/export IBUS_DATAROOTDIR=/ s/^.$//" \
-         -e "/export IBUS_LOCALEDIR=/ s/^.$//" \
-         -i "setup/ibus-setup-table.in"
-+    substituteInPlace engine/tabcreatedb.py --replace '/usr/share/ibus-table' $out/share/ibus-table
-   '';
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
+new file mode 100644
+index 000000000000..368de091777e
+--- /dev/null
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-table-chinese/default.nix
+@@ -0,0 +1,64 @@
++{ stdenv, fetchgit, fetchFromGitHub, pkgconfig,  ibus, ibus-table, python3, cmake }:
++
++let
++  src = fetchFromGitHub {
++    owner = "definite";
++    repo = "ibus-table-chinese";
++    rev = "f1f6a3384f021caa3b84c517e2495086f9c34507";
++    sha256 = "14wpw3pvyrrqvg7al37jk2dxqfj9r4zf88j8k2n2lmdc50f3xs7k";
++  };
++
++  cmakeFedoraSrc = fetchgit {
++    url = "https://pagure.io/cmake-fedora.git";
++    rev = "7d5297759aef4cd086bdfa30cf6d4b2ad9446992";
++    sha256 = "0mx9jvxpiva9v2ffaqlyny48iqr073h84yw8ln43z2avv11ipr7n";
++  };
++in stdenv.mkDerivation rec {
++  name = "ibus-table-chinese-${version}";
++  version = "1.8.2";
++
++  srcs = [ src cmakeFedoraSrc ];
++  sourceRoot = src.name;
++
++  postUnpack = ''
++    chmod u+w -R ${cmakeFedoraSrc.name}
++    mv ${cmakeFedoraSrc.name}/* source/cmake-fedora
++  '';
++
++  preConfigure = ''
++    # cmake script needs ./Modules folder to link to cmake-fedora
++    ln -s cmake-fedora/Modules ./
++  '';
++
++  # Fails when writing to /prj_info.cmake in https://pagure.io/cmake-fedora/blob/master/f/Modules/ManageVersion.cmake
++  cmakeFlags = [ "-DPRJ_INFO_CMAKE_FILE=/dev/null" "-DPRJ_DOC_DIR=REPLACE" "-DDATA_DIR=share" ];
++  # Must replace PRJ_DOC_DIR with actual share/ folder for ibus-table-chinese
++  # Otherwise it tries to write to /ibus-table-chinese if not defined (!)
++  postConfigure = ''
++    substituteInPlace cmake_install.cmake --replace '/build/source/REPLACE' $out/share/ibus-table-chinese
++  '';
++  # Fails otherwise with "no such file or directory: <table>.txt"
++  dontUseCmakeBuildDir = true;
++  # Fails otherwise sometimes with
++  # FileExistsError: [Errno 17] File exists: '/build/tmp.BfVAUM4llr/ibus-table-chinese/.local/share/ibus-table'
++  enableParallelBuilding = false;
++
++  preBuild = ''
++    export HOME=$(mktemp -d)/ibus-table-chinese
++  '';
++
++  postFixup = ''
++    rm -rf $HOME
++  '';
++
++  buildInputs = [ pkgconfig ibus ibus-table python3 cmake ];
++
++  meta = with stdenv.lib; {
++    isIbusEngine = true;
++    description  = "Chinese tables for IBus-Table";
++    homepage     = https://github.com/definite/ibus-table-chinese;
++    license      = licenses.gpl3;
++    platforms    = platforms.linux;
++    maintainers  = with maintainers; [ pneumaticat ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f65ed6d6f60d..3cc7427d9d5b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1995,6 +1995,10 @@ with pkgs;
+       inherit (gnome3) dconf;
+     };
  
-   buildInputs = [
++    table-chinese = callPackage ../tools/inputmethods/ibus-engines/ibus-table-chinese {
++      ibus-table = ibus-engines.table;
++    };
++
+     table-others = callPackage ../tools/inputmethods/ibus-engines/ibus-table-others {
+       ibus-table = ibus-engines.table;
+     };
