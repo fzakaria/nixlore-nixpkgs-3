@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.3 -> 2.5.0
-Date: Fri, 16 Nov 2018 17:02:14 +0000
-Message-ID: <50463.c439458969@nixpkgs.nixlore.dev>
-In-Reply-To: <50463@nixpkgs.nixlore.dev>
-References: <50463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rust build-support: fixing a compilation error in some crates
+Date: Fri, 16 Nov 2018 17:02:48 +0000
+Message-ID: <50452.rc234278453@nixpkgs.nixlore.dev>
+In-Reply-To: <50452.rc234242575@nixpkgs.nixlore.dev>
+References: <50452@nixpkgs.nixlore.dev> <50452.rc234242575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50463#issuecomment-439458969
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50452#discussion_r234278453
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50463&attempt_id=91e49aca-96b1-411f-94a8-5fd7b0afc94b)
+> diff --git a/pkgs/build-support/rust/build-rust-crate/configure-crate.nix b/pkgs/build-support/rust/build-rust-crate/configure-crate.nix
+> @@ -71,6 +71,8 @@ in ''
+>    export CARGO_PKG_VERSION_MAJOR=${builtins.elemAt version 0}
+>    export CARGO_PKG_VERSION_MINOR=${builtins.elemAt version 1}
+>    export CARGO_PKG_VERSION_PATCH=${builtins.elemAt version 2}
+> +  export NUM_JOBS=1
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: nextcloud-client
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I don't know, it's still in the docs. I was just trying to include as many environment variables from the docs as possible.
