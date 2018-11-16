@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: add missing system.extraDependencies
-Date: Fri, 16 Nov 2018 17:08:55 +0000
-Message-ID: <50392.c439460946@nixpkgs.nixlore.dev>
-In-Reply-To: <50392@nixpkgs.nixlore.dev>
-References: <50392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.{spl,zfs}: 0.7.11 -> 0.7.12
+Date: Fri, 16 Nov 2018 17:12:49 +0000
+Message-ID: <50460.c439462134@nixpkgs.nixlore.dev>
+In-Reply-To: <50460@nixpkgs.nixlore.dev>
+References: <50460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50392#issuecomment-439460946
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50460#issuecomment-439462134
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50460&attempt_id=9cbc6459-4308-4bd0-9bb0-8f17d0442971)
 
-https://discourse.nixos.org/t/channels-stuck-for-one-week/1458/1
+The following builds were skipped because they don't evaluate on x86_64-linux: tests.zfs
+
+Partial log (click to expand)
+```
+Cannot nix-instantiate `tests.zfs' because:
+error: attribute 'zfs' in selection path 'tests.zfs' not found
+
+```
