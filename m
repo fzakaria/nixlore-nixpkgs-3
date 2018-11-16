@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdb: 8.1.1 -> 8.2
-Date: Fri, 16 Nov 2018 06:12:04 +0000
-Message-ID: <50444.c439292914@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 06:12:05 +0000
+Message-ID: <50444.c439292918@nixpkgs.nixlore.dev>
 In-Reply-To: <50444@nixpkgs.nixlore.dev>
 References: <50444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50444#issuecomment-439292914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50444#issuecomment-439292918
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50444&attempt_id=cdb8c48e-1af7-4c12-9de6-dcf57521ad2e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50444&attempt_id=88c5aae2-1829-42b2-9753-ee8f969f2604)
 
 Attempted: gdb
 
