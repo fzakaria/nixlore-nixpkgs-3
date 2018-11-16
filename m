@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sqlite: 3.24.0 -> 3.25.3
-Date: Fri, 16 Nov 2018 10:40:33 +0000
-Message-ID: <46852.c439353980@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 11:43:01 +0000
+Message-ID: <46852.c439368983@nixpkgs.nixlore.dev>
 In-Reply-To: <46852@nixpkgs.nixlore.dev>
 References: <46852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852#issuecomment-439353980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852#issuecomment-439368983
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46852&attempt_id=a80319bf-8bfb-45b1-8926-b47d43cf0cb0)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46852&attempt_id=8028f9ea-e469-4952-b313-58fca6ba33c4)
 
 Attempted: sqlite
 
