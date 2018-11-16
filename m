@@ -1,17 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: numpy built against buggy OpenBLAS in 18.09 - should we follow numpy builds?
-Date: Fri, 16 Nov 2018 08:53:42 +0000
-Message-ID: <50407.c439324681@nixpkgs.nixlore.dev>
-In-Reply-To: <50407@nixpkgs.nixlore.dev>
-References: <50407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mnist: init at 2018-11-16
+Date: Fri, 16 Nov 2018 08:57:45 +0000
+Message-ID: <50448.c439325760@nixpkgs.nixlore.dev>
+In-Reply-To: <50448@nixpkgs.nixlore.dev>
+References: <50448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50407#issuecomment-439324681
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50448#issuecomment-439325760
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilya-kolpakov I never referred to the numpy test suite. I am talking about using an application specific test suite that fits your exact business goals. Such a test suite might contain as a part the numpy test suite, but that's it. 
-
-For example, I would find a working version of numpy and compute your program with thousands of different inputs and make sure that the answers in new candidate production versions match the old ones.
+Related: https://github.com/NixOS/nixpkgs/issues/46922
