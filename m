@@ -1,16 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: add ctest support to setup hook
-Date: Fri, 16 Nov 2018 01:42:22 +0000
-Message-ID: <50323.c439252839@nixpkgs.nixlore.dev>
-In-Reply-To: <50323@nixpkgs.nixlore.dev>
-References: <50323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mysql: fix ensureUsers example formatting
+Date: Fri, 16 Nov 2018 01:47:57 +0000
+Message-ID: <50442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50323#issuecomment-439252839
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50442
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Ninja does not depend on python. I have seen projects that ship a single static executable of it to bootstrap their project
-* this benchmark looks rather synthetic to me, when I add `ninja` to neovim the build takes 22.943 instead of 26.484, this is a 15 % percent speedup over the whole build.
+closes #50441
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50442
+base-commit: 5dea8fa3e760b85668ee9922680a6585286819f2
