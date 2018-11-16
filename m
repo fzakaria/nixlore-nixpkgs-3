@@ -1,43 +1,36 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "voobscout" <voobscout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fails to build pythonPackages.graph-tool
-Date: Fri, 16 Nov 2018 08:18:36 +0000
-Message-ID: <50446@nixpkgs.nixlore.dev>
+Subject: pam_mount and systemd-user - (pam_mount.c:477): warning: could not obtain password interactively
+Date: Fri, 16 Nov 2018 08:19:24 +0000
+Message-ID: <50447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50446
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50447
+X-GitHub-Login: voobscout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Potentially fixes #44586, #21314 and obsoletes dc80e99c7741b1bd82bf73827b4e920daa223e73
 
-I fail to compile graph-tool on nixos-unstable.
-The error message is a template one, thus
+The problem is, currently pam_mount is being called twice, so it screws things up the 2nd time. It creates many unpleasant side effects, especially when mounting user homes with fuse (encfs/cryfs/gocryptofs).
+
+Example /etc/static/security/pam_mount.conf.xml that doesn't work out of the box:
+```xml
+<volume user="test_cryfs" fstype="fuse" options="nodev,nosuid,nonempty,allow_other" path="cryfs#/home/cipher/test_cryfs" mountpoint="/home/test_cryfs" />
 ```
-/nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/bits/unordered_map.h:976:20:   required from 'std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::mapped_type& std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::operator[](const key_type&) [with _Key = CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > >; _Tp = long unsigned int; _Hash = graph_tool::hash_point; _Pred = std::equal_to<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > > >; _Alloc = std::allocator<std::pair<const CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > >, long unsigned int> >; std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::mapped_type = long unsigned int; std::unordered_map<_Key, _Tp, _Hash, _Pred, _Alloc>::key_type = CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > >]'
-graph_triangulation.hh:117:23:   required from 'void graph_tool::get_triangulation<Triang, IsPeriodic>::operator()(Graph&, Points&, PosMap) const [with Graph = boost::undirected_adaptor<boost::adj_list<long unsigned int> >; Points = boost::multi_array_ref<double, 2>; PosMap = boost::checked_vector_property_map<std::vector<double>, boost::typed_identity_property_map<long unsigned int> >; Triang = CGAL::Delaunay_triangulation_3<CGAL::Epick>; IsPeriodic = std::integral_constant<bool, false>]'
-graph_triangulation.cc:97:42:   required from here
-/nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/bits/stl_function.h:356:20: error: no match for 'operator==' (operand types are 'const CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > >' and 'const CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<CGAL::Triangulation_data_structure_3<CGAL::Triangulation_vertex_base_3<CGAL::Epick, CGAL::Triangulation_ds_vertex_base_3<void> >, CGAL::Delaunay_triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_cell_base_3<CGAL::Epick, CGAL::Triangulation_ds_cell_base_3<void> > >, CGAL::Sequential_tag> > >')
-       { return __x == __y; }
-                ~~~~^~~~~~
-In file included from /nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/stack:61:0,
-                 from /nix/store/fx9vjsmn753g2ffz4saykg10b3rk90dr-cgal-4.13/include/CGAL/Triangulation_3.h:41,
-                 from graph_triangulation.cc:38:
-/nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/bits/stl_stack.h:293:5: note: candidate: template<class _Tp, class _Seq> bool std::operator==(const std::stack<_Tp, _Seq>&, const std::stack<_Tp, _Seq>&)
-     operator==(const stack<_Tp, _Seq>& __x, const stack<_Tp, _Seq>& __y)
-     ^~~~~~~~
-/nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/bits/stl_stack.h:293:5: note:   template argument deduction/substitution failed:
-In file included from /nix/store/6qmfmricr58bjivgr16y9sjisakdykag-gcc-7.3.0/include/c++/7.3.0/memory:76:0,
-                 from include/boost/config/no_tr1/memory.hpp:21,
-                 from include/boost/get_pointer.hpp:14,
-                 from include/boost/python/object/pointer_holder.hpp:11,
+Symptoms include, but are not limited to - lack of dbus env vars when /run/user/UID is present and logs show systemd-user session being started, failure to umount user home upon logout, nixos-rebuild asking for pam_mount password twice.
 
+Here is the culprit:
+https://github.com/NixOS/nixpkgs/blob/db0abe98bfa7adad39912edad44743de030f8300/nixos/modules/security/pam.nix#L385-L388
+Insert after L385 and before L386:
 ```
-### Steps to reproduce
-`nix-build -A pythonPackages.graph-tool channels:nixos-unstable`
+session   [success=1 default=ignore]  pam_succeed_if.so  service = systemd-user quiet
+```
+and problem solved.
 
-cc @joelmo
+Can someone please perma-fix this little snafu? Took me 3 days to figure it out. I don't know how to properly submit PRs for nixpkgs and besides, there's probably a dedicated maintainer for pam stuff (at least I imagine so).
+
+Thanks!
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50446
+GitHub: https://github.com/NixOS/nixpkgs/issues/50447
