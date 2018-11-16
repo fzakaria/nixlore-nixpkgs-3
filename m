@@ -1,66 +1,40 @@
-From: "bsima" <bsima@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
-Date: Fri, 16 Nov 2018 18:30:01 +0000
-Message-ID: <50328.c439483915@nixpkgs.nixlore.dev>
-In-Reply-To: <50328@nixpkgs.nixlore.dev>
-References: <50328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: invoke sudo on non-root switch
+Date: Fri, 16 Nov 2018 18:40:56 +0000
+Message-ID: <50468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328#issuecomment-439483915
-X-GitHub-Login: bsima
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50468
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Robert Schütz <notifications@github.com> writes:
+This allows to invoke `nixos-rebuild switch` from a user's account that
+has the right to run `sudo`.
 
-> dotlambda requested changes on this pull request.
->
-> The requested changes should be done for the packages I didn't comment on as well.
+This is useful in scenarios where the configuration.nix is checked out
+somewhere in the user's home.
 
-Okay, I think I covered all of them. They all have meta, metaintainers, etc.
+    NIXOS_CONFIGURATION=$HOME/path/to/configuration.nix nixos-rebuild switch
 
-> You might want to read through https://nixos.org/nixpkgs/manual/#python again.
+###### Motivation for this change
 
-Looking at the contributing guidelines, this is what I see:
+###### Things done
 
-> Python libraries are called from python-packages.nix and packaged with
-> buildPythonPackage. The expression of a library should be in
-> pkgs/development/python-modules/<name>/default.nix. Libraries in
-> pkgs/top-level/python-packages.nix are sorted quasi-alphabetically to
-> avoid merge conflicts.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Check.
+---
 
-> Python applications live outside of python-packages.nix and are packaged
-> with buildPythonApplication.
-
-None of these are apps.
-
-> Make sure libraries build for all Python interpreters.
-
-I think they all succeed. I'll look into testing this thoroughly over
-the weekend or next week.
-
-> By default we enable tests. Make sure the tests are found and, in the
-> case of libraries, are passing for all interpreters. If certain tests
-> fail they can be disabled individually. Try to avoid disabling the tests
-> altogether. In any case, when you disable tests, leave a comment
-> explaining why.
-
-Only one package failed to find the tests, and I added a comment
-explaining that.
-
-> Commit names of Python libraries should reflect that they are Python
-> libraries, so write for example pythonPackages.numpy: 1.11 -> 1.12.
-
-Check.
-
-> Attribute names in python-packages.nix should be normalized according to
-> PEP 0503. This means that characters should be converted to lowercase
-> and . and _ should be replaced by a single - (foo-bar-baz instead of
-> Foo__Bar.baz )
-
-Check.
-
-Okay, anything else I can do?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50468
+base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
