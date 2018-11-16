@@ -1,33 +1,49 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Licence fixes
-Date: Fri, 16 Nov 2018 16:58:06 +0000
-Message-ID: <50464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/licenses: mark some as unfree
+Date: Fri, 16 Nov 2018 16:58:07 +0000
+Message-ID: <50464.patch.8fb1e5e16632@nixpkgs.nixlore.dev>
+In-Reply-To: <50464@nixpkgs.nixlore.dev>
+References: <50464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50464/commits/8fb1e5e1663243aa15eaa53dedf1bb5fb1098f0b
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some of the licences are incorrectly assumed to be free.
+AMD license agreement (currently unavailable at the given URL, but
+included in tarball) disallows reverse-engineering, modification,
+redistribution etc;
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+BSL licenses limit commercial production use.
 ---
+ lib/licenses.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50464
-base-commit: 07eaaf6c8b8c38605d82ab37fa337e4816ce9880
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index e3803c098c72..ee84ea9d8623 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -47,6 +47,7 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+   amd = {
+     fullName = "AMD License Agreement";
+     url = http://developer.amd.com/amd-license-agreement/;
++    free = false;
+   };
+ 
+   apsl20 = spdx {
+@@ -107,11 +108,13 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+   bsl10 = {
+     fullName = "Business Source License 1.0";
+     url = https://mariadb.com/bsl10;
++    free = false;
+   };
+ 
+   bsl11 = {
+     fullName = "Business Source License 1.1";
+     url = https://mariadb.com/bsl11;
++    free = false;
+   };
+ 
+   clArtistic = spdx {
