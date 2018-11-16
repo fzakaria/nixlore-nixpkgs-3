@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] curl: 7.61.0 -> 7.62.0
-Date: Fri, 16 Nov 2018 23:04:21 +0000
-Message-ID: <50479.c439555599@nixpkgs.nixlore.dev>
-In-Reply-To: <50479@nixpkgs.nixlore.dev>
-References: <50479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mdds: drop 0.7.x and 0.12.x
+Date: Fri, 16 Nov 2018 23:13:32 +0000
+Message-ID: <50482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50479#issuecomment-439555599
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50482
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50479&attempt_id=79da9d57-0b56-4f8e-8120-e12e6a5b99c9)
+###### Motivation for this change
 
-Attempted: curl
+Older versions of `mdds` used to be kept around for `libreoffice` but now both default and still variants of LibreOffice relies on the default mdds. `mdds_0_7_1` and `mdds_0_12_1` are unused.
 
-Partial log (click to expand)
-```
-patching script interpreter paths in /nix/store/mwy1zd9x0k22acqa87b95s4p3py48ck8-curl-7.62.0-man
-checking for references to /build in /nix/store/mwy1zd9x0k22acqa87b95s4p3py48ck8-curl-7.62.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/c7sfdlkihgr0azdca605sgl0s734hxn9-curl-7.62.0-devdoc
-gzipping man pages under /nix/store/c7sfdlkihgr0azdca605sgl0s734hxn9-curl-7.62.0-devdoc/share/man/
-patching script interpreter paths in /nix/store/c7sfdlkihgr0azdca605sgl0s734hxn9-curl-7.62.0-devdoc
-checking for references to /build in /nix/store/c7sfdlkihgr0azdca605sgl0s734hxn9-curl-7.62.0-devdoc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/bdz355k7wa4c5dndz33gv95xflvj6jcv-curl-7.62.0-debug
-patching script interpreter paths in /nix/store/bdz355k7wa4c5dndz33gv95xflvj6jcv-curl-7.62.0-debug
-checking for references to /build in /nix/store/bdz355k7wa4c5dndz33gv95xflvj6jcv-curl-7.62.0-debug...
-/nix/store/kn6n6l4dz9aigcbdymgi4x33xm60b6nn-curl-7.62.0-bin
-```
+Needs feedback from LibreOffice maintainers before merging though
+@7c6f434c @dtzWill  ?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50482
+base-commit: 939bb2189b19a94b6756cd1406fb3ffbea290ea3
