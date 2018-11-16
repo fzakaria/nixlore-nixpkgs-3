@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixnote2: fix window icon and themes
-Date: Fri, 16 Nov 2018 09:24:35 +0000
-Message-ID: <50404.c439332872@nixpkgs.nixlore.dev>
-In-Reply-To: <50404@nixpkgs.nixlore.dev>
-References: <50404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix helm version
+Date: Fri, 16 Nov 2018 09:26:00 +0000
+Message-ID: <50299.rc234137915@nixpkgs.nixlore.dev>
+In-Reply-To: <50299.rc232951240@nixpkgs.nixlore.dev>
+References: <50299@nixpkgs.nixlore.dev> <50299.rc232951240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50404#issuecomment-439332872
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50299#discussion_r234137915
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50404&attempt_id=cdc6b622-ddcb-4b00-994a-a04a892b9615)
+> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+> @@ -1,14 +1,14 @@
+> [...]
+> -    owner = "helm";
+> -    repo = "helm";
+> +  src = fetchgit {
+> +    url = "https://www.github.com/helm/helm.git";
+>      rev = "v${version}";
+> -    sha256 = "1z810a6mxyrrw4i908dip8aqsj95c0kmv6xpb1wwhskg1zmf85wk";
+> +    sha256 = "1jjyyidffls0yzi00p7icg19f10wdrmcgb52migdy4kv2chvmrah";
+> +    leaveDotGit = "true";
 
-Attempted: nixnote2
+I think you could try to manually set the `CommitID` with `LDFLAGS`. See 
+https://github.com/helm/helm/blob/aa98e7e3dd2356bce72e8e367e8c87e8085c692b/versioning.mk#L25.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2
-shrinking /nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2/bin/nixnote2
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2/bin
-patching script interpreter paths in /nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2
-checking for references to /build in /nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2...
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/rl0wwb6anghj85a0qz05vxvcsg3sxipp-nixnote2-2.0.2
-```
+We could then use `fetchFromGitHub`. The drawback is you would have to manually specify both `tag` and `commitId`.
+
+Here an example to set `LDFLAGS` https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/skopeo/default.nix#L33.
