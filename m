@@ -1,17 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: switch the package installation prefix from `nixos.` to `nixpkgs.`
-Date: Fri, 16 Nov 2018 21:43:24 +0000
-Message-ID: <50427.c439538353@nixpkgs.nixlore.dev>
-In-Reply-To: <50427@nixpkgs.nixlore.dev>
-References: <50427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] turtl-server: init at 2018-11-05
+Date: Fri, 16 Nov 2018 21:45:35 +0000
+Message-ID: <50409.rc234357260@nixpkgs.nixlore.dev>
+In-Reply-To: <50409.patch.bb414f38fdb2@nixpkgs.nixlore.dev>
+References: <50409@nixpkgs.nixlore.dev> <50409.patch.bb414f38fdb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50427#issuecomment-439538353
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50409#discussion_r234357260
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->The only issue is nix-env -qaP which lists both prefixes
+> diff --git a/nixos/modules/services/web-apps/turtl-server.nix b/nixos/modules/services/web-apps/turtl-server.nix
+> @@ -0,0 +1,385 @@
+> [...]
+> +in
+> +
+> +{
+> +  options = {
+> +    services.turtl-server = {
+> +      enable = mkEnableOption "Turtl notebook server";
+> +
+> +      statePath = mkOption {
 
-Does that mean it also evaluates nixpkgs twice, or is that memoised? If it has to evaluate twice that's quite a pain…
+It's a convention to use `dataDir` instead.
