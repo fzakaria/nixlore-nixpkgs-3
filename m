@@ -1,17 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] perlPackages.ClusterSSH: init at 4.13.2
-Date: Fri, 16 Nov 2018 01:39:20 +0000
-Message-ID: <48857.c439252312@nixpkgs.nixlore.dev>
-In-Reply-To: <48857@nixpkgs.nixlore.dev>
-References: <48857@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 08:59:44 +0000
+Message-ID: <48857.rc234130545@nixpkgs.nixlore.dev>
+In-Reply-To: <48857.rc233896318@nixpkgs.nixlore.dev>
+References: <48857@nixpkgs.nixlore.dev> <48857.rc233896318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48857#issuecomment-439252312
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48857#discussion_r234130545
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse, yes, I'm using it and it works for me. The code you linked is used to find xterm (or some other configured terminal), so the hardcoded paths would be used if it weren't found already in `$PATH`, i.e. it will not find it on NixOS and exit. I guess we could add `/run/current-system/sw/bin` to the hardcoded list, but I think it is sufficient to rely on `$PATH` being set properly and having the terminal in it.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -2327,6 +2327,37 @@ let
+> [...]
+> +  ClusterSSH = buildPerlPackage rec {
+> +    name = "App-ClusterSSH-4.13.2";
+> +    src = fetchurl {
+> +      url = mirror://cpan/authors/id/D/DU/DUNCS/App-ClusterSSH-v4.13.2.tar.gz;
+> +      sha256 = "0rmk2p3f2wz1h092anidjclh212rv3gxyk0c641qk3frlrjnw6mp";
+> +    };
+> +    propagatedBuildInputs = [ ExceptionClass FilePath GetoptLong LocaleMaketext Tk TryTiny X11Protocol X11ProtocolOther pkgs.coreutils pkgs.openssh pkgs.xterm ];
+> +    buildInputs = [ FileSlurp FileTemp FileWhich CPANChanges TestPerlTidy TestPod TestPodCoverage Readonly TestDifferences TestDistManifest TestTrap ];
 
-Makes sense to me. In this situation you should avoid adding /run/current-system/sw/bin as it is always better to explicitly declare dependencies when you can, like this situation. Looking good.
+ok. I was not aware of that.
