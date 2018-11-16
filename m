@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mininet: init at 2.3.0d4
-Date: Fri, 16 Nov 2018 10:46:02 +0000
-Message-ID: <41261.rc234162249@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 10:58:24 +0000
+Message-ID: <41261.rc234165998@nixpkgs.nixlore.dev>
 In-Reply-To: <41261.rc234127057@nixpkgs.nixlore.dev>
 References: <41261@nixpkgs.nixlore.dev> <41261.rc234127057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#discussion_r234162249
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41261#discussion_r234165998
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # so we wrap it here instead
 > +      makeWrapper ${pkgs.telnet}/bin/telnet $out/bin/telnet
 
-Why was this marked as resolved?
+Did you get a notification on resolution ? I marked it resolved (maybe too soon) because I fixed it locally.
