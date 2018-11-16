@@ -1,40 +1,40 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [18.09] curl: 7.61.0 -> 7.62.0
-Date: Fri, 16 Nov 2018 22:49:33 +0000
-Message-ID: <50479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] curl: 7.61.0 -> 7.61.1
+Date: Fri, 16 Nov 2018 22:49:34 +0000
+Message-ID: <50479.patch.aff3b08b43b9@nixpkgs.nixlore.dev>
+In-Reply-To: <50479@nixpkgs.nixlore.dev>
+References: <50479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50479/commits/aff3b08b43b98a22098fcf372f2c2fd213be695d
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of  #49514
-
-* CVE-2018-16839: SASL password overflow via integer overflow
-* CVE-2018-16840: use-after-free in handle close
-* CVE-2018-16842: warning message out-of-buffer read
-
-https://curl.haxx.se/changes.html#7_62_0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 16650af8c34e468cee61d6826c72cbc79eb114c2)
 ---
+ pkgs/tools/networking/curl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50479
-base-commit: cff4cb689f6b82b98054560015028e1dd81dbf24
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index d42cdcd4a347..dda97d34d869 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -24,14 +24,14 @@ assert brotliSupport -> brotli != null;
+ assert gssSupport -> kerberos != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "curl-7.61.0";
++  name = "curl-7.61.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://curl.haxx.se/download/${name}.tar.bz2"
+       "https://github.com/curl/curl/releases/download/${lib.replaceStrings ["."] ["_"] name}/${name}.tar.bz2"
+     ];
+-    sha256 = "173ccmnnr4qcawzgn7vm0ciyzphanzghigdgavg88nyg45lk6vsz";
++    sha256 = "1f8rljpa98g7ry7qyvv6657cmvgrwmam9mdbjklv45lspiykf253";
+   };
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
