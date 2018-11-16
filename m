@@ -1,32 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] elfutils: 0.174 -> 0.175, clean a bit, fix and enable tests and hardening
-Date: Fri, 16 Nov 2018 14:18:06 +0000
-Message-ID: <50456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] elfutils: enable tests
+Date: Fri, 16 Nov 2018 14:18:07 +0000
+Message-ID: <50456.patch.cad6c61587f6@nixpkgs.nixlore.dev>
+In-Reply-To: <50456@nixpkgs.nixlore.dev>
+References: <50456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456/commits/cad6c61587f6f303c9aa7a5dc8cac5d46d1a9a01
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/elfutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50456
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
+index 477a5aa415d0..f13f008e485f 100644
+--- a/pkgs/development/tools/misc/elfutils/default.nix
++++ b/pkgs/development/tools/misc/elfutils/default.nix
+@@ -67,8 +67,8 @@ stdenv.mkDerivation rec {
+     cp version.h $out/include
+   '';
+ 
+-  doCheck = false; # fails 3 out of 174 tests
+-  doInstallCheck = false; # fails 70 out of 174 tests
++  doCheck = true;
++  doInstallCheck = true;
+ 
+   meta = {
+     homepage = https://sourceware.org/elfutils/;
