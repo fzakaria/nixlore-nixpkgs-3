@@ -1,34 +1,17 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simple application with haskell and sdl2 segfaults
-Date: Tue, 06 Nov 2018 10:10:20 +0000
-Message-ID: <39965.c436199688@nixpkgs.nixlore.dev>
-In-Reply-To: <39965@nixpkgs.nixlore.dev>
-References: <39965@nixpkgs.nixlore.dev>
+Subject: Re: Manual says nixos-install won't prompt for root password if mutableUsers is false, but 18.03.132217 is asking for root password
+Date: Fri, 16 Nov 2018 05:05:16 +0000
+Message-ID: <39915.c439283302@nixpkgs.nixlore.dev>
+In-Reply-To: <39915@nixpkgs.nixlore.dev>
+References: <39915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39965#issuecomment-436199688
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39915#issuecomment-439283302
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@turion Its just a wild guess: Did you use the same channel when running the script from https://github.com/NixOS/nixpkgs/issues/39965#issuecomment-386916408, as you used for your nixos installation?
+The new flag helps now.
 
-I only had the error message you cite, when using non-nixos and then I needed to provide the following libraries from my system:
-```
-./dri/i965_dri.so
-./libGL.so.1
-./libdrm_intel.so.1
-./libGL.so.1.2.0
-./libdrm_intel.so.1.0.0
-```
-
-So maybe you could check wether the runtime closure of your X uses the same libGL as the runtime closure of your program. For me this was
-```
-nix-store -qR $(readlink $(which X)) | grep -i libgl
-```
-and
-```
-nix-store -qR $(readlink result) | grep -i libgl
-```
-issued in the directory, where I used `nix-build` to build the program. And see if the paths for libGL match.
+Also just wanted people to know that if you do set no root password, and you don't set any users, you'll install an OS that cannot be logged in at all. So either set a temporary root password that you can later delete, or enable mingetty to autologin.
