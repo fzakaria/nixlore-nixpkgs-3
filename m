@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appdaemon: 3.0.1 -> 3.0.2
-Date: Fri, 16 Nov 2018 14:06:02 +0000
-Message-ID: <49581.merged.1542377162@nixpkgs.nixlore.dev>
-In-Reply-To: <49581@nixpkgs.nixlore.dev>
-References: <49581@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy390 Needed
+Date: Fri, 16 Nov 2018 20:19:26 +0000
+Message-ID: <49679.c439515179@nixpkgs.nixlore.dev>
+In-Reply-To: <49679@nixpkgs.nixlore.dev>
+References: <49679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49581
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49679#issuecomment-439515179
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62fc9e2526f29265f3b894c008a4153f20bfec64.
+I have the same Problem as described in this issue, but simply adding
+```
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.stable_390;
+```
+to my `configuration.nix ` yields following error:
+```
+error: The option `hardware.nvidia.package' defined in `/etc/nixos/configuration.nix' does not exist.
+```
+I need more Information to set this up correctly. Can anybody help me?
+
+**Edit:**
+
+Nevermind. I didn't notice the referenced pull-request still being open.
