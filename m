@@ -1,31 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: fix file dialog crash
-Date: Fri, 16 Nov 2018 15:48:45 +0000
-Message-ID: <50450.c439435546@nixpkgs.nixlore.dev>
-In-Reply-To: <50450@nixpkgs.nixlore.dev>
-References: <50450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] at: run tests
+Date: Fri, 16 Nov 2018 16:17:45 +0000
+Message-ID: <50461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50450#issuecomment-439435546
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50461
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This symlink is broken for me:
+###### Motivation for this change
+at has some tests which we could be running
 
-```
-$ ls -la /nix/store/ibhnf66bx7z3vqc223j9yg0b9mx2x7q3-brave/bin/.brave-wrapped
-lrwxrwxrwx 1 root root 83 Jan  1  1970 /nix/store/ibhnf66bx7z3vqc223j9yg0b9mx2x7q3-brave/bin/.brave-wrapped -> /nix/store/ibhnf66bx7z3vqc223j9yg0b9mx2x7q3-brave/opt/brave.com/brave/brave-browser
-```
+###### Things done
 
-There is a brave binary in there 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixos/tests/atd.nix`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-$ ls -la /nix/store/ibhnf66bx7z3vqc223j9yg0b9mx2x7q3-brave/opt/brave.com/brave/
-total 79954
-dr-xr-xr-x 3 root root         4 Jan  1  1970 .
-dr-xr-xr-x 3 root root         3 Jan  1  1970 ..
-dr-xr-xr-x 2 root root         4 Jan  1  1970 MEIPreload
--r-xr-xr-x 1 root root 156069464 Jan  1  1970 brave
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50461
+base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
