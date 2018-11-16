@@ -1,28 +1,36 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Disable nscd caching
-Date: Fri, 16 Nov 2018 14:10:14 +0000
-Message-ID: <50316.c439404201@nixpkgs.nixlore.dev>
-In-Reply-To: <50316@nixpkgs.nixlore.dev>
-References: <50316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] thunderbird, thunderbird-bin: 60.3.0 -> 60.3.1
+Date: Fri, 16 Nov 2018 14:13:00 +0000
+Message-ID: <50454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-439404201
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50454
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm still not entirely sure why we don't just use `enable-cache no`   (which is actually the default, if no config is present) in the cases where  both `negative-ttl` and `positive-ttl` are `0`.  I'm currently not on a NixOS machine, so I can't test if stuff breaks if we do that.   @dezgeg you knew this right?
+###### Motivation for this change
 
-If it isn't neccessery we can just change the entire `nscd.conf` to:
+- Bug fixes
 
-```
-enable-cache            hosts           yes
-positive-time-to-live   hosts           600
-negative-time-to-live   hosts           0
-suggested-size          hosts           211
-check-files             hosts           yes
-persistent              hosts           no
-shared                  hosts           yes
-```
-and the rest is implied to have the cache `disabled`
+https://www.thunderbird.net/en-US/thunderbird/60.3.1/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50454
+base-commit: 62fc9e2526f29265f3b894c008a4153f20bfec64
