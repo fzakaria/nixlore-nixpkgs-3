@@ -1,33 +1,46 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] at: run tests
-Date: Fri, 16 Nov 2018 16:17:45 +0000
-Message-ID: <50461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] at: run tests
+Date: Fri, 16 Nov 2018 16:17:46 +0000
+Message-ID: <50461.patch.55c9afc1407b@nixpkgs.nixlore.dev>
+In-Reply-To: <50461@nixpkgs.nixlore.dev>
+References: <50461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50461/commits/55c9afc1407bd4a5f29084733c9669eddbb3d804
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-at has some tests which we could be running
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via `nixos/tests/atd.nix`
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/at/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50461
-base-commit: feda77de9e1a7145a2248852249a8bc867a3bd31
+diff --git a/pkgs/tools/system/at/default.nix b/pkgs/tools/system/at/default.nix
+index 1e3bf0c0050c..142d33d359dc 100644
+--- a/pkgs/tools/system/at/default.nix
++++ b/pkgs/tools/system/at/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchpatch, bison, flex, pam
++{ stdenv, fetchurl, fetchpatch, bison, flex, pam, perl
+ , sendmailPath ? "/run/wrappers/bin/sendmail"
+ , atWrapperPath ? "/run/wrappers/bin/at"
+ }:
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  nativeBuildInputs = [ bison flex ];
++  nativeBuildInputs = [ bison flex perl /* for `prove` (tests) */ ];
+ 
+   buildInputs = [ pam ];
+ 
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     "--with-daemon_groupname=atd"
+   ];
+ 
+-  doCheck = false; # need "prove" tool
++  doCheck = true;
+ 
+   # Ensure that "batch" can invoke the setuid "at" wrapper, if it exists, or
+   # else we get permission errors (on NixOS). "batch" is a shell script, so
