@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makemkv: 1.14.0 -> 1.14.1
-Date: Fri, 16 Nov 2018 09:14:01 +0000
-Message-ID: <50437.c439329901@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 09:14:09 +0000
+Message-ID: <50437.c439329940@nixpkgs.nixlore.dev>
 In-Reply-To: <50437@nixpkgs.nixlore.dev>
 References: <50437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50437#issuecomment-439329901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50437#issuecomment-439329940
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50437&attempt_id=da17b74f-f745-46cf-a208-5741bbff049b)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50437&attempt_id=66ed8815-aaac-4207-8444-1a9f3d4503a2)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: makemkv
+The following builds were skipped because they don't evaluate on aarch64-linux: makemkv
 
 Partial log (click to expand)
 ```
