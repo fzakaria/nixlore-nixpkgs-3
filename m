@@ -1,36 +1,15 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 60.3.0 -> 60.3.1
-Date: Fri, 16 Nov 2018 14:13:02 +0000
-Message-ID: <50454.patch.1e8694d3d75b@nixpkgs.nixlore.dev>
-In-Reply-To: <50454@nixpkgs.nixlore.dev>
-References: <50454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiled: 1.2.0 -> 1.2.1
+Date: Fri, 16 Nov 2018 14:13:46 +0000
+Message-ID: <50370.merged.1542377626@nixpkgs.nixlore.dev>
+In-Reply-To: <50370@nixpkgs.nixlore.dev>
+References: <50370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50454/commits/1e8694d3d75ba87551b207a1d82d702ca9cc6ee5
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50370
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 69540d6092f8..155916c81bf0 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -24,11 +24,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   name = "thunderbird-${version}";
--  version = "60.3.0";
-+  version = "60.3.1";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "39sicxgfzfx4dm50nn2l8mimyjpvfigdpmkbxk6lvvbi8xxl527631xxq0gh1di6iyp590vpwk16z7hvdfbqj2pd3231knjkl991hvc";
-+    sha512 = "266m4kwxiwh1zi60z4gcs54k4w903aximafngmmqaa5nkxnsxh6sp62j1mazdh52g40pzdy9sqb8zkcjsm7dp937kpcl2lvw778lanm";
-   };
- 
-   # from firefox, but without sound libraries
+Merged into master as f805df3677df6a62d1dbb067c06fca6a0ec7d938.
