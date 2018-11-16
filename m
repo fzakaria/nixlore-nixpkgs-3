@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] sqlite: 3.24.0 -> 3.25.3
-Date: Fri, 16 Nov 2018 09:40:19 +0000
-Message-ID: <46852.c439337063@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 10:40:33 +0000
+Message-ID: <46852.c439353980@nixpkgs.nixlore.dev>
 In-Reply-To: <46852@nixpkgs.nixlore.dev>
 References: <46852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852#issuecomment-439337063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46852#issuecomment-439353980
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46852&attempt_id=3c8aabe4-44e4-4fb0-91dc-830f65e25608)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.46852&attempt_id=a80319bf-8bfb-45b1-8926-b47d43cf0cb0)
 
-Attempted: python3Packages.sqlalchemy, pythonPackages.sqlalchemy
+Attempted: sqlite
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/z72an4xsc7zyzfgp6lyzvm5gi5m2v3xg-python3.7-pluggy-0.7.1.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/v5agbd74ny2w4bzr2hcjnydbdz82l5wd-python3.7-py-1.7.0.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/2n0lkbygx1hyzdmd8bmyv8b3653brvb3-python3.7-traceback2-1.4.0.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/fzfbn5c5gfmajnsz0b2srhk904ni04yp-python2.7-SQLAlchemy-1.2.13.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/6569jbfv7yxg1vi3850kfsqani8kxrr2-python3.7-unittest2-1.1.0.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/hw5zgxsgdiq88ca9h0d89qqcxk9a7cwy-python3.7-funcsigs-1.0.2.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/rd31pdvpk5sp3y18gg8miln00in7r386-python3.7-mock-2.0.0.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/af82h6c35f2lbqcr07gpr6j7wbkb4f39-python3.7-pytest-3.9.3.drv': 16 dependencies couldn't be built
-cannot build derivation '/nix/store/3d66ny9zw5cznyvmvhg1ksfb4768hcx7-python3.7-SQLAlchemy-1.2.13.drv': 9 dependencies couldn't be built
-error: build of '/nix/store/3d66ny9zw5cznyvmvhg1ksfb4768hcx7-python3.7-SQLAlchemy-1.2.13.drv', '/nix/store/fzfbn5c5gfmajnsz0b2srhk904ni04yp-python2.7-SQLAlchemy-1.2.13.drv' failed
+building of '/nix/store/s6w5xdj7hb4jj5znmagyq29kjw5gm152-llvm-5.0.2.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/gbdak3p6v7cwq5s3j4bwd29l95y2zkjl-cctools-port-895.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9wz7d7nxi2yhvi5dhq0nzgwlsc0c14vn-clang-5.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/372n5gnp6088yk92cikmdnsrqh6gb1zq-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pna9s3cspkkx7qfbwl09dblwjgwn08hq-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5rzbmkg7za1rqbcv7blhjj0gqjwklcdh-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w2j5zljrlpj07cgc4hq5xw0kl97b9hp4-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9y8c66lbibw5hic2bnc7pzpgkvc5pwwk-stdenv-darwin.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/1pxdn70q4k9hns2hmw1rcxhdpq4qlrma-sqlite-3.25.3.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/1pxdn70q4k9hns2hmw1rcxhdpq4qlrma-sqlite-3.25.3.drv' failed
 ```
