@@ -1,21 +1,18 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Licence fixes
-Date: Fri, 16 Nov 2018 19:57:32 +0000
-Message-ID: <50464.c439509208@nixpkgs.nixlore.dev>
-In-Reply-To: <50464@nixpkgs.nixlore.dev>
-References: <50464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makemkv: 1.14.0 -> 1.14.1
+Date: Fri, 16 Nov 2018 19:57:43 +0000
+Message-ID: <50437.r175957412@nixpkgs.nixlore.dev>
+In-Reply-To: <50437@nixpkgs.nixlore.dev>
+References: <50437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50464#issuecomment-439509208
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50437#pullrequestreview-175957412
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see, I misunderstood
+Changes requested.
 
->17) Non-Profit Amendment. The name of this amended version of the Open Software License ("OSL 3.0") is "Non-Profit Open Software License 3.0". The original OSL 3.0 license has been amended as follows:
->
->(a) Licensor represents and declares that it is a not-for-profit organization that derives no revenue whatsoever from the distribution of the Original Work or Derivative Works thereof, or from support or services relating thereto.
-
-as meaning that the *licensee* has to be non-profit. Never mind that bit then :)
+I just tested rebuilding v1.14.0 with the suggested URL changes and it succeeded (404 on the first url then fetchurl tries the second one).
+It will prevent failure on the next release.
