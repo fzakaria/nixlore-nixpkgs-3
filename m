@@ -1,20 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: switch the package installation prefix from `nixos.` to `nixpkgs.`
-Date: Fri, 16 Nov 2018 20:38:44 +0000
-Message-ID: <50427.c439520116@nixpkgs.nixlore.dev>
-In-Reply-To: <50427@nixpkgs.nixlore.dev>
-References: <50427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add spruned application and nixos module
+Date: Fri, 16 Nov 2018 20:40:57 +0000
+Message-ID: <50382.rc234341349@nixpkgs.nixlore.dev>
+In-Reply-To: <50382.rc233816530@nixpkgs.nixlore.dev>
+References: <50382@nixpkgs.nixlore.dev> <50382.rc233816530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50427#issuecomment-439520116
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#discussion_r234341349
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found a backward-compatible way of tweaking the layout of `~/.nix-defexpr` (which is the legacy folder `nix-env` uses instead of `NIX_PATH`). With that change in mind we would:
-* Keep the `nixos` root channel
-* But allow to use the `nixpkgs.` prefix in `nix-env`
-* And change all the doc to point to the `nixpkgs.` prefix
+> diff --git a/nixos/modules/services/networking/spruned.nix b/nixos/modules/services/networking/spruned.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      # needs ping
+> +      path = [ pkgs.iputils ];
+> +
+> +      serviceConfig = {
+> +        Restart = "on-abort";
+> +        ExecStart = "${pkgs.spruned}/bin/spruned ${cliArgs}";
 
-TBC
+DynamicUser lets you can run an un-elevated service without assigning it a system user id.
