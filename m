@@ -1,15 +1,29 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-env -iA ... with remote builder builds successfully but fails to install
-Date: Fri, 16 Nov 2018 13:11:44 +0000
-Message-ID: <50387.closed.1542373904@nixpkgs.nixlore.dev>
-In-Reply-To: <50387@nixpkgs.nixlore.dev>
-References: <50387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] Add flexmock, sqlalchemy-utils, pgpy, and py-gfm
+Date: Fri, 16 Nov 2018 13:13:08 +0000
+Message-ID: <50328.rc234198846@nixpkgs.nixlore.dev>
+In-Reply-To: <50328.patch.8023d67d210d@nixpkgs.nixlore.dev>
+References: <50328@nixpkgs.nixlore.dev> <50328.patch.8023d67d210d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50387
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50328#discussion_r234198846
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/flexmock/default.nix b/pkgs/development/python-modules/flexmock/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  version = "0.10.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "fe95c8727f4db73dc8f2f7b4548bffe7992440a965fefd60da291abda5352c2b";
+> +  };
+> +
+> +  buildInputs = [ nose pytest ];
+
+```suggestion
+  checkInputs = [ nose pytest ];
+```
