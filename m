@@ -1,37 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gtk.iconCache: Disable by default
-Date: Fri, 16 Nov 2018 13:42:57 +0000
-Message-ID: <50453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gtk.iconCache: Disable by default
+Date: Fri, 16 Nov 2018 13:42:58 +0000
+Message-ID: <50453.patch.2d920482f014@nixpkgs.nixlore.dev>
+In-Reply-To: <50453@nixpkgs.nixlore.dev>
+References: <50453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50453/commits/2d920482f014f949d2ce1401a672d1cbfae16e11
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Unblock the installer tests.
-
-Discussion has been taking place (#48116) on how to default enable this in eg. xserver.enable or something similar, but as far as I can tell nothing has been concluded yet. Meanwhile, on a barebones system this should surely be false, so this seems like the right default in the module itself.
-
-cc @romildo @matthewbauer
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/gtk/gtk-icon-cache.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50453
-base-commit: 304e14a198735bfe98d3f2adfc5e2f55841d7c65
+diff --git a/nixos/modules/config/gtk/gtk-icon-cache.nix b/nixos/modules/config/gtk/gtk-icon-cache.nix
+index d4e0cf97c660..52d1fefc7d80 100644
+--- a/nixos/modules/config/gtk/gtk-icon-cache.nix
++++ b/nixos/modules/config/gtk/gtk-icon-cache.nix
+@@ -5,7 +5,7 @@ with lib;
+   options = {
+     gtk.iconCache.enable = mkOption {
+       type = types.bool;
+-      default = true;
++      default = false;
+       description = ''
+         Whether to build icon theme caches for GTK+ applications.
+       '';
