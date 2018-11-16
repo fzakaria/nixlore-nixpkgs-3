@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdb: 8.1.1 -> 8.2
-Date: Fri, 16 Nov 2018 06:12:00 +0000
-Message-ID: <50444.c439292902@nixpkgs.nixlore.dev>
+Date: Fri, 16 Nov 2018 06:12:04 +0000
+Message-ID: <50444.c439292914@nixpkgs.nixlore.dev>
 In-Reply-To: <50444@nixpkgs.nixlore.dev>
 References: <50444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50444#issuecomment-439292902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50444#issuecomment-439292914
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50444&attempt_id=fc2dbf65-ad23-4d4f-9cfb-959e02e09c66)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50444&attempt_id=cdb8c48e-1af7-4c12-9de6-dcf57521ad2e)
 
 Attempted: gdb
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/bin/gdb
-shrinking /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/bin/run
-gzipping man pages under /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/share/man/
-strip is /nix/store/53d3iay2ywwsfl0jzwm8pw7g8729h10g-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/lib  /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/bin
-patching script interpreter paths in /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2
-/nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/bin/gdb-add-index: interpreter directive changed from " /bin/sh" to "/nix/store/92wga5y76jxxwp60gkbsw1wlixlz7jqx-bash-4.4-p23/bin/sh"
-/nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2/bin/gcore: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/92wga5y76jxxwp60gkbsw1wlixlz7jqx-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2...
+  /nix/store/y42y64lxrixl16098jccd6yxj74zr4zf-hook.drv
+  /nix/store/w8qkgavqqpqf2wnwdzh7hr759hqzxrs1-expect-5.45.4.drv
+  /nix/store/h00g3gvx0gik7s6dgvy6ibczq7xqr25n-dejagnu-1.6.1.drv
+  /nix/store/xxaq4a8zd4zrvrp6zzzmwhpf1micvmwp-libffi-3.2.1.drv
+  /nix/store/pf58f1x2gkxw9yhkhlyvy9knq22aqm3m-python-2.7.15.drv
+  /nix/store/vg01h3qi8lzmp7zm2y1iyhv8qpi7rrps-mpfr-4.0.1.drv
+  /nix/store/xq4kprin8nsjjqfpn8w2s5bbnxz4v9k7-hook.drv
+  /nix/store/cycdbv41r1ksw7pwl98ilvhyysvcghja-gdb-8.2.drv
+waiting for locks or build slots...
 /nix/store/lwz8rb8qv51mscxn9d8bg870mx6l9wks-gdb-8.2
 ```
