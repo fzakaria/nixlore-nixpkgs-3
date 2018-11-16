@@ -1,31 +1,26 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fontconfig: fix enable option of penultimate
-Date: Fri, 16 Nov 2018 20:42:44 +0000
-Message-ID: <50472.patch.eea86c9e71b2@nixpkgs.nixlore.dev>
-In-Reply-To: <50472@nixpkgs.nixlore.dev>
-References: <50472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: fix file dialog crash
+Date: Fri, 16 Nov 2018 20:44:21 +0000
+Message-ID: <50450.c439521572@nixpkgs.nixlore.dev>
+In-Reply-To: <50450@nixpkgs.nixlore.dev>
+References: <50450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50472/commits/eea86c9e71b2defd82ab236a4c6c8e4f179cb80a
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50450#issuecomment-439521572
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/fonts/fontconfig-penultimate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The only broken symlink I'm seeing is to `brave-browser`
 
-diff --git a/nixos/modules/config/fonts/fontconfig-penultimate.nix b/nixos/modules/config/fonts/fontconfig-penultimate.nix
-index fc01c15acb9b..7e05e77d967a 100644
---- a/nixos/modules/config/fonts/fontconfig-penultimate.nix
-+++ b/nixos/modules/config/fonts/fontconfig-penultimate.nix
-@@ -269,7 +269,7 @@ in
- 
-   };
- 
--  config = mkIf (config.fonts.fontconfig.enable && cfg.enable) {
-+  config = mkIf (config.fonts.fontconfig.enable && config.fonts.fontconfig.penultimate.enable) {
- 
-     fonts.fontconfig.confPackages = [ penultimateConf ];
- 
+```
+❯ ls -la                                                                                                                       
+lrwxrwxrwx   83 root root 31 Dec  1969 .brave-wrapped -> /nix/store/ibhnf66bx7z3vqc223j9yg0b9mx2x7q3-brave/opt/brave.com/brave/brave-browser
+.r-xr-xr-x 1.1k root root 31 Dec  1969 brave
+lrwxrwxrwx   34 root root 31 Dec  1969 brave-browser -> /opt/brave.com/brave/brave-browser
+```
+Btw, just realizing that `name` doesn't have `version` in it :smile:
+
+So we might want to change that to
+`name = "brave-${version}"`
