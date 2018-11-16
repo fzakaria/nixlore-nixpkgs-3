@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.lumo-cljs: init at 1.5.0
-Date: Wed, 14 Nov 2018 18:00:35 +0000
-Message-ID: <25770.closed.1542218435@nixpkgs.nixlore.dev>
-In-Reply-To: <25770@nixpkgs.nixlore.dev>
-References: <25770@nixpkgs.nixlore.dev>
+Subject: Re: Manual recommends insecure configuration
+Date: Fri, 16 Nov 2018 17:56:36 +0000
+Message-ID: <25987.c439474716@nixpkgs.nixlore.dev>
+In-Reply-To: <25987@nixpkgs.nixlore.dev>
+References: <25987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25770
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25987#issuecomment-439474716
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This was fixed in d859a66351181bf63d2f311269e2b71bf949e166, although I'm not sure if steam's udev rules are sensible (will check!).
