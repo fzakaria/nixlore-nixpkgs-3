@@ -1,36 +1,31 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/licenses: remove bsl10
-Date: Fri, 16 Nov 2018 16:58:08 +0000
-Message-ID: <50464.patch.4ef0760808b6@nixpkgs.nixlore.dev>
-In-Reply-To: <50464@nixpkgs.nixlore.dev>
-References: <50464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.29.0 -> 1.29.1
+Date: Fri, 16 Nov 2018 17:00:13 +0000
+Message-ID: <50462.c439458391@nixpkgs.nixlore.dev>
+In-Reply-To: <50462@nixpkgs.nixlore.dev>
+References: <50462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50464/commits/4ef0760808b64d751f6605ac453b281e5d29ba1f
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50462#issuecomment-439458391
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Licence isn't used anywhere and nonfree.
----
- lib/licenses.nix | 6 ------
- 1 file changed, 6 deletions(-)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50462&attempt_id=844b8d65-f6fc-49e2-bd60-aafc9a721426)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index ee84ea9d8623..ed91b5adedbf 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -105,12 +105,6 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
-     fullName = ''BSD 4-clause "Original" or "Old" License'';
-   };
- 
--  bsl10 = {
--    fullName = "Business Source License 1.0";
--    url = https://mariadb.com/bsl10;
--    free = false;
--  };
--
-   bsl11 = {
-     fullName = "Business Source License 1.1";
-     url = https://mariadb.com/bsl11;
+The following builds were skipped because they don't evaluate on x86_64-linux: vscode
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
