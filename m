@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix helm version
-Date: Fri, 16 Nov 2018 10:50:10 +0000
-Message-ID: <50299.rc234163487@nixpkgs.nixlore.dev>
-In-Reply-To: <50299.rc232951240@nixpkgs.nixlore.dev>
-References: <50299@nixpkgs.nixlore.dev> <50299.rc232951240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: fix file dialog crash
+Date: Fri, 16 Nov 2018 10:50:41 +0000
+Message-ID: <50450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50299#discussion_r234163487
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50450
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
-> -    owner = "helm";
-> -    repo = "helm";
-> +  src = fetchgit {
-> +    url = "https://www.github.com/helm/helm.git";
->      rev = "v${version}";
-> -    sha256 = "1z810a6mxyrrw4i908dip8aqsj95c0kmv6xpb1wwhskg1zmf85wk";
-> +    sha256 = "1jjyyidffls0yzi00p7icg19f10wdrmcgb52migdy4kv2chvmrah";
-> +    leaveDotGit = "true";
+###### Motivation for this change
+Fixes crashing when using file chooser GUI (adapted from
+93050a3120604757a5e0d0800d9e6b80317a539b).
 
-Better doing that manually then going through the `leaveDotGit` hell.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50450
+base-commit: 866b1dbedaf84a0cc5721c475ec4196dc76ae906
