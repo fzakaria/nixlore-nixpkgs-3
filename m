@@ -1,60 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "kliu128" <kliu128@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.nose-cov: init at 1.6
-Date: Fri, 16 Nov 2018 20:46:25 +0000
-Message-ID: <50473.patch.c59c9a37377b@nixpkgs.nixlore.dev>
-In-Reply-To: <50473@nixpkgs.nixlore.dev>
-References: <50473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boinc: 7.8.0 -> 7.14.2
+Date: Fri, 16 Nov 2018 20:54:09 +0000
+Message-ID: <50474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50473/commits/c59c9a37377b628e7c654ab1312db74c07b67b04
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50474
+X-GitHub-Login: kliu128
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for coverage reports with Python using nosetests.
----
- .../python-modules/nose-cov/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/nose-cov/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/nose-cov/default.nix b/pkgs/development/python-modules/nose-cov/default.nix
-new file mode 100644
-index 000000000000..1d3d6179ae63
---- /dev/null
-+++ b/pkgs/development/python-modules/nose-cov/default.nix
-@@ -0,0 +1,20 @@
-+{ buildPythonPackage, fetchPypi, lib, nose, covCore }:
-+
-+buildPythonPackage rec {
-+  pname = "nose-cov";
-+  version = "1.6";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "04j4fw01bv648gimqqj4z88606lcczbm1k326agcc74gb4sh7v4b";
-+  };
-+
-+  propagatedBuildInputs = [ nose covCore ];
-+
-+  meta = with lib; {
-+    homepage = https://pypi.org/project/nose-cov/;
-+    license = licenses.mit;
-+    description = "This plugin produces coverage reports. It also supports coverage of subprocesses.";
-+    maintainers = with maintainers; [ ma27 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c413ae1b47e5..aa8b214997a6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2966,6 +2966,8 @@ in {
- 
-   nose = callPackage ../development/python-modules/nose { };
- 
-+  nose-cov = callPackage ../development/python-modules/nose-cov { };
-+
-   nose-exclude = callPackage ../development/python-modules/nose-exclude { };
- 
-   nose2 = callPackage ../development/python-modules/nose2 { };
+BOINC has had a few releases. Upgrading to 7.14.2 also now lets `boincmgr` work, the GUI interface for the BOINC client.
+
+(Fixes #13987)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50474
+base-commit: e81b1a06beb95d3bbb0496bfe882aa93a2f84d45
