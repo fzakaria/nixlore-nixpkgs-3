@@ -1,31 +1,64 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.{spl,zfs}: 0.7.11 -> 0.7.12
-Date: Fri, 16 Nov 2018 16:40:07 +0000
-Message-ID: <50460.c439451971@nixpkgs.nixlore.dev>
-In-Reply-To: <50460@nixpkgs.nixlore.dev>
-References: <50460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: 2.3.3 -> 2.5.0
+Date: Fri, 16 Nov 2018 16:43:28 +0000
+Message-ID: <50463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50460#issuecomment-439451971
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50463
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50460&attempt_id=5e319825-2a93-4725-a1cf-20f8bbb5a72f)
+###### Motivation for this change
 
-Attempted: linuxPackages.zfs
+Updates to the latest version of the desktop client available. Tested
+the config migration from `nextcloud-client` 2.3.3 with a Nextcloud
+14.0.3 instance (hosted using `services.nextcloud`).
 
-Partial log (click to expand)
+Additionally the derivation required the following changes:
+
+* Dropped `Qt5Sql` patch: this has been fixed upstream and isn't needed
+  anymore (furthermore their CMake structure has changed and the patch
+  wouldn't apply anymore on 2.5.0).
+
+* Moved to a new upstream repository (nextcloud/desktop), kept
+  `fetchgit` to properly fetch submodules.
+
+* Added OpenSSL 1.1 integration: `libsync` (the syncing provided by this
+  package) requires 1.1, furthermore the linking flags had to be fixed
+  manually by passing `NIX_LDFLAGS` to the derivation.
+
+Furthermore I moved the support for a Gnome3 keyring into its own
+wrapper to avoid a full rebuild of the package whenever you alter
+`withGnomeKeyring` in an override expressions.
+
+It's still possible to enable keyring (now without recompile) like this:
 ```
- /nix/store/5s4072bfj6q40mhw5hgb8y4lbmgwrbga-coreutils-8.30/bin/install -c -m 644 zfs.release zfs_config.h module/Module.symvers '/nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81/zfs-0.7.12/4.14.81'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81/lib  /nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81/libexec
-patching script interpreter paths in /nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81
-checking for references to /build in /nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81...
-/nix/store/861xkzs2af0mw12bj3w8g6nig3na65ah-zfs-kernel-0.7.12-4.14.81
+nextcloud-client.override { withGnomeKeyring = true; }
 ```
+To override the derivation itself you now have to use
+`nextcloud-client-unwrapped`:
+```
+nextcloud-client-unwrapped.overrideAttrs (old: {
+   src = yoursrc;
+})
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50463
+base-commit: 6fe39605df41884873e4df472d1269c363ec060c
