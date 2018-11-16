@@ -1,34 +1,41 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mysql: fix ensureUsers example formatting
-Date: Fri, 16 Nov 2018 01:47:57 +0000
-Message-ID: <50442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mysql: fix ensureUsers example formatting
+Date: Fri, 16 Nov 2018 01:47:58 +0000
+Message-ID: <50442.patch.23dfa4e07378@nixpkgs.nixlore.dev>
+In-Reply-To: <50442@nixpkgs.nixlore.dev>
+References: <50442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50442/commits/23dfa4e0737895e43e4d936f94b2582526103b7e
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 closes #50441
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/databases/mysql.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50442
-base-commit: 5dea8fa3e760b85668ee9922680a6585286819f2
+diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+index 0dde9ee6e2e5..c8545d327af3 100644
+--- a/nixos/modules/services/databases/mysql.nix
++++ b/nixos/modules/services/databases/mysql.nix
+@@ -147,7 +147,7 @@ in
+           option is changed. This means that users created and permissions assigned once through this option or
+           otherwise have to be removed manually.
+         '';
+-        example = [
++        example = literalExample ''[
+           {
+             name = "nextcloud";
+             ensurePermissions = {
+@@ -160,7 +160,7 @@ in
+               "*.*" = "SELECT, LOCK TABLES";
+             };
+           }
+-        ];
++        ]'';
+       };
+ 
+       # FIXME: remove this option; it's a really bad idea.
