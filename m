@@ -1,27 +1,39 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add spruned application and nixos module
-Date: Fri, 16 Nov 2018 18:19:39 +0000
-Message-ID: <50382.rc234302239@nixpkgs.nixlore.dev>
-In-Reply-To: <50382.rc233816530@nixpkgs.nixlore.dev>
-References: <50382@nixpkgs.nixlore.dev> <50382.rc233816530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pytesseract: init at 0.2.5
+Date: Fri, 16 Nov 2018 18:20:48 +0000
+Message-ID: <50467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#discussion_r234302239
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50467
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/spruned.nix b/nixos/modules/services/networking/spruned.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      # needs ping
-> +      path = [ pkgs.iputils ];
-> +
-> +      serviceConfig = {
-> +        Restart = "on-abort";
-> +        ExecStart = "${pkgs.spruned}/bin/spruned ${cliArgs}";
+###### Motivation for this change
 
-ok I'll try to take another pass at this and patch spruned to use /run/wrappers/bin/ping and switch to DynamicUser. Why DynamicUser instead of a user service?
+Simple python wrapper for Tesseract, an OCR engine to detect and read
+text from images.
+
+See https://pypi.org/project/pytesseract/
+
+cc @divb
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50467
+base-commit: 6fe39605df41884873e4df472d1269c363ec060c
