@@ -1,19 +1,16 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to run applications depending on JavaFX?
-Date: Fri, 16 Nov 2018 09:22:08 +0000
-Message-ID: <50418.c439332219@nixpkgs.nixlore.dev>
-In-Reply-To: <50418@nixpkgs.nixlore.dev>
-References: <50418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procdump: init at 1.0.1
+Date: Fri, 16 Nov 2018 09:23:21 +0000
+Message-ID: <50435.c439332515@nixpkgs.nixlore.dev>
+In-Reply-To: <50435@nixpkgs.nixlore.dev>
+References: <50435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50418#issuecomment-439332219
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50435#issuecomment-439332515
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC you have two options:
-- Use the unfree Oracle version `oraclejre`/`oraclejdk` which comes with JavaFX
-- Use the JetBrains fork of the OpenJDK `jetbrains.jdk` which comes with OpenJFX
-
-For the standard `openjre`/`openjdk` we don’t have OpenJFX packaged.
+Thanks @dtzWill I will look into it later today.
+The `sigset` name conflict is only with musl, right? In which case I agree it should be patched upstream.
