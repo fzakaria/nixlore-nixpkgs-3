@@ -1,31 +1,35 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vlc: fix build without qt5
-Date: Sat, 17 Nov 2018 10:19:36 +0000
-Message-ID: <50491.patch.e426758d0ecf@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pythonPackages.gpgme: inherit python
+Date: Sat, 17 Nov 2018 10:19:37 +0000
+Message-ID: <50491.patch.ac09051cf5ad@nixpkgs.nixlore.dev>
 In-Reply-To: <50491@nixpkgs.nixlore.dev>
 References: <50491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/e426758d0ecf601982b2d787723805c009aec87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/ac09051cf5ad4384d671ad5eab9516f2ada113cc
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+else building via e.g. `python3Packages.gpgme` produces the wrong result.
 ---
- pkgs/applications/video/vlc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/python-packages.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
-index 6cba5236a5f1..2f0ce0afb156 100644
---- a/pkgs/applications/video/vlc/default.nix
-+++ b/pkgs/applications/video/vlc/default.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
-     $out/lib/vlc/vlc-cache-gen $out/vlc/plugins
--
-+  '' + optionalString withQt5 ''
-     remove-references-to -t "${qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
-   '';
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 05ac04a22bce..edfa77593f4f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2418,7 +2418,10 @@ in {
  
+   google_cloud_speech = callPackage ../development/python-modules/google_cloud_speech { };
+ 
+-  gpgme = toPythonModule (pkgs.gpgme.override { pythonSupport=true; });
++  gpgme = toPythonModule (pkgs.gpgme.override {
++    pythonSupport = true;
++    inherit (self) python;
++  });
+ 
+   gphoto2 = callPackage ../development/python-modules/gphoto2 {
+     inherit (pkgs) pkgconfig;
