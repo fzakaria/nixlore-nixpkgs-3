@@ -1,10 +1,12 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Michael Peyton Jones" <me@michaelpj.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] desktop-file-utils: use patch for font media type
-Date: Sat, 17 Nov 2018 12:10:00 +0000
-Message-ID: <50493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] desktop-file-utils: use patch for font media type
+Date: Sat, 17 Nov 2018 12:10:01 +0000
+Message-ID: <50493.patch.a953f01cd2e0@nixpkgs.nixlore.dev>
+In-Reply-To: <50493@nixpkgs.nixlore.dev>
+References: <50493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50493/commits/a953f01cd2e0636bd6cc59f50dd46f1f618b6d39
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,32 @@ Upstream seems to release very slowly - this commit has been in for some
 time, but they haven't cut a new release.
 
 Fixes #50402.
-
-@matthewbauer
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/desktop-file-utils/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50493
-base-commit: 31adf332170f37cb47aa3b80560a35b4ffc97dc8
+diff --git a/pkgs/tools/misc/desktop-file-utils/default.nix b/pkgs/tools/misc/desktop-file-utils/default.nix
+index 70bc34954b2c..8dc590c5d6fc 100644
+--- a/pkgs/tools/misc/desktop-file-utils/default.nix
++++ b/pkgs/tools/misc/desktop-file-utils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, glib, libintl }:
++{ stdenv, fetchurl, fetchpatch, pkgconfig, glib, libintl }:
+ 
+ with stdenv.lib;
+ 
+@@ -10,6 +10,14 @@ stdenv.mkDerivation rec {
+     sha256 = "119kj2w0rrxkhg4f9cf5waa55jz1hj8933vh47vcjipcplql02bc";
+   };
+ 
++  patches = [
++    # Makes font a recognized media type. Committed upstream, but no release has been made.
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/xdg/desktop-file-utils/commit/92af4108750ceaf4191fd54e255885c7d8a78b70.patch";
++      sha256 = "14sqy10p5skp6hv4hgiwnj9hpr460250x42k5z0390l6nr6gahsq";
++    })
++  ];
++
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ glib libintl ];
+ 
