@@ -1,30 +1,41 @@
 From: "Ashijit Pramanik" <ashijit007@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] smlnj: 110.84 includes a new implementation of Abstract Syntax Description Library (ASDL). Adding it as a required source.
-Date: Sat, 17 Nov 2018 07:20:56 +0000
-Message-ID: <50489.patch.273aa1ff815d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] manticore: 2017-08-22 -> 2018-09-29
+Date: Sat, 17 Nov 2018 07:20:57 +0000
+Message-ID: <50489.patch.6ed379f77f08@nixpkgs.nixlore.dev>
 In-Reply-To: <50489@nixpkgs.nixlore.dev>
 References: <50489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50489/commits/273aa1ff815dcdf4a40d2ce38eff9ecf27e89bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50489/commits/6ed379f77f087fbba6c7899ded53c314b95519f4
 X-GitHub-Login: nalbyuites
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/smlnj/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/compilers/manticore/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/smlnj/default.nix b/pkgs/development/compilers/smlnj/default.nix
-index a14d48c10b9d..a2a03328b6de 100644
---- a/pkgs/development/compilers/smlnj/default.nix
-+++ b/pkgs/development/compilers/smlnj/default.nix
-@@ -26,6 +26,7 @@ let
-     { url = "${baseurl}/smlnj-c.tgz";             sha256 = "1sgfdnvkqa6wmwg027wg8lvg7zxq36p83bkymy8qkjdlxhxm2nhl"; }
-     { url = "${baseurl}/doc.tgz";                 sha256 = "083h5h937gkhfq3xk982vmng903c83d98yh5fps53f62wib99mhf"; }
-     { url = "${baseurl}/boot.x86-unix.tgz";       sha256 = "10nf79jzmv64ag8c11fxd9ggw21a9kdn9shqkiz1kni3lq63p7m2"; }
-+    { url = "${baseurl}/asdl.tgz";                sha256 = "13jvdgv63h4s8p9q563hyisbz464y88y2flvwyxvi1n11lh15rwb"; }
-   ];
- in stdenv.mkDerivation {
-   name = "smlnj-${version}";
+diff --git a/pkgs/development/compilers/manticore/default.nix b/pkgs/development/compilers/manticore/default.nix
+index 2c8fe1866120..efbf8561b7ff 100644
+--- a/pkgs/development/compilers/manticore/default.nix
++++ b/pkgs/development/compilers/manticore/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, fetchFromGitHub, coreutils, autoreconfHook, smlnj }:
+ 
+ let
+-  rev= "f8e08c89dd98b7b8dba318d245dcd4abd3328ae2";
++  rev= "47273c463fc3c5d0a0ae655cf75a4700bdb020b4";
+ in stdenv.mkDerivation rec {
+   name = "manticore-${version}";
+-  version = "2017.08.22";
++  version = "2018.09.29";
+  
+   src = fetchFromGitHub {
+     owner = "ManticoreProject";
+     repo = "manticore";
+-    sha256 = "06icq0qdzwyzbsyms53blxpb9i26n2vn7ci8p9xvvnq687hxhr73";
++    sha256 = "1prrgp7ldkdnrdbj224qqkirw8bj72460ix97c96fy264j9c97cn";
+     inherit rev;
+   };
+ 
