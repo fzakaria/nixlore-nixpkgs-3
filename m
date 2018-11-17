@@ -1,33 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Add openconnect pa
-Date: Sat, 17 Nov 2018 19:54:35 +0000
-Message-ID: <50513.rc234419322@nixpkgs.nixlore.dev>
-In-Reply-To: <50513.patch.88eb07017fde@nixpkgs.nixlore.dev>
-References: <50513@nixpkgs.nixlore.dev> <50513.patch.88eb07017fde@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: 20170425 -> unstable-2018-03-25
+Date: Sat, 17 Nov 2018 19:54:43 +0000
+Message-ID: <50517.c439643265@nixpkgs.nixlore.dev>
+In-Reply-To: <50517@nixpkgs.nixlore.dev>
+References: <50517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50513#discussion_r234419322
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50517#issuecomment-439643265
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openconnect_pa/default.nix b/pkgs/tools/networking/openconnect_pa/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "dlenski";
-> +    repo = "openconnect";
-> +    rev = "e5fe063a087385c5b157ad7a9a3fa874181f6e3b";
-> +    sha256 = "0ywacqs3nncr2gpjjcz2yc9c6v4ifjssh0vb07h0qff06whqhdax"; 
-> +  };
-> +
-> +
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50517&attempt_id=43dc73d4-972e-4def-8115-5fecf3a990d3)
 
-Looking at the other `openconnect` derivation I think it was a good idea to have
+Attempted: planner
 
+Partial log (click to expand)
 ```
-outputs = [ "out" "dev" ];
+shrinking /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib/planner/plugins/libhtml-plugin.so
+shrinking /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib/planner/storage-modules/libstorage-mrproject-1.so
+shrinking /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib/planner/file-modules/libmrp-xsl.so
+shrinking /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib/planner/file-modules/libmrp-xml.so
+shrinking /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib/libplanner-1.so.0.0.0
+gzipping man pages under /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/lib  /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325/bin
+patching script interpreter paths in /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325
+checking for references to /build in /nix/store/7d7g2faag48i573fgdfsd4knly6ihraz-planner-unstable-20180325...
 ```
-
-To lighten it a bit.
