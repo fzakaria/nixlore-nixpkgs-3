@@ -1,17 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 13:41:46 +0000
-Message-ID: <50492.c439617811@nixpkgs.nixlore.dev>
-In-Reply-To: <50492@nixpkgs.nixlore.dev>
-References: <50492@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] exiv2: 0.26.x -> 0.27.x
+Date: Sat, 17 Nov 2018 13:48:33 +0000
+Message-ID: <50496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#issuecomment-439617811
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50496
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well thats one upside of not having documentation I guess. Nothing to update.
+###### Motivation for this change
+fix for #50369
 
-Should we then do the same thing with `fetchFrom...`? Would be good for consistency and I feel like those are used more often than `fetchgit` (although a grep through the repository tells me otherwise).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions (nix-docker)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50496
+base-commit: a4e098519b33c1cdda41d55fc30d9a0a7782bf0d
