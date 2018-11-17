@@ -1,34 +1,33 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graalvm8: add passthru.home
-Date: Sat, 17 Nov 2018 18:17:09 +0000
-Message-ID: <50515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graalvm8: add passthru.home
+Date: Sat, 17 Nov 2018 18:17:10 +0000
+Message-ID: <50515.patch.27157e364a64@nixpkgs.nixlore.dev>
+In-Reply-To: <50515@nixpkgs.nixlore.dev>
+References: <50515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50515/commits/27157e364a64db132f38638430d735785efd8cf5
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I've tried to setup graalvm8 as the default jre with a packageOverrides. However some derivations  like sbt require jre.home.
-
-###### Things done
-added graalvm8.home
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+jre.home is required by other derivations like sbt
 ---
+ pkgs/development/compilers/graalvm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50515
-base-commit: 864e943ece15134051f3b8cbe2efdec2f6c11fef
+diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
+index a35143b43496..4d7938967696 100644
+--- a/pkgs/development/compilers/graalvm/default.nix
++++ b/pkgs/development/compilers/graalvm/default.nix
+@@ -262,6 +262,9 @@ in rec {
+       ./helloworld
+       ./helloworld | fgrep 'Hello World'
+     '';
++
++    passthru.home = graalvm8;
++
+     meta = with stdenv.lib; {
+       homepage = https://github.com/oracle/graal;
+       description = "High-Performance Polyglot VM";
