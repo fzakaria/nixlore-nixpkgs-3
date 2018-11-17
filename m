@@ -1,31 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "chessai" <chessai1996@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] Update pkgs/tools/networking/openconnect_pa/default.nix
-Date: Sat, 17 Nov 2018 16:43:58 +0000
-Message-ID: <50513.patch.b8ff9f5cf195@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] add outsputs 'out' and 'dev'
+Date: Sat, 17 Nov 2018 16:43:59 +0000
+Message-ID: <50513.patch.2517ca5488e8@nixpkgs.nixlore.dev>
 In-Reply-To: <50513@nixpkgs.nixlore.dev>
 References: <50513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50513/commits/b8ff9f5cf195467e68496f99d1036ac6f22f4b3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50513/commits/2517ca5488e83f83178ad964c3bf88b97b6d741d
 X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: chessai <chessai@users.noreply.github.com>
 ---
- pkgs/tools/networking/openconnect_pa/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/networking/openconnect_pa/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/networking/openconnect_pa/default.nix b/pkgs/tools/networking/openconnect_pa/default.nix
-index 83e7cac14f10..5b74614cb31d 100644
+index 5b74614cb31d..4fbae644f18d 100644
 --- a/pkgs/tools/networking/openconnect_pa/default.nix
 +++ b/pkgs/tools/networking/openconnect_pa/default.nix
-@@ -15,7 +15,6 @@ in stdenv.mkDerivation {
-     sha256 = "0ywacqs3nncr2gpjjcz2yc9c6v4ifjssh0vb07h0qff06whqhdax"; 
-   };
+@@ -8,6 +8,8 @@ let
+ in stdenv.mkDerivation {
+   inherit name;
  
--  outputs = [ "out" ];
- 
-   preConfigure = ''
-       export PKG_CONFIG=${pkgconfig}/bin/pkg-config
++  outputs = [ "out" "dev" ];
++
+   src = fetchFromGitHub {
+     owner = "dlenski";
+     repo = "openconnect";
