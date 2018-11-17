@@ -1,38 +1,47 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome3.gnome-desktop: fix path substitution
-Date: Sat, 17 Nov 2018 15:30:35 +0000
-Message-ID: <50507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome3.gnome-desktop: fix path substitution
+Date: Sat, 17 Nov 2018 15:30:36 +0000
+Message-ID: <50507.patch.35c64e56c795@nixpkgs.nixlore.dev>
+In-Reply-To: <50507@nixpkgs.nixlore.dev>
+References: <50507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50507/commits/35c64e56c795c114d68135abe3911b042b1f95d1
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes https://github.com/NixOS/nixpkgs/issues/50494
-
-I'll add the same fix to the gnome 3.30 PR.
-
-###### Things done
-
-Checked that thumbnail generation works in nautilus.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`substituteAll` intentionally doesn't work with all caps:
+https://github.com/NixOS/nixpkgs/issues/28086
 ---
+ pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch | 2 +-
+ pkgs/desktops/gnome-3/core/gnome-desktop/default.nix            | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50507
-base-commit: 34ff87e288e06601e42ccb45b3cff9c3300fe0b5
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch b/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
+index ee9b012b6e45..59191bddd9af 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/bubblewrap-paths.patch
+@@ -8,7 +8,7 @@
+ -	    "--ro-bind", "/usr", "/usr",
+ -	    "--ro-bind", "/lib", "/lib",
+ -	    "--ro-bind", "/lib64", "/lib64",
+-+	    "@BUBBLEWRAP_BIN@",
+++	    "@bubblewrap_bin@",
+ +      "--ro-bind", "/nix/store", "/nix/store",
+  	    "--proc", "/proc",
+  	    "--dev", "/dev",
+diff --git a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+index d6402a3b5b6c..d0a05c8b296a 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-desktop/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     (substituteAll {
+       src = ./bubblewrap-paths.patch;
+-      BUBBLEWRAP_BIN = "${bubblewrap}/bin/bwrap";
++      bubblewrap_bin = "${bubblewrap}/bin/bwrap";
+     })
+   ];
+ 
