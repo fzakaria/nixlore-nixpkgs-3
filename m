@@ -1,38 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] gImageReader: remove enchant dependency
-Date: Sat, 17 Nov 2018 22:49:39 +0000
-Message-ID: <50528.patch.902ef17e05b8@nixpkgs.nixlore.dev>
-In-Reply-To: <50528@nixpkgs.nixlore.dev>
-References: <50528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gutenberg: 0.4.2 -> zola: 0.5.0
+Date: Sat, 17 Nov 2018 22:55:55 +0000
+Message-ID: <50529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528/commits/902ef17e05b8b0211ac310f6d73559b65408185b
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50529
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gImageReader/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+https://www.vincentprouillet.com/blog/releasing-zola-0-5-0/
+[Changelog](https://github.com/getzola/zola/blob/master/CHANGELOG.md#050-2018-11-17)
 
-diff --git a/pkgs/applications/misc/gImageReader/default.nix b/pkgs/applications/misc/gImageReader/default.nix
-index ec867854dfb9..18998f1fe095 100644
---- a/pkgs/applications/misc/gImageReader/default.nix
-+++ b/pkgs/applications/misc/gImageReader/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, libuuid
- , sane-backends, podofo, libjpeg, djvulibre, libxmlxx3, libzip, tesseract
--, enchant, intltool, poppler, json-glib
-+, intltool, poppler, json-glib
- , ninja
- , python3
- 
-@@ -37,7 +37,6 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    enchant
-     libxmlxx3
-     libzip
-     libuuid
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50529
+base-commit: 866b1dbedaf84a0cc5721c475ec4196dc76ae906
