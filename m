@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add spruned application and nixos module
-Date: Sat, 17 Nov 2018 21:14:11 +0000
-Message-ID: <50382.c439648101@nixpkgs.nixlore.dev>
-In-Reply-To: <50382@nixpkgs.nixlore.dev>
-References: <50382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixopsUnstable: 1.6.1pre2622_f10999a -> 1.6.1pre2706_d5ad09c
+Date: Sat, 17 Nov 2018 21:25:12 +0000
+Message-ID: <50525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50382#issuecomment-439648101
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50525
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50382&attempt_id=55e89fad-f110-4c93-af1c-6eae168ec45c)
+This fixes evaluation with the latest master.
+See also https://github.com/NixOS/nixpkgs/issues/50419
 
-Attempted: python, spruned
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-/build/spruned-0.0.4b4
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4/lib  /nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4/bin
-patching script interpreter paths in /nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4
-checking for references to /build in /nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4...
-wrapping `/nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4/bin/spruned'...
-/nix/store/74b1xd5srd6ja54xwznvbrd5hcfl6k1n-python-2.7.15
-/nix/store/7wdz2lh5c751594wi002z1vlbjri5v4r-spruned-0.0.4b4
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50525
+base-commit: 1156427ac06b017c5589d2661c9a55032f705e3f
