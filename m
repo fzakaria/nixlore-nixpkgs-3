@@ -1,23 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS services: When to have a package option
-Date: Sat, 17 Nov 2018 17:10:03 +0000
-Message-ID: <50476.c439631982@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 17:17:21 +0000
+Message-ID: <50476.c439632482@nixpkgs.nixlore.dev>
 In-Reply-To: <50476@nixpkgs.nixlore.dev>
 References: <50476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-439631982
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-439632482
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Essentially echoing @7c6f434c with some details:
+@7c6f434c that's fair, but I take it you don't think we should add options willy nilly without any regard for whether they make sense? All I really ask is for *some* justification. It doesn't have to make sense for everybody, but it has to make sense (realistically) for somebody.
 
-The overlay system provides a single global overlay. There is no way to say that you want one service to use an overridden version and for another you don't, which is actually something I use currently. 
+I see several general claims that overriding a specific package only for a specific module is useful but few concrete examples. For it to be a general policy I'd hope we could agree that it has to make sense more often than not.
 
-There are workarounds for that too, but your proposed solution is inferior. 
-
-AFAIK, I need to fork the module in order to modify it to my needs in that case. Having a package option means I need to fork less often, which is what most people probably want. 
-
-P.S. Kind of curious as to what @7c6f434c is using.
+I think there are real costs associated with greater variability implied by adding options beyond eval time, and so that there is a benefit to being selective about what is added.
