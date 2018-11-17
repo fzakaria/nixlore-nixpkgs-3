@@ -1,13 +1,13 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rustc: build with system llvm and jemalloc
-Date: Sat, 17 Nov 2018 10:59:36 +0000
-Message-ID: <49557.rc234404638@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 11:04:22 +0000
+Message-ID: <49557.rc234404757@nixpkgs.nixlore.dev>
 In-Reply-To: <49557.rc229913577@nixpkgs.nixlore.dev>
 References: <49557@nixpkgs.nixlore.dev> <49557.rc229913577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#discussion_r234404638
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49557#discussion_r234404757
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    forceBundledLLVM = true;
 > +    withBundledLLVM = false;
 
-Is everything from their llvm fork upstream now? That was the main reason for this IIRC.
+They only seem to merge pull requests from changes that have been before in llvm.
