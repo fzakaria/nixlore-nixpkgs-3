@@ -1,33 +1,25 @@
-From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graalvm8: add passthru.home
-Date: Sat, 17 Nov 2018 18:17:10 +0000
-Message-ID: <50515.patch.27157e364a64@nixpkgs.nixlore.dev>
-In-Reply-To: <50515@nixpkgs.nixlore.dev>
-References: <50515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos: switch the package installation prefix from `nixos.` to `nixpkgs.`
+Date: Sat, 17 Nov 2018 18:25:19 +0000
+Message-ID: <50427.c439637451@nixpkgs.nixlore.dev>
+In-Reply-To: <50427@nixpkgs.nixlore.dev>
+References: <50427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50515/commits/27157e364a64db132f38638430d735785efd8cf5
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50427#issuecomment-439637451
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jre.home is required by other derivations like sbt
----
- pkgs/development/compilers/graalvm/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+How does this change, minor for bigger computers, impact weaker computers with low memory?
 
-diff --git a/pkgs/development/compilers/graalvm/default.nix b/pkgs/development/compilers/graalvm/default.nix
-index a35143b43496..4d7938967696 100644
---- a/pkgs/development/compilers/graalvm/default.nix
-+++ b/pkgs/development/compilers/graalvm/default.nix
-@@ -262,6 +262,9 @@ in rec {
-       ./helloworld
-       ./helloworld | fgrep 'Hello World'
-     '';
-+
-+    passthru.home = graalvm8;
-+
-     meta = with stdenv.lib; {
-       homepage = https://github.com/oracle/graal;
-       description = "High-Performance Polyglot VM";
+Some of the smallest ec2 instances can already not instantantiate  nixpkgs.
+
+> On Nov 17, 2018, at 13:07, zimbatm <notifications@github.com> wrote:
+>
+> This PR has changed from switching the channel name to tweaking ~/.nix-defexpr to allow the unification of prefixes during nix-env -iA installs. I updated the PR description to reflect the new approach. This makes the PR backward-compatible and allows us to update and simplify the documentation.
+>
+> —
+> You are receiving this because your review was requested.
+> Reply to this email directly, view it on GitHub, or mute the thread.
