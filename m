@@ -1,24 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 13:14:22 +0000
-Message-ID: <50492.rc234408188@nixpkgs.nixlore.dev>
-In-Reply-To: <50492.patch.312b2e14a7f2@nixpkgs.nixlore.dev>
-References: <50492@nixpkgs.nixlore.dev> <50492.patch.312b2e14a7f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/installer: add missing system.extraDependencies
+Date: Sat, 17 Nov 2018 13:15:50 +0000
+Message-ID: <50392.c439616097@nixpkgs.nixlore.dev>
+In-Reply-To: <50392@nixpkgs.nixlore.dev>
+References: <50392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#discussion_r234408188
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50392#issuecomment-439616097
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -45,11 +45,17 @@ in
->  
->  assert deepClone -> leaveDotGit;
->  
-> -if md5 != "" then
-> +if rev != null && tag != null then
-> +  throw "fetchgit cannot take both tag and name arguments"
+Oh indeed, trying it again my desktop config finishes in less than 15 seconds… weird. I guess something somewhere made my config take more than 1 minute to evaluate… maybe some non-pinned IFD somewhere that triggered a download at eval time that no longer occurs? I can't remember anything like this, but…
 
-`name` is also mutually exclusive with `tag` and `rev` right?
+Anyway, sorry for the false flag and thank you for the fix!
