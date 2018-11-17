@@ -1,27 +1,31 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/clightning: init module
-Date: Sat, 17 Nov 2018 22:59:20 +0000
-Message-ID: <50531.rc234424165@nixpkgs.nixlore.dev>
-In-Reply-To: <50531.patch.22c48d88016f@nixpkgs.nixlore.dev>
-References: <50531@nixpkgs.nixlore.dev> <50531.patch.22c48d88016f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Repology fixes
+Date: Sat, 17 Nov 2018 23:02:08 +0000
+Message-ID: <50528.c439653974@nixpkgs.nixlore.dev>
+In-Reply-To: <50528@nixpkgs.nixlore.dev>
+References: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50531#discussion_r234424165
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439653974
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/clightning.nix b/nixos/modules/services/networking/clightning.nix
-> @@ -0,0 +1,108 @@
-> [...]
-> +
-> +
-> +
-> +        type = types.attrsOf (types.submodule {
-> +          options = {
-> +
-> +            dataDir = mkOption {
-> +              type = types.path;
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=62962e59-01fe-4ece-b2ff-44f581b17c31)
 
-forgot default here
+The following builds were skipped because they don't evaluate on x86_64-darwin: feedreader, fwts, librepo, libskk, libsolv, ostree
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
