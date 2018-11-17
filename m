@@ -1,18 +1,29 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.0.1 PyPlot module compile fails: UndefVarError: v not defined
-Date: Sat, 17 Nov 2018 14:41:49 +0000
-Message-ID: <50415.c439622121@nixpkgs.nixlore.dev>
-In-Reply-To: <50415@nixpkgs.nixlore.dev>
-References: <50415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-relay module: init
+Date: Sat, 17 Nov 2018 14:53:33 +0000
+Message-ID: <50499.rc234410769@nixpkgs.nixlore.dev>
+In-Reply-To: <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
+References: <50499@nixpkgs.nixlore.dev> <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50415#issuecomment-439622121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50499#discussion_r234410769
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, use python3 instead, python2 fails for some reason:
-```bash
-nix-shell -p julia_10 'python3.withPackages (p: [ p.matplotlib ])' curl --pure --run julia -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/b8bb8638f3230097c03c88c06d05f3767f4c3d88.tar.gz
-```
+> diff --git a/nixos/modules/services/networking/syncthing-relay.nix b/nixos/modules/services/networking/syncthing-relay.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +      default = 22070;
+> +      description = ''
+> +        Port to listen on for serving the relay status API.
+> +      '';
+> +    };
+> +
+> +    openFirewall = mkOption {
+> +      type = types.bool;
+
+There is some controversy regarding such options actually https://github.com/NixOS/nixpkgs/pull/50256#pullrequestreview-173762690
+
+Both sides have good points
