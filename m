@@ -1,23 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS services: When to have a package option
-Date: Sat, 17 Nov 2018 17:56:19 +0000
-Message-ID: <50476.c439635381@nixpkgs.nixlore.dev>
-In-Reply-To: <50476@nixpkgs.nixlore.dev>
-References: <50476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.06.14 -> 0.09.46
+Date: Sat, 17 Nov 2018 18:04:33 +0000
+Message-ID: <50506.c439635963@nixpkgs.nixlore.dev>
+In-Reply-To: <50506@nixpkgs.nixlore.dev>
+References: <50506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-439635381
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50506#issuecomment-439635963
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm About overlays — maybe in general, given discussions like #43266 not everyone fully trusts overlays for all use cases. And we usually ship a single client+server package and people might want to override the two parts independently.
+For future reference, this is the Darwin failure:
+```log
+shim.c:276:9: warning: implicit declaration of function 'getentropy' is invalid in C99 [-Wimplicit-function-declaration]
+        return getentropy(buff, buflen);
+               ^
+1 warning generated.
+[...]
+LD stress-ng
+Undefined symbols for architecture x86_64:
+  "_getentropy", referenced from:
+      _shim_getrandom in shim.o
+ld: symbol(s) not found for architecture x86_64
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+````
 
-You are not alone in thinking there is a cost — different people get different levels of annoyance from having to deal with an interface with many optional knobs, and also from not having access to obvious knobs. I guess we never had a Nix* survery to know the local shape of the distribution (there is a weird enough selection criterion that I don't expect general population studies of option paralysis, cost of choice etc. to apply)
-
-Of course, reminding people about `disabledModules` to replace a single module (like in https://github.com/NixOS/nixpkgs/issues/46464 discussion) is useful.
-
-@coretemp I guess explicitly saying what service you are talking about might help to discuss specifics.
-
-Re: P.S. — feel free to email me or open an issue about lack of documentation against my `lang-os` repo or something; by the way, there you can find an example of grabbing things out of a separate NixOS import — maybe this can be combined with overriding Nixpkgs in a reimport of NixOS for some intents.
+It seems similar to [this Python issue](https://bugs.python.org/issue28676) but `stress-ng.h` already contains :
+```c
+#if defined(__APPLE__)
+#include <sys/random.h>
+#endif
+```
+Don't know much about Darwin so for now I'll just revert to marking this package Linux-only.
