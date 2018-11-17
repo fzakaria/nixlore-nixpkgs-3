@@ -1,32 +1,42 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Wael M. Nasreddine" <wael.nasreddine@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corgi: 0.2.3 -> 0.2.4
-Date: Sat, 17 Nov 2018 06:37:33 +0000
-Message-ID: <50488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corgi: 0.2.3 -> 0.2.4
+Date: Sat, 17 Nov 2018 06:37:34 +0000
+Message-ID: <50488.patch.fb3e78af88b3@nixpkgs.nixlore.dev>
+In-Reply-To: <50488@nixpkgs.nixlore.dev>
+References: <50488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50488/commits/fb3e78af88b302751bbf805bc31cac9a5109f3f3
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/corgi/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50488
-base-commit: 8d4f8a6d2680817291455e032b215f9c42d37b50
+diff --git a/pkgs/development/tools/corgi/default.nix b/pkgs/development/tools/corgi/default.nix
+index 94596ab68afa..b7772dd659fa 100644
+--- a/pkgs/development/tools/corgi/default.nix
++++ b/pkgs/development/tools/corgi/default.nix
+@@ -2,15 +2,16 @@
+ 
+ buildGoPackage rec {
+   name = "corgi-${rev}";
+-  rev = "v0.2.3";
++  rev = "v0.2.4";
+ 
+   goPackagePath = "github.com/DrakeW/corgi";
+ 
+   src = fetchFromGitHub {
++    inherit rev;
++
+     owner = "DrakeW";
+     repo = "corgi";
+-    inherit rev;
+-    sha256 = "0ahwpyd6dac04qw2ak51xfbwkr42sab1gkhh52i7hlcy12jpwl8q";
++    sha256 = "0h9rjv1j129n1ichwpiiyspgim1273asi3s6hgizvbc75gbbb8fn";
+   };
+ 
+   goDeps = ./deps.nix;
