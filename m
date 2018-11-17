@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops broken in master
-Date: Sat, 17 Nov 2018 21:26:16 +0000
-Message-ID: <50419.c439648821@nixpkgs.nixlore.dev>
-In-Reply-To: <50419@nixpkgs.nixlore.dev>
-References: <50419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixopsUnstable: 1.6.1pre2622_f10999a -> 1.6.1pre2706_d5ad09c
+Date: Sat, 17 Nov 2018 21:26:30 +0000
+Message-ID: <50525.c439648835@nixpkgs.nixlore.dev>
+In-Reply-To: <50525@nixpkgs.nixlore.dev>
+References: <50525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50419#issuecomment-439648821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50525#issuecomment-439648835
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I update nixopsUnstable in this pr: https://github.com/NixOS/nixpkgs/pull/50525
+cc @Izorkin please test.
