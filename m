@@ -1,54 +1,57 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_07/10]_feedreader:_2.2_=E2=86=92_2.4.1?=
-Date: Sat, 17 Nov 2018 22:49:36 +0000
-Message-ID: <50528.patch.52d10bcdc6f6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_08/10]_createrepo=5Fc:_0.11.0_=E2=86=92_0.11.1?=
+Date: Sat, 17 Nov 2018 22:49:37 +0000
+Message-ID: <50528.patch.8c10401e69c8@nixpkgs.nixlore.dev>
 In-Reply-To: <50528@nixpkgs.nixlore.dev>
 References: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528/commits/52d10bcdc6f6d1291a5b26d6775b14876ae907c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528/commits/8c10401e69c8fbf5b720c4c3cacff5d698a55414
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/feedreaders/feedreader/default.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../package-management/createrepo_c/default.nix    | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/feedreader/default.nix b/pkgs/applications/networking/feedreaders/feedreader/default.nix
-index 158b02cff5b9..bb64c8378969 100644
---- a/pkgs/applications/networking/feedreaders/feedreader/default.nix
-+++ b/pkgs/applications/networking/feedreaders/feedreader/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, vala_0_40, gettext, python3
- , appstream-glib, desktop-file-utils, glibcLocales, wrapGAppsHook
--, curl, glib, gnome3, gst_all_1, json-glib, libnotify, libsecret, sqlite
-+, curl, glib, gnome3, gst_all_1, json-glib, libnotify, libsecret, sqlite, gumbo
- }:
+diff --git a/pkgs/tools/package-management/createrepo_c/default.nix b/pkgs/tools/package-management/createrepo_c/default.nix
+index f6314b655294..0a0cae32dcf5 100644
+--- a/pkgs/tools/package-management/createrepo_c/default.nix
++++ b/pkgs/tools/package-management/createrepo_c/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, bzip2, expat, glib, curl, libxml2, python2, rpm, openssl, sqlite, file, xz, pcre, bash-completion }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, bzip2, expat, glib, curl, libxml2, python3, rpm, openssl, sqlite, file, xz, pcre, bash-completion }:
  
- let
-   pname = "FeedReader";
--  version = "2.2";
-+  version = "2.4.1";
- in stdenv.mkDerivation {
-   name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+-  rev  = "0.11.0";
+-  name = "createrepo_c-${rev}";
++  name = "createrepo_c-${version}";
++  version = "0.11.1";
  
-@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
-     owner = "jangernert";
-     repo = pname;
-     rev = "v" + version;
--    sha256 = "17588hsa7xv92ba55kmbyvnijypp373yrly48kbc391wadp1z939";
-+    sha256 = "1fk2iiqwvrw58hpp96xypr4wh1sq15aixnz4760mnfynhjq5s3jh";
+   src = fetchFromGitHub {
+-    inherit rev;
+     owner  = "rpm-software-management";
+     repo   = "createrepo_c";
+-    sha256 = "1w9yynj8mxhw714gvgr0fibfks584b4y0n4vjckcf7y97cpdhjkn";
++    rev    = version;
++    sha256 = "0cmysc7gdd2czagl4drfh9gin6aa2847vgi30a3p0cfqvczf9cm6";
    };
  
-   nativeBuildInputs = [
-@@ -22,7 +22,7 @@ in stdenv.mkDerivation {
-   ];
+   patches = [
+@@ -20,12 +20,12 @@ stdenv.mkDerivation rec {
+     substituteInPlace CMakeLists.txt \
+       --replace '@BASHCOMP_DIR@' "$out/share/bash-completion/completions"
+     substituteInPlace src/python/CMakeLists.txt \
+-      --replace "@PYTHON_INSTALL_PATH@" "$out/${python2.sitePackages}"
++      --replace "@PYTHON_INSTALL_DIR@" "$out/${python3.sitePackages}"
+   '';
  
-   buildInputs = [
--    curl glib json-glib libnotify libsecret sqlite
-+    curl glib json-glib libnotify libsecret sqlite gumbo
-   ] ++ (with gnome3; [
-     gtk libgee libpeas libsoup rest webkitgtk gnome-online-accounts
-     gsettings-desktop-schemas
+   nativeBuildInputs = [ cmake pkgconfig ];
+ 
+-  buildInputs = [ bzip2 expat glib curl libxml2 python2 rpm openssl sqlite file xz pcre bash-completion ];
++  buildInputs = [ bzip2 expat glib curl libxml2 python3 rpm openssl sqlite file xz pcre bash-completion ];
+ 
+   meta = with stdenv.lib; {
+     description = "C implementation of createrepo";
