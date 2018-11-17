@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
-Date: Sat, 17 Nov 2018 22:44:28 +0000
-Message-ID: <50527.c439653060@nixpkgs.nixlore.dev>
-In-Reply-To: <50527@nixpkgs.nixlore.dev>
-References: <50527@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Repology fixes
+Date: Sat, 17 Nov 2018 22:49:29 +0000
+Message-ID: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#issuecomment-439653060
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50527&attempt_id=6d9722c5-7c26-469f-a9cf-c9bbb2d05fb1)
+###### Motivation for this change
+Some manual fixes for update failures https://discourse.nixos.org/t/nixpkgs-update-r-ryantm-logs/1464
 
-Attempted: glib, ninja
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev/lib  /nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev/bin
-patching script interpreter paths in /nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev
-/nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev/bin/glib-gettextize: interpreter directive changed from " /bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
-/nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev/bin/gdbus-codegen: interpreter directive changed from "/usr/bin/env /nix/store/bvzs2rgp66nk5fgna8ilvln8pa0p0jcn-python-2.7.15/bin/python" to "/nix/store/bvzs2rgp66nk5fgna8ilvln8pa0p0jcn-python-2.7.15/bin/python"
-checking for references to /build/ in /nix/store/d14iwxq31f52awsh1bqsvlf4m4wqh2by-glib-2.56.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/c6rmg4ys7lgbq9dmadmf23ghmjn9pl1d-glib-2.56.0-devdoc
-strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/c6rmg4ys7lgbq9dmadmf23ghmjn9pl1d-glib-2.56.0-devdoc
-checking for references to /build/ in /nix/store/c6rmg4ys7lgbq9dmadmf23ghmjn9pl1d-glib-2.56.0-devdoc...
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50528
+base-commit: b9066431b0b48a5b08954e5cf2e9c61e91845e27
