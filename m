@@ -1,37 +1,42 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "Eric Wolf" <ericwolf42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib/fixed-points.nix: add an example for extends
-Date: Sat, 17 Nov 2018 23:05:56 +0000
-Message-ID: <50532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib/fixed-points.nix: add an example for extends
+Date: Sat, 17 Nov 2018 23:05:57 +0000
+Message-ID: <50532.patch.3cc83dffca97@nixpkgs.nixlore.dev>
+In-Reply-To: <50532@nixpkgs.nixlore.dev>
+References: <50532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50532/commits/3cc83dffca97e1da710ccc90777b3d3961ab3230
 X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
  - helped me understand how extends works, hopefully it can help others too
-
-###### Motivation for this change
-
-Just add an example for how extends unfolds, so one can easier
-understand how it works.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/fixed-points.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50532
-base-commit: 0b3f50f844e2a6b507b18d7c5259bb850b382f87
+diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+index 13e053b5aa7d..7169c46fcbbc 100644
+--- a/lib/fixed-points.nix
++++ b/lib/fixed-points.nix
+@@ -41,6 +41,18 @@ rec {
+   # think of it as an infix operator `g extends f` that mimics the syntax from
+   # Java. It may seem counter-intuitive to have the "base class" as the second
+   # argument, but it's nice this way if several uses of `extends` are cascaded.
++  #
++  # To get a better understanding how `extends` turns a function with a fix
++  # point (the package set we start with) into a new function with a different fix
++  # point (the desired packages set) lets just see, how `extends g f`
++  # unfolds with `g` and `f` defined above:
++  #
++  # extends g f = self: let super = f self; in super // g self super;
++  #             = self: let super = { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; }; in super // g self super
++  #             = self: { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; } // g self { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; }
++  #             = self: { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; } // { foo = "foo" + " + "; }
++  #             = self: { foo = "foo + "; bar = "bar"; foobar = self.foo + self.bar; }
++  #
+   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
+ 
+   # Compose two extending functions of the type expected by 'extends'
