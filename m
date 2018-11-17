@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
-Date: Sat, 17 Nov 2018 23:25:25 +0000
-Message-ID: <50527.c439655155@nixpkgs.nixlore.dev>
-In-Reply-To: <50527@nixpkgs.nixlore.dev>
-References: <50527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt59.qtwebkit: fix build on Darwin
+Date: Sat, 17 Nov 2018 23:32:43 +0000
+Message-ID: <50521.c439655507@nixpkgs.nixlore.dev>
+In-Reply-To: <50521@nixpkgs.nixlore.dev>
+References: <50521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#issuecomment-439655155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50521#issuecomment-439655507
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50527&attempt_id=ce1e60e3-fa09-4206-b416-67c7670b1faf)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50521&attempt_id=948d169b-67e5-4f15-82d4-0135eee877ab)
 
-Attempted: glib, ninja
+Attempted: qt59.qtwebkit
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/nhnja8qs96wdi7rcs9ry4ngz64bcg08r-xnu-osx-10.11.6.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/a65ml2k3yv1rxjs4i6qdnfpbc3g3syy1-IOKit-osx-10.11.6.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/51ypy2bdwxw87ck5vz4sn4zj6vdly0v7-configd-osx-10.8.5.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/08lmrn8y8x55gr99dkilmmqn3r93a040-python-2.7.15.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/a8zcr6j44s9fw3l6n6nilfx4i1yaas8d-asciidoc-8.6.9.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hzdz4rg2fsacfc02iv6n9j72fpx40bcn-glib-2.56.0.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/cckwidc5lap1xkmgcdj826pa7bhfgcgq-libxml2-2.9.8.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/p6hxvdaw0vkkjyfpb0p5ynhz91krgy0x-libxslt-1.1.32.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/iv06k5yi180jk4d07l5qsvi9c7q75fhr-ninja-1.8.2.drv': 7 dependencies couldn't be built
-error: build of '/nix/store/hzdz4rg2fsacfc02iv6n9j72fpx40bcn-glib-2.56.0.drv', '/nix/store/iv06k5yi180jk4d07l5qsvi9c7q75fhr-ninja-1.8.2.drv' failed
+copying path '/nix/store/6ibm3ngqyx5xdwngrfpg29xfmb5im8s2-qtsvg-5.9.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/vamqvb5ax3lfvl66r0ll7wm71gajr4hk-qtxmlpatterns-5.9.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/3ihihxi137r0fhkhpgqx20rcy4azd6ym-qtdeclarative-5.9.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/p9r3702dcspvhp1zy7f6jb2dvpp1mx2n-qtlocation-5.9.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/yk1jq6c5vwlw91180aidc7kyw25blrrz-qtmultimedia-5.9.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/7f7zyg6i6ayzb76bqs35jj7jln0kkwcb-qtmultimedia-5.9.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/zmrj27l5c6bxrdk9x859kx1ngb9nqizj-qtsensors-5.9.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/iw7zfxnbzshgy2xm9iyzssv8h8jjqdx5-qtlocation-5.9.3-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/rmk32wsq9rhlwjpwf5g7h94gyb07gh8i-qtwebkit-5.9.1' from 'https://cache.nixos.org'...
+/nix/store/rmk32wsq9rhlwjpwf5g7h94gyb07gh8i-qtwebkit-5.9.1
 ```
