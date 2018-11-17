@@ -1,33 +1,46 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "Svein Ove Aas" <sveina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] modularity: Document the ability to use non-files in imports
-Date: Sat, 17 Nov 2018 15:01:50 +0000
-Message-ID: <50503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] modularity: Document the ability to use non-files in imports
+Date: Sat, 17 Nov 2018 15:01:51 +0000
+Message-ID: <50503.patch.27229119482a@nixpkgs.nixlore.dev>
+In-Reply-To: <50503@nixpkgs.nixlore.dev>
+References: <50503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50503/commits/27229119482a0b8a962ad408bb14b4eb2801cb22
 X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There are no examples of using anything but files in the imports list. Users might be confused into thinking that's all that's possible.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/configuration/modularity.xml | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50503
-base-commit: dfd77bc26f62c230f136b255692f34ec7773c680
+diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
+index 298ffd661f67..0f674bfdd751 100644
+--- a/nixos/doc/manual/configuration/modularity.xml
++++ b/nixos/doc/manual/configuration/modularity.xml
+@@ -127,4 +127,23 @@ nix-repl> map (x: x.hostName) config.<xref linkend="opt-services.httpd.virtualHo
+ [ "example.org" "example.gov" ]
+ </screen>
+  </para>
++
++ <para>
++   While abstracting your configuration, you may find it useful to generate
++   modules using code, instead of writing files. This is also an option; the
++   below would have the same effect as importing a file which sets those
++   options.
++   <screen>
++     { config, pkgs, ... }:
++
++     let netConfig = { hostName }: {
++       networking.hostName = hostName;
++       networking.useDHCP = false;
++    };
++
++    in
++
++    { imports = [ (netConfig "nixos.localdomain") ]; }
++  </screen>
++</para>
+ </section>
