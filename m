@@ -1,20 +1,33 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia 1.0.1 PyPlot module compile fails: UndefVarError: v not defined
-Date: Sat, 17 Nov 2018 15:01:44 +0000
-Message-ID: <50415.c439623404@nixpkgs.nixlore.dev>
-In-Reply-To: <50415@nixpkgs.nixlore.dev>
-References: <50415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] modularity: Document the ability to use non-files in imports
+Date: Sat, 17 Nov 2018 15:01:50 +0000
+Message-ID: <50503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50415#issuecomment-439623404
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50503
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well your attempt at getting this to work has gotten us *further*, but not quite at the finishing line yet, as I get this output from the final line, `plot(x,y)`, in the above series of commands:
-```julia
-1-element Array{PyCall.PyObject,1}:
- PyObject <matplotlib.lines.Line2D object at 0x7f15e4102c88>
-```
-but no plot window appears.
+###### Motivation for this change
+There are no examples of using anything but files in the imports list. Users might be confused into thinking that's all that's possible.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50503
+base-commit: dfd77bc26f62c230f136b255692f34ec7773c680
