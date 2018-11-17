@@ -1,45 +1,54 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_06/10]_fwts:_18.07.00_=E2=86=92_18.11.00?=
-Date: Sat, 17 Nov 2018 22:49:35 +0000
-Message-ID: <50528.patch.333313d4de27@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_07/10]_feedreader:_2.2_=E2=86=92_2.4.1?=
+Date: Sat, 17 Nov 2018 22:49:36 +0000
+Message-ID: <50528.patch.52d10bcdc6f6@nixpkgs.nixlore.dev>
 In-Reply-To: <50528@nixpkgs.nixlore.dev>
 References: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528/commits/333313d4de27987c531b86fd744f525fb1247fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528/commits/52d10bcdc6f6d1291a5b26d6775b14876ae907c0
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/fwts/default.nix | 8 ++++----
+ .../networking/feedreaders/feedreader/default.nix         | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/fwts/default.nix b/pkgs/os-specific/linux/fwts/default.nix
-index e54ab7bcba73..1e16725af3f9 100644
---- a/pkgs/os-specific/linux/fwts/default.nix
-+++ b/pkgs/os-specific/linux/fwts/default.nix
-@@ -1,18 +1,18 @@
- { stdenv, fetchzip, autoreconfHook, pkgconfig, glib, libtool, pcre
--, json_c, flex, bison, dtc, pciutils, dmidecode, iasl }:
-+, json_c, flex, bison, dtc, pciutils, dmidecode, iasl, libbsd }:
+diff --git a/pkgs/applications/networking/feedreaders/feedreader/default.nix b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+index 158b02cff5b9..bb64c8378969 100644
+--- a/pkgs/applications/networking/feedreaders/feedreader/default.nix
++++ b/pkgs/applications/networking/feedreaders/feedreader/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchFromGitHub, meson, ninja, pkgconfig, vala_0_40, gettext, python3
+ , appstream-glib, desktop-file-utils, glibcLocales, wrapGAppsHook
+-, curl, glib, gnome3, gst_all_1, json-glib, libnotify, libsecret, sqlite
++, curl, glib, gnome3, gst_all_1, json-glib, libnotify, libsecret, sqlite, gumbo
+ }:
  
- stdenv.mkDerivation rec {
-   name = "fwts-${version}";
--  version = "18.07.00";
-+  version = "18.11.00";
+ let
+   pname = "FeedReader";
+-  version = "2.2";
++  version = "2.4.1";
+ in stdenv.mkDerivation {
+   name = "${pname}-${version}";
  
-   src = fetchzip {
-     url = "http://fwts.ubuntu.com/release/fwts-V${version}.tar.gz";
--    sha256 = "11fc26k1k98i1rv1jw9ahbbal7p7cl6wxy967a7ixs330q5ry1lb";
-+    sha256 = "14dxw0ny5z681kz4dpm2phyanr2q4c8fqml3mhdr1mb2ndrrwqgz";
-     stripRoot = false;
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     owner = "jangernert";
+     repo = pname;
+     rev = "v" + version;
+-    sha256 = "17588hsa7xv92ba55kmbyvnijypp373yrly48kbc391wadp1z939";
++    sha256 = "1fk2iiqwvrw58hpp96xypr4wh1sq15aixnz4760mnfynhjq5s3jh";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig libtool ];
--  buildInputs = [ glib pcre json_c flex bison dtc pciutils dmidecode iasl ];
-+  buildInputs = [ glib pcre json_c flex bison dtc pciutils dmidecode iasl libbsd ];
+   nativeBuildInputs = [
+@@ -22,7 +22,7 @@ in stdenv.mkDerivation {
+   ];
  
-   postPatch = ''
-     substituteInPlace src/lib/include/fwts_binpaths.h --replace "/usr/bin/lspci"      "${pciutils}/bin/lspci"
+   buildInputs = [
+-    curl glib json-glib libnotify libsecret sqlite
++    curl glib json-glib libnotify libsecret sqlite gumbo
+   ] ++ (with gnome3; [
+     gtk libgee libpeas libsoup rest webkitgtk gnome-online-accounts
+     gsettings-desktop-schemas
