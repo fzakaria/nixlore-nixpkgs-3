@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: switch the package installation prefix from `nixos.` to `nixpkgs.`
-Date: Sat, 17 Nov 2018 12:52:56 +0000
-Message-ID: <50427.c439614468@nixpkgs.nixlore.dev>
-In-Reply-To: <50427@nixpkgs.nixlore.dev>
-References: <50427@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0.1 PyPlot module compile fails: UndefVarError: v not defined
+Date: Sat, 17 Nov 2018 12:53:01 +0000
+Message-ID: <50415.c439614474@nixpkgs.nixlore.dev>
+In-Reply-To: <50415@nixpkgs.nixlore.dev>
+References: <50415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50427#issuecomment-439614468
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50415#issuecomment-439614474
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's evaluated twice when using `nix-env -qaP`. It went from 7s to 12s on my system. Since it will be replaced I think it's alright. For example `nix search` is not affected by that change either.
+Well, I'll be ....ed, your approach does seem to build right. It's merely my approach of installing Julia with `nix-env -i julia` (which does install Julia 1.0.1, Nix says that when it is installing it and Julia reports its version as 1.0.1, which makes this even more perplexing) and then installing PyPlot that is causing this error.
