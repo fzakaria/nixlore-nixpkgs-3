@@ -1,34 +1,239 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: move system.autoUpgrade
-Date: Sat, 17 Nov 2018 12:58:37 +0000
-Message-ID: <50495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: move system.autoUpgrade
+Date: Sat, 17 Nov 2018 12:58:38 +0000
+Message-ID: <50495.patch.7b9a553e21d5@nixpkgs.nixlore.dev>
+In-Reply-To: <50495@nixpkgs.nixlore.dev>
+References: <50495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50495/commits/7b9a553e21d53069a86600d9274c0201ee06767e
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is not part of the installer. I am trying to clean things a little in the nixos/modules/installer section.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is not installer-specific
 ---
+ .../modules/installer/tools/auto-upgrade.nix  | 92 -------------------
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/tasks/auto-upgrade.nix          | 92 +++++++++++++++++++
+ 3 files changed, 93 insertions(+), 93 deletions(-)
+ delete mode 100644 nixos/modules/installer/tools/auto-upgrade.nix
+ create mode 100644 nixos/modules/tasks/auto-upgrade.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50495
-base-commit: 31adf332170f37cb47aa3b80560a35b4ffc97dc8
+diff --git a/nixos/modules/installer/tools/auto-upgrade.nix b/nixos/modules/installer/tools/auto-upgrade.nix
+deleted file mode 100644
+index 7b756b70e2fc..000000000000
+--- a/nixos/modules/installer/tools/auto-upgrade.nix
++++ /dev/null
+@@ -1,92 +0,0 @@
+-{ config, lib, pkgs, ... }:
+-
+-with lib;
+-
+-let cfg = config.system.autoUpgrade; in
+-
+-{
+-
+-  options = {
+-
+-    system.autoUpgrade = {
+-
+-      enable = mkOption {
+-        type = types.bool;
+-        default = false;
+-        description = ''
+-          Whether to periodically upgrade NixOS to the latest
+-          version. If enabled, a systemd timer will run
+-          <literal>nixos-rebuild switch --upgrade</literal> once a
+-          day.
+-        '';
+-      };
+-
+-      channel = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        example = https://nixos.org/channels/nixos-14.12-small;
+-        description = ''
+-          The URI of the NixOS channel to use for automatic
+-          upgrades. By default, this is the channel set using
+-          <command>nix-channel</command> (run <literal>nix-channel
+-          --list</literal> to see the current value).
+-        '';
+-      };
+-
+-      flags = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "-I" "stuff=/home/alice/nixos-stuff" "--option" "extra-binary-caches" "http://my-cache.example.org/" ];
+-        description = ''
+-          Any additional flags passed to <command>nixos-rebuild</command>.
+-        '';
+-      };
+-
+-      dates = mkOption {
+-        default = "04:40";
+-        type = types.str;
+-        description = ''
+-          Specification (in the format described by
+-          <citerefentry><refentrytitle>systemd.time</refentrytitle>
+-          <manvolnum>7</manvolnum></citerefentry>) of the time at
+-          which the update will occur.
+-        '';
+-      };
+-
+-    };
+-
+-  };
+-
+-  config = {
+-
+-    system.autoUpgrade.flags =
+-      [ "--no-build-output" ]
+-      ++ (if cfg.channel == null
+-          then [ "--upgrade" ]
+-          else [ "-I" "nixpkgs=${cfg.channel}/nixexprs.tar.xz" ]);
+-
+-    systemd.services.nixos-upgrade = {
+-      description = "NixOS Upgrade";
+-
+-      restartIfChanged = false;
+-      unitConfig.X-StopOnRemoval = false;
+-
+-      serviceConfig.Type = "oneshot";
+-
+-      environment = config.nix.envVars //
+-        { inherit (config.environment.sessionVariables) NIX_PATH;
+-          HOME = "/root";
+-        } // config.networking.proxy.envVars;
+-
+-      path = [ pkgs.gnutar pkgs.xz.bin config.nix.package.out ];
+-
+-      script = ''
+-        ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
+-      '';
+-
+-      startAt = optional cfg.enable cfg.dates;
+-    };
+-
+-  };
+-
+-}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2b7ee13ef71e..9ccb6dd205e4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -64,7 +64,6 @@
+   ./i18n/input-method/ibus.nix
+   ./i18n/input-method/nabi.nix
+   ./i18n/input-method/uim.nix
+-  ./installer/tools/auto-upgrade.nix
+   ./installer/tools/tools.nix
+   ./misc/assertions.nix
+   ./misc/crashdump.nix
+@@ -802,6 +801,7 @@
+   ./system/boot/timesyncd.nix
+   ./system/boot/tmp.nix
+   ./system/etc/etc.nix
++  ./tasks/auto-upgrade.nix
+   ./tasks/bcache.nix
+   ./tasks/cpu-freq.nix
+   ./tasks/encrypted-devices.nix
+diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
+new file mode 100644
+index 000000000000..7b756b70e2fc
+--- /dev/null
++++ b/nixos/modules/tasks/auto-upgrade.nix
+@@ -0,0 +1,92 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let cfg = config.system.autoUpgrade; in
++
++{
++
++  options = {
++
++    system.autoUpgrade = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to periodically upgrade NixOS to the latest
++          version. If enabled, a systemd timer will run
++          <literal>nixos-rebuild switch --upgrade</literal> once a
++          day.
++        '';
++      };
++
++      channel = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        example = https://nixos.org/channels/nixos-14.12-small;
++        description = ''
++          The URI of the NixOS channel to use for automatic
++          upgrades. By default, this is the channel set using
++          <command>nix-channel</command> (run <literal>nix-channel
++          --list</literal> to see the current value).
++        '';
++      };
++
++      flags = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "-I" "stuff=/home/alice/nixos-stuff" "--option" "extra-binary-caches" "http://my-cache.example.org/" ];
++        description = ''
++          Any additional flags passed to <command>nixos-rebuild</command>.
++        '';
++      };
++
++      dates = mkOption {
++        default = "04:40";
++        type = types.str;
++        description = ''
++          Specification (in the format described by
++          <citerefentry><refentrytitle>systemd.time</refentrytitle>
++          <manvolnum>7</manvolnum></citerefentry>) of the time at
++          which the update will occur.
++        '';
++      };
++
++    };
++
++  };
++
++  config = {
++
++    system.autoUpgrade.flags =
++      [ "--no-build-output" ]
++      ++ (if cfg.channel == null
++          then [ "--upgrade" ]
++          else [ "-I" "nixpkgs=${cfg.channel}/nixexprs.tar.xz" ]);
++
++    systemd.services.nixos-upgrade = {
++      description = "NixOS Upgrade";
++
++      restartIfChanged = false;
++      unitConfig.X-StopOnRemoval = false;
++
++      serviceConfig.Type = "oneshot";
++
++      environment = config.nix.envVars //
++        { inherit (config.environment.sessionVariables) NIX_PATH;
++          HOME = "/root";
++        } // config.networking.proxy.envVars;
++
++      path = [ pkgs.gnutar pkgs.xz.bin config.nix.package.out ];
++
++      script = ''
++        ${config.system.build.nixos-rebuild}/bin/nixos-rebuild switch ${toString cfg.flags}
++      '';
++
++      startAt = optional cfg.enable cfg.dates;
++    };
++
++  };
++
++}
