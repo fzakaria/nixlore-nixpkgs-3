@@ -1,19 +1,31 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh-add doesn't work anymore
-Date: Sat, 17 Nov 2018 15:02:58 +0000
-Message-ID: <50455.c439623492@nixpkgs.nixlore.dev>
-In-Reply-To: <50455@nixpkgs.nixlore.dev>
-References: <50455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netdata: 1.10.0 -> 1.11.0
+Date: Sat, 17 Nov 2018 15:03:18 +0000
+Message-ID: <50459.c439623518@nixpkgs.nixlore.dev>
+In-Reply-To: <50459@nixpkgs.nixlore.dev>
+References: <50459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-439623492
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50459#issuecomment-439623518
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what changed. If I run ``eval `ssh-agent`;ssh-add id_rsa``, it does work (which is the only way it is documented to work, AFAIK). 
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50459&attempt_id=c660ecce-e41c-46e3-88a4-f248914c10c6)
 
-The way I would like to see it work on NixOS is that ssh-add would be compiled to run whatever is required depending on configuration.nix such that the user (i.e. me) doesn't need to know about the details anymore. 
+Attempted: netdata
 
-So, perhaps there is no issue and this can be closed.
+Partial log (click to expand)
+```
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/tc-qos-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/python.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/node.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/fping.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/charts.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/charts.d.dryrun-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/cgroup-network-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+/nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/libexec/netdata/plugins.d/cgroup-name.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0...
+moving /nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/sbin/* to /nix/store/nfffla7iwygv0sqbpm3r1y2pibbxfcqj-netdata-1.11.0/bin
+```
