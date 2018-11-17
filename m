@@ -1,24 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 13:17:41 +0000
-Message-ID: <50492.rc234408286@nixpkgs.nixlore.dev>
-In-Reply-To: <50492.rc234408188@nixpkgs.nixlore.dev>
-References: <50492@nixpkgs.nixlore.dev> <50492.rc234408188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-file-utils: use patch for font media type
+Date: Sat, 17 Nov 2018 13:20:27 +0000
+Message-ID: <50493.r176053763@nixpkgs.nixlore.dev>
+In-Reply-To: <50493@nixpkgs.nixlore.dev>
+References: <50493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#discussion_r234408286
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50493#pullrequestreview-176053763
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -45,11 +45,17 @@ in
->  
->  assert deepClone -> leaveDotGit;
->  
-> -if md5 != "" then
-> +if rev != null && tag != null then
-> +  throw "fetchgit cannot take both tag and name arguments"
+Approved.
 
-Sorry, that was a mistake. `name` is independent of these arguments.
+Patch already accepted upstream, good comment explaining the reasoning. Looks good to me, thank you for fixing this :)
+
+Last release was a year ago, that really seems a bit long.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
