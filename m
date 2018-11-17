@@ -1,31 +1,31 @@
-From: "chessai" <chessai@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] add missing unstable
-Date: Sat, 17 Nov 2018 16:43:57 +0000
-Message-ID: <50513.patch.d79d7fbde9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Update pkgs/tools/networking/openconnect_pa/default.nix
+Date: Sat, 17 Nov 2018 16:43:58 +0000
+Message-ID: <50513.patch.b8ff9f5cf195@nixpkgs.nixlore.dev>
 In-Reply-To: <50513@nixpkgs.nixlore.dev>
 References: <50513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50513/commits/d79d7fbde9efcb8f74223acf56ebe586a69e4a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50513/commits/b8ff9f5cf195467e68496f99d1036ac6f22f4b3c
 X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: chessai <chessai@users.noreply.github.com>
 ---
- pkgs/tools/networking/openconnect_pa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/openconnect_pa/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/openconnect_pa/default.nix b/pkgs/tools/networking/openconnect_pa/default.nix
-index 827446fe78df..83e7cac14f10 100644
+index 83e7cac14f10..5b74614cb31d 100644
 --- a/pkgs/tools/networking/openconnect_pa/default.nix
 +++ b/pkgs/tools/networking/openconnect_pa/default.nix
-@@ -3,7 +3,7 @@
- assert (openssl != null) == (gnutls == null);
+@@ -15,7 +15,6 @@ in stdenv.mkDerivation {
+     sha256 = "0ywacqs3nncr2gpjjcz2yc9c6v4ifjssh0vb07h0qff06whqhdax"; 
+   };
  
- let
--  version = "2018-10-08";
-+  version = "unstable-2018-10-08";
-   name = "openconnect_pa-${version}";
- in stdenv.mkDerivation {
-   inherit name;
+-  outputs = [ "out" ];
+ 
+   preConfigure = ''
+       export PKG_CONFIG=${pkgconfig}/bin/pkg-config
