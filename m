@@ -1,42 +1,31 @@
-From: "Eric Wolf" <ericwolf42@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/fixed-points.nix: add an example for extends
-Date: Sat, 17 Nov 2018 23:05:57 +0000
-Message-ID: <50532.patch.3cc83dffca97@nixpkgs.nixlore.dev>
-In-Reply-To: <50532@nixpkgs.nixlore.dev>
-References: <50532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt59.qtwebkit: fix build on Darwin
+Date: Sat, 17 Nov 2018 23:07:17 +0000
+Message-ID: <50521.c439654254@nixpkgs.nixlore.dev>
+In-Reply-To: <50521@nixpkgs.nixlore.dev>
+References: <50521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50532/commits/3cc83dffca97e1da710ccc90777b3d3961ab3230
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50521#issuecomment-439654254
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - helped me understand how extends works, hopefully it can help others too
----
- lib/fixed-points.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50521&attempt_id=8035b112-f3a2-4ddf-a370-ac5d93b3e4aa)
 
-diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-index 13e053b5aa7d..7169c46fcbbc 100644
---- a/lib/fixed-points.nix
-+++ b/lib/fixed-points.nix
-@@ -41,6 +41,18 @@ rec {
-   # think of it as an infix operator `g extends f` that mimics the syntax from
-   # Java. It may seem counter-intuitive to have the "base class" as the second
-   # argument, but it's nice this way if several uses of `extends` are cascaded.
-+  #
-+  # To get a better understanding how `extends` turns a function with a fix
-+  # point (the package set we start with) into a new function with a different fix
-+  # point (the desired packages set) lets just see, how `extends g f`
-+  # unfolds with `g` and `f` defined above:
-+  #
-+  # extends g f = self: let super = f self; in super // g self super;
-+  #             = self: let super = { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; }; in super // g self super
-+  #             = self: { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; } // g self { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; }
-+  #             = self: { foo = "foo"; bar = "bar"; foobar = self.foo + self.bar; } // { foo = "foo" + " + "; }
-+  #             = self: { foo = "foo + "; bar = "bar"; foobar = self.foo + self.bar; }
-+  #
-   extends = f: rattrs: self: let super = rattrs self; in super // f self super;
- 
-   # Compose two extending functions of the type expected by 'extends'
+Attempted: qt5.qtwebkit
+
+Partial log (click to expand)
+```
+Call Stack (most recent call first):
+  Source/cmake/WebKitCommon.cmake:50 (include)
+  CMakeLists.txt:137 (include)
+
+
+-- Configuring incomplete, errors occurred!
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeOutput.log".
+See also "/tmp/nix-build-qtwebkit-5.212-alpha-01-26-2018.drv-0/source/build/CMakeFiles/CMakeError.log".
+builder for '/nix/store/fyi69y54k76nlanr5zcc2fmyy270q1cv-qtwebkit-5.212-alpha-01-26-2018.drv' failed with exit code 1
+error: build of '/nix/store/fyi69y54k76nlanr5zcc2fmyy270q1cv-qtwebkit-5.212-alpha-01-26-2018.drv' failed
+```
