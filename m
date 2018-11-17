@@ -1,30 +1,23 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gtk/icons: (re)build icon theme caches
-Date: Fri, 16 Nov 2018 20:59:28 +0000
-Message-ID: <48116.c439525510@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 10:54:05 +0000
+Message-ID: <48116.c439607867@nixpkgs.nixlore.dev>
 In-Reply-To: <48116@nixpkgs.nixlore.dev>
 References: <48116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#issuecomment-439525510
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48116#issuecomment-439607867
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The icon caches are needed by GTK applications (which are graphical applications) and may run in one of the GDK backends. [Running GTK+ Applications](https://developer.gnome.org/gtk3/stable/gtk-running.html) mentions the following backends:
+Right, _for now_ I pushed the approximation via `xserver.enable`.
 
-- **quartz** the native Quartz backend
-- **win32** the native backend for Microsoft Windows
-- **x11** the native backend for connecting to X11 servers.
-- **broadway** the Broadway backend for display in web browsers
-- **wayland** the Wayland backend for connecting to Wayland display servers
-- **mir** the Mir backend for connecting to Mir display servers
+Wayland probably works on NixOS.  Quartz and win32 are irrelevant for Nix**OS**; mir and broadway seem unlikely in this context.
 
-Which of these backends are supported in NixOS? Is there a module for each supported backend?
+#### Config design
 
->We could set it to true in xserver.nix. I did something similar for the XDG modules, but I wasn't brave enough to make the default be false, because no doubt some people are running with weird systems but still want GTK icons.
+Perhaps we need some profile or explicit option for most common "headless vs. desktop" code, but I'm afraid that needs more time to design and discuss, and perhaps it also needs nontrivial changes (possibly backwards incompatible).
 
-Is it plausible to disable it by default and enable it in module `xserver.nix`?
-
-Those running *with weird systems* without xserver but still wanting GTK icons could enable it explicitly.
+There's `nixos/modules/config/xdg/*` which pulls `shared-mime-info` and `desktop-file-utils`, there's been some discussion around udisks.  I expect that the two most common use cases of NixOS are (1) pure server, i.e. non-interactive, no need for any X or XDG, and (2) desktop/workstation which might _additionally_ provide server-like functions, i.e. you do want graphical display, all XDG, etc.  Our default ATM is halfway, and that seems bad &ndash; we do not enable X (nor wayland) by default and yet we pull XDG utilities and don't use `noXlibs`.
