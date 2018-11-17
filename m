@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.nose-cov: init at 1.6
-Date: Sat, 17 Nov 2018 11:52:18 +0000
-Message-ID: <50473.c439611023@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 11:53:48 +0000
+Message-ID: <50473.c439611114@nixpkgs.nixlore.dev>
 In-Reply-To: <50473@nixpkgs.nixlore.dev>
 References: <50473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50473#issuecomment-439611023
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50473#issuecomment-439611114
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50473&attempt_id=ef1cdebe-0e02-49d8-9c56-7573920a5cf3)
-
-Attempted: pythonPackages.nose-cov
-
-Partial log (click to expand)
-```
-reading manifest file 'nose_cov.egg-info/SOURCES.txt'
-reading manifest template 'MANIFEST.in'
-writing manifest file 'nose_cov.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/k6sw4gl5bwdjgv76ggcz7a3kipmsdv65-python2.7-nose-cov-1.6
-```
+@GrahamcOfBorg build python27Packages.nose-cov python36Packages.nose-cov
