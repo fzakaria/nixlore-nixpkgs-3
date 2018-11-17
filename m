@@ -1,15 +1,24 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 13:15:56 +0000
-Message-ID: <50492.r176053588@nixpkgs.nixlore.dev>
-In-Reply-To: <50492@nixpkgs.nixlore.dev>
-References: <50492@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 13:17:41 +0000
+Message-ID: <50492.rc234408286@nixpkgs.nixlore.dev>
+In-Reply-To: <50492.rc234408188@nixpkgs.nixlore.dev>
+References: <50492@nixpkgs.nixlore.dev> <50492.rc234408188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#pullrequestreview-176053588
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#discussion_r234408286
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good idea! This should probably be documented somewhere right? Will this also indirectly affect `fetchFromGitHub`?
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -45,11 +45,17 @@ in
+>  
+>  assert deepClone -> leaveDotGit;
+>  
+> -if md5 != "" then
+> +if rev != null && tag != null then
+> +  throw "fetchgit cannot take both tag and name arguments"
+
+Sorry, that was a mistake. `name` is independent of these arguments.
