@@ -1,15 +1,17 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: improved behavior with networking.enableIPv6=false
-Date: Mon, 08 Oct 2018 18:09:50 +0000
-Message-ID: <35841.closed.1539022190@nixpkgs.nixlore.dev>
-In-Reply-To: <35841@nixpkgs.nixlore.dev>
-References: <35841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] default to including "man" in outputsToInstall
+Date: Sat, 17 Nov 2018 22:09:28 +0000
+Message-ID: <35884.c439651174@nixpkgs.nixlore.dev>
+In-Reply-To: <35884@nixpkgs.nixlore.dev>
+References: <35884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35841
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35884#issuecomment-439651174
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-env-not-linking-man-pages-into-environment/1468/2
