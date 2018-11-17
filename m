@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hashcat: 4.2.1 -> 5.0.0
-Date: Sat, 17 Nov 2018 20:45:47 +0000
-Message-ID: <50523.c439646358@nixpkgs.nixlore.dev>
+Date: Sat, 17 Nov 2018 20:46:06 +0000
+Message-ID: <50523.c439646380@nixpkgs.nixlore.dev>
 In-Reply-To: <50523@nixpkgs.nixlore.dev>
 References: <50523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50523#issuecomment-439646358
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50523#issuecomment-439646380
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build hashcat
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50523&attempt_id=37a8f15d-ecbd-4f85-b678-fa26b308f344)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: hashcat
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
