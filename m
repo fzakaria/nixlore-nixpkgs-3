@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: 20170425 -> unstable-2018-03-25
-Date: Sat, 17 Nov 2018 19:58:24 +0000
-Message-ID: <50517.c439643479@nixpkgs.nixlore.dev>
-In-Reply-To: <50517@nixpkgs.nixlore.dev>
-References: <50517@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glogg: init at 1.1.4
+Date: Sat, 17 Nov 2018 20:00:13 +0000
+Message-ID: <50520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50517#issuecomment-439643479
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50520
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50517&attempt_id=ce35f121-059d-469f-ac1f-fa1f40de5d84)
+###### Motivation for this change
 
-Attempted: planner
+Missing tool
 
-Partial log (click to expand)
-```
-shrinking /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/lib/planner/plugins/libxmlplanner-plugin.so
-shrinking /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/lib/planner/plugins/libhtml-plugin.so
-shrinking /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/lib/planner/plugins/libmsp-plugin.so
-shrinking /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/lib/planner/storage-modules/libstorage-mrproject-1.so
-shrinking /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/bin/planner
-gzipping man pages under /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/lib  /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325/bin
-patching script interpreter paths in /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325
-checking for references to /build in /nix/store/fkfiml9w1r86wcb9mdzhrkyfzblb09wi-planner-unstable-20180325...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50520
+base-commit: 41391e9cd807373e1960344e9b4ee2588d172318
