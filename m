@@ -1,78 +1,60 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 11:47:01 +0000
-Message-ID: <50492.patch.312b2e14a7f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib: add escapeUriSegment
+Date: Sat, 17 Nov 2018 11:47:02 +0000
+Message-ID: <50492.patch.46dca0121474@nixpkgs.nixlore.dev>
 In-Reply-To: <50492@nixpkgs.nixlore.dev>
 References: <50492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492/commits/312b2e14a7f26d95e78ed1c0df968a841bdd0abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492/commits/46dca0121474275d539021f2fd2ebe86bfea3278
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While it is possible to pass `rev = tag` to fetchgit, it may result in ambiguity
-when here is a branch with the same name as the tag. To be sure, we need to use
-`rev = "refs/tags/${tag}"`.
-
-Since that is quite ugly, this commit introduces a shortcut, allowing us to just
-`inherit tag`.
 ---
- pkgs/build-support/fetchgit/default.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ lib/default.nix |  2 +-
+ lib/strings.nix | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-index 9fccc27ef632..8fc387a8e5e6 100644
---- a/pkgs/build-support/fetchgit/default.nix
-+++ b/pkgs/build-support/fetchgit/default.nix
-@@ -12,14 +12,14 @@
-       else "";
-   in "${if matched == null then base else builtins.head matched}${appendShort}";
- in
--{ url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? deepClone
-+{ url, tag ? null, rev ? null, md5 ? "", sha256 ? "", leaveDotGit ? deepClone
- , fetchSubmodules ? true, deepClone ? false
- , branchName ? null
--, name ? urlToName url rev
-+, name ? null
- , # Shell code executed after the file has been fetched
-   # successfully. This can do things like check or transform the file.
-   postFetch ? ""
--}:
-+} @ args:
+diff --git a/lib/default.nix b/lib/default.nix
+index d7a05fec8338..337aff488e70 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -82,7 +82,7 @@ let
+       concatImapStringsSep makeSearchPath makeSearchPathOutput
+       makeLibraryPath makeBinPath makePerlPath makeFullPerlPath optionalString
+       hasPrefix hasSuffix stringToCharacters stringAsChars escape
+-      escapeShellArg escapeShellArgs replaceChars lowerChars
++      escapeShellArg escapeShellArgs escapeUriSegment replaceChars lowerChars
+       upperChars toLower toUpper addContextFrom splitString
+       removePrefix removeSuffix versionOlder versionAtLeast getVersion
+       nameFromURL enableFeature enableFeatureAs withFeature
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 4d7fa1e774d5..8158e4e56d81 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -315,6 +315,23 @@ rec {
+   */
+   escapeNixString = s: escape ["$"] (builtins.toJSON s);
  
- /* NOTE:
-    fetchgit has one problem: git fetch only works for refs.
-@@ -45,11 +45,17 @@ in
- 
- assert deepClone -> leaveDotGit;
- 
--if md5 != "" then
-+if rev != null && tag != null then
-+  throw "fetchgit cannot take both tag and rev arguments"
-+else if md5 != "" then
-   throw "fetchgit does not support md5 anymore, please use sha256"
--else
-+else let
-+  revOrTag = if tag != null
-+    then "refs/tags/${tag}"
-+    else args.rev or "HEAD";
-+in
- stdenvNoCC.mkDerivation {
--  inherit name;
-+  name = args.name or (urlToName url revOrTag);
-   builder = ./builder.sh;
-   fetcher = "${./nix-prefetch-git}";  # This must be a string to ensure it's called with bash.
-   nativeBuildInputs = [git];
-@@ -58,7 +64,9 @@ stdenvNoCC.mkDerivation {
-   outputHashMode = "recursive";
-   outputHash = sha256;
- 
--  inherit url rev leaveDotGit fetchSubmodules deepClone branchName postFetch;
-+  rev = revOrTag;
++  /* Encode string for safe use in URI segments
 +
-+  inherit url leaveDotGit fetchSubmodules deepClone branchName postFetch;
- 
-   GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
- 
++     https://en.wikipedia.org/wiki/Percent-encoding
++
++     Type: string -> string
++
++     Example:
++       escapeUriSegment "foo/bar?baz=qux&quux=quuz#corge"
++       => "foo%2Fbar%3Fbaz%3Dqux%26quux%3Dquuz%23corge"
++  */
++  escapeUriSegment = arg:
++    let
++      raw = [ "%" "!" "#" "$" "&" "'" "(" ")" "*" "+" "," "/" ":" ";" "=" "?" "@" "[" "]" ];
++      encoded = [ "%%" "%21" "%23" "%24" "%26" "%27" "%28" "%29" "%2A" "%2B" "%2C" "%2F" "%3A" "%3B" "%3D" "%3F" "%40" "%5B" "%5D" ];
++    in
++      replaceStrings raw encoded (toString arg);
++
+   # Obsolete - use replaceStrings instead.
+   replaceChars = builtins.replaceStrings or (
+     del: new: s:
