@@ -1,17 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metrics.nix: add a metrick for the current number of packages as seen by nix-env
-Date: Sat, 17 Nov 2018 11:07:09 +0000
-Message-ID: <49863.r176050131@nixpkgs.nixlore.dev>
-In-Reply-To: <49863@nixpkgs.nixlore.dev>
-References: <49863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquidsoap: make it find ladspa plugins
+Date: Sat, 17 Nov 2018 14:20:04 +0000
+Message-ID: <49891.c439620551@nixpkgs.nixlore.dev>
+In-Reply-To: <49891@nixpkgs.nixlore.dev>
+References: <49891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49863#pullrequestreview-176050131
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49891#issuecomment-439620551
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+@GrahamcOfBorg build liquidsoap
