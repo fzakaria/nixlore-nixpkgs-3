@@ -1,42 +1,31 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] mr: fix src
-Date: Sat, 17 Nov 2018 10:19:35 +0000
-Message-ID: <50491.patch.980043347d74@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] vlc: fix build without qt5
+Date: Sat, 17 Nov 2018 10:19:36 +0000
+Message-ID: <50491.patch.e426758d0ecf@nixpkgs.nixlore.dev>
 In-Reply-To: <50491@nixpkgs.nixlore.dev>
 References: <50491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/980043347d7427fcdb7caf875446c8b0c6df8544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/e426758d0ecf601982b2d787723805c009aec87d
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tag was moved, the diff is fine.
 ---
- pkgs/applications/version-management/mr/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/video/vlc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/mr/default.nix b/pkgs/applications/version-management/mr/default.nix
-index 94979056b933..8150203814d0 100644
---- a/pkgs/applications/version-management/mr/default.nix
-+++ b/pkgs/applications/version-management/mr/default.nix
-@@ -1,13 +1,15 @@
- { stdenv, fetchgit, perl }:
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 6cba5236a5f1..2f0ce0afb156 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     find $out/lib/vlc/plugins -exec touch -d @1 '{}' ';'
+     $out/lib/vlc/vlc-cache-gen $out/vlc/plugins
+-
++  '' + optionalString withQt5 ''
+     remove-references-to -t "${qtbase.dev}" $out/lib/vlc/plugins/gui/libqt_plugin.so
+   '';
  
- stdenv.mkDerivation rec {
--  version = "1.20180726";
-   name = "mr-${version}";
-+  version = "1.20180726";
- 
-   src = fetchgit {
-     url = "git://myrepos.branchable.com/";
--    rev = "refs/tags/" + version;
--    sha256 = "15i9bs2i25l7ibv530ghy8280kklcgm5kr6j86s7iwcqqckd0czp";
-+    # the repository moved its tags at least once
-+    # when updating please continue using the revision hash here
-+    rev = "0ad7a17bb455de1fec3b2375c7aac72ab2a22ac4";
-+    sha256 = "0jphw61plm8cgklja6hs639xhdvxgvjwbr6jpvjwpp7hc5gmhms5";
-   };
- 
-   postPatch = ''
