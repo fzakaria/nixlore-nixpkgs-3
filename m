@@ -1,17 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/installer: add missing system.extraDependencies
-Date: Sat, 17 Nov 2018 11:58:18 +0000
-Message-ID: <50392.c439611377@nixpkgs.nixlore.dev>
-In-Reply-To: <50392@nixpkgs.nixlore.dev>
-References: <50392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktop-file-utils: use patch for font media type
+Date: Sat, 17 Nov 2018 12:10:00 +0000
+Message-ID: <50493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50392#issuecomment-439611377
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50493
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog: if I do that, it won't even evaluate (type check fails).  What I pushed seems to work as expected in the headless test and my desktop config (I did check before pushing).
+Upstream seems to release very slowly - this commit has been in for some
+time, but they haven't cut a new release.
 
-I don't know the module system well;  I tried to defer default definition into `config =`, but that seems not sufficient without further hacks, though that might be the best approach to try.  (I can have a look in the evening and/or tomorrow.)
+Fixes #50402.
+
+@matthewbauer
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50493
+base-commit: 31adf332170f37cb47aa3b80560a35b4ffc97dc8
