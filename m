@@ -1,53 +1,27 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: Allow passing modules in programmatically
-Date: Sat, 17 Nov 2018 14:13:44 +0000
-Message-ID: <50500.patch.9664f9b3bd3b@nixpkgs.nixlore.dev>
-In-Reply-To: <50500@nixpkgs.nixlore.dev>
-References: <50500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-relay module: init
+Date: Sat, 17 Nov 2018 14:15:31 +0000
+Message-ID: <50499.rc234409795@nixpkgs.nixlore.dev>
+In-Reply-To: <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
+References: <50499@nixpkgs.nixlore.dev> <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50500/commits/9664f9b3bd3b56e1a1a1e8982355d015909c6e22
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50499#discussion_r234409795
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/syncthing-relay.nix b/nixos/modules/services/networking/syncthing-relay.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +    systemd.services.syncthing-relay = {
+> +      description = "Syncthing relay service";
+> +      wantedBy = [ "multi-user.target" ];
+> +      after = [ "network.target" ];
+> +
+> +      serviceConfig = {
+> +        DynamicUser = true;
+> +        StateDirectory = builtins.baseNameOf dataDirectory;
 
-diff --git a/nixos/default.nix b/nixos/default.nix
-index 45da78e9261c..57f05383e102 100644
---- a/nixos/default.nix
-+++ b/nixos/default.nix
-@@ -1,18 +1,19 @@
- { configuration ? import ./lib/from-env.nix "NIXOS_CONFIG" <nixos-config>
- , system ? builtins.currentSystem
-+, modules ? []
- }:
- 
- let
- 
-   eval = import ./lib/eval-config.nix {
-     inherit system;
--    modules = [ configuration ];
-+    modules = [ configuration ] ++ modules;
-   };
- 
-   # This is for `nixos-rebuild build-vm'.
-   vmConfig = (import ./lib/eval-config.nix {
-     inherit system;
--    modules = [ configuration ./modules/virtualisation/qemu-vm.nix ];
-+    modules = [ configuration ./modules/virtualisation/qemu-vm.nix ] ++ modules;
-   }).config;
- 
-   # This is for `nixos-rebuild build-vm-with-bootloader'.
-@@ -22,7 +23,7 @@ let
-       [ configuration
-         ./modules/virtualisation/qemu-vm.nix
-         { virtualisation.useBootLoader = true; }
--      ];
-+      ] ++ modules;
-   }).config;
- 
- in
+`baseNameOf` is in the global scope, so `builtins.` isn't needed.
