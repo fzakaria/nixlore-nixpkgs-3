@@ -1,17 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "rmorey" <rmorey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/prometheus: check alertmanager configuration
-Date: Sat, 17 Nov 2018 22:27:01 +0000
-Message-ID: <49756.c439652131@nixpkgs.nixlore.dev>
-In-Reply-To: <49756@nixpkgs.nixlore.dev>
-References: <49756@nixpkgs.nixlore.dev>
+Subject: Re: ati_unfree + linux 4.9.x + GNOME3 = Unable to run X server
+Date: Sat, 17 Nov 2018 22:33:20 +0000
+Message-ID: <49726.c439652440@nixpkgs.nixlore.dev>
+In-Reply-To: <49726@nixpkgs.nixlore.dev>
+References: <49726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49756#issuecomment-439652131
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49726#issuecomment-439652440
+X-GitHub-Login: rmorey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the PR to contain the test for alertmanager. Since the empty alertmanager is not valid according to `amtool` I also changed the modules to requie either `configuration` or `configText` to be set.
-
-cc @WilliButz
+I'm also experiencing this issue. Any known workaround?
