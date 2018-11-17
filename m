@@ -1,15 +1,19 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: hardwire path to libGL.so.1
-Date: Sat, 17 Nov 2018 02:11:09 +0000
-Message-ID: <47175.c439579367@nixpkgs.nixlore.dev>
-In-Reply-To: <47175@nixpkgs.nixlore.dev>
-References: <47175@nixpkgs.nixlore.dev>
+Subject: Re: Unit ordering cycle
+Date: Sat, 17 Nov 2018 12:55:03 +0000
+Message-ID: <47474.c439614580@nixpkgs.nixlore.dev>
+In-Reply-To: <47474@nixpkgs.nixlore.dev>
+References: <47474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47175#issuecomment-439579367
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47474#issuecomment-439614580
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+I don't have any real issues, although tmp.mount complains, that
+"Directory /tmp to mount over is not empty, mounting anyway."
+, so I guess in principle there could/should be issues.
+
+I didn't find any fix till now, but its not my top priority atm.
