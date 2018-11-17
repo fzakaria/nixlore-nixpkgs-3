@@ -1,30 +1,31 @@
-From: "Svein Ove Aas" <sveina@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steam-run-native: Add gtk3
-Date: Sat, 17 Nov 2018 15:39:33 +0000
-Message-ID: <50508.patch.523f2ecbc4fe@nixpkgs.nixlore.dev>
-In-Reply-To: <50508@nixpkgs.nixlore.dev>
-References: <50508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stress-ng: 0.06.14 -> 0.09.46
+Date: Sat, 17 Nov 2018 15:39:44 +0000
+Message-ID: <50506.c439626043@nixpkgs.nixlore.dev>
+In-Reply-To: <50506@nixpkgs.nixlore.dev>
+References: <50506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50508/commits/523f2ecbc4fe571e7d8114ecb1ac4d0918ed5941
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50506#issuecomment-439626043
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/steam/chrootenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50506&attempt_id=426bdfe2-1059-416a-a313-31c1f62ebb60)
 
-diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
-index 2762155d63ce..567d03bde64e 100644
---- a/pkgs/games/steam/chrootenv.nix
-+++ b/pkgs/games/steam/chrootenv.nix
-@@ -129,6 +129,7 @@ in buildFHSUserEnv rec {
-     wayland
-     mesa_noglu
-     libxkbcommon
-+    gtk3
- 
-     # Other things from runtime
-     flac
+Attempted: stress-ng
+
+Partial log (click to expand)
+```
+cp -rp example-jobs/*.job /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46/share/stress-ng/example-jobs
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46
+shrinking /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46/bin/stress-ng
+gzipping man pages under /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46/bin
+patching script interpreter paths in /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46
+checking for references to /build in /nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46...
+/nix/store/dcbg05mgf101yzn4j56yz6b97jy4j4fi-stress-ng-0.09.46
+```
