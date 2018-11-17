@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Repology fixes
-Date: Sat, 17 Nov 2018 23:02:08 +0000
-Message-ID: <50528.c439653974@nixpkgs.nixlore.dev>
-In-Reply-To: <50528@nixpkgs.nixlore.dev>
-References: <50528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt59.qtwebkit: fix build on Darwin
+Date: Sat, 17 Nov 2018 23:02:48 +0000
+Message-ID: <50521.c439654015@nixpkgs.nixlore.dev>
+In-Reply-To: <50521@nixpkgs.nixlore.dev>
+References: <50521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439653974
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50521#issuecomment-439654015
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=62962e59-01fe-4ece-b2ff-44f581b17c31)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: feedreader, fwts, librepo, libskk, libsolv, ostree
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build qt5.qtwebkit
