@@ -1,17 +1,22 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 52: php-7.2.8: 1 advisory
-Date: Sat, 17 Nov 2018 16:00:19 +0000
-Message-ID: <50368.c439627396@nixpkgs.nixlore.dev>
-In-Reply-To: <50368@nixpkgs.nixlore.dev>
-References: <50368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: fix python plugins
+Date: Sat, 17 Nov 2018 16:02:20 +0000
+Message-ID: <50509.c439627527@nixpkgs.nixlore.dev>
+In-Reply-To: <50509@nixpkgs.nixlore.dev>
+References: <50509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50368#issuecomment-439627396
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50509#issuecomment-439627527
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ckauhaus BTW, two points to raise:
- * @Infinisil [points out](https://github.com/NixOS/nixpkgs/pull/50377#issuecomment-439626967) that 18.03 is now EOL, so I guess this should not have been flagged by vulnix
- * But actually darwin *was* affected by the vulnerability in 18.09 and unstable. I'm not sure, maybe it'd be possible to make vulnix evaluate with `stdenv.isDarwin` too? I must say I have no idea how it works internally.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50509&attempt_id=275dd127-93ed-470a-84fa-21230f163a65)
+
+Attempted: netdata
+
+Partial log (click to expand)
+```
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0
+```
