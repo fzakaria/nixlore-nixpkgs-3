@@ -1,33 +1,35 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] cmake_2_8: fix fetchpatch src
-Date: Sat, 17 Nov 2018 10:19:32 +0000
-Message-ID: <50491.patch.fe50c0c096c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] datefudge: fix src
+Date: Sat, 17 Nov 2018 10:19:33 +0000
+Message-ID: <50491.patch.1e7516a31c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <50491@nixpkgs.nixlore.dev>
 References: <50491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/fe50c0c096c5cc4063d1048e46666708779f48b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50491/commits/1e7516a31c2c5fc8eae2a2a84c5575005fe05096
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Old link no longer works. There're other broken patches in that file,
-but I was too lazy to investigate where one can download them now.
+Debian's anonscm is dead, they use a Gitlab instance now.
 ---
- pkgs/development/tools/build-managers/cmake/2.8.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/system/datefudge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/2.8.nix b/pkgs/development/tools/build-managers/cmake/2.8.nix
-index 8ab6b2c13ead..ac438080b9ab 100644
---- a/pkgs/development/tools/build-managers/cmake/2.8.nix
-+++ b/pkgs/development/tools/build-managers/cmake/2.8.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   patches =
-     [(fetchpatch { # see https://www.cmake.org/Bug/view.php?id=13959
-       name = "FindFreetype-2.5.patch";
--      url = "https://www.cmake.org/Bug/file_download.php?file_id=4660&type=bug";
-+      url = "https://public.kitware.com/Bug/file/4660/0001-Support-finding-freetype2-using-pkg-config.patch";
-       sha256 = "136z63ff83hnwd247cq4m8m8164pklzyl5i2csf5h6wd8p01pdkj";
-     })] ++
-     # Don't search in non-Nix locations such as /usr, but do search in our libc.
+diff --git a/pkgs/tools/system/datefudge/default.nix b/pkgs/tools/system/datefudge/default.nix
+index 2c2d778697a4..ca389a8e1b48 100644
+--- a/pkgs/tools/system/datefudge/default.nix
++++ b/pkgs/tools/system/datefudge/default.nix
+@@ -6,9 +6,9 @@ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+ 
+   src = fetchgit {
+-    sha256 = "1fmd05r00wx4zc90lbi804jl7xwdl11jq2a1kp5lqimk3yyvfw4c";
+-    url = "git://anonscm.debian.org/users/robert/datefudge.git";
++    url = "https://salsa.debian.org/debian/datefudge.git";
+     rev = "fe27db47a0f250fb56164114fff8ae8d5af47ab6";
++    sha256 = "1fmd05r00wx4zc90lbi804jl7xwdl11jq2a1kp5lqimk3yyvfw4c";
+   };
+ 
+   patchPhase = ''
