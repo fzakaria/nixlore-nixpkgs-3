@@ -1,17 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Disable nscd caching
-Date: Sat, 17 Nov 2018 22:21:36 +0000
-Message-ID: <50316.c439651823@nixpkgs.nixlore.dev>
-In-Reply-To: <50316@nixpkgs.nixlore.dev>
-References: <50316@nixpkgs.nixlore.dev>
+Subject: Re: nix repl :r does not actually seem to reload anything
+Date: Sat, 17 Nov 2018 22:23:04 +0000
+Message-ID: <50512.c439651917@nixpkgs.nixlore.dev>
+In-Reply-To: <50512@nixpkgs.nixlore.dev>
+References: <50512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#issuecomment-439651823
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50512#issuecomment-439651917
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because when I last tried it, `enable-cache no` means "don't handle via nscd but fall back to dlopen()".
-
-If you wrote a test for it isn't it a simple matter of running that with the change to see if it works or not?
+This is as issue with the package manager itself not nixpkgs, it's best to report it there instead https://github.com/NixOS/nix.
