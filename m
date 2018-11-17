@@ -1,35 +1,78 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fetchgit: add tag argument
-Date: Sat, 17 Nov 2018 11:47:00 +0000
-Message-ID: <50492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fetchgit: add tag argument
+Date: Sat, 17 Nov 2018 11:47:01 +0000
+Message-ID: <50492.patch.312b2e14a7f2@nixpkgs.nixlore.dev>
+In-Reply-To: <50492@nixpkgs.nixlore.dev>
+References: <50492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492/commits/312b2e14a7f26d95e78ed1c0df968a841bdd0abf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-While it is possible to pass `rev = tag` to `fetchgit`, it may result in ambiguity when here is a branch with the same name as the tag. To be sure, we need to use `rev = "refs/tags/${tag}"`.
+While it is possible to pass `rev = tag` to fetchgit, it may result in ambiguity
+when here is a branch with the same name as the tag. To be sure, we need to use
+`rev = "refs/tags/${tag}"`.
 
-Since that is quite ugly, this commit introduces a shortcut, allowing us to just `inherit tag`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since that is quite ugly, this commit introduces a shortcut, allowing us to just
+`inherit tag`.
 ---
+ pkgs/build-support/fetchgit/default.nix | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50492
-base-commit: a91a1eede5ef945c2df27a46e61e6d85586dcc1a
+diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+index 9fccc27ef632..8fc387a8e5e6 100644
+--- a/pkgs/build-support/fetchgit/default.nix
++++ b/pkgs/build-support/fetchgit/default.nix
+@@ -12,14 +12,14 @@
+       else "";
+   in "${if matched == null then base else builtins.head matched}${appendShort}";
+ in
+-{ url, rev ? "HEAD", md5 ? "", sha256 ? "", leaveDotGit ? deepClone
++{ url, tag ? null, rev ? null, md5 ? "", sha256 ? "", leaveDotGit ? deepClone
+ , fetchSubmodules ? true, deepClone ? false
+ , branchName ? null
+-, name ? urlToName url rev
++, name ? null
+ , # Shell code executed after the file has been fetched
+   # successfully. This can do things like check or transform the file.
+   postFetch ? ""
+-}:
++} @ args:
+ 
+ /* NOTE:
+    fetchgit has one problem: git fetch only works for refs.
+@@ -45,11 +45,17 @@ in
+ 
+ assert deepClone -> leaveDotGit;
+ 
+-if md5 != "" then
++if rev != null && tag != null then
++  throw "fetchgit cannot take both tag and rev arguments"
++else if md5 != "" then
+   throw "fetchgit does not support md5 anymore, please use sha256"
+-else
++else let
++  revOrTag = if tag != null
++    then "refs/tags/${tag}"
++    else args.rev or "HEAD";
++in
+ stdenvNoCC.mkDerivation {
+-  inherit name;
++  name = args.name or (urlToName url revOrTag);
+   builder = ./builder.sh;
+   fetcher = "${./nix-prefetch-git}";  # This must be a string to ensure it's called with bash.
+   nativeBuildInputs = [git];
+@@ -58,7 +64,9 @@ stdenvNoCC.mkDerivation {
+   outputHashMode = "recursive";
+   outputHash = sha256;
+ 
+-  inherit url rev leaveDotGit fetchSubmodules deepClone branchName postFetch;
++  rev = revOrTag;
++
++  inherit url leaveDotGit fetchSubmodules deepClone branchName postFetch;
+ 
+   GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+ 
