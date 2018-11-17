@@ -1,32 +1,31 @@
-From: "markuskowa" <markus.kowalewski@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/doc/manual/configuration/modularity.xml
-Date: Sat, 17 Nov 2018 15:01:52 +0000
-Message-ID: <50503.patch.9c1a6e6b7d9a@nixpkgs.nixlore.dev>
-In-Reply-To: <50503@nixpkgs.nixlore.dev>
-References: <50503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netdata: 1.10.0 -> 1.11.0
+Date: Sat, 17 Nov 2018 15:02:24 +0000
+Message-ID: <50459.c439623455@nixpkgs.nixlore.dev>
+In-Reply-To: <50459@nixpkgs.nixlore.dev>
+References: <50459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50503/commits/9c1a6e6b7d9a09822752bc751fedb590a0f24f90
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50459#issuecomment-439623455
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Baughn <svein@google.com>
----
- nixos/doc/manual/configuration/modularity.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50459&attempt_id=cd63b166-4619-4373-8d2a-488e2fa95e66)
 
-diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
-index 0f674bfdd751..cda36eba25c1 100644
---- a/nixos/doc/manual/configuration/modularity.xml
-+++ b/nixos/doc/manual/configuration/modularity.xml
-@@ -130,7 +130,7 @@ nix-repl> map (x: x.hostName) config.<xref linkend="opt-services.httpd.virtualHo
- 
-  <para>
-    While abstracting your configuration, you may find it useful to generate
--   modules using code, instead of writing files. This is also an option; the
-+   modules using code, instead of writing files. The example
-    below would have the same effect as importing a file which sets those
-    options.
-    <screen>
+Attempted: netdata
+
+Partial log (click to expand)
+```
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/python.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/tc-qos-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/alarm-email.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/fping.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/alarm-notify.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/cgroup-network-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/charts.d.dryrun-helper.sh: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/libexec/netdata/plugins.d/node.d.plugin: interpreter directive changed from "/usr/bin/env bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0...
+moving /nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/sbin/* to /nix/store/lrl54ygmarisd9p6jdx2f273m59ggp8q-netdata-1.11.0/bin
+```
