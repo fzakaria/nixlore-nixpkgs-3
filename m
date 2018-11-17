@@ -1,23 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Fix CVE-2018-17082 (release-18.09)
-Date: Sat, 17 Nov 2018 16:18:42 +0000
-Message-ID: <50505.c439628711@nixpkgs.nixlore.dev>
-In-Reply-To: <50505@nixpkgs.nixlore.dev>
-References: <50505@nixpkgs.nixlore.dev>
+Subject: Re: NixOS services: When to have a package option
+Date: Sat, 17 Nov 2018 16:19:16 +0000
+Message-ID: <50476.c439628752@nixpkgs.nixlore.dev>
+In-Reply-To: <50476@nixpkgs.nixlore.dev>
+References: <50476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50505#issuecomment-439628711
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50476#issuecomment-439628752
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50505&attempt_id=27221a1d-d1f3-4de2-bdc5-2a7e4b353dcf)
+@joachifm I guess a nontrivial subset of Nixpkgs/NixOS developers have experience that unchangeable defaults end up in a state not fitting our needs. This leads to the ideal of having a lot of knobs that can be ignored if everything acceptable, but provide an escape hatch if something exotic/complicated is desired. Then it turns out there are evaluation time issues…
 
-Attempted: php71, php72
-
-Partial log (click to expand)
-```
-/nix/store/yspq8pl08lhyvp5x8ppzakbnanqp4jn0-php-7.1.24
-/nix/store/3ra8ml2afilrmay5x0b77vy8x2l279bb-php-7.2.12
-```
+I might be wrong, as I don't use NixOS proper anymore, and I use only a reasonably small subset of NixOS module code. (A few unchangeable defaults ended p annoying me too much).
