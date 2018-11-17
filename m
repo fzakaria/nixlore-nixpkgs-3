@@ -1,45 +1,37 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gnome3.gexiv2: fix build with exiv2-0.27
-Date: Sat, 17 Nov 2018 13:48:39 +0000
-Message-ID: <50496.patch.f36a2adf824d@nixpkgs.nixlore.dev>
-In-Reply-To: <50496@nixpkgs.nixlore.dev>
-References: <50496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exiv2: backport 0.27-rc1 to 18.09
+Date: Sat, 17 Nov 2018 13:56:01 +0000
+Message-ID: <50497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50496/commits/f36a2adf824d38b971bfd15bab760ea51e83d8cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50497
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/misc/gexiv2/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+fixes #50369
 
-diff --git a/pkgs/desktops/gnome-3/misc/gexiv2/default.nix b/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
-index d74faf09fb7d..b29db933fb25 100644
---- a/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
-+++ b/pkgs/desktops/gnome-3/misc/gexiv2/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, meson, ninja, pkgconfig, exiv2, glib, gnome3, gobject-introspection, vala }:
-+{ stdenv, fetchurl, meson, ninja, pkgconfig, exiv2, glib, gnome3, gobject-introspection, vala
-+, fetchpatch
-+}:
- 
- let
-   pname = "gexiv2";
-@@ -12,6 +14,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1vf0zv92p9hybdhn7zx53h3ia53ph97a21xz8rfk877xlr5261l8";
-   };
- 
-+  patches = [
-+    (fetchpatch { # should be included in the following release
-+      name = "exiv-0.27-includes.diff";
-+      url = "https://gitlab.gnome.org/GNOME/gexiv2/commit/d8f96634e1df6.diff";
-+      sha256 = "144q23czbmrnfwhyc3s23ri33lf736a1a8mpq1rnmmk4ib1b8qg1";
-+    })
-+  ];
-+
-   preConfigure = ''
-     patchShebangs .
-   '';
+(cherry picked from commit bc88d15893529b0ebc522cd5cc358570c82c33e8)
+Reason: adresses security fixes for #50369
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions (nix-docker)
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50497
+base-commit: 3078bca9ed73dc058a90e283307ce26985a1a80d
