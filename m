@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.13.0.3 -> 0.13.0.4
-Date: Sat, 17 Nov 2018 02:37:28 +0000
-Message-ID: <50485.c439581162@nixpkgs.nixlore.dev>
-In-Reply-To: <50485@nixpkgs.nixlore.dev>
-References: <50485@nixpkgs.nixlore.dev>
+Subject: Re: Julia 1.0.1 PyPlot module compile fails: UndefVarError: v not defined
+Date: Sat, 17 Nov 2018 04:34:28 +0000
+Message-ID: <50415.c439587353@nixpkgs.nixlore.dev>
+In-Reply-To: <50415@nixpkgs.nixlore.dev>
+References: <50415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50485#issuecomment-439581162
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50415#issuecomment-439587353
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50485&attempt_id=b1b6f06b-ea14-4cc7-bc30-7fb593a4a5f4)
-
-Attempted: monero-gui
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4
-shrinking /nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4/bin/monero-wallet-gui
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4/bin
-patching script interpreter paths in /nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4
-checking for references to /build in /nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4...
-postPatchMkspecs
-postPatchMkspecs
-postPatchMkspecs
-/nix/store/6zbdx6vwy35fwvgbd7g24gpk08yl742c-monero-gui-0.13.0.4
-```
+My version of Julia is 1.0.1, Julia showed me it was running 1.0.1, that is one way I know, I also know because Nix said it was installing 1.0.1. Rather confused by this, which distro are you using?
