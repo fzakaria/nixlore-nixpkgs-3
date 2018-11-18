@@ -1,22 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] harfbuzzFull: fix CoreText support
-Date: Sun, 18 Nov 2018 22:45:16 +0000
-Message-ID: <50608.c439732870@nixpkgs.nixlore.dev>
-In-Reply-To: <50608@nixpkgs.nixlore.dev>
-References: <50608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.transaction: 2.3.0 -> 2.4.0
+Date: Sun, 18 Nov 2018 22:45:22 +0000
+Message-ID: <50586.merged.1542581122@nixpkgs.nixlore.dev>
+In-Reply-To: <50586@nixpkgs.nixlore.dev>
+References: <50586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50608#issuecomment-439732870
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50586
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50608&attempt_id=1e2ce583-70f9-429a-977b-f0297e56afa9)
-
-Attempted: harfbuzzFull
-
-Partial log (click to expand)
-```
-/nix/store/iba7jg6p5i4z6vjqd3aphvrszihkmswm-harfbuzz-icu-1.9.0
-```
+Merged into master as a0758c888ba0b3844af294708d2472d8dbd919d4.
