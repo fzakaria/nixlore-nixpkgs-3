@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.sseclient: 0.0.19 -> 0.0.20
-Date: Sun, 18 Nov 2018 14:02:26 +0000
-Message-ID: <50587.c439695144@nixpkgs.nixlore.dev>
-In-Reply-To: <50587@nixpkgs.nixlore.dev>
-References: <50587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.phonenumbers: 8.9.16 -> 8.10.0
+Date: Sun, 18 Nov 2018 14:05:19 +0000
+Message-ID: <50588.c439695396@nixpkgs.nixlore.dev>
+In-Reply-To: <50588@nixpkgs.nixlore.dev>
+References: <50588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50587#issuecomment-439695144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50588#issuecomment-439695396
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50587&attempt_id=a518bfe6-ca24-4801-bf06-6a6fdb0fde6a)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50588&attempt_id=7a5a49fd-f972-4b2f-912b-8239b849a3d3)
 
-Attempted: python36Packages.sseclient
+Attempted: python36Packages.phonenumbers
 
 Partial log (click to expand)
 ```
-platform linux -- Python 3.6.6, pytest-3.7.4, py-1.5.4, pluggy-0.7.1
-rootdir: /build/sseclient-0.0.20, inifile:
-plugins: backports.unittest-mock-1.4
-collected 13 items
+testUan (tests.examplenumberstest.ExampleNumbersTest) ... ok
+testVoicemail (tests.examplenumberstest.ExampleNumbersTest) ... ok
+testVoip (tests.examplenumberstest.ExampleNumbersTest) ... ok
+testWhitespaceInNationalPrefixForParsing (tests.examplenumberstest.ExampleNumbersTest) ... ok
 
-test_sseclient.py .............                                          [100%]
+----------------------------------------------------------------------
+Ran 26 tests in 2.125s
 
-========================== 13 passed in 0.38 seconds ===========================
-pytestcachePhase
-/nix/store/8r15fng156azd7gzz30vhhfiib8lvwbn-python3.6-sseclient-0.0.20
+OK
+/nix/store/7frk1nchiyq0yz3s3mlrnbabga84j3nr-python3.6-phonenumbers-8.10.0
 ```
