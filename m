@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python36Packages.qtawesome: 0.5.1 -> 0.5.2
-Date: Sun, 18 Nov 2018 16:08:53 +0000
-Message-ID: <50603.c439704088@nixpkgs.nixlore.dev>
-In-Reply-To: <50603@nixpkgs.nixlore.dev>
-References: <50603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdma-core: 20.1 -> 21
+Date: Sun, 18 Nov 2018 16:09:25 +0000
+Message-ID: <50576.c439704121@nixpkgs.nixlore.dev>
+In-Reply-To: <50576@nixpkgs.nixlore.dev>
+References: <50576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50603#issuecomment-439704088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50576#issuecomment-439704121
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50603&attempt_id=1913a933-9492-453a-8f1f-c2e76bc04b01)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50576&attempt_id=7e29f92d-1431-44a2-b570-195a45a180e9)
 
-Attempted: python36Packages.qtawesome
+Attempted: openmpi, infiniband-diags, opensm
 
 Partial log (click to expand)
 ```
-writing manifest file 'QtAwesome.egg-info/SOURCES.txt'
-running build_ext
-/nix/store/sk6rpjclkcqkfa037qwkfa6kligplax1-python3.6-QtPy-1.5.2/lib/python3.6/site-packages/qtpy/__init__.py:211: RuntimeWarning: Selected binding "pyqt5" could not be found, using "pyside"
-  'using "{}"'.format(initial_api, API), RuntimeWarning)
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/6nid78qnlxc3k5f3zib9l235jhhbh7v8-python3.6-QtAwesome-0.5.2
+/nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/ibstatus: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/check_lft_balance.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/0ingn8cwwnl84i374hcl6nafsm2c5m2p-perl-5.28.0/bin/perl"
+/nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/dump_mfts.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/ibidsverify.pl: interpreter directive changed from "/usr/bin/perl" to "/nix/store/0ingn8cwwnl84i374hcl6nafsm2c5m2p-perl-5.28.0/bin/perl"
+checking for references to /build in /nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0...
+wrapping /nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/ibfindnodesusing.pl
+wrapping /nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0/bin/ibidsverify.pl
+/nix/store/h624lzajj9c7dgsqyhbrlj05qwwp4mi2-openmpi-3.1.3
+/nix/store/br2n0p3rg5a924fg9xhc27hg4gqy40kk-infiniband-diags-2.1.0
+/nix/store/ylhz0zkjx0a01wzi84451qwzgpsl64kx-opensm-3.3.21
 ```
