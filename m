@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.guessit: 3.0.0 -> 3.0.3
-Date: Sun, 18 Nov 2018 20:44:39 +0000
-Message-ID: <50624.c439724321@nixpkgs.nixlore.dev>
-In-Reply-To: <50624@nixpkgs.nixlore.dev>
-References: <50624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.uranium: 3.4.1 -> 3.5.1
+Date: Sun, 18 Nov 2018 20:44:40 +0000
+Message-ID: <50584.c439724324@nixpkgs.nixlore.dev>
+In-Reply-To: <50584@nixpkgs.nixlore.dev>
+References: <50584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50624#issuecomment-439724321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50584#issuecomment-439724324
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50624&attempt_id=7ebd74d6-02ee-4cc0-9fb7-162308af74a6)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50584&attempt_id=dd5539b1-b072-4201-8f4a-0fe33be1ed68)
 
-Attempted: python36Packages.guessit
+Attempted: cura
 
 Partial log (click to expand)
 ```
-Successfully installed guessit-3.0.3
-/build/guessit-3.0.3
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3/lib  /nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3/bin
-patching script interpreter paths in /nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3
-checking for references to /build in /nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3...
-wrapping `/nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3/bin/guessit'...
-/nix/store/drjjw40jhnpwi0dvfl2gf91cgyk22gq9-python3.6-guessit-3.0.3
+shrinking RPATHs of ELF executables and libraries in /nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1/lib  /nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1/bin
+patching script interpreter paths in /nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1
+/nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1/bin/cura: interpreter directive changed from "/usr/bin/env python3" to "/nix/store/bwfygfcdvis9wd1c1v51xwnwhw1hx0a0-python3-3.6.6/bin/python3"
+checking for references to /build in /nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1...
+wrapping `/nix/store/a2xg8nlc8b61xdf01w5qhhvrqm9jfbx8-cura-3.4.1/bin/cura'...
+postPatchMkspecs
+postPatchMkspecs
 ```
