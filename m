@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Repology fixes
-Date: Sun, 18 Nov 2018 00:54:30 +0000
-Message-ID: <50528.c439659003@nixpkgs.nixlore.dev>
-In-Reply-To: <50528@nixpkgs.nixlore.dev>
-References: <50528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xercesc: disable SSE2 extension
+Date: Sun, 18 Nov 2018 00:54:36 +0000
+Message-ID: <50536.c439659009@nixpkgs.nixlore.dev>
+In-Reply-To: <50536@nixpkgs.nixlore.dev>
+References: <50536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439659003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50536#issuecomment-439659009
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=82950477-9b85-45ab-ab8e-cdec9f78b712)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50536&attempt_id=88e3073c-21f2-45b8-91cc-7b9f406dbe6f)
 
-Attempted: ario
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: createrepo_c, feedreader, fwts, gImageReader, librepo, libskk, libsolv, ostree
+Attempted: xercesc
 
 Partial log (click to expand)
 ```
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/c9kil87pwkravf0ck4yka3y11z8kjanz-ario-1.6
+shrinking /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/bin/EnumVal
+shrinking /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/bin/DOMPrint
+shrinking /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/bin/DOMCount
+shrinking /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/bin/CreateDOMDocument
+shrinking /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/lib/libxerces-c-3.2.so
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/lib  /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2/bin
+patching script interpreter paths in /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2
+checking for references to /build in /nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2...
+/nix/store/r48ils8z2knc2vvnw4x2k8gjmgpg6ggc-xerces-c-3.2.2
 ```
