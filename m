@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.plotly: 3.3.0 -> 3.4.0
-Date: Sun, 18 Nov 2018 20:22:11 +0000
-Message-ID: <50605.c439722602@nixpkgs.nixlore.dev>
-In-Reply-To: <50605@nixpkgs.nixlore.dev>
-References: <50605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.jsonref: 0.1 -> 0.2
+Date: Sun, 18 Nov 2018 20:24:59 +0000
+Message-ID: <50622.c439722822@nixpkgs.nixlore.dev>
+In-Reply-To: <50622@nixpkgs.nixlore.dev>
+References: <50622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50605#issuecomment-439722602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50622#issuecomment-439722822
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50605&attempt_id=ce82ce2e-72ee-42ed-9d23-5120e827591b)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50622&attempt_id=42e86f35-2e77-4226-8830-bfb4b25f0449)
 
-Attempted: python27Packages.plotly, python27Packages.cufflinks, python36Packages.cufflinks
+Attempted: python36Packages.jsonref
 
 Partial log (click to expand)
 ```
-/build/cufflinks-0.13.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gb4x7wxznwz0rnidxyh1hl2lkkrmnisi-python3.6-cufflinks-0.13.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gb4x7wxznwz0rnidxyh1hl2lkkrmnisi-python3.6-cufflinks-0.13.0/lib
-patching script interpreter paths in /nix/store/gb4x7wxznwz0rnidxyh1hl2lkkrmnisi-python3.6-cufflinks-0.13.0
-checking for references to /build in /nix/store/gb4x7wxznwz0rnidxyh1hl2lkkrmnisi-python3.6-cufflinks-0.13.0...
-/nix/store/kb6zmgb1p4spsvgv28w3y903ryv8478q-python2.7-plotly-3.4.0
-/nix/store/dxp24hl0gpmn2v6m3ps3r9d2kd0rig41-python2.7-cufflinks-0.13.0
-/nix/store/gb4x7wxznwz0rnidxyh1hl2lkkrmnisi-python3.6-cufflinks-0.13.0
+============================= test session starts ==============================
+platform linux -- Python 3.6.6, pytest-3.7.4, py-1.5.4, pluggy-0.7.1
+rootdir: /build/jsonref-0.2, inifile:
+collected 59 items
+
+tests.py ...........................................................     [100%]
+
+========================== 59 passed in 0.37 seconds ===========================
+pytestcachePhase
+/nix/store/152m6hyxz15fs2rn19pbni9ld67laxrv-python3.6-jsonref-0.2
 ```
