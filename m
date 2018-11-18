@@ -1,153 +1,37 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] Add Titanium documentation section
-Date: Sun, 18 Nov 2018 14:45:54 +0000
-Message-ID: <50596.patch.c68974117b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] Fix inclusion of sources
+Date: Sun, 18 Nov 2018 14:45:55 +0000
+Message-ID: <50596.patch.cb42643b9597@nixpkgs.nixlore.dev>
 In-Reply-To: <50596@nixpkgs.nixlore.dev>
 References: <50596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596/commits/c68974117b83529ec3fa7295ae45641b5a4097cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596/commits/cb42643b9597e54f2e9018252a362b46cf9740f1
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/index.xml           |   1 +
- doc/languages-frameworks/titanium.section.md | 115 +++++++++++++++++++
- 2 files changed, 116 insertions(+)
- create mode 100644 doc/languages-frameworks/titanium.section.md
+ .../mobile/androidenv/compose-android-packages.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 4d2a04892431..4564df98fe99 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -29,6 +29,7 @@
-  <xi:include href="ruby.xml" />
-  <xi:include href="rust.section.xml" />
-  <xi:include href="texlive.xml" />
-+ <xi:include href="titanium.section.xml" />
-  <xi:include href="vim.section.xml" />
-  <xi:include href="emscripten.section.xml" />
- </chapter>
-diff --git a/doc/languages-frameworks/titanium.section.md b/doc/languages-frameworks/titanium.section.md
-new file mode 100644
-index 000000000000..7a97664ec598
---- /dev/null
-+++ b/doc/languages-frameworks/titanium.section.md
-@@ -0,0 +1,115 @@
-+---
-+title: Titanium
-+author: Sander van der Burg
-+date: 2018-11-18
-+---
-+# Titanium
-+
-+The Nixpkgs repository contains facilities to deploy a variety of versions of
-+the [Titanium SDK](https://www.appcelerator.com) versions, a cross-platform
-+mobile app development framework using JavaScript as an implementation language,
-+and includes a function abstraction making it possible to build Titanium
-+applications for Android and iOS devices from source code.
-+
-+Not all Titanium features supported -- currently, it can only be used to build
-+Android and iOS apps.
-+
-+Building a Titanium app
-+-----------------------
-+We can build a Titanium app from source for Android or iOS and for debugging or
-+release purposes by invoking the `titaniumenv.buildApp {}` function:
-+
-+```nix
-+titaniumenv.buildApp {
-+  name = "myapp";
-+  src = ./myappsource;
-+
-+  preBuild = "";
-+  target = "android"; # or 'iphone'
-+  tiVersion = "7.1.0.GA";
-+  release = true;
-+
-+  androidsdkArgs = {
-+    platformVersions = [ "25" "26" ];
-+  };
-+  androidKeyStore = ./keystore;
-+  androidKeyAlias = "myfirstapp";
-+  androidKeyStorePassword = "secret";
-+
-+  xcodeBaseDir = "/Applications/Xcode.app";
-+  xcodewrapperArgs = {
-+    version = "9.3";
-+  };
-+  iosMobileProvisioningProfile = ./myprovisioning.profile;
-+  iosCertificateName = "My Company";
-+  iosCertificate = ./mycertificate.p12;
-+  iosCertificatePassword = "secret";
-+  iosVersion = "11.3";
-+  iosBuildStore = false;
-+
-+  enableWirelessDistribution = true;
-+  installURL = "/installipa.php";
-+}
-+```
-+
-+The `titaniumenv.buildApp {}` function takes the following parameters:
-+
-+* The `name` parameter refers to the name in the Nix store.
-+* The `src` parameter refers to the source code location of the app that needs
-+  to be built.
-+* `preRebuild` contains optional build instructions that are carried out before
-+  the build starts.
-+* `target` indicates for which device the app must be built. Currently only
-+  'android' and 'iphone' (for iOS) are supported.
-+* `tiVersion` can be used to optionally override the requested Titanium version
-+  in `tiapp.xml`. If not specified, it will use the version in `tiapp.xml`.
-+* `release` should be set to true when building an app for submission to the
-+  Google Playstore or Apple Appstore. Otherwise, it should be false.
-+
-+When the `target` has been set to `android`, we can configure the following
-+parameters:
-+
-+* The `androidSdkArgs` parameter refers to an attribute set that propagates all
-+  parameters to the `androidenv.composeAndroidPackages {}` function. This can
-+  be used to install all relevant Android plugins that may be needed to perform
-+  the Android build. If no parameters are given, it will deploy the platform
-+  SDKs for API-levels 25 and 26 by default.
-+
-+When the `release` parameter has been set to true, you need to provide
-+parameters to sign the app:
-+
-+* `androidKeyStore` is the path to the keystore file
-+* `androidKeyAlias` is the key alias
-+* `androidKeyStorePassword` refers to the password to open the keystore file.
-+
-+When the `target` has been set to `iphone`, we can configure the following
-+parameters:
-+
-+* The `xcodeBaseDir` parameter refers to the location where Xcode has been
-+  installed. When none value is given, the above value is the default.
-+* The `xcodewrapperArgs` parameter passes arbitrary parameters to the
-+  `xcodeenv.composeXcodeWrapper {}` function. This can, for example, be used
-+  to adjust the default version of Xcode.
-+
-+When `release` has been set to true, you also need to provide the following
-+parameters:
-+
-+* `iosMobileProvisioningProfile` refers to a mobile provisioning profile needed
-+  for signing.
-+* `iosCertificateName` refers to the company name in the P12 certificate.
-+* `iosCertificate` refers to the path to the P12 file.
-+* `iosCertificatePassword` contains the password to open the P12 file.
-+* `iosVersion` refers to the iOS SDK version to use. It defaults to the latest
-+  version.
-+* `iosBuildStore` should be set to `true` when building for the Apple Appstore
-+  submission. For enterprise or ad-hoc builds it should be set to `false`.
-+
-+When `enableWirelessDistribution` has been enabled, you must also provide the
-+path of the PHP script (`installURL`) (that is included with the iOS build
-+environment) to enable wireless ad-hoc installations.
-+
-+Emulating or simulating the app
-+-------------------------------
-+It is also possible to simulate the correspond iOS simulator build by using
-+`xcodeenv.simulateApp {}` and emulate an Android APK by using
-+`androidenv.emulateApp {}`.
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index d90ddfcadec3..9125d3140e22 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -108,12 +108,12 @@ rec {
+     }
+   ) platformVersions;
+ 
+-  sources = stdenv.lib.optional includeSources (map (version:
++  sources = map (version:
+     deployAndroidPackage {
+       inherit os;
+       package = packages.sources."${version}";
+     }
+-  ) platformVersions);
++  ) platformVersions;
+ 
+   system-images = stdenv.lib.flatten (map (apiVersion:
+     map (type:
