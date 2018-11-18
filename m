@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.xarray: 0.10.9 -> 0.11.0
-Date: Sun, 18 Nov 2018 12:42:01 +0000
-Message-ID: <50581.c439690005@nixpkgs.nixlore.dev>
-In-Reply-To: <50581@nixpkgs.nixlore.dev>
-References: <50581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remmina: 1.2.32 -> 1.2.32.1
+Date: Sun, 18 Nov 2018 12:46:48 +0000
+Message-ID: <50571.c439690279@nixpkgs.nixlore.dev>
+In-Reply-To: <50571@nixpkgs.nixlore.dev>
+References: <50571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50581#issuecomment-439690005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50571#issuecomment-439690279
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50581&attempt_id=3e1d559a-f326-4b6b-ae48-dd6b005482ff)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50571&attempt_id=c6ec729a-e1d5-4418-875b-9777bb50cd9a)
 
-Attempted: python27Packages.xarray, python36Packages.xarray
+Attempted: remmina
 
 Partial log (click to expand)
 ```
-  /nix/store/v79j930zcqf9nygp01zl0zjb53mqa969-python2.7-pandas-0.23.4/lib/python2.7/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    return self.values[slicer]
-  /nix/store/v79j930zcqf9nygp01zl0zjb53mqa969-python2.7-pandas-0.23.4/lib/python2.7/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
-    result = getitem(key)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
- 5 failed, 16896 passed, 1030 skipped, 11887 deselected, 37 xfailed, 2 xpassed, 6 warnings in 626.44 seconds
-builder for '/nix/store/sfgg7h8zc274x7n3c4v97bjgsv4djrbz-python2.7-pandas-0.23.4.drv' failed with exit code 1
-cannot build derivation '/nix/store/k9l6y137wf2di63v223p1dgwswdjvlck-python2.7-xarray-0.11.0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/k9l6y137wf2di63v223p1dgwswdjvlck-python2.7-xarray-0.11.0.drv', '/nix/store/vf6vzn7iqg8giq3bgq03yjq9lz02zscy-python3.6-xarray-0.11.0.drv' failed
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/bin/.remmina-gnome-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/bin/.gnome-session-remmina-wrapped: interpreter directive changed from " /bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/remmina_traceroute.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/remmina_ping.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/remmina_nslookup.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/remmina_filezilla_sftp_pki.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/remmina_filezilla_sftp.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/functions.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1/share/remmina/external_tools/launcher.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+checking for references to /build/ in /nix/store/4hr91vhyzqdn20xlvc23f4vr3gvswcyl-remmina-1.2.32.1...
 ```
