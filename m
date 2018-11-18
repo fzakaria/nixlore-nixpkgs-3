@@ -1,197 +1,388 @@
 From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] Replace androidenv by new implementation
-Date: Sun, 18 Nov 2018 14:45:48 +0000
-Message-ID: <50596.patch.74750dc67d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] Replace xcodeenv with new implementation
+Date: Sun, 18 Nov 2018 14:45:49 +0000
+Message-ID: <50596.patch.907216a57d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <50596@nixpkgs.nixlore.dev>
 References: <50596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596/commits/74750dc67d0b51d7eb8976a3ffb52d047490ed90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596/commits/907216a57d1c478486d71f8b085f7019114c6fce
 X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .gitignore                                    |    3 +-
- pkgs/development/mobile/androidenv/addon.xml  | 1614 ----------
- pkgs/development/mobile/androidenv/addons.nix |  321 --
- .../mobile/androidenv/androidndk.nix          |  120 -
- .../mobile/androidenv/androidndk_r8e.nix      |   88 -
- .../mobile/androidenv/androidsdk.nix          |  296 --
- .../mobile/androidenv/build-app.nix           |   47 +-
- .../mobile/androidenv/build-gradle-app.nix    |  108 -
- .../androidenv/build-tools-srcs-linux.nix     |  376 ---
- .../androidenv/build-tools-srcs-macosx.nix    |  376 ---
- .../mobile/androidenv/build-tools.nix         |   72 +-
- pkgs/development/mobile/androidenv/cmake.nix  |   10 +
- .../androidenv/compose-android-packages.nix   |  255 ++
- .../mobile/androidenv/convertaddons.xsl       |  128 +
- .../mobile/androidenv/convertpackages.xsl     |  116 +
- .../mobile/androidenv/convertsystemimages.xsl |   47 +
- .../development/mobile/androidenv/default.nix |  346 +-
- .../androidenv/deploy-androidpackage.nix      |   44 +
- .../mobile/androidenv/emulate-app.nix         |   93 +-
- .../mobile/androidenv/emulator.nix            |   20 +
- pkgs/development/mobile/androidenv/fetch.sh   |   14 -
- .../mobile/androidenv/generate-addons.sh      |    3 -
- .../mobile/androidenv/generate-addons.xsl     |   82 -
- .../mobile/androidenv/generate-platforms.sh   |    4 -
- .../mobile/androidenv/generate-platforms.xsl  |   54 -
- .../mobile/androidenv/generate-sources.sh     |    3 -
- .../mobile/androidenv/generate-sources.xsl    |   52 -
- .../mobile/androidenv/generate-sysimages.sh   |   26 -
- .../mobile/androidenv/generate-sysimages.xsl  |   20 -
- .../mobile/androidenv/generate-tools.sh       |    4 -
- .../mobile/androidenv/generate-tools.xsl      |   43 -
- .../development/mobile/androidenv/generate.sh |   16 +
- .../mobile/androidenv/generated/addons.nix    | 1145 +++++++
- .../mobile/androidenv/generated/packages.nix  | 1910 +++++++++++
- .../generated/system-images-android-tv.nix    |  157 +
- .../system-images-android-wear-cn.nix         |   67 +
- .../generated/system-images-android-wear.nix  |   97 +
- .../generated/system-images-android.nix       |  547 ++++
- .../generated/system-images-google_apis.nix   |  502 +++
- .../system-images-google_apis_playstore.nix   |   97 +
- pkgs/development/mobile/androidenv/lldb.nix   |   12 +
- .../make-standalone-toolchain_r10e.patch      |   13 -
- .../make-standalone-toolchain_r8e.patch       |   13 -
- .../make_standalone_toolchain.py_16b.patch    |  119 -
- .../make_standalone_toolchain.py_17c.patch    |  119 -
- .../mobile/androidenv/ndk-bundle/default.nix  |   50 +
- .../make_standalone_toolchain.py_18.patch     |   44 +
- .../mobile/androidenv/platform-tools.nix      |   56 +-
- .../mobile/androidenv/platforms-linux.nix     |  343 --
- .../mobile/androidenv/platforms-macosx.nix    |  343 --
- .../mobile/androidenv/querypackages.sh        |   27 +
- .../mobile/androidenv/repository-11.xml       | 2834 -----------------
- .../development/mobile/androidenv/sources.nix |  184 --
- .../mobile/androidenv/support-repository.nix  |   18 -
- .../development/mobile/androidenv/support.nix |   18 -
- .../development/mobile/androidenv/sys-img.xml | 1026 ------
- .../mobile/androidenv/sysimages.nix           |  305 --
- pkgs/development/mobile/androidenv/tools.nix  |   26 +
- .../mobile/androidenv/tools/25.nix            |   62 +
- .../mobile/androidenv/tools/26.nix            |   40 +
- pkgs/top-level/all-packages.nix               |    2 +-
- 61 files changed, 5538 insertions(+), 9439 deletions(-)
- delete mode 100644 pkgs/development/mobile/androidenv/addon.xml
- delete mode 100644 pkgs/development/mobile/androidenv/addons.nix
- delete mode 100644 pkgs/development/mobile/androidenv/androidndk.nix
- delete mode 100644 pkgs/development/mobile/androidenv/androidndk_r8e.nix
- delete mode 100644 pkgs/development/mobile/androidenv/androidsdk.nix
- delete mode 100644 pkgs/development/mobile/androidenv/build-gradle-app.nix
- delete mode 100644 pkgs/development/mobile/androidenv/build-tools-srcs-linux.nix
- delete mode 100644 pkgs/development/mobile/androidenv/build-tools-srcs-macosx.nix
- create mode 100644 pkgs/development/mobile/androidenv/cmake.nix
- create mode 100644 pkgs/development/mobile/androidenv/compose-android-packages.nix
- create mode 100644 pkgs/development/mobile/androidenv/convertaddons.xsl
- create mode 100644 pkgs/development/mobile/androidenv/convertpackages.xsl
- create mode 100644 pkgs/development/mobile/androidenv/convertsystemimages.xsl
- create mode 100644 pkgs/development/mobile/androidenv/deploy-androidpackage.nix
- create mode 100644 pkgs/development/mobile/androidenv/emulator.nix
- delete mode 100755 pkgs/development/mobile/androidenv/fetch.sh
- delete mode 100755 pkgs/development/mobile/androidenv/generate-addons.sh
- delete mode 100644 pkgs/development/mobile/androidenv/generate-addons.xsl
- delete mode 100755 pkgs/development/mobile/androidenv/generate-platforms.sh
- delete mode 100644 pkgs/development/mobile/androidenv/generate-platforms.xsl
- delete mode 100755 pkgs/development/mobile/androidenv/generate-sources.sh
- delete mode 100644 pkgs/development/mobile/androidenv/generate-sources.xsl
- delete mode 100755 pkgs/development/mobile/androidenv/generate-sysimages.sh
- delete mode 100644 pkgs/development/mobile/androidenv/generate-sysimages.xsl
- delete mode 100755 pkgs/development/mobile/androidenv/generate-tools.sh
- delete mode 100644 pkgs/development/mobile/androidenv/generate-tools.xsl
- create mode 100644 pkgs/development/mobile/androidenv/generate.sh
- create mode 100644 pkgs/development/mobile/androidenv/generated/addons.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/packages.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-android.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix
- create mode 100644 pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix
- create mode 100644 pkgs/development/mobile/androidenv/lldb.nix
- delete mode 100644 pkgs/development/mobile/androidenv/make-standalone-toolchain_r10e.patch
- delete mode 100644 pkgs/development/mobile/androidenv/make-standalone-toolchain_r8e.patch
- delete mode 100644 pkgs/development/mobile/androidenv/make_standalone_toolchain.py_16b.patch
- delete mode 100644 pkgs/development/mobile/androidenv/make_standalone_toolchain.py_17c.patch
- create mode 100644 pkgs/development/mobile/androidenv/ndk-bundle/default.nix
- create mode 100644 pkgs/development/mobile/androidenv/ndk-bundle/make_standalone_toolchain.py_18.patch
- delete mode 100644 pkgs/development/mobile/androidenv/platforms-linux.nix
- delete mode 100644 pkgs/development/mobile/androidenv/platforms-macosx.nix
- create mode 100644 pkgs/development/mobile/androidenv/querypackages.sh
- delete mode 100644 pkgs/development/mobile/androidenv/repository-11.xml
- delete mode 100644 pkgs/development/mobile/androidenv/sources.nix
- delete mode 100644 pkgs/development/mobile/androidenv/support-repository.nix
- delete mode 100644 pkgs/development/mobile/androidenv/support.nix
- delete mode 100644 pkgs/development/mobile/androidenv/sys-img.xml
- delete mode 100644 pkgs/development/mobile/androidenv/sysimages.nix
- create mode 100644 pkgs/development/mobile/androidenv/tools.nix
- create mode 100644 pkgs/development/mobile/androidenv/tools/25.nix
- create mode 100644 pkgs/development/mobile/androidenv/tools/26.nix
+ .../development/mobile/xcodeenv/build-app.nix | 101 +++++++++---------
+ .../mobile/xcodeenv/compose-xcodewrapper.nix  |  29 +++++
+ pkgs/development/mobile/xcodeenv/default.nix  |  10 +-
+ .../mobile/xcodeenv/install.html.template     |   6 +-
+ .../mobile/xcodeenv/simulate-app.nix          |  61 ++++++-----
+ .../mobile/xcodeenv/xcodewrapper.nix          |  25 -----
+ 6 files changed, 124 insertions(+), 108 deletions(-)
+ create mode 100644 pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+ delete mode 100644 pkgs/development/mobile/xcodeenv/xcodewrapper.nix
 
-[nixlore: this patch is 660017 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/.gitignore b/.gitignore
-diff --git a/pkgs/development/mobile/androidenv/addon.xml b/pkgs/development/mobile/androidenv/addon.xml
-diff --git a/pkgs/development/mobile/androidenv/addons.nix b/pkgs/development/mobile/androidenv/addons.nix
-diff --git a/pkgs/development/mobile/androidenv/androidndk.nix b/pkgs/development/mobile/androidenv/androidndk.nix
-diff --git a/pkgs/development/mobile/androidenv/androidndk_r8e.nix b/pkgs/development/mobile/androidenv/androidndk_r8e.nix
-diff --git a/pkgs/development/mobile/androidenv/androidsdk.nix b/pkgs/development/mobile/androidenv/androidsdk.nix
-diff --git a/pkgs/development/mobile/androidenv/build-app.nix b/pkgs/development/mobile/androidenv/build-app.nix
-diff --git a/pkgs/development/mobile/androidenv/build-gradle-app.nix b/pkgs/development/mobile/androidenv/build-gradle-app.nix
-diff --git a/pkgs/development/mobile/androidenv/build-tools-srcs-linux.nix b/pkgs/development/mobile/androidenv/build-tools-srcs-linux.nix
-diff --git a/pkgs/development/mobile/androidenv/build-tools-srcs-macosx.nix b/pkgs/development/mobile/androidenv/build-tools-srcs-macosx.nix
-diff --git a/pkgs/development/mobile/androidenv/build-tools.nix b/pkgs/development/mobile/androidenv/build-tools.nix
-diff --git a/pkgs/development/mobile/androidenv/cmake.nix b/pkgs/development/mobile/androidenv/cmake.nix
-diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
-diff --git a/pkgs/development/mobile/androidenv/convertaddons.xsl b/pkgs/development/mobile/androidenv/convertaddons.xsl
-diff --git a/pkgs/development/mobile/androidenv/convertpackages.xsl b/pkgs/development/mobile/androidenv/convertpackages.xsl
-diff --git a/pkgs/development/mobile/androidenv/convertsystemimages.xsl b/pkgs/development/mobile/androidenv/convertsystemimages.xsl
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-diff --git a/pkgs/development/mobile/androidenv/deploy-androidpackage.nix b/pkgs/development/mobile/androidenv/deploy-androidpackage.nix
-diff --git a/pkgs/development/mobile/androidenv/emulate-app.nix b/pkgs/development/mobile/androidenv/emulate-app.nix
-diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
-diff --git a/pkgs/development/mobile/androidenv/fetch.sh b/pkgs/development/mobile/androidenv/fetch.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-addons.sh b/pkgs/development/mobile/androidenv/generate-addons.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-addons.xsl b/pkgs/development/mobile/androidenv/generate-addons.xsl
-diff --git a/pkgs/development/mobile/androidenv/generate-platforms.sh b/pkgs/development/mobile/androidenv/generate-platforms.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-platforms.xsl b/pkgs/development/mobile/androidenv/generate-platforms.xsl
-diff --git a/pkgs/development/mobile/androidenv/generate-sources.sh b/pkgs/development/mobile/androidenv/generate-sources.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-sources.xsl b/pkgs/development/mobile/androidenv/generate-sources.xsl
-diff --git a/pkgs/development/mobile/androidenv/generate-sysimages.sh b/pkgs/development/mobile/androidenv/generate-sysimages.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-sysimages.xsl b/pkgs/development/mobile/androidenv/generate-sysimages.xsl
-diff --git a/pkgs/development/mobile/androidenv/generate-tools.sh b/pkgs/development/mobile/androidenv/generate-tools.sh
-diff --git a/pkgs/development/mobile/androidenv/generate-tools.xsl b/pkgs/development/mobile/androidenv/generate-tools.xsl
-diff --git a/pkgs/development/mobile/androidenv/generate.sh b/pkgs/development/mobile/androidenv/generate.sh
-diff --git a/pkgs/development/mobile/androidenv/generated/addons.nix b/pkgs/development/mobile/androidenv/generated/addons.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/packages.nix b/pkgs/development/mobile/androidenv/generated/packages.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-tv.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-wear-cn.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix b/pkgs/development/mobile/androidenv/generated/system-images-android-wear.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-android.nix b/pkgs/development/mobile/androidenv/generated/system-images-android.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix b/pkgs/development/mobile/androidenv/generated/system-images-google_apis.nix
-diff --git a/pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix b/pkgs/development/mobile/androidenv/generated/system-images-google_apis_playstore.nix
-diff --git a/pkgs/development/mobile/androidenv/lldb.nix b/pkgs/development/mobile/androidenv/lldb.nix
-diff --git a/pkgs/development/mobile/androidenv/make-standalone-toolchain_r10e.patch b/pkgs/development/mobile/androidenv/make-standalone-toolchain_r10e.patch
-diff --git a/pkgs/development/mobile/androidenv/make-standalone-toolchain_r8e.patch b/pkgs/development/mobile/androidenv/make-standalone-toolchain_r8e.patch
-diff --git a/pkgs/development/mobile/androidenv/make_standalone_toolchain.py_16b.patch b/pkgs/development/mobile/androidenv/make_standalone_toolchain.py_16b.patch
-diff --git a/pkgs/development/mobile/androidenv/make_standalone_toolchain.py_17c.patch b/pkgs/development/mobile/androidenv/make_standalone_toolchain.py_17c.patch
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/default.nix b/pkgs/development/mobile/androidenv/ndk-bundle/default.nix
-diff --git a/pkgs/development/mobile/androidenv/ndk-bundle/make_standalone_toolchain.py_18.patch b/pkgs/development/mobile/androidenv/ndk-bundle/make_standalone_toolchain.py_18.patch
-diff --git a/pkgs/development/mobile/androidenv/platform-tools.nix b/pkgs/development/mobile/androidenv/platform-tools.nix
-diff --git a/pkgs/development/mobile/androidenv/platforms-linux.nix b/pkgs/development/mobile/androidenv/platforms-linux.nix
-diff --git a/pkgs/development/mobile/androidenv/platforms-macosx.nix b/pkgs/development/mobile/androidenv/platforms-macosx.nix
-diff --git a/pkgs/development/mobile/androidenv/querypackages.sh b/pkgs/development/mobile/androidenv/querypackages.sh
-diff --git a/pkgs/development/mobile/androidenv/repository-11.xml b/pkgs/development/mobile/androidenv/repository-11.xml
-diff --git a/pkgs/development/mobile/androidenv/sources.nix b/pkgs/development/mobile/androidenv/sources.nix
-diff --git a/pkgs/development/mobile/androidenv/support-repository.nix b/pkgs/development/mobile/androidenv/support-repository.nix
-diff --git a/pkgs/development/mobile/androidenv/support.nix b/pkgs/development/mobile/androidenv/support.nix
-diff --git a/pkgs/development/mobile/androidenv/sys-img.xml b/pkgs/development/mobile/androidenv/sys-img.xml
-diff --git a/pkgs/development/mobile/androidenv/sysimages.nix b/pkgs/development/mobile/androidenv/sysimages.nix
-diff --git a/pkgs/development/mobile/androidenv/tools.nix b/pkgs/development/mobile/androidenv/tools.nix
-diff --git a/pkgs/development/mobile/androidenv/tools/25.nix b/pkgs/development/mobile/androidenv/tools/25.nix
-diff --git a/pkgs/development/mobile/androidenv/tools/26.nix b/pkgs/development/mobile/androidenv/tools/26.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/74750dc67d0b51d7eb8976a3ffb52d047490ed90.patch
+diff --git a/pkgs/development/mobile/xcodeenv/build-app.nix b/pkgs/development/mobile/xcodeenv/build-app.nix
+index d7dd2d1190d8..90fa307fbf23 100644
+--- a/pkgs/development/mobile/xcodeenv/build-app.nix
++++ b/pkgs/development/mobile/xcodeenv/build-app.nix
+@@ -1,14 +1,13 @@
+-{stdenv, xcodewrapper}:
++{stdenv, composeXcodeWrapper}:
+ { name
+ , src
+-, sdkVersion ? "11.2"
++, sdkVersion ? "11.3"
+ , target ? null
+ , configuration ? null
+ , scheme ? null
+ , sdk ? null
+ , xcodeFlags ? ""
+ , release ? false
+-, codeSignIdentity ? null
+ , certificateFile ? null
+ , certificatePassword ? null
+ , provisioningProfile ? null
+@@ -18,24 +17,23 @@
+ , enableWirelessDistribution ? false
+ , installURL ? null
+ , bundleId ? null
+-, version ? null
+-, title ? null
+-, meta ? {}
+-}:
++, appVersion ? null
++, ...
++}@args:
+ 
+-assert release -> codeSignIdentity != null && certificateFile != null && certificatePassword != null && provisioningProfile != null && signMethod != null;
+-assert enableWirelessDistribution -> installURL != null && bundleId != null && version != null && title != null;
++assert release -> certificateFile != null && certificatePassword != null && provisioningProfile != null && signMethod != null;
++assert enableWirelessDistribution -> installURL != null && bundleId != null && appVersion != null;
+ 
+ let
+   # Set some default values here
+-  
++
+   _target = if target == null then name else target;
+ 
+   _configuration = if configuration == null
+     then
+       if release then "Release" else "Debug"
+     else configuration;
+-    
++
+   _sdk = if sdk == null
+     then
+       if release then "iphoneos" + sdkVersion else "iphonesimulator" + sdkVersion
+@@ -46,41 +44,45 @@ let
+     security default-keychain -s login.keychain
+     security delete-keychain $keychainName
+   '';
++
++  xcodewrapperFormalArgs = builtins.functionArgs composeXcodeWrapper;
++  xcodewrapperArgs = builtins.intersectAttrs xcodewrapperFormalArgs args;
++  xcodewrapper = composeXcodeWrapper xcodewrapperArgs;
++
++  extraArgs = removeAttrs args ([ "name" "scheme" "xcodeFlags" "release" "certificateFile" "certificatePassword" "provisioningProfile" "signMethod" "generateIPA" "generateXCArchive" "enableWirelessDistribution" "installURL" "bundleId" "version" ] ++ builtins.attrNames xcodewrapperFormalArgs);
+ in
+-stdenv.mkDerivation {
+-  name = stdenv.lib.replaceChars [" "] [""] name;
+-  inherit src;
+-  inherit meta;
++stdenv.mkDerivation ({
++  name = stdenv.lib.replaceChars [" "] [""] name; # iOS app names can contain spaces, but in the Nix store this is not allowed
+   buildInputs = [ xcodewrapper ];
+   buildPhase = ''
+     ${stdenv.lib.optionalString release ''
+-        export HOME=/Users/$(whoami)
+-        keychainName="$(basename $out)"
+-        
+-        # Create a keychain
+-        security create-keychain -p "" $keychainName
+-        security default-keychain -s $keychainName
+-        security unlock-keychain -p "" $keychainName
+-        
+-        # Import the certificate into the keychain
+-        security import ${certificateFile} -k $keychainName -P "${certificatePassword}" -A 
+-
+-        # Grant the codesign utility permissions to read from the keychain
+-        security set-key-partition-list -S apple-tool:,apple: -s -k "" $keychainName
+-        
+-        # Determine provisioning ID
+-        PROVISIONING_PROFILE=$(grep UUID -A1 -a ${provisioningProfile} | grep -o "[-A-Za-z0-9]\{36\}")
+-
+-        if [ ! -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROVISIONING_PROFILE.mobileprovision" ]
+-        then
+-            # Copy provisioning profile into the home directory
+-            mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+-            cp ${provisioningProfile} "$HOME/Library/MobileDevice/Provisioning Profiles/$PROVISIONING_PROFILE.mobileprovision"
+-        fi
+-        
+-        # Check whether the identity can be found
+-        security find-identity -p codesigning $keychainName
+-      ''}
++      export HOME=/Users/$(whoami)
++      keychainName="$(basename $out)"
++
++      # Create a keychain
++      security create-keychain -p "" $keychainName
++      security default-keychain -s $keychainName
++      security unlock-keychain -p "" $keychainName
++
++      # Import the certificate into the keychain
++      security import ${certificateFile} -k $keychainName -P "${certificatePassword}" -A 
++
++      # Grant the codesign utility permissions to read from the keychain
++      security set-key-partition-list -S apple-tool:,apple: -s -k "" $keychainName
++
++      # Determine provisioning ID
++      PROVISIONING_PROFILE=$(grep UUID -A1 -a ${provisioningProfile} | grep -o "[-A-Za-z0-9]\{36\}")
++
++      if [ ! -f "$HOME/Library/MobileDevice/Provisioning Profiles/$PROVISIONING_PROFILE.mobileprovision" ]
++      then
++          # Copy provisioning profile into the home directory
++          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
++          cp ${provisioningProfile} "$HOME/Library/MobileDevice/Provisioning Profiles/$PROVISIONING_PROFILE.mobileprovision"
++      fi
++
++      # Check whether the identity can be found
++      security find-identity -p codesigning $keychainName
++    ''}
+ 
+     # Do the building
+     export LD=clang # To avoid problem with -isysroot parameter that is unrecognized by the stock ld. Comparison with an impure build shows that it uses clang instead. Ugly, but it works
+@@ -116,10 +118,11 @@ stdenv.mkDerivation {
+         # Add IPA to Hydra build products
+         mkdir -p $out/nix-support
+         echo "file binary-dist \"$(echo $out/*.ipa)\"" > $out/nix-support/hydra-build-products
+-        
++
+         ${stdenv.lib.optionalString enableWirelessDistribution ''
+-          appname=$(basename $out/*.ipa .ipa)
+-          sed -e "s|@INSTALL_URL@|${installURL}?bundleId=${bundleId}\&amp;version=${version}\&amp;title=$appname|" ${./install.html.template} > $out/$appname.html
++          # Add another hacky build product that enables wireless adhoc installations
++          appname="$(basename "$out/*.ipa" .ipa)"
++          sed -e "s|@INSTALL_URL@|${installURL}?bundleId=${bundleId}\&amp;version=${appVersion}\&amp;title=$appname|" ${./install.html.template} > $out/$appname.html
+           echo "doc install \"$out/$appname.html\"" >> $out/nix-support/hydra-build-products
+         ''}
+       ''}
+@@ -127,13 +130,13 @@ stdenv.mkDerivation {
+         mkdir -p $out
+         mv "${name}.xcarchive" $out
+       ''}
+-      
++
+       # Delete our temp keychain
+       ${deleteKeychain}
+     ''}
+   '';
+-  
++
+   failureHook = stdenv.lib.optionalString release deleteKeychain;
+-  
++
+   installPhase = "true";
+-}
++} // extraArgs)
+diff --git a/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+new file mode 100644
+index 000000000000..d0093ffac91b
+--- /dev/null
++++ b/pkgs/development/mobile/xcodeenv/compose-xcodewrapper.nix
+@@ -0,0 +1,29 @@
++{stdenv}:
++{version ? "9.3", xcodeBaseDir ? "/Applications/Xcode.app"}:
++
++assert stdenv.isDarwin;
++
++stdenv.mkDerivation {
++  name = "xcode-wrapper-"+version;
++  buildCommand = ''
++    mkdir -p $out/bin
++    cd $out/bin
++    ln -s /usr/bin/xcode-select
++    ln -s /usr/bin/security
++    ln -s /usr/bin/codesign
++    ln -s /usr/bin/xcrun
++    ln -s /usr/bin/plutil
++    ln -s "${xcodeBaseDir}/Contents/Developer/usr/bin/xcodebuild"
++    ln -s "${xcodeBaseDir}/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator"
++
++    cd ..
++    ln -s "${xcodeBaseDir}/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs"
++
++    # Check if we have the xcodebuild version that we want
++    if [ -z "$($out/bin/xcodebuild -version | grep -x 'Xcode ${version}')" ]
++    then
++        echo "We require xcodebuild version: ${version}"
++        exit 1
++    fi
++  '';
++}
+diff --git a/pkgs/development/mobile/xcodeenv/default.nix b/pkgs/development/mobile/xcodeenv/default.nix
+index b3b9dbdf07ac..47686e6d69e9 100644
+--- a/pkgs/development/mobile/xcodeenv/default.nix
++++ b/pkgs/development/mobile/xcodeenv/default.nix
+@@ -1,15 +1,15 @@
+-{stdenv, version ? "9.2", xcodeBaseDir ? "/Applications/Xcode.app"}:
++{stdenv}:
+ 
+ rec {
+-  xcodewrapper = import ./xcodewrapper.nix {
+-    inherit stdenv version xcodeBaseDir;
++  composeXcodeWrapper = import ./compose-xcodewrapper.nix {
++    inherit stdenv;
+   };
+ 
+   buildApp = import ./build-app.nix {
+-    inherit stdenv xcodewrapper;
++    inherit stdenv composeXcodeWrapper;
+   };
+ 
+   simulateApp = import ./simulate-app.nix {
+-    inherit stdenv xcodewrapper;
++    inherit stdenv composeXcodeWrapper;
+   };
+ }
+diff --git a/pkgs/development/mobile/xcodeenv/install.html.template b/pkgs/development/mobile/xcodeenv/install.html.template
+index 833b1994162c..d48fda7f38b9 100644
+--- a/pkgs/development/mobile/xcodeenv/install.html.template
++++ b/pkgs/development/mobile/xcodeenv/install.html.template
+@@ -4,14 +4,14 @@
+     <head>
+         <title>Install IPA</title>
+     </head>
+-    
++
+     <body>
+         <a id="forwardlink" href="@INSTALL_URL@">Go to the install page or wait a second</a>
+-        
++
+         <script type="text/javascript">
+             setTimeout(function() {
+                 var link = document.getElementById('forwardlink');
+-                
++
+                 if(document.createEvent) {
+                     var eventObj = document.createEvent('MouseEvents');
+                     eventObj.initEvent('click', true, false);
+diff --git a/pkgs/development/mobile/xcodeenv/simulate-app.nix b/pkgs/development/mobile/xcodeenv/simulate-app.nix
+index 04b6f2cbc834..1a55f8366a3b 100644
+--- a/pkgs/development/mobile/xcodeenv/simulate-app.nix
++++ b/pkgs/development/mobile/xcodeenv/simulate-app.nix
+@@ -1,47 +1,56 @@
+-{stdenv, xcodewrapper}:
+-{name, bundleId, app}:
++{stdenv, composeXcodeWrapper}:
++{name, app ? null, bundleId ? null, ...}@args:
+ 
++assert app != null -> bundleId != null;
++
++let
++  xcodewrapperArgs = builtins.intersectAttrs (builtins.functionArgs composeXcodeWrapper) args;
++
++  xcodewrapper = composeXcodeWrapper xcodewrapperArgs;
++in
+ stdenv.mkDerivation {
+   name = stdenv.lib.replaceChars [" "] [""] name;
+   buildCommand = ''
+     mkdir -p $out/bin
+     cat > $out/bin/run-test-simulator << "EOF"
+     #! ${stdenv.shell} -e
+-    
++
+     if [ "$1" = "" ]
+     then
+         # Show the user the possibile UDIDs and let him pick one, if none is provided as a command-line parameter
+         xcrun simctl list
+-        
++
+         echo "Please provide a UDID of a simulator:"
+         read udid
+     else
+         # If a parameter has been provided, consider that a device UDID and use that
+         udid="$1"
+     fi
+-    
++
+     # Open the simulator instance
+     open -a "$(readlink "${xcodewrapper}/bin/Simulator")" --args -CurrentDeviceUDID $udid
+-    
+-    # Copy the app and restore the write permissions
+-    appTmpDir=$(mktemp -d -t appTmpDir)
+-    cp -r "$(echo ${app}/*.app)" "$appTmpDir"
+-    chmod -R 755 "$(echo $appTmpDir/*.app)"
+-    
+-    # Wait for the simulator to start
+-    echo "Press enter when the simulator is started..."
+-    read
+-    
+-    # Install the app
+-    xcrun simctl install "$udid" "$(echo $appTmpDir/*.app)"
+-    
+-    # Remove the app tempdir
+-    rm -Rf $appTmpDir
+-    
+-    # Launch the app in the simulator
+-    xcrun simctl launch $udid "${bundleId}"
+-    EOF
+-
+-    chmod +x $out/bin/run-test-simulator
++
++    ${stdenv.lib.optionalString (app != null) ''
++      # Copy the app and restore the write permissions
++      appTmpDir=$(mktemp -d -t appTmpDir)
++      cp -r "$(echo ${app}/*.app)" "$appTmpDir"
++      chmod -R 755 "$(echo $appTmpDir/*.app)"
++
++      # Wait for the simulator to start
++      echo "Press enter when the simulator is started..."
++      read
++
++      # Install the app
++      xcrun simctl install "$udid" "$(echo $appTmpDir/*.app)"
++
++      # Remove the app tempdir
++      rm -Rf $appTmpDir
++
++      # Launch the app in the simulator
++      xcrun simctl launch $udid "${bundleId}"
++      EOF
++
++      chmod +x $out/bin/run-test-simulator
++    ''}
+   '';
+ }
+diff --git a/pkgs/development/mobile/xcodeenv/xcodewrapper.nix b/pkgs/development/mobile/xcodeenv/xcodewrapper.nix
+deleted file mode 100644
+index 38afe86c5aa5..000000000000
+--- a/pkgs/development/mobile/xcodeenv/xcodewrapper.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{stdenv, version, xcodeBaseDir}:
+-
+-stdenv.mkDerivation {
+-  name = "xcode-wrapper-"+version;
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    cd $out/bin
+-    ln -s /usr/bin/xcode-select
+-    ln -s /usr/bin/security
+-    ln -s /usr/bin/codesign
+-    ln -s /usr/bin/xcrun
+-    ln -s "${xcodeBaseDir}/Contents/Developer/usr/bin/xcodebuild"
+-    ln -s "${xcodeBaseDir}/Contents/Developer/Applications/Simulator.app/Contents/MacOS/Simulator"
+-
+-    cd ..
+-    ln -s "${xcodeBaseDir}/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs"
+-
+-    # Check if we have the xcodebuild version that we want
+-    if [ -z "$($out/bin/xcodebuild -version | grep -x 'Xcode ${version}')" ]
+-    then
+-        echo "We require xcodebuild version: ${version}"
+-        exit 1
+-    fi
+-  '';
+-}
