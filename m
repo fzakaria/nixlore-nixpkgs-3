@@ -1,27 +1,31 @@
-From: "jb55" <jb55@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
-Date: Sun, 18 Nov 2018 23:41:21 +0000
-Message-ID: <50618.rc234468512@nixpkgs.nixlore.dev>
-In-Reply-To: <50618.patch.f15118a883d5@nixpkgs.nixlore.dev>
-References: <50618@nixpkgs.nixlore.dev> <50618.patch.f15118a883d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 6.1.0 -> 6.1.1
+Date: Sun, 18 Nov 2018 23:41:23 +0000
+Message-ID: <50644.c439736838@nixpkgs.nixlore.dev>
+In-Reply-To: <50644@nixpkgs.nixlore.dev>
+References: <50644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r234468512
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50644#issuecomment-439736838
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
-> @@ -0,0 +1,181 @@
-> [...]
-> +        User = "${cfg.user}";
-> +        Group = "${cfg.group}";
-> +        ExecStart = "${cfg.package}/bin/bitcoind ${concatStringsSep " " cmdlineOptions}";
-> +        StateDirectory = "bitcoind";
-> +        PIDFile = "${pidFile}";
-> +        Restart = "on-failure";
-> +
-> +        # Hardening measures
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50644&attempt_id=bff71488-ca02-48b8-9d41-c84dfc428721)
 
-good call!
+The following builds were skipped because they don't evaluate on x86_64-darwin: powershell
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
