@@ -1,15 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: thinkpad module: Refusing to run without usable config file!
-Date: Fri, 16 Nov 2018 17:29:53 +0000
-Message-ID: <40452.closed.1542389393@nixpkgs.nixlore.dev>
-In-Reply-To: <40452@nixpkgs.nixlore.dev>
-References: <40452@nixpkgs.nixlore.dev>
+Subject: Re: smbldaptools package is trying to look for configuration files within /nix/store
+Date: Sun, 18 Nov 2018 18:29:26 +0000
+Message-ID: <40504.c439714356@nixpkgs.nixlore.dev>
+In-Reply-To: <40504@nixpkgs.nixlore.dev>
+References: <40504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40452
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40504#issuecomment-439714356
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing as "wontfix" since this is legacy software that disappeared.
+Plus it was Samba3-only and one should use Samba4 now.
