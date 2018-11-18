@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rdma-core: 20.1 -> 21
-Date: Sun, 18 Nov 2018 12:51:05 +0000
-Message-ID: <50576.c439690531@nixpkgs.nixlore.dev>
-In-Reply-To: <50576@nixpkgs.nixlore.dev>
-References: <50576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.uranium: 3.4.1 -> 3.5.1
+Date: Sun, 18 Nov 2018 12:51:08 +0000
+Message-ID: <50584.c439690533@nixpkgs.nixlore.dev>
+In-Reply-To: <50584@nixpkgs.nixlore.dev>
+References: <50584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50576#issuecomment-439690531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50584#issuecomment-439690533
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50576&attempt_id=405f61a1-d3ee-4494-b74c-c0dd1bd73603)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50584&attempt_id=7a4db979-8a3a-47f4-8bd0-2c53e400e91e)
 
-Attempted: rdma-core
+Attempted: python36Packages.uranium
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/qyj9qymkqvp4dx8z844qcwk8czdz337x-x509-system-1.6.6.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/8y1jjk4zi6qn8wxlrgin67wa9mpsl8ng-x509-validation-1.6.11.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/by5p7vlw6p1hsixyliy85dim5r8xqzq5-conduit-1.3.1.drv': 14 dependencies couldn't be built
-cannot build derivation '/nix/store/q3pv07v48jyh8qzgpm1r8wjv6yc5va57-tls-1.4.1.drv': 17 dependencies couldn't be built
-cannot build derivation '/nix/store/x94qhdgjjn6pi5zhcnbxp6csmndvyvrh-connection-0.2.8.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/793ymrxpa1nmc0h9qbyb705hzaqpc6aa-yaml-0.8.32.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/qcpay92v35qx4jgpckq7krz513ah3sdv-http-client-tls-0.3.5.3.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/a1snaj0bpwzl00skil0a6xz97i0mkilf-pandoc-2.2.1.drv': 40 dependencies couldn't be built
-cannot build derivation '/nix/store/hj2k5dj7vwhv0fy1jvgjpwbihj0ac2l4-rdma-core-21.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/hj2k5dj7vwhv0fy1jvgjpwbihj0ac2l4-rdma-core-21.drv' failed
+-- Installing: /nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1/lib/uranium/plugins/Views/SimpleView/__init__.py
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1/lib
+patching script interpreter paths in /nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1
+checking for references to /build in /nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1...
+postPatchMkspecs
+/nix/store/8fdqf96hnjj7m21ssc37gkxr407fdcqd-python3.6-uranium-3.5.1
 ```
