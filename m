@@ -1,31 +1,48 @@
 From: "Guillaume Maudoux" <layus.on@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jflex: use new source url
-Date: Sun, 18 Nov 2018 21:22:20 +0000
-Message-ID: <50631.patch.33326bee7f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jflex: 1.6.1 -> 1.7.0
+Date: Sun, 18 Nov 2018 21:22:21 +0000
+Message-ID: <50631.patch.02212e1d0298@nixpkgs.nixlore.dev>
 In-Reply-To: <50631@nixpkgs.nixlore.dev>
 References: <50631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50631/commits/33326bee7f58c6f0e1411bf101bbfed7cf13008d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50631/commits/02212e1d029893688cbbe246b714267d99c9018a
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/java/jflex/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/java/jflex/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/java/jflex/default.nix b/pkgs/development/libraries/java/jflex/default.nix
-index 6947536fafb7..bc7b2f1d3630 100644
+index bc7b2f1d3630..54de0a7c1138 100644
 --- a/pkgs/development/libraries/java/jflex/default.nix
 +++ b/pkgs/development/libraries/java/jflex/default.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "jflex-1.6.1";
+@@ -1,11 +1,11 @@
+-{stdenv, fetchurl} :
++{stdenv, fetchurl, jre} :
+ 
+ stdenv.mkDerivation rec {
+-  name = "jflex-1.6.1";
++  name = "jflex-1.7.0";
  
    src = fetchurl {
--    url = "http://jflex.de/${name}.tar.gz";
-+    url = "http://jflex.de/release/${name}.tar.gz";
-     sha256 = "1h7q2vhb4s42g4pqz5xxxliagprray7i9krr6hyaz1mjlx7gnycq";
+     url = "http://jflex.de/release/${name}.tar.gz";
+-    sha256 = "1h7q2vhb4s42g4pqz5xxxliagprray7i9krr6hyaz1mjlx7gnycq";
++    sha256 = "1k7bqw1mn569g9dxc0ia3yz1bzgzs5w52lh1xn3hgj7k5ymh54kk";
    };
  
+   sourceRoot = name;
+@@ -15,7 +15,10 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out
+     cp -a * $out
++    rm -f $out/bin/jflex.bat
++
+     patchShebangs $out
++    sed -i -e '/^JAVA=java/ s#java#${jre}/bin/java#' $out/bin/jflex
+   '';
+ 
+   meta = {
