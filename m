@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python36Packages.qtconsole: 4.4.2 -> 4.4.3
-Date: Sun, 18 Nov 2018 21:07:19 +0000
-Message-ID: <50590.c439725917@nixpkgs.nixlore.dev>
-In-Reply-To: <50590@nixpkgs.nixlore.dev>
-References: <50590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eigen3_3: fix EIGEN3_INCLUDE_DIR location
+Date: Sun, 18 Nov 2018 21:14:04 +0000
+Message-ID: <50628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50590#issuecomment-439725917
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50628
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50590&attempt_id=57cd7c7d-c81d-41da-8e10-2f3e6f321a71)
+###### Motivation for this change
 
-Attempted: python36Packages.qtconsole
+Eigen assumes that `CMAKE_INSTALL_INCLUDEDIR` is a path relative to `CMAKE_INSTALL_PREFIX` (typically `include`), but CMake supports it being an absolute path, which is the case in Nixpkgs. This resulted in `EIGEN3_INCLUDE_DIR` being set to `/nix/store/…eigen…//nix/store/…eigen…/include/eigen3`.
 
-Partial log (click to expand)
-```
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3/lib  /nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3/bin
-patching script interpreter paths in /nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3
-checking for references to /build in /nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3...
-wrapping `/nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3/bin/jupyter-qtconsole'...
-postPatchMkspecs
-/nix/store/nspbj91ywwfz9rjmsz9pnslyzdid961p-python3.6-qtconsole-4.4.3
-```
+`GNUInstallDirs_get_absolute_install_dir` requires CMake 3.7.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50628
+base-commit: 80ddfb660624c92063be041c7a9929042e31fd1f
