@@ -1,33 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.flask-cors: 3.0.6 -> 3.0.7
-Date: Sun, 18 Nov 2018 23:55:38 +0000
-Message-ID: <50632.c439737863@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 23:56:36 +0000
+Message-ID: <50632.c439737936@nixpkgs.nixlore.dev>
 In-Reply-To: <50632@nixpkgs.nixlore.dev>
 References: <50632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50632#issuecomment-439737863
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50632#issuecomment-439737936
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50632&attempt_id=d2951823-9fb2-4f2d-b6f2-5d877ae5e8d0)
-
-Attempted: python36Packages.alerta-server
-
-The following builds were skipped because they don't evaluate on x86_64-linux: python36Packages.blaze
-
-Partial log (click to expand)
-```
-Successfully installed alerta-server-6.3.2
-/build/alerta-server-6.3.2
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2/lib  /nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2/bin
-patching script interpreter paths in /nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2
-checking for references to /build in /nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2...
-wrapping `/nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2/bin/.alertad-wrapped'...
-/nix/store/hiykkn9ifzgw2jlzc7k085924hamdik0-python3.6-alerta-server-6.3.2
-```
+@GrahamcOfBorg build flexget
