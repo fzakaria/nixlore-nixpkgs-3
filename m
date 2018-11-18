@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gutenberg: 0.4.2 -> zola: 0.5.0
-Date: Sun, 18 Nov 2018 07:26:25 +0000
-Message-ID: <50529.c439673351@nixpkgs.nixlore.dev>
-In-Reply-To: <50529@nixpkgs.nixlore.dev>
-References: <50529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc: 1.0.30 -> 1.0.31
+Date: Sun, 18 Nov 2018 07:28:05 +0000
+Message-ID: <50549.c439673402@nixpkgs.nixlore.dev>
+In-Reply-To: <50549@nixpkgs.nixlore.dev>
+References: <50549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50529#issuecomment-439673351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50549#issuecomment-439673402
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50529&attempt_id=a008a6e3-c6b7-49a5-b1bd-a81b7bec9e61)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50549&attempt_id=29463068-bed1-4ddc-b39f-537f41477253)
 
-Attempted: zola
+Attempted: uclibc
 
 Partial log (click to expand)
 ```
-
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0
-shrinking /nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0/bin/zola
+shrinking /nix/store/021k6f846ih7pig1rq7vs20yg69wr6f1-uclibc-ng-1.0.31/lib/libuClibc-1.0.31.so
 strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0/bin
-patching script interpreter paths in /nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0
-checking for references to /build in /nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0...
-/nix/store/sx3cwkfjxw8k79i1cm6ndfcmmk0h9c58-zola-0.5.0
+stripping (with command strip and flags -S) in /nix/store/021k6f846ih7pig1rq7vs20yg69wr6f1-uclibc-ng-1.0.31/lib
+patching script interpreter paths in /nix/store/021k6f846ih7pig1rq7vs20yg69wr6f1-uclibc-ng-1.0.31
+checking for references to /build in /nix/store/021k6f846ih7pig1rq7vs20yg69wr6f1-uclibc-ng-1.0.31...
+wrong ELF type
+wrong ELF type
+wrong ELF type
+wrong ELF type
+/nix/store/021k6f846ih7pig1rq7vs20yg69wr6f1-uclibc-ng-1.0.31
 ```
