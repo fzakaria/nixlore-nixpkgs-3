@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remmina: 1.2.32 -> 1.2.32.1
-Date: Sun, 18 Nov 2018 12:39:51 +0000
-Message-ID: <50571.c439689882@nixpkgs.nixlore.dev>
-In-Reply-To: <50571@nixpkgs.nixlore.dev>
-References: <50571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.xarray: 0.10.9 -> 0.11.0
+Date: Sun, 18 Nov 2018 12:42:01 +0000
+Message-ID: <50581.c439690005@nixpkgs.nixlore.dev>
+In-Reply-To: <50581@nixpkgs.nixlore.dev>
+References: <50581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50571#issuecomment-439689882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50581#issuecomment-439690005
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50571&attempt_id=304b1b3a-ba3e-4cc8-a0d0-3fd0af8a1bf5)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50581&attempt_id=3e1d559a-f326-4b6b-ae48-dd6b005482ff)
 
-Attempted: remmina
+Attempted: python27Packages.xarray, python36Packages.xarray
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/winpr-makecert
-shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/wlfreerdp
-shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/winpr-hash
-gzipping man pages under /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/share/man/
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/lib  /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin
-patching script interpreter paths in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3
-checking for references to /build/ in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3...
-cannot build derivation '/nix/store/40z987sk756rv6iqp3485snm75rjfnac-remmina-1.2.32.1.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/40z987sk756rv6iqp3485snm75rjfnac-remmina-1.2.32.1.drv' failed
+  /nix/store/v79j930zcqf9nygp01zl0zjb53mqa969-python2.7-pandas-0.23.4/lib/python2.7/site-packages/pandas/core/internals.py:312: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    return self.values[slicer]
+  /nix/store/v79j930zcqf9nygp01zl0zjb53mqa969-python2.7-pandas-0.23.4/lib/python2.7/site-packages/pandas/core/indexes/datetimelike.py:428: FutureWarning: Using a non-tuple sequence for multidimensional indexing is deprecated; use `arr[tuple(seq)]` instead of `arr[seq]`. In the future this will be interpreted as an array index, `arr[np.array(seq)]`, which will result either in an error or a different result.
+    result = getitem(key)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 5 failed, 16896 passed, 1030 skipped, 11887 deselected, 37 xfailed, 2 xpassed, 6 warnings in 626.44 seconds
+builder for '/nix/store/sfgg7h8zc274x7n3c4v97bjgsv4djrbz-python2.7-pandas-0.23.4.drv' failed with exit code 1
+cannot build derivation '/nix/store/k9l6y137wf2di63v223p1dgwswdjvlck-python2.7-xarray-0.11.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/k9l6y137wf2di63v223p1dgwswdjvlck-python2.7-xarray-0.11.0.drv', '/nix/store/vf6vzn7iqg8giq3bgq03yjq9lz02zscy-python3.6-xarray-0.11.0.drv' failed
 ```
