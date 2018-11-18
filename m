@@ -1,39 +1,33 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xercesc: disable SSE2 extension
-Date: Sun, 18 Nov 2018 00:39:45 +0000
-Message-ID: <50536.patch.21b663593236@nixpkgs.nixlore.dev>
-In-Reply-To: <50536@nixpkgs.nixlore.dev>
-References: <50536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Repology fixes
+Date: Sun, 18 Nov 2018 00:54:30 +0000
+Message-ID: <50528.c439659003@nixpkgs.nixlore.dev>
+In-Reply-To: <50528@nixpkgs.nixlore.dev>
+References: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50536/commits/21b663593236f80e5a9dc4f15097bbf0bda39d17
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439659003
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable SSE2 extensions on platforms for which they are not enabled
-by default. This does not disable sse2 extensions on systems for
-which they are enabled by default, such as amd64.
----
- pkgs/development/libraries/xercesc/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=82950477-9b85-45ab-ab8e-cdec9f78b712)
 
-diff --git a/pkgs/development/libraries/xercesc/default.nix b/pkgs/development/libraries/xercesc/default.nix
-index 7ed20ed7432b..8ad4e6d6a8a6 100644
---- a/pkgs/development/libraries/xercesc/default.nix
-+++ b/pkgs/development/libraries/xercesc/default.nix
-@@ -9,8 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "04q4c460wqzyzmprjm22igcm1d52xr20ajxnhr33nv95mbw92qfx";
-   };
- 
-+  # Disable SSE2 extensions on platforms for which they are not enabled by default
-+  configureFlags = [ "--disable-sse2" ];
-+  enableParallelBuilding = true;
-+
-   meta = {
--    homepage = http://xerces.apache.org/xerces-c/;
-+    homepage = https://xerces.apache.org/xerces-c/;
-     description = "Validating XML parser written in a portable subset of C++";
-     license = stdenv.lib.licenses.asl20;
-     platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
+Attempted: ario
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: createrepo_c, feedreader, fwts, gImageReader, librepo, libskk, libsolv, ostree
+
+Partial log (click to expand)
+```
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/c9kil87pwkravf0ck4yka3y11z8kjanz-ario-1.6
+```
