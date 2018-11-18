@@ -1,23 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] [WIP/RFC] make-derivation: default name if pname and version are both set
-Date: Mon, 29 Oct 2018 12:11:45 +0000
-Message-ID: <41627.rc228899894@nixpkgs.nixlore.dev>
-In-Reply-To: <41627.rc193755323@nixpkgs.nixlore.dev>
-References: <41627@nixpkgs.nixlore.dev> <41627.rc193755323@nixpkgs.nixlore.dev>
+Subject: Re: Bluetooth fails to connect after resume
+Date: Sun, 18 Nov 2018 09:13:43 +0000
+Message-ID: <41912.c439678361@nixpkgs.nixlore.dev>
+In-Reply-To: <41912@nixpkgs.nixlore.dev>
+References: <41912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/41627#discussion_r228899894
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41912#issuecomment-439678361
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-> @@ -12,7 +12,9 @@ rec {
->    # * https://nixos.org/nix/manual/#ssec-derivation
->    #   Explanation about derivations in general
->    mkDerivation =
-> -    { name ? ""
-> +    { name ? if builtins.hasAttr "pname" attrs && builtins.hasAttr "version" attrs
-
-This should be `attrs ? pname && attrs ? version`.
+Problem no longer occurs for me in 18.09.
