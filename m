@@ -1,17 +1,47 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "gallexme" <gallexme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Cleanup of dead packages after Gna.org closure
-Date: Sun, 18 Nov 2018 18:43:22 +0000
-Message-ID: <50614.c439715447@nixpkgs.nixlore.dev>
-In-Reply-To: <50614@nixpkgs.nixlore.dev>
-References: <50614@nixpkgs.nixlore.dev>
+Subject: how to run 64 bit programs with wine?
+Date: Sun, 18 Nov 2018 18:45:27 +0000
+Message-ID: <50615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614#issuecomment-439715447
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50615
+X-GitHub-Login: gallexme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I missed that `poker-eval` was referenced in Haskell packages...
+## Issue description
+problem:
+ wine: WINEARCH set to win64 but '/root/.wine64' is a 32-bit installation.
 
-@ryantm @basvandijk @peti can one of you remove `haskellPackages.poker-eval` properly? I have no clue about Haskell packaging, I just know that `hackage-packages.nix` is auto-generated and that I should not mess with it manually :cat2:
+
+my service: 
+```nix
+systemd.services.dzServer = {
+     
+      after = [ "dzServerInit.service" ];
+      description = "DayZServer";
+      restartIfChanged  = true;
+      environment = {WINEARCH = "win64"; WINEPREFIX = "/root/.wine64"; };
+       
+      serviceConfig  = {        
+   
+          ExecStart = "${pkgs.xvfb_run }/bin/xvfb-run --auto-servernum --server-args='-screen 0 640x480x24:32' ${pkgs.wine}/bin/wine ${cfg.varPath}/DayZServer_x64.exe ${cfg.profilePath}/dzServer.cfg -port=${cfg.port} -BEpath=battleye -profiles=${cfg.profilePath} -dologs -netlog -adminlog -enDebugPlayerPositions=1";
+          WorkingDirectory ="${cfg.varPath}";
+          Restart = "always";
+      };
+    };
+```
+
+tried in my main nix config also: 
+```
+nixpkgs.config.packageOverrides = pkgs: {
+        wine = pkgs.wine.override {         
+          wineRelease = "staging"; # "stable", "unstable", "staging"
+          wineBuild  = "wine64"; # "wine32", "wine64", "wineWow" };
+      };
+    };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50615
