@@ -1,86 +1,64 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] remember: remove
-Date: Sun, 18 Nov 2018 18:26:41 +0000
-Message-ID: <50614.patch.cc7e724b9117@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] poker-eval: remove
+Date: Sun, 18 Nov 2018 18:26:42 +0000
+Message-ID: <50614.patch.d870a2d85fa4@nixpkgs.nixlore.dev>
 In-Reply-To: <50614@nixpkgs.nixlore.dev>
 References: <50614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614/commits/cc7e724b9117ff2c5488f5beec4c93830808feff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614/commits/d870a2d85fa4965071957cd48946e03314627d67
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Gna.org forge is closed and upstream repo was not relocated
-+ remember-mode is part of the base Emacs since 26.1
 ---
- .../editors/emacs-modes/remember/default.nix  | 45 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 47 deletions(-)
- delete mode 100644 pkgs/applications/editors/emacs-modes/remember/default.nix
+ .../libraries/poker-eval/default.nix          | 24 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/development/libraries/poker-eval/default.nix
 
-diff --git a/pkgs/applications/editors/emacs-modes/remember/default.nix b/pkgs/applications/editors/emacs-modes/remember/default.nix
+diff --git a/pkgs/development/libraries/poker-eval/default.nix b/pkgs/development/libraries/poker-eval/default.nix
 deleted file mode 100644
-index 7c0bc517755a..000000000000
---- a/pkgs/applications/editors/emacs-modes/remember/default.nix
+index 51cc72ffd402..000000000000
+--- a/pkgs/development/libraries/poker-eval/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ fetchurl, stdenv, texinfo, emacs, bbdb }:
+@@ -1,24 +0,0 @@
+-{stdenv, fetchurl}:
 -
 -stdenv.mkDerivation rec {
--  # Note: Remember is part of GNU Emacs 23.
--  name = "remember-2.0";
+-  name = "poker-eval-138.0";
 -
 -  src = fetchurl {
--    url = "http://download.gna.org/remember-el/${name}.tar.gz";
--    sha256 = "04bp071xjbb6mbspjpwcza0krgx2827v6rfxbsdcpn0qcjgad9wm";
+-    url = "http://download.gna.org/pokersource/sources/${name}.tar.gz";
+-    sha256 = "0s6gvcdwdi6j7nrg6mmb5l971gclk0p99bcbfsynx1gnj159wrcj";
 -  };
 -
--  # FIXME: It also has a (soft) dependency on Planner and Bibl-mode.
--  buildInputs = [ emacs bbdb texinfo ];
--
 -  patchPhase = ''
--    sed -i "Makefile.defs" \
--         -e"s|^ *PREFIX *=.*$|PREFIX = $out|g ;
--	    s|^ *ELISPDIR *=.*$|ELISPDIR = $out/share/emacs/site-lisp|g ;
--	    s|^ *EMACS *=.*$|EMACS = emacs -L \"${bbdb}/share/emacs/site-lisp\"|g"
+-    sed -i -e 's#pkgincludedir = $(includedir)/@PACKAGE@#pkgincludedir = $(includedir)#g' Makefile.in
+-    sed -i -e 's#pkgincludedir = $(includedir)/@PACKAGE@#pkgincludedir = $(includedir)#g' include/Makefile.in
+-    sed -i -e 's#includedir=@includedir@/poker-eval#includedir=@includedir@/#g' poker-eval.pc.in
 -  '';
 -
 -  meta = {
--    description = "Remember, an Emacs mode for quickly remembering data";
--
--    longDescription = ''
--      Remember is an Emacs mode for quickly remembering data.  It uses
--      whatever back-end is appropriate to record and correlate the
--      data, but its main intention is to allow you to express as
--      little structure as possible up front.
--
--      When you enter data, either by typing it into a buffer, or using
--      the contents of the selected region, Remember will store that
--      data -- unindexed, uninterpreted -- in a data pool.  It will
--      also try to remember as much context information as possible
--      (any text properties that were set, where you copied it from,
--      when, how, etc).  Later, you can walk through your accumulated
--      set of data (both organized, and unorganized) and easily begin
--      moving things around, and making annotations that will express
--      the full meaning of that data, as far as you know it.
--    '';
--
--    homepage = http://gna.org/projects/remember-el/;
--    license = stdenv.lib.licenses.gpl2Plus;
+-    homepage = http://pokersource.sourceforge.net;
+-    description = "Poker hand evaluator";
+-    license = stdenv.lib.licenses.gpl3;
+-    maintainers = [stdenv.lib.maintainers.mtreskin];
+-    platforms = stdenv.lib.platforms.all;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ef0c35efd572..0581f95600f9 100644
+index 0581f95600f9..8c1cddd0bc63 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16548,8 +16548,6 @@ with pkgs;
+@@ -11807,8 +11807,6 @@ with pkgs;
  
-     rectMark = callPackage ../applications/editors/emacs-modes/rect-mark { };
+   podofo = callPackage ../development/libraries/podofo { lua5 = lua5_1; };
  
--    remember = callPackage ../applications/editors/emacs-modes/remember { };
+-  poker-eval = callPackage ../development/libraries/poker-eval { };
 -
-     rudel = callPackage ../applications/editors/emacs-modes/rudel { };
+   polkit = callPackage ../development/libraries/polkit { };
  
-     s = callPackage ../applications/editors/emacs-modes/s { };
+   polkit_qt4 = callPackage ../development/libraries/polkit-qt-1/qt-4.nix { };
