@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 2.1.0 -> 2.1.3
-Date: Sun, 18 Nov 2018 01:09:41 +0000
-Message-ID: <50535.c439659660@nixpkgs.nixlore.dev>
-In-Reply-To: <50535@nixpkgs.nixlore.dev>
-References: <50535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python.pkgs.beaker: 1.8.0 -> 1.10.0
+Date: Sun, 18 Nov 2018 01:09:45 +0000
+Message-ID: <50537.c439659662@nixpkgs.nixlore.dev>
+In-Reply-To: <50537@nixpkgs.nixlore.dev>
+References: <50537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50535#issuecomment-439659660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50537#issuecomment-439659662
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50535&attempt_id=ebd66088-9772-4edb-92e1-bc5211b702d9)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50537&attempt_id=9ba18059-308c-42ab-8109-16374af4426b)
 
-Attempted: harfbuzz
+Attempted: python27Packages.beaker, python27Packages.pyramid_beaker, python36Packages.beaker, python36Packages.pyramid_beaker
+
+The following builds were skipped because they don't evaluate on aarch64-linux: pyload
 
 Partial log (click to expand)
 ```
-checking for references to /build/ in /nix/store/xyc4bi55xpwvlm0m9jcqsg6vc65bm0w2-harfbuzz-2.1.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev
-shrinking /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/bin/hb-ot-shape-closure
-shrinking /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/bin/hb-subset
-shrinking /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/bin/hb-shape
-shrinking /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/bin/hb-view
-strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/lib  /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev/bin
-patching script interpreter paths in /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev
-checking for references to /build/ in /nix/store/q69qy5n75j4l0q8yhkgaqsadbv16qa0c-harfbuzz-2.1.3-dev...
+collected 36 items / 1 deselected
+
+pyramid_beaker/tests.py ...................................              [100%]
+
+=================== 35 passed, 1 deselected in 0.78 seconds ====================
+pytestcachePhase
+/nix/store/qqw1hpq0s1j8r0lfww862vrwga0472pd-python2.7-Beaker-1.10.0
+/nix/store/82wj6qiddvvn07phbcnkfwsiyhrj5c6k-python2.7-pyramid_beaker-0.8
+/nix/store/53866vxp0y818ays01dak64gyv0lcwjw-python3.6-Beaker-1.10.0
+/nix/store/fmfbim5kjs8sak0lkyr74kgn4zl57m23-python3.6-pyramid_beaker-0.8
 ```
