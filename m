@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python36Packages.marshmallow-sqlalchemy: 0.14.1 -> 0.15.0
-Date: Sun, 18 Nov 2018 16:12:09 +0000
-Message-ID: <49978.c439704319@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 16:12:11 +0000
+Message-ID: <49978.c439704321@nixpkgs.nixlore.dev>
 In-Reply-To: <49978@nixpkgs.nixlore.dev>
 References: <49978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49978#issuecomment-439704319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49978#issuecomment-439704321
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49978&attempt_id=849559ad-ab2f-460a-b29b-007976d4624e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49978&attempt_id=e305dedd-c804-4fce-919a-768782647482)
 
 Attempted: python27Packages.marshmallow-sqlalchemy
 
 Partial log (click to expand)
 ```
-Requirement already satisfied: marshmallow>=2.0.0 in /nix/store/dx5l7j0mvd7bs5ch4cs9lpx19b4wn4jq-python2.7-marshmallow-2.15.6/lib/python2.7/site-packages (from marshmallow-sqlalchemy==0.15.0) (2.15.6)
-Requirement already satisfied: SQLAlchemy>=0.9.7 in /nix/store/n3jdsqhn057hdx94hpp03qp627d38mdy-python2.7-SQLAlchemy-1.2.12/lib/python2.7/site-packages (from marshmallow-sqlalchemy==0.15.0) (1.2.12)
 Installing collected packages: marshmallow-sqlalchemy
 Successfully installed marshmallow-sqlalchemy-0.15.0
-/private/tmp/nix-build-python2.7-marshmallow-sqlalchemy-0.15.0.drv-0/marshmallow-sqlalchemy-0.15.0
+/build/marshmallow-sqlalchemy-0.15.0
 post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/scljr0x6qpgfiqj4rxqcdzk7jqn76bps-python2.7-marshmallow-sqlalchemy-0.15.0/lib
-patching script interpreter paths in /nix/store/scljr0x6qpgfiqj4rxqcdzk7jqn76bps-python2.7-marshmallow-sqlalchemy-0.15.0
-/nix/store/scljr0x6qpgfiqj4rxqcdzk7jqn76bps-python2.7-marshmallow-sqlalchemy-0.15.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/p9vpsx8i9wscxs9j210hs3qdimj4imil-python2.7-marshmallow-sqlalchemy-0.15.0
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p9vpsx8i9wscxs9j210hs3qdimj4imil-python2.7-marshmallow-sqlalchemy-0.15.0/lib
+patching script interpreter paths in /nix/store/p9vpsx8i9wscxs9j210hs3qdimj4imil-python2.7-marshmallow-sqlalchemy-0.15.0
+checking for references to /build in /nix/store/p9vpsx8i9wscxs9j210hs3qdimj4imil-python2.7-marshmallow-sqlalchemy-0.15.0...
+/nix/store/p9vpsx8i9wscxs9j210hs3qdimj4imil-python2.7-marshmallow-sqlalchemy-0.15.0
 ```
