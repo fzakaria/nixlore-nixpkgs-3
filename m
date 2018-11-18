@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [RFC] add ability to merge structured configs
-Date: Fri, 16 Nov 2018 10:02:12 +0000
-Message-ID: <42838.c439343557@nixpkgs.nixlore.dev>
-In-Reply-To: <42838@nixpkgs.nixlore.dev>
-References: <42838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configuration-hackage2nix: language-puppet
+Date: Sun, 18 Nov 2018 12:59:38 +0000
+Message-ID: <42612.c439691076@nixpkgs.nixlore.dev>
+In-Reply-To: <42612@nixpkgs.nixlore.dev>
+References: <42612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42838#issuecomment-439343557
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42612#issuecomment-439691076
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bump ?
+Closing due to inactivity.
