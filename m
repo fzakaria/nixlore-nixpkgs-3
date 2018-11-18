@@ -1,29 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dongcarl" <dongcarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvd-vr: init at 0.9.7
-Date: Sun, 18 Nov 2018 23:52:05 +0000
-Message-ID: <50626.rc234469011@nixpkgs.nixlore.dev>
-In-Reply-To: <50626.patch.b74f46eb359b@nixpkgs.nixlore.dev>
-References: <50626@nixpkgs.nixlore.dev> <50626.patch.b74f46eb359b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
+Date: Sun, 18 Nov 2018 23:52:42 +0000
+Message-ID: <50618.rc234469038@nixpkgs.nixlore.dev>
+In-Reply-To: <50618.rc234468365@nixpkgs.nixlore.dev>
+References: <50618@nixpkgs.nixlore.dev> <50618.rc234468365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50626#discussion_r234469011
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r234469038
+X-GitHub-Login: dongcarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/cd-dvd/dvd-vr/default.nix b/pkgs/tools/cd-dvd/dvd-vr/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://www.pixelbeat.org/programs/dvd-vr/;
-> +    downloadPage = https://www.pixelbeat.org/programs/dvd-vr/;
-> +    description = "A utility to identify and optionally copy recordings from a DVD-VR format disc";
-> +    license = licenses.gpl2;
-> +    maintainer = with maintainers; [ fgaz ];
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -336,6 +336,7 @@
+>        solr = 309;
+>        alerta = 310;
+>        minetest = 311;
+> +      bitcoin = 333;
 
-```suggestion
-    maintainers = with maintainers; [ fgaz ];
-```
+@jb55 Because `bitcoind` default ports all end with 333, and 333 was below the cap of 399
