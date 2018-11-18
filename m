@@ -1,27 +1,31 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-relay module: init
-Date: Sun, 18 Nov 2018 04:49:45 +0000
-Message-ID: <50499.rc234429075@nixpkgs.nixlore.dev>
-In-Reply-To: <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
-References: <50499@nixpkgs.nixlore.dev> <50499.patch.08f24cadaa65@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davfs2: 1.5.3 -> 1.5.4
+Date: Sun, 18 Nov 2018 04:50:58 +0000
+Message-ID: <50540.c439667679@nixpkgs.nixlore.dev>
+In-Reply-To: <50540@nixpkgs.nixlore.dev>
+References: <50540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50499#discussion_r234429075
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50540#issuecomment-439667679
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing-relay.nix b/nixos/modules/services/networking/syncthing-relay.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    perSessionRateBps = mkOption {
-> +      type = types.nullOr types.ints.positive;
-> +      default = null;
-> +      description = ''
-> +        Per session bandwidth rate limit in bytes per second.
-> +      '';
-> +    };
-> +  };
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50540&attempt_id=b58335fa-1237-4005-b0b0-96d693165e0d)
 
-Maybe add an `extraOptions` argument in case someone wants to pass other options?  For example, I use some of the `-nat` options on a relay that I run.
+The following builds were skipped because they don't evaluate on x86_64-darwin: davfs2
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
