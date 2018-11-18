@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shc: 3.9.6 -> 4.0.0
-Date: Sun, 18 Nov 2018 09:19:08 +0000
-Message-ID: <50565.c439678634@nixpkgs.nixlore.dev>
-In-Reply-To: <50565@nixpkgs.nixlore.dev>
-References: <50565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buck: use upstream version convention
+Date: Sun, 18 Nov 2018 09:21:49 +0000
+Message-ID: <50566.merged.1542532909@nixpkgs.nixlore.dev>
+In-Reply-To: <50566@nixpkgs.nixlore.dev>
+References: <50566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50565#issuecomment-439678634
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50566
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50565&attempt_id=aa9389ff-17ea-454e-bc1a-d3f0d0455c8d)
-
-Attempted: shc
-
-Partial log (click to expand)
-```
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0
-shrinking /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0/bin/shc
-gzipping man pages under /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0/bin
-patching script interpreter paths in /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0
-checking for references to /build in /nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0...
-/nix/store/327qh3dgkk1nsxr4xx82xkjakb3af0f7-shc-4.0.0
-```
+Merged into master as d208fa53ebb3bc04afaf1feb48abfcbb3cff5492.
