@@ -1,12 +1,12 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] poker-eval: remove
-Date: Sun, 18 Nov 2018 18:26:42 +0000
-Message-ID: <50614.patch.d870a2d85fa4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] bins: remove
+Date: Sun, 18 Nov 2018 18:26:43 +0000
+Message-ID: <50614.patch.149e46703960@nixpkgs.nixlore.dev>
 In-Reply-To: <50614@nixpkgs.nixlore.dev>
 References: <50614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614/commits/d870a2d85fa4965071957cd48946e03314627d67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614/commits/149e46703960f9f01f3ff808e60b598a944187c8
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,145 @@ Content-Transfer-Encoding: 8bit
 
 Gna.org forge is closed and upstream repo was not relocated
 ---
- .../libraries/poker-eval/default.nix          | 24 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/development/libraries/poker-eval/default.nix
+ pkgs/tools/graphics/bins/bins_edit-isa.patch | 20 --------
+ pkgs/tools/graphics/bins/cp-dash-f.patch     | 11 -----
+ pkgs/tools/graphics/bins/default.nix         | 50 --------------------
+ pkgs/tools/graphics/bins/hashref.patch       | 13 -----
+ pkgs/top-level/all-packages.nix              |  2 -
+ 5 files changed, 96 deletions(-)
+ delete mode 100644 pkgs/tools/graphics/bins/bins_edit-isa.patch
+ delete mode 100644 pkgs/tools/graphics/bins/cp-dash-f.patch
+ delete mode 100644 pkgs/tools/graphics/bins/default.nix
+ delete mode 100644 pkgs/tools/graphics/bins/hashref.patch
 
-diff --git a/pkgs/development/libraries/poker-eval/default.nix b/pkgs/development/libraries/poker-eval/default.nix
+diff --git a/pkgs/tools/graphics/bins/bins_edit-isa.patch b/pkgs/tools/graphics/bins/bins_edit-isa.patch
 deleted file mode 100644
-index 51cc72ffd402..000000000000
---- a/pkgs/development/libraries/poker-eval/default.nix
+index 68aad10ddff4..000000000000
+--- a/pkgs/tools/graphics/bins/bins_edit-isa.patch
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{stdenv, fetchurl}:
+@@ -1,20 +0,0 @@
+---- a/bins_edit	2005-08-25 14:34:39.000000000 -0400
+-+++ b/bins_edit	2016-05-18 20:25:40.913460314 -0400
+-@@ -26,7 +26,7 @@
+- 
+- use Getopt::Long;
+- use IO::File;
+--use UNIVERSAL qw(isa);
+-+use Scalar::Util 'reftype';
+- 
+- # XML parsing & writing
+- use XML::Grove;
+-@@ -198,7 +198,7 @@
+-   my $fieldValue;
+-   foreach my $element
+-     (@{$document->at_path('/'.$fileType.'/description')->{Contents}}) {
+--      if (isa($element, 'XML::Grove::Element') && $element->{Name} eq "field") {
+-+      if (reftype($element) eq 'XML::Grove::Element' && $element->{Name} eq "field") {
+- 	$fieldName = $element->{Attributes}{'name'};
+- 	$fieldValue = "";
+- 	if ($fieldName eq $field) {
+diff --git a/pkgs/tools/graphics/bins/cp-dash-f.patch b/pkgs/tools/graphics/bins/cp-dash-f.patch
+deleted file mode 100644
+index e280e5349c1f..000000000000
+--- a/pkgs/tools/graphics/bins/cp-dash-f.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+---- a/bins	2016-05-18 20:45:49.513330005 -0400
+-+++ b/bins	2016-05-18 20:58:58.957830874 -0400
+-@@ -1332,7 +1332,7 @@
+-                 mkdir $destDir, 0755
+-                     or die("\nCannot create $destDir: $?");
+-             }
+--            system("cp", "-R", bsd_glob("$staticDir/*", GLOB_TILDE), "$destDir") == 0
+-+            system("cp", "-Rf", bsd_glob("$staticDir/*", GLOB_TILDE), "$destDir") == 0
+-                 or die("\nCannot copy $staticDir directory content to $destDir: $?");
+-         } else {
+-             beVerboseN("  Cannot find any static template directory.", 4);
+diff --git a/pkgs/tools/graphics/bins/default.nix b/pkgs/tools/graphics/bins/default.nix
+deleted file mode 100644
+index b43e99c42a14..000000000000
+--- a/pkgs/tools/graphics/bins/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ stdenv, fetchurl, makeWrapper, perl, perlPackages }:
 -
--stdenv.mkDerivation rec {
--  name = "poker-eval-138.0";
+-let
+-  version = "1.1.29";
+-
+-in
+-
+-#note: bins-edit-gui does not work
+-
+-stdenv.mkDerivation {
+-  name = "bins-${version}";
 -
 -  src = fetchurl {
--    url = "http://download.gna.org/pokersource/sources/${name}.tar.gz";
--    sha256 = "0s6gvcdwdi6j7nrg6mmb5l971gclk0p99bcbfsynx1gnj159wrcj";
+-    url = "http://download.gna.org/bins/bins-${version}.tar.gz";
+-    sha256 = "0n4pcssyaic4xbk25aal0b3g0ibmi2f3gpv0gsnaq61sqipyjl94";
 -  };
 -
--  patchPhase = ''
--    sed -i -e 's#pkgincludedir = $(includedir)/@PACKAGE@#pkgincludedir = $(includedir)#g' Makefile.in
--    sed -i -e 's#pkgincludedir = $(includedir)/@PACKAGE@#pkgincludedir = $(includedir)#g' include/Makefile.in
--    sed -i -e 's#includedir=@includedir@/poker-eval#includedir=@includedir@/#g' poker-eval.pc.in
+-  buildInputs = with perlPackages; [ makeWrapper perl
+-                                     ImageSize ImageInfo PerlMagick
+-                                     URI HTMLParser HTMLTemplate HTMLClean
+-                                     XMLGrove XMLHandlerYAWriter
+-                                     TextIconv TextUnaccent
+-                                     DateTimeFormatDateParse ]; #TODO need Gtk (not Gtk2?) for bins-edit-gui
+-
+-  patches = [ ./bins_edit-isa.patch
+-              ./hashref.patch
+-              ./cp-dash-f.patch ];
+-
+-  installPhase = ''
+-    export DESTDIR=$out;
+-    export PREFIX=.;
+-
+-    echo | ./install.sh
+-
+-    for f in bins bins_edit bins-edit-gui; do
+-      substituteInPlace $out/bin/$f \
+-        --replace /usr/bin/perl ${perl}/bin/perl \
+-        --replace /etc/bins $out/etc/bins \
+-        --replace /usr/local/share $out/share;
+-      wrapProgram $out/bin/$f --set PERL5LIB "$PERL5LIB";
+-    done
 -  '';
 -
 -  meta = {
--    homepage = http://pokersource.sourceforge.net;
--    description = "Poker hand evaluator";
--    license = stdenv.lib.licenses.gpl3;
--    maintainers = [stdenv.lib.maintainers.mtreskin];
--    platforms = stdenv.lib.platforms.all;
+-    description = "Generates static HTML photo albums";
+-    homepage = http://bins.sautret.org;
+-    license = stdenv.lib.licenses.gpl2;
+-    platforms = stdenv.lib.platforms.linux;
 -  };
 -}
+diff --git a/pkgs/tools/graphics/bins/hashref.patch b/pkgs/tools/graphics/bins/hashref.patch
+deleted file mode 100644
+index e16d3a78c52d..000000000000
+--- a/pkgs/tools/graphics/bins/hashref.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+---- a/bins	2016-05-18 20:45:49.513330005 -0400
+-+++ b/bins	2016-05-18 20:58:58.957830874 -0400
+-@@ -3643,8 +3643,8 @@
+- 
+-     my @descTable;
+-     foreach my $tagName (@mainFields) {
+--        if (${%$hashref}{$tagName}) {
+--            my $value=${%$hashref}{$tagName};
+-+        if (${$hashref}{$tagName}) {
+-+            my $value=${$hashref}{$tagName};
+-             $value =~ s/'/&#39;/g  ; # in case it's used in javascript code
+-             push @descTable, {DESC_FIELD_NAME => getFields($configHash)->{$tagName}->{'Name'},
+-                               DESC_FIELD_VALUE => $value,
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0581f95600f9..8c1cddd0bc63 100644
+index 8c1cddd0bc63..dc7477ba3e1f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11807,8 +11807,6 @@ with pkgs;
+@@ -934,8 +934,6 @@ with pkgs;
  
-   podofo = callPackage ../development/libraries/podofo { lua5 = lua5_1; };
+   bindfs = callPackage ../tools/filesystems/bindfs { };
  
--  poker-eval = callPackage ../development/libraries/poker-eval { };
+-  bins = callPackage ../tools/graphics/bins { };
 -
-   polkit = callPackage ../development/libraries/polkit { };
+   bitbucket-cli = python2Packages.bitbucket-cli;
  
-   polkit_qt4 = callPackage ../development/libraries/polkit-qt-1/qt-4.nix { };
+   bittornado = callPackage ../tools/networking/p2p/bittornado { };
