@@ -1,27 +1,27 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
-Date: Sun, 18 Nov 2018 21:58:28 +0000
-Message-ID: <50527.rc234463876@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 22:15:18 +0000
+Message-ID: <50527.rc234464596@nixpkgs.nixlore.dev>
 In-Reply-To: <50527.patch.285eb9a8949a@nixpkgs.nixlore.dev>
 References: <50527@nixpkgs.nixlore.dev> <50527.patch.285eb9a8949a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#discussion_r234463876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#discussion_r234464596
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/build-managers/ninja/setup-hook.sh b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
-> @@ -48,3 +45,40 @@ ninjaInstallPhase() {
+> @@ -32,11 +28,12 @@ fi
 > [...]
->      installPhase=ninjaInstallPhase
->  fi
-> +
-> +ninjaCheckPhase() {
-> +    runHook preCheck
-> +
-> +    if [ -z "${checkTarget:-}" ]; then
-> +        if ninja -n test >/dev/null 2>&1; then
+> -    installTargets="${installTargets:-install}"
+> -
+>      # shellcheck disable=SC2086
+> -    local flagsArray=( $installTargets \
+> -        $ninjaFlags "${ninjaFlagsArray[@]}")
+> +    local flagsArray=(
+> +        $ninjaFlags "${ninjaFlagsArray[@]}"
+> +        $installFlags "${installFlagsArray[@]}"
 
-This is OK, but I'd use `ninja -t query test` because it seems cheaper.
+Ninja does not have any flags that would be useful with the install target. I'd revert the change to `glib/setup-hook.sh` and remove this line, as it may break other setup hooks too.
