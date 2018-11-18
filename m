@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.8 -> 3.7.9
-Date: Sun, 18 Nov 2018 10:53:43 +0000
-Message-ID: <50573.c439683674@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 10:54:10 +0000
+Message-ID: <50573.c439683701@nixpkgs.nixlore.dev>
 In-Reply-To: <50573@nixpkgs.nixlore.dev>
 References: <50573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50573#issuecomment-439683674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50573#issuecomment-439683701
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50573&attempt_id=2bde23cd-f929-4132-8185-87e36f73dbb8)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50573&attempt_id=0216a8f0-e377-46bc-bd8e-c440e4dce2e8)
 
 Attempted: rabbitmq-server
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man
-gzipping man pages under /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man
-checking for references to /build in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc
-checking for references to /build in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc...
-/nix/store/c1axh1285kb5ccrp5ya6rwwxfchl7c8s-rabbitmq-server-3.7.9
+/nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9/sbin/rabbitmq-plugins: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+/nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9/sbin/rabbitmq-server: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+/nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9/sbin/rabbitmqctl: interpreter directive changed from "/bin/sh" to "/nix/store/n9hba031gjky8hpjgx9fnlaxhidyzxbz-bash-4.4-p23/bin/sh"
+moving /nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9/sbin/* to /nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9/bin
+gzipping man pages under /nix/store/3ikvfx6fm5kdy2k0fm08f5h42hg00ygr-rabbitmq-server-3.7.9-man/share/man/
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/3ikvfx6fm5kdy2k0fm08f5h42hg00ygr-rabbitmq-server-3.7.9-man
+strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/qz7b0myij1i761dy8vv202mywk7gg7m3-rabbitmq-server-3.7.9-doc
+/nix/store/vlzbf84afab9xma4j17dwlc7nhx884jw-rabbitmq-server-3.7.9
 ```
