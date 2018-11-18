@@ -1,27 +1,100 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
-Date: Sun, 18 Nov 2018 19:33:52 +0000
-Message-ID: <50527.rc234458395@nixpkgs.nixlore.dev>
-In-Reply-To: <50527.rc234426178@nixpkgs.nixlore.dev>
-References: <50527@nixpkgs.nixlore.dev> <50527.rc234426178@nixpkgs.nixlore.dev>
+Subject: Re: cyrus-sasl doesnt cross compile
+Date: Sun, 18 Nov 2018 19:44:41 +0000
+Message-ID: <50539.c439719875@nixpkgs.nixlore.dev>
+In-Reply-To: <50539@nixpkgs.nixlore.dev>
+References: <50539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#discussion_r234458395
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50539#issuecomment-439719875
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/ninja/setup-hook.sh b/pkgs/development/tools/build-managers/ninja/setup-hook.sh
-> @@ -48,3 +45,40 @@ ninjaInstallPhase() {
-> [...]
-> +    if [ -z "${checkTarget:-}" ]; then
-> +        if ninja -n test >/dev/null 2>&1; then
-> +            checkTarget=test
-> +        fi
-> +    fi
-> +
-> +    if [ -z "${checkTarget:-}" ]; then
-> +        echo "no check/test target in ${makefile:-Makefile}, doing nothing"
+OK, finally fixd it.
 
-Thanks!
+```
+$ cat cyrus-sasl-ac-try-run-fix.patch 
+--- a/m4/sasl2.m4	2018-11-18 22:33:29.902625600 +0300
++++ b/m4/sasl2.m4	2018-11-18 22:33:59.828746176 +0300
+@@ -339,7 +339,8 @@
+ ],	
+ 	[ AC_DEFINE(HAVE_GSS_SPNEGO,,[Define if your GSSAPI implementation supports SPNEGO])
+ 	AC_MSG_RESULT(yes) ],
+-	AC_MSG_RESULT(no))
++	AC_MSG_RESULT(no),
++    AC_MSG_RESULT(no))
+   LIBS="$cmu_save_LIBS"
+ 
+ else
+
+```
+
+```
+$ cat default.nix 
+{ lib, stdenv, fetchurl, openssl, openldap, kerberos, db, gettext,
+  pam, fixDarwinDylibNames, autoreconfHook, fetchpatch, enableLdap ? false,
+  buildPackages, autoconf, automake, libtool }:
+
+with stdenv.lib;
+stdenv.mkDerivation rec {
+  name = "cyrus-sasl-${version}${optionalString (kerberos == null) "-without-kerberos"}";
+  version = "2.1.27";
+
+  src = fetchurl {
+    url = "ftp://ftp.cyrusimap.org/cyrus-sasl/${name}.tar.gz";
+    sha256 = "1m85zcpgfdhm43cavpdkhb1s2zq1b31472hq1w1gs3xh94anp1i6";
+  };
+
+  outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+  depsBuildBuild = [ buildPackages.stdenv.cc ];
+  #doCheck = true; # false; # stdenv.hostPlatform != stdenv.buildPlatform;
+
+  nativeBuildInputs = [ stdenv.cc autoconf automake libtool ];
+  buildInputs =
+    [ openssl db gettext kerberos ]
+    ++ lib.optional enableLdap openldap
+    # ++ lib.optional stdenv.isFreeBSD autoreconfHook
+    ++ [autoreconfHook]
+    ++ lib.optional stdenv.isLinux pam
+    ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+
+  patches = [
+    ./missing-size_t.patch # https://bugzilla.redhat.com/show_bug.cgi?id=906519
+    ./cyrus-sasl-ac-try-run-fix.patch
+  ] ++ lib.optional stdenv.isFreeBSD (
+      fetchurl {
+        url = "http://www.linuxfromscratch.org/patches/blfs/svn/cyrus-sasl-2.1.26-fixes-3.patch";
+        sha256 = "1vh4pc2rxxm6yvykx0b7kg09jbcwcxwv5rs6yq2ag3y8p6a9x86w";
+      }
+    );
+
+  configureFlags = [
+    "--with-openssl=${openssl.dev}"
+    "--with-plugindir=${placeholder "out"}/lib/sasl2"
+    "--with-saslauthd=/run/saslauthd"
+    "--enable-login"
+    "--enable-shared"
+  ] ++ lib.optional enableLdap "--with-ldap=${openldap.dev}";
+
+  installFlags = lib.optional stdenv.isDarwin [ "framedir=$(out)/Library/Frameworks/SASL2.framework" ];
+
+  postInstall = ''
+    for f in $out/lib/*.la $out/lib/sasl2/*.la; do
+      substituteInPlace $f --replace "${openssl.dev}/lib" "${openssl.out}/lib"
+    done
+  '';
+
+  meta = {
+    homepage = https://www.cyrusimap.org/sasl;
+    description = "Library for adding authentication support to connection-based protocols";
+    platforms = platforms.unix;
+    license = licenses.bsdOriginal;
+  };
+}
+```
+
+Please close after merging the above if you'd like it.
+
+best.
