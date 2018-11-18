@@ -1,92 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] internetarchive: 1.7.2 -> 1.8.1
-Date: Sun, 18 Nov 2018 01:30:15 +0000
-Message-ID: <50538.patch.42773b125b30@nixpkgs.nixlore.dev>
-In-Reply-To: <50538@nixpkgs.nixlore.dev>
-References: <50538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
+Date: Sun, 18 Nov 2018 01:31:51 +0000
+Message-ID: <50527.c439660452@nixpkgs.nixlore.dev>
+In-Reply-To: <50527@nixpkgs.nixlore.dev>
+References: <50527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50538/commits/42773b125b30cd41508bbcedf242dabd35c7fb4b
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#issuecomment-439660452
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../internetarchive/default.nix               | 51 +++++++++----------
- 1 file changed, 23 insertions(+), 28 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50527&attempt_id=ad9ad6a5-9d81-47e5-bd75-13aa0858b196)
 
-diff --git a/pkgs/development/python-modules/internetarchive/default.nix b/pkgs/development/python-modules/internetarchive/default.nix
-index a8e270bd1c09..dda0680f537e 100644
---- a/pkgs/development/python-modules/internetarchive/default.nix
-+++ b/pkgs/development/python-modules/internetarchive/default.nix
-@@ -1,46 +1,41 @@
--{ stdenv, buildPythonPackage, fetchFromGitHub, pytest, six, clint, pyyaml, docopt
--, requests, jsonpatch, args, schema, responses, backports_csv }:
-+{ buildPythonPackage, fetchFromGitHub, pytest, six, clint, pyyaml, docopt
-+, requests, jsonpatch, args, schema, responses, backports_csv, isPy3k
-+, lib, glibcLocales }:
- 
- buildPythonPackage rec {
--
-   pname = "internetarchive";
--  version = "1.7.2";
-+  version = "1.8.1";
- 
-   # Can't use pypi, data files for tests missing
-   src = fetchFromGitHub {
-     owner = "jjjake";
-     repo = "internetarchive";
-     rev = "v${version}";
--    sha256 = "1cijagy22qi8ydrvizqmi1whnc3qr94yk0910lwgpxjywcygggir";
-+    sha256 = "1fdb0kr9hzgyh0l8d02khcjpsgyd63nbablhc49ncdsav3dhhr3f";
-   };
--    # It is hardcoded to specific versions, I don't know why.
--    preConfigure = ''
--        sed "s/schema>=.*/schema>=0.4.0',/" -i setup.py
--        sed "/backports.csv/d" -i setup.py
--    '';
- 
--    #phases = [ "unpackPhase" "configurePhase" "installPhase" "fixupPhase" "installCheckPhase" ];
--    buildInputs = [ pytest responses ];
--    propagatedBuildInputs = [
--      six
--      clint
--      pyyaml
--      docopt
--      requests
--      jsonpatch
--      args
--      schema
--      backports_csv
--    ];
-+  propagatedBuildInputs = [
-+    six
-+    clint
-+    pyyaml
-+    docopt
-+    requests
-+    jsonpatch
-+    args
-+    schema
-+  ] ++ lib.optional (!isPy3k) backports_csv;
- 
--    # Tests disabled because ia binary doesn't exist when tests run
--    doCheck = false;
-+  checkInputs = [ pytest responses glibcLocales ];
- 
--    checkPhase = "pytest tests";
-+  # tests depend on network
-+  doCheck = false;
- 
-+  checkPhase = ''
-+    LC_ALL=en_US.utf-8 pytest tests
-+  '';
- 
--  meta = with stdenv.lib; {
--      description = "A python wrapper for the various Internet Archive APIs";
-+  meta = with lib; {
-+    description = "A python wrapper for the various Internet Archive APIs";
-     homepage = https://github.com/jjjake/internetarchive;
-     license = licenses.agpl3;
-   };
+Attempted: glib, ninja
+
+Partial log (click to expand)
+```
+patching script interpreter paths in /nix/store/cayd6cjsjsv745w5xia2kxnvff5jn8lx-glib-2.56.0-dev
+/nix/store/cayd6cjsjsv745w5xia2kxnvff5jn8lx-glib-2.56.0-dev/bin/gdbus-codegen: interpreter directive changed from "/usr/bin/env /nix/store/47rm1s86gm284237b1gkv2kdq37jhb6j-python-2.7.15/bin/python" to "/nix/store/47rm1s86gm284237b1gkv2kdq37jhb6j-python-2.7.15/bin/python"
+/nix/store/cayd6cjsjsv745w5xia2kxnvff5jn8lx-glib-2.56.0-dev/bin/glib-gettextize: interpreter directive changed from " /bin/sh" to "/nix/store/qnp0bgn3icxrwcnnhz4pcjynxbcnxfv9-bash-4.4-p23/bin/sh"
+checking for references to /build/ in /nix/store/cayd6cjsjsv745w5xia2kxnvff5jn8lx-glib-2.56.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/gqk0ml9793dhv648wv25bx67rsjx9fl0-glib-2.56.0-devdoc
+strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/gqk0ml9793dhv648wv25bx67rsjx9fl0-glib-2.56.0-devdoc
+checking for references to /build/ in /nix/store/gqk0ml9793dhv648wv25bx67rsjx9fl0-glib-2.56.0-devdoc...
+/nix/store/pv0s3g4qxqflz2c8jbywdfjlr349jra7-glib-2.56.0-bin
+/nix/store/r384i98cn696g968rgaw4gylw545l7sn-ninja-1.8.2
+```
