@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.readme_renderer: 22.0 -> 24.0
-Date: Sun, 18 Nov 2018 16:35:03 +0000
-Message-ID: <50606.c439706033@nixpkgs.nixlore.dev>
-In-Reply-To: <50606@nixpkgs.nixlore.dev>
-References: <50606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.filebytes: 0.9.17 -> 0.9.18
+Date: Sun, 18 Nov 2018 16:38:58 +0000
+Message-ID: <50607.c439706359@nixpkgs.nixlore.dev>
+In-Reply-To: <50607@nixpkgs.nixlore.dev>
+References: <50607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50606#issuecomment-439706033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50607#issuecomment-439706359
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50606&attempt_id=1c86dd7f-704f-496a-9f99-2b4c2f489e20)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50607&attempt_id=60d8b4d0-2750-44fc-9cc0-1bcd1f8f2ada)
 
-Attempted: python36Packages.readme_renderer
+Attempted: python36Packages.filebytes
 
 Partial log (click to expand)
 ```
+writing top-level names to filebytes.egg-info/top_level.txt
+reading manifest file 'filebytes.egg-info/SOURCES.txt'
+writing manifest file 'filebytes.egg-info/SOURCES.txt'
+running build_ext
 
-tests/test_integration_distutils.py ......                               [  9%]
-tests/test_markdown.py .........................................         [ 71%]
-tests/test_noextra.py ss                                                 [ 74%]
-tests/test_rst.py ................                                       [ 98%]
-tests/test_txt.py .                                                      [100%]
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
 
-============== 64 passed, 2 skipped, 1 deselected in 1.93 seconds ==============
-pytestcachePhase
-/nix/store/yk2dwq3w5vc0m2llb25cx73whyv86xwk-python3.6-readme_renderer-24.0
+OK
+/nix/store/jb12kgrw4j2lfrdgrn08fswqjn3gnwc6-python3.6-filebytes-0.9.18
 ```
