@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samplv1: 0.9.2 -> 0.9.3
-Date: Sun, 18 Nov 2018 11:24:20 +0000
-Message-ID: <50575.c439685386@nixpkgs.nixlore.dev>
-In-Reply-To: <50575@nixpkgs.nixlore.dev>
-References: <50575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rdma-core: 20.1 -> 21
+Date: Sun, 18 Nov 2018 11:25:01 +0000
+Message-ID: <50576.c439685428@nixpkgs.nixlore.dev>
+In-Reply-To: <50576@nixpkgs.nixlore.dev>
+References: <50576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50575#issuecomment-439685386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50576#issuecomment-439685428
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50575&attempt_id=09cf2dfd-6295-418a-a0fc-10df42c91dee)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50576&attempt_id=79ec56e8-4658-4e1f-bb7a-e82a825172fa)
 
-Attempted: samplv1
+Attempted: rdma-core
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/lib/lv2/samplv1.lv2/samplv1.so
-shrinking /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/lib/libsamplv1_ui.so.0.9.3
-shrinking /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/lib/libsamplv1.so.0.9.3
-gzipping man pages under /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/lib  /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3/bin
-patching script interpreter paths in /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3
-checking for references to /build in /nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3...
-postPatchMkspecs
-/nix/store/y6vpgx23ryqdwar174gqqip4xkbr6z68-samplv1-0.9.3
+patching script interpreter paths in /nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/sbin/srp_daemon.sh: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/libexec/srp_daemon/start_on_all_ports: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/libexec/truescale-serdes.cmds: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/bin/rxe_cfg: interpreter directive changed from "/usr/bin/perl" to "/nix/store/0ingn8cwwnl84i374hcl6nafsm2c5m2p-perl-5.28.0/bin/perl"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/etc/init.d/iwpmd: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/etc/init.d/srpd: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/etc/init.d/ibacm: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21...
+moving /nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/sbin/* to /nix/store/dgz6nkhgm7w26349jmbdkbxvs9xbh9fx-rdma-core-21/bin
 ```
