@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.twilio: 6.19.1 -> 6.19.2
-Date: Sun, 18 Nov 2018 11:48:23 +0000
-Message-ID: <50577.c439686829@nixpkgs.nixlore.dev>
-In-Reply-To: <50577@nixpkgs.nixlore.dev>
-References: <50577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: remove aarch64 from platforms
+Date: Sun, 18 Nov 2018 11:48:48 +0000
+Message-ID: <50579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50577#issuecomment-439686829
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50579
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50577&attempt_id=ef4e95d4-4858-47c0-aecc-c07196b3decf)
+###### Motivation for this change
 
-Attempted: python36Packages.twilio
+The build is failing, see https://hydra.nixos.org/build/83735973 for details.
 
-Partial log (click to expand)
-```
-test_lower_camel_empty_string (tests.unit.twiml.TwilioTest) ... ok
-test_lower_camel_multi_word (tests.unit.twiml.TwilioTest) ... ok
-test_lower_camel_multi_word_mixed_case (tests.unit.twiml.TwilioTest) ... ok
-test_lower_camel_none (tests.unit.twiml.TwilioTest) ... ok
-test_lower_camel_single_word (tests.unit.twiml.TwilioTest) ... ok
+CC @the-kenny @sjmackenzie @couchemar @gleber
 
-----------------------------------------------------------------------
-Ran 2507 tests in 13.266s
+I'll merge this relatively quickly because its just wasting resources and producing confusing ofBorg messages for now. We can easily revert this if someone comes up with a fix.
 
-OK
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50579
+base-commit: 9a9925efd7287458bbab3f8cf9617b282a9a5e73
