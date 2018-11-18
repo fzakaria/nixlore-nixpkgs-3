@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.yamllint: 1.12.1 -> 1.13.0
-Date: Sun, 18 Nov 2018 12:39:00 +0000
-Message-ID: <50583.c439689832@nixpkgs.nixlore.dev>
-In-Reply-To: <50583@nixpkgs.nixlore.dev>
-References: <50583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] remmina: 1.2.32 -> 1.2.32.1
+Date: Sun, 18 Nov 2018 12:39:51 +0000
+Message-ID: <50571.c439689882@nixpkgs.nixlore.dev>
+In-Reply-To: <50571@nixpkgs.nixlore.dev>
+References: <50571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50583#issuecomment-439689832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50571#issuecomment-439689882
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50583&attempt_id=0046b66f-e1dc-4545-a312-86554aaa82bc)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50571&attempt_id=304b1b3a-ba3e-4cc8-a0d0-3fd0af8a1bf5)
 
-Attempted: python36Packages.yamllint
+Attempted: remmina
 
 Partial log (click to expand)
 ```
-Successfully installed yamllint-1.13.0
-/build/yamllint-1.13.0
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0/lib  /nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0/bin
-patching script interpreter paths in /nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0
-checking for references to /build in /nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0...
-wrapping `/nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0/bin/yamllint'...
-/nix/store/p43a27zp02ahkfrqqij8v3lpwiwfk0vx-python3.6-yamllint-1.13.0
+shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/winpr-makecert
+shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/wlfreerdp
+shrinking /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin/winpr-hash
+gzipping man pages under /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/share/man/
+strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/lib  /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3/bin
+patching script interpreter paths in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3
+checking for references to /build/ in /nix/store/anj1b8z5ys2qkq46xhvdy6a85vgs526i-freerdp-2.0.0-rc3...
+cannot build derivation '/nix/store/40z987sk756rv6iqp3485snm75rjfnac-remmina-1.2.32.1.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/40z987sk756rv6iqp3485snm75rjfnac-remmina-1.2.32.1.drv' failed
 ```
