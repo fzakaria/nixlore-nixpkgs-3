@@ -1,31 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tome4: restrict platforms to x86-linux
-Date: Sun, 18 Nov 2018 06:53:31 +0000
-Message-ID: <50547.patch.91584c62fb5c@nixpkgs.nixlore.dev>
-In-Reply-To: <50547@nixpkgs.nixlore.dev>
-References: <50547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcpreplay: 4.2.6 -> 4.3.0
+Date: Sun, 18 Nov 2018 06:54:21 +0000
+Message-ID: <50545.c439672079@nixpkgs.nixlore.dev>
+In-Reply-To: <50545@nixpkgs.nixlore.dev>
+References: <50545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50547/commits/91584c62fb5cdcefcc7c5b468f47b087a43ffb57
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50545#issuecomment-439672079
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been failing on aarch64 forever
----
- pkgs/games/tome4/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50545&attempt_id=0e8e8768-2c60-47bc-a43f-f65471d46d66)
 
-diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
-index 21bb841f4157..3f6726a17f18 100644
---- a/pkgs/games/tome4/default.nix
-+++ b/pkgs/games/tome4/default.nix
-@@ -82,6 +82,6 @@ in stdenv.mkDerivation rec {
-     homepage = https://te4.org/;
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ chattered peterhoeg ];
--    platforms = subtractLists ["aarch64-linux"] platforms.linux;
-+    platforms = with platforms; [ "i686-linux" "x86_64-linux" ];
-   };
- }
+The following builds were skipped because they don't evaluate on x86_64-darwin: tcpreplay
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
