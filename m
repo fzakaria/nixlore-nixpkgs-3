@@ -1,15 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] harfbuzzFull: fix CoreText support
-Date: Sun, 18 Nov 2018 17:46:21 +0000
-Message-ID: <50608.c439711412@nixpkgs.nixlore.dev>
-In-Reply-To: <50608@nixpkgs.nixlore.dev>
-References: <50608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] live555: 2018.02.28 -> 2018.10.17
+Date: Sun, 18 Nov 2018 18:09:18 +0000
+Message-ID: <50612.c439712961@nixpkgs.nixlore.dev>
+In-Reply-To: <50612@nixpkgs.nixlore.dev>
+References: <50612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50608#issuecomment-439711412
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50612#issuecomment-439712961
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, this might not be the fix – the libharfbuzz-icu dylibs still don't have the coretext symbols…
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50612&attempt_id=f4184e7a-158c-4cd2-b1da-8d20977f6632)
+
+Attempted: vlc
+
+Partial log (click to expand)
+```
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/audio-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/gnome-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/video-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/nvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/cvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/rvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/qvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4...
+postPatchMkspecs
+/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4
+```
