@@ -1,27 +1,17 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudstack-image: initial import
-Date: Sat, 17 Nov 2018 19:43:34 +0000
-Message-ID: <44573.rc234418969@nixpkgs.nixlore.dev>
-In-Reply-To: <44573.rc208060410@nixpkgs.nixlore.dev>
-References: <44573@nixpkgs.nixlore.dev> <44573.rc208060410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyper-haskell: 0.1.0.2 -> 0.2.1.0
+Date: Sun, 18 Nov 2018 12:57:54 +0000
+Message-ID: <44874.c439690951@nixpkgs.nixlore.dev>
+In-Reply-To: <44874@nixpkgs.nixlore.dev>
+References: <44874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44573#discussion_r234418969
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44874#issuecomment-439690951
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +{
-> +  imports =
-> +    [ ../../../modules/virtualisation/cloudstack-config.nix ];
-> +
-> +  system.build.cloudstackImage = import ../../../lib/make-disk-image.nix {
-> +    inherit lib config;
-> +    pkgs = import ../../../.. { inherit (pkgs) system; }; # ensure we use the regular qemu-kvm package
+@vaibhavsagar, do you still wish to pursue this PR?
 
-It works just with `pkgs`. I'll update the PR.
+You should probably report the over-specified constraints upstream so that they can fix them.
