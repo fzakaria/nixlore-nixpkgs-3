@@ -1,22 +1,32 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
-Date: Sun, 18 Nov 2018 23:18:02 +0000
-Message-ID: <50643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
+Date: Sun, 18 Nov 2018 23:18:03 +0000
+Message-ID: <50643.patch.c882db25c5d4@nixpkgs.nixlore.dev>
+In-Reply-To: <50643@nixpkgs.nixlore.dev>
+References: <50643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643/commits/c882db25c5d4fefff4d6418e0c759cdf7d67dc20
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The idea here is to move as much of `all-packages.nix` to `package-list.nix` as humanly possible.
+The idea here is to move as much of `all-packages.nix` to
+`package-list.nix` as humanly possible.
 
 Pros:
 
-- It improves metrics because `import package-list.nix` gets cached between stages. Meanwhile, doing the same with `import all-packages.nix` produces a negative impact because `all-packages.nix` is complicated and caching it adds pressure on GC. Meanwhile, `package-list.nix` is just a list of paths, which is cheap.
+- It improves metrics because `import package-list.nix` gets cached
+  between stages. Meanwhile, doing the same with `import
+  all-packages.nix` produces a negative impact because
+  `all-packages.nix` is complicated and caching it adds pressure on
+  GC. Meanwhile, `package-list.nix` is just a list of paths, which is
+  cheap.
 
-- It allows for easy experimentation with alternatives to `callPackage` as `package-list.nix` is, by definition, a set of trivial packages. (This was the initial motivation for this change.)
+- It allows for easy experimentation with alternatives to
+  `callPackage` as `package-list.nix` is, by definition, a set of
+  trivial packages. (This was the initial motivation for this change.)
 
 - It's homogeneous with NixOS' `module-list.nix`.
 
@@ -26,14 +36,138 @@ Cons:
 
 - Migration to `package-list.nix` does introduce some code churn.
 
-This also adds `maintainers/scripts/all-packages-to-package-list.sh` script that does the (very conservative, currently) conversion automagically.
-
-Take you time merging and testing this, conflicts are easy to fix: just rebase dropping the last commit and rerun the script.
-
-Yes, this is a _massive_ noop change. :)
-
-/cc @matthewbauer @Ericson2314 @vcunat @edolstra
-
+This also adds `maintainers/scripts/all-packages-to-package-list.sh` script that
+does the (very conservative, currently) conversion automagically.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50643
-base-commit: 7f84561cc3bb34659a7adcf26b3cc7c9d138017e
+ .../scripts/all-packages-to-package-list.sh   | 56 +++++++++++++++++++
+ pkgs/package-list.nix                         |  2 +
+ pkgs/top-level/default.nix                    |  5 +-
+ pkgs/top-level/stage.nix                      |  6 ++
+ 4 files changed, 68 insertions(+), 1 deletion(-)
+ create mode 100755 maintainers/scripts/all-packages-to-package-list.sh
+ create mode 100644 pkgs/package-list.nix
+
+diff --git a/maintainers/scripts/all-packages-to-package-list.sh b/maintainers/scripts/all-packages-to-package-list.sh
+new file mode 100755
+index 000000000000..68ac6fd28236
+--- /dev/null
++++ b/maintainers/scripts/all-packages-to-package-list.sh
+@@ -0,0 +1,56 @@
++#!/usr/bin/env bash
++# when run from the root of the repository this will convert trivial packages in
++# all-packages.nix to package-list.nix format
++
++set -e
++
++looks_trivial=$(mktemp)
++actually_trivial=$(mktemp)
++maybe_nontrivial=$(mktemp)
++new_paths=$(mktemp)
++already_have=$(mktemp)
++path_list=$(mktemp)
++
++# find anything that looks like a trivial package expression
++TRIVIAL='^  \([A-Za-z0-9_\-]\+\) = callPackage \(\.\./[^ ]\+/\1\) { *}; *$'
++sed -n "s%${TRIVIAL}%\1 \2%p" pkgs/top-level/all-packages.nix > $looks_trivial
++
++# filter out those that are potentially used more than once in all-packages.nix
++while IFS= read -r -d $'\n' line ; do
++    name=${line% *}
++    path=${line#* }
++    count=$(grep -F -- "$name" pkgs/top-level/all-packages.nix | wc -l)
++    pcount=$(grep -F -- "$path" pkgs/top-level/all-packages.nix | wc -l)
++    if [[ $count == 1 ]] && [[ $pcount == 1 ]]; then
++        echo "$path" >> $actually_trivial
++        echo "  ${path:1}"
++    else
++        echo "$line" >> $maybe_nontrivial
++    fi
++done < $looks_trivial > $new_paths
++
++# generate new package-list.nix
++cat pkgs/package-list.nix | tail -n +2 | head -n -1 > $already_have
++cat $new_paths $already_have | sort | uniq > $path_list
++
++{
++    echo "["
++    cat $path_list
++    echo "]"
++} > pkgs/package-list.nix
++
++# generate new all-packages.nix
++one=$(mktemp)
++two=$(mktemp)
++cat pkgs/top-level/all-packages.nix > $one
++while IFS= read -r -d $'\n' line ; do
++    awk '
++BEGIN { ate = 0; }
++{ if (index($0, "'"$line"'") != 0) { ate = 1; } else if ($0 != "" || ate != 1) { print $0; ate = 0; }; }
++' < $one > $two
++    mv $two $one
++done < $actually_trivial
++
++mv $one pkgs/top-level/all-packages.nix
++mv $maybe_nontrivial maybe_nontrivial
++rm $looks_trivial $actually_triviall $new_paths $already_have $path_list
+diff --git a/pkgs/package-list.nix b/pkgs/package-list.nix
+new file mode 100644
+index 000000000000..0d4f101c7a37
+--- /dev/null
++++ b/pkgs/package-list.nix
+@@ -0,0 +1,2 @@
++[
++]
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index da7fc1bed34c..b53d5f98e2a8 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -63,6 +63,9 @@ in let
+ 
+   crossSystem = lib.mapNullable lib.systems.elaborate crossSystem0;
+ 
++  packageList = lib.listToAttrs
++    (map (path: lib.nameValuePair (baseNameOf (toString path)) path) (import ../package-list.nix));
++
+   # A few packages make a new package set to draw their dependencies from.
+   # (Currently to get a cross tool chain, or forced-i686 package.) Rather than
+   # give `all-packages.nix` all the arguments to this function, even ones that
+@@ -85,7 +88,7 @@ in let
+   # Partially apply some arguments for building bootstraping stage pkgs
+   # sets. Only apply arguments which no stdenv would want to override.
+   allPackages = newArgs: import ./stage.nix ({
+-    inherit lib nixpkgsFun;
++    inherit lib packageList nixpkgsFun;
+   } // newArgs);
+ 
+   boot = import ../stdenv/booter.nix { inherit lib allPackages; };
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 1d412a6582cd..6290e1b8867d 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -15,6 +15,9 @@
+   # Utility functions, could just import but passing in for efficiency
+   lib
+ 
++, # An preprocessed import of ../package-list.nix
++  packageList
++
+ , # Use to reevaluate Nixpkgs; a dirty hack that should be removed
+   nixpkgsFun
+ 
+@@ -88,6 +91,8 @@ let
+ 
+   splice = self: super: import ./splice.nix lib self (buildPackages != null);
+ 
++  trivialPackages = self: super: lib.mapAttrs (name: path: self.callPackage path {}) packageList;
++
+   allPackages = self: super:
+     let res = import ./all-packages.nix
+       { inherit lib noSysDirs config; }
+@@ -185,6 +190,7 @@ let
+     stdenvAdapters
+     trivialBuilders
+     splice
++    trivialPackages
+     allPackages
+     otherPackageSets
+     aliases
