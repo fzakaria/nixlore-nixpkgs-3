@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python.pkgs.eyeD3: 0.7.8 -> 0.8.7
-Date: Sun, 18 Nov 2018 00:23:26 +0000
-Message-ID: <50534.c439657718@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 00:23:45 +0000
+Message-ID: <50534.merged.1542500625@nixpkgs.nixlore.dev>
 In-Reply-To: <50534@nixpkgs.nixlore.dev>
 References: <50534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50534#issuecomment-439657718
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50534
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50534&attempt_id=b541ecc4-9f87-4247-85fd-94486c3b99f1)
-
-Attempted: abcde, gpodder, python27Packages.eyeD3, python36Packages.eyeD3
-
-Partial log (click to expand)
-```
--------------------------------------------
-gpodder/jsonconfig.py      93     48    48%
-gpodder/model.py          695    646     7%
-gpodder/util.py           832    652    22%
--------------------------------------------
-TOTAL                    1620   1346    17%
-/nix/store/148v3gclpkrch14impmd5nnm4kp4m7s5-abcde-2.9.2
-/nix/store/bd68f3lam1fgzbfg6sgw6js7c8v0wyfa-gpodder-3.10.5
-/nix/store/kqk0jy3zdkih3iny8hgl9vfnwln67bj4-python2.7-eyeD3-0.8.7
-/nix/store/dly2yz2rgrxbv54k800laq9a3j5y00zi-python3.6-eyeD3-0.8.7
-```
+Merged into master as b9066431b0b48a5b08954e5cf2e9c61e91845e27.
