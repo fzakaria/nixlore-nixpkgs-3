@@ -1,57 +1,53 @@
-From: "blaxill" <blaxill@users.noreply.github.com>
+From: "Ben Blaxill" <ben.blaxill@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/firewall: merge global and interface specific rules
-Date: Sun, 18 Nov 2018 20:46:45 +0000
-Message-ID: <50625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Use global firewall.allowed rules, even with specific rules
+Date: Sun, 18 Nov 2018 20:46:46 +0000
+Message-ID: <50625.patch.80e057382312@nixpkgs.nixlore.dev>
+In-Reply-To: <50625@nixpkgs.nixlore.dev>
+References: <50625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50625/commits/80e057382312a3e659ba2b61073b4fae9dbfbd9c
 X-GitHub-Login: blaxill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge global and interface specific firewall.allowed* rules, instead of
-silently dropping global rules when both types are set.
-
-###### Motivation for this change
-
-Currently global `networking.firewall.allowed*` are dropped for interfaces when they have interface specific rules. Although this was documented, the more intuitive option would be to merge the rules.
-
-#47580
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-
-   Ran `nix-build firewall.nix`, I'm not sure if it finished cleanly, it ends with:
-
-~~~
-syncing
-walled: running command: sync
-walled: exit status 0
-attacker: running command: sync
-attacker: exit status 0
-test script finished in 22.48s
-cleaning up
-killing walled (pid 600)
-killing attacker (pid 612)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/i6v45ivxy6r3w2hkhg4ifv8qcd5k4qxb-vm-test-run-firewall
-~~~
-
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add the firewall.allowed* rules to the "default" interface (applied to all
+interfaces), instead of using them as a default value for the
+firewall.interface.* attr
 ---
+ nixos/modules/services/networking/firewall.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50625
-base-commit: 16626990d0846f8ed2400fd56a093371d38a7cd9
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 86463f276c65..905f939d9523 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -508,14 +508,12 @@ in
+       };
+ 
+       interfaces = mkOption {
+-        default = {
+-          default = mapAttrs (name: value: cfg."${name}") commonOptions;
+-        };
++        default = { };
+         type = with types; attrsOf (submodule [ { options = commonOptions; } ]);
+         description =
+           ''
+-            Interface-specific open ports. Setting this value will override
+-            all values of the <literal>networking.firewall.allowed*</literal>
++            Interface-specific open ports. These values will be merged with
++            the values of the <literal>networking.firewall.allowed*</literal>
+             options.
+           '';
+       };
+@@ -531,6 +529,9 @@ in
+   config = mkIf cfg.enable {
+ 
+     networking.firewall.trustedInterfaces = [ "lo" ];
++    networking.firewall.interfaces.default =
++      mapAttrs (name: value: cfg."${name}") commonOptions //
++        cfg.interfaces.default;
+ 
+     environment.systemPackages = [ pkgs.iptables ] ++ cfg.extraPackages;
+ 
