@@ -1,32 +1,59 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <francygazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dvd-vr: init at 0.9.7
-Date: Sun, 18 Nov 2018 20:59:00 +0000
-Message-ID: <50626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dvd-vr: init at 0.9.7
+Date: Sun, 18 Nov 2018 20:59:01 +0000
+Message-ID: <50626.patch.b74f46eb359b@nixpkgs.nixlore.dev>
+In-Reply-To: <50626@nixpkgs.nixlore.dev>
+References: <50626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50626/commits/b74f46eb359bb21e0fa93075d2749691a8d18c0e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/cd-dvd/dvd-vr/default.nix | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/tools/cd-dvd/dvd-vr/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50626
-base-commit: 2200a805f2ebb0893c10066ca5481cfcc9bdde1e
+diff --git a/pkgs/tools/cd-dvd/dvd-vr/default.nix b/pkgs/tools/cd-dvd/dvd-vr/default.nix
+new file mode 100644
+index 000000000000..99908f06b101
+--- /dev/null
++++ b/pkgs/tools/cd-dvd/dvd-vr/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "dvd-vr-${version}";
++  version = "0.9.7";
++  src = fetchurl {
++    url = "https://www.pixelbeat.org/programs/dvd-vr/dvd-vr-${version}.tar.gz";
++    sha256 = "13wkdia3c0ryda40b2nzpb9vddimasgc4w95hvl0k555k9k8bl0r";
++  };
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    homepage = https://www.pixelbeat.org/programs/dvd-vr/;
++    downloadPage = https://www.pixelbeat.org/programs/dvd-vr/;
++    description = "A utility to identify and optionally copy recordings from a DVD-VR format disc";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6691b10d1566..2da759bf1b22 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2359,6 +2359,8 @@ with pkgs;
+ 
+   duply = callPackage ../tools/backup/duply { };
+ 
++  dvd-vr = callPackage ../tools/cd-dvd/dvd-vr { };
++
+   dvdisaster = callPackage ../tools/cd-dvd/dvdisaster { };
+ 
+   dvdplusrwtools = callPackage ../tools/cd-dvd/dvd+rw-tools { };
