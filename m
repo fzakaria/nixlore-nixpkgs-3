@@ -1,48 +1,31 @@
-From: "fendor" <fendor@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: can not start CS:GO
-Date: Sun, 18 Nov 2018 16:03:15 +0000
-Message-ID: <50604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.pytest-timeout: 1.3.2 -> 1.3.3
+Date: Sun, 18 Nov 2018 16:04:13 +0000
+Message-ID: <50601.c439703732@nixpkgs.nixlore.dev>
+In-Reply-To: <50601@nixpkgs.nixlore.dev>
+References: <50601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50604
-X-GitHub-Login: fendor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50601#issuecomment-439703732
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50601&attempt_id=c801da7a-4095-4d35-88b6-c40da78980b5)
 
-I am trying to run CS:GO on NixOs installed via Steam. Starting from the graphical UI, no feedback is given, it just doesnt start. The same issue happens with the games Mount&Blade Warband, Rogue Legacy  and Tabletop Simulator. However, the programs Stellaris, Cruser Kings 2 and CIV 5 do work fine. 
-I tried to run the steam executables via the terminal:
+Attempted: python36Packages.pytest-timeout
 
-```bash
-⋊> ~/.l/s/S/s/c/Counter-Strike Global Offensive> ./csgo.sh
-/home/user/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive/csgo_linux64: error while loading shared libraries: libstdc++.so.6: cannot open shared object file: No such file or directory
+Partial log (click to expand)
 ```
+platform darwin -- Python 3.6.6, pytest-3.7.4, py-1.5.4, pluggy-0.7.1
+rootdir: /private/tmp/nix-build-python3.6-pytest-timeout-1.3.3.drv-0/pytest-timeout-1.3.3, inifile: tox.ini
+plugins: timeout-1.3.3
+collected 35 items
 
-```bash
-⋊> ~/.l/s/S/s/c/Counter-Strike Global Offensive> ./csgo_linux64
-./csgo_linux64: error while loading shared libraries: libtcmalloc_minimal.so.0: cannot open shared object file: No such file or directory
+test_pytest_timeout.py ...................................               [100%]
+
+========================== 35 passed in 56.14 seconds ==========================
+pytestcachePhase
+/nix/store/zm3xrqgv9784n8qaff4f38135sgxdicg-python3.6-pytest-timeout-1.3.3
 ```
-
-I heard, I should use `steam-run`, then the following happened:
-```bash
-⋊> ~/.l/s/S/s/c/Counter-Strike Global Offensive> steam-run ./csgo.sh
-/home/user/.local/share/Steam/steamapps/common/Counter-Strike Global Offensive/csgo_linux64: relocation error: /usr/lib/libc.so.6: symbol _dl_exception_create, version GLIBC_PRIVATE not defined in file ld-linux-x86-64.so.2 with link time reference
-``` 
-
-For the executable `csgo_linux64`, `steam-run` changes nothing.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.2, NixOS, 18.09.1363.b37872d4268 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.2pre6526_9f99d624`
- - channels(root): `"nixos-18.09.1363.b37872d4268, rootUnstable-19.03pre159472.80738ed9dc0"`
- - channels(baldr): `"stable-18.09.1363.b37872d4268, unstable-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50604
