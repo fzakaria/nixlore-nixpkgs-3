@@ -1,54 +1,125 @@
-From: "bts" <bts@users.noreply.github.com>
+From: "Brian Schroeder" <bts@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] isl: add 0.20
-Date: Sun, 18 Nov 2018 23:11:47 +0000
-Message-ID: <50642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] isl: add 0.20
+Date: Sun, 18 Nov 2018 23:11:48 +0000
+Message-ID: <50642.patch.0e8c8119072e@nixpkgs.nixlore.dev>
+In-Reply-To: <50642@nixpkgs.nixlore.dev>
+References: <50642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50642/commits/0e8c8119072e1c205df65492f7e0542045d1643c
 X-GitHub-Login: bts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need version 0.20 for a project, and I noticed that only 0.17.1 is in nixpkgs.
-
-There are now many versions of this library in nixpkgs:
-
-* `isl_0_11` - `gcc49` and `cloog_0_18_0` depend on this
-* `isl_0_12` - no dependents in nixpkgs
-* `isl_0_14` - `cloog`, `gcc48`, `gcc5`, `gcc6`, and `llvmPackages_35` depend on this
-* `isl_0_15` - no dependents in nixpkgs
-* `isl_0_17` - `gccCrossStageStatic`, `gcc7`, `gcc8`, and `gcc-snapshot` depend on this. additionally the canonical `isl` currently points to this
-* `isl_0_20` - from this PR. corresponds to the latest release of the library.
-
-Questions of which I am unsure:
-- Should the versions of the library with no dependents (i.e. `isl_0_12` and `isl_0_15`) be removed? or should we keep them around, in case packages that currently depend on earlier versions (e.g. `gcc49`, which depends on `isl_0_11`) can and should be upgraded to a slightly newer version of the library (e.g. `isl_0_12`) in the future?
-- With packages as important as `gcc` depending on `isl`, is it appropriate to change `isl` to point to this latest version, `isl_0_20`?
-
-See previous/related discussion here: https://github.com/NixOS/nixpkgs/pull/21066. As for testing this, I have been using this derivation in a project that successfully links against the library.
-
-Please let me know how I can help from here.
-
-Thanks!
-Brian
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Update `isl` to use `isl_0_20`.
 ---
+ pkgs/development/libraries/isl/0.12.2.nix | 21 ---------------------
+ pkgs/development/libraries/isl/0.15.0.nix | 21 ---------------------
+ pkgs/development/libraries/isl/0.20.0.nix | 21 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  5 ++---
+ 4 files changed, 23 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/development/libraries/isl/0.12.2.nix
+ delete mode 100644 pkgs/development/libraries/isl/0.15.0.nix
+ create mode 100644 pkgs/development/libraries/isl/0.20.0.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50642
-base-commit: 3ae0407d3c9dbb7cdf049b69ebb32e62c39357e7
+diff --git a/pkgs/development/libraries/isl/0.12.2.nix b/pkgs/development/libraries/isl/0.12.2.nix
+deleted file mode 100644
+index 880f91fccedc..000000000000
+--- a/pkgs/development/libraries/isl/0.12.2.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation rec {
+-  name = "isl-0.12.2"; # CLooG 0.16.3 fails to build with ISL 0.08.
+-
+-  src = fetchurl {
+-    url = "http://isl.gforge.inria.fr/${name}.tar.bz2";
+-    sha256 = "1d0zs64yw6fzs6b7kxq6nh9kvas16h8b43agwh30118jjzpdpczl";
+-  };
+-
+-  buildInputs = [ gmp ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = https://www.kotnet.org/~skimo/isl/;
+-    license = stdenv.lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = stdenv.lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/development/libraries/isl/0.15.0.nix b/pkgs/development/libraries/isl/0.15.0.nix
+deleted file mode 100644
+index 8b6080c2880a..000000000000
+--- a/pkgs/development/libraries/isl/0.15.0.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ stdenv, fetchurl, gmp }:
+-
+-stdenv.mkDerivation rec {
+-  name = "isl-0.15";
+-
+-  src = fetchurl {
+-    url = "http://isl.gforge.inria.fr/${name}.tar.xz";
+-    sha256 = "1m922l5bz69lvkcxrib7lvjqwfqsr8rpbzgmb2aq07bp76460jhh";
+-  };
+-
+-  buildInputs = [ gmp ];
+-
+-  enableParallelBuilding = true;
+-
+-  meta = {
+-    homepage = https://www.kotnet.org/~skimo/isl/;
+-    license = stdenv.lib.licenses.lgpl21;
+-    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
+-    platforms = stdenv.lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/development/libraries/isl/0.20.0.nix b/pkgs/development/libraries/isl/0.20.0.nix
+new file mode 100644
+index 000000000000..72ef581725b9
+--- /dev/null
++++ b/pkgs/development/libraries/isl/0.20.0.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, gmp }:
++
++stdenv.mkDerivation rec {
++  name = "isl-0.20";
++
++  src = fetchurl {
++    url = "http://isl.gforge.inria.fr/${name}.tar.xz";
++    sha256 = "1akpgq0rbqbah5517blg2zlnfvjxfcl9cjrfc75nbcx5p2gnlnd5";
++  };
++
++  buildInputs = [ gmp ];
++
++  enableParallelBuilding = true;
++
++  meta = {
++    homepage = http://isl.gforge.inria.fr/;
++    license = stdenv.lib.licenses.lgpl21;
++    description = "A library for manipulating sets and relations of integer points bounded by linear constraints";
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 82df7476cc59..c9bc4599dcb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3494,12 +3494,11 @@ with pkgs;
+ 
+   ised = callPackage ../tools/misc/ised {};
+ 
+-  isl = isl_0_17;
++  isl = isl_0_20;
+   isl_0_11 = callPackage ../development/libraries/isl/0.11.1.nix { };
+-  isl_0_12 = callPackage ../development/libraries/isl/0.12.2.nix { };
+   isl_0_14 = callPackage ../development/libraries/isl/0.14.1.nix { };
+-  isl_0_15 = callPackage ../development/libraries/isl/0.15.0.nix { };
+   isl_0_17 = callPackage ../development/libraries/isl/0.17.1.nix { };
++  isl_0_20 = callPackage ../development/libraries/isl/0.20.0.nix { };
+ 
+   ispike = callPackage ../development/libraries/science/robotics/ispike { };
+ 
