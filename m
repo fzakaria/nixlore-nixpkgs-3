@@ -1,40 +1,31 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redshift: introduce `withGeolocation` option
-Date: Sun, 18 Nov 2018 08:23:51 +0000
-Message-ID: <50555.patch.38a32d9ccf4f@nixpkgs.nixlore.dev>
-In-Reply-To: <50555@nixpkgs.nixlore.dev>
-References: <50555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 4.004 -> 4.006
+Date: Sun, 18 Nov 2018 08:31:12 +0000
+Message-ID: <50554.c439676152@nixpkgs.nixlore.dev>
+In-Reply-To: <50554@nixpkgs.nixlore.dev>
+References: <50554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50555/commits/38a32d9ccf4fdfc081954f66cb51ef5ac6c89aac
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50554#issuecomment-439676152
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For simpler control.
----
- pkgs/applications/misc/redshift/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50554&attempt_id=f39e46fe-e1a5-4793-8bb1-0105191710ed)
 
-diff --git a/pkgs/applications/misc/redshift/default.nix b/pkgs/applications/misc/redshift/default.nix
-index b8c49cb02a69..2bf4a011e59b 100644
---- a/pkgs/applications/misc/redshift/default.nix
-+++ b/pkgs/applications/misc/redshift/default.nix
-@@ -2,11 +2,14 @@
- , libtool, pkgconfig, wrapGAppsHook, wrapPython, gobjectIntrospection
- , gtk3, python, pygobject3, hicolor-icon-theme, pyxdg
- 
--, withCoreLocation ? stdenv.isDarwin, CoreLocation, Foundation, Cocoa
- , withQuartz ? stdenv.isDarwin, ApplicationServices
- , withRandr ? stdenv.isLinux, libxcb
- , withDrm ? stdenv.isLinux, libdrm
--, withGeoclue ? stdenv.isLinux, geoclue }:
-+
-+, withGeolocation ? true
-+, withCoreLocation ? withGeolocation && stdenv.isDarwin, CoreLocation, Foundation, Cocoa
-+, withGeoclue ? withGeolocation && stdenv.isLinux, geoclue
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "redshift-${version}";
+Attempted: verilator
+
+Partial log (click to expand)
+```
+shrinking /nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/bin/verilator_bin
+gzipping man pages under /nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/bin
+patching script interpreter paths in /nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006
+/nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/bin/verilator_profcfunc: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
+/nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/bin/verilator_coverage: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
+/nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006/bin/verilator: interpreter directive changed from "/usr/bin/env perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
+checking for references to /build in /nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006...
+/nix/store/ah7q4shxvwnmyk9494cvy92a9krzaj5m-verilator-4.006
+```
