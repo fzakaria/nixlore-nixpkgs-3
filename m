@@ -1,27 +1,15 @@
-From: "gallexme" <gallexme@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to run 64 bit programs with wine?
-Date: Sun, 18 Nov 2018 22:34:05 +0000
-Message-ID: <50615.c439732094@nixpkgs.nixlore.dev>
-In-Reply-To: <50615@nixpkgs.nixlore.dev>
-References: <50615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python36Packages.qtawesome: 0.5.1 -> 0.5.2
+Date: Sun, 18 Nov 2018 22:35:23 +0000
+Message-ID: <50603.c439732222@nixpkgs.nixlore.dev>
+In-Reply-To: <50603@nixpkgs.nixlore.dev>
+References: <50603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50615#issuecomment-439732094
-X-GitHub-Login: gallexme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50603#issuecomment-439732222
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got it to work with:
-```nix
-let wine = pkgs.wine.override { wineBuild = "wine64"; };
-```
-above my service, but shouldnt the wine pkg include 64bit as default?
-
-next problem tho:
-my win application now throws Exception code: E06D7363  at 7B450957
-Fault address:  7B450957 01:0002F957 C:\windows\system32\KERNEL32.dll
-
-same application works inside docker tho with the  https://dl.winehq.org/wine-builds/ubuntu/   winehq-stable apt package
-
-gotta probably have to dig deeper to find the issue :/
+@GrahamcOfBorg build python36Packages.qtawesome
