@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Repology fixes
-Date: Sun, 18 Nov 2018 00:59:06 +0000
-Message-ID: <50528.c439659226@nixpkgs.nixlore.dev>
-In-Reply-To: <50528@nixpkgs.nixlore.dev>
-References: <50528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.beaker: 1.8.0 -> 1.10.0
+Date: Sun, 18 Nov 2018 01:00:22 +0000
+Message-ID: <50537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439659226
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50537
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=80e7f28d-c569-4d40-8fe6-9f25e080f050)
+###### Motivation for this change
 
-Attempted: ario, createrepo_c, feedreader, fwts, gImageReader, librepo, libskk, libsolv, ostree
+part of https://discourse.nixos.org/t/nixpkgs-update-r-ryantm-logs
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/k4cfras3b9csk9piri77gk6vr6wg2g4i-gImageReader-3.3.0...
-/nix/store/1ssj4q3ic35wwr2pnlr431sy9iqw2rsi-ario-1.6
-/nix/store/z5gmigdba43phmjzd2pa3v3zq388vmnp-createrepo_c-0.11.1
-/nix/store/y9dbg4m05mid9gihpsp6709zvpbd4wjq-FeedReader-2.4.1
-/nix/store/zznj8p8vnviwf4xlcldxhdplic7lsp26-fwts-18.11.00
-/nix/store/k4cfras3b9csk9piri77gk6vr6wg2g4i-gImageReader-3.3.0
-/nix/store/kmv708z5davm0w6qqbgqxlpm8h1ziazz-librepo-1.9.2
-/nix/store/w4dni1h2j6qwa87yyxy00kgkxblzhb8p-libskk-1.0.5
-/nix/store/libw6nrmzjzjvhsqqynlxc5rzfax8lfy-libsolv-0.7.1
-/nix/store/qr6ni3k5sjr7d6hni2qzyh0b4pq0j0dc-ostree-2018.9
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50537
+base-commit: b9066431b0b48a5b08954e5cf2e9c61e91845e27
