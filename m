@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.{spl,zfs}: 0.7.11 -> 0.7.12
-Date: Sun, 18 Nov 2018 17:57:31 +0000
-Message-ID: <50460.c439712184@nixpkgs.nixlore.dev>
-In-Reply-To: <50460@nixpkgs.nixlore.dev>
-References: <50460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fusuma: init at 0.10.2
+Date: Sun, 18 Nov 2018 18:37:20 +0000
+Message-ID: <50191.c439714939@nixpkgs.nixlore.dev>
+In-Reply-To: <50191@nixpkgs.nixlore.dev>
+References: <50191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50460#issuecomment-439712184
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50191#issuecomment-439714939
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know why the test can't be run by ofborg. However, it runs fine locally.
+Ok merging the package then. @jfrankenau please open a new PR once you got the time to write a service module to go with it :)
