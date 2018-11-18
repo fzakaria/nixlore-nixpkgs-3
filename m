@@ -1,10 +1,12 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Guillaume Maudoux" <layus.on@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buck: use upstream version convention
-Date: Sun, 18 Nov 2018 08:59:27 +0000
-Message-ID: <50566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buck: use upstream version convention
+Date: Sun, 18 Nov 2018 08:59:28 +0000
+Message-ID: <50566.patch.de8fe66ba07d@nixpkgs.nixlore.dev>
+In-Reply-To: <50566@nixpkgs.nixlore.dev>
+References: <50566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50566/commits/de8fe66ba07da751fcab45604a3e3d3d76640413
 X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +17,30 @@ automated updates by moving to a custom version scheme.
 
 This switches back to upstream versioning, while maintaining version
 schema convention of `builtins.parseDrvName`.
-See also issue #43717
 
-This will help r-ryantm automated updates
-```
-2018-11-10T18:50:52 buck-unstable 2017-10-01 -> 2018.10.29.01
-2018-11-10T18:51:02 Source url did not change.
-2018-11-10T18:51:02 FAIL
-```
-
-/cc @r-ryantm ;-), @ryantm, @pSub, @matthewbauer
-
+See issue #43717
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50566
-base-commit: b586640f55bd8bdf29cff2ff9200510594831bb4
+ pkgs/development/tools/build-managers/buck/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/buck/default.nix b/pkgs/development/tools/build-managers/buck/default.nix
+index 2260f083b71b..18ced2628783 100644
+--- a/pkgs/development/tools/build-managers/buck/default.nix
++++ b/pkgs/development/tools/build-managers/buck/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, jdk, ant, python2, python2Packages, watchman, bash, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "buck-unstable-${version}";
+-  version = "2017-10-01";
++  name = "buck-${version}";
++  version = "2017.10.01.01";
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "buck";
+-    rev = "2025fd74327477728b524eafdd4619a0170a24ea";
++    rev = "v${version}";
+     sha256 = "05nyyb6f0hv1h67zzvdq8297yl8zjhpbasx35lxnrsjz0m1h8ngw";
+   };
+ 
