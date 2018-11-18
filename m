@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davfs2: 1.5.3 -> 1.5.4
-Date: Sun, 18 Nov 2018 04:51:38 +0000
-Message-ID: <50540.c439667701@nixpkgs.nixlore.dev>
-In-Reply-To: <50540@nixpkgs.nixlore.dev>
-References: <50540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: restart changed socket units
+Date: Sun, 18 Nov 2018 05:23:22 +0000
+Message-ID: <50340.rc234429584@nixpkgs.nixlore.dev>
+In-Reply-To: <50340.patch.e4cba5a10eb5@nixpkgs.nixlore.dev>
+References: <50340@nixpkgs.nixlore.dev> <50340.patch.e4cba5a10eb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50540#issuecomment-439667701
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50340#discussion_r234429584
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50540&attempt_id=bcd363aa-c9e4-4f78-bd72-b675faa0e2f4)
+> diff --git a/nixos/modules/system/activation/switch-to-configuration.pl b/nixos/modules/system/activation/switch-to-configuration.pl
+> @@ -229,7 +229,17 @@ sub fingerprintUnit {
+> [...]
+>                  recordUnit($reloadListFile, $unit);
+> -            } elsif ($unit =~ /\.socket$/ || $unit =~ /\.path$/ || $unit =~ /\.slice$/) {
+> +            } elsif ($unit =~ /\.socket$/) {
+> +                my $unitInfo = parseUnit($newUnitFile);
+> +                # If a socket unit has been changed, the corresponding
+> +                # service unit has to be stopped before the socket can
+> +                # be restarted.
+> +                my $serviceUnit = $unitInfo->{'Unit'} // "$baseName.service";
 
-Attempted: davfs2
+What happens for services like openssh (when socket activation is turned on), where `sshd.socket` sets `Accept=true` and so sshd instances are spawned from the `sshd@.service` template, but there is no single `sshd.service` running?
+IMO we should make sure to keep the [current behavior](https://github.com/NixOS/nixpkgs/issues/43341) that helps avoid accidental lockouts:
+- when socket activation is not on, the running (single) sshd is not restarted to avoid potentially dropping the connection used to run `switch-to-configuration`
+- with socket activation on, new connections will reflect the new configuration but existing connections are left alone
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4
-shrinking /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/sbin/umount.davfs
-shrinking /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/sbin/mount.davfs
-gzipping man pages under /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/sbin
-patching script interpreter paths in /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4
-checking for references to /build in /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4...
-moving /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/sbin/* to /nix/store/vc2418b6klix0apk3wbcnqn4a0zixb3d-davfs2-1.5.4/bin
-```
+I'd appreciate some comments here, and perhaps a NixOS test.
