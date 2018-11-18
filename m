@@ -1,15 +1,17 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] element-desktop: 1.12.33 -> 1.12.36
-Date: Mon, 14 Dec 2026 11:06:42 +0000
-Message-ID: <592161.c7696586082@nixpkgs.nixlore.dev>
-In-Reply-To: <592161@nixpkgs.nixlore.dev>
-References: <592161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: move option defaults from `all-packages.nix` to the derivation itself
+Date: Sun, 18 Nov 2018 08:24:06 +0000
+Message-ID: <50556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/592161#issuecomment-7696586082
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50556
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the security label as `1.12.34` has 2 security fixes.
+A noop.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50556
+base-commit: b586640f55bd8bdf29cff2ff9200510594831bb4
