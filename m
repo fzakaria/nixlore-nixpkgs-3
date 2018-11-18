@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "weskerfoot" <weskerfoot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amass: init at 2.8.3
-Date: Sun, 18 Nov 2018 05:44:26 +0000
-Message-ID: <50490.c439669538@nixpkgs.nixlore.dev>
-In-Reply-To: <50490@nixpkgs.nixlore.dev>
-References: <50490@nixpkgs.nixlore.dev>
+Subject: Re: nixops broken in master
+Date: Sun, 18 Nov 2018 05:45:23 +0000
+Message-ID: <50419.c439669571@nixpkgs.nixlore.dev>
+In-Reply-To: <50419@nixpkgs.nixlore.dev>
+References: <50419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50490#issuecomment-439669538
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50419#issuecomment-439669571
+X-GitHub-Login: weskerfoot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50490&attempt_id=25c647ef-adc7-4289-b511-d906341c6024)
+I'm still getting the same error. I'm relatively new to nix/nixops. I cloned the repo, installed it, and I still get this when I run `nixops deploy -d trivial` (following the tutorial)
 
-Attempted: amass
+```
+error: anonymous function at /home/wes/.nix-defexpr/channels/nixpkgs/nixos/lib/testing.nix:1:1 called without required argument 'pkgs', at /nix/store/prki8c8z7zih01q3nzsp3d6wprv8ymai-nixops-1.6/share/nix/nixops/eval-machine-info.nix:9:6
+error: evaluation of the deployment specification failed
+```
 
-Partial log (click to expand)
-```
-shrinking /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin/bin/amass.netdomains
-shrinking /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin/bin/amass.viz
-shrinking /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin/bin/amass
-shrinking /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin/bin/amass.db
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin/bin
-patching script interpreter paths in /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin
-checking for references to /build in /nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/61jmnxd5pagaxvfci2fa6xqqsp7pzr6n-amass-2.8.3-bin
-```
+What branch do I need to be on for the fix? How do I verify that I have the latest release?
