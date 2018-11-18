@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sleuthkit: 4.6.3 -> 4.6.4
-Date: Sun, 18 Nov 2018 09:32:15 +0000
-Message-ID: <50568.c439679338@nixpkgs.nixlore.dev>
-In-Reply-To: <50568@nixpkgs.nixlore.dev>
-References: <50568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchurl: mirrors: http -> https, https before http, http before ftp
+Date: Sun, 18 Nov 2018 09:33:26 +0000
+Message-ID: <50560.rc234435332@nixpkgs.nixlore.dev>
+In-Reply-To: <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
+References: <50560@nixpkgs.nixlore.dev> <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50568#issuecomment-439679338
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50560#discussion_r234435332
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50568&attempt_id=217f2a17-ec7c-4c34-8390-60faaeb1169d)
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -157,12 +157,12 @@ rec {
+> [...]
+>    cpan = [
+> -    http://ftp.gwdg.de/pub/languages/perl/CPAN/
+> -    ftp://download.xs4all.nl/pub/mirror/CPAN/
+> +    https://ftp.gwdg.de/pub/languages/perl/CPAN/
+> +    https://cpan.metacpan.org/
+> +    https://cpan.perl.org/
+>      http://ftp.tuwien.ac.at/pub/CPAN/
+>      http://ftp.funet.fi/pub/CPAN/
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: sleuthkit
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I think we can delete the `http` mirrors here, when we have better alternatives.
