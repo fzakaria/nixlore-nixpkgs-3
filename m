@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 2.3.4 -> 2.4
-Date: Sat, 17 Nov 2018 15:52:22 +0000
-Message-ID: <48872.closed.1542469942@nixpkgs.nixlore.dev>
-In-Reply-To: <48872@nixpkgs.nixlore.dev>
-References: <48872@nixpkgs.nixlore.dev>
+Subject: Re: Containers with unified cgroup hierarchy are broken on 18.09
+Date: Sun, 18 Nov 2018 10:16:55 +0000
+Message-ID: <48749.c439681703@nixpkgs.nixlore.dev>
+In-Reply-To: <48749@nixpkgs.nixlore.dev>
+References: <48749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48872
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48749#issuecomment-439681703
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+A fix has landed upstream https://github.com/systemd/systemd/pull/10813/files
+
+If we want to backport it, we also have to backport https://github.com/NixOS/nixpkgs/pull/48771
