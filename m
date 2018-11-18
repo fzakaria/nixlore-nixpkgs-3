@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.stgit: 0.18 -> 0.19
-Date: Sun, 18 Nov 2018 06:23:18 +0000
-Message-ID: <50541.c439670971@nixpkgs.nixlore.dev>
-In-Reply-To: <50541@nixpkgs.nixlore.dev>
-References: <50541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tortoisehg: 4.7.2 -> 4.8
+Date: Sun, 18 Nov 2018 06:27:39 +0000
+Message-ID: <50542.c439671102@nixpkgs.nixlore.dev>
+In-Reply-To: <50542@nixpkgs.nixlore.dev>
+References: <50542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50541#issuecomment-439670971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50542#issuecomment-439671102
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50541&attempt_id=e9a2ad74-02ec-42a5-8629-0f30c69a916a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50542&attempt_id=033125b3-7977-4753-b520-b1c1614b50f4)
 
-Attempted: gitAndTools.stgit
+The following builds were skipped because they don't evaluate on x86_64-darwin: tortoisehg
 
 Partial log (click to expand)
 ```
-creating /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19/share/stgit/completion
-copying stgit-completion.bash -> /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19/share/stgit/completion
-running install_egg_info
-Writing /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19/lib/python2.7/site-packages/stgit-0.19-py2.7.egg-info
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19/lib  /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19/bin
-patching script interpreter paths in /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19
-checking for references to /build in /nix/store/ir8cw7pdhgql9ah089fb4ay2k5lwpyrh-stgit-0.19...
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
