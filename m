@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
-Date: Sun, 18 Nov 2018 23:23:10 +0000
-Message-ID: <50643.c439735552@nixpkgs.nixlore.dev>
-In-Reply-To: <50643@nixpkgs.nixlore.dev>
-References: <50643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.redis: 2.10.6 -> 3.0.1
+Date: Sun, 18 Nov 2018 23:23:20 +0000
+Message-ID: <50589.merged.1542583400@nixpkgs.nixlore.dev>
+In-Reply-To: <50589@nixpkgs.nixlore.dev>
+References: <50589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-439735552
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50589
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side note, to convert _all_ of `all-packages.nix` to this format the policy on the naming of package arguments needs to be reconsidered. With this you usually won't want to have `{ python = python3; }` and similar.
+Merged into master as f26b325400eaf06e0db048a4872de9a5ea8e1852.
