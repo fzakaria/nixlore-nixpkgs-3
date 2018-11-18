@@ -1,76 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python.pkgs.beaker: 1.8.0 -> 1.10.0
-Date: Sun, 18 Nov 2018 01:00:23 +0000
-Message-ID: <50537.patch.92c88cfc4bcd@nixpkgs.nixlore.dev>
-In-Reply-To: <50537@nixpkgs.nixlore.dev>
-References: <50537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Repology fixes
+Date: Sun, 18 Nov 2018 01:01:41 +0000
+Message-ID: <50528.c439659342@nixpkgs.nixlore.dev>
+In-Reply-To: <50528@nixpkgs.nixlore.dev>
+References: <50528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50537/commits/92c88cfc4bcd89a012db2947ff9a2570922ac3a9
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50528#issuecomment-439659342
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/beaker/default.nix         | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50528&attempt_id=f27f4959-d84d-4bad-a79f-d5a27f278f39)
 
-diff --git a/pkgs/development/python-modules/beaker/default.nix b/pkgs/development/python-modules/beaker/default.nix
-index 7a17fd0f1d0a..37e02cdee043 100644
---- a/pkgs/development/python-modules/beaker/default.nix
-+++ b/pkgs/development/python-modules/beaker/default.nix
-@@ -9,25 +9,39 @@
- , isPy27
- , funcsigs
- , pycryptopp
-+, redis
-+, memcached
-+, pylibmc
-+, pymongo
-+, cryptography
- }:
- 
- buildPythonPackage rec {
-   pname = "Beaker";
--  version = "1.8.0";
-+  version = "1.10.0";
- 
-   # The pypy release do not contains the tests
-   src = fetchFromGitHub {
-     owner = "bbangert";
-     repo = "beaker";
-     rev = "${version}";
--    sha256 = "17yfr7a307n8rdl09was4j60xqk2s0hk0hywdkigrpj4qnw0is7g";
-+    sha256 = "1xwbl8ggj0xlvih95m2b70cbrsazkzma7g6ivg724m6kh3xfwqhv";
-   };
- 
--  buildInputs =
--    [ nose
--      mock
--      webtest
--    ];
-+  checkInputs = [
-+    nose mock webtest redis memcached pylibmc pymongo cryptography
-+  ];
-+
-+  postPatch = ''
-+    # fails on import because it tries to make a connection
-+    rm tests/test_memcached.py
-+  '';
-+
-+  checkPhase = ''
-+    # ignore external tests
-+    NOSE_EXCLUDE=".*test_ext_.*" nosetests tests
-+  '';
-+
-   propagatedBuildInputs = [
-     sqlalchemy
-     pycrypto
-@@ -40,4 +54,4 @@ buildPythonPackage rec {
-     description = "A Session and Caching library with WSGI Middleware";
-     maintainers = with lib.maintainers; [ garbas domenkozar ];
-   };
--}
-\ No newline at end of file
-+}
+Attempted: ario, createrepo_c, feedreader, fwts, gImageReader, librepo, libskk, libsolv, ostree
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/0npcrda7iidif512ln7bnrjajy229j56-gImageReader-3.3.0...
+/nix/store/hpkv46jvi8kyvgyns6vazbkjrlsrmc9n-ario-1.6
+/nix/store/j0i9c3q2dyh32x7lymkqdpa37qcy79br-createrepo_c-0.11.1
+/nix/store/8q7l3cq6n2vr5flxcnbrfal3wz1iwbqg-FeedReader-2.4.1
+/nix/store/0w645980h3w81gf2s8hgixqz12v7j97l-fwts-18.11.00
+/nix/store/0npcrda7iidif512ln7bnrjajy229j56-gImageReader-3.3.0
+/nix/store/ylz71h4a4dc81n9k15n87lznzf50955k-librepo-1.9.2
+/nix/store/bd3wrqpdckkr25ahfyiwklcrwa3aacfv-libskk-1.0.5
+/nix/store/53gb2jm1jfnmm3kzg6zwn1131qfi3p1l-libsolv-0.7.1
+/nix/store/prrcivbfr4p21n1z81kj9rchj5s4l449-ostree-2018.9
+```
