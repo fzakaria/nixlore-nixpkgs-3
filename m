@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.confluent-kafka: 0.11.5 -> 0.11.6
-Date: Sun, 18 Nov 2018 22:43:44 +0000
-Message-ID: <50635.c439732763@nixpkgs.nixlore.dev>
-In-Reply-To: <50635@nixpkgs.nixlore.dev>
-References: <50635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.transaction: 2.3.0 -> 2.4.0
+Date: Sun, 18 Nov 2018 22:44:01 +0000
+Message-ID: <50586.c439732786@nixpkgs.nixlore.dev>
+In-Reply-To: <50586@nixpkgs.nixlore.dev>
+References: <50586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50635#issuecomment-439732763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50586#issuecomment-439732786
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50635&attempt_id=9af650d7-a4f8-4b78-83ce-8f9c7173027e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50586&attempt_id=6f029628-6b8c-4d96-b7b2-63db91f315a0)
 
-Attempted: python36Packages.confluent-kafka
+Attempted: python2Packages.BTrees, python3Packages.BTrees
 
 Partial log (click to expand)
 ```
-/private/tmp/nix-build-python3.6-confluent-kafka-0.11.6.drv-0/confluent-kafka-0.11.6/dist /private/tmp/nix-build-python3.6-confluent-kafka-0.11.6.drv-0/confluent-kafka-0.11.6
-Processing ./confluent_kafka-0.11.6-cp36-cp36m-macosx_10_6_x86_64.whl
-Installing collected packages: confluent-kafka
-Successfully installed confluent-kafka-0.11.6
-/private/tmp/nix-build-python3.6-confluent-kafka-0.11.6.drv-0/confluent-kafka-0.11.6
-post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/xid26svhxlmnppirz63wrwrapn4rnshx-python3.6-confluent-kafka-0.11.6/lib
-patching script interpreter paths in /nix/store/xid26svhxlmnppirz63wrwrapn4rnshx-python3.6-confluent-kafka-0.11.6
-/nix/store/xid26svhxlmnppirz63wrwrapn4rnshx-python3.6-confluent-kafka-0.11.6
+test_ctor_explict (BTrees.tests.test_Length.LengthTestCase) ... ok
+test_lp_516653 (BTrees.tests.test_Length.LengthTestCase) ... ok
+test_set (BTrees.tests.test_Length.LengthTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 4257 tests in 183.387s
+
+OK (skipped=247)
+/nix/store/g35yhcxrr6z9zi5zipw6n3sj3gw4jkj2-python2.7-BTrees-4.5.1
+/nix/store/8h3mhji1qh315a7407a43fikvvx92ck5-python3.6-BTrees-4.5.1
 ```
