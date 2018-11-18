@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: mirrors: http -> https, https before http, http before ftp
-Date: Sun, 18 Nov 2018 09:33:26 +0000
-Message-ID: <50560.rc234435332@nixpkgs.nixlore.dev>
-In-Reply-To: <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
-References: <50560@nixpkgs.nixlore.dev> <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleuthkit: 4.6.3 -> 4.6.4
+Date: Sun, 18 Nov 2018 09:33:57 +0000
+Message-ID: <50568.c439679434@nixpkgs.nixlore.dev>
+In-Reply-To: <50568@nixpkgs.nixlore.dev>
+References: <50568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50560#discussion_r234435332
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50568#issuecomment-439679434
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-> @@ -157,12 +157,12 @@ rec {
-> [...]
->    cpan = [
-> -    http://ftp.gwdg.de/pub/languages/perl/CPAN/
-> -    ftp://download.xs4all.nl/pub/mirror/CPAN/
-> +    https://ftp.gwdg.de/pub/languages/perl/CPAN/
-> +    https://cpan.metacpan.org/
-> +    https://cpan.perl.org/
->      http://ftp.tuwien.ac.at/pub/CPAN/
->      http://ftp.funet.fi/pub/CPAN/
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50568&attempt_id=3db89fac-adc0-4976-a476-07a621b75219)
 
-I think we can delete the `http` mirrors here, when we have better alternatives.
+Attempted: sleuthkit
+
+Partial log (click to expand)
+```
+gzipping man pages under /nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4/share/man/
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4/lib  /nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4/bin
+patching script interpreter paths in /nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+basename: invalid option -- 'w'
+Try 'basename --help' for more information.
+checking for references to /build in /nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4...
+/nix/store/2lp7mzgnrbwygi4zlidxgr8mczxxfmhk-sleuthkit-4.6.4
+```
