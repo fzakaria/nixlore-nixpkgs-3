@@ -1,23 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix `cryptodev` fallout
-Date: Sun, 18 Nov 2018 10:52:36 +0000
-Message-ID: <50558.rc234438677@nixpkgs.nixlore.dev>
-In-Reply-To: <50558.patch.7c4801501997@nixpkgs.nixlore.dev>
-References: <50558@nixpkgs.nixlore.dev> <50558.patch.7c4801501997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.7.8 -> 3.7.9
+Date: Sun, 18 Nov 2018 10:53:43 +0000
+Message-ID: <50573.c439683674@nixpkgs.nixlore.dev>
+In-Reply-To: <50573@nixpkgs.nixlore.dev>
+References: <50573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50558#discussion_r234438677
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50573#issuecomment-439683674
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14547,6 +14538,7 @@ with pkgs;
->    # The current default kernel / kernel modules.
->    linuxPackages = linuxPackages_4_14;
->    linux = linuxPackages.kernel;
-> +  cryptodev = linuxPackages.cryptodev;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50573&attempt_id=2bde23cd-f929-4132-8185-87e36f73dbb8)
 
-This marked as broken for our current kernel, which is newer then 4.13.
-Maybe this should use an older version?
+Attempted: rabbitmq-server
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man
+gzipping man pages under /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man
+checking for references to /build in /nix/store/pakazpf5zv2ga8sa0dpl93prc57ffqfy-rabbitmq-server-3.7.9-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc
+checking for references to /build in /nix/store/pslyx82lny4bvz4aim4wm6zmnp51v84x-rabbitmq-server-3.7.9-doc...
+/nix/store/c1axh1285kb5ccrp5ya6rwwxfchl7c8s-rabbitmq-server-3.7.9
+```
