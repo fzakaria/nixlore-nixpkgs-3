@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] live555: 2018.02.28 -> 2018.10.17
-Date: Sun, 18 Nov 2018 18:09:18 +0000
-Message-ID: <50612.c439712961@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 18:15:39 +0000
+Message-ID: <50612.c439713413@nixpkgs.nixlore.dev>
 In-Reply-To: <50612@nixpkgs.nixlore.dev>
 References: <50612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50612#issuecomment-439712961
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50612#issuecomment-439713413
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50612&attempt_id=f4184e7a-158c-4cd2-b1da-8d20977f6632)
-
-Attempted: vlc
-
-Partial log (click to expand)
+On aarch64:
 ```
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/audio-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/gnome-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/share/vlc/utils/video-vlc-default.sh: interpreter directive changed from "/bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/nvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/cvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/rvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4/bin/qvlc: interpreter directive changed from " /bin/sh" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4...
-postPatchMkspecs
-/nix/store/l4h7sqblghs5nnb4aa7jh6mip20p1rp4-vlc-3.0.4
+checking for live555... no
+configure: WARNING: No package 'live555' found.
+checking for live555 version 1324598400 or later... no
+configure: WARNING: live555 is missing or its installed version is too old:
+Version 2011.12.23 or later is required to proceed.
+You can get an updated one from http://www.live555.com/liveMedia .
+checking for libdc1394-2 >= 2.1.0... yes
+```
+
+On x64-linux (same behaviour as previous Hydra builds):
+```
+checking for live555... no
+configure: WARNING: No package 'live555' found.
+checking for live555 version 1324598400 or later... yes
+checking for main in -lliveMedia_pic... no
+checking for main in -lliveMedia... yes
+checking for libdc1394-2 >= 2.1.0... yes
 ```
