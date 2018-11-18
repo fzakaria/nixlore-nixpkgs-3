@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos manual: releases workflow improvements
-Date: Sun, 18 Nov 2018 09:04:12 +0000
-Message-ID: <45957.c439677839@nixpkgs.nixlore.dev>
-In-Reply-To: <45957@nixpkgs.nixlore.dev>
-References: <45957@nixpkgs.nixlore.dev>
+Subject: Re: Can't create new project with Stack
+Date: Sun, 18 Nov 2018 12:55:01 +0000
+Message-ID: <45652.c439690770@nixpkgs.nixlore.dev>
+In-Reply-To: <45652@nixpkgs.nixlore.dev>
+References: <45652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45957#issuecomment-439677839
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45652#issuecomment-439690770
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] ping @rbvermaa about `gs://nixos-cloud-images`.  (Noone else who can do it is known to me ATM.)
+This should work fine in our current release, nixos-18.09.
