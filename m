@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchurl: mirrors: http -> https, https before http, http before ftp
-Date: Sun, 18 Nov 2018 09:28:57 +0000
-Message-ID: <50560.rc234435125@nixpkgs.nixlore.dev>
-In-Reply-To: <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
-References: <50560@nixpkgs.nixlore.dev> <50560.patch.8dcf831978ba@nixpkgs.nixlore.dev>
+Date: Sun, 18 Nov 2018 09:29:29 +0000
+Message-ID: <50560.rc234435178@nixpkgs.nixlore.dev>
+In-Reply-To: <50560.rc234435125@nixpkgs.nixlore.dev>
+References: <50560@nixpkgs.nixlore.dev> <50560.rc234435125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50560#discussion_r234435125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50560#discussion_r234435178
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    http://cpan.perl.org/
 > +    ftp://download.xs4all.nl/pub/mirror/CPAN/
 
-Do we need this one at all?
+It also seems to have https: https://download.xs4all.nl/mirror/CPAN/
