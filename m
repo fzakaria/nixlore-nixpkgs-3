@@ -1,34 +1,30 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitHUD: renamed to githud
-Date: Mon, 19 Nov 2018 14:37:39 +0000
-Message-ID: <50731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitHUD: renamed to githud
+Date: Mon, 19 Nov 2018 14:37:40 +0000
+Message-ID: <50731.patch.1fe45bff2eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <50731@nixpkgs.nixlore.dev>
+References: <50731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50731/commits/1fe45bff2eb9abb5040d6844c7d1693bb34c6f4f
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-With 2.0 release, gitHUD was renamed to githud (all lowercase)
-http://hackage.haskell.org/packages/search?terms=githud
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50731
-base-commit: 3ae0407d3c9dbb7cdf049b69ebb32e62c39357e7
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 690551a42558..a49064d16655 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -897,6 +897,7 @@ self: super: {
+   cryptohash-md5 = doJailbreak super.cryptohash-md5;
+   text-short = doJailbreak super.text-short;
+   gitHUD = dontCheck super.gitHUD;
++  githud = dontCheck super.githud;
+ 
+   # https://github.com/aisamanra/config-ini/issues/12
+   config-ini = dontCheck super.config-ini;
