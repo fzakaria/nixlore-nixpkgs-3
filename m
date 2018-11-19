@@ -1,43 +1,31 @@
 From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix cross-compilation of libksba.
-Date: Mon, 19 Nov 2018 00:05:43 +0000
-Message-ID: <50649.patch.74eba9f31f0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Restore libgpgerror as a propagatedBuildInput
+Date: Mon, 19 Nov 2018 00:05:44 +0000
+Message-ID: <50649.patch.cba12a095f7c@nixpkgs.nixlore.dev>
 In-Reply-To: <50649@nixpkgs.nixlore.dev>
 References: <50649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50649/commits/74eba9f31f0e6aab4d18df83f3cabfafea77f712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50649/commits/cba12a095f7ca74a2885908aa886e67495397837
 X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This explicitly points libksba configure script at the correct prefix for libgpgerror with dev tools.
-
-It also provides a build-system compiler so that the asn1-gentables.c build helper can be compiled and run
-on the build system.
+in case some dependencies require it
 ---
- pkgs/development/libraries/libksba/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libksba/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/libksba/default.nix b/pkgs/development/libraries/libksba/default.nix
-index 0611e0e57e7b..85f7994a877a 100644
+index 85f7994a877a..d48d89235d8d 100644
 --- a/pkgs/development/libraries/libksba/default.nix
 +++ b/pkgs/development/libraries/libksba/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, gettext, libgpgerror }:
-+{ buildPackages, stdenv, fetchurl, gettext, libgpgerror }:
- 
- stdenv.mkDerivation rec {
-   name = "libksba-1.3.5";
-@@ -11,7 +11,9 @@ stdenv.mkDerivation rec {
+@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
    outputs = [ "out" "dev" "info" ];
  
    buildInputs = [ gettext ];
--  propagatedBuildInputs = [ libgpgerror ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ];
++  propagatedBuildInputs = [ libgpgerror ];
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
-   postInstall = ''
-     mkdir -p $dev/bin
+   configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ];
