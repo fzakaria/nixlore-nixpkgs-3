@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Mon, 19 Nov 2018 18:31:59 +0000
-Message-ID: <50741.c439995321@nixpkgs.nixlore.dev>
-In-Reply-To: <50741@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpx: 1.1.0 -> 1.2.0
+Date: Mon, 19 Nov 2018 18:32:17 +0000
+Message-ID: <50745.c439995420@nixpkgs.nixlore.dev>
+In-Reply-To: <50745@nixpkgs.nixlore.dev>
+References: <50745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#issuecomment-439995321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50745#issuecomment-439995420
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50741&attempt_id=1b91e1ef-f028-4a56-b3f1-d06b7622a7c1)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50745&attempt_id=7267468b-6536-4ebe-ad34-06fbbbfd85b2)
 
-Attempted: gambit, gerbil
+The following builds were skipped because they don't evaluate on x86_64-darwin: hpx
 
 Partial log (click to expand)
 ```
-TAG lang/scheme/time.ss
-TAG lang/scheme/write-impl.ss
-TAG lang/scheme/write.ss
-[*] Done
-installing
-post-installation fixup
-moving /nix/store/i93xwpjhichbfjidaqf7aay7zg1b4sng-gerbil-0.14/doc to /nix/store/i93xwpjhichbfjidaqf7aay7zg1b4sng-gerbil-0.14/share/doc
-patching script interpreter paths in /nix/store/i93xwpjhichbfjidaqf7aay7zg1b4sng-gerbil-0.14
-/nix/store/q0065gi79q6rrlslw7624crrsyb9w4z1-gambit-4.9.1
-/nix/store/i93xwpjhichbfjidaqf7aay7zg1b4sng-gerbil-0.14
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
