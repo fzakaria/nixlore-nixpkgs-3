@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
-Date: Mon, 19 Nov 2018 20:46:44 +0000
-Message-ID: <50781.c440036145@nixpkgs.nixlore.dev>
-In-Reply-To: <50781@nixpkgs.nixlore.dev>
-References: <50781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epoxy: 1.5.2 -> 1.5.3
+Date: Mon, 19 Nov 2018 20:46:47 +0000
+Message-ID: <50773.c440036158@nixpkgs.nixlore.dev>
+In-Reply-To: <50773@nixpkgs.nixlore.dev>
+References: <50773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440036145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50773#issuecomment-440036158
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=a1cf16b1-2e3a-4de2-b9f4-6fbaaeb3609d)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50773&attempt_id=38bd76cf-160c-43f3-b66c-e0eb206878a1)
 
-Attempted: terraform, terraform_0_12
+Attempted: epoxy
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin
-shrinking /nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin/bin/terraform
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin/bin
-patching script interpreter paths in /nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin
-checking for references to /build in /nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin...
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-/nix/store/l0zsjrhfq3p43crh71pcz2hzn47y8gmx-terraform-0.11.10-bin
-/nix/store/zpdcdbjjaj4bkag7rrjhcjbwmk7pv3fm-terraform-0.12.0-alpha2-bin
+cannot build derivation '/nix/store/5g0ak36yzkpmv5fs03rlz9f8qfb48kpq-apple-framework-CoreVideo.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/r2r13zh8pwgkrvz3q603h0zqb2bjxj35-apple-framework-Foundation.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/mqwij8dzsgvgwklp0s5hrrjzngmi2gkl-python2.7-Mako-1.0.7.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/8c9qa3mvx7a395shjwyzrkd4x3bamgic-apple-framework-QuartzCore.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/32pyq3i5yvz6iglfnx74vhybmwc8sa6k-apple-framework-Carbon.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/78a2c50385704yr479yl8607sk1638l4-apple-lib-Xplugin.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/7rimbqqhpd5qnwdpm91a8ja7j5yb3p21-mesa-noglu-18.2.5.drv': 31 dependencies couldn't be built
+cannot build derivation '/nix/store/bch8mxcyzznj9yws95jkq8p2x4ai66v3-libGL-1.0.0.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/ablfx4yd7h4walfq14bfn8k9sc36wiz4-epoxy-1.5.3.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/ablfx4yd7h4walfq14bfn8k9sc36wiz4-epoxy-1.5.3.drv' failed
 ```
