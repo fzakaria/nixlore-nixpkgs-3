@@ -1,25 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
-Date: Mon, 19 Nov 2018 20:01:39 +0000
-Message-ID: <50771.rc234762268@nixpkgs.nixlore.dev>
-In-Reply-To: <50771.rc234742351@nixpkgs.nixlore.dev>
-References: <50771@nixpkgs.nixlore.dev> <50771.rc234742351@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 20:03:40 +0000
+Message-ID: <50771.rc234762871@nixpkgs.nixlore.dev>
+In-Reply-To: <50771.rc234762013@nixpkgs.nixlore.dev>
+References: <50771@nixpkgs.nixlore.dev> <50771.rc234762013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234762268
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234762871
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
 > @@ -0,0 +1,27 @@
-> +{ stdenv, fetchgit, automake, autoconf, libtool }:
+> [...]
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "pkgconf-1.5.4";
+> +  autogenPhase = ''
+> +    ./autogen.sh
+> +  '';
 > +
-> +  src = fetchgit {
-> +    url = "https://git.dereferenced.org/pkgconf/pkgconf.git";
+> +  meta = with stdenv.lib; {
+> +    description = "Package compiler and linker metadata toolkit";
+> +    homepage = https://git.dereferenced.org/pkgconf/pkgconf;
 
-The website points to https://distfiles.dereferenced.org/pkgconf/pkgconf-1.5.4.tar.xz, it would allow to remove the autotools deps.
+The website is clearly out-of-date and returns an invalid HTTPS certificate. I would recommend against linking it in the derivation. It also points to GitHub, which is not the official repository any longer.
