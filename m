@@ -1,32 +1,54 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "Assassinkin" <iuns@outlook.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amazon-image: amazon-init script checks for nix expressions in userdata correctly
-Date: Mon, 19 Nov 2018 18:00:35 +0000
-Message-ID: <50763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amazon-image: amazon-init script checks for nix expressions in userdata correctly
+Date: Mon, 19 Nov 2018 18:00:36 +0000
+Message-ID: <50763.patch.a6369f68a183@nixpkgs.nixlore.dev>
+In-Reply-To: <50763@nixpkgs.nixlore.dev>
+References: <50763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50763/commits/a6369f68a18364f1bb2e1d3e7573498363fd3f18
 X-GitHub-Login: PsyanticY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A comment in [amzon-init](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-init.nix) says that it will check for valid nix expressions but it do not do that. when lunching a nixos image from aws and typing whatever in the user-data field the amazon-init unit will copy that to configuration.nix and then it will fail when it run `nixos-rebuild switch` .
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/amazon-init.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50763
-base-commit: 4b6020faf58c88a6a1e610280b54f8ac79b1c165
+diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+index 8032b2c6d7ca..c1f5eed8a889 100644
+--- a/nixos/modules/virtualisation/amazon-init.nix
++++ b/nixos/modules/virtualisation/amazon-init.nix
+@@ -26,9 +26,14 @@ let
+           printf "%s" "$channels" > /root/.nix-channels
+           nix-channel --update
+         fi
+-
+-        echo "setting configuration from EC2 user data"
+-        cp "$userData" /etc/nixos/configuration.nix
++        nix-instantiate --eval-only "$userData" &> /dev/null
++        if [ $? -eq 0 ]; then
++          echo "setting configuration from EC2 user data"
++          cp "$userData" /etc/nixos/configuration.nix
++        else
++          echo "user data is not a valid Nix expression; ignoring"
++          exit
++        fi
+       else
+         echo "user data does not appear to be a Nix expression; ignoring"
+         exit
+@@ -48,7 +53,7 @@ in {
+     wantedBy = [ "multi-user.target" ];
+     after = [ "multi-user.target" ];
+     requires = [ "network-online.target" ];
+- 
++
+     restartIfChanged = false;
+     unitConfig.X-StopOnRemoval = false;
+ 
+@@ -58,4 +63,3 @@ in {
+     };
+   };
+ }
+-
