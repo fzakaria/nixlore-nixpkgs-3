@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/9]_meson:_0.46.1_=E2=86=92_0.48.2?=
-Date: Sun, 18 Nov 2018 21:17:50 +0000
-Message-ID: <46020.merged.1542575870@nixpkgs.nixlore.dev>
-In-Reply-To: <46020@nixpkgs.nixlore.dev>
-References: <46020@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Mon, 19 Nov 2018 10:36:04 +0000
+Message-ID: <45950.c439847302@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46020
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-439847302
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 85bd2a7acb10eca811d23b0c4ee440f8cdc503ec.
+A [patch](https://github.com/NixOS/nixpkgs/commit/64d50a00991983e90d6a22f39d03b028602e34d6) snuck into meson when rebasing on staging.
