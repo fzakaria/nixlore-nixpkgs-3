@@ -1,30 +1,19 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh-add doesn't work anymore
-Date: Mon, 19 Nov 2018 11:48:19 +0000
-Message-ID: <50455.c439866951@nixpkgs.nixlore.dev>
-In-Reply-To: <50455@nixpkgs.nixlore.dev>
-References: <50455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.{spl,zfs}: 0.7.11 -> 0.7.12
+Date: Mon, 19 Nov 2018 12:30:00 +0000
+Message-ID: <50460.r176273557@nixpkgs.nixlore.dev>
+In-Reply-To: <50460@nixpkgs.nixlore.dev>
+References: <50460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-439866951
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50460#pullrequestreview-176273557
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coretemp What display manager are you using?
+Approved.
 
-I use slim as display manager. My config is
+I have been using this since yesterday and seems to be working as expected.
 
-```nix
-{ config, pkgs, ... }:{
-  services.xserver.displayManager.slim = {
-    enable = true;
-    defaultUser = "justin";
-  };
-}
-```
-
-#46912 reports the same issue with sddm and is probably related.
-
-AFAICT `XDG_RUNTIME_DIR` should be set all the time, e.g. if you log into a virtual terminal via Ctrl+Alt+F1, the variable is set. So imo the bug is, that it is not set.
+Reviewed-by: jokogr <jokogr@users.noreply.github.com>
