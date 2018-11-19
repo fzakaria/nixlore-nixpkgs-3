@@ -1,34 +1,243 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Terraform 0.12.0-alpha2
-Date: Mon, 19 Nov 2018 20:19:40 +0000
-Message-ID: <50781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] terragrunt: delete old versions
+Date: Mon, 19 Nov 2018 20:19:41 +0000
+Message-ID: <50781.patch.d979b8bec1f1@nixpkgs.nixlore.dev>
+In-Reply-To: <50781@nixpkgs.nixlore.dev>
+References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781/commits/d979b8bec1f1cdd4635805071d5e5d502347bea4
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-test terraform 0.12 before it's released
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These are very old and blocking cleaning old terraform releases
 ---
+ .../networking/cluster/terragrunt/0.11.1.nix  |  35 ------
+ .../networking/cluster/terragrunt/0.9.8.nix   |  35 ------
+ .../cluster/terragrunt/deps_0_11.nix          | 111 ------------------
+ pkgs/top-level/all-packages.nix               |   8 --
+ 4 files changed, 189 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/terragrunt/0.11.1.nix
+ delete mode 100644 pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
+ delete mode 100644 pkgs/applications/networking/cluster/terragrunt/deps_0_11.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50781
-base-commit: 5c5e528f27840e81f3e0df0f2fd63941db2b332e
+diff --git a/pkgs/applications/networking/cluster/terragrunt/0.11.1.nix b/pkgs/applications/networking/cluster/terragrunt/0.11.1.nix
+deleted file mode 100644
+index 359579c3fde8..000000000000
+--- a/pkgs/applications/networking/cluster/terragrunt/0.11.1.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub, terraform, makeWrapper }:
+-
+-buildGoPackage rec {
+-  name = "terragrunt-${version}";
+-  version = "0.11.1";
+-
+-  goPackagePath = "github.com/gruntwork-io/terragrunt";
+-
+-  src = fetchFromGitHub {
+-    rev    = "v${version}";
+-    owner  = "gruntwork-io";
+-    repo   = "terragrunt";
+-    sha256 = "061ix4m64i8bvjpqm6hn83nnkvqrp5y0hh5gzmxiik2nz3by1rx5";
+-  };
+-
+-  goDeps = ./deps_0_11.nix;
+-
+-  buildInputs = [ makeWrapper ];
+-
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags" "-X main.VERSION=v${version}")
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram $bin/bin/terragrunt \
+-      --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "A thin wrapper for Terraform that supports locking for Terraform state and enforces best practices.";
+-    homepage = https://github.com/gruntwork-io/terragrunt/;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-}
+diff --git a/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix b/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
+deleted file mode 100644
+index ec13cbe35bca..000000000000
+--- a/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ stdenv, lib, buildGoPackage, fetchFromGitHub, terraform, makeWrapper }:
+-
+-buildGoPackage rec {
+-  name = "terragrunt-${version}";
+-  version = "0.9.8";
+-
+-  goPackagePath = "github.com/gruntwork-io/terragrunt";
+-
+-  src = fetchFromGitHub {
+-    rev    = "v${version}";
+-    owner  = "gruntwork-io";
+-    repo   = "terragrunt";
+-    sha256 = "0aakr17yzh5jzvlmg3pzpnsfwl31njg27bpck541492shqcqmkiz";
+-  };
+-
+-  goDeps = ./deps.nix;
+-
+-  buildInputs = [ makeWrapper ];
+-
+-  preBuild = ''
+-    buildFlagsArray+=("-ldflags" "-X main.VERSION=v${version}")
+-  '';
+-
+-  postInstall = ''
+-    wrapProgram $bin/bin/terragrunt \
+-      --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "A thin wrapper for Terraform that supports locking for Terraform state and enforces best practices.";
+-    homepage = https://github.com/gruntwork-io/terragrunt/;
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
+-  };
+-}
+diff --git a/pkgs/applications/networking/cluster/terragrunt/deps_0_11.nix b/pkgs/applications/networking/cluster/terragrunt/deps_0_11.nix
+deleted file mode 100644
+index 5ea04d1f424e..000000000000
+--- a/pkgs/applications/networking/cluster/terragrunt/deps_0_11.nix
++++ /dev/null
+@@ -1,111 +0,0 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.0
+-[
+-  {
+-    goPackagePath = "github.com/aws/aws-sdk-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/aws/aws-sdk-go";
+-      rev = "952498f4a390118ac65ad59cbe0c8b57ed69b6b5";
+-      sha256 = "03j2dn4v2wr32jd9iki68ra0r8aghy7hpad94bf8zdgsrjn6rwvj";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/bgentry/go-netrc";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/bgentry/go-netrc";
+-      rev = "9fd32a8b3d3d3f9d43c341bfe098430e07609480";
+-      sha256 = "0dn2h8avgavqdzdqnph8bkhj35bx0wssczry1zdczr22xv650g1l";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/go-errors/errors";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/go-errors/errors";
+-      rev = "8fa88b06e5974e97fbf9899a7f86a344bfd1f105";
+-      sha256 = "02mvb2clbmfcqb4yclv5zhs4clkk9jxi2hiawsynl5fwmgn0d3xa";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/hashicorp/go-getter";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/hashicorp/go-getter";
+-      rev = "90b6568eac830f62a08e8f1f46375daa63e57015";
+-      sha256 = "1cl0yqlhffjmf4qan093z49i88i7wjp9lsfwfzn52sk3c09ksism";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/hashicorp/go-version";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/hashicorp/go-version";
+-      rev = "03c5bf6be031b6dd45afec16b1cf94fc8938bc77";
+-      sha256 = "0sjq57gpfznaqdrbyb2p0bn90g9h661cvr0jrk6ngags4pbw14ik";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/hashicorp/hcl";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/hashicorp/hcl";
+-      rev = "392dba7d905ed5d04a5794ba89f558b27e2ba1ca";
+-      sha256 = "1rfm67kma2hpakabf7hxlj196jags4rpjpcirwg4kan4g9b6j0kb";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mattn/go-zglob";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mattn/go-zglob";
+-      rev = "95345c4e1c0ebc9d16a3284177f09360f4d20fab";
+-      sha256 = "012hrd67v4gp3b621rykg2kp6a7iq4dr585qavragbif0z1whckx";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mitchellh/go-homedir";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mitchellh/go-homedir";
+-      rev = "b8bc1bf767474819792c23f32d8286a45736f1c6";
+-      sha256 = "13ry4lylalkh4g2vny9cxwvryslzyzwp9r92z0b10idhdq3wad1q";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mitchellh/go-testing-interface";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mitchellh/go-testing-interface";
+-      rev = "477c2d05a845d8b55912a5a7993b9b24abcc5ef8";
+-      sha256 = "0llpcyiqfjdri7pba1p13maafgcyzjbd29h99b1hgj848k5avd61";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mitchellh/mapstructure";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mitchellh/mapstructure";
+-      rev = "cc8532a8e9a55ea36402aa21efdf403a60d34096";
+-      sha256 = "0705c0hq7b993sabnjy65yymvpy9w1j84bg9bjczh5607z16nw86";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/stretchr/testify";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/stretchr/testify";
+-      rev = "4d4bfba8f1d1027c4fdbe371823030df51419987";
+-      sha256 = "1d3yz1d2s88byjzmn60jbi1m9s552f7ghzbzik97fbph37i8yjhp";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/urfave/cli";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/urfave/cli";
+-      rev = "d70f47eeca3afd795160003bc6e28b001d60c67c";
+-      sha256 = "1xm203qp4sdlvffcbag7v6mc2d6q61i25iiz3y9yqpy25jpcpgif";
+-    };
+-  }
+-]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ab155865ecb1..40b2bde8a381 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22609,14 +22609,6 @@ with pkgs;
+ 
+   terragrunt = callPackage ../applications/networking/cluster/terragrunt {};
+ 
+-  terragrunt_0_11_1 = callPackage ../applications/networking/cluster/terragrunt/0.11.1.nix {
+-    terraform = terraform_0_8;
+-  };
+-
+-  terragrunt_0_9_8 = callPackage ../applications/networking/cluster/terragrunt/0.9.8.nix {
+-    terraform = terraform_0_8_5;
+-  };
+-
+   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
+ 
+   tetra-gtk-theme = callPackage ../misc/themes/tetra { };
