@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materia-theme: 20180928 -> 20181115
+Subject: [PATCH 0/1] easysnap: init -> 2018-11-19
 Date: Mon, 19 Nov 2018 20:54:43 +0000
-Message-ID: <50783.c440038332@nixpkgs.nixlore.dev>
-In-Reply-To: <50783@nixpkgs.nixlore.dev>
-References: <50783@nixpkgs.nixlore.dev>
+Message-ID: <50785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50783#issuecomment-440038332
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50785
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50783&attempt_id=fbb03012-bc2e-4c28-b987-f46d24090437)
+###### Motivation for this change
 
-Attempted: materia-theme
+Updating easysnap to fix a bug.
 
-Partial log (click to expand)
-```
+###### Things done
 
-Done.
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/mlb7pqj0xyz8g2brb3yk9n9s2wzzwm01-materia-theme-20181115
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/mlb7pqj0xyz8g2brb3yk9n9s2wzzwm01-materia-theme-20181115
-checking for references to /build in /nix/store/mlb7pqj0xyz8g2brb3yk9n9s2wzzwm01-materia-theme-20181115...
-/nix/store/mlb7pqj0xyz8g2brb3yk9n9s2wzzwm01-materia-theme-20181115
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50785
+base-commit: 90f81888f64a637e33a6ccaedcc64c93af80ca64
