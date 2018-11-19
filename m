@@ -1,15 +1,17 @@
-From: "arximboldi" <arximboldi@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conan doesn't build since it was updated to 1.6.0
-Date: Fri, 16 Nov 2018 16:55:43 +0000
-Message-ID: <45395.c439456968@nixpkgs.nixlore.dev>
-In-Reply-To: <45395@nixpkgs.nixlore.dev>
-References: <45395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aravis: init at 0.5.13
+Date: Mon, 19 Nov 2018 19:04:51 +0000
+Message-ID: <45274.c440005829@nixpkgs.nixlore.dev>
+In-Reply-To: <45274@nixpkgs.nixlore.dev>
+References: <45274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45395#issuecomment-439456968
-X-GitHub-Login: arximboldi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45274#issuecomment-440005829
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might be hitting this. Is there a workaround?
+Sorry for the long wait, `fetchFromGitHub` is now used. (I believe this should be ready to merge).
+
+EDIT: also renamed `gtk_doc` to `gtk-doc` as a consequence of #32804.
