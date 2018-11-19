@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual recommends insecure configuration
-Date: Fri, 16 Nov 2018 17:56:36 +0000
-Message-ID: <25987.closed.1542390996@nixpkgs.nixlore.dev>
-In-Reply-To: <25987@nixpkgs.nixlore.dev>
-References: <25987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planner: 20170429 -> split (into three versions)
+Date: Mon, 19 Nov 2018 22:51:08 +0000
+Message-ID: <25771.closed.1542667868@nixpkgs.nixlore.dev>
+In-Reply-To: <25771@nixpkgs.nixlore.dev>
+References: <25771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25987
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25771
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
