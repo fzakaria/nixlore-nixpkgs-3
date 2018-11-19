@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dockd: add new service
-Date: Mon, 19 Nov 2018 12:33:44 +0000
-Message-ID: <49734.rc234601687@nixpkgs.nixlore.dev>
-In-Reply-To: <49734.rc234601481@nixpkgs.nixlore.dev>
-References: <49734@nixpkgs.nixlore.dev> <49734.rc234601481@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 12:36:38 +0000
+Message-ID: <49734.rc234602459@nixpkgs.nixlore.dev>
+In-Reply-To: <49734.patch.07a4b64deac1@nixpkgs.nixlore.dev>
+References: <49734@nixpkgs.nixlore.dev> <49734.patch.07a4b64deac1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r234601687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r234602459
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/hardware/dockd.nix b/nixos/modules/services/hardware/dockd.nix
 > @@ -29,65 +31,131 @@ in
 > [...]
-> +       # override the paths on which the dockd executable
-> +       # should lookup for the configuration and hook scripts
-> +       dockd =
-> +        # configure a default script content if the dockHook or undockHook hook is
-> +        # set to null, specified that the user is not interested on doing nothing
-> +        # with the hooks
-> +        let
-> +          dockHook = if cfg.dockHook == null then "exit 0" else cfg.dockHook;
+> +        };
+> +    in
+> +    mkIf cfg.enable {
+> +    assertions = [
+> +      # verify that only one of (dockHook | dockHookPath) is defined
+> +      {
+> +        assertion =
+> +         if ((cfg.dockHook != null && cfg.dockHook != "") && (cfg.dockHookPath != ""))
 
-This also means you can simplify the type to disallow `null` again.
+This can be simplified to `assertion = dockHook == "" || dockHookPath == "";` (same for undock)
+(removing null as suggested and simplify)
