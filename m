@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin-sipe: 1.23.3 -> 1.24.0
-Date: Mon, 19 Nov 2018 02:21:44 +0000
-Message-ID: <50658.c439752570@nixpkgs.nixlore.dev>
-In-Reply-To: <50658@nixpkgs.nixlore.dev>
-References: <50658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver: 5.2.4 -> 5.2.5
+Date: Mon, 19 Nov 2018 02:21:52 +0000
+Message-ID: <50659.c439752586@nixpkgs.nixlore.dev>
+In-Reply-To: <50659@nixpkgs.nixlore.dev>
+References: <50659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50658#issuecomment-439752570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50659#issuecomment-439752586
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50658&attempt_id=f13f8800-dde3-4cc0-9124-52aa17481acb)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50659&attempt_id=5b267b48-3ae1-457b-a8dd-2ca6c0996b43)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: pidgin-sipe
+The following builds were skipped because they don't evaluate on x86_64-darwin: dbeaver
 
 Partial log (click to expand)
 ```
