@@ -1,27 +1,31 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Mon, 19 Nov 2018 22:05:18 +0000
-Message-ID: <50741.rc234799254@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.rc234740921@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.rc234740921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duo-unix: 1.10.5 -> 1.11.0
+Date: Mon, 19 Nov 2018 22:08:58 +0000
+Message-ID: <50793.c440059526@nixpkgs.nixlore.dev>
+In-Reply-To: <50793@nixpkgs.nixlore.dev>
+References: <50793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234799254
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50793#issuecomment-440059526
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/unstable.nix b/pkgs/development/compilers/gerbil/unstable.nix
-> @@ -1,13 +1,14 @@
-> [...]
-> -  SRC = fetchgit {
-> -    url = "https://github.com/vyzo/gerbil.git";
-> -    rev = "184cb635c82517d5d75d7966dcdf1d25ad863dac";
-> -    sha256 = "1ljzbpc36i9zpzfwra5hpfbgzj1dyzzp50h5jf976n8qr9x4l7an";
-> +  SRC = fetchFromGitHub {
-> +    owner = "vyzo";
-> +    repo = "gerbil";
-> +    rev = "11819599207c718ed50ac6f22bfa006a6c33ff4b";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50793&attempt_id=d98a4ad0-ced3-4371-b2fc-b43105965b8e)
 
-In general the revision does not correspond to an exact namable git version.
+Attempted: duo-unix
+
+Partial log (click to expand)
+```
+shrinking RPATHs of ELF executables and libraries in /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0
+shrinking /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/sbin/login_duo
+shrinking /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/lib/security/pam_duo.so
+gzipping man pages under /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/share/man/
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/lib  /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/sbin
+patching script interpreter paths in /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0
+checking for references to /build in /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0...
+moving /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/sbin/* to /nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0/bin
+/nix/store/y2i9gr7ylirsv8q0zxc96xzzvyifsrhr-duo-unix-1.11.0
+```
