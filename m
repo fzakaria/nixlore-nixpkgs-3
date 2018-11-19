@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protozero: 1.6.3 -> 1.6.4
-Date: Mon, 19 Nov 2018 09:43:55 +0000
-Message-ID: <50650.c439831510@nixpkgs.nixlore.dev>
-In-Reply-To: <50650@nixpkgs.nixlore.dev>
-References: <50650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] makemkv: 1.14.0 -> 1.14.1
+Date: Mon, 19 Nov 2018 09:45:24 +0000
+Message-ID: <50696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50650#issuecomment-439831510
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50696
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50650&attempt_id=74d9036b-c18b-47a1-8e7d-2c6bac3c5d7e)
+###### Motivation for this change
 
-Attempted: libosmium
+Previous URL is unreachable
 
-Partial log (click to expand)
-```
--- Installing: /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2/include/osmium/handler/chain.hpp
--- Installing: /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2/include/osmium/handler/dump.hpp
--- Installing: /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2/include/osmium/handler/node_locations_for_ways.hpp
--- Installing: /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2/include/osmium/handler/object_relations.hpp
--- Installing: /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2/include/osmium/handler/check_order.hpp
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2
-checking for references to /build in /nix/store/pyi0pc49h183ykl4xpnhqzzf0fh8g29m-libosmium-2.14.2...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50696
+base-commit: 1ff57b6ecab889d9cfe8098cb451bf197506ec63
