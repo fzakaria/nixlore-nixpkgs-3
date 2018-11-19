@@ -1,17 +1,15 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unison should be upgraded to 2.51.2
-Date: Mon, 19 Nov 2018 20:15:10 +0000
-Message-ID: <50255.c440027229@nixpkgs.nixlore.dev>
-In-Reply-To: <50255@nixpkgs.nixlore.dev>
-References: <50255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add "emulator" function to systems
+Date: Mon, 19 Nov 2018 20:15:19 +0000
+Message-ID: <50212.c440027279@nixpkgs.nixlore.dev>
+In-Reply-To: <50212@nixpkgs.nixlore.dev>
+References: <50212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50255#issuecomment-440027229
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-440027279
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started working on this but the build for 2.51.2 is broken from https://github.com/bcpierce00/unison/issues/153 A fix was merged but a release hasn't happened yet.
-
-My diff: https://github.com/cyounkins/nixpkgs/commit/8dd5eafe0bada3ede6c90bd135dad5c052c846cc
+@grahamcofborg build pkgs.tests.cross.hello
