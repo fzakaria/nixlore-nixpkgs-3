@@ -1,39 +1,33 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apacheHttpd/services.httpd fails to start stating mod_md support is unavailable
-Date: Mon, 19 Nov 2018 15:37:51 +0000
-Message-ID: <50740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] granite: 5.2.0 -> 5.2.1
+Date: Mon, 19 Nov 2018 15:40:01 +0000
+Message-ID: <50737.c439936217@nixpkgs.nixlore.dev>
+In-Reply-To: <50737@nixpkgs.nixlore.dev>
+References: <50737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50740
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50737#issuecomment-439936217
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Adding SSLCACertificateFile to my apache config is causing apache to fail to start stating "mod_md support is unavailable". I don't know what mod_md is but taking a quick look online this looks completely unrelated.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50737&attempt_id=52ef933a-fd7b-49b5-91fa-ddb302f169f9)
 
-Probably found the same issue here: https://bugzilla.redhat.com/show_bug.cgi?id=1562413
-Possibly also: https://www.mail-archive.com/debian-apache@lists.debian.org/msg16757.html
+Attempted: taxi, tootle, quilter, notejot, regextester, aesop, spice-up, vocal, hashit, deepin.deepin-wm, sequeler, nasc
 
-### Steps to reproduce
-Add a SSLCACertificateFile to your apache extraConfig:
-services.httpd.extraConfig = ''
-  LogLevel debug
-  SSLCACertificateFile /etc/ssl/certs/gd_bundle.crt
-'';
+The following builds were skipped because they don't evaluate on aarch64-linux: bookworm
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.78, NixOS, 18.09.1127.c341f56928c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.1127.c341f56928c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50740
+Partial log (click to expand)
+```
+/nix/store/hnfi1rr2qp2c8sk39w27gvzxz492p2q8-quilter-1.6.8
+/nix/store/0mny89563bfq3yh1bbc438c3aqnjzh3v-notejot-1.4.7
+/nix/store/46bf2z3fbaa6jhi3kixp12pcykimyygr-regextester-1.0.1
+/nix/store/xyfh9dx1f5r1qhwkyzyff0i7mpxrnagm-aesop-1.0.7
+/nix/store/94v0gkk2gjyn9br31gjnspl5k9k9gmvk-spice-up-1.7.0
+/nix/store/mvra7dv6zdkwm5w838z70brq4x2k1rx0-vocal-2.3.0
+/nix/store/iyhhfm7xxh7zwvl02wcvffvxxrzngymp-hashit-1.0.0
+/nix/store/5xn3nzvwv0lb7slxpk4j2yd10id3yi6g-deepin-wm-1.9.33
+/nix/store/lw15ccv5bcxpaarp31fmrpmw2lk12p8v-sequeler-0.6.3
+/nix/store/77b83spw26a8mz9pw2k5g6msavssfmfa-nasc-0.5.1
+```
