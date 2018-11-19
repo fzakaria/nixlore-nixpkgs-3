@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mtools: 4.0.19 -> 4.0.20
-Date: Mon, 19 Nov 2018 10:21:02 +0000
-Message-ID: <50681.c439842836@nixpkgs.nixlore.dev>
-In-Reply-To: <50681@nixpkgs.nixlore.dev>
-References: <50681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntl: 11.3.1 -> 11.3.2
+Date: Mon, 19 Nov 2018 10:23:47 +0000
+Message-ID: <50680.merged.1542623027@nixpkgs.nixlore.dev>
+In-Reply-To: <50680@nixpkgs.nixlore.dev>
+References: <50680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50681#issuecomment-439842836
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50680
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50681&attempt_id=83e10f68-6ffd-407d-afad-b15ff196cc97)
-
-Attempted: mtools
-
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin
-patching script interpreter paths in /nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/amuFormat.sh: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/mcomp: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/tgz: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/uz: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/mxtar: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20/bin/mcheck: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20...
-/nix/store/avrykz2n5l2iayslacq2pj6hiwcvarqv-mtools-4.0.20
-```
+Merged into master as 079b01dbd7f9bd190579629e7d6c88f900b2333c.
