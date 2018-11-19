@@ -1,31 +1,27 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] culmus: fix hash
-Date: Mon, 19 Nov 2018 17:47:51 +0000
-Message-ID: <50759.patch.7135f428c617@nixpkgs.nixlore.dev>
-In-Reply-To: <50759@nixpkgs.nixlore.dev>
-References: <50759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Doc clean up
+Date: Mon, 19 Nov 2018 17:50:30 +0000
+Message-ID: <50674.rc234719037@nixpkgs.nixlore.dev>
+In-Reply-To: <50674.rc234675172@nixpkgs.nixlore.dev>
+References: <50674@nixpkgs.nixlore.dev> <50674.rc234675172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50759/commits/7135f428c6170169aa24139d568e804929977390
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234719037
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/culmus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
+> @@ -17,27 +17,25 @@
+> [...]
+> -  The nixpkgs project receives a fairly high number of contributions via GitHub
+> +  The Nixpkgs project receives a fairly high number of contributions via GitHub
+>    pull-requests. Reviewing and approving these is an important task and a way
+>    to contribute to the project.
+>   </para>
+>   <para>
+> -  The high change rate of nixpkgs makes any pull request that remains open for
+> +  The high change rate of Nixpkgs makes any pull-request that remains open for
 
-diff --git a/pkgs/data/fonts/culmus/default.nix b/pkgs/data/fonts/culmus/default.nix
-index c61cef3c38ca..ee41d9b88fbd 100644
---- a/pkgs/data/fonts/culmus/default.nix
-+++ b/pkgs/data/fonts/culmus/default.nix
-@@ -13,7 +13,7 @@ in fetchzip {
-     cp -v *.ttf $out/share/fonts/truetype/
-   '';
- 
--  sha256 = "0q80j3vixn364sc23hcy6098rkgy0kb4p91lky6224am1dwn2qmr";
-+  sha256 = "1jxg2wf4kwasp5cia00nki2lrcdnhsyh4yy7d05l0a9bim5hq2lr";
- 
-   meta = {
-     description = "Culmus Hebrew fonts";
+These changes make it consistently ```pull-request``` where it was a mix of them before. Not sure which is better.
