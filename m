@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdbm: 1.18 -> 1.18.1
-Date: Mon, 19 Nov 2018 19:47:33 +0000
-Message-ID: <50769.c440019142@nixpkgs.nixlore.dev>
-In-Reply-To: <50769@nixpkgs.nixlore.dev>
-References: <50769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf5-threadsafe: 1.10.3 -> 1.10.4
+Date: Mon, 19 Nov 2018 19:48:02 +0000
+Message-ID: <50738.c440019294@nixpkgs.nixlore.dev>
+In-Reply-To: <50738@nixpkgs.nixlore.dev>
+References: <50738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50769#issuecomment-440019142
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50738#issuecomment-440019294
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50769&attempt_id=ebe938d5-430f-485e-9c65-65e7823ca962)
+But this is already in staging --> #50100
 
-Attempted: gdbm
-
-Partial log (click to expand)
-```
-building of '/nix/store/s6w5xdj7hb4jj5znmagyq29kjw5gm152-llvm-5.0.2.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/gbdak3p6v7cwq5s3j4bwd29l95y2zkjl-cctools-port-895.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9wz7d7nxi2yhvi5dhq0nzgwlsc0c14vn-clang-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/372n5gnp6088yk92cikmdnsrqh6gb1zq-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pna9s3cspkkx7qfbwl09dblwjgwn08hq-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5rzbmkg7za1rqbcv7blhjj0gqjwklcdh-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/w2j5zljrlpj07cgc4hq5xw0kl97b9hp4-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/9y8c66lbibw5hic2bnc7pzpgkvc5pwwk-stdenv-darwin.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/nmhvrd1jdqa1c1bspl2dyrhwmi1cffrs-gdbm-1.18.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/nmhvrd1jdqa1c1bspl2dyrhwmi1cffrs-gdbm-1.18.1.drv' failed
-```
+@ryantm
