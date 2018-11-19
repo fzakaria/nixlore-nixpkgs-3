@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: screenfetch: xfconf-query missing
-Date: Mon, 19 Nov 2018 15:27:11 +0000
-Message-ID: <37769.c439931463@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 15:32:56 +0000
+Message-ID: <37769.c439933634@nixpkgs.nixlore.dev>
 In-Reply-To: <37769@nixpkgs.nixlore.dev>
 References: <37769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37769#issuecomment-439931463
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37769#issuecomment-439933634
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this now, with GNOME, but `xfconf-query` seems Xfce related.
-
-@jtojnar do you use Xfce and can test this?
+I do not use XFCE.
