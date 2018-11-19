@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: 3.1.3 -> 4.0.0
-Date: Mon, 19 Nov 2018 06:09:13 +0000
-Message-ID: <50675.c439781825@nixpkgs.nixlore.dev>
-In-Reply-To: <50675@nixpkgs.nixlore.dev>
-References: <50675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in nixpkgs manual
+Date: Mon, 19 Nov 2018 06:09:31 +0000
+Message-ID: <50676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50675#issuecomment-439781825
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50676
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50675&attempt_id=dd57494a-94e4-4793-aa25-37dc87445a5a)
+###### Motivation for this change
 
-Attempted: openmpi
+###### Things done
 
-Partial log (click to expand)
-```
-make[3]: Leaving directory '/private/tmp/nix-build-openmpi-4.0.0.drv-0/openmpi-4.0.0'
-make[2]: Nothing to be done for 'install-data-am'.
-make[2]: Leaving directory '/private/tmp/nix-build-openmpi-4.0.0.drv-0/openmpi-4.0.0'
-make[1]: Leaving directory '/private/tmp/nix-build-openmpi-4.0.0.drv-0/openmpi-4.0.0'
-post-installation fixup
-gzipping man pages under /nix/store/hjkwrb7jhyczsxl58mxix399faz3hh42-openmpi-4.0.0/share/man/
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hjkwrb7jhyczsxl58mxix399faz3hh42-openmpi-4.0.0/lib  /nix/store/hjkwrb7jhyczsxl58mxix399faz3hh42-openmpi-4.0.0/bin
-patching script interpreter paths in /nix/store/hjkwrb7jhyczsxl58mxix399faz3hh42-openmpi-4.0.0
-/nix/store/hjkwrb7jhyczsxl58mxix399faz3hh42-openmpi-4.0.0
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50676
+base-commit: 0925c482c8378e8a6a8724edc6596ea60f90a113
