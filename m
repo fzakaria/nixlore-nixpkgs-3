@@ -1,37 +1,30 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: init at 2018-11-10
-Date: Mon, 19 Nov 2018 10:50:45 +0000
-Message-ID: <50218.rc234572818@nixpkgs.nixlore.dev>
-In-Reply-To: <50218.rc234571015@nixpkgs.nixlore.dev>
-References: <50218@nixpkgs.nixlore.dev> <50218.rc234571015@nixpkgs.nixlore.dev>
+Subject: Re: ssh-add doesn't work anymore
+Date: Mon, 19 Nov 2018 11:48:19 +0000
+Message-ID: <50455.c439866951@nixpkgs.nixlore.dev>
+In-Reply-To: <50455@nixpkgs.nixlore.dev>
+References: <50455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50218#discussion_r234572818
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-439866951
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
-> @@ -0,0 +1,176 @@
-> [...]
-> +
-> +      # Find git repositories and remove the `.git` directory entirely; Bazel
-> +      # appears to work just fine, and this is a major source of
-> +      # nondeterminism.
-> +      find "$outputBase/external" -name '.git' -type d -exec rm -rf {} '+'
-> +
-> +      # Convert symbolic links to relative ones
-> +      ( cd "$outputBase/external" && symlinks -cr . )
+@coretemp What display manager are you using?
 
-Though the manpage of `symlinks` doesn’t mention a conversion from absolute to relative target links:
+I use slim as display manager. My config is
 
+```nix
+{ config, pkgs, ... }:{
+  services.xserver.displayManager.slim = {
+    enable = true;
+    defaultUser = "justin";
+  };
+}
 ```
-       -c
 
-              a desirable setup in most cases.  This option also causes any messy links to  be  cleaned
-              up, and, if -s was also specified, then lengthy links are also shortened.  Links affected
-              by -c are prefixed with changed in the output.
+#46912 reports the same issue with sddm and is probably related.
 
-       -r     recursively operate on subdirectories within the same filesystem.
-```
+AFAICT `XDG_RUNTIME_DIR` should be set all the time, e.g. if you log into a virtual terminal via Ctrl+Alt+F1, the variable is set. So imo the bug is, that it is not set.
