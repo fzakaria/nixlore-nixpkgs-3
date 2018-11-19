@@ -1,13 +1,13 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Mon, 19 Nov 2018 22:03:41 +0000
-Message-ID: <50741.rc234798812@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 22:04:37 +0000
+Message-ID: <50741.rc234799095@nixpkgs.nixlore.dev>
 In-Reply-To: <50741.rc234740356@nixpkgs.nixlore.dev>
 References: <50741@nixpkgs.nixlore.dev> <50741.rc234740356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234798812
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234799095
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,11 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# git-version = "4.9.1";
 > +  SRC = fetchFromGitHub {
 
-The reason I use `SRC` instead of `src` is that I failed to find the proper syntax in `build.nix` for the `std.mkDerivation` to use the `src` from the environment. I have:
-```
-{ stdenv, …, SRC } :
-std.mkDerivation rec {
-   src = SRC;
-…}
-```
-If I tried to use `src = src;` then the `rec` understands that as an attempt to circularly define `src` as itself.
+`inherit src;`
