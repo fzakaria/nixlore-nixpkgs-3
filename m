@@ -1,56 +1,31 @@
-From: =?utf-8?q?Johannes_L=C3=B6thberg?= <johannes@kyriasis.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inter-ui: refactored to make the fetchzip hash match upstream zip
-Date: Mon, 19 Nov 2018 22:01:20 +0000
-Message-ID: <50794.patch.7fa4ff0cfda0@nixpkgs.nixlore.dev>
-In-Reply-To: <50794@nixpkgs.nixlore.dev>
-References: <50794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 1.1.11 -> 2.0.1
+Date: Mon, 19 Nov 2018 22:02:55 +0000
+Message-ID: <50780.c440057836@nixpkgs.nixlore.dev>
+In-Reply-To: <50780@nixpkgs.nixlore.dev>
+References: <50780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50794/commits/7fa4ff0cfda006ae9f7c64217428b7a7ee6eb6de
-X-GitHub-Login: kyrias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50780#issuecomment-440057836
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Johannes Löthberg <johannes@kyriasis.com>
----
- pkgs/data/fonts/inter-ui/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50780&attempt_id=145070db-f885-4c04-9390-2c8e61c64273)
 
-diff --git a/pkgs/data/fonts/inter-ui/default.nix b/pkgs/data/fonts/inter-ui/default.nix
-index 87eaa9383a7a..e07417f70ce1 100644
---- a/pkgs/data/fonts/inter-ui/default.nix
-+++ b/pkgs/data/fonts/inter-ui/default.nix
-@@ -1,19 +1,20 @@
- { stdenv, fetchzip }:
- 
--let
-+stdenv.mkDerivation rec {
-   version = "2.5";
--in fetchzip {
-   name = "inter-ui-${version}";
- 
--  url = "https://github.com/rsms/inter/releases/download/v${version}/Inter-UI-${version}.zip";
-+  src = fetchzip {
-+    url = "https://github.com/rsms/inter/releases/download/v${version}/Inter-UI-${version}.zip";
-+    sha256 = "0m81n89s3miaxfbaa2v2hklffq4kk37kg9rrmb9yjy4zjxqyli1f";
-+    stripRoot = false;
-+  };
- 
--  postFetch = ''
-+  installPhase = ''
-     mkdir -p $out/share/fonts/opentype
--    unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-+    cp 'Inter UI (OTF)'/*.otf $out/share/fonts/opentype
-   '';
- 
--  sha256 = "1d88y6c9vbjz5siazhavnpfpazfkvpbcbb4pdycbnj03mmx6y07v";
--
-   meta = with stdenv.lib; {
-     homepage = https://rsms.me/inter/;
-     description = "A typeface specially designed for user interfaces";
-@@ -22,4 +23,3 @@ in fetchzip {
-     maintainers = with maintainers; [ demize ];
-   };
- }
--
+Attempted: fluidsynth
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/pwwz69ph5xk7kglj9bl3jihiwghd3v21-absolute_gir_path.patch.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/zblk2baw1np86bkdzvqmhq95jrbmasw8-harfbuzz-2.1.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/khwcf6wd1s0hpz7hgqs0wk1kf2p7p18n-gobject-introspection-1.56.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/jh4f0z8240rpd94fzhpfx3sazx11y8rf-pango-1.42.4.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/v9zs754k0f7cv5k2999vclp0ax23fvfa-graphviz-2.40.1.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/qwhigrxl10v2k4mq6d12xcqg439bfd5w-vala-0.40.6.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/l65yrpm95lzan9fcaav49113hzr08kxj-dconf-0.28.0.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/q62135znlcb1yrzpzb7h58ycvw21fwaf-libpulseaudio-12.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/2mbpd6nc06086rg122xfdqz064x51gmx-fluidsynth-2.0.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/2mbpd6nc06086rg122xfdqz064x51gmx-fluidsynth-2.0.1.drv' failed
+```
