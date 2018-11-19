@@ -1,51 +1,61 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] autoPatchelfHook: Fixes/improvements for Android SDK emulator
-Date: Mon, 19 Nov 2018 22:57:25 +0000
-Message-ID: <50802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] autoPatchelfHook: Make easier to run autoPatchelf
+Date: Mon, 19 Nov 2018 22:57:26 +0000
+Message-ID: <50802.patch.d03e4ffdbf98@nixpkgs.nixlore.dev>
+In-Reply-To: <50802@nixpkgs.nixlore.dev>
+References: <50802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/d03e4ffdbf9849f7e928c7a95be76aac69780c55
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is related to #50596, which refactors the `androidenv` implementation.
+The autoPatchelf main function which is run against all of the outputs
+was pretty much tailored towards this specific setup-hook and was
+relying on $prefix to be set globally.
 
-For patching various ELF files, a similar implementation to `autoPatchelfHook` was introduced there and after talking with @svanderburg, I went on to improve the hook in a way so that it's possible to be also used for `androidenv`, which also makes it less confusing for users having two things doing roughly the same but are named similarly.
+So if you wanted to run autoPatchelf manually - let's say during
+buildPhase - you would have needed to run it like this:
 
-Essentially, these changes make it easier to use only the `autoPatchelf` command without automatically patching *all* the build outputs.
+  prefix=/some/directory autoPatchelf
 
-For example:
-```nix
-with import <nixpkgs> {}; stdenv.mkDerivation {
-  name = "foo";
-  ...
-  nativeBuildInputs = [ autoPatchelfHook ];
-  dontAutoPatchelf = true;
-  postPatch = ''
-    autoPatchelf foo
-    autoPatchelf --no-recurse bar
-  '';
-}
-```
-The `--no-recurse` flag here only patches files within the `bar` directory but not files in subdirectories like `bar/a/b/c`.
+This is now more intuitive and all you need to do is run the following:
 
-In order to make sure these changes do not break existing users of this hook, I've tested it using the following Nix expression and looking for symbol lookup errors:
-```nix
-with import ./. { config.allowUnfree = true; };
+  autoPatchelf /some/directory
 
-runCommand "test-executables" {
-  drvs = [
-    anydesk cups-kyodialog3 elasticsearch franz gurobi
-    masterpdfeditor oracle-instantclient powershell reaper
-    sourcetrail teamviewer unixODBCDrivers.msodbcsql17 virtlyst
-    vk-messenger wavebox zoom-us nomachine-client polar-bookshelf
-  ];
-} ("for i in $drvs; do for b in $i/bin/*; do " +
-   "[ -x \"$b\" ] && timeout 10 \"$b\" || :; done; done")
-```
-
+Signed-off-by: aszlig <aszlig@nix.build>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50802
-base-commit: 3ad838adcf280d346046949d57981ee8a7839fe6
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index d1ae317ff9a4..59e9a933211f 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -153,7 +153,7 @@ autoPatchelf() {
+     # Add all shared objects of the current output path to the start of
+     # cachedDependencies so that it's choosen first in findDependency.
+     cachedDependencies+=(
+-        $(find "$prefix" \! -type d \( -name '*.so' -o -name '*.so.*' \))
++        $(find "$@" \! -type d \( -name '*.so' -o -name '*.so.*' \))
+     )
+     local elffile
+ 
+@@ -169,7 +169,7 @@ autoPatchelf() {
+           LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
+       fi
+       autoPatchelfFile "$file"
+-    done < <(find "$prefix" -type f -print0)
++    done < <(find "$@" -type f -print0)
+ }
+ 
+ # XXX: This should ultimately use fixupOutputHooks but we currently don't have
+@@ -181,5 +181,5 @@ autoPatchelf() {
+ # behaviour as fixupOutputHooks because the setup hook for patchelf is run in
+ # fixupOutput and the postFixup hook runs later.
+ postFixupHooks+=(
+-    'for output in $outputs; do prefix="${!output}" autoPatchelf; done'
++    'autoPatchelf $(for output in $outputs; do echo "${!output}"; done)'
+ )
