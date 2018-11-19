@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoxy: 1.5.2 -> 1.5.3
-Date: Mon, 19 Nov 2018 19:47:24 +0000
-Message-ID: <50773.c440019095@nixpkgs.nixlore.dev>
-In-Reply-To: <50773@nixpkgs.nixlore.dev>
-References: <50773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdbm: 1.18 -> 1.18.1
+Date: Mon, 19 Nov 2018 19:47:33 +0000
+Message-ID: <50769.c440019142@nixpkgs.nixlore.dev>
+In-Reply-To: <50769@nixpkgs.nixlore.dev>
+References: <50769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50773#issuecomment-440019095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50769#issuecomment-440019142
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50773&attempt_id=411b6594-c17c-4898-99a1-6a9b13c07094)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50769&attempt_id=ebe938d5-430f-485e-9c65-65e7823ca962)
 
-Attempted: epoxy
+Attempted: gdbm
 
 Partial log (click to expand)
 ```
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3/lib
-patching script interpreter paths in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3
-checking for references to /build/ in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev/lib
-patching script interpreter paths in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev
-checking for references to /build/ in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev...
-/nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3
+building of '/nix/store/s6w5xdj7hb4jj5znmagyq29kjw5gm152-llvm-5.0.2.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/gbdak3p6v7cwq5s3j4bwd29l95y2zkjl-cctools-port-895.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/9wz7d7nxi2yhvi5dhq0nzgwlsc0c14vn-clang-5.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/372n5gnp6088yk92cikmdnsrqh6gb1zq-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pna9s3cspkkx7qfbwl09dblwjgwn08hq-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5rzbmkg7za1rqbcv7blhjj0gqjwklcdh-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w2j5zljrlpj07cgc4hq5xw0kl97b9hp4-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9y8c66lbibw5hic2bnc7pzpgkvc5pwwk-stdenv-darwin.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/nmhvrd1jdqa1c1bspl2dyrhwmi1cffrs-gdbm-1.18.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/nmhvrd1jdqa1c1bspl2dyrhwmi1cffrs-gdbm-1.18.1.drv' failed
 ```
