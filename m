@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.21.0 -> 1.20.3
-Date: Mon, 19 Nov 2018 10:12:03 +0000
-Message-ID: <50695.c439840204@nixpkgs.nixlore.dev>
-In-Reply-To: <50695@nixpkgs.nixlore.dev>
-References: <50695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eigen: replace with eigen3_3: 3.2.10 -> 3.3.5
+Date: Mon, 19 Nov 2018 10:13:03 +0000
+Message-ID: <50702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50695#issuecomment-439840204
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50702
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50695&attempt_id=5bb41258-1d09-4d76-8940-1eec536705eb)
+###### Motivation for this change
 
-Attempted: mate.mate-desktop
+Remove outdated eigen 3.2.
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3
-shrinking /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/bin/.mate-color-select-wrapped
-shrinking /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/bin/.mate-about-wrapped
-shrinking /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/lib/libmate-desktop-2.so.17.1.4
-gzipping man pages under /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/lib  /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3/bin
-patching script interpreter paths in /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3
-checking for references to /build in /nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3...
-/nix/store/d9pvv3c2sjzra6f6dvpg1jrfyh06fa16-mate-desktop-1.20.3
-```
+(Prerequisite: 023e54404c60b1e1b4ac8e2d975d3aead2fc4331.)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50702
+base-commit: dfa36eda92000085e066883bb9b7f060a2915863
