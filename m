@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
-Date: Mon, 19 Nov 2018 21:50:27 +0000
-Message-ID: <50781.c440054181@nixpkgs.nixlore.dev>
-In-Reply-To: <50781@nixpkgs.nixlore.dev>
-References: <50781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-terminal: 3.0.10 -> 3.0.10.2
+Date: Mon, 19 Nov 2018 21:52:14 +0000
+Message-ID: <50791.c440054708@nixpkgs.nixlore.dev>
+In-Reply-To: <50791@nixpkgs.nixlore.dev>
+References: <50791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440054181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50791#issuecomment-440054708
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=d66f3f7c-e92d-4285-a5e1-66f1c9f887f3)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50791&attempt_id=4d8ddc00-ac81-4a01-8c0b-aa72f453da52)
 
-Attempted: terraform, terraform_0_12, terragrunt
+The following builds were skipped because they don't evaluate on x86_64-darwin: deepin.deepin-terminal
 
 Partial log (click to expand)
 ```
-/nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0/var/lib/rc.d/init.d/libvirtd: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0/var/lib/rc.d/init.d/virtlogd: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-/nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0/libexec/libvirt-guests.sh: interpreter directive changed from "/bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0...
-moving /nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0/sbin/* to /nix/store/r4sahv4pkqb5b0qm4gg6qik6nd2i34bf-libvirt-4.7.0/bin
-cannot build derivation '/nix/store/abq75g7fwggvrx6yn48hzaqy96w98fym-terraform-provider-libvirt-0.4.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wlv9cxnymczik2sdhyh20h5nscmdfk4c-tf-plugin-env.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/dsk049wmm8ms2hk2bnwymyi0al1vrbzj-terraform-0.11.10.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/dkz74jaa5nh5d8jakqmbb7kmax24q960-terragrunt-0.17.2.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/dkz74jaa5nh5d8jakqmbb7kmax24q960-terragrunt-0.17.2.drv', '/nix/store/ih3f17hlgyflh05gp5nzqpj1zzzzd2sj-terraform-0.12.0-alpha2.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
