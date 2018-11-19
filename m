@@ -1,31 +1,36 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] font-awesome_5: fix hash
-Date: Mon, 19 Nov 2018 17:34:11 +0000
-Message-ID: <50756.patch.d2ab8ae717b1@nixpkgs.nixlore.dev>
-In-Reply-To: <50756@nixpkgs.nixlore.dev>
-References: <50756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] marp: 0.0.13 -> 0.0.14
+Date: Mon, 19 Nov 2018 17:37:26 +0000
+Message-ID: <50757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50756/commits/d2ab8ae717b1621818f8dcc43c66d779c1e998c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50757
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/font-awesome-5/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think 0.0.13 never worked. The 0.0.14 download is weird.
 
-diff --git a/pkgs/data/fonts/font-awesome-5/default.nix b/pkgs/data/fonts/font-awesome-5/default.nix
-index a70c99b44de2..aea809c04ecd 100644
---- a/pkgs/data/fonts/font-awesome-5/default.nix
-+++ b/pkgs/data/fonts/font-awesome-5/default.nix
-@@ -14,7 +14,7 @@ in fetchzip rec {
-     unzip -j $downloadedFile "Font-Awesome-${version}/use-on-desktop/Font Awesome 5 Free-Solid-900.otf" -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "17n2f9hwv15gm7g9zfj2xp3fvzia9a694h7q7cxg5kgyhfdfwqi5";
-+  sha256 = "1drjc40glfqhwmfn3s4gz8hz1x0ncrwdr9n1i25m1l7pvsk26f5f";
- 
-   meta = with stdenv.lib; {
-     description = "Font Awesome - OTF font";
+https://github.com/yhatt/marp/issues/258
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50757
+base-commit: 9434dc3dfba22d4293a4f55739115c0f37487edf
