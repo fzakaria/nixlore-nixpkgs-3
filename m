@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] keybinder3: 0.3.0 -> 0.3.2
-Date: Mon, 19 Nov 2018 13:21:10 +0000
-Message-ID: <50718.c439890343@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 13:21:33 +0000
+Message-ID: <50718.c439890456@nixpkgs.nixlore.dev>
 In-Reply-To: <50718@nixpkgs.nixlore.dev>
 References: <50718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50718#issuecomment-439890343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50718#issuecomment-439890456
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50718&attempt_id=471b8b1a-51bf-4abd-a0c5-723eda56e6d9)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50718&attempt_id=d4f00bc2-0374-48ec-bb06-ebf55101bd84)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: keybinder3
+Attempted: keybinder3
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+make[1]: Leaving directory '/build/source'
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2
+shrinking /nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2/lib/libkeybinder-3.0.so.0.0.0
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2/lib
+patching script interpreter paths in /nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2
+checking for references to /build in /nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2...
+/nix/store/wav25zh29iwb6yk8alnmk3jdb5yl5wyb-keybinder3-0.3.2
 ```
