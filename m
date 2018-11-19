@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groovy: 2.5.3 -> 2.5.4
-Date: Mon, 19 Nov 2018 17:01:30 +0000
-Message-ID: <50746.c439966244@nixpkgs.nixlore.dev>
-In-Reply-To: <50746@nixpkgs.nixlore.dev>
-References: <50746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Mon, 19 Nov 2018 17:03:33 +0000
+Message-ID: <50741.rc234702673@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.patch.05c90569c47f@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.patch.05c90569c47f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50746#issuecomment-439966244
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234702673
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50746&attempt_id=88aa089f-bd92-4d36-805d-3294574800b2)
+> diff --git a/pkgs/development/compilers/gerbil/unstable.nix b/pkgs/development/compilers/gerbil/unstable.nix
+> @@ -1,13 +1,13 @@
+> [...]
+>  
+>  callPackage ./build.nix {
+> -  version = "unstable-2018-09-06";
+> -  git-version = "0.14-DEV";
+> +  version = "unstable-2018-11-19";
+> +  git-version = "0.15-DEV";
+>    GAMBIT = gambit-unstable;
+>    SRC = fetchgit {
 
-The following builds were skipped because they don't evaluate on aarch64-linux: groovy
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Why not use `fetchFromGitHub`?
