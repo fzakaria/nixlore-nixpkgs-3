@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Doc clean up
-Date: Mon, 19 Nov 2018 15:58:25 +0000
-Message-ID: <50674.rc234675650@nixpkgs.nixlore.dev>
-In-Reply-To: <50674.patch.9d3108c3aee8@nixpkgs.nixlore.dev>
-References: <50674@nixpkgs.nixlore.dev> <50674.patch.9d3108c3aee8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isl: add 0.20
+Date: Mon, 19 Nov 2018 15:58:35 +0000
+Message-ID: <50642.rc234675727@nixpkgs.nixlore.dev>
+In-Reply-To: <50642.patch.0e8c8119072e@nixpkgs.nixlore.dev>
+References: <50642@nixpkgs.nixlore.dev> <50642.patch.0e8c8119072e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234675650
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50642#discussion_r234675727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -251,28 +252,27 @@ genericBuild
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3494,12 +3494,11 @@ with pkgs;
 > [...]
-> -   can be viewed as a filter over that transitive closure removing dependencies
-> -   that are blatantly absurd.
-> +   for dependency propagation can be given by assigning to each dependency two
-> +   integers based one how its host and target platforms are offset from the
-> +   depending derivation's platforms. Those offsets are given below in the
-> +   descriptions of each dependency list attribute. Algorithmically, we traverse
-> +   propagated inputs, accumulating every propagated dependency's propagated
-> +   dependencys and adjusting them to account for the "shift in perspective"
+>    ised = callPackage ../tools/misc/ised {};
+>  
+> -  isl = isl_0_17;
+> +  isl = isl_0_20;
+>    isl_0_11 = callPackage ../development/libraries/isl/0.11.1.nix { };
+> -  isl_0_12 = callPackage ../development/libraries/isl/0.12.2.nix { };
+>    isl_0_14 = callPackage ../development/libraries/isl/0.14.1.nix { };
+> -  isl_0_15 = callPackage ../development/libraries/isl/0.15.0.nix { };
 
-dependencies
+this one too.
