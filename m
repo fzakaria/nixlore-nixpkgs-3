@@ -1,31 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gdbm: don't edit comments
-Date: Mon, 19 Nov 2018 18:40:53 +0000
-Message-ID: <50769.patch.23edeb80b3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <50769@nixpkgs.nixlore.dev>
-References: <50769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-engine: 20181011 -> 20181023
+Date: Mon, 19 Nov 2018 18:44:17 +0000
+Message-ID: <50751.c439999111@nixpkgs.nixlore.dev>
+In-Reply-To: <50751@nixpkgs.nixlore.dev>
+References: <50751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50769/commits/23edeb80b3d689ba445f3f8e2899ac0e1e44bf88
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50751#issuecomment-439999111
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdbm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50751&attempt_id=05b70b83-4b0d-46d2-a527-4b338fe3a87a)
 
-diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
-index ca4c0bc744b2..26e216a5a2d8 100644
---- a/pkgs/development/libraries/gdbm/default.nix
-+++ b/pkgs/development/libraries/gdbm/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "gdbm-1.18.1";
--  # FIXME: remove on update to > 1.18.1
-+  # FIXME: remove on update to > 1.18
-   NIX_CFLAGS_COMPILE = if stdenv.cc.isClang then "-Wno-error=return-type" else null;
- 
-   src = fetchurl {
+The following builds were skipped because they don't evaluate on x86_64-darwin: google-compute-engine
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
