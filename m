@@ -1,83 +1,49 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] terraform: add a "full" passthru
-Date: Mon, 19 Nov 2018 20:19:43 +0000
-Message-ID: <50781.patch.b554d6208a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] terraform_0_12: init at 0.12.0-alpha2
+Date: Mon, 19 Nov 2018 20:19:44 +0000
+Message-ID: <50781.patch.e28d3142a5ab@nixpkgs.nixlore.dev>
 In-Reply-To: <50781@nixpkgs.nixlore.dev>
 References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781/commits/b554d6208a1e22ec0b5a67985fd5d6f4e6633313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781/commits/e28d3142a5ab897424bbae8798bde690614ed613
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-providers are already compiled independently so we don't need Hydra to
-follow terraform_MAJ_MIN_full to have them all compiled.
-
-Instead of having to create two aliases per release, add a "full"
-passthru for that common use-case.
-
-Eg:
-
-  terraform_0_11_full -> terraform_0_11.full
 ---
- pkgs/applications/networking/cluster/terraform/default.nix  | 3 ++-
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                             | 3 ++-
- 3 files changed, 6 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/cluster/terraform/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix                            | 1 +
+ 2 files changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 2df847362156..247df9544f57 100644
+index 247df9544f57..8c97186b59a4 100644
 --- a/pkgs/applications/networking/cluster/terraform/default.nix
 +++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -58,6 +58,7 @@ let
+@@ -96,6 +96,13 @@ in rec {
  
-           passthru = {
-             withPlugins = newplugins: withPlugins (x: newplugins x ++ actualPlugins);
-+            full = withPlugins lib.attrValues;
+   terraform_0_11-full = terraform_0_11.full;
  
-             # Ouch
-             overrideDerivation = f: (pluggable (terraform.overrideDerivation f)).withPlugins plugins;
-@@ -93,7 +94,7 @@ in rec {
-     passthru = { inherit plugins; };
-   });
- 
--  terraform_0_11-full = terraform_0_11.withPlugins lib.attrValues;
-+  terraform_0_11-full = terraform_0_11.full;
- 
++  terraform_0_12 = pluggable (generic {
++    version = "0.12.0-alpha2";
++    sha256 = "1rnxgwfk10b1g3jnh9gv4lqrcszhxq8shaqslml30hafs3dkg71q";
++    patches = [ ./provider-path.patch ];
++    passthru = { inherit plugins; };
++  });
++
    # Tests that the plugins are being used. Terraform looks at the specific
    # file pattern and if the plugin is not found it will try to download it
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index 1fe9ad5ccc83..cb8cae47ab36 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, buildGoPackage, fetchFromGitHub, terraform-full, makeWrapper }:
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub, terraform, makeWrapper }:
- 
- buildGoPackage rec {
-   name = "terragrunt-${version}";
-@@ -23,7 +23,7 @@ buildGoPackage rec {
- 
-   postInstall = ''
-     wrapProgram $bin/bin/terragrunt \
--      --set TERRAGRUNT_TFPATH ${lib.getBin terraform-full}/bin/terraform
-+      --set TERRAGRUNT_TFPATH ${lib.getBin terraform.full}/bin/terraform
-   '';
- 
-   meta = with stdenv.lib; {
+   # from the Internet. With sandboxing enable this test will fail if that is
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f1abe1ff7984..634eddfadd53 100644
+index 634eddfadd53..e18df951a22d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -22592,7 +22592,8 @@ with pkgs;
+@@ -22588,6 +22588,7 @@ with pkgs;
+   inherit (callPackage ../applications/networking/cluster/terraform {})
+     terraform_0_11
+     terraform_0_11-full
++    terraform_0_12
+     terraform_plugins_test
      ;
  
-   terraform = terraform_0_11;
--  terraform-full = terraform_0_11-full;
-+  # deprecated
-+  terraform-full = terraform.full;
- 
-   terraform-providers = recurseIntoAttrs (
-     callPackage ../applications/networking/cluster/terraform-providers {}
