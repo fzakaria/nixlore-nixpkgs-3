@@ -1,15 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libversion: 2.7.0 -> 2.8.1; py-libversion: 1.0.0 -> 1.1.2
-Date: Mon, 19 Nov 2018 20:50:08 +0000
-Message-ID: <49502.closed.1542660608@nixpkgs.nixlore.dev>
-In-Reply-To: <49502@nixpkgs.nixlore.dev>
-References: <49502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] get nix-writers into nixpkgs
+Date: Mon, 19 Nov 2018 21:11:19 +0000
+Message-ID: <49290.rc234782824@nixpkgs.nixlore.dev>
+In-Reply-To: <49290.rc234573982@nixpkgs.nixlore.dev>
+References: <49290@nixpkgs.nixlore.dev> <49290.rc234573982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49502
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49290#discussion_r234782824
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -243,6 +243,43 @@ rec {
+>        merge = mergeOneOption;
+>      };
+>  
+> +    posix = {
+
+Alright, I removed them
