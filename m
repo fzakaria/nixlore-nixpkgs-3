@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gede: 2.10.9 -> 2.12.3
-Date: Mon, 19 Nov 2018 19:33:35 +0000
-Message-ID: <50772.c440014723@nixpkgs.nixlore.dev>
-In-Reply-To: <50772@nixpkgs.nixlore.dev>
-References: <50772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Cleanup of dead packages after Gna.org closure
+Date: Mon, 19 Nov 2018 19:35:21 +0000
+Message-ID: <50614.c440015237@nixpkgs.nixlore.dev>
+In-Reply-To: <50614@nixpkgs.nixlore.dev>
+References: <50614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50772#issuecomment-440014723
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50614#issuecomment-440015237
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50772&attempt_id=3e35feb1-2176-401e-93bd-e86beb06c113)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: gede
-
-Partial log (click to expand)
+Okay, thanks for the explanation.
+It would mean change it to:
+```nix
+  "poker-eval" = callPackage
+    ({ mkDerivation, array, base, mtl, poker-eval, random, vector }:
+     mkDerivation {
+       pname = "poker-eval";
+       version = "0.3.1";
+       sha256 = "0v1is9jnpw1ij3b7h9figkjqk58dzc44v6vpdmxfmb80w0myihrv";
+       libraryHaskellDepends = [ array base mtl random vector ];
+       librarySystemDepends = [ poker-eval ];
+       description = "Binding to libpoker-eval";
+       license = stdenv.lib.licenses.publicDomain;
+     }) {poker-eval = null;};
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+( instead of `inherit (pkgs) poker-eval;` on the last line )
 
 
-```
+But am I allowed to edit that manually in `hackage-packages.nix`?
