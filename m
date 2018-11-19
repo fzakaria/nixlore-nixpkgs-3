@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] culmus: 0.130 -> 0.133
-Date: Mon, 19 Nov 2018 23:09:01 +0000
-Message-ID: <50759.c440075384@nixpkgs.nixlore.dev>
-In-Reply-To: <50759@nixpkgs.nixlore.dev>
-References: <50759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] autoPatchelfHook: Fixes/improvements for Android SDK emulator
+Date: Mon, 19 Nov 2018 23:10:49 +0000
+Message-ID: <50802.c440075806@nixpkgs.nixlore.dev>
+In-Reply-To: <50802@nixpkgs.nixlore.dev>
+References: <50802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50759#issuecomment-440075384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802#issuecomment-440075806
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50759&attempt_id=d9d6995e-a677-4e87-9cf6-6114e8298ab3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50802&attempt_id=10dc3c76-384b-4d41-9143-ce6b69f91b2a)
 
-Attempted: culmus
+Attempted: autoPatchelfHook
 
 Partial log (click to expand)
 ```
-'ShofarDemi-Bold.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/ShofarDemi-Bold.ttf'
-'ShofarDemi-BoldOblique.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/ShofarDemi-BoldOblique.ttf'
-'ShofarRegular.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/ShofarRegular.ttf'
-'ShofarRegularOblique.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/ShofarRegularOblique.ttf'
-'SimpleCLM-Bold.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/SimpleCLM-Bold.ttf'
-'SimpleCLM-BoldOblique.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/SimpleCLM-BoldOblique.ttf'
-'SimpleCLM-Medium.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/SimpleCLM-Medium.ttf'
-'SimpleCLM-MediumOblique.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/SimpleCLM-MediumOblique.ttf'
-'StamAshkenazCLM.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/StamAshkenazCLM.ttf'
-'StamSefaradCLM.ttf' -> '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133/share/fonts/truetype/StamSefaradCLM.ttf'
+  /nix/store/kyclvsckyzsf85m8pq1y68ci1gr158a0-auto-patchelf-hook.drv
+these paths will be fetched (0.06 MiB download, 0.17 MiB unpacked):
+  /nix/store/3h4j4qk4996cch5xsxldng4r6a5i4cwb-stdenv-linux
+  /nix/store/l2i9gmhz0rsi91mz4pvvvnvzkvi5wl6b-bzip2-1.0.6.0.1-bin
+  /nix/store/pmvnf35kg6k2p0z91ac663akazlf7wz6-bzip2-1.0.6.0.1
+copying path '/nix/store/pmvnf35kg6k2p0z91ac663akazlf7wz6-bzip2-1.0.6.0.1' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/l2i9gmhz0rsi91mz4pvvvnvzkvi5wl6b-bzip2-1.0.6.0.1-bin' from 'https://nix-cache.s3.amazonaws.com'...
+copying path '/nix/store/3h4j4qk4996cch5xsxldng4r6a5i4cwb-stdenv-linux' from 'https://nix-cache.s3.amazonaws.com'...
+building '/nix/store/kyclvsckyzsf85m8pq1y68ci1gr158a0-auto-patchelf-hook.drv'...
+/nix/store/b7aky5y002ipvj34nv6k3dv40z1hlryp-auto-patchelf-hook
 ```
