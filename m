@@ -1,69 +1,96 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] doc/stdenv: Document autoPatchelfHook changes
-Date: Mon, 19 Nov 2018 22:57:29 +0000
-Message-ID: <50802.patch.503b41b9b2d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] autoPatchelfHook: Add addAutoPatchelfSearchPath
+Date: Mon, 19 Nov 2018 22:57:30 +0000
+Message-ID: <50802.patch.2faf905f98ee@nixpkgs.nixlore.dev>
 In-Reply-To: <50802@nixpkgs.nixlore.dev>
 References: <50802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/503b41b9b2d726f10372e3daac713cc2042b8cf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/2faf905f98eeb9f674ef845ae9bf9fd7f1279d1e
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First of all, this makes the existing documentation a bit more clear on
-what autoPatchelfHook is all about, because after discussing with
-@svanderburg - who wrote a similar implementation - the rationale about
-autoPatchelfHook wasn't very clear in the documentation.
+This function is useful if autoPatchelf is invoked during some of the
+phases of a build and allows to add arbitrary shared objects to the
+search path.
 
-I also added the recent changes around being able to use autoPatchelf
-manually and the new --no-recurse flag.
+So far the same functionality was in autoPatchelf itself, but not
+available as a separate function, so when adding shared objects to the
+dependency cache one would have to do so manually.
+
+The function also has the --no-recurse flag, which prevents recursing
+into subdirectories.
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- doc/stdenv.xml | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ .../setup-hooks/auto-patchelf.sh              | 35 +++++++++++++++----
+ 1 file changed, 28 insertions(+), 7 deletions(-)
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 9ed9a448c614..e1e8090dcb89 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2421,12 +2421,31 @@ addEnvHooks "$hostOffset" myBashFunction
-       <para>
-        This is a special setup hook which helps in packaging proprietary
-        software in that it automatically tries to find missing shared library
--       dependencies of ELF files. All packages within the
--       <envar>runtimeDependencies</envar> environment variable are
--       unconditionally added to executables, which is useful for programs that
--       use <citerefentry>
--       <refentrytitle>dlopen</refentrytitle>
--       <manvolnum>3</manvolnum> </citerefentry> to load libraries at runtime.
-+       dependencies of ELF files based on the given
-+       <varname>buildInputs</varname> and <varname>nativeBuildInputs</varname>.
-+      </para>
-+      <para>
-+       You can also specify a <envar>runtimeDependencies</envar> environment
-+       variable which lists dependencies that are unconditionally added to all
-+       executables.
-+      </para>
-+      <para>
-+       This is useful for programs that use <citerefentry>
-+        <refentrytitle>dlopen</refentrytitle>
-+        <manvolnum>3</manvolnum>
-+       </citerefentry> to load libraries at runtime.
-+      </para>
-+      <para>
-+        In certain situations you may want to run the main command
-+        (<command>autoPatchelf</command>) of the setup hook on a file or a set
-+        of directories instead of unconditionally patching all outputs. This
-+        can be done by setting the <envar>dontAutoPatchelf</envar> environment
-+        variable to a non-empty value.
-+      </para>
-+      <para>
-+        The <command>autoPatchelf</command> command also recognizes a
-+        <parameter class="command">--no-recurse</parameter> command line flag,
-+        which prevents it from recursing into subdirectories.
-       </para>
-      </listitem>
-     </varlistentry>
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 43b1679670d4..61bdafa88c37 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -147,13 +147,38 @@ autoPatchelfFile() {
+     fi
+ }
+ 
+-autoPatchelf() {
++# Can be used to manually add additional directories with shared object files
++# to be included for the next autoPatchelf invocation.
++addAutoPatchelfSearchPath() {
+     local -a findOpts=()
+ 
++    # XXX: Somewhat similar to the one in the autoPatchelf function, maybe make
++    #      it DRY someday...
+     while [ $# -gt 0 ]; do
+         case "$1" in
+             --) shift; break;;
+             --no-recurse) shift; findOpts+=("-maxdepth" 1);;
++            --*)
++                echo "addAutoPatchelfSearchPath: ERROR: Invalid command line" \
++                     "argument: $1" >&2
++                return 1;;
++            *) break;;
++        esac
++    done
++
++    cachedDependencies+=(
++        $(find "$@" "${findOpts[@]}" \! -type d \
++               \( -name '*.so' -o -name '*.so.*' \))
++    )
++}
++
++autoPatchelf() {
++    local -a norecurse=
++
++    while [ $# -gt 0 ]; do
++        case "$1" in
++            --) shift; break;;
++            --no-recurse) shift; norecurse=1;;
+             --*)
+                 echo "autoPatchelf: ERROR: Invalid command line" \
+                      "argument: $1" >&2
+@@ -171,11 +196,7 @@ autoPatchelf() {
+ 
+     # Add all shared objects of the current output path to the start of
+     # cachedDependencies so that it's choosen first in findDependency.
+-    cachedDependencies+=(
+-        $(find "$@" "${findOpts[@]}" \! -type d \
+-               \( -name '*.so' -o -name '*.so.*' \))
+-    )
+-    local elffile
++    addAutoPatchelfSearchPath ${norecurse:+--no-recurse} -- "$@"
+ 
+     # Here we actually have a subshell, which also means that
+     # $cachedDependencies is final at this point, so whenever we want to run
+@@ -189,7 +210,7 @@ autoPatchelf() {
+           LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
+       fi
+       autoPatchelfFile "$file"
+-    done < <(find "$@" "${findOpts[@]}" -type f -print0)
++    done < <(find "$@" ${norecurse:+-maxdepth 1} -type f -print0)
+ }
+ 
+ # XXX: This should ultimately use fixupOutputHooks but we currently don't have
