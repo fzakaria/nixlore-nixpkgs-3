@@ -1,15 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ntp default restrictions
-Date: Mon, 19 Nov 2018 18:06:49 +0000
-Message-ID: <50762.c439987749@nixpkgs.nixlore.dev>
-In-Reply-To: <50762@nixpkgs.nixlore.dev>
-References: <50762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] culmus: 0.130 -> 0.133
+Date: Mon, 19 Nov 2018 18:10:21 +0000
+Message-ID: <50759.c439988753@nixpkgs.nixlore.dev>
+In-Reply-To: <50759@nixpkgs.nixlore.dev>
+References: <50759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762#issuecomment-439987749
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50759#issuecomment-439988753
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-1903.xml we should mention the new defaults. Some people maybe rely on them.
+Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50759&attempt_id=64784c9a-80e2-404f-9265-b4bf17764674)
+
+Attempted: culmus
+
+Partial log (click to expand)
+```
+'ShofarRegular.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/ShofarRegular.ttf'
+'ShofarRegularOblique.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/ShofarRegularOblique.ttf'
+'SimpleCLM-Bold.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/SimpleCLM-Bold.ttf'
+'SimpleCLM-BoldOblique.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/SimpleCLM-BoldOblique.ttf'
+'SimpleCLM-Medium.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/SimpleCLM-Medium.ttf'
+'SimpleCLM-MediumOblique.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/SimpleCLM-MediumOblique.ttf'
+'StamAshkenazCLM.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/StamAshkenazCLM.ttf'
+'StamSefaradCLM.ttf' -> '/nix/store/fha4layy8nbf914lig1j4mmpblk1kswz-culmus-0.133/share/fonts/truetype/StamSefaradCLM.ttf'
+fixed-output derivation produced path '/nix/store/vmjy229y1s09vp9b9kccv0cc5xlm7vl4-culmus-0.133' with sha256 hash '1jxg2wf4kwasp5cia00nki2lrcdnhsyh4yy7d05l0a9bim5hq2lr' instead of the expected hash '0q80j3vixn364sc23hcy6098rkgy0kb4p91lky6224am1dwn2qmr'
+error: build of '/nix/store/rsc7j62ln0fl29dlxvs4dbhnmaah4nlc-culmus-0.133.drv' failed
+```
