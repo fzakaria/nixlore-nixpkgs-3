@@ -1,13 +1,13 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Mon, 19 Nov 2018 23:29:02 +0000
-Message-ID: <48423.rc234820876@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 23:31:41 +0000
+Message-ID: <48423.rc234821356@nixpkgs.nixlore.dev>
 In-Reply-To: <48423.rc234790452@nixpkgs.nixlore.dev>
 References: <48423@nixpkgs.nixlore.dev> <48423.rc234790452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r234820876
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r234821356
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +"do_$mode" options "${args[@]}"
 
-...one thing that *is* an open issue (with the module as well, not just the wrapper) is that it looks like bees no longer requires a power-of-2 multiplier, but now permits hash table sizes that are any multiple of 16MB.
+@charles-dyfis-net Ah, well in that case it's even easier: `types.addCheck types.int (n: mod n 16 == 0)` (for the nix type)
