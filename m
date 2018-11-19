@@ -1,28 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
-Date: Mon, 19 Nov 2018 23:00:18 +0000
-Message-ID: <50747.rc234814417@nixpkgs.nixlore.dev>
-In-Reply-To: <50747.r176537639@nixpkgs.nixlore.dev>
-References: <50747@nixpkgs.nixlore.dev> <50747.r176537639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Mobile updates
+Date: Mon, 19 Nov 2018 23:00:20 +0000
+Message-ID: <50596.rc234814428@nixpkgs.nixlore.dev>
+In-Reply-To: <50596.rc234597670@nixpkgs.nixlore.dev>
+References: <50596@nixpkgs.nixlore.dev> <50596.rc234597670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#discussion_r234814417
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#discussion_r234814428
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/WavePack/default.nix b/pkgs/development/libraries/WavePack/default.nix
-> @@ -0,0 +1,21 @@
-> +{ stdenv, autoreconfHook, fetchgit }:
-> +stdenv.mkDerivation rec {
-> +  name = "WavePack-${version}";
+> diff --git a/pkgs/development/mobile/androidenv/autopatchelf/autopatchelf b/pkgs/development/mobile/androidenv/autopatchelf/autopatchelf
+> @@ -0,0 +1,187 @@
+> +#!/bin/bash -e
 
-```suggestion
-  name = "wavpack-${version}";
-```
-
-No 'e' in upstream name and no caps as per manual guidelines:
-https://nixos.org/nixpkgs/manual/#sec-package-naming
-
-Also correct the name of the top directory
+@Mic92: See https://github.com/NixOS/nixpkgs/pull/50802.
