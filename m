@@ -1,32 +1,57 @@
-From: "reardencode" <reardencode@users.noreply.github.com>
+From: "Brandon Black" <freedom@reardencode.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Ntp default restrictions
-Date: Mon, 19 Nov 2018 17:59:54 +0000
-Message-ID: <50762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add sane default restrictions to ntp.conf
+Date: Mon, 19 Nov 2018 17:59:55 +0000
+Message-ID: <50762.patch.96a10be40cbe@nixpkgs.nixlore.dev>
+In-Reply-To: <50762@nixpkgs.nixlore.dev>
+References: <50762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762/commits/96a10be40cbe6f725633efa5d302a4db6aaf0fcf
 X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/50732
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes https://github.com/NixOS/nixpkgs/issues/50732
 ---
+ nixos/modules/services/networking/ntpd.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50762
-base-commit: 9434dc3dfba22d4293a4f55739115c0f37487edf
+diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
+index 32174100b0f7..0fd4df114381 100644
+--- a/nixos/modules/services/networking/ntpd.nix
++++ b/nixos/modules/services/networking/ntpd.nix
+@@ -15,6 +15,10 @@ let
+   configFile = pkgs.writeText "ntp.conf" ''
+     driftfile ${stateDir}/ntp.drift
+ 
++    restrict default ${toString cfg.restrictDefault}
++    restrict -6 default ${toString cfg.restrictDefault}
++    restrict source ${toString cfg.restrictSource}
++
+     restrict 127.0.0.1
+     restrict -6 ::1
+ 
+@@ -41,6 +45,22 @@ in
+         '';
+       };
+ 
++      restrictDefault = mkOption {
++        type = types.listOf types.str;
++        description = ''
++          The restriction flags to be set by default.
++        '';
++        default = [ "limited" "kod" "nomodify" "notrap" "noquery" "nopeer" ];
++      };
++
++      restrictSource = mkOption {
++        type = types.listOf types.str;
++        description = ''
++          The restriction flags to be set on source.
++        '';
++        default = [ "limited" "kod" "nomodify" "notrap" "noquery" ];
++      };
++
+       servers = mkOption {
+         default = config.networking.timeServers;
+         description = ''
