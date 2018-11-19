@@ -1,23 +1,31 @@
-From: "Tad Fisher" <tadfisher@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melpa-stable-packages: 2018-11-19
-Date: Mon, 19 Nov 2018 20:59:18 +0000
-Message-ID: <50789.patch.030eda939507@nixpkgs.nixlore.dev>
-In-Reply-To: <50789@nixpkgs.nixlore.dev>
-References: <50789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-session-ui: 4.6.1 -> 4.6.2
+Date: Mon, 19 Nov 2018 21:02:28 +0000
+Message-ID: <50784.c440040490@nixpkgs.nixlore.dev>
+In-Reply-To: <50784@nixpkgs.nixlore.dev>
+References: <50784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50789/commits/030eda93950754ca9b31e1ab0e1f700afbf0ec6b
-X-GitHub-Login: tadfisher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50784#issuecomment-440040490
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs-modes/melpa-stable-generated.nix    | 6041 ++++++++++-------
- 1 file changed, 3471 insertions(+), 2570 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50784&attempt_id=1ae628cd-40ad-4688-b14c-fbbc0e75c9c6)
 
-[nixlore: this patch is 1164892 bytes, so its hunks are left out. The file headers below are complete.]
+The following builds were skipped because they don't evaluate on x86_64-darwin: deepin.dde-session-ui
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
+Partial log (click to expand)
+```
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/030eda93950754ca9b31e1ab0e1f700afbf0ec6b.patch
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
