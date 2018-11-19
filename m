@@ -1,17 +1,32 @@
-From: "blaxill" <blaxill@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/firewall: Always use global firewall.allowed rules
-Date: Mon, 19 Nov 2018 00:54:02 +0000
-Message-ID: <50641.c439742345@nixpkgs.nixlore.dev>
-In-Reply-To: <50641@nixpkgs.nixlore.dev>
-References: <50641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm: extract makeDotElm and fetchElmDeps
+Date: Mon, 19 Nov 2018 00:58:06 +0000
+Message-ID: <50653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50641#issuecomment-439742345
-X-GitHub-Login: blaxill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50653
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're right that it adds to more duplication- what I was initially trying to do was keep the extra "default" named interface even when there were network.interfaces.* specified. Since the "default" named interface was created previously in the default constructor for network.interfaces, it was removed when any interfaces were set. Unfortunately I'm not too familiar with nix so I'm not sure how to merge the network.allow* into the "default" named interface, if there is something similar you could point me to I will copy that structure. 
+###### Motivation for this change
 
-I'll have a tinker and see if I can get something with less duplication.
+supports creating nix expressions for other Elm packages
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50653
+base-commit: 0925c482c8378e8a6a8724edc6596ea60f90a113
