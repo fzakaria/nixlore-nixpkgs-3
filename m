@@ -1,33 +1,31 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
-Date: Mon, 19 Nov 2018 21:40:23 +0000
-Message-ID: <50781.c440051155@nixpkgs.nixlore.dev>
-In-Reply-To: <50781@nixpkgs.nixlore.dev>
-References: <50781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Mon, 19 Nov 2018 21:41:11 +0000
+Message-ID: <50741.rc234791790@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440051155
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234791790
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=76ba0bcb-36ee-4634-8b72-d4f4a791a3d3)
+> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
+> @@ -1,16 +1,16 @@
+> [...]
+> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
+> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
+> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
+>    };
+>  
+> -  buildInputs = [ autoconf ];
+> +  buildInputs = [ autoconf git ];
 
-Attempted: terraform, terraform_0_12
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: terragrunt
-
-Partial log (click to expand)
+Indeed the `lib/makefile` has a rule `deselect-gen-for-commit-post` that executes:
 ```
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-find: '/nix/store/c7hcdx6mnns7p7zcbdy518mkzakya8n5-terraform-0.12.0-alpha2': No such file or directory
-/nix/store/vvarv292id3s0918wkjmb267zaaz1g48-terraform-0.11.10-bin
-/nix/store/nifiqjjd1yn9grq6hapsqs027b8l9qm5-terraform-0.12.0-alpha2-bin
+if [ -e ../.git ]; then git update-index --skip-worktree _kernel.c _system.c _num.c _std.c _eval.c _io.c _nonstd.c _thread.c _repl.c _gambit.c; fi
 ```
+and the bootstrap tarball does contain the entire git tree (I'll ask the upstream author whether that's on purpose).
