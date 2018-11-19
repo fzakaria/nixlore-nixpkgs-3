@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/dockd: add new service
-Date: Mon, 19 Nov 2018 12:32:52 +0000
-Message-ID: <49734.rc234601481@nixpkgs.nixlore.dev>
-In-Reply-To: <49734.patch.07a4b64deac1@nixpkgs.nixlore.dev>
-References: <49734@nixpkgs.nixlore.dev> <49734.patch.07a4b64deac1@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 12:33:44 +0000
+Message-ID: <49734.rc234601687@nixpkgs.nixlore.dev>
+In-Reply-To: <49734.rc234601481@nixpkgs.nixlore.dev>
+References: <49734@nixpkgs.nixlore.dev> <49734.rc234601481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r234601481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r234601687
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        let
 > +          dockHook = if cfg.dockHook == null then "exit 0" else cfg.dockHook;
 
-The empty string is a perfectly fine script, equivalent to `exit 0`, so you don't need to do this.
+This also means you can simplify the type to disallow `null` again.
