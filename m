@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcsptr: init at 2.0.4
-Date: Sat, 17 Nov 2018 22:33:48 +0000
-Message-ID: <43385.c439652467@nixpkgs.nixlore.dev>
-In-Reply-To: <43385@nixpkgs.nixlore.dev>
-References: <43385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Introduce "wrapCommand" builder
+Date: Mon, 19 Nov 2018 01:14:39 +0000
+Message-ID: <43074.closed.1542590079@nixpkgs.nixlore.dev>
+In-Reply-To: <43074@nixpkgs.nixlore.dev>
+References: <43074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43385#issuecomment-439652467
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43074
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fragamus could you rebase this and resolve the merge conflict?
+Closed without merging.
