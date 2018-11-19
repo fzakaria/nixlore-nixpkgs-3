@@ -1,27 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Doc clean up
-Date: Mon, 19 Nov 2018 14:32:56 +0000
-Message-ID: <50674.rc234639639@nixpkgs.nixlore.dev>
-In-Reply-To: <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
-References: <50674@nixpkgs.nixlore.dev> <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.60 -> 21.62
+Date: Mon, 19 Nov 2018 14:33:33 +0000
+Message-ID: <50727.c439912568@nixpkgs.nixlore.dev>
+In-Reply-To: <50727@nixpkgs.nixlore.dev>
+References: <50727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234639639
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50727#issuecomment-439912568
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-> @@ -271,23 +273,23 @@
-> [...]
-> -    run-time and build-time package sets with <varname>callPackage</varname>,
-> -    and then <varname>mkDerivation</varname> for each of four attributes pulls
-> -    the right derivation out. This splicing can be skipped when not cross
-> -    compiling as the package sets are the same, but is a bit slow for cross
-> -    compiling. Because of this, a best-of-both-worlds solution is in the works
-> -    with no splicing or explicit access of <varname>buildPackages</varname>
-> -    needed. For now, feel free to use either method.
-> +    How does this work in practice? Nixpkgs is now structured so that build-time
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50727&attempt_id=5bc8d693-4ca3-4fb6-835e-4f66351eab42)
 
-As a reference manual, it should describe the current situation and the current best practice. The current situation includes any technical debt, but it should be phrased as such and not like a change log.
+Attempted: hwinfo
+
+Partial log (click to expand)
+```
+shrinking /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin/mk_isdnhwdb
+shrinking /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin/check_hd
+shrinking /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin/hwinfo
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/lib  /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin
+patching script interpreter paths in /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62
+/nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin/getsysinfo: interpreter directive changed from " /bin/sh" to "/nix/store/dsyc1z7ck08ga7l0b1jcxx35wj69qcii-bash-4.4-p23/bin/sh"
+/nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62/bin/convert_hd: interpreter directive changed from " /usr/bin/perl" to "/nix/store/bzgcpj9fijmlxgjaa72fjys7m3ycijy8-perl-5.28.0/bin/perl"
+checking for references to /build in /nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62...
+/nix/store/pchzkjrn9lcs3hgls9wjp4ncm8ck7ala-hwinfo-21.62
+```
