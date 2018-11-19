@@ -1,24 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos: switch the package installation prefix from `nixos.` to `nixpkgs.`
-Date: Mon, 19 Nov 2018 12:45:55 +0000
-Message-ID: <50427.c439881130@nixpkgs.nixlore.dev>
-In-Reply-To: <50427@nixpkgs.nixlore.dev>
-References: <50427@nixpkgs.nixlore.dev>
+Subject: Re: Prometheus SNMP setup cannot be ported
+Date: Mon, 19 Nov 2018 15:13:48 +0000
+Message-ID: <50519.c439926540@nixpkgs.nixlore.dev>
+In-Reply-To: <50519@nixpkgs.nixlore.dev>
+References: <50519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50427#issuecomment-439881130
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50519#issuecomment-439926540
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently blocked on resolving all the constraints:
+> In your example, you set source_labels = [];. In the upstream example it is not set at all
 
-1. Keep backward-compatible
-2. Not rename the nixos channel
-3. Not touch ~/.nix-defexpr
-4. Avoid double nixpkgs evaluation on a subset of the old commands
+I see it configured exactly the same in the upstream landing page, your copy-pasted example, and my example config.
 
-Potential routes I can see:
-a. Patch nix-env to alias `nixpkgs` to `nixos` if no `nixpkgs` prefix exists.
-b. Help with the channel replacement (I don't know where that is?)
+I think for tracking network devices on a linux, you want the node exporter's "netdev" collector and a prometheus query like `rate(node_network_receive_bytes_total[5m])`.
