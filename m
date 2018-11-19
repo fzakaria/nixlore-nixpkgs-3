@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materia-theme: 20180928 -> 20181115
+Subject: [PATCH 0/1] elpa-packages: 2018-11-19
 Date: Mon, 19 Nov 2018 20:55:03 +0000
-Message-ID: <50783.c440038413@nixpkgs.nixlore.dev>
-In-Reply-To: <50783@nixpkgs.nixlore.dev>
-References: <50783@nixpkgs.nixlore.dev>
+Message-ID: <50786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50783#issuecomment-440038413
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50786
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50783&attempt_id=efa43449-d81b-4fcb-98d2-58809e086fb4)
+###### Motivation for this change
 
-Attempted: materia-theme
+Update Emacs ELPA package archive to the latest as of 2018-11-19.
 
-Partial log (click to expand)
-```
+Tested with `nix-instantiate ./. emacsPackagesNg.elpaPackages`.
 
-Done.
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/msnif9rnpmcbx0a64lg315k55mwy6l0s-materia-theme-20181115
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/msnif9rnpmcbx0a64lg315k55mwy6l0s-materia-theme-20181115
-checking for references to /build in /nix/store/msnif9rnpmcbx0a64lg315k55mwy6l0s-materia-theme-20181115...
-/nix/store/msnif9rnpmcbx0a64lg315k55mwy6l0s-materia-theme-20181115
-```
+cc @ttuegel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50786
+base-commit: 90f81888f64a637e33a6ccaedcc64c93af80ca64
