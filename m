@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grml-zsh-config: 0.15.0 -> 0.15.1
-Date: Mon, 19 Nov 2018 15:31:32 +0000
-Message-ID: <50739.c439933144@nixpkgs.nixlore.dev>
-In-Reply-To: <50739@nixpkgs.nixlore.dev>
-References: <50739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] help2man: 1.47.7 -> 1.47.8
+Date: Mon, 19 Nov 2018 15:31:33 +0000
+Message-ID: <50729.c439933152@nixpkgs.nixlore.dev>
+In-Reply-To: <50729@nixpkgs.nixlore.dev>
+References: <50729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50739#issuecomment-439933144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50729#issuecomment-439933152
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50739&attempt_id=c6040035-573f-4ba3-9f4d-9355e778f787)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50729&attempt_id=1965963e-044f-40d0-9508-7d2552ed4b32)
 
-Attempted: grml-zsh-config
+Attempted: help2man
 
 Partial log (click to expand)
 ```
-TXT2TAGS grmlzshrc.t2t > grmlzshrc.5
-TXT2TAGS grmlzshrc.t2t > grmlzshrc.html
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/79dficgz68qvf3ax3ja1i76nil07bslh-grml-zsh-config-0.15.1
-gzipping man pages under /nix/store/79dficgz68qvf3ax3ja1i76nil07bslh-grml-zsh-config-0.15.1/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/79dficgz68qvf3ax3ja1i76nil07bslh-grml-zsh-config-0.15.1
-checking for references to /build in /nix/store/79dficgz68qvf3ax3ja1i76nil07bslh-grml-zsh-config-0.15.1...
-/nix/store/79dficgz68qvf3ax3ja1i76nil07bslh-grml-zsh-config-0.15.1
+cannot build derivation '/nix/store/372n5gnp6088yk92cikmdnsrqh6gb1zq-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/pna9s3cspkkx7qfbwl09dblwjgwn08hq-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/5rzbmkg7za1rqbcv7blhjj0gqjwklcdh-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/w2j5zljrlpj07cgc4hq5xw0kl97b9hp4-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/9y8c66lbibw5hic2bnc7pzpgkvc5pwwk-stdenv-darwin.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/9yw97limymq17a90q3wny5fc8r5qqh88-gettext-0.19.8.1.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/8dq4z2kkn20vfb1wiyj8jwj64l7hikqd-perl-5.28.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/hjzfj03ym2kn4kmns52hg0604cqm55lc-perl5.28.0-gettext-1.07.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/mq6cchi1fqhxv95ji414x3b4c9pn300x-help2man-1.47.8.drv': 4 dependencies couldn't be built
+error: build of '/nix/store/mq6cchi1fqhxv95ji414x3b4c9pn300x-help2man-1.47.8.drv' failed
 ```
