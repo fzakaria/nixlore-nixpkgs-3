@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Doc clean up
-Date: Mon, 19 Nov 2018 17:50:30 +0000
-Message-ID: <50674.rc234719037@nixpkgs.nixlore.dev>
-In-Reply-To: <50674.rc234675172@nixpkgs.nixlore.dev>
-References: <50674@nixpkgs.nixlore.dev> <50674.rc234675172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.evdi: 1.5.0.2 -> 1.5.1
+Date: Mon, 19 Nov 2018 17:50:51 +0000
+Message-ID: <50754.c439982649@nixpkgs.nixlore.dev>
+In-Reply-To: <50754@nixpkgs.nixlore.dev>
+References: <50754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234719037
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50754#issuecomment-439982649
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/reviewing-contributions.xml b/doc/reviewing-contributions.xml
-> @@ -17,27 +17,25 @@
-> [...]
-> -  The nixpkgs project receives a fairly high number of contributions via GitHub
-> +  The Nixpkgs project receives a fairly high number of contributions via GitHub
->    pull-requests. Reviewing and approving these is an important task and a way
->    to contribute to the project.
->   </para>
->   <para>
-> -  The high change rate of nixpkgs makes any pull request that remains open for
-> +  The high change rate of Nixpkgs makes any pull-request that remains open for
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50754&attempt_id=939ad57e-ee3f-40e1-8ae2-0912d5d84ddf)
 
-These changes make it consistently ```pull-request``` where it was a mix of them before. Not sure which is better.
+The following builds were skipped because they don't evaluate on aarch64-linux: linuxPackages.evdi
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
