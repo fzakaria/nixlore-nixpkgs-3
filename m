@@ -1,29 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Doc clean up
-Date: Mon, 19 Nov 2018 16:05:54 +0000
-Message-ID: <50674.rc234678679@nixpkgs.nixlore.dev>
-In-Reply-To: <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
-References: <50674@nixpkgs.nixlore.dev> <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Mon, 19 Nov 2018 16:06:06 +0000
+Message-ID: <50741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234678679
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-> @@ -94,11 +94,11 @@
-> [...]
-> -       for a single platform. The task specifying this single "target platform"
-> -       is thus pushed to build time of the compiler. The root cause of this
-> -       mistake is often that the compiler (which will be run on the host) and
-> -       the the standard library/runtime (which will be run on the target) are
-> -       built by a single build process.
-> +       for a single platform. The task of specifying this single "target
-> +       platform" is thus pushed to build time of the compiler. The root cause of
-> +       this that the compiler (which will be run on the host) and the the
+###### Motivation for this change
 
-```suggestion
-       this that the compiler (which will be run on the host) and the
-```
+Update gambit and gerbil to new upstream releases
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50741
+base-commit: a041dc8ab71fc8f68dbee689453c1087ab424210
