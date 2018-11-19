@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ltl2ba: 1.2b1 -> 1.2
-Date: Mon, 19 Nov 2018 21:21:52 +0000
-Message-ID: <50703.merged.1542662512@nixpkgs.nixlore.dev>
-In-Reply-To: <50703@nixpkgs.nixlore.dev>
-References: <50703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mwic: 0.7.6 -> 0.7.7
+Date: Mon, 19 Nov 2018 21:23:30 +0000
+Message-ID: <50692.merged.1542662610@nixpkgs.nixlore.dev>
+In-Reply-To: <50692@nixpkgs.nixlore.dev>
+References: <50692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50692
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6550c0275e2aac9b7b3b133188274c95894a3e0d.
+Merged into master as 3f137d81995843db9fec77ef66e648bb957f6862.
