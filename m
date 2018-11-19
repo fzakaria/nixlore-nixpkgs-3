@@ -1,27 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Mon, 19 Nov 2018 19:00:17 +0000
-Message-ID: <50741.rc234741815@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.patch.bbd4888dc30f@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.patch.bbd4888dc30f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
+Date: Mon, 19 Nov 2018 19:01:19 +0000
+Message-ID: <50771.rc234742184@nixpkgs.nixlore.dev>
+In-Reply-To: <50771.patch.5efb4643e2ea@nixpkgs.nixlore.dev>
+References: <50771@nixpkgs.nixlore.dev> <50771.patch.5efb4643e2ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234741815
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234742184
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
-> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
-> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
-> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
->    };
->  
-> -  buildInputs = [ autoconf ];
-> +  buildInputs = [ autoconf git ];
+> diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchgit, automake, autoconf, libtool }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "pkgconf-1.5.4";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.dereferenced.org/pkgconf/pkgconf.git";
+> +    rev = "74133eda31bc1ed5947b4a3a854001e320b6c1fe";
 
-How does it make use of git?
+```suggestion
+    rev = "refs/tags/${name}";
+```
