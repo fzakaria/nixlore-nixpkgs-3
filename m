@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insomnia: 6.0.2 -> 6.2.0
-Date: Mon, 19 Nov 2018 13:55:50 +0000
-Message-ID: <50724.c439900508@nixpkgs.nixlore.dev>
-In-Reply-To: <50724@nixpkgs.nixlore.dev>
-References: <50724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdupes: 1.11 -> 1.11.1
+Date: Mon, 19 Nov 2018 14:02:43 +0000
+Message-ID: <50725.c439902565@nixpkgs.nixlore.dev>
+In-Reply-To: <50725@nixpkgs.nixlore.dev>
+References: <50725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50724#issuecomment-439900508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50725#issuecomment-439902565
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50724&attempt_id=f89f2edd-0dc0-4055-ba29-5154582d3a3b)
+Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50725&attempt_id=0e5fa676-5718-47d9-8d6b-0685f672f7f0)
 
-Attempted: insomnia
+Attempted: jdupes
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0
-shrinking /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0/lib/libffmpeg.so
-shrinking /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0/lib/libnode.so
-shrinking /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0/share/insomnia/insomnia
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0/lib  /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0/bin
-patching script interpreter paths in /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0
-checking for references to /build in /nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0...
-/nix/store/48j1d5827n6703ylkkpla596alpcd2ab-insomnia-6.2.0
+
+trying https://github.com/jbruchon/jdupes/archive/v1.11.1.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   124    0   124    0     0    494      0 --:--:-- --:--:-- --:--:--   494
+100 71663    0 71663    0     0   128k      0 --:--:-- --:--:-- --:--:--  128k
+unpacking source archive /private/tmp/nix-build-source.drv-0/v1.11.1.tar.gz
+fixed-output derivation produced path '/nix/store/bld5mfjb82sc50xywm78927h388kc8w3-source' with sha256 hash '1yg7071lwl561s7r0qrnfx45z3ny8gjfrxpx0dbyhv3ywiac5kw8' instead of the expected hash '0biw6c1bxv7bf9s64ia96a3fcw353f2y1g59s0amm3l7vl720dfb'
+cannot build derivation '/nix/store/sscp80klfxh85y42a8zfx1s488ciwlc9-jdupes-1.11.1.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/sscp80klfxh85y42a8zfx1s488ciwlc9-jdupes-1.11.1.drv' failed
 ```
