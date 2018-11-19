@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoxy: 1.5.2 -> 1.5.3
-Date: Mon, 19 Nov 2018 17:24:06 +0000
-Message-ID: <50666.c439973858@nixpkgs.nixlore.dev>
-In-Reply-To: <50666@nixpkgs.nixlore.dev>
-References: <50666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-engine: 20181011 -> 20181023
+Date: Mon, 19 Nov 2018 17:26:28 +0000
+Message-ID: <50751.c439974724@nixpkgs.nixlore.dev>
+In-Reply-To: <50751@nixpkgs.nixlore.dev>
+References: <50751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50666#issuecomment-439973858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50751#issuecomment-439974724
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50666&attempt_id=c32d686f-3e80-42dc-b85e-c04e65cad9a3)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50751&attempt_id=15b79853-a73b-4a53-8e78-7c5815c07214)
 
-Attempted: epoxy
+Attempted: google-compute-engine
 
 Partial log (click to expand)
 ```
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3/lib
-patching script interpreter paths in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3
-checking for references to /build/ in /nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev/lib
-patching script interpreter paths in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev
-checking for references to /build/ in /nix/store/5mb89npjm12m0n54wxylj0wnp4gipjf5-epoxy-1.5.3-dev...
-/nix/store/ggwq7972mxvff296gwl6awkrp2g1zcds-epoxy-1.5.3
+patching script interpreter paths in /nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023
+/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/set_multiqueue: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/optimize_local_ssd: interpreter directive changed from "/bin/bash" to "/nix/store/r47p5pzx52m3n34vdgqpk5rvqgm0m24m-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023...
+wrapping `/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/google_network_daemon'...
+wrapping `/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/google_metadata_script_runner'...
+wrapping `/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/google_accounts_daemon'...
+wrapping `/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/google_clock_skew_daemon'...
+wrapping `/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023/bin/google_instance_setup'...
+/nix/store/3m8g1khw2sdacsr2kahn6ik40k7vdb3z-google-compute-engine-20181023
 ```
