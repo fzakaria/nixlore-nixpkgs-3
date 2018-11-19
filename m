@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.59 -> 0.9.60
-Date: Mon, 19 Nov 2018 11:28:57 +0000
-Message-ID: <50708.c439862159@nixpkgs.nixlore.dev>
-In-Reply-To: <50708@nixpkgs.nixlore.dev>
-References: <50708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmodern: 2.004.4 -> 2.004.5
+Date: Mon, 19 Nov 2018 11:31:29 +0000
+Message-ID: <50709.c439862822@nixpkgs.nixlore.dev>
+In-Reply-To: <50709@nixpkgs.nixlore.dev>
+References: <50709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50708#issuecomment-439862159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50709#issuecomment-439862822
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50708&attempt_id=044b95b3-9e79-4967-b77f-27b6671d96d3)
+Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50709&attempt_id=cc1b8580-3900-4155-9469-c8d3d8d05ec2)
 
-Attempted: libmicrohttpd
+Attempted: lmodern
 
 Partial log (click to expand)
 ```
-checking for references to /build/ in /nix/store/kbbf47v2icfr7qkd11hv77ygc6yl9dzl-libmicrohttpd-0.9.60-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/m7fphfvkbbcggyjxp7bla8y9yr5fsgpf-libmicrohttpd-0.9.60-devdoc
-gzipping man pages under /nix/store/m7fphfvkbbcggyjxp7bla8y9yr5fsgpf-libmicrohttpd-0.9.60-devdoc/share/man/
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/m7fphfvkbbcggyjxp7bla8y9yr5fsgpf-libmicrohttpd-0.9.60-devdoc
-checking for references to /build/ in /nix/store/m7fphfvkbbcggyjxp7bla8y9yr5fsgpf-libmicrohttpd-0.9.60-devdoc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/24m7j2xpiag2g065w8nlm48q1vcx3wy9-libmicrohttpd-0.9.60-info
-strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/24m7j2xpiag2g065w8nlm48q1vcx3wy9-libmicrohttpd-0.9.60-info
-checking for references to /build/ in /nix/store/24m7j2xpiag2g065w8nlm48q1vcx3wy9-libmicrohttpd-0.9.60-info...
+lmodern-2.004.5/tex/latex/lm/t5lmr.fd
+lmodern-2.004.5/tex/latex/lm/il2lmtt.fd
+lmodern-2.004.5/tex/latex/lm/qxlmr.fd
+lmodern-2.004.5/tex/latex/lm/t5lmtt.fd
+lmodern-2.004.5/tex/latex/lm/l7xlmss.fd
+lmodern-2.004.5/tex/latex/lm/ot4lmvtt.fd
+lmodern-2.004.5/tex/latex/lm/ly1lmss.fd
+lmodern-2.004.5/tex/latex/lm/qxlmdh.fd
+fixed-output derivation produced path '/nix/store/h7sfsqlprh92d3wzqqd2s2yxsvxjqx1d-lmodern-2.004.5' with sha256 hash '11f10qnp8a435lhh19zc2znlf9q4isynmvjmvr63g5n5fhvhc192' instead of the expected hash '0f3nszrvs1nqyhsvjgrnnlam72sz741fyggg9261n9slrkql1jja'
+error: build of '/nix/store/apq357wjjrm31q70cfflzzyyhqgv5cqw-lmodern-2.004.5.drv' failed
 ```
