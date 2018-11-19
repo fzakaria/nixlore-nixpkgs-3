@@ -1,54 +1,27 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keybinder3: refresh
-Date: Mon, 19 Nov 2018 13:06:00 +0000
-Message-ID: <50718.patch.bde7c4338dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <50718@nixpkgs.nixlore.dev>
-References: <50718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvd-vr: init at 0.9.7
+Date: Mon, 19 Nov 2018 13:06:52 +0000
+Message-ID: <50626.rc234610787@nixpkgs.nixlore.dev>
+In-Reply-To: <50626.rc234469011@nixpkgs.nixlore.dev>
+References: <50626@nixpkgs.nixlore.dev> <50626.rc234469011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50718/commits/bde7c4338dbc6c20a17ae56612fd2fe0786d6262
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50626#discussion_r234610787
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use new GitHub repo at https://github.com/kupferlauncher/keybinder
-Move autoconf/automake/libtool to nativeBuildInputs
----
- pkgs/development/libraries/keybinder3/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/tools/cd-dvd/dvd-vr/default.nix b/pkgs/tools/cd-dvd/dvd-vr/default.nix
+> @@ -0,0 +1,20 @@
+> [...]
+> +  makeFlags = [ "PREFIX=$(out)" ];
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://www.pixelbeat.org/programs/dvd-vr/;
+> +    downloadPage = https://www.pixelbeat.org/programs/dvd-vr/;
+> +    description = "A utility to identify and optionally copy recordings from a DVD-VR format disc";
+> +    license = licenses.gpl2;
+> +    maintainer = with maintainers; [ fgaz ];
 
-diff --git a/pkgs/development/libraries/keybinder3/default.nix b/pkgs/development/libraries/keybinder3/default.nix
-index 4486d2e459a4..fe7482ed56ef 100644
---- a/pkgs/development/libraries/keybinder3/default.nix
-+++ b/pkgs/development/libraries/keybinder3/default.nix
-@@ -7,16 +7,16 @@ stdenv.mkDerivation rec {
-   version = "0.3.2";
- 
-   src = fetchFromGitHub {
--    owner = "engla";
-+    owner = "kupferlauncher";
-     repo = "keybinder";
-     rev = "keybinder-3.0-v${version}";
-     sha256 = "196ibn86j54fywfwwgyh89i9wygm4vh7ls19fn20vrnm6ijlzh9r";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ autoconf automake libtool pkgconfig ];
-   buildInputs = [
--    autoconf automake libtool gnome3.gnome-common gtk-doc
--    libX11 libXext libXrender gobjectIntrospection gtk3
-+    gnome3.gnome-common gtk-doc gtk3
-+    libX11 libXext libXrender gobjectIntrospection
-   ];
- 
-   preConfigure = ''
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Library for registering global key bindings";
--    homepage = https://github.com/engla/keybinder/;
-+    homepage = https://github.com/kupferlauncher/keybinder/;
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.cstrahan ];
+Oops. Fixed.
