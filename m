@@ -1,15 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.breathe: 4.10.0 -> 4.11.0
-Date: Mon, 19 Nov 2018 22:50:17 +0000
-Message-ID: <50648.merged.1542667817@nixpkgs.nixlore.dev>
-In-Reply-To: <50648@nixpkgs.nixlore.dev>
-References: <50648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-terminal: 3.0.10 -> 3.0.10.2
+Date: Mon, 19 Nov 2018 22:52:06 +0000
+Message-ID: <50791.merged.1542667926@nixpkgs.nixlore.dev>
+In-Reply-To: <50791@nixpkgs.nixlore.dev>
+References: <50791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50791
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2f9aef2869753db22f14081e177d97912d2bc12.
+Merged into master as 14f2488216078b40ecaba13e5fd3e5d15e5c4471.
