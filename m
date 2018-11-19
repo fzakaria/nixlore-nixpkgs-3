@@ -1,90 +1,69 @@
 From: "aszlig" <aszlig@nix.build>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] autoPatchelfHook: Add --no-recurse flag
-Date: Mon, 19 Nov 2018 22:57:28 +0000
-Message-ID: <50802.patch.3ca35ce0b2dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] doc/stdenv: Document autoPatchelfHook changes
+Date: Mon, 19 Nov 2018 22:57:29 +0000
+Message-ID: <50802.patch.503b41b9b2d7@nixpkgs.nixlore.dev>
 In-Reply-To: <50802@nixpkgs.nixlore.dev>
 References: <50802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/3ca35ce0b2dd1adb11044e03a816c77a72f7135d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/503b41b9b2d726f10372e3daac713cc2042b8cf0
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to be used with the autoPatchelf command and allows to only
-patch a specific file or directory without recursing into
-subdirectories.
+First of all, this makes the existing documentation a bit more clear on
+what autoPatchelfHook is all about, because after discussing with
+@svanderburg - who wrote a similar implementation - the rationale about
+autoPatchelfHook wasn't very clear in the documentation.
 
-Apart from being able to run the command in a standalone way, as
-detailled in the previous commit this is also needed for the Android SDK
-emulator, because according to @svanderburg there are subdirectories we
-don't want to patch.
-
-The reason why I didn't use GNU getopt is that it might not be available
-on all operating systems and the getopts bash builtin doesn't support
-long arguments. Apart from that, the implementation for recognizing the
-flag is pretty trivial and it's also using bash builtins only, so if we
-want to do something really fancy someday, we can still change it.
+I also added the recent changes around being able to use autoPatchelf
+manually and the new --no-recurse flag.
 
 Signed-off-by: aszlig <aszlig@nix.build>
 ---
- .../setup-hooks/auto-patchelf.sh              | 26 ++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+ doc/stdenv.xml | 31 +++++++++++++++++++++++++------
+ 1 file changed, 25 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 62348d71ed05..43b1679670d4 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -148,12 +148,32 @@ autoPatchelfFile() {
- }
- 
- autoPatchelf() {
-+    local -a findOpts=()
-+
-+    while [ $# -gt 0 ]; do
-+        case "$1" in
-+            --) shift; break;;
-+            --no-recurse) shift; findOpts+=("-maxdepth" 1);;
-+            --*)
-+                echo "autoPatchelf: ERROR: Invalid command line" \
-+                     "argument: $1" >&2
-+                return 1;;
-+            *) break;;
-+        esac
-+    done
-+
-+    if [ $# -eq 0 ]; then
-+        echo "autoPatchelf: No paths to patch specified." >&2
-+        return 1
-+    fi
-+
-     echo "automatically fixing dependencies for ELF files" >&2
- 
-     # Add all shared objects of the current output path to the start of
-     # cachedDependencies so that it's choosen first in findDependency.
-     cachedDependencies+=(
--        $(find "$@" \! -type d \( -name '*.so' -o -name '*.so.*' \))
-+        $(find "$@" "${findOpts[@]}" \! -type d \
-+               \( -name '*.so' -o -name '*.so.*' \))
-     )
-     local elffile
- 
-@@ -169,7 +189,7 @@ autoPatchelf() {
-           LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
-       fi
-       autoPatchelfFile "$file"
--    done < <(find "$@" -type f -print0)
-+    done < <(find "$@" "${findOpts[@]}" -type f -print0)
- }
- 
- # XXX: This should ultimately use fixupOutputHooks but we currently don't have
-@@ -182,7 +202,7 @@ autoPatchelf() {
- # fixupOutput and the postFixup hook runs later.
- postFixupHooks+=('
-     if [ -z "$dontAutoPatchelf" ]; then
--        autoPatchelf $(for output in $outputs; do
-+        autoPatchelf -- $(for output in $outputs; do
-             [ -e "${!output}" ] || continue
-             echo "${!output}"
-         done)
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 9ed9a448c614..e1e8090dcb89 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -2421,12 +2421,31 @@ addEnvHooks "$hostOffset" myBashFunction
+       <para>
+        This is a special setup hook which helps in packaging proprietary
+        software in that it automatically tries to find missing shared library
+-       dependencies of ELF files. All packages within the
+-       <envar>runtimeDependencies</envar> environment variable are
+-       unconditionally added to executables, which is useful for programs that
+-       use <citerefentry>
+-       <refentrytitle>dlopen</refentrytitle>
+-       <manvolnum>3</manvolnum> </citerefentry> to load libraries at runtime.
++       dependencies of ELF files based on the given
++       <varname>buildInputs</varname> and <varname>nativeBuildInputs</varname>.
++      </para>
++      <para>
++       You can also specify a <envar>runtimeDependencies</envar> environment
++       variable which lists dependencies that are unconditionally added to all
++       executables.
++      </para>
++      <para>
++       This is useful for programs that use <citerefentry>
++        <refentrytitle>dlopen</refentrytitle>
++        <manvolnum>3</manvolnum>
++       </citerefentry> to load libraries at runtime.
++      </para>
++      <para>
++        In certain situations you may want to run the main command
++        (<command>autoPatchelf</command>) of the setup hook on a file or a set
++        of directories instead of unconditionally patching all outputs. This
++        can be done by setting the <envar>dontAutoPatchelf</envar> environment
++        variable to a non-empty value.
++      </para>
++      <para>
++        The <command>autoPatchelf</command> command also recognizes a
++        <parameter class="command">--no-recurse</parameter> command line flag,
++        which prevents it from recursing into subdirectories.
+       </para>
+      </listitem>
+     </varlistentry>
