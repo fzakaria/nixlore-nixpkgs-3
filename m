@@ -1,31 +1,39 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lmodern: fix hash
-Date: Mon, 19 Nov 2018 11:14:04 +0000
-Message-ID: <50709.patch.b8089b43e633@nixpkgs.nixlore.dev>
-In-Reply-To: <50709@nixpkgs.nixlore.dev>
-References: <50709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: remove obsolete and blocking patch
+Date: Mon, 19 Nov 2018 11:15:48 +0000
+Message-ID: <50710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50709/commits/b8089b43e633ac45fbc27af1838496023f453674
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50710
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/lmodern/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/lmodern/default.nix b/pkgs/data/fonts/lmodern/default.nix
-index a97e8bdc5eb2..c408aae9c0ef 100644
---- a/pkgs/data/fonts/lmodern/default.nix
-+++ b/pkgs/data/fonts/lmodern/default.nix
-@@ -17,7 +17,7 @@ fetchzip {
-     ln -s -r $out/texmf* $out/share/
-   '';
- 
--  sha256 = "0f3nszrvs1nqyhsvjgrnnlam72sz741fyggg9261n9slrkql1jja";
-+  sha256 = "11f10qnp8a435lhh19zc2znlf9q4isynmvjmvr63g5n5fhvhc192";
- 
-   meta = {
-     description = "Latin Modern font";
+meson is now (in staging) upgraded to 0.48.2 which includes the patch causing the build to
+fail.
+
+The patch snuck in when merging https://github.com/NixOS/nixpkgs/pull/46020
+
+cc @jtojnar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50710
+base-commit: dfa36eda92000085e066883bb9b7f060a2915863
