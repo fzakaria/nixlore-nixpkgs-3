@@ -1,17 +1,15 @@
-From: "rdnetto4" <rdnetto4@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: bazel: shrink output size / closure
-Date: Thu, 15 Nov 2018 00:01:40 +0000
-Message-ID: <43813.c438864589@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 04:09:59 +0000
+Message-ID: <43813.c439766172@nixpkgs.nixlore.dev>
 In-Reply-To: <43813@nixpkgs.nixlore.dev>
 References: <43813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-438864589
-X-GitHub-Login: rdnetto4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43813#issuecomment-439766172
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From that description it is not clear to me that the embedded JDK isn’t used at runtime for the bazel tool. It only describes that no fallback for compilation of Java code with bazel.
-
-AIUI, Bazel still has an embedded JDK (for running with), but the motivation for the change is so that they can use a cutdown/minimal JDK rather than a full-size one.
+Note that at the moment Bazel still builds without the embedded jdk by default, so the first step for not having the jdk in the closure would be to change the Bazel derivation to use the target of Bazel with the embedded jdk: https://github.com/bazelbuild/bazel/blob/3dd1309d04621df185cf630b65d4da10715ee768/compile.sh#L95
