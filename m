@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] file: 5.34 -> 5.35
-Date: Mon, 19 Nov 2018 19:15:39 +0000
-Message-ID: <50758.c440009124@nixpkgs.nixlore.dev>
-In-Reply-To: <50758@nixpkgs.nixlore.dev>
-References: <50758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvd-vr: init at 0.9.7
+Date: Mon, 19 Nov 2018 19:16:07 +0000
+Message-ID: <50626.merged.1542654967@nixpkgs.nixlore.dev>
+In-Reply-To: <50626@nixpkgs.nixlore.dev>
+References: <50626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50758#issuecomment-440009124
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50626
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50758&attempt_id=d48ac032-b628-401d-860f-20063ff98128)
-
-Attempted: file
-
-Partial log (click to expand)
-```
-building of '/nix/store/s6w5xdj7hb4jj5znmagyq29kjw5gm152-llvm-5.0.2.drv' timed out after 1800 seconds
-cannot build derivation '/nix/store/gbdak3p6v7cwq5s3j4bwd29l95y2zkjl-cctools-port-895.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9wz7d7nxi2yhvi5dhq0nzgwlsc0c14vn-clang-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/372n5gnp6088yk92cikmdnsrqh6gb1zq-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pna9s3cspkkx7qfbwl09dblwjgwn08hq-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5rzbmkg7za1rqbcv7blhjj0gqjwklcdh-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/w2j5zljrlpj07cgc4hq5xw0kl97b9hp4-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/9y8c66lbibw5hic2bnc7pzpgkvc5pwwk-stdenv-darwin.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/lk3k2p0z2v8am8h25xv3fd65wzpvaj0i-file-5.35.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/lk3k2p0z2v8am8h25xv3fd65wzpvaj0i-file-5.35.drv' failed
-```
+Merged into master as d5b69332b146fc8abf6f11c1edfcf31a538df125.
