@@ -1,30 +1,31 @@
-From: "Ingolf Wagner" <palo@pepe>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitwig-studio1: fix dependency to libxkbcommon_7
-Date: Mon, 19 Nov 2018 00:36:04 +0000
-Message-ID: <50652.patch.3a9462795f3d@nixpkgs.nixlore.dev>
-In-Reply-To: <50652@nixpkgs.nixlore.dev>
-References: <50652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protozero: 1.6.3 -> 1.6.4
+Date: Mon, 19 Nov 2018 00:37:45 +0000
+Message-ID: <50650.c439740991@nixpkgs.nixlore.dev>
+In-Reply-To: <50650@nixpkgs.nixlore.dev>
+References: <50650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50652/commits/3a9462795f3d981cdb08a0ef88f95a1891f8c149
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50650#issuecomment-439740991
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50650&attempt_id=9cba0327-04fb-4ab5-8727-5cada3beee7e)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b8badfab30dc..cf6eda470384 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15731,6 +15731,7 @@ with pkgs;
- 
-   bitwig-studio1 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio1.nix {
-     inherit (gnome3) zenity;
-+    libxkbcommon = libxkbcommon_7;
-   };
-   bitwig-studio2 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio2.nix {
-     inherit (gnome3) zenity;
+Attempted: protozero
+
+Partial log (click to expand)
+```
+-- Installing: /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4/include/protozero/exception.hpp
+-- Installing: /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4/include/protozero/data_view.hpp
+-- Installing: /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4/include/protozero/config.hpp
+-- Installing: /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4/include/protozero/byteswap.hpp
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4
+strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4
+checking for references to /build in /nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4...
+/nix/store/zg2ddcqphmzs4fis069z5jxfl4wj1grs-protozero-1.6.4
+```
