@@ -1,31 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Mon, 19 Nov 2018 18:56:21 +0000
-Message-ID: <50741.rc234740356@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.patch.7ffdb4510111@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.patch.7ffdb4510111@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 18:57:06 +0000
+Message-ID: <50741.rc234740598@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.rc234702866@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.rc234702866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234740356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234740598
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
-> @@ -1,12 +1,13 @@
+> diff --git a/pkgs/development/compilers/gerbil/default.nix b/pkgs/development/compilers/gerbil/default.nix
+> @@ -1,12 +1,12 @@
 > [...]
-> -# git-version = "4.9.0";
-> -  SRC = fetchgit {
-> -    url = "https://github.com/feeley/gambit.git";
-> -    rev = "7cdc7e7b9194b2c088c0667efaf7686a4ffd0d8a";
-> -    sha256 = "06mmi8jkinihfirz4gjfw2lhxhskiqf3d47sihzx10r60asyqcxg";
-> +  version = "unstable-2018-11-16";
-> +# git-version = "4.9.1";
-> +  SRC = fetchFromGitHub {
+>  
+>  callPackage ./build.nix {
+> -  version = "0.13";
+> -  git-version = "0.13";
+> +  version = "0.14";
+> +  git-version = "0.14";
+>    GAMBIT = gambit;
+>    SRC = fetchurl {
 
-this also needs to be adapted in build.nix:
-
-```suggestion
-  src = fetchFromGitHub {
-```
+this is still fetchurl
