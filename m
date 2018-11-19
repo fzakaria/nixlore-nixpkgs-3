@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-prompt: 0.11.2 -> 1.0.0
-Date: Mon, 19 Nov 2018 14:28:26 +0000
-Message-ID: <50728.c439910876@nixpkgs.nixlore.dev>
-In-Reply-To: <50728@nixpkgs.nixlore.dev>
-References: <50728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Doc clean up
+Date: Mon, 19 Nov 2018 14:28:40 +0000
+Message-ID: <50674.rc234637912@nixpkgs.nixlore.dev>
+In-Reply-To: <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
+References: <50674@nixpkgs.nixlore.dev> <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50728#issuecomment-439910876
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234637912
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50728&attempt_id=c4ef40d8-24dc-4035-82a4-31a787ae6d54)
+> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+> @@ -147,12 +149,13 @@
+> [...]
+> +       would be <literal>x86_64-unknown-linux-gnu</literal> and
+> +       <literal>aarch64-apple-darwin14</literal>. This is a standard format
+> +       called the "LLVM target triple", as they are pioneered by LLVM. In the
+> +       4-part form, this corresponds to
+> +       <literal>[cpu]-[vendor]-[os]-[abi]</literal>. This format is strictly
+> +       more informative than the "Nix host double", as the previous format could
+>         analogously be termed. This needs a better name than
+>         <varname>config</varname>!
 
-Attempted: http-prompt
-
-Partial log (click to expand)
-```
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0/lib  /nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0/bin
-patching script interpreter paths in /nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0
-checking for references to /build in /nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0...
-wrapping `/nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0/bin/http-prompt'...
-running install tests
-/nix/store/6bvgs3iycs4zgf9qqxjfvg3xk5hsfv0q-http-prompt-1.0.0
-```
+Do we have an issue for this?
