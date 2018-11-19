@@ -1,49 +1,33 @@
-From: "aszlig" <aszlig@nix.build>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] autoPatchelfHook: Skip on missing segment headers
-Date: Mon, 19 Nov 2018 22:57:32 +0000
-Message-ID: <50802.patch.4a6e3e4185dc@nixpkgs.nixlore.dev>
-In-Reply-To: <50802@nixpkgs.nixlore.dev>
-References: <50802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.guessit: 3.0.0 -> 3.0.3
+Date: Mon, 19 Nov 2018 22:58:21 +0000
+Message-ID: <50624.c440072810@nixpkgs.nixlore.dev>
+In-Reply-To: <50624@nixpkgs.nixlore.dev>
+References: <50624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802/commits/4a6e3e4185dcbe53c3d5eceaf2570d51516ad2b4
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50624#issuecomment-440072810
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the file in question is not a shared object file but an ELF, we
-really want to skip the file, because we won't have anything to patch
-there.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50624&attempt_id=e380b95e-c200-4be8-b3ee-03898fbe1742)
 
-For example if the file is created via "gcc -c -o foo.o foo.c", we don't
-get a segment header and so far autoPatchelf was trying to patch such a
-file.
+Attempted: python27Packages.subliminal
 
-By checking for missing segment headers, we're now no longer going to
-attempt patching such a file.
+The following builds were skipped because they don't evaluate on x86_64-linux: python3Packages.subliminal
 
-Signed-off-by: aszlig <aszlig@nix.build>
-Reported-by: Sander van der Burg <svanderburg@gmail.com>
----
- pkgs/build-support/setup-hooks/auto-patchelf.sh | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-index 9a124f415b8c..5bedd1a9f9ca 100644
---- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
-+++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
-@@ -205,9 +205,12 @@ autoPatchelf() {
-     # outside of this function.
-     while IFS= read -r -d $'\0' file; do
-       isELF "$file" || continue
-+      segmentHeaders="$(LANG=C readelf -l "$file")"
-+      # Skip if the ELF file doesn't have segment headers (eg. object files).
-+      echo "$segmentHeaders" | grep -q '^Program Headers:' || continue
-       if isExecutable "$file"; then
-           # Skip if the executable is statically linked.
--          LANG=C readelf -l "$file" | grep -q "^ *INTERP\\>" || continue
-+          echo "$segmentHeaders" | grep -q "^ *INTERP\\>" || continue
-       fi
-       autoPatchelfFile "$file"
-     done < <(find "$@" ${norecurse:+-maxdepth 1} -type f -print0)
+Partial log (click to expand)
+```
+Successfully installed subliminal-2.0.5
+/build/subliminal-2.0.5
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5/lib  /nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5/bin
+patching script interpreter paths in /nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5
+checking for references to /build in /nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5...
+wrapping `/nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5/bin/subliminal'...
+/nix/store/kdslvqp4gg34hqjz3p6znz09g27w9x6v-subliminal-2.0.5
+```
