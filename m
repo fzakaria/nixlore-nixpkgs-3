@@ -1,33 +1,31 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libngspice: refresh meta.license
-Date: Mon, 19 Nov 2018 08:04:30 +0000
-Message-ID: <50685.patch.22793cd81195@nixpkgs.nixlore.dev>
-In-Reply-To: <50685@nixpkgs.nixlore.dev>
-References: <50685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: 2.2.1 -> 2.2.3
+Date: Mon, 19 Nov 2018 08:04:44 +0000
+Message-ID: <50684.c439803753@nixpkgs.nixlore.dev>
+In-Reply-To: <50684@nixpkgs.nixlore.dev>
+References: <50684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50685/commits/22793cd8119501498f425f7d0444290461b8d5a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50684#issuecomment-439803753
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See:
-https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/COPYING
----
- pkgs/development/libraries/libngspice/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50684&attempt_id=606fe821-c871-4b24-89ba-e8f3b86a86c0)
 
-diff --git a/pkgs/development/libraries/libngspice/default.nix b/pkgs/development/libraries/libngspice/default.nix
-index e547a26a3425..87382bd1ae21 100644
---- a/pkgs/development/libraries/libngspice/default.nix
-+++ b/pkgs/development/libraries/libngspice/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation {
-   meta = with stdenv.lib; {
-     description = "The Next Generation Spice (Electronic Circuit Simulator)";
-     homepage = http://ngspice.sourceforge.net;
--    license = with licenses; [ "BSD" gpl2 ];
-+    license = with licenses; [ bsd3 gpl2Plus lgpl2Plus ]; # See https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/COPYING
-     maintainers = with maintainers; [ bgamari ];
-     platforms = platforms.linux;
-   };
+Attempted: minizinc
+
+Partial log (click to expand)
+```
+moving /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/doc to /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/share/doc
+shrinking RPATHs of ELF executables and libraries in /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3
+shrinking /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/bin/mzn2fzn
+shrinking /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/bin/minizinc
+shrinking /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/bin/mzn2doc
+shrinking /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/bin/solns2out
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/lib  /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3/bin
+patching script interpreter paths in /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3
+checking for references to /build in /nix/store/b82q5far9ylwmbvidwafnjpzwl3l2idd-minizinc-2.2.3...
+```
