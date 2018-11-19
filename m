@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] closurecompiler: 20180910 -> 20181008
-Date: Mon, 19 Nov 2018 21:54:38 +0000
-Message-ID: <50792.c440055429@nixpkgs.nixlore.dev>
-In-Reply-To: <50792@nixpkgs.nixlore.dev>
-References: <50792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-terminal: 3.0.10 -> 3.0.10.2
+Date: Mon, 19 Nov 2018 21:55:02 +0000
+Message-ID: <50791.c440055539@nixpkgs.nixlore.dev>
+In-Reply-To: <50791@nixpkgs.nixlore.dev>
+References: <50791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50792#issuecomment-440055429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50791#issuecomment-440055539
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50792&attempt_id=06947874-dd17-46e9-a4a9-f8e78ec18a7c)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50791&attempt_id=da9e9fbe-db21-48fb-8a1e-d82a38987f4c)
 
-Attempted: closurecompiler
+Attempted: deepin.deepin-terminal
 
 Partial log (click to expand)
 ```
-configuring
-no configure script, doing nothing
-building
-no Makefile, doing nothing
-installing
+-- Installing: /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2/share/applications/deepin-terminal.desktop
+glibPreFixupPhase
+glibPreFixupPhase
 post-installation fixup
-strip is /nix/store/g5r4apl0za012ffs6ladinwa5w0m1l3k-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5f5vwzlcslk32k9kgb7r7f1hqlbc25yn-closure-compiler-20181008/bin
-patching script interpreter paths in /nix/store/5f5vwzlcslk32k9kgb7r7f1hqlbc25yn-closure-compiler-20181008
-/nix/store/5f5vwzlcslk32k9kgb7r7f1hqlbc25yn-closure-compiler-20181008
+shrinking RPATHs of ELF executables and libraries in /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2
+shrinking /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2/bin/deepin-terminal
+strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2/lib  /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2/bin
+patching script interpreter paths in /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2
+checking for references to /build in /nix/store/s5vqd4i1fw0yrfxiigpjixi2r29b8ixf-deepin-terminal-3.0.10.2...
 ```
