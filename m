@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 2.7.3 -> 2.7.4
-Date: Mon, 19 Nov 2018 13:44:05 +0000
-Message-ID: <50721.c439896961@nixpkgs.nixlore.dev>
-In-Reply-To: <50721@nixpkgs.nixlore.dev>
-References: <50721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keyutils: 1.5.10 -> 1.6
+Date: Mon, 19 Nov 2018 13:45:38 +0000
+Message-ID: <50723.c439897456@nixpkgs.nixlore.dev>
+In-Reply-To: <50723@nixpkgs.nixlore.dev>
+References: <50723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50721#issuecomment-439896961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50723#issuecomment-439897456
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50721&attempt_id=e73b8b70-df42-401b-a78c-7b017798c4de)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50723&attempt_id=946f6e48-1346-4e97-bfa8-3d96d23909a4)
 
-Attempted: knot-dns
+The following builds were skipped because they don't evaluate on x86_64-darwin: keyutils
 
 Partial log (click to expand)
 ```
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/w8872zp14g0i2620439i4r6av0x5iqxj-knot-dns-2.7.4/lib
-patching script interpreter paths in /nix/store/w8872zp14g0i2620439i4r6av0x5iqxj-knot-dns-2.7.4
-checking for references to /build in /nix/store/w8872zp14g0i2620439i4r6av0x5iqxj-knot-dns-2.7.4...
-shrinking RPATHs of ELF executables and libraries in /nix/store/jy3ad10as2mmvfszmqjazrc29pf1nbpl-knot-dns-2.7.4-dev
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jy3ad10as2mmvfszmqjazrc29pf1nbpl-knot-dns-2.7.4-dev/lib
-patching script interpreter paths in /nix/store/jy3ad10as2mmvfszmqjazrc29pf1nbpl-knot-dns-2.7.4-dev
-checking for references to /build in /nix/store/jy3ad10as2mmvfszmqjazrc29pf1nbpl-knot-dns-2.7.4-dev...
-/nix/store/mfii8243absfsk3fmrc05gylqf3jwkpd-knot-dns-2.7.4-bin
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
