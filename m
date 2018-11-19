@@ -1,32 +1,31 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <321946+alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in nixpkgs manual
-Date: Mon, 19 Nov 2018 06:09:31 +0000
-Message-ID: <50676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in nixpkgs manual
+Date: Mon, 19 Nov 2018 06:09:32 +0000
+Message-ID: <50676.patch.e198f9e42fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <50676@nixpkgs.nixlore.dev>
+References: <50676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50676/commits/e198f9e42fb3303094f85fe1b7d982442f0016d2
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50676
-base-commit: 0925c482c8378e8a6a8724edc6596ea60f90a113
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index d27adc0de5a6..9ed9a448c614 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -263,7 +263,7 @@ genericBuild
+    corresponding sort so that the platform rules still line up. The exact rules
+    for dependency propagation can be given by assigning each sort of dependency
+    two integers based one how it's host and target platforms are offset from
+-   the depending derivation's platforms. Those offsets are given are given
++   the depending derivation's platforms. Those offsets are given
+    below in the descriptions of each dependency list attribute.
+    Algorithmically, we traverse propagated inputs, accumulating every
+    propagated dep's propagated deps and adjusting them to account for the
