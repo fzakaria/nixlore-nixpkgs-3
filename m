@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-prompt: 0.11.2 -> 1.0.0
-Date: Mon, 19 Nov 2018 23:58:48 +0000
-Message-ID: <50728.merged.1542671928@nixpkgs.nixlore.dev>
-In-Reply-To: <50728@nixpkgs.nixlore.dev>
-References: <50728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpx: 1.1.0 -> 1.2.0
+Date: Mon, 19 Nov 2018 23:59:43 +0000
+Message-ID: <50745.c440086219@nixpkgs.nixlore.dev>
+In-Reply-To: <50745@nixpkgs.nixlore.dev>
+References: <50745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50728
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50745#issuecomment-440086219
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172b76a97a948541151af1a93df0d187565e178f.
+(I'm building it locally to check)
