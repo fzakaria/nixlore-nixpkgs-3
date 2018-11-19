@@ -1,28 +1,32 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "reardencode" <reardencode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymssql: init at 2.1.4
-Date: Mon, 19 Nov 2018 17:59:08 +0000
-Message-ID: <50699.rc234721968@nixpkgs.nixlore.dev>
-In-Reply-To: <50699.rc234666357@nixpkgs.nixlore.dev>
-References: <50699@nixpkgs.nixlore.dev> <50699.rc234666357@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Ntp default restrictions
+Date: Mon, 19 Nov 2018 17:59:54 +0000
+Message-ID: <50762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50699#discussion_r234721968
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762
+X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1yvs3azd8dkf40lybr9wvswvf4hbxn5ys9ypansmbbb328dyn09j";
-> +  };
-> +
-> +  buildInputs = [cython setuptools-git];
-> +  propagatedBuildInputs = [freetds];
-> +  doCheck = false;
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/50732
 
-The tests require an SQL Server instance, so I just skipped them.
-If that's OK, I'll add the comment right away
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50762
+base-commit: 9434dc3dfba22d4293a4f55739115c0f37487edf
