@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_11: 11.0 -> 11.1
-Date: Mon, 19 Nov 2018 00:08:06 +0000
-Message-ID: <50646.c439738767@nixpkgs.nixlore.dev>
-In-Reply-To: <50646@nixpkgs.nixlore.dev>
-References: <50646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.breathe: 4.10.0 -> 4.11.0
+Date: Mon, 19 Nov 2018 00:09:58 +0000
+Message-ID: <50648.c439738888@nixpkgs.nixlore.dev>
+In-Reply-To: <50648@nixpkgs.nixlore.dev>
+References: <50648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50646#issuecomment-439738767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50648#issuecomment-439738888
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50646&attempt_id=7762f837-fdfb-4e96-a147-f44e9e31828e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50648&attempt_id=18fc743d-b21a-442d-a93c-97cbbd0c4a8b)
 
-Attempted: postgresql_11
+Attempted: python36Packages.breathe
 
 Partial log (click to expand)
 ```
-checking for references to /build in /nix/store/pdcd2r5azs7b3gvag869n7ll4cya0j1h-postgresql-11.1-lib...
-shrinking RPATHs of ELF executables and libraries in /nix/store/y2qnaqs3dndn17i8br150p0mck4011wd-postgresql-11.1-doc
+Successfully installed breathe-4.11.0
+/build/breathe-4.11.0
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0
 strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/y2qnaqs3dndn17i8br150p0mck4011wd-postgresql-11.1-doc
-checking for references to /build in /nix/store/y2qnaqs3dndn17i8br150p0mck4011wd-postgresql-11.1-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/3m83bbbyl255j7chwz80nyg9909l683r-postgresql-11.1-man
-gzipping man pages under /nix/store/3m83bbbyl255j7chwz80nyg9909l683r-postgresql-11.1-man/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/3m83bbbyl255j7chwz80nyg9909l683r-postgresql-11.1-man
-checking for references to /build in /nix/store/3m83bbbyl255j7chwz80nyg9909l683r-postgresql-11.1-man...
+stripping (with command strip and flags -S) in /nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0/lib  /nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0/bin
+patching script interpreter paths in /nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0
+checking for references to /build in /nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0...
+wrapping `/nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0/bin/breathe-apidoc'...
+/nix/store/ihfzmczvwmsr3gg9m3z1jxb94njmvh2x-python3.6-breathe-4.11.0
 ```
