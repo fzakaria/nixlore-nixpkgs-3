@@ -1,31 +1,31 @@
-From: "Jean-Paul Calderone" <exarkun@twistedmatrix.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Restore libgpgerror as a propagatedBuildInput
-Date: Mon, 19 Nov 2018 00:05:44 +0000
-Message-ID: <50649.patch.cba12a095f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <50649@nixpkgs.nixlore.dev>
-References: <50649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] picard-tools: 2.18.14 -> 2.18.17
+Date: Mon, 19 Nov 2018 00:06:51 +0000
+Message-ID: <50647.c439738694@nixpkgs.nixlore.dev>
+In-Reply-To: <50647@nixpkgs.nixlore.dev>
+References: <50647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50649/commits/cba12a095f7ca74a2885908aa886e67495397837
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50647#issuecomment-439738694
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in case some dependencies require it
----
- pkgs/development/libraries/libksba/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50647&attempt_id=24e4e373-0bb9-4f05-97e2-cad6e247233a)
 
-diff --git a/pkgs/development/libraries/libksba/default.nix b/pkgs/development/libraries/libksba/default.nix
-index 85f7994a877a..d48d89235d8d 100644
---- a/pkgs/development/libraries/libksba/default.nix
-+++ b/pkgs/development/libraries/libksba/default.nix
-@@ -11,6 +11,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "info" ];
- 
-   buildInputs = [ gettext ];
-+  propagatedBuildInputs = [ libgpgerror ];
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
-   configureFlags = [ "--with-libgpg-error-prefix=${libgpgerror.dev}" ];
+The following builds were skipped because they don't evaluate on aarch64-linux: picard-tools
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
