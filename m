@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
-Date: Mon, 19 Nov 2018 19:01:19 +0000
-Message-ID: <50771.rc234742184@nixpkgs.nixlore.dev>
+Date: Mon, 19 Nov 2018 19:01:51 +0000
+Message-ID: <50771.rc234742351@nixpkgs.nixlore.dev>
 In-Reply-To: <50771.patch.5efb4643e2ea@nixpkgs.nixlore.dev>
 References: <50771@nixpkgs.nixlore.dev> <50771.patch.5efb4643e2ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234742184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234742351
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,8 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchgit {
 > +    url = "https://git.dereferenced.org/pkgconf/pkgconf.git";
-> +    rev = "74133eda31bc1ed5947b4a3a854001e320b6c1fe";
 
-```suggestion
-    rev = "refs/tags/${name}";
-```
+No need to quote simple URLs.
