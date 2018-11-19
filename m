@@ -1,31 +1,24 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dzen2: 0.9.5 -> 1379930259.488ab66
-Date: Mon, 19 Nov 2018 22:55:51 +0000
-Message-ID: <50799.c440072173@nixpkgs.nixlore.dev>
-In-Reply-To: <50799@nixpkgs.nixlore.dev>
-References: <50799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python36Packages.guessit: 3.0.0 -> 3.0.3
+Date: Mon, 19 Nov 2018 22:56:21 +0000
+Message-ID: <50624.c440072340@nixpkgs.nixlore.dev>
+In-Reply-To: <50624@nixpkgs.nixlore.dev>
+References: <50624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50799#issuecomment-440072173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50624#issuecomment-440072340
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50799&attempt_id=80a52ec9-d59a-4d1d-9152-67dadfb1adc4)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50624&attempt_id=d78b19d4-f536-45ff-85f7-0823d4c0fff6)
 
-Attempted: dzen2
+The following builds were skipped because they don't evaluate on x86_64-linux: subliminal
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/bin/dzen2
-shrinking /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/bin/textwidth
-shrinking /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/bin/dbar
-shrinking /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/bin/gcpubar
-gzipping man pages under /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/share/man/
-strip is /nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66/bin
-patching script interpreter paths in /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66
-checking for references to /build in /nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66...
-/nix/store/a72859bvbv35qgh2jq7mlp67km9lcf9m-dzen2-1379930259.488ab66
+Cannot nix-instantiate `subliminal' because:
+error: attribute 'subliminal' in selection path 'subliminal' not found
+
 ```
