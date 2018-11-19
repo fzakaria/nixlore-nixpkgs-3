@@ -1,17 +1,17 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh-add doesn't work anymore
-Date: Mon, 19 Nov 2018 10:09:52 +0000
-Message-ID: <50455.c439839567@nixpkgs.nixlore.dev>
-In-Reply-To: <50455@nixpkgs.nixlore.dev>
-References: <50455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvisor: init at 2018-11-10
+Date: Mon, 19 Nov 2018 10:35:54 +0000
+Message-ID: <50218.c439847259@nixpkgs.nixlore.dev>
+In-Reply-To: <50218@nixpkgs.nixlore.dev>
+References: <50218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50455#issuecomment-439839567
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50218#issuecomment-439847259
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erictapen Running your command works. 
+> Do you know if there is a more simple way to prefetch dependencies for Bazel builds in `nixpkgs`?
 
-XDG_RUNTIME_DIR is unset.
+`bazel sync --experimental_repository_resolved_file <filename>` is able to produce some kind of lock file, but it’s kinda verbose and not in a well-known format, but skylark. It might be possible to `eval` it with a python interpreter and spew out some json.
