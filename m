@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-compute-engine: 20181011 -> 20181023
-Date: Mon, 19 Nov 2018 18:44:17 +0000
-Message-ID: <50751.c439999111@nixpkgs.nixlore.dev>
-In-Reply-To: <50751@nixpkgs.nixlore.dev>
-References: <50751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
+Date: Mon, 19 Nov 2018 18:44:28 +0000
+Message-ID: <50747.c439999167@nixpkgs.nixlore.dev>
+In-Reply-To: <50747@nixpkgs.nixlore.dev>
+References: <50747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50751#issuecomment-439999111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-439999167
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50751&attempt_id=05b70b83-4b0d-46d2-a527-4b338fe3a87a)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=6a8af349-a066-4ae3-b5fc-c667ed767047)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: google-compute-engine
+The following builds were skipped because they don't evaluate on x86_64-darwin: traverso
 
 Partial log (click to expand)
 ```
