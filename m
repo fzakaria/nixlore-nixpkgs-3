@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epoxy: 1.5.2 -> 1.5.3
-Date: Mon, 19 Nov 2018 20:46:47 +0000
-Message-ID: <50773.c440036158@nixpkgs.nixlore.dev>
-In-Reply-To: <50773@nixpkgs.nixlore.dev>
-References: <50773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
+Date: Mon, 19 Nov 2018 20:47:13 +0000
+Message-ID: <50781.c440036269@nixpkgs.nixlore.dev>
+In-Reply-To: <50781@nixpkgs.nixlore.dev>
+References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50773#issuecomment-440036158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440036269
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50773&attempt_id=38bd76cf-160c-43f3-b66c-e0eb206878a1)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=82aa398a-ae80-49b1-9b72-7939c51cc171)
 
-Attempted: epoxy
+Attempted: terraform, terraform_0_12
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/5g0ak36yzkpmv5fs03rlz9f8qfb48kpq-apple-framework-CoreVideo.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/r2r13zh8pwgkrvz3q603h0zqb2bjxj35-apple-framework-Foundation.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/mqwij8dzsgvgwklp0s5hrrjzngmi2gkl-python2.7-Mako-1.0.7.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/8c9qa3mvx7a395shjwyzrkd4x3bamgic-apple-framework-QuartzCore.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/32pyq3i5yvz6iglfnx74vhybmwc8sa6k-apple-framework-Carbon.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/78a2c50385704yr479yl8607sk1638l4-apple-lib-Xplugin.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/7rimbqqhpd5qnwdpm91a8ja7j5yb3p21-mesa-noglu-18.2.5.drv': 31 dependencies couldn't be built
-cannot build derivation '/nix/store/bch8mxcyzznj9yws95jkq8p2x4ai66v3-libGL-1.0.0.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ablfx4yd7h4walfq14bfn8k9sc36wiz4-epoxy-1.5.3.drv': 8 dependencies couldn't be built
-error: build of '/nix/store/ablfx4yd7h4walfq14bfn8k9sc36wiz4-epoxy-1.5.3.drv' failed
+github.com/hashicorp/terraform/registry/test
+github.com/hashicorp/terraform/scripts
+github.com/hashicorp/terraform/state/testdata
+github.com/hashicorp/terraform/states/statemgr/testdata
+github.com/hashicorp/terraform/svchost/auth/test-helper
+github.com/hashicorp/terraform/tools/loggraphdiff
+github.com/hashicorp/terraform/tools/terraform-bundle
+github.com/hashicorp/terraform/tools/terraform-bundle/e2etest
+builder for '/nix/store/ih3f17hlgyflh05gp5nzqpj1zzzzd2sj-terraform-0.12.0-alpha2.drv' failed with exit code 46
+error: build of '/nix/store/ih3f17hlgyflh05gp5nzqpj1zzzzd2sj-terraform-0.12.0-alpha2.drv' failed
 ```
