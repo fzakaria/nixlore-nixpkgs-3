@@ -1,35 +1,26 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] guilde-sdl2: split native build inputs
-Date: Mon, 19 Nov 2018 14:24:43 +0000
-Message-ID: <50730.patch.1c98ffc4ec15@nixpkgs.nixlore.dev>
-In-Reply-To: <50730@nixpkgs.nixlore.dev>
-References: <50730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Doc clean up
+Date: Mon, 19 Nov 2018 14:26:57 +0000
+Message-ID: <50674.rc234637223@nixpkgs.nixlore.dev>
+In-Reply-To: <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
+References: <50674@nixpkgs.nixlore.dev> <50674.patch.c2e6a4362a5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50730/commits/1c98ffc4ec15601b3769ae196f8831df0c15bfaa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50674#discussion_r234637223
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libtool and pkgconfig are moved from buildInputs to nativeBuildInputs
----
- pkgs/development/guile-modules/guile-sdl2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+> @@ -134,10 +134,12 @@
+>       <listitem>
+>        <para>
+>         This is a two-component shorthand for the platform. Examples of this
+> -       would be "x86_64-darwin" and "i686-linux"; see
+> -       <literal>lib.systems.doubles</literal> for more. This format isn't very
+> -       standard, but has built-in support in Nix, such as the
+> -       <varname>builtins.currentSystem</varname> impure string.
+> +       would be <literal>x86_64-darwin</literal> and
 
-diff --git a/pkgs/development/guile-modules/guile-sdl2/default.nix b/pkgs/development/guile-modules/guile-sdl2/default.nix
-index c50a3090bd0e..e4a548ae376b 100644
---- a/pkgs/development/guile-modules/guile-sdl2/default.nix
-+++ b/pkgs/development/guile-modules/guile-sdl2/default.nix
-@@ -14,9 +14,9 @@ in stdenv.mkDerivation {
-     sha256 = "0bw7x2lx90k4banc5k7yfkn3as93y25gr1xdr225ll7lmij21k64";
-   };
- 
-+  nativeBuildInputs = [ libtool pkgconfig ];
-   buildInputs = [
--    guile libtool pkgconfig
--    SDL2 SDL2_image SDL2_ttf SDL2_mixer
-+    guile SDL2 SDL2_image SDL2_ttf SDL2_mixer
-   ];
- 
-   configureFlags = [
+The quotes do add value: the doubles *are* string values. Not names that refer to some attribute for example. Please add them back in.
