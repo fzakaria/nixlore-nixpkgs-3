@@ -1,37 +1,37 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] evdi: refresh meta
-Date: Mon, 19 Nov 2018 17:31:23 +0000
-Message-ID: <50754.patch.9177c5697999@nixpkgs.nixlore.dev>
-In-Reply-To: <50754@nixpkgs.nixlore.dev>
-References: <50754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: 63.0.1 -> 63.0.3
+Date: Mon, 19 Nov 2018 17:33:34 +0000
+Message-ID: <50755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50754/commits/9177c56979996766a798371953a76cebc4e4cf9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50755
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Licenses : lib is LGPL-2.1-only while module is GPL-2.0-only
+(cherry picked from commit fa138b55a6d289151a2b4f7b0ea1b18d22ee6576)
 
-Supported kernel versions: builds with 4.15 / 4.16 / 4.17 since commit 90c26648acbe9a2f7ce4e0331e39045819323bf2
+###### Motivation for this change
+
+Multiple critical security vulnerabilities:
+https://www.mozilla.org/en-US/security/advisories/mfsa2018-24/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/os-specific/linux/evdi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index ba0bb6110b0e..999b1a12bbc2 100644
---- a/pkgs/os-specific/linux/evdi/default.nix
-+++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -27,8 +27,8 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Extensible Virtual Display Interface";
-     platforms = platforms.linux;
--    license = licenses.gpl2;
--    homepage = http://www.displaylink.com/;
--    broken = versionOlder kernel.version "4.9" || versionAtLeast kernel.version "4.15" || stdenv.isAarch64;
-+    license = with licenses; [ lgpl21 gpl2 ];
-+    homepage = https://www.displaylink.com/;
-+    broken = versionOlder kernel.version "4.9" || versionAtLeast kernel.version "4.18" || stdenv.isAarch64;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50755
+base-commit: 50fb68207594c2da9eb8721c113cb1ce3fa74652
