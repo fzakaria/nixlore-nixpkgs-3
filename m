@@ -1,38 +1,51 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Preserve environment variables from base image in Docker buildImage
-Date: Mon, 19 Nov 2018 08:31:28 +0000
-Message-ID: <50690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Preserve environment variables from base image in Docker buildImage
+Date: Mon, 19 Nov 2018 08:31:29 +0000
+Message-ID: <50690.patch.b80d93509cb1@nixpkgs.nixlore.dev>
+In-Reply-To: <50690@nixpkgs.nixlore.dev>
+References: <50690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50690/commits/b80d93509cb1b7efa2667ed2b7e11dedd4c45068
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Normal Dockerfiles preserve the `config.Env` setting from the image they're based upon. This change makes the `dockerTools` `buildImage` command work the same way: if building on a `fromImage`, extract the environment variables setting and prepend it to the new image's setting.
-
-For reference: the [Docker image spec](https://github.com/moby/moby/blob/master/image/spec/v1.2.md#docker-image-specification-v120)
-
-###### Things done
-
-I've tested building images with this on my local machine. Most of the steps below don't seem applicable and I'm not sure how `dockerTools` is tested.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/docker/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50690
-base-commit: 0925c482c8378e8a6a8724edc6596ea60f90a113
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 890f64a9d3b1..bfb755888e7c 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -673,6 +673,13 @@ rec {
+         if [[ -n "$fromImage" ]]; then
+           echo "Unpacking base image..."
+           tar -C image -xpf "$fromImage"
++
++          # Grab the base image config for later
++          if [[ -f image/manifest.json ]]; then
++            fromImageConfigPath=$(cat image/manifest.json | jq -r ".[0].Config")
++            fromImageConfig=$(cat image/$fromImageConfigPath)
++          fi
++
+           # Do not import the base image configuration and manifest
+           chmod a+w image image/*.json
+           rm -f image/*.json
+@@ -743,7 +750,14 @@ rec {
+         mv temp image/$layerID
+ 
+         # Create image json and image manifest
++        # Set the rootfs
+         imageJson=$(cat ${baseJson} | jq ". + {\"rootfs\": {\"diff_ids\": [], \"type\": \"layers\"}}")
++        # Prepend the environment variables from the base image, if provided
++        if [[ -n "$fromImageConfig" ]]; then
++          fromImageEnv=$(echo "$fromImageConfig" | jq ".config.Env // []")
++          imageJson=$(echo "$imageJson" | jq ".config.Env |= $fromImageEnv + .")
++        fi
++
+         manifestJson=$(jq -n "[{\"RepoTags\":[\"$imageName:$imageTag\"]}]")
+         currentID=$layerID
+         while [[ -n "$currentID" ]]; do
