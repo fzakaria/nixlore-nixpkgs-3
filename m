@@ -1,30 +1,31 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitHUD: renamed to githud
-Date: Mon, 19 Nov 2018 14:37:40 +0000
-Message-ID: <50731.patch.1fe45bff2eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <50731@nixpkgs.nixlore.dev>
-References: <50731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-sdl2: 0.2.0 -> 0.3.1
+Date: Mon, 19 Nov 2018 14:38:06 +0000
+Message-ID: <50730.c439914004@nixpkgs.nixlore.dev>
+In-Reply-To: <50730@nixpkgs.nixlore.dev>
+References: <50730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50731/commits/1fe45bff2eb9abb5040d6844c7d1693bb34c6f4f
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50730#issuecomment-439914004
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50730&attempt_id=af6409f6-1bb8-4bcd-a340-11c8789f7176)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 690551a42558..a49064d16655 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -897,6 +897,7 @@ self: super: {
-   cryptohash-md5 = doJailbreak super.cryptohash-md5;
-   text-short = doJailbreak super.text-short;
-   gitHUD = dontCheck super.gitHUD;
-+  githud = dontCheck super.githud;
- 
-   # https://github.com/aisamanra/config-ini/issues/12
-   config-ini = dontCheck super.config-ini;
+Attempted: guile-sdl2
+
+Partial log (click to expand)
+```
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+cannot find section .dynstr
+/nix/store/dr646699p7n32bvp06ih2h7myf0rmwsj-guile-sdl2-0.3.1
+```
