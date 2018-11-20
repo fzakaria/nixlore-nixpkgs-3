@@ -1,16 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsaLib: 1.1.6 -> 1.1.7
-Date: Tue, 20 Nov 2018 20:41:19 +0000
-Message-ID: <50813.c440422087@nixpkgs.nixlore.dev>
-In-Reply-To: <50813@nixpkgs.nixlore.dev>
-References: <50813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
+Date: Tue, 20 Nov 2018 20:41:51 +0000
+Message-ID: <50634.c440422232@nixpkgs.nixlore.dev>
+In-Reply-To: <50634@nixpkgs.nixlore.dev>
+References: <50634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50813#issuecomment-440422087
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#issuecomment-440422232
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full changelog:
-http://www.alsa-project.org/main/index.php/Changes_v1.1.6_v1.1.7
+> Other than that I think 6113960 could be fixup'd into 007d186.
+
+done
