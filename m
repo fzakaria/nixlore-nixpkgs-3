@@ -1,38 +1,25 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.fltkhs: fix by adding build dependencies
-Date: Tue, 20 Nov 2018 04:18:55 +0000
-Message-ID: <50828.patch.06284b484b6d@nixpkgs.nixlore.dev>
-In-Reply-To: <50828@nixpkgs.nixlore.dev>
-References: <50828@nixpkgs.nixlore.dev>
+Subject: Re: Future of package updaters in Nixpkgs
+Date: Tue, 20 Nov 2018 04:36:43 +0000
+Message-ID: <50665.c440135204@nixpkgs.nixlore.dev>
+In-Reply-To: <50665@nixpkgs.nixlore.dev>
+References: <50665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50828/commits/06284b484b6da43d16146c205e8389aecfae663a
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50665#issuecomment-440135204
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-common.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Thanks for the support.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 690551a42558..abfdab5321b2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -694,9 +694,12 @@ self: super: {
-   # We cannot build this package w/o the C library from <http://www.phash.org/>.
-   phash = markBroken super.phash;
- 
--  # https://github.com/deech/fltkhs/issues/16
--  # linking fails because the build doesn't pull in the libGLU_combined libraries
--  fltkhs = markBroken super.fltkhs;
-+  fltkhs = let inherit (pkgs.lib) flip foldr; in foldr (f: x: f x) super.fltkhs [
-+    (flip appendConfigureFlag "-fopengl")
-+    (flip addPkgconfigDepend pkgs.libGLU_combined)
-+    (flip addExtraLibrary super.OpenGLRaw)
-+    (flip addSetupDepend pkgs.fltk14)
-+  ];
-   fltkhs-fluid-examples = dontDistribute super.fltkhs-fluid-examples;
- 
-   # We get lots of strange compiler errors during the test suite run.
+I agree with everything @jtojnar says. Hopefully we can support all those features someday in nixpkgs-update.
+
+> Do I understand correctly that nixpkgs-update tracks Repology, i.e. never allows us to notice and update before some other repo does?
+
+Yes.  Technically, the only "backend" is an input file that has lines with the format `package-name old-version new-version`. When I run nixpkgs-update with r-ryantm, I always use an input file that I generate using information from Repology's API, and various PR/commit messages assume the input info came from Repology.
+
+As for anything concrete we can do about this issue raised by @matthewbauer, I'd be fine with moving nixpkgs-update into the NixOS team, if people want it. Currently, @jtojnar is a co-maintainer of the nixpkgs-update repo, so if I get hit by a bus, it won't be totally unavailable.
+
+I'm not aware of if there is a general licensing policy for projects under the NixOS team. Currently the nixpkgs-update repo is in the public domain.
