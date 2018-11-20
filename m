@@ -1,28 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Tue, 20 Nov 2018 00:12:16 +0000
-Message-ID: <50741.rc234829064@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.rc234739868@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.rc234739868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc bootstrap binary: 8.2.1 -> 8.2.2
+Date: Tue, 20 Nov 2018 00:13:08 +0000
+Message-ID: <50808.rc234829260@nixpkgs.nixlore.dev>
+In-Reply-To: <50808.patch.51a79e91c093@nixpkgs.nixlore.dev>
+References: <50808@nixpkgs.nixlore.dev> <50808.patch.51a79e91c093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234829064
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50808#discussion_r234829260
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
-> @@ -1,12 +1,13 @@
-> [...]
-> -    rev = "7cdc7e7b9194b2c088c0667efaf7686a4ffd0d8a";
-> -    sha256 = "06mmi8jkinihfirz4gjfw2lhxhskiqf3d47sihzx10r60asyqcxg";
-> +  version = "unstable-2018-11-16";
-> +# git-version = "4.9.1";
-> +  SRC = fetchFromGitHub {
-> +    owner = "feeley";
-> +    repo = "gambit";
-> +    rev = "79f5bf774e89c1220bece667598877821ca94b7c";
+> diff --git a/pkgs/development/compilers/ghc/8.2.2-binary.nix b/pkgs/development/compilers/ghc/8.2.2-binary.nix
+> @@ -24,30 +24,30 @@ let
+>  in
 
-Yes, we do this if we don't have a version number.
-However this is not the case here, right?
+If you like I could change line 20 at the same time, since this is going to cause a rebuild already.
