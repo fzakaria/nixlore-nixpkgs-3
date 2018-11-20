@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Tue, 20 Nov 2018 14:11:05 +0000
-Message-ID: <50835.c440286260@nixpkgs.nixlore.dev>
-In-Reply-To: <50835@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_legacy_340: update to make it compatible with current kernel
+Date: Tue, 20 Nov 2018 14:19:55 +0000
+Message-ID: <50841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-440286260
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50841
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=4d4a24ea-8aa5-4a99-a32e-7a4477fbb6c1)
+###### Motivation for this change
+The `nvidia_legacy_340` version currently in NixOS is incompatible with `pkgs.linuxPackages_latest`, see #50707 for details.
+This update to 340.107 fixes the compilation of the kernel module.
 
-Attempted: pkgsCross.aarch64-multiplatform.blsd
+Fixes #50707.
 
-Partial log (click to expand)
-```
-ok      cmd/vet 5.213s
-ok      cmd/vet/internal/cfg    0.062s
-2018/11/20 14:11:04 Failed: exit status 1
-builder for '/nix/store/9qmirlvlj74q3qds8wk6banfm1p8baag-go-1.11.drv' failed with exit code 1
-cannot build derivation '/nix/store/fvprgzdra5knwnqndqp17m6i0nqd1pdy-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-2018/11/20 14:11:04 Failed: exit status 1
-builder for '/nix/store/paznsz2i48klxi4khsa0lypk3mn3in00-go-1.11.drv' failed with exit code 1
-cannot build derivation '/nix/store/ij99ffphkygw7c8sq444nslm7lca94zn-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/3x615ivadfzsr52inl4qm6vnimbz7ldr-blsd-2017-07-27.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/3x615ivadfzsr52inl4qm6vnimbz7ldr-blsd-2017-07-27.drv' failed
-```
+As this is broken on 18.09 stable as well and the legacy versions only get bugfixes, I'd argue that backporting makes sense.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50841
+base-commit: 64da5fcfac83a0b686ffd1d7ebc91cdb8685a12c
