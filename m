@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termonad: Add wrapper
-Date: Tue, 20 Nov 2018 02:24:12 +0000
-Message-ID: <50810.c440113727@nixpkgs.nixlore.dev>
-In-Reply-To: <50810@nixpkgs.nixlore.dev>
-References: <50810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyupdate: init at 0.2.16
+Date: Tue, 20 Nov 2018 02:26:12 +0000
+Message-ID: <50817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#issuecomment-440113727
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50817
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50810&attempt_id=075076da-3731-4e4e-97c6-31825b802bda)
+###### Motivation for this change
 
-Attempted: termonad
+This is needed for the HA ```custom_updater``` card.
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/4m29hcw70mmgi2i1dj0a833xaainayyx-gi-gio-2.0.18.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/gc0j1p3ipnhzri9b41s6p3ag29rywq5l-gi-pango-1.0.16.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/0wk8j5climq3l3b36vg8ik38wz11bnpp-gi-gdkpixbuf-2.0.16.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/bcrvqzgmf0zcf2sbcgb0kswdnxrz0pzs-gi-gdk-3.0.16.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/rd2daq6sm2hcq7vmc4l66kacs1ww7vsx-gi-gtk-3.0.26.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/87viqhysg1y6bc0ykifqsyqdnzhdafbw-gi-vte-2.91.19.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/5pji4289r9z2fd3g2b04b7rfbj74py7d-termonad-1.0.0.0.drv': 25 dependencies couldn't be built
-cannot build derivation '/nix/store/sdm6j3xqahzhfp0y0nd9k4a75kxrgc87-ghc-8.4.4-with-packages.drv': 116 dependencies couldn't be built
-cannot build derivation '/nix/store/gcrgqm22n24yargfhn9r021dwfwm00kz-termonad-with-packages-8.4.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/gcrgqm22n24yargfhn9r021dwfwm00kz-termonad-with-packages-8.4.4.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50817
+base-commit: 25e7f59516b2c8254df13b448a2ed5e28b848dd3
