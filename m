@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Tue, 20 Nov 2018 15:01:22 +0000
-Message-ID: <50835.c440303589@nixpkgs.nixlore.dev>
-In-Reply-To: <50835@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.generic-lens: apply patch to fix tests
+Date: Tue, 20 Nov 2018 15:08:15 +0000
+Message-ID: <50806.c440306112@nixpkgs.nixlore.dev>
+In-Reply-To: <50806@nixpkgs.nixlore.dev>
+References: <50806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-440303589
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50806#issuecomment-440306112
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=67b6342d-7295-46c8-8c3e-52a1cb6a6d25)
-
-Attempted: blsd, go_1_11
-
-Partial log (click to expand)
-```
-ok      cmd/vendor/golang.org/x/arch/x86/x86asm 0.220s
-ok      cmd/vendor/golang.org/x/crypto/ssh/terminal     0.024s
-ok      cmd/vendor/golang.org/x/sys/unix        0.415s
-ok      cmd/vet 6.808s
-ok      cmd/vet/internal/cfg    0.014s
-2018/11/20 15:01:21 Failed: exit status 1
-builder for '/nix/store/i2br5kxz1acpn9clyd3kavgiz9pysynb-go-1.11.drv' failed with exit code 1
-cannot build derivation '/nix/store/fdjrc74abdmavcg5js474h966y7ysvq3-govers-20150109-3b5f175.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/v1k19zy7v1v2495nifb8br10777z8fkf-blsd-2017-07-27.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/i2br5kxz1acpn9clyd3kavgiz9pysynb-go-1.11.drv', '/nix/store/v1k19zy7v1v2495nifb8br10777z8fkf-blsd-2017-07-27.drv' failed
-```
+Master is good.  I cherry-picked it from there.  :)
