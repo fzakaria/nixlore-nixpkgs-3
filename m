@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zafiro-icons: init at 0.7.2
-Date: Tue, 20 Nov 2018 16:18:06 +0000
-Message-ID: <50844.c440332428@nixpkgs.nixlore.dev>
-In-Reply-To: <50844@nixpkgs.nixlore.dev>
-References: <50844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: security updates
+Date: Tue, 20 Nov 2018 16:18:20 +0000
+Message-ID: <50846.c440332535@nixpkgs.nixlore.dev>
+In-Reply-To: <50846@nixpkgs.nixlore.dev>
+References: <50846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50844#issuecomment-440332428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50846#issuecomment-440332535
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50844&attempt_id=c21d817e-6708-48c1-9c93-16986ece4a0e)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50846&attempt_id=2e84f42a-80a7-4a50-8faf-9d64bce62a76)
 
-Attempted: zafiro-icons
+Attempted: openssl, openssl_1_1
 
 Partial log (click to expand)
 ```
-/nix/store/sxm9y1di05adffk2sssph7m9farfm77a-zafiro-icons-0.7.2
+patching script interpreter paths in /nix/store/3rbadq03nnpzjalqxlwyrfmn5qgp273y-openssl-1.0.2q
+checking for references to /build in /nix/store/3rbadq03nnpzjalqxlwyrfmn5qgp273y-openssl-1.0.2q...
+shrinking RPATHs of ELF executables and libraries in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man
+gzipping man pages under /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man/share/man/
+patching script interpreter paths in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man
+checking for references to /build in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug
+patching script interpreter paths in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug
+checking for references to /build in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug...
+error: build of '/nix/store/ncjpwx1fs9z5n58bqq581xqb87124pdp-openssl-1.1.1a.drv' failed
 ```
