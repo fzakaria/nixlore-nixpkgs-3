@@ -1,15 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openssl: 1.1.1a, 1.0.2q - security fixes
-Date: Tue, 20 Nov 2018 20:38:59 +0000
-Message-ID: <50856.c440421411@nixpkgs.nixlore.dev>
-In-Reply-To: <50856@nixpkgs.nixlore.dev>
-References: <50856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni-plugins: 0.7.3 -> 0.7.4
+Date: Tue, 20 Nov 2018 20:39:24 +0000
+Message-ID: <50790.c440421536@nixpkgs.nixlore.dev>
+In-Reply-To: <50790@nixpkgs.nixlore.dev>
+References: <50790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50856#issuecomment-440421411
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50790#issuecomment-440421536
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #50846
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50790&attempt_id=4890f66a-ba20-481c-9b51-ac11a87ab4c7)
+
+The following builds were skipped because they don't evaluate on aarch64-linux: cni-plugins
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
