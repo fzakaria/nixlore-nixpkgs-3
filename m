@@ -1,36 +1,101 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-google-auth: init at 0.0.29
-Date: Tue, 20 Nov 2018 23:38:58 +0000
-Message-ID: <50863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-google-auth: init at 0.0.29
+Date: Tue, 20 Nov 2018 23:38:59 +0000
+Message-ID: <50863.patch.f15aecd1bb53@nixpkgs.nixlore.dev>
+In-Reply-To: <50863@nixpkgs.nixlore.dev>
+References: <50863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50863/commits/f15aecd1bb5333afa730af354b3e1458f284daa5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/50840
-
-cc: @coretemp
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/aws-google-auth/default.nix | 62 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/tools/admin/aws-google-auth/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50863
-base-commit: 9d73a7e6f4a40e4efb5b959c49ba061c8104610a
+diff --git a/pkgs/tools/admin/aws-google-auth/default.nix b/pkgs/tools/admin/aws-google-auth/default.nix
+new file mode 100644
+index 000000000000..5d4ba0bfbc8c
+--- /dev/null
++++ b/pkgs/tools/admin/aws-google-auth/default.nix
+@@ -0,0 +1,62 @@
++{ lib
++, buildPythonApplication
++, fetchFromGitHub
++, beautifulsoup4
++, boto3
++, configparser
++, keyring
++, keyrings-alt
++, lxml
++, pillow
++, requests
++, six
++, tabulate
++, tzlocal
++, nose
++, mock
++, withU2F ? false, python-u2flib-host
++}:
++
++buildPythonApplication rec {
++  pname = "aws-google-auth";
++  version = "0.0.29";
++
++  # Pypi doesn't ship the tests, so we fetch directly from GitHub
++  # https://github.com/cevoaustralia/aws-google-auth/issues/120
++  src = fetchFromGitHub {
++    owner = "cevoaustralia";
++    repo = "aws-google-auth";
++    rev = version;
++    sha256 = "06dalrwjy1sbc5wvj5ip4h999izlb0j5g6b6f3l5znnsm0vfvfia";
++  };
++
++  propagatedBuildInputs = [ 
++    beautifulsoup4
++    boto3
++    configparser
++    keyring
++    keyrings-alt
++    lxml
++    pillow
++    requests
++    six
++    tabulate
++    tzlocal
++  ] ++ lib.optional withU2F python-u2flib-host;
++  
++  checkInputs = [ 
++    mock
++    nose 
++  ];
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
++  meta = with lib; {
++    description = "Acquire AWS STS (temporary) credentials via Google Apps SAML Single Sign On";
++    homepage = https://github.com/cevoaustralia/aws-google-auth;
++    maintainers = [ maintainers.marsam ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e3f6f5f32253..3183af86a0f2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -607,6 +607,8 @@ with pkgs;
+ 
+   aws-env = callPackage ../tools/admin/aws-env { };
+ 
++  aws-google-auth = pythonPackages.callPackage ../tools/admin/aws-google-auth { };
++
+   aws-okta = callPackage ../tools/security/aws-okta { };
+ 
+   aws-rotate-key = callPackage ../tools/admin/aws-rotate-key { };
