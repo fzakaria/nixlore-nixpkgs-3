@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Tue, 20 Nov 2018 00:22:14 +0000
-Message-ID: <50741.rc234830961@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 00:22:33 +0000
+Message-ID: <50741.rc234831020@nixpkgs.nixlore.dev>
 In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
 References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234830961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234831020
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ autoconf ];
 > +  buildInputs = [ autoconf git ];
 
-ok. we can leave it then as is. `git` should be in `nativeBuildInputs` then.
+`autoconf` also.
