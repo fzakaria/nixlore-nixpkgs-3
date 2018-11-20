@@ -1,33 +1,31 @@
 From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] easysnap: init -> 2018-11-20
-Date: Tue, 20 Nov 2018 06:37:10 +0000
-Message-ID: <50830.patch.b53db849f5f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] easysnap: 2018-10-28 -> 2018-11-20
+Date: Tue, 20 Nov 2018 06:37:11 +0000
+Message-ID: <50830.patch.b7c87a1a2143@nixpkgs.nixlore.dev>
 In-Reply-To: <50830@nixpkgs.nixlore.dev>
 References: <50830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50830/commits/b53db849f5f15ca522d32ef757c0bf2031db8221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50830/commits/b7c87a1a21430543c5a584cc82b29e3f1f2b7158
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/easysnap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/backup/easysnap/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
-index a8c726c9e161..764a6e649d2a 100644
+index 764a6e649d2a..d8643dbf9074 100644
 --- a/pkgs/tools/backup/easysnap/default.nix
 +++ b/pkgs/tools/backup/easysnap/default.nix
-@@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "easysnap-${version}";
+-  version = "unstable-2018-10-28";
++  version = "unstable-2018-11-20";
+ 
    src = fetchFromGitHub {
      owner = "sjau";
-     repo = "easysnap";
--    rev = "aa2768762da7730aa3eb90fdc2190a8359976edc";
--    sha256 = "0csn7capsmlkin4cf1fgl766gvszvqfllqkiyz0g9bvbapxv7nba";
-+    rev = "dbf58c06a339cb040dbdcaf7e6ffec5af4add3c7";
-+    sha256 = "0rvikmj2k103ffgnvkway8n6ajq0vzwcxb4l5vhka1hqh8047lam";
-   };
- 
-   installPhase = ''
