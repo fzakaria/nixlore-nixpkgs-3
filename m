@@ -1,31 +1,17 @@
-From: "sjau" <github.com@sjau.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] easysnap: 2018-10-28 -> 2018-11-20
-Date: Tue, 20 Nov 2018 06:37:11 +0000
-Message-ID: <50830.patch.b7c87a1a2143@nixpkgs.nixlore.dev>
-In-Reply-To: <50830@nixpkgs.nixlore.dev>
-References: <50830@nixpkgs.nixlore.dev>
+Subject: Re: Future of package updaters in Nixpkgs
+Date: Tue, 20 Nov 2018 06:44:27 +0000
+Message-ID: <50665.c440162405@nixpkgs.nixlore.dev>
+In-Reply-To: <50665@nixpkgs.nixlore.dev>
+References: <50665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50830/commits/b7c87a1a21430543c5a584cc82b29e3f1f2b7158
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50665#issuecomment-440162405
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/backup/easysnap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I think most of the vendor-site-scraping updaters inside Nixpkgs contain more code for version retrieval than for actual updates; so maybe they could just lose their expression-editing logic so the build-checks and GitHub-communication could be unified.
 
-diff --git a/pkgs/tools/backup/easysnap/default.nix b/pkgs/tools/backup/easysnap/default.nix
-index 764a6e649d2a..d8643dbf9074 100644
---- a/pkgs/tools/backup/easysnap/default.nix
-+++ b/pkgs/tools/backup/easysnap/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "easysnap-${version}";
--  version = "unstable-2018-10-28";
-+  version = "unstable-2018-11-20";
- 
-   src = fetchFromGitHub {
-     owner = "sjau";
+I wonder if adding an obligatory «backend» and optional «changelog» entry is a cheap change which could be used as an excuse to announce that backends are welcome.
