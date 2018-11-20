@@ -1,15 +1,25 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] autoPatchelfHook: Fixes/improvements for Android SDK emulator
-Date: Tue, 20 Nov 2018 08:35:43 +0000
-Message-ID: <50802.c440187651@nixpkgs.nixlore.dev>
-In-Reply-To: <50802@nixpkgs.nixlore.dev>
-References: <50802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
+Date: Tue, 20 Nov 2018 08:38:16 +0000
+Message-ID: <50771.rc234908863@nixpkgs.nixlore.dev>
+In-Reply-To: <50771.rc234742351@nixpkgs.nixlore.dev>
+References: <50771@nixpkgs.nixlore.dev> <50771.rc234742351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802#issuecomment-440187651
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234908863
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! I'll try to adjust my androidenv pull request later today and see if it works with the new implementation. I'll report back asap!
+> diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
+> @@ -0,0 +1,27 @@
+> +{ stdenv, fetchgit, automake, autoconf, libtool }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "pkgconf-1.5.4";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.dereferenced.org/pkgconf/pkgconf.git";
+
+See the bottom of the readme.
