@@ -1,45 +1,31 @@
-From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidndk: 17c -> 18b
-Date: Tue, 20 Nov 2018 10:22:11 +0000
-Message-ID: <50837.patch.bf44d81df9ad@nixpkgs.nixlore.dev>
-In-Reply-To: <50837@nixpkgs.nixlore.dev>
-References: <50837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
+Date: Tue, 20 Nov 2018 10:25:27 +0000
+Message-ID: <50781.c440222172@nixpkgs.nixlore.dev>
+In-Reply-To: <50781@nixpkgs.nixlore.dev>
+References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50837/commits/bf44d81df9ad72bc7d3ea37f2c7aa571eb0a8914
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440222172
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/mobile/androidenv/default.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=908d7ebf-a62f-45c5-90e8-2e68e1447382)
 
-diff --git a/pkgs/development/mobile/androidenv/default.nix b/pkgs/development/mobile/androidenv/default.nix
-index 9058da1c50a0..282924047aa4 100644
---- a/pkgs/development/mobile/androidenv/default.nix
-+++ b/pkgs/development/mobile/androidenv/default.nix
-@@ -306,7 +306,21 @@ rec {
-       x86_64-linux = "12cacc70c3fd2f40574015631c00f41fb8a39048";
-     };
-   };
--  androidndk = androidndk_17c;
-+
-+  androidndk_18b = pkgs.callPackage ./androidndk.nix {
-+    inherit (buildPackages)
-+      unzip makeWrapper;
-+    inherit (pkgs)
-+      stdenv fetchurl zlib ncurses5 lib python3 libcxx
-+      coreutils file findutils gawk gnugrep gnused jdk which;
-+    inherit platformTools;
-+    version = "18b";
-+    sha1s = {
-+      x86_64-darwin = "98cb9909aa8c2dab32db188bbdc3ac6207e09440";
-+      x86_64-linux = "500679655da3a86aecf67007e8ab230ea9b4dd7b";
-+    };
-+  };
-+  androidndk = androidndk_18b;
- 
-   androidndk_r8e = import ./androidndk_r8e.nix {
-     inherit (buildPackages)
+Attempted: terraform, terraform_0_12, terragrunt
+
+Partial log (click to expand)
+```
+github.com/hashicorp/terraform/registry/test
+github.com/hashicorp/terraform/scripts
+github.com/hashicorp/terraform/state/testdata
+github.com/hashicorp/terraform/states/statemgr/testdata
+github.com/hashicorp/terraform/svchost/auth/test-helper
+github.com/hashicorp/terraform/tools/loggraphdiff
+github.com/hashicorp/terraform/tools/terraform-bundle
+github.com/hashicorp/terraform/tools/terraform-bundle/e2etest
+builder for '/nix/store/ih3f17hlgyflh05gp5nzqpj1zzzzd2sj-terraform-0.12.0-alpha2.drv' failed with exit code 46
+error: build of '/nix/store/ih3f17hlgyflh05gp5nzqpj1zzzzd2sj-terraform-0.12.0-alpha2.drv' failed
+```
