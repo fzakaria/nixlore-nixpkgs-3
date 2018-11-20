@@ -1,68 +1,31 @@
-From: "haslersn" <haslersn@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Apache option AllowOverride slow when running inside declarative container
-Date: Tue, 20 Nov 2018 19:34:35 +0000
-Message-ID: <50854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
+Date: Tue, 20 Nov 2018 19:36:13 +0000
+Message-ID: <50634.c440403223@nixpkgs.nixlore.dev>
+In-Reply-To: <50634@nixpkgs.nixlore.dev>
+References: <50634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50854
-X-GitHub-Login: haslersn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#issuecomment-440403223
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50634&attempt_id=7e8a2fef-ff8e-4964-9433-a0b1e25d4c77)
 
-When running an Apache HTTP Server (`services.httpd`) inside a declarative container and using the option `AllowOverride All`, the response times are really slow.
+Attempted: pythonPackages.magic-wormhole, python3Packages.magic-wormhole
 
-### Steps to reproduce
-
-* Set up a document root containing an `index.html` file, for example by executing:
-```bash
-mkdir -p ~/test-apache
-echo "Hello, World!" > ~/test-apache/index.html
+Partial log (click to expand)
 ```
-* Add the following to your `/etc/nixos/configuration.nix`, substituting your username into `<username>`:
-```nix
-  containers.webserver = {
-    privateNetwork = true;
-    hostAddress = "192.168.103.1";
-    localAddress = "192.168.103.2";
-    autoStart = true;
-    bindMounts."/var/www".hostPath = "/home/<username>/test-apache";
-    config = { config, pkgs, ... }: {
-      services.httpd = {
-        enable = true;
-        adminAddr = "admin@example.com";
-        documentRoot = "/var/www";
-        extraConfig = ''
-          <Directory "/var/www">
-            AllowOverride All
-          </Directory>
-        '';
-      };
-      networking.firewall.enable = false;
-    };
-  };
+test_dict_to_bytes ... ok
+test_hexstr_to_bytes (wormhole.test.test_util.Utils)
+test_hexstr_to_bytes ... ok
+test_to_bytes (wormhole.test.test_util.Utils)
+test_to_bytes ... ok
+
+----------------------------------------------------------------------
+Ran 318 tests in 44.749s
+
+OK
 ```
-* Execute `time wget webserver.containers` and observe how it's slow. It takes 25 to 45 seconds on my machine.
-
-## Workarounds
-
-The issue does not exist when
-* either not using `AllowOverride All`
-* or running the server on the host instead of inside a declarative container.
-
-## Result of `nix-shell -p nix-info --run "nix-info -m"`:
-```
-- system: `"x86_64-linux"`
- - host os: `Linux 4.19.1, NixOS, 19.03pre158246.6141939d6e0 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(haslersn): `""`
- - channels(root): `"nixos-19.03pre158246.6141939d6e0, nixos-stable-18.09.1228.a4c4cbb613c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50854
