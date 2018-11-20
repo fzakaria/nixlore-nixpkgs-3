@@ -1,15 +1,27 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc bootstrap binary: 8.2.1 -> 8.2.2
-Date: Tue, 20 Nov 2018 00:13:43 +0000
-Message-ID: <50808.c440089037@nixpkgs.nixlore.dev>
-In-Reply-To: <50808@nixpkgs.nixlore.dev>
-References: <50808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Tue, 20 Nov 2018 00:13:55 +0000
+Message-ID: <50741.rc234829401@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50808#issuecomment-440089037
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234829401
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build haskell.compiler.ghc822Binary
+> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
+> @@ -1,16 +1,16 @@
+> [...]
+> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
+> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
+> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
+>    };
+>  
+> -  buildInputs = [ autoconf ];
+> +  buildInputs = [ autoconf git ];
+
+Also `fetchgit` does not contain a `.git` directory.
