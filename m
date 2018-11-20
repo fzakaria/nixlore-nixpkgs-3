@@ -1,17 +1,31 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell does not change current directory
-Date: Tue, 20 Nov 2018 01:38:42 +0000
-Message-ID: <50778.c440105160@nixpkgs.nixlore.dev>
-In-Reply-To: <50778@nixpkgs.nixlore.dev>
-References: <50778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: 2.7.1 -> 2.7.2
+Date: Tue, 20 Nov 2018 01:46:35 +0000
+Message-ID: <50812.c440106554@nixpkgs.nixlore.dev>
+In-Reply-To: <50812@nixpkgs.nixlore.dev>
+References: <50812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50778#issuecomment-440105160
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50812#issuecomment-440106554
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@s9gf4ult, it sounds like you need https://github.com/dezgeg/nix-debug-shell
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50812&attempt_id=56ed56da-6115-4f12-a395-a5810ea8a2ae)
 
-(We should provide it Nixpkgs, after fixing [readlink](https://github.com/dezgeg/nix-debug-shell/blob/6036010a46710cb672af9c591c6fc6157f0aba75/nix-debug-shell#L3) incompatibility with Darwin.)
+Attempted: ansible
+
+Partial log (click to expand)
+```
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-config-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-connection-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-console-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-doc-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-galaxy-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-inventory-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-playbook-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-pull-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-vault-wrapped'...
+wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-wrapped'...
+```
