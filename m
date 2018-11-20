@@ -1,36 +1,42 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/slurm: set slurmd KillMode and add extraConfigPaths
-Date: Tue, 20 Nov 2018 23:18:44 +0000
-Message-ID: <50862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/slurm: set slurmd KillMode to process
+Date: Tue, 20 Nov 2018 23:18:45 +0000
+Message-ID: <50862.patch.ae93ed0f0d4e@nixpkgs.nixlore.dev>
+In-Reply-To: <50862@nixpkgs.nixlore.dev>
+References: <50862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50862/commits/ae93ed0f0d4e7be0a286d1fca86446318c0c6ffb
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The default of systemd is to kill the
+the whole cgroup of a service. For slurmd
+this means that all running jobs get killed
+as well whenever the configuration is updated (and activated).
 
-- set slurmd systemd service `KillMode` to `process`: In the standard configuration all jobs are killed when slurmd is restarted (e.g. when the configuration is updated). This is quite disruptive in a production environment. Setting `KillMode=process` kills only slurmd but not slurmstepd and thus not the running job. This is also the standard behavior of the systemd files delivered from slurm.
-- add new option `extraConfigPaths`: This allows to add custom config files to slurm configuration. All plugins that come with config files need to be in the same directory as slurm.conf.
+To avoid this behaviour we set "KillMode=process"
+to kill only slurmd on reload. This is how
+slurm configures the systemd service.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-`nixos/tests/slurm.nix` succeeds.
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+See:
+https://bugs.schedmd.com/show_bug.cgi?id=2095#c24
+https://github.com/SchedMD/slurm/commit/508f866ea10e4c359d62d443279198082d587107
 ---
+ nixos/modules/services/computing/slurm/slurm.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50862
-base-commit: 6fe39605df41884873e4df472d1269c363ec060c
+diff --git a/nixos/modules/services/computing/slurm/slurm.nix b/nixos/modules/services/computing/slurm/slurm.nix
+index cd481212db2d..cd1b6264fa92 100644
+--- a/nixos/modules/services/computing/slurm/slurm.nix
++++ b/nixos/modules/services/computing/slurm/slurm.nix
+@@ -303,6 +303,7 @@ in
+ 
+       serviceConfig = {
+         Type = "forking";
++        KillMode = "process";
+         ExecStart = "${wrappedSlurm}/bin/slurmd";
+         PIDFile = "/run/slurmd.pid";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
