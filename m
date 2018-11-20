@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: security updates
-Date: Tue, 20 Nov 2018 16:18:20 +0000
-Message-ID: <50846.c440332535@nixpkgs.nixlore.dev>
-In-Reply-To: <50846@nixpkgs.nixlore.dev>
-References: <50846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zafiro-icons: init at 0.7.2
+Date: Tue, 20 Nov 2018 16:18:41 +0000
+Message-ID: <50844.c440332673@nixpkgs.nixlore.dev>
+In-Reply-To: <50844@nixpkgs.nixlore.dev>
+References: <50844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50846#issuecomment-440332535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50844#issuecomment-440332673
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50846&attempt_id=2e84f42a-80a7-4a50-8faf-9d64bce62a76)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50844&attempt_id=c03ce0cc-899e-435c-a362-fea9a9ffd94d)
 
-Attempted: openssl, openssl_1_1
+Attempted: zafiro-icons
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/3rbadq03nnpzjalqxlwyrfmn5qgp273y-openssl-1.0.2q
-checking for references to /build in /nix/store/3rbadq03nnpzjalqxlwyrfmn5qgp273y-openssl-1.0.2q...
-shrinking RPATHs of ELF executables and libraries in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man
-gzipping man pages under /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man/share/man/
-patching script interpreter paths in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man
-checking for references to /build in /nix/store/3d0rdzzbnrz9xcpv6jhqmr8mjfzl3ng0-openssl-1.0.2q-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug
-patching script interpreter paths in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug
-checking for references to /build in /nix/store/smr4bv4l0c0k8md4wfj58wva3csg2a37-openssl-1.0.2q-debug...
-error: build of '/nix/store/ncjpwx1fs9z5n58bqq581xqb87124pdp-openssl-1.1.1a.drv' failed
+glibPreInstallPhase
+installing
+gtk-update-icon-cache: Cache file created successfully.
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/xc4lm8xx6rdr6mnm8rcwmhmgyqk8vyia-zafiro-icons-0.7.2
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/xc4lm8xx6rdr6mnm8rcwmhmgyqk8vyia-zafiro-icons-0.7.2
+checking for references to /build in /nix/store/xc4lm8xx6rdr6mnm8rcwmhmgyqk8vyia-zafiro-icons-0.7.2...
+/nix/store/xc4lm8xx6rdr6mnm8rcwmhmgyqk8vyia-zafiro-icons-0.7.2
 ```
