@@ -1,27 +1,31 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
-Date: Tue, 20 Nov 2018 17:11:50 +0000
-Message-ID: <50634.rc235092545@nixpkgs.nixlore.dev>
-In-Reply-To: <50634.rc234885874@nixpkgs.nixlore.dev>
-References: <50634@nixpkgs.nixlore.dev> <50634.rc234885874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
+Date: Tue, 20 Nov 2018 17:16:13 +0000
+Message-ID: <50747.c440354847@nixpkgs.nixlore.dev>
+In-Reply-To: <50747@nixpkgs.nixlore.dev>
+References: <50747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#discussion_r235092545
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-440354847
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
-> @@ -14,49 +12,40 @@
-> [...]
->      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
-> -    sed -i -e "s|if (os.path.dirname(os.path.abspath(wormhole))|if not os.path.abspath(wormhole).startswith('/nix/store') and (os.path.dirname(os.path.abspath(wormhole))|" src/wormhole/test/test_cli.py
-> -
-> -    # magic-wormhole will attempt to find all available locales by running
-> -    # 'locale -a'.  If we're building on Linux, then this may result in us
-> -    # running the system's locale binary instead of the one from Nix, so let's
-> -    # ensure we patch this.
-> -    sed -i -e 's|getProcessOutputAndValue("locale"|getProcessOutputAndValue("${glibc}/bin/locale"|' src/wormhole/test/test_cli.py
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=841a2a86-82e4-4a78-8e89-60df21abaa4c)
 
-not anymore we pass `glibcLocales` as buildInput and patch to `getProcessOutputAndValue` os.environ to honor it. I've checked that the tests affected are executed correctly
+The following builds were skipped because they don't evaluate on x86_64-darwin: traverso
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
