@@ -1,37 +1,19 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kpcli: prompt shows ".kpcli-wrapped"
-Date: Tue, 20 Nov 2018 15:47:53 +0000
-Message-ID: <50845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
+Date: Tue, 20 Nov 2018 15:51:51 +0000
+Message-ID: <50771.c440322563@nixpkgs.nixlore.dev>
+In-Reply-To: <50771@nixpkgs.nixlore.dev>
+References: <50771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50845
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#issuecomment-440322563
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> Could you try reporting the broken website in their issue tracker?
 
-Minor cosmetic issue: when using kpcli, the prompt shown to the user says ".kpcli-wrapped:/>" instead of the usual "kpcli:/>".
+https://git.dereferenced.org/pkgconf/pkgconf/issues/16
 
-### Steps to reproduce
-
-```
-$ nix-shell -p kpcli
-$ kpcli
-.kpcli-wrapped:/>
-```
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 19.03.git.5e3d57a (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(delroth): `""`
- - channels(root): `"nixos-19.03pre158246.6141939d6e0"`
- - nixpkgs: `/home/delroth/nixpkgs`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50845
+I will follow up on this if any news comes by. Should this PR be merged anyway, and I submit a new one when / if further information is available?
