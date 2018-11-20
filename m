@@ -1,60 +1,69 @@
 From: "Philipp Middendorf" <middendorf@plapadoo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.sdnotify: init at 0.3.2
-Date: Tue, 20 Nov 2018 09:44:52 +0000
-Message-ID: <50834.patch.fbbfc7a36f89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyCA: init at 2.1
+Date: Tue, 20 Nov 2018 09:44:53 +0000
+Message-ID: <50834.patch.5f5e3a1bf2e0@nixpkgs.nixlore.dev>
 In-Reply-To: <50834@nixpkgs.nixlore.dev>
 References: <50834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50834/commits/fbbfc7a36f892dd1a1c4772f47efcca628e6b1f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50834/commits/5f5e3a1bf2e0ba74833ce2912ca738ab4ca01a9a
 X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sdnotify/default.nix       | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/sdnotify/default.nix
+ pkgs/applications/video/pyca/default.nix | 30 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/video/pyca/default.nix
 
-diff --git a/pkgs/development/python-modules/sdnotify/default.nix b/pkgs/development/python-modules/sdnotify/default.nix
+diff --git a/pkgs/applications/video/pyca/default.nix b/pkgs/applications/video/pyca/default.nix
 new file mode 100644
-index 000000000000..478453821782
+index 000000000000..af9ef4c1cd50
 --- /dev/null
-+++ b/pkgs/development/python-modules/sdnotify/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv
-+, buildPythonPackage
-+, fetchPypi
-+}:
++++ b/pkgs/applications/video/pyca/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, buildPythonApplication, fetchFromGitHub, pycurl, dateutil, configobj, sqlalchemy, sdnotify, flask }:
 +
-+buildPythonPackage rec {
-+  pname = "sdnotify";
-+  version = "0.3.2";
++buildPythonApplication rec {
++  pname = "pyca";
++  version = "2.1";
 +
-+  src = fetchPypi {
-+    sha256 = "1wdrdg2j16pmqhk0ify20s5pngijh7zc6hyxhh8w8v5k8v3pz5vk";
-+    inherit pname version;
++  src = fetchFromGitHub {
++    owner = "opencast";
++    repo = "pyCA";
++    rev = "v${version}";
++    sha256 = "0cvkmdlcax9da9iw4ls73vw0pxvm8wvchab5gwdy9w9ibqdpcmwh";
 +  };
 +
++  propagatedBuildInputs = [
++    pycurl
++    dateutil
++    configobj
++    sqlalchemy
++    sdnotify
++    flask
++  ];
++
 +  meta = with stdenv.lib; {
-+    description = "A pure Python implementation of systemd's service notification protocol";
-+    homepage = https://github.com/bb4242/sdnotify;
-+    license = licenses.mit;
++    description = "A fully functional Opencast capture agent written in Python";
++    homepage = https://github.com/opencast/pyCA;
++    license = licenses.lgpl3;
 +    maintainers = with maintainers; [ pmiddend ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20895690169f..2d7871111d1a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4650,6 +4650,8 @@ in {
- 
-   tvdb_api = callPackage ../development/python-modules/tvdb_api { };
- 
-+  sdnotify = callPackage ../development/python-modules/sdnotify { };
 +
-   tvnamer = callPackage ../development/python-modules/tvnamer { };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 21ac839d9918..5b33eb33082c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1579,6 +1579,8 @@ with pkgs;
  
-   threadpool = callPackage ../development/python-modules/threadpool { };
+   parallel-rust = callPackage ../tools/misc/parallel-rust { };
+ 
++  pyCA = python3Packages.callPackage ../applications/video/pyca {};
++
+   scour = with python3Packages; toPythonApplication scour;
+ 
+   s2png = callPackage ../tools/graphics/s2png { };
