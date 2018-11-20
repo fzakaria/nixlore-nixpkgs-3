@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 20 Nov 2018 10:05:25 +0000
-Message-ID: <50827.c440215826@nixpkgs.nixlore.dev>
-In-Reply-To: <50827@nixpkgs.nixlore.dev>
-References: <50827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
+Date: Tue, 20 Nov 2018 10:09:33 +0000
+Message-ID: <50781.merged.1542708573@nixpkgs.nixlore.dev>
+In-Reply-To: <50781@nixpkgs.nixlore.dev>
+References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50827#issuecomment-440215826
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50827&attempt_id=33defc64-e494-481a-b93d-af69a8c34626)
-
-Attempted: nixStable
-
-Partial log (click to expand)
-```
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-running test tests/search.sh... [PASS]
-running test tests/nix-copy-ssh.sh... [PASS]
-All tests succeeded
-/nix/store/46vi2qpf36qiy6ypln09dv4n5drnmyq7-nix-2.1.3
-```
+Merged into master as 7a9acea944d96de52f8c08faab75582af9f27a61.
