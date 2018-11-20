@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termonad: Add wrapper
-Date: Tue, 20 Nov 2018 15:42:50 +0000
-Message-ID: <50810.c440319064@nixpkgs.nixlore.dev>
-In-Reply-To: <50810@nixpkgs.nixlore.dev>
-References: <50810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zafiro-icons: init at 0.7.2
+Date: Tue, 20 Nov 2018 15:46:58 +0000
+Message-ID: <50844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#issuecomment-440319064
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50844
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50810&attempt_id=2ec407c5-ba97-48ad-a2cb-cb5da6fe3641)
+###### Motivation for this change
 
-Attempted: termonad
+Add [zafiro-icons](https://github.com/zayronxio/Zafiro-icons).
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/mxbzxqfb7vjmkzk5713ki63acjfb4kz8-gi-gio-2.0.18.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/igc148d6sjhjbdmfi3dri38f7b70fhlr-gi-pango-1.0.16.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/dfvlj5m6pqsq9qb1a1vs7i06927ja226-gi-gdkpixbuf-2.0.16.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/k43kapw779bsd47n62bmnc4dnj8j96k5-gi-gdk-3.0.16.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/5ykfih7hdzqj3gnqdwmcm9g6dnmb15rz-gi-gtk-3.0.26.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/2rb63918m66pxdwa51d1lk8rxfq882b9-gi-vte-2.91.19.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/w9n3xrg8j5aaw1v0nwjdm5613kqzqgds-termonad-1.0.0.0.drv': 25 dependencies couldn't be built
-cannot build derivation '/nix/store/laz348k46pi4jswmk9yq75rn0wajwjpj-ghc-8.4.4-with-packages.drv': 116 dependencies couldn't be built
-cannot build derivation '/nix/store/zn4ysk0sjrsynxydx41y462lgk0jhmws-termonad-with-packages-8.4.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/zn4ysk0sjrsynxydx41y462lgk0jhmws-termonad-with-packages-8.4.4.drv' failed
-```
+>Minimalist icons created with the flat-desing technique, utilizing washed out colors and always accompanied by white. The priority is simplicity.
+![preview](https://user-images.githubusercontent.com/1217934/48784851-a6c0c400-ecca-11e8-8c82-9cc90ac2f76d.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50844
+base-commit: 64da5fcfac83a0b686ffd1d7ebc91cdb8685a12c
