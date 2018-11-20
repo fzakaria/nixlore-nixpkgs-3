@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.7.1 -> 2.7.2
-Date: Tue, 20 Nov 2018 01:46:35 +0000
-Message-ID: <50812.c440106554@nixpkgs.nixlore.dev>
-In-Reply-To: <50812@nixpkgs.nixlore.dev>
-References: <50812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Tue, 20 Nov 2018 01:50:29 +0000
+Message-ID: <50741.c440107300@nixpkgs.nixlore.dev>
+In-Reply-To: <50741@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50812#issuecomment-440106554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#issuecomment-440107300
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50812&attempt_id=56ed56da-6115-4f12-a395-a5810ea8a2ae)
+Timed out, unknown build status on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50741&attempt_id=0b8aaf47-b4cb-4d93-a75b-9c2dd61e7d4b)
 
-Attempted: ansible
+Attempted: gambit, gerbil, gambit-unstable, gerbil-unstable
 
 Partial log (click to expand)
 ```
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-config-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-connection-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-console-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-doc-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-galaxy-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-inventory-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-playbook-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-pull-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-vault-wrapped'...
-wrapping `/nix/store/hm3hq663b9qbyqf3fih02sy5ha469b1i-python2.7-ansible-2.7.2/bin/.ansible-wrapped'...
+... compile loader db/_lmdb
+... compile db/lmdb
+... compile foreign db/_leveldb
+... copy ssi db/_leveldb
+... compile loader db/_leveldb
+... compile db/leveldb
+[*] Building gerbil languages
+... compile scheme/stubs
+building of '/nix/store/j543hv6wbmqcwqwxz6xz240wfhnkjlag-gerbil-unstable-2018-11-19.drv' timed out after 3600 seconds
+error: build of '/nix/store/j543hv6wbmqcwqwxz6xz240wfhnkjlag-gerbil-unstable-2018-11-19.drv', '/nix/store/pbgh330y1118n74n5nggck02lhajf9an-gerbil-0.14.drv' failed
 ```
