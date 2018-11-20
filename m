@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: 3.6 -> 3.7
-Date: Tue, 20 Nov 2018 02:53:35 +0000
-Message-ID: <50818.c440118859@nixpkgs.nixlore.dev>
-In-Reply-To: <50818@nixpkgs.nixlore.dev>
-References: <50818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.35 -> 2.4.37
+Date: Tue, 20 Nov 2018 02:59:32 +0000
+Message-ID: <50819.c440119929@nixpkgs.nixlore.dev>
+In-Reply-To: <50819@nixpkgs.nixlore.dev>
+References: <50819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50818#issuecomment-440118859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50819#issuecomment-440119929
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50818&attempt_id=fc0622c3-34c1-40d4-9acd-5a21e9f2294e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50819&attempt_id=886c4319-2397-4222-8dce-f1b5d94397a6)
 
-Attempted: android-file-transfer
+Attempted: apacheHttpd
 
 Partial log (click to expand)
 ```
-shrinking RPATHs of ELF executables and libraries in /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7
-shrinking /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7/bin/android-file-transfer
-shrinking /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7/bin/aft-mtp-mount
-shrinking /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7/bin/aft-mtp-cli
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7/lib  /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7/bin
-patching script interpreter paths in /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7
-checking for references to /build in /nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7...
-postPatchMkspecs
-/nix/store/cryrsiwhgd5rzic0lisj8fwf93q1ndr0-android-file-transfer-3.7
+  /nix/store/pphkcqkgigk1zajsziz1rlq838xaqlz2-apache-httpd-2.4.37
+  /nix/store/py9qx5zlmrl30qk6g25gkqbz3sid168f-lynx-2.8.9dev.17
+  /nix/store/xdg1nzaf7gcgicymsk4kb00l8jvidrir-libxml2-2.9.8
+copying path '/nix/store/bky5nkd75mv1b93fwp0grzp6vxs0ways-apr-1.6.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/xdg1nzaf7gcgicymsk4kb00l8jvidrir-libxml2-2.9.8' from 'https://cache.nixos.org'...
+copying path '/nix/store/i8azrw4fg1wxkka3bym7sz2gd09ih74v-brotli-1.0.7-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/py9qx5zlmrl30qk6g25gkqbz3sid168f-lynx-2.8.9dev.17' from 'https://cache.nixos.org'...
+copying path '/nix/store/m6k2jsll6sgmnxjyck0y0ksw2zipgd5w-apr-util-1.6.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/pphkcqkgigk1zajsziz1rlq838xaqlz2-apache-httpd-2.4.37' from 'https://cache.nixos.org'...
+/nix/store/pphkcqkgigk1zajsziz1rlq838xaqlz2-apache-httpd-2.4.37
 ```
