@@ -1,20 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Tue, 20 Nov 2018 11:08:55 +0000
-Message-ID: <50835.c440235692@nixpkgs.nixlore.dev>
-In-Reply-To: <50835@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 11:15:19 +0000
+Message-ID: <50835.rc234961808@nixpkgs.nixlore.dev>
+In-Reply-To: <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev> <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-440235692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r234961808
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works!
-```
-$ nix build -f . pkgsCross.aarch64-multiplatform.direnv
-$ file result-bin/bin/direnv
-result-bin/bin/direnv: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=nG-gL3ujTEclGyOfQegN/P27GhGurUDo4GMWE8j0G/gCSZ4SGHbAqTQGhK8hxo/wb8SErh3nWiqQUJtIgB7, not stripped
-```
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Points to build platform
+> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
+> +    # The go build actually checks for CC=*/clang and does something different, so we don't
+> +    # just want the generic `cc` here.
+> +    CC=${if buildPackages.stdenv.isDarwin then
+> +        "${buildPackages.stdenv.cc}/bin/clang"
+> +      else
+> +        "${buildPackages.stdenv.cc}/bin/cc"}
+
+I had to move it here because the builder will override `CC` otherwise.
