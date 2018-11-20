@@ -1,51 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
-Date: Tue, 20 Nov 2018 10:59:56 +0000
-Message-ID: <50771.c440233106@nixpkgs.nixlore.dev>
-In-Reply-To: <50771@nixpkgs.nixlore.dev>
-References: <50771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Go cross compilation
+Date: Tue, 20 Nov 2018 11:08:55 +0000
+Message-ID: <50835.c440235692@nixpkgs.nixlore.dev>
+In-Reply-To: <50835@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#issuecomment-440233106
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-440235692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you try reporting the broken website in their issue tracker?
-
-On Tue, 20 Nov 2018, 10:46 Francesco Zanini <notifications@github.com wrote:
-
-> *@zaninime* commented on this pull request.
-> ------------------------------
->
-> In pkgs/development/tools/misc/pkgconf/default.nix
-> <https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234931376>:
->
-> > +    url = "https://git.dereferenced.org/pkgconf/pkgconf.git";
-> +    rev = "74133eda31bc1ed5947b4a3a854001e320b6c1fe";
-> +    sha256 = "159fxbwm5shz8p95jp28wrjvinlhmp42dy60pqg34psjn41wq1q4";
-> +  };
-> +
-> +  buildInputs = [ automake autoconf libtool ];
-> +
-> +  preConfigurePhases = ["autogenPhase"];
-> +
-> +  autogenPhase = ''
-> +    ./autogen.sh
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Package compiler and linker metadata toolkit";
-> +    homepage = https://git.dereferenced.org/pkgconf/pkgconf;
->
-> Any more concerns on this? The rest should be fixed.
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234931376>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AArCYzse3eXNEuj1x5ml4LWe-4rDiLG1ks5uw89lgaJpZM4YpsVS>
-> .
->
+It works!
+```
+$ nix build -f . pkgsCross.aarch64-multiplatform.direnv
+$ file result-bin/bin/direnv
+result-bin/bin/direnv: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, Go BuildID=nG-gL3ujTEclGyOfQegN/P27GhGurUDo4GMWE8j0G/gCSZ4SGHbAqTQGhK8hxo/wb8SErh3nWiqQUJtIgB7, not stripped
+```
