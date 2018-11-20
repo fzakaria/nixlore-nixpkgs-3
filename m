@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Tue, 20 Nov 2018 00:23:05 +0000
-Message-ID: <50741.rc234831127@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.patch.f87b172891aa@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.patch.f87b172891aa@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 00:28:43 +0000
+Message-ID: <50741.rc234832144@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234831127
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234832144
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
-> @@ -1,20 +1,20 @@
+> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +  inherit src;
+> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
+> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
+> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
+>    };
 >  
->    # Use makeStaticLibraries to enable creation of statically linked binaries
->    buildInputs_libraries = [ openssl zlib sqlite libxml2 libyaml mysql.connector-c lmdb leveldb postgresql ];
->    buildInputs_staticLibraries = map makeStaticLibraries buildInputs_libraries;
->  
-> -  buildInputs = [ GAMBIT coreutils rsync bash ]
-> +  buildInputs = [ gambit coreutils rsync bash ]
+> -  buildInputs = [ autoconf ];
+> +  buildInputs = [ autoconf git ];
 
-`coreutils` should be always there.
+Gambit uses both `autoconf` and `git` at build time. How do you propose to remove `autoconf`?
