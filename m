@@ -1,27 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 20 Nov 2018 00:17:34 +0000
-Message-ID: <50212.rc234830067@nixpkgs.nixlore.dev>
-In-Reply-To: <50212.patch.9c8fd412248a@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev> <50212.patch.9c8fd412248a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Add check phase to ninja setup hook
+Date: Tue, 20 Nov 2018 00:31:32 +0000
+Message-ID: <50527.c440092327@nixpkgs.nixlore.dev>
+In-Reply-To: <50527@nixpkgs.nixlore.dev>
+References: <50527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#discussion_r234830067
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50527#issuecomment-440092327
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -66,6 +66,44 @@ rec {
-> [...]
-> +          "armv6l" = "arm";
-> +          "armv7l" = "arm";
-> +          "armv7a" = "arm";
-> +          "i686" = "i386";
-> +          "powerpc64le" = "ppc64";
-> +        }.${final.parsed.cpu.name} or final.parsed.cpu.name;
-> +
-> +      emulator = pkgs: let
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50527&attempt_id=1f280d16-57e3-4b79-95f1-dd1aa21a9af0)
 
-@ericson2314 How do you feel about putting this in lib/systems/default.nix? I want to avoid sticking it in "pkgs" as that is only really supposed to contain callPackage usages.
+Attempted: cmake, meson, ninja
+
+Partial log (click to expand)
+```
+shrinking /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/bin/cpack
+shrinking /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/bin/ctest
+shrinking /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/bin/cmake
+strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/bin
+patching script interpreter paths in /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1
+/nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/share/cmake-3.12/Modules/CPack.STGZ_Header.sh.in: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/share/cmake-3.12/Modules/Squish4RunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+/nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1/share/cmake-3.12/Modules/SquishRunTestCase.sh: interpreter directive changed from "/bin/sh" to "/nix/store/vg9477j4nafj505cr9agvgndxys7743x-bash-4.4-p23/bin/sh"
+checking for references to /build/ in /nix/store/7likmi7hhwzmi5mqsbi63ja4vkwwyfij-cmake-3.12.1...
+```
