@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add Mindforger-1.48
-Date: Tue, 20 Nov 2018 22:39:11 +0000
-Message-ID: <50851.c440454731@nixpkgs.nixlore.dev>
-In-Reply-To: <50851@nixpkgs.nixlore.dev>
-References: <50851@nixpkgs.nixlore.dev>
+Subject: Re: cantarell-fonts build broken (GNOME 3 dependency)
+Date: Tue, 20 Nov 2018 22:49:03 +0000
+Message-ID: <50855.c440457080@nixpkgs.nixlore.dev>
+In-Reply-To: <50855@nixpkgs.nixlore.dev>
+References: <50855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50851#issuecomment-440454731
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-440457080
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess https://nixos.org/nixpkgs/manual/#ssec-stdenv-functions is the best source
+Ok, looks like the plain variant is only added if `buildInputs` is defined (adding eg. glib to `buildInputs` fixes the build).
