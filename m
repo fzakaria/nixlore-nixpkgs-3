@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Tue, 20 Nov 2018 00:57:00 +0000
-Message-ID: <50741.c440097024@nixpkgs.nixlore.dev>
-In-Reply-To: <50741@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termonad: Add wrapper
+Date: Tue, 20 Nov 2018 00:59:35 +0000
+Message-ID: <50810.c440097518@nixpkgs.nixlore.dev>
+In-Reply-To: <50810@nixpkgs.nixlore.dev>
+References: <50810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#issuecomment-440097024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#issuecomment-440097518
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50741&attempt_id=e666dae2-7ba9-4422-8a79-ec8ac1b5d8cf)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50810&attempt_id=929c1575-1cdf-40fb-8240-79f64324cc61)
 
-Attempted: gambit, gerbil, gambit-unstable, gerbil-unstable
+Attempted: termonad
 
 Partial log (click to expand)
 ```
-TAG lang/scheme/write.ss
-[*] Done
-installing
-post-installation fixup
-moving /nix/store/id4max99mpl11pdxz2cvfcm60dqr2rf8-gerbil-unstable-2018-11-19/doc to /nix/store/id4max99mpl11pdxz2cvfcm60dqr2rf8-gerbil-unstable-2018-11-19/share/doc
-patching script interpreter paths in /nix/store/id4max99mpl11pdxz2cvfcm60dqr2rf8-gerbil-unstable-2018-11-19
-/nix/store/q0065gi79q6rrlslw7624crrsyb9w4z1-gambit-4.9.1
-/nix/store/q41fcdfh66p1h9whkk018bd70a4bnw10-gerbil-0.14
-/nix/store/kkpb3z9myywcrixcnbbqyksmd11h4czy-gambit-unstable-2018-11-16
-/nix/store/id4max99mpl11pdxz2cvfcm60dqr2rf8-gerbil-unstable-2018-11-19
+CallStack (from HasCallStack):
+  error, called at lib/Data/GI/CodeGen/LibGIRepository.hs:167:8 in haskell-gi-0.21.5-8TMPbZXMdzR6DkzsG709n8:Data.GI.CodeGen.LibGIRepository
+builder for '/nix/store/6qpi0yv2pd9533ffabs9lddmr51m1fip-gi-gdkpixbuf-2.0.16.drv' failed with exit code 1
+cannot build derivation '/nix/store/ibhcqy0sppb0hrcxymazwndjgibf9p3j-gi-gdk-3.0.16.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/wwbc4wd5p70dbhyh27yj5cz8bc8jymad-gi-gtk-3.0.26.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/r1ggxjdlnfpy5g21wk6rkjn972qjjdi0-gi-vte-2.91.19.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/hfndigsvrksl5zymva0qy62bdxsg680s-termonad-1.0.0.0.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/8s8xg5cqkvw2j5d5rf3w1krxgnpmjr5x-ghc-8.4.4-with-packages.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/cf15q4yv5dim42z0f8b03wsvjih6fhwz-termonad-with-packages-8.4.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/cf15q4yv5dim42z0f8b03wsvjih6fhwz-termonad-with-packages-8.4.4.drv' failed
 ```
