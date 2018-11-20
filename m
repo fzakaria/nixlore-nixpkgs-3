@@ -1,19 +1,27 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "cyraxjoe" <cyraxjoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Integration of kernels and extensions with jupyter
-Date: Tue, 20 Nov 2018 16:54:20 +0000
-Message-ID: <49807.c440346281@nixpkgs.nixlore.dev>
-In-Reply-To: <49807@nixpkgs.nixlore.dev>
-References: <49807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/dockd: add new service
+Date: Tue, 20 Nov 2018 18:15:46 +0000
+Message-ID: <49734.rc235114762@nixpkgs.nixlore.dev>
+In-Reply-To: <49734.rc234599698@nixpkgs.nixlore.dev>
+References: <49734@nixpkgs.nixlore.dev> <49734.rc234599698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49807#issuecomment-440346281
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49734#discussion_r235114762
+X-GitHub-Login: cyraxjoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was unaware of `link` and how it works but if it were able to isolate each extension this that might just solve it. Looks promising. I would really appreciate help in this area but I will be looking into it as well. Anything we can do to make the extensions a derivation is perfect
+> diff --git a/nixos/modules/services/hardware/dockd.nix b/nixos/modules/services/hardware/dockd.nix
+> @@ -29,65 +31,131 @@ in
+> [...]
+> +        # set to null, specified that the user is not interested on doing nothing
+> +        # with the hooks
+> +        let
+> +          dockHook = if cfg.dockHook == null then "exit 0" else cfg.dockHook;
+> +          undockHook = if cfg.undockHook == null then "exit 0" else cfg.undockHook;
+> +          inherit(pkgs) writeScript;
+> +        in
+> +        pkgs.dockd.override {
 
-**edit:** @MMesch after looking more carefully https://github.com/jupyterlab/jupyterlab/blob/master/jupyterlab/commands.py#L659-L684 it looks link `jupyter labextension link <path to extension>`. Would work. I would like to work on this but I think that it deserves another PR. As this PRs goal was to add some of the packages. I will open another PR that we should discus in.
-
-This PR is still ready for merge.
+Using `getenv` might be a better idea :thinking: . I'll consider it this weekend. Thanks again.
