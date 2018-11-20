@@ -1,32 +1,40 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imlib2: 1.5.0 -> 1.5.1
-Date: Tue, 20 Nov 2018 20:37:28 +0000
-Message-ID: <50715.c440420995@nixpkgs.nixlore.dev>
-In-Reply-To: <50715@nixpkgs.nixlore.dev>
-References: <50715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] openssl: 1.1.1a, 1.0.2q - security fixes
+Date: Tue, 20 Nov 2018 20:37:40 +0000
+Message-ID: <50856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50715#issuecomment-440420995
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50856
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ***
-> *** Version 1.5.1 ***
-> ***
-> 
-> Kim Woelders (13):
->       Fix build without HAVE_X11_SHM_FD (T6752)
->       XPM loader: Fix potential use of uninitialized value (T6746)
->       BMP loader: Fix infinite loop with invalid bmp images (T6749)
->       PNM loader: Simplify (fixing ASCII format parsing issues T6751)
->       BMP loader: Fix warnings found with -O3
->       Maximum image dimension should be 32767, not 32766
->       PNG loader: Correct various error handling cases
->       Add missing const to imlib_apply_filter() script argument
->       Warning fixes in imlib2_... programs
->       imlib2_view: Limit window dimensions to 32767
->       grab.c: Fix gcc8 warning
->       imlib2_conv.c: Fix gcc8 warning
->       1.5.1.
+Since these are for security, unsure if should go to staging first
+but if so please cherry-pick or rebase as seen fit.
+
+Similarly should be backported.
+
+###### Motivation for this change
+
+See commits for CVE's,
+and linked changelogs have more details.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50856
+base-commit: 5e788aedb330d95402c72f25b2ef5a72385c1123
