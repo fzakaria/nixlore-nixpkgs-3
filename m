@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: security updates
-Date: Tue, 20 Nov 2018 17:10:41 +0000
-Message-ID: <50846.c440352336@nixpkgs.nixlore.dev>
-In-Reply-To: <50846@nixpkgs.nixlore.dev>
-References: <50846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
+Date: Tue, 20 Nov 2018 17:11:50 +0000
+Message-ID: <50634.rc235092545@nixpkgs.nixlore.dev>
+In-Reply-To: <50634.rc234885874@nixpkgs.nixlore.dev>
+References: <50634@nixpkgs.nixlore.dev> <50634.rc234885874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50846#issuecomment-440352336
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#discussion_r235092545
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50846&attempt_id=cb7f9419-d112-43a0-8b5c-a6d5187db168)
+> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+> @@ -14,49 +12,40 @@
+> [...]
+>      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
+> -    sed -i -e "s|if (os.path.dirname(os.path.abspath(wormhole))|if not os.path.abspath(wormhole).startswith('/nix/store') and (os.path.dirname(os.path.abspath(wormhole))|" src/wormhole/test/test_cli.py
+> -
+> -    # magic-wormhole will attempt to find all available locales by running
+> -    # 'locale -a'.  If we're building on Linux, then this may result in us
+> -    # running the system's locale binary instead of the one from Nix, so let's
+> -    # ensure we patch this.
+> -    sed -i -e 's|getProcessOutputAndValue("locale"|getProcessOutputAndValue("${glibc}/bin/locale"|' src/wormhole/test/test_cli.py
 
-Attempted: openssl, openssl_1_1
-
-Partial log (click to expand)
-```
-checking for references to /build/ in /nix/store/g0zag49vk1yrd5fxy93fjbsgx159bhl7-openssl-1.1.1a...
-shrinking RPATHs of ELF executables and libraries in /nix/store/qbfvnlg8hxpdjbx3pm7npnzpkxrb07d9-openssl-1.1.1a-man
-gzipping man pages under /nix/store/qbfvnlg8hxpdjbx3pm7npnzpkxrb07d9-openssl-1.1.1a-man/share/man/
-patching script interpreter paths in /nix/store/qbfvnlg8hxpdjbx3pm7npnzpkxrb07d9-openssl-1.1.1a-man
-checking for references to /build/ in /nix/store/qbfvnlg8hxpdjbx3pm7npnzpkxrb07d9-openssl-1.1.1a-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/vgm30mxa6mdxxmy447kdlhbdiq9h8rhh-openssl-1.1.1a-debug
-patching script interpreter paths in /nix/store/vgm30mxa6mdxxmy447kdlhbdiq9h8rhh-openssl-1.1.1a-debug
-checking for references to /build/ in /nix/store/vgm30mxa6mdxxmy447kdlhbdiq9h8rhh-openssl-1.1.1a-debug...
-/nix/store/0r9ivn88ksi56llj1qrrw36qknvf6wrr-openssl-1.0.2q-bin
-/nix/store/ind0yfsspbf6a780451yq0dcd4gylcjp-openssl-1.1.1a-bin
-```
+not anymore we pass `glibcLocales` as buildInput and patch to `getProcessOutputAndValue` os.environ to honor it. I've checked that the tests affected are executed correctly
