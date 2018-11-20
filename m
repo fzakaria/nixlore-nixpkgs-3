@@ -1,15 +1,33 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni-plugins: 0.7.3 -> 0.7.4
-Date: Tue, 20 Nov 2018 20:24:38 +0000
-Message-ID: <50790.c440417359@nixpkgs.nixlore.dev>
-In-Reply-To: <50790@nixpkgs.nixlore.dev>
-References: <50790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Go cross compilation
+Date: Tue, 20 Nov 2018 20:26:53 +0000
+Message-ID: <50835.rc235157305@nixpkgs.nixlore.dev>
+In-Reply-To: <50835.rc234961808@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev> <50835.rc234961808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50790#issuecomment-440417359
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r235157305
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # Points to build platform
+> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
+> +    # The go build actually checks for CC=*/clang and does something different, so we don't
+> +    # just want the generic `cc` here.
+> +    CC=${if buildPackages.stdenv.isDarwin then
+> +        "${buildPackages.stdenv.cc}/bin/clang"
+> +      else
+> +        "${buildPackages.stdenv.cc}/bin/cc"}
+
+I think should be: 
+
+```
+depsBuildBuild = [ buildPackages.stdenv.cc ];
+```
+
+instead.
