@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 20 Nov 2018 10:16:44 +0000
-Message-ID: <50827.c440219513@nixpkgs.nixlore.dev>
-In-Reply-To: <50827@nixpkgs.nixlore.dev>
-References: <50827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Terraform 0.12.0-alpha2
+Date: Tue, 20 Nov 2018 10:21:13 +0000
+Message-ID: <50781.c440220889@nixpkgs.nixlore.dev>
+In-Reply-To: <50781@nixpkgs.nixlore.dev>
+References: <50781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50827#issuecomment-440219513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50781#issuecomment-440220889
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50827&attempt_id=cb71f7cd-7279-446e-aa4c-6982a484f131)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50781&attempt_id=e0802ef3-ef4d-4ae6-a3e8-98c6602cfdd2)
 
-Attempted: nixUnstable
+Attempted: terraform, terraform_0_12
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: terragrunt
 
 Partial log (click to expand)
 ```
-running test tests/signing.sh... [PASS]
-running test tests/run.sh... [PASS]
-running test tests/brotli.sh... [PASS]
-running test tests/pure-eval.sh... [PASS]
-running test tests/check.sh... [PASS]
-running test tests/plugins.sh... [PASS]
-running test tests/search.sh... [PASS]
-running test tests/nix-copy-ssh.sh... [PASS]
-All tests succeeded
-/nix/store/5hv8q0mzncl3czkb9jajbg3ymi8gbpm8-nix-2.2pre6526_9f99d624
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+/nix/store/vvarv292id3s0918wkjmb267zaaz1g48-terraform-0.11.10-bin
+/nix/store/nifiqjjd1yn9grq6hapsqs027b8l9qm5-terraform-0.12.0-alpha2-bin
 ```
