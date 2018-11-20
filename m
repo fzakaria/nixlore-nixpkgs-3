@@ -1,17 +1,34 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix haskellPackages.fltkhs
-Date: Tue, 20 Nov 2018 17:49:17 +0000
-Message-ID: <50828.r176896042@nixpkgs.nixlore.dev>
-In-Reply-To: <50828@nixpkgs.nixlore.dev>
-References: <50828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kpcli: fix wrong program name in prompt (#50845)
+Date: Tue, 20 Nov 2018 17:49:35 +0000
+Message-ID: <50850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50828#pullrequestreview-176896042
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50850
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-It's probably a good idea to target `haskell-updates` with this PR because it has the newly generated code for `hackage-packages.nix`.
+Addresses issue #50845.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50850
+base-commit: d3bdf3fe985aa637fac79bac55a21f1f7a655269
