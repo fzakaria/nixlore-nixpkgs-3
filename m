@@ -1,31 +1,27 @@
-From: "Richard Marko" <srk@48.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: don't modprobe if boot.isContainer is set
-Date: Tue, 20 Nov 2018 00:22:42 +0000
-Message-ID: <50809.patch.3ffda36356dd@nixpkgs.nixlore.dev>
-In-Reply-To: <50809@nixpkgs.nixlore.dev>
-References: <50809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
+Date: Tue, 20 Nov 2018 00:23:05 +0000
+Message-ID: <50741.rc234831127@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.patch.f87b172891aa@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.patch.f87b172891aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50809/commits/3ffda36356dd7b0fd41fb796b9a65f05f9f3a7a1
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234831127
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wireguard.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
+> @@ -1,20 +1,20 @@
+> [...]
+> +  inherit src;
+>  
+>    # Use makeStaticLibraries to enable creation of statically linked binaries
+>    buildInputs_libraries = [ openssl zlib sqlite libxml2 libyaml mysql.connector-c lmdb leveldb postgresql ];
+>    buildInputs_staticLibraries = map makeStaticLibraries buildInputs_libraries;
+>  
+> -  buildInputs = [ GAMBIT coreutils rsync bash ]
+> +  buildInputs = [ gambit coreutils rsync bash ]
 
-diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index 564632a85ae5..41aff1480a05 100644
---- a/nixos/modules/services/networking/wireguard.nix
-+++ b/nixos/modules/services/networking/wireguard.nix
-@@ -202,7 +202,7 @@ let
-         };
- 
-         script = ''
--          modprobe wireguard
-+          ${optionalString (!config.boot.isContainer) "modprobe wireguard"}
- 
-           ${values.preSetup}
- 
+`coreutils` should be always there.
