@@ -1,17 +1,24 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cantarell-fonts build broken (GNOME 3 dependency)
-Date: Tue, 20 Nov 2018 23:03:11 +0000
-Message-ID: <50855.c440460531@nixpkgs.nixlore.dev>
-In-Reply-To: <50855@nixpkgs.nixlore.dev>
-References: <50855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termonad: Add wrapper
+Date: Tue, 20 Nov 2018 23:04:29 +0000
+Message-ID: <50810.rc235201960@nixpkgs.nixlore.dev>
+In-Reply-To: <50810.rc234852513@nixpkgs.nixlore.dev>
+References: <50810@nixpkgs.nixlore.dev> <50810.rc234852513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50855#issuecomment-440460531
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#discussion_r235201960
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, so gobject-introspection's envHook might actually cause problems for cross compilation, at least when combined with `wrapGAppsHook`, as stuff in `nativeBuildInput` could end up in the wrappers.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -6483,6 +6483,11 @@ with pkgs;
+>  
+>    rush = callPackage ../shells/rush { };
+>  
+> +  termonad = callPackage ../shells/termonad {
 
-While gettext should probably be safe, as that's all done at compile time?
+Yeah, I think `termonad` is the better name as well.
+
+However, in this case I think it might be better to keep a similar naming scheme with other similar packages (`xmonad-with-packages` is the only one I know of), rather than using something different.
