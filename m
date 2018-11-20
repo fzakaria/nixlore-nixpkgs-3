@@ -1,31 +1,16 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
-Date: Tue, 20 Nov 2018 17:16:13 +0000
-Message-ID: <50747.c440354847@nixpkgs.nixlore.dev>
-In-Reply-To: <50747@nixpkgs.nixlore.dev>
-References: <50747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
+Date: Tue, 20 Nov 2018 17:17:01 +0000
+Message-ID: <50634.c440355193@nixpkgs.nixlore.dev>
+In-Reply-To: <50634@nixpkgs.nixlore.dev>
+References: <50634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-440354847
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#issuecomment-440355193
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=841a2a86-82e4-4a78-8e89-60df21abaa4c)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: traverso
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Reading a few threads, seems to be a problem with sandbox builds on darwin, even the darwin builders don't run with sandboxing enabled anymore. Tested on darwin (without sandbox) and Linux (with sandbox).
+Rebased and I believe is ready to be merged.
