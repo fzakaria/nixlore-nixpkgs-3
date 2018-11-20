@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GitHub unstable archive tracking issue
-Date: Thu, 15 Nov 2018 02:07:41 +0000
-Message-ID: <32997.c438889475@nixpkgs.nixlore.dev>
-In-Reply-To: <32997@nixpkgs.nixlore.dev>
-References: <32997@nixpkgs.nixlore.dev>
+Subject: Re: Convert remaining GNOME packages to meson
+Date: Tue, 20 Nov 2018 17:26:41 +0000
+Message-ID: <32803.c440359112@nixpkgs.nixlore.dev>
+In-Reply-To: <32803@nixpkgs.nixlore.dev>
+References: <32803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32997#issuecomment-438889475
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32803#issuecomment-440359112
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgs/development/tools/geckodriver/default.nix switched to  fetchFromGitHub in 452f9ca8eff7ab8d55998b005caf2f22e39d9abc.
+NOTE: `gnome3.grilo` was not includded in the heading list. [Blocker](https://gitlab.gnome.org/GNOME/grilo/issues/4#note_268302) resolved, upstream includded `meson` files in the tarball.
