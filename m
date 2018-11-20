@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.7.1 -> 2.7.2
-Date: Tue, 20 Nov 2018 09:40:18 +0000
-Message-ID: <50812.merged.1542706818@nixpkgs.nixlore.dev>
-In-Reply-To: <50812@nixpkgs.nixlore.dev>
-References: <50812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-file-transfer: 3.6 -> 3.7
+Date: Tue, 20 Nov 2018 09:40:44 +0000
+Message-ID: <50818.c440207575@nixpkgs.nixlore.dev>
+In-Reply-To: <50818@nixpkgs.nixlore.dev>
+References: <50818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50812
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50818#issuecomment-440207575
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c5e528f27840e81f3e0df0f2fd63941db2b332e.
+Works
