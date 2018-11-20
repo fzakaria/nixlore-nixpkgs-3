@@ -1,27 +1,27 @@
 From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Tue, 20 Nov 2018 03:43:40 +0000
-Message-ID: <50741.rc234860703@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.rc234831127@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.rc234831127@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 03:47:52 +0000
+Message-ID: <50741.rc234861209@nixpkgs.nixlore.dev>
+In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
+References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234860703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r234861209
 X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gerbil/build.nix b/pkgs/development/compilers/gerbil/build.nix
-> @@ -1,20 +1,20 @@
+> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +  inherit src;
+> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
+> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
+> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
+> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
+>    };
 >  
->    # Use makeStaticLibraries to enable creation of statically linked binaries
->    buildInputs_libraries = [ openssl zlib sqlite libxml2 libyaml mysql.connector-c lmdb leveldb postgresql ];
->    buildInputs_staticLibraries = map makeStaticLibraries buildInputs_libraries;
->  
-> -  buildInputs = [ GAMBIT coreutils rsync bash ]
-> +  buildInputs = [ gambit coreutils rsync bash ]
+> -  buildInputs = [ autoconf ];
+> +  buildInputs = [ autoconf git ];
 
-OK, I removed it and the package still builds. Thanks!
+I'll mark as resolved: I don't currently have the time or skills to work on a recipe that supports cross-compilation, and I don't believe anyone else has the interest.
