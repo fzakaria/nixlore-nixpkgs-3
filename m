@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
-Date: Tue, 20 Nov 2018 10:15:22 +0000
-Message-ID: <50827.c440219076@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 10:16:44 +0000
+Message-ID: <50827.c440219513@nixpkgs.nixlore.dev>
 In-Reply-To: <50827@nixpkgs.nixlore.dev>
 References: <50827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50827#issuecomment-440219076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50827#issuecomment-440219513
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50827&attempt_id=d5f77171-6044-4f6c-a639-f7f7f6628f62)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50827&attempt_id=cb71f7cd-7279-446e-aa4c-6982a484f131)
 
 Attempted: nixUnstable
 
@@ -27,5 +27,5 @@ running test tests/plugins.sh... [PASS]
 running test tests/search.sh... [PASS]
 running test tests/nix-copy-ssh.sh... [PASS]
 All tests succeeded
-/nix/store/wynzjgs825m3zfhm3v2qsd4c284gfzd5-nix-2.2pre6526_9f99d624
+/nix/store/5hv8q0mzncl3czkb9jajbg3ymi8gbpm8-nix-2.2pre6526_9f99d624
 ```
