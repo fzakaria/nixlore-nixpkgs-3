@@ -1,22 +1,24 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add Mindforger-1.48
-Date: Tue, 20 Nov 2018 22:18:26 +0000
-Message-ID: <50851.rc235190107@nixpkgs.nixlore.dev>
-In-Reply-To: <50851.rc235189122@nixpkgs.nixlore.dev>
-References: <50851@nixpkgs.nixlore.dev> <50851.rc235189122@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 22:19:43 +0000
+Message-ID: <50851.c440449840@nixpkgs.nixlore.dev>
+In-Reply-To: <50851@nixpkgs.nixlore.dev>
+References: <50851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50851#discussion_r235190107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50851#issuecomment-440449840
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/mindforger/default.nix b/pkgs/applications/editors/mindforger/default.nix
-> @@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
->  
->    doCheck = true;
->  
-> +  enableParallelBuilding = true ;
+> @dtzWill Thanks! How `.desktop` can be fixed?
 
-Oh, I missed that! Good to know for sure, thanks!
+Something like:
+```
+substituteInPlace path-to-it.desktop --replace /usr "$out"
+```
+
+Maybe?
+
+I would expect it's just hard-coded so it can be done during postPatch -- which is nice to see if it's fixed without needing to build first :D.
