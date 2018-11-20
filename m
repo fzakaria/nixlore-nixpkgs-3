@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babeld: 1.8.3 -> 1.8.4
-Date: Tue, 20 Nov 2018 03:54:46 +0000
-Message-ID: <50825.c440129161@nixpkgs.nixlore.dev>
-In-Reply-To: <50825@nixpkgs.nixlore.dev>
-References: <50825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cairo: 1.15.14 -> 1.16.0
+Date: Tue, 20 Nov 2018 04:02:46 +0000
+Message-ID: <50821.c440130302@nixpkgs.nixlore.dev>
+In-Reply-To: <50821@nixpkgs.nixlore.dev>
+References: <50821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50825#issuecomment-440129161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50821#issuecomment-440130302
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50825&attempt_id=139b78cd-fd5c-48b7-bfab-12064e4d561c)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50821&attempt_id=60e100ce-36e0-4c46-b5b4-98c62e8263a7)
 
-Attempted: babeld
+Attempted: cairo
 
 Partial log (click to expand)
 ```
-cp -f babeld.man /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4/share/man/man8/babeld.8
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4
-shrinking /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4/bin/babeld
-gzipping man pages under /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4/share/man/
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4/bin
-patching script interpreter paths in /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4
-checking for references to /build in /nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4...
-/nix/store/257mqx2h1hr1wlf26znxcvwsqp28i93h-babeld-1.8.4
+cannot build derivation '/nix/store/jhr5sabhf838h2y54djcgnjpyvwpwpwh-apple-framework-CoreServices.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/r7hlq4f422bc10kb53xb7a7swskpq3ha-apple-framework-CoreText.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/8w1hvaa9qmq2g6f0kzwvvw35ij8l8bv4-apple-framework-ImageIO.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/98jnz8rg3ffv42i2pqynyjilrg2ydyav-apple-framework-ApplicationServices.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/93rqjz7qaicjcbdydaxrndfb9w1i144q-apple-framework-CoreVideo.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/1arbihk8801ghg1mx6zyb9a47v3d2g6s-apple-framework-Foundation.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/yfmjhipk4jrc8fzy2p47hghq84rlaxl8-apple-framework-QuartzCore.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/wwpng508v6ys40icg4sx511lb4g9xyf4-apple-framework-Carbon.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/gxfi5fkl4gk9qg52lja8495dxgwh8m29-cairo-1.16.0.drv': 17 dependencies couldn't be built
+error: build of '/nix/store/gxfi5fkl4gk9qg52lja8495dxgwh8m29-cairo-1.16.0.drv' failed
 ```
