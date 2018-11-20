@@ -1,48 +1,29 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd: Provide apparmor_parser
-Date: Tue, 20 Nov 2018 06:48:51 +0000
-Message-ID: <50831.patch.291499d10ea3@nixpkgs.nixlore.dev>
-In-Reply-To: <50831@nixpkgs.nixlore.dev>
-References: <50831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.magic-wormhole: 0.10.5 -> 0.11.2
+Date: Tue, 20 Nov 2018 06:50:22 +0000
+Message-ID: <50634.rc234885874@nixpkgs.nixlore.dev>
+In-Reply-To: <50634.patch.a92b26c11f90@nixpkgs.nixlore.dev>
+References: <50634@nixpkgs.nixlore.dev> <50634.patch.a92b26c11f90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50831/commits/291499d10ea380a6029e56f8492a1b5df3ee515b
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50634#discussion_r234885874
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, lxd would complain about apparmor_parser being missing:
+> diff --git a/pkgs/development/python-modules/magic-wormhole/default.nix b/pkgs/development/python-modules/magic-wormhole/default.nix
+> @@ -14,49 +12,40 @@
+> [...]
+>      sed -i -e "s|'ifconfig'|'${nettools}/bin/ifconfig'|" src/wormhole/ipaddrs.py
+> -    sed -i -e "s|if (os.path.dirname(os.path.abspath(wormhole))|if not os.path.abspath(wormhole).startswith('/nix/store') and (os.path.dirname(os.path.abspath(wormhole))|" src/wormhole/test/test_cli.py
+> -
+> -    # magic-wormhole will attempt to find all available locales by running
+> -    # 'locale -a'.  If we're building on Linux, then this may result in us
+> -    # running the system's locale binary instead of the one from Nix, so let's
+> -    # ensure we patch this.
+> -    sed -i -e 's|getProcessOutputAndValue("locale"|getProcessOutputAndValue("${glibc}/bin/locale"|' src/wormhole/test/test_cli.py
 
-lxd[1037]: lvl=warn msg="AppArmor support has been disabled because 'apparmor_parser' couldn't be found" t=2018-11-19T18:32:47-0800
+I think we still need this as the point `running the system's locale binary instead of the one from Nix` should still stand right?
 
-We need to provide a wrapped apparmor_parser that knows where to find
-<tunables/global>, which is #included by lxd’s generated profiles.
-
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/tools/admin/lxd/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/tools/admin/lxd/default.nix b/pkgs/tools/admin/lxd/default.nix
-index 09c29517af40..9eb249bc5879 100644
---- a/pkgs/tools/admin/lxd/default.nix
-+++ b/pkgs/tools/admin/lxd/default.nix
-@@ -2,6 +2,7 @@
- , makeWrapper, acl, rsync, gnutar, xz, btrfs-progs, gzip, dnsmasq
- , squashfsTools, iproute, iptables, ebtables, libcap, dqlite
- , sqlite-replication
-+, writeShellScriptBin, apparmor-profiles, apparmor-parser
- }:
- 
- buildGoPackage rec {
-@@ -31,6 +32,9 @@ buildGoPackage rec {
- 
-     wrapProgram $bin/bin/lxd --prefix PATH ":" ${stdenv.lib.makeBinPath [
-       acl rsync gnutar xz btrfs-progs gzip dnsmasq squashfsTools iproute iptables ebtables
-+      (writeShellScriptBin "apparmor_parser" ''
-+        exec '${apparmor-parser}/bin/apparmor_parser' -I '${apparmor-profiles}/etc/apparmor.d' "$@"
-+      '')
-     ]}
-   '';
- 
+But a patch with `substituteAll` would be better.
