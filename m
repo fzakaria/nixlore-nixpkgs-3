@@ -1,31 +1,23 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 20 Nov 2018 00:51:57 +0000
-Message-ID: <50212.c440096023@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 00:57:11 +0000
+Message-ID: <50212.c440097067@nixpkgs.nixlore.dev>
 In-Reply-To: <50212@nixpkgs.nixlore.dev>
 References: <50212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-440096023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-440097067
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=e4af9657-1e1e-4b2e-bab1-ddca04b5ab28)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=b524aacd-98b5-4f75-8cd1-7270e8a04978)
 
 Attempted: qemu, talloc
 
 Partial log (click to expand)
 ```
-checking for references to /build in /nix/store/7iww4d7acalw05ikxbhprnyj15dlfsc9-qemu-3.0.0...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/p9akxn2sfy4wkhqdqa3li97pc6jaz3r1-binutils-2.30/bin/strip
-/nix/store/7iww4d7acalw05ikxbhprnyj15dlfsc9-qemu-3.0.0
-/nix/store/0hnlzq0rhnbiz6j2f1yjx3hhv91hx3x0-talloc-2.1.14
+/nix/store/6wnyr7qpcihmi725548z7m2v6m68j51b-qemu-3.0.0
+/nix/store/aaq57h07ph8fxj1aqlwhzpwhszwqjmzr-talloc-2.1.14
 ```
