@@ -1,38 +1,93 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix haskellPackages.fltkhs
-Date: Tue, 20 Nov 2018 04:18:53 +0000
-Message-ID: <50828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fltk: add version 1.4.x-r13121
+Date: Tue, 20 Nov 2018 04:18:54 +0000
+Message-ID: <50828.patch.5b6b8a3337b7@nixpkgs.nixlore.dev>
+In-Reply-To: <50828@nixpkgs.nixlore.dev>
+References: <50828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50828/commits/5b6b8a3337b7b7ba11c12484cb1f8fde909ce84c
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`haskellPackages.fltkhs` was marked as broken. It apparently requires FLTK >= 1.4 (see https://github.com/deech/fltkhs/issues/93), which we didn't have yet. As far as I can tell, FLTK 1.4 isn't actually released yet, so I didn't think it was appropriate to *replace* the FLTK 1.3 package that we already have, so I added a new version. This fixes the Haskell package.
-
-While I was at it, I also added the dependencies required to enable OpenGL support in fltkhs.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/fltk/1.4.nix | 52 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  4 ++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/libraries/fltk/1.4.nix
 
-/cc @deech
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50828
-base-commit: a041dc8ab71fc8f68dbee689453c1087ab424210
+diff --git a/pkgs/development/libraries/fltk/1.4.nix b/pkgs/development/libraries/fltk/1.4.nix
+new file mode 100644
+index 000000000000..5d6397c6a1b6
+--- /dev/null
++++ b/pkgs/development/libraries/fltk/1.4.nix
+@@ -0,0 +1,52 @@
++{ stdenv, fetchurl, pkgconfig, xlibsWrapper, inputproto, libXi
++, freeglut, libGLU_combined, libjpeg, zlib, libXft, libpng
++, libtiff, freetype, cf-private, Cocoa, AGL, GLUT
++}:
++
++let
++  version = "1.4.x-r13121";
++in stdenv.mkDerivation {
++  name = "fltk-${version}";
++
++  src = fetchurl {
++    url = "http://fltk.org/pub/fltk/snapshots/fltk-${version}.tar.gz";
++    sha256 = "1v8wxvxcbk99i82x2v5fpqg5vj8n7g8a38g30ry7nzcjn5sf3r63";
++  };
++
++  preConfigure = "make clean";
++
++  patches = stdenv.lib.optionals stdenv.isDarwin [ ./nsosv.patch ];
++
++  nativeBuildInputs = [ pkgconfig ];
++
++  buildInputs = [
++    libGLU_combined
++    libjpeg
++    zlib
++    libpng
++    libXft
++  ];
++
++  configureFlags = [
++    "--enable-gl"
++    "--enable-largefile"
++    "--enable-shared"
++    "--enable-threads"
++    "--enable-xft"
++  ];
++
++  propagatedBuildInputs = [ inputproto ]
++    ++ (if stdenv.isDarwin
++        then [ Cocoa AGL GLUT freetype libtiff cf-private  /* Needed for NSDefaultRunLoopMode */ ]
++        else [ xlibsWrapper libXi freeglut ]);
++
++  enableParallelBuilding = true;
++
++  meta = {
++    description = "A C++ cross-platform lightweight GUI library";
++    homepage = http://www.fltk.org;
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
++    license = stdenv.lib.licenses.gpl2;
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42da2b7d7123..cab8e6476dec 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9601,6 +9601,10 @@ with pkgs;
+     inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) Cocoa AGL GLUT;
+   };
++  fltk14 = callPackage ../development/libraries/fltk/1.4.nix {
++    inherit (darwin) cf-private;
++    inherit (darwin.apple_sdk.frameworks) Cocoa AGL GLUT;
++  };
+   fltk = self.fltk13;
+ 
+   flyway = callPackage ../development/tools/flyway { };
