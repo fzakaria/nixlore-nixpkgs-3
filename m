@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ntp default restrictions
-Date: Tue, 20 Nov 2018 16:08:33 +0000
-Message-ID: <50762.rc235066449@nixpkgs.nixlore.dev>
-In-Reply-To: <50762.patch.7b8b53938bd2@nixpkgs.nixlore.dev>
-References: <50762@nixpkgs.nixlore.dev> <50762.patch.7b8b53938bd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: security updates
+Date: Tue, 20 Nov 2018 16:10:26 +0000
+Message-ID: <50846.c440329510@nixpkgs.nixlore.dev>
+In-Reply-To: <50846@nixpkgs.nixlore.dev>
+References: <50846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762#discussion_r235066449
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50846#issuecomment-440329510
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
-> @@ -109,6 +109,15 @@
->        without Syncthing resetting the permission on every start.
->      </para>
->     </listitem>
-> +   <listitem>
-> +    <para>
-> +      The <literal>ntp</literal> module now has sane default restrictions.
-
-Can you also mention the DNS reflector stuff here?
+They are low-severity, and probably staging should be ok.
