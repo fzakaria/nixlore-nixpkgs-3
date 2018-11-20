@@ -1,23 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Tue, 20 Nov 2018 00:57:11 +0000
-Message-ID: <50212.c440097067@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvisor: init at 2018-11-10
+Date: Tue, 20 Nov 2018 01:15:54 +0000
+Message-ID: <50218.rc234840101@nixpkgs.nixlore.dev>
+In-Reply-To: <50218.rc234571015@nixpkgs.nixlore.dev>
+References: <50218@nixpkgs.nixlore.dev> <50218.rc234571015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-440097067
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50218#discussion_r234840101
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=b524aacd-98b5-4f75-8cd1-7270e8a04978)
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +
+> +      # Find git repositories and remove the `.git` directory entirely; Bazel
+> +      # appears to work just fine, and this is a major source of
+> +      # nondeterminism.
+> +      find "$outputBase/external" -name '.git' -type d -exec rm -rf {} '+'
+> +
+> +      # Convert symbolic links to relative ones
+> +      ( cd "$outputBase/external" && symlinks -cr . )
 
-Attempted: qemu, talloc
+It's mentioned in the online manpage [here](https://linux.die.net/man/8/symlinks):
 
-Partial log (click to expand)
 ```
-/nix/store/6wnyr7qpcihmi725548z7m2v6m68j51b-qemu-3.0.0
-/nix/store/aaq57h07ph8fxj1aqlwhzpwhszwqjmzr-talloc-2.1.14
+-c      convert absolute links (within the same filesystem) to relative links.
+        This permits links to maintain their validity regardless of the mount
+        point used for the filesystem -- a desirable setup in most cases. This
+        option also causes any messy links to be cleaned up, and, if -s was
+        also specified, then lengthy links are also shortened. Links affected
+        by -c are prefixed with changed in the output.  
 ```
