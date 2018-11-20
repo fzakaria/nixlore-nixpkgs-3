@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] termonad: Add wrapper
-Date: Tue, 20 Nov 2018 00:59:35 +0000
-Message-ID: <50810.c440097518@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 00:59:53 +0000
+Message-ID: <50810.c440097565@nixpkgs.nixlore.dev>
 In-Reply-To: <50810@nixpkgs.nixlore.dev>
 References: <50810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#issuecomment-440097518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#issuecomment-440097565
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50810&attempt_id=929c1575-1cdf-40fb-8240-79f64324cc61)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50810&attempt_id=d46f53cf-7683-4c91-ba96-f40b81210c5d)
 
 Attempted: termonad
 
 Partial log (click to expand)
 ```
-CallStack (from HasCallStack):
-  error, called at lib/Data/GI/CodeGen/LibGIRepository.hs:167:8 in haskell-gi-0.21.5-8TMPbZXMdzR6DkzsG709n8:Data.GI.CodeGen.LibGIRepository
-builder for '/nix/store/6qpi0yv2pd9533ffabs9lddmr51m1fip-gi-gdkpixbuf-2.0.16.drv' failed with exit code 1
-cannot build derivation '/nix/store/ibhcqy0sppb0hrcxymazwndjgibf9p3j-gi-gdk-3.0.16.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/wwbc4wd5p70dbhyh27yj5cz8bc8jymad-gi-gtk-3.0.26.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/r1ggxjdlnfpy5g21wk6rkjn972qjjdi0-gi-vte-2.91.19.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/hfndigsvrksl5zymva0qy62bdxsg680s-termonad-1.0.0.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/8s8xg5cqkvw2j5d5rf3w1krxgnpmjr5x-ghc-8.4.4-with-packages.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/cf15q4yv5dim42z0f8b03wsvjih6fhwz-termonad-with-packages-8.4.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/cf15q4yv5dim42z0f8b03wsvjih6fhwz-termonad-with-packages-8.4.4.drv' failed
+Warning: haddock-interfaces: /nix/store/w3zbgn9mq7210vqbw3n1r4vb158lv3v4-gi-atk-2.0.15/share/doc/x86_64-linux-ghc-8.4.4/gi-atk-2.0.15/html/gi-atk.haddock doesn't exist or isn't a file
+Warning: haddock-html: /nix/store/w3zbgn9mq7210vqbw3n1r4vb158lv3v4-gi-atk-2.0.15/share/doc/x86_64-linux-ghc-8.4.4/gi-atk-2.0.15/html doesn't exist or isn't a directory
+Warning: haddock-interfaces: /nix/store/pkc2m4zz4r87yb28rypjccdmggc44asl-gi-cairo-1.0.17/share/doc/x86_64-linux-ghc-8.4.4/gi-cairo-1.0.17/html/gi-cairo.haddock doesn't exist or isn't a file
+Warning: haddock-html: /nix/store/pkc2m4zz4r87yb28rypjccdmggc44asl-gi-cairo-1.0.17/share/doc/x86_64-linux-ghc-8.4.4/gi-cairo-1.0.17/html doesn't exist or isn't a directory
+Warning: haddock-interfaces: /nix/store/1hy32shqhb6yxwwcwznvxz09101b26wq-gi-gobject-2.0.16/share/doc/x86_64-linux-ghc-8.4.4/gi-gobject-2.0.16/html/gi-gobject.haddock doesn't exist or isn't a file
+Warning: haddock-html: /nix/store/1hy32shqhb6yxwwcwznvxz09101b26wq-gi-gobject-2.0.16/share/doc/x86_64-linux-ghc-8.4.4/gi-gobject-2.0.16/html doesn't exist or isn't a directory
+Warning: haddock-interfaces: /nix/store/4gyj9as8ajb2cqldpp5mi3s9lhid7fl9-haskell-gi-overloading-1.0/share/doc/x86_64-linux-ghc-8.4.4/haskell-gi-overloading-1.0/html/haskell-gi-overloading.haddock doesn't exist or isn't a file
+Warning: haddock-html: /nix/store/4gyj9as8ajb2cqldpp5mi3s9lhid7fl9-haskell-gi-overloading-1.0/share/doc/x86_64-linux-ghc-8.4.4/haskell-gi-overloading-1.0/html doesn't exist or isn't a directory
+building '/nix/store/yrw3l7fv9r75al0m7nnjyh20a1mm5cg4-termonad-with-packages-8.4.4.drv'...
+/nix/store/hs5rmd9aw6gn538z8kq8dz8pq2b5lhcl-termonad-with-packages-8.4.4
 ```
