@@ -1,31 +1,23 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-file-transfer: 3.6 -> 3.7
-Date: Tue, 20 Nov 2018 02:51:08 +0000
-Message-ID: <50818.c440118439@nixpkgs.nixlore.dev>
-In-Reply-To: <50818@nixpkgs.nixlore.dev>
-References: <50818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termonad: Add wrapper
+Date: Tue, 20 Nov 2018 02:51:17 +0000
+Message-ID: <50810.rc234854147@nixpkgs.nixlore.dev>
+In-Reply-To: <50810@nixpkgs.nixlore.dev>
+References: <50810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50818#issuecomment-440118439
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50810#discussion_r234854147
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50818&attempt_id=13577dd4-1fac-4792-874b-f084e4a3d0e0)
+> diff --git a/pkgs/shells/termonad/default.nix b/pkgs/shells/termonad/default.nix
+> @@ -0,0 +1,19 @@
+> +{ stdenv, ghcWithPackages, makeWrapper, packages }:
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: android-file-transfer
+It would be great to have a default argument on `packages`.  Something like `(pkgSet: [])`.  That way people wouldn't necessarily have to give a `packages` argument.  
 
-Partial log (click to expand)
-```
+It would also be nice to have a little documentation at the top of this file explaining what the `packages` argument is and some examples of passing stuff to it.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+I'd say most(?) Termonad users will want the `colour` and `lens` packages to be available for use in their Termonad config file.
