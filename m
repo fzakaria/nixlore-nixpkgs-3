@@ -1,29 +1,32 @@
-From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
-Date: Tue, 20 Nov 2018 18:16:06 +0000
-Message-ID: <50747.rc235114879@nixpkgs.nixlore.dev>
-In-Reply-To: <50747.rc235107753@nixpkgs.nixlore.dev>
-References: <50747@nixpkgs.nixlore.dev> <50747.rc235107753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Mindforger-1.48
+Date: Tue, 20 Nov 2018 18:21:47 +0000
+Message-ID: <50851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#discussion_r235114879
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50851
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/traverso/default.nix b/pkgs/applications/audio/traverso/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  name = "traverso-${version}";
-> +  version = "0.49.5";
-> +
-> +  src = fetchgit {
-> +    url = "https://git.savannah.gnu.org/git/traverso.git";
-> +    rev = "2e215feaa9aebe104658c14d1820abdece7fb287";
+###### Add another package for nixpkgs users
 
-haha aye it is. Mostly adding for some software archeology.
+###### Things done
 
-I'll switch it to fetchurl . That has the 49.5 set in CMakeLists.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50851
+base-commit: 9613310f82c59dc94cac10539ecbb450320a5ee6
