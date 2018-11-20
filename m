@@ -1,36 +1,17 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome3 enables networkmanager, which disables useDHCP, which breaks initrd network
-Date: Tue, 20 Nov 2018 07:39:37 +0000
-Message-ID: <50832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twemoji-color-font: 1.4 -> 11.2.0
+Date: Tue, 20 Nov 2018 08:06:35 +0000
+Message-ID: <50775.c440180094@nixpkgs.nixlore.dev>
+In-Reply-To: <50775@nixpkgs.nixlore.dev>
+References: <50775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50832
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50775#issuecomment-440180094
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This is weird. It should return the exact same result as x86-64 since it's just assets..
 
-On a system with initrd networking configured with DHCP, if you change `services.xserver.desktopManager.gnome3.enable` to `true`, suddenly
-
-* nixos/modules/services/x11/desktop-managers/gnome3.nix defaults `networking.networkmanager.enable` to `true`,
-* so nixos/modules/services/networking/networkmanager.nix forces `networking.useDHCP` to `false`,
-* so nixos/modules/system/boot/initrd-network.nix refuses to run `udhcpc`,
-* so the initrd environment has no networking.
-
-You might agree that this is a surprising consequence of enabling a desktop environment.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 18.09.1373.50fb6820759 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1373.50fb6820759"`
- - channels(anders): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50832
+Maybe it exhausted the resources of the arm machine? Is there a way to try a rebuild with more?
