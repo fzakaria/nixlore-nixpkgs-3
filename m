@@ -1,27 +1,31 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgconf: init at 1.5.4
-Date: Tue, 20 Nov 2018 09:46:06 +0000
-Message-ID: <50771.rc234931376@nixpkgs.nixlore.dev>
-In-Reply-To: <50771.rc234762013@nixpkgs.nixlore.dev>
-References: <50771@nixpkgs.nixlore.dev> <50771.rc234762013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: 7.6.8 -> 8.0.0
+Date: Tue, 20 Nov 2018 09:54:39 +0000
+Message-ID: <50827.c440212406@nixpkgs.nixlore.dev>
+In-Reply-To: <50827@nixpkgs.nixlore.dev>
+References: <50827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50771#discussion_r234931376
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50827#issuecomment-440212406
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/pkgconf/default.nix b/pkgs/development/tools/misc/pkgconf/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  autogenPhase = ''
-> +    ./autogen.sh
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Package compiler and linker metadata toolkit";
-> +    homepage = https://git.dereferenced.org/pkgconf/pkgconf;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50827&attempt_id=0f2b7e58-4e50-4a0f-a9b0-93203432dd34)
 
-Any more concerns on this? The rest should be fixed.
+Attempted: nixStable
+
+Partial log (click to expand)
+```
+running test tests/signing.sh... [PASS]
+running test tests/run.sh... [PASS]
+running test tests/brotli.sh... [PASS]
+running test tests/pure-eval.sh... [PASS]
+running test tests/check.sh... [PASS]
+running test tests/plugins.sh... [PASS]
+running test tests/search.sh... [PASS]
+running test tests/nix-copy-ssh.sh... [PASS]
+All tests succeeded
+/nix/store/ydyzkis2w87bsz1d2y7d9j44b3c72d6y-nix-2.1.3
+```
