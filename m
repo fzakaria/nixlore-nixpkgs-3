@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python36Packages.cvxopt: 1.2.1 -> 1.2.2
-Date: Tue, 20 Nov 2018 12:46:38 +0000
-Message-ID: <49994.c440261147@nixpkgs.nixlore.dev>
+Date: Tue, 20 Nov 2018 12:59:32 +0000
+Message-ID: <49994.c440264854@nixpkgs.nixlore.dev>
 In-Reply-To: <49994@nixpkgs.nixlore.dev>
 References: <49994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-440261147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49994#issuecomment-440264854
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=088e5626-d9b7-4771-a4ab-bd2d1507d442)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49994&attempt_id=206af935-214c-4632-8f98-e3991aaa78aa)
 
 Attempted: suitesparse
 
 Partial log (click to expand)
 ```
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libldl.2.2.6.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libmetis.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/librbio.2.2.6.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libspqr.2.0.8.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libsuitesparse.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libsuitesparseconfig.5.3.0.dylib: fixing dylib
-/nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib/libumfpack.5.7.7.dylib: fixing dylib
-strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0/lib
-patching script interpreter paths in /nix/store/rpy2fxqjx1p9znl02qs8zjr982a6icl0-suitesparse-5.3.0
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libcamd.so.2.4.6
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libccolamd.so.2.9.6
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libbtf.so.1.2.6
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libamd.so.2.4.6
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libmetis.so
+shrinking /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib/libsuitesparseconfig.so.5.3.0
+strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0/lib
+patching script interpreter paths in /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0
+checking for references to /build in /nix/store/i5iqdd4y450x69idx7xh9f75gasgndjn-suitesparse-5.3.0...
 ```
