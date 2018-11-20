@@ -1,37 +1,17 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-generate-config can write incorrect unionfs
-Date: Tue, 20 Nov 2018 17:32:45 +0000
-Message-ID: <50848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-tools: 0.0.20181018 -> 0.0.20181119
+Date: Tue, 20 Nov 2018 17:33:09 +0000
+Message-ID: <50833.r176889233@nixpkgs.nixlore.dev>
+In-Reply-To: <50833@nixpkgs.nixlore.dev>
+References: <50833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50848
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50833#pullrequestreview-176889233
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-As of NixOS 18.09 `nixos-generate-config` can write an incorrect unionfs mount when used on the livecd without `--root /mnt`
-
-```
-  fileSystems."/nix/store" =
-    { device = "unionfs";
-      fsType = "fuse.unionfs";
-    };
-```
-
-Here is the whole thing: https://gist.github.com/cyounkins/7b56d15576935cda5102be46edf43c4f
-
-### Steps to reproduce
-
-1. Boot the livecd
-2. `nixos-generate-config`
-3. Observe the written hardware configuration
-
-It should be incorrect to specify `device = "unionfs"` without union directories. Maybe we could also warn if we think the invocation is incorrect.
-
-Some authors of the script: @edolstra @wizeman
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50848
+Reviewed-by: davidak <davidak@users.noreply.github.com>
