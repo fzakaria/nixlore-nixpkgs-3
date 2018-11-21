@@ -1,36 +1,36 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] arm-trusted-firmware: correctly handle version overrides
-Date: Wed, 21 Nov 2018 11:45:21 +0000
-Message-ID: <50876.patch.0e381e084e1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] modem-manager: don't define inconsistent pname
+Date: Wed, 21 Nov 2018 11:45:22 +0000
+Message-ID: <50876.patch.914392c646c5@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/0e381e084e1b2f6c6ca9e5d75620a7049ef4947f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/914392c646c57c4d24baaa3f40ffefe1aaf52445
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/arm-trusted-firmware/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/networking/modem-manager/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
-index 868d60d6d322..6bfaa2a2f274 100644
---- a/pkgs/misc/arm-trusted-firmware/default.nix
-+++ b/pkgs/misc/arm-trusted-firmware/default.nix
-@@ -6,11 +6,12 @@ let
-             , platform
-             , extraMakeFlags ? []
-             , extraMeta ? {}
-+            , version ? "1.5"
-             , ... } @ args:
-            stdenv.mkDerivation (rec {
+diff --git a/pkgs/tools/networking/modem-manager/default.nix b/pkgs/tools/networking/modem-manager/default.nix
+index 6ca8c8925621..15ec2ef41cd7 100644
+--- a/pkgs/tools/networking/modem-manager/default.nix
++++ b/pkgs/tools/networking/modem-manager/default.nix
+@@ -3,11 +3,11 @@
  
-     name = "arm-trusted-firmware-${platform}-${version}";
--    version = "1.5";
-+    inherit version;
+ stdenv.mkDerivation rec {
+   name = "modem-manager-${version}";
+-  pname = "ModemManager";
+   version = "1.7.990";
  
-     src = fetchFromGitHub {
-       owner = "ARM-software";
++  package = "ModemManager";
+   src = fetchurl {
+-    url = "https://www.freedesktop.org/software/${pname}/${pname}-${version}.tar.xz";
++    url = "https://www.freedesktop.org/software/${package}/${package}-${version}.tar.xz";
+     sha256 = "1v4hixmghlrw7w4ajq2x4k62js0594h223d0yma365zwqr7hjrfl";
+   };
+ 
