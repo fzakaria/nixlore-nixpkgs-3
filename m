@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethtool: 4.18 -> 4.19
-Date: Wed, 21 Nov 2018 09:40:07 +0000
-Message-ID: <50753.closed.1542793207@nixpkgs.nixlore.dev>
-In-Reply-To: <50753@nixpkgs.nixlore.dev>
-References: <50753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easysnap: 2018-10-28 -> 2018-11-20
+Date: Wed, 21 Nov 2018 09:40:18 +0000
+Message-ID: <50830.r177148168@nixpkgs.nixlore.dev>
+In-Reply-To: <50830@nixpkgs.nixlore.dev>
+References: <50830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50753
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50830#pullrequestreview-177148168
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: timokau <timokau@users.noreply.github.com>
