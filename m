@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
-Date: Wed, 21 Nov 2018 21:38:04 +0000
-Message-ID: <50747.c440818105@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 21:39:45 +0000
+Message-ID: <50747.c440818550@nixpkgs.nixlore.dev>
 In-Reply-To: <50747@nixpkgs.nixlore.dev>
 References: <50747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-440818105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-440818550
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=d039c469-689f-429d-a98a-5d7682e9d10e)
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=04f53087-b175-4418-bad3-d701cd3a7211)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: traverso
+Attempted: traverso
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
+-- Using unsigned short
+-- Check if the system is big endian - little endian
+CMake Error at CMakeLists.txt:134 (MESSAGE):
+  Program pkg-config not found
 
 
+-- Configuring incomplete, errors occurred!
+See also "/build/traverso-0.49.5/build/CMakeFiles/CMakeOutput.log".
+builder for '/nix/store/nlprwvliq9wnlcmbbn74ap57l4g067hj-traverso-0.49.5.drv' failed with exit code 1
+error: build of '/nix/store/nlprwvliq9wnlcmbbn74ap57l4g067hj-traverso-0.49.5.drv' failed
 ```
