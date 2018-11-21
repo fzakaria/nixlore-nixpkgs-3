@@ -1,20 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Rust cross compilation
-Date: Wed, 21 Nov 2018 12:00:18 +0000
-Message-ID: <50866.c440638815@nixpkgs.nixlore.dev>
-In-Reply-To: <50866@nixpkgs.nixlore.dev>
-References: <50866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
+Date: Wed, 21 Nov 2018 12:07:08 +0000
+Message-ID: <50858.c440640463@nixpkgs.nixlore.dev>
+In-Reply-To: <50858@nixpkgs.nixlore.dev>
+References: <50858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866#issuecomment-440638815
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-440640463
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mhm, I currently stuck at this fix-point stuff that is used to create `buildRustPackage`. It somehow puts a non-native rustc/cargo into `nativeBuildInputs`:
-
-```
-nix-repl> pkgsCross.aarch64-multiplatform.fd.nativeBuildInputs
-[ «derivation /nix/store/d9abfxjb0icbjg7k8j62pasgdj7s8zwl-git-2.19.1.drv» «derivation /nix/store/gnvkwv8mls6a2n4bpw3xdpp6fh1d1lyc-cargo-1.30.0-aarch64-unknown-linux-gnu.drv» «derivation /nix/store/hibvax8p73n9imhi9ix7z55ka5hl47ai-rustc-1.30.1-aarch64-unknown-linux-gnu.drv» ]
-```
+Thanks for this work! It will need to be added to the Jupiter editor derivation https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/editors/jupyter. Most likely an `extensions.nix` will be added. Also some extensions are also python modules which will need to be figured out. I will have time this afternoon to look at that
