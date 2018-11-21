@@ -1,26 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] msbuild: init at 15.8
-Date: Wed, 21 Nov 2018 21:30:27 +0000
-Message-ID: <50842.rc235544178@nixpkgs.nixlore.dev>
-In-Reply-To: <50842@nixpkgs.nixlore.dev>
-References: <50842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add traverso: init at 0.49.5
+Date: Wed, 21 Nov 2018 21:38:04 +0000
+Message-ID: <50747.c440818105@nixpkgs.nixlore.dev>
+In-Reply-To: <50747@nixpkgs.nixlore.dev>
+References: <50747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#discussion_r235544178
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50747#issuecomment-440818105
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
-> @@ -76,6 +76,10 @@ stdenv.mkDerivation rec {
->    # [1] https://github.com/mono/mono/blob/master/scripts/gmcs.in
->    + ''
->      ln -s $out/bin/mcs $out/bin/gmcs
-> +  ''
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50747&attempt_id=d039c469-689f-429d-a98a-5d7682e9d10e)
 
-From the previous pr:
+The following builds were skipped because they don't evaluate on x86_64-darwin: traverso
 
-> Update on this: I cannot recall, but I believe (knowing me probably not) the upstream Mono maintainers told me to apply this. I completely forgot about this until yesterday, though, you might have to check.
+Partial log (click to expand)
+```
 
-I think we'd need a definitive answer on whether this is needed to merge this.
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
