@@ -1,43 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_8/8]_make-derivation:_don=E2=80=99t_disallow_propagated_?= =?utf-8?q?native_inputs?=
-Date: Wed, 21 Nov 2018 04:24:27 +0000
-Message-ID: <50867.patch.48f415f42279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Misc fixes
+Date: Wed, 21 Nov 2018 04:37:35 +0000
+Message-ID: <50867.c440527586@nixpkgs.nixlore.dev>
 In-Reply-To: <50867@nixpkgs.nixlore.dev>
 References: <50867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50867/commits/48f415f42279a75ab5e7456a1467b927a5d57ec0
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50867#issuecomment-440527586
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-propagateNativeBuildInputs will end up going in the output derivation.
-This case is allowed to end up in references because of that. Sorry
-for the disruption!
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50867&attempt_id=959161c0-46b4-4987-b615-17140cfa8289)
 
-Fixes #50865
----
- pkgs/stdenv/generic/make-derivation.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Attempted: fontconfig, mdbtools, nspr
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index a09123663127..60d6f1bd92cf 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -238,12 +238,12 @@ rec {
-           # propagated dependencies here as well.
-           disallowedReferences = (attrs.disallowedReferences or [])
-           ++ (lib.subtractLists
--              (lib.concatLists ( (lib.elemAt propagatedDependencies 1) ++
-+               (lib.concatLists ((lib.elemAt propagatedDependencies 0) ++
-+                                 (lib.elemAt propagatedDependencies 1) ++
-                                  (lib.elemAt dependencies 1) ++
-                                  (lib.elemAt propagatedDependencies 2) ++
-                                  (lib.elemAt dependencies 2) ) )
--              (lib.concatLists ( (lib.elemAt propagatedDependencies 0) ++
--                                 (lib.elemAt dependencies 0) ) ) );
-+               (lib.concatLists ((lib.elemAt dependencies 0)) ) );
-         } // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
-           cmakeFlags =
-             (/**/ if lib.isString cmakeFlags then [cmakeFlags]
+The following builds were skipped because they don't evaluate on x86_64-darwin: ao, libtirpc
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/private/tmp/nix-build-mdbtools-0.7.1.drv-0/source'
+glibPreFixupPhase
+post-installation fixup
+gzipping man pages under /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/share/man/
+strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/lib  /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/bin
+patching script interpreter paths in /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1
+/nix/store/gxmxvbd6zqrfgfr7f7czvhlxs99f3fv6-fontconfig-2.12.6-bin
+/nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1
+/nix/store/cpl6pkkp6aq4brcw5r7sf9h3qhjl3vrs-nspr-4.20
+```
