@@ -1,33 +1,74 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nordic: init at 1.2.1
-Date: Wed, 21 Nov 2018 22:55:08 +0000
-Message-ID: <50897@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nordic: init at 1.2.1
+Date: Wed, 21 Nov 2018 22:55:09 +0000
+Message-ID: <50897.patch.797d334d69c4@nixpkgs.nixlore.dev>
+In-Reply-To: <50897@nixpkgs.nixlore.dev>
+References: <50897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50897/commits/797d334d69c47740ce8bfb6f1dc1f8846af6cb3a
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [Nordic](https://github.com/EliverLara/Nordic), a dark Gtk3.20+ theme created using the awesome [Nord](https://github.com/arcticicestudio/nord) color pallete.
-![nautilus](https://user-images.githubusercontent.com/1217934/48872290-a52cf400-edcf-11e8-949c-e0581bde1f55.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/50897
-base-commit: 8f7e407f81e67a6fa4a9a6a54f552af0cf5fa3fa
+ pkgs/misc/themes/nordic/default.nix | 35 +++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix     |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/misc/themes/nordic/default.nix
+
+diff --git a/pkgs/misc/themes/nordic/default.nix b/pkgs/misc/themes/nordic/default.nix
+new file mode 100644
+index 000000000000..3945a7310cd4
+--- /dev/null
++++ b/pkgs/misc/themes/nordic/default.nix
+@@ -0,0 +1,35 @@
++{ stdenv, fetchurl, gtk-engine-murrine }:
++
++stdenv.mkDerivation rec {
++  name = "nordic-${version}";
++  version = "1.2.1";
++
++  srcs = [
++    (fetchurl {
++      url = "https://github.com/EliverLara/Nordic/releases/download/v${version}/Nordic.tar.xz";
++      sha256 = "1k8fzvjb92wcqha378af5hk6r75xanff9iwlx51jmi67ny8z28pn";
++    })
++    (fetchurl {
++      url = "https://github.com/EliverLara/Nordic/releases/download/v${version}/Nordic-standard-buttons.tar.xz";
++      sha256 = "12w01z88rqkds1wm2kskql1x5c6prpgpc9cxxnl0b11knsfhi6jn";
++    })
++  ];
++
++  sourceRoot = ".";
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  installPhase = ''
++    mkdir -p $out/share/themes
++    cp -a Nordic* $out/share/themes
++    rm $out/share/themes/*/{LICENSE,README.md}
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Dark Gtk theme created using the awesome Nord color pallete";
++    homepage = https://github.com/EliverLara/Nordic;
++    license = licenses.gpl3;
++    platforms = platforms.all;
++    maintainers = [ maintainers.romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 507e250f6436..81e0d6a43e35 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21004,6 +21004,8 @@ with pkgs;
+ 
+   gnome-themes-extra = gnome3.gnome-themes-extra;
+ 
++  nordic = callPackage ../misc/themes/nordic { };
++
+   numix-gtk-theme = callPackage ../misc/themes/numix { };
+ 
+   numix-solarized-gtk-theme = callPackage ../misc/themes/numix-solarized { };
