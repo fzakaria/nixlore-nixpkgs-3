@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] bump: pythonPackages.simanneal, fastjet, herwig
-Date: Wed, 21 Nov 2018 20:33:50 +0000
-Message-ID: <49573.c440800505@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 20:54:27 +0000
+Message-ID: <49573.c440805401@nixpkgs.nixlore.dev>
 In-Reply-To: <49573@nixpkgs.nixlore.dev>
 References: <49573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-440800505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49573#issuecomment-440805401
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49573&attempt_id=5dcdb9d5-201e-4ea3-bd4a-eb89583936ff)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49573&attempt_id=e57bb3a8-5369-4dcd-b91c-233ec99b8eac)
 
 Attempted: python2Packages.simanneal, python3Packages.simanneal, fastjet, herwig
 
 Partial log (click to expand)
 ```
-f951: Warning: command line option '-Wformat=1' is valid for C/C++/ObjC/ObjC++ but not for Fortran
-f951: Warning: command line option '-Wformat-security' is valid for C/C++/ObjC/ObjC++ but not for Fortran
-clooptools.cc: In function 'int {anonymous}::start_redirection(std::__cxx11::string)':
-clooptools.cc:111:12: warning: ignoring return value of 'FILE* freopen(const char*, const char*, FILE*)', declared with attribute warn_unused_result [-Wunused-result]
-     freopen(logfilename.c_str(), "a", stdout);
-     ~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-make[1]: Leaving directory '/build/Herwig-7.1.4/Looptools'
-make: *** [Makefile:520: all-recursive] Error 1
-builder for '/nix/store/cxaxm0vql8jmays1nn1wpwap89986n74-herwig-7.1.4.drv' failed with exit code 2
-error: build of '/nix/store/cxaxm0vql8jmays1nn1wpwap89986n74-herwig-7.1.4.drv' failed
+make[1]: Leaving directory '/private/tmp/nix-build-herwig-7.1.4.drv-0/Herwig-7.1.4'
+post-installation fixup
+strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3i094ma6fd31qn5ab1l5qr2jgqg9ackc-herwig-7.1.4/lib  /nix/store/3i094ma6fd31qn5ab1l5qr2jgqg9ackc-herwig-7.1.4/bin
+patching script interpreter paths in /nix/store/3i094ma6fd31qn5ab1l5qr2jgqg9ackc-herwig-7.1.4
+/nix/store/3i094ma6fd31qn5ab1l5qr2jgqg9ackc-herwig-7.1.4/bin/herwig-config: interpreter directive changed from " /usr/bin/env bash" to "/nix/store/ixr5kls084hdlrs1wcy4c1q9fyw3rxfb-bash-4.4-p23/bin/bash"
+/nix/store/53d2fhfmpcz9x2694k2m5pp4mhy3n85d-python2.7-simanneal-0.4.2
+/nix/store/qhdm147lzg9aqqk7nlr6laa8b4jm1ygj-python3.7-simanneal-0.4.2
+/nix/store/yb8chh51m9m4h0r2qnjswcd9kxb1h4hg-fastjet-3.3.2
+/nix/store/3i094ma6fd31qn5ab1l5qr2jgqg9ackc-herwig-7.1.4
 ```
