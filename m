@@ -1,25 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xsv: Add darwin.Security as dependency on MacOS
-Date: Wed, 21 Nov 2018 20:04:32 +0000
-Message-ID: <50836.c440793209@nixpkgs.nixlore.dev>
-In-Reply-To: <50836@nixpkgs.nixlore.dev>
-References: <50836@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 20:04:43 +0000
+Message-ID: <50836.rc235524355@nixpkgs.nixlore.dev>
+In-Reply-To: <50836.rc235203610@nixpkgs.nixlore.dev>
+References: <50836@nixpkgs.nixlore.dev> <50836.rc235203610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50836#issuecomment-440793209
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50836#discussion_r235524355
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50836&attempt_id=9d5846d7-b24f-447b-bd3c-161c40f63977)
+> diff --git a/pkgs/tools/text/xsv/default.nix b/pkgs/tools/text/xsv/default.nix
+> @@ -13,6 +13,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "1qk5wkjm3d4dz5fldlq7rjlm602v0l04hxrbar2j6vhcz9w2r4n6";
+>  
+> +  buildInputs = stdenv.lib.optional stdenv.isDarwin pkgs.darwin.Security;
 
-Attempted: xsv
-
-Partial log (click to expand)
-```
-these paths will be fetched (0.80 MiB download, 2.97 MiB unpacked):
-  /nix/store/xkrj6cprarig9h33yd418qlb6ar91qi2-xsv-0.13.0
-copying path '/nix/store/xkrj6cprarig9h33yd418qlb6ar91qi2-xsv-0.13.0' from 'https://cache.nixos.org'...
-/nix/store/xkrj6cprarig9h33yd418qlb6ar91qi2-xsv-0.13.0
-```
+The reason they are namespaced is to avoid potential conflicts, the apple frameworks have very generic names.
