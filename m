@@ -1,20 +1,37 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docbook-xml 4.1.2 doesn't cross compile
-Date: Wed, 21 Nov 2018 01:57:06 +0000
-Message-ID: <50865.c440499818@nixpkgs.nixlore.dev>
-In-Reply-To: <50865@nixpkgs.nixlore.dev>
-References: <50865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] Rust cross compilation
+Date: Wed, 21 Nov 2018 01:58:21 +0000
+Message-ID: <50866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50865#issuecomment-440499818
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  6   nativeBuildInputs = [ unzip gnused findXMLCatalogs ];
-  7   # propagatedNativeBuildInputs = [ findXMLCatalogs ];            
-```
+## Status
 
-The above seems to fix the problem but not sure about propagated stuff. Also, gnused is missing in deps (why?).
+- [x] rustc
+- [x] fix non-cross rustc
+- [x] buildRustPackage
+- [ ] some packages need fixes & testing
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50866
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
