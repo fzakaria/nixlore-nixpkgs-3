@@ -1,33 +1,51 @@
-From: "RohanHart" <RohanHart@users.noreply.github.com>
+From: "Michael Bishop" <michael.bishop@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pijul: 0.10.0 -> 0.11.0
-Date: Wed, 21 Nov 2018 06:56:11 +0000
-Message-ID: <50870@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/44] fix lz4 cross-build
+Date: Wed, 21 Nov 2018 06:56:12 +0000
+Message-ID: <50869.patch.a7f951740058@nixpkgs.nixlore.dev>
+In-Reply-To: <50869@nixpkgs.nixlore.dev>
+References: <50869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870
-X-GitHub-Login: RohanHart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50869/commits/a7f951740058dd619cf4d13bb64ec5db6dd8084b
+X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to latest
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lz4/default.nix   |  2 +-
+ pkgs/tools/compression/lz4/windows.patch | 12 ++++++++++++
+ 2 files changed, 13 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/compression/lz4/windows.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50870
-base-commit: 88d20b2052bd13461bd69bf2df2e0bafbc2b5383
+diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
+index 04c83fa03fcf..19c54de876ca 100644
+--- a/pkgs/tools/compression/lz4/default.nix
++++ b/pkgs/tools/compression/lz4/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   doCheck = false; # tests take a very long time
+   checkTarget = "test";
+ 
+-  patches = [ ./install-on-freebsd.patch ] ;
++  patches = [ ./install-on-freebsd.patch ./windows.patch ] ;
+ 
+   postInstall = "rm $out/lib/*.a";
+ 
+diff --git a/pkgs/tools/compression/lz4/windows.patch b/pkgs/tools/compression/lz4/windows.patch
+new file mode 100644
+index 000000000000..8d67ded90766
+--- /dev/null
++++ b/pkgs/tools/compression/lz4/windows.patch
+@@ -0,0 +1,12 @@
++diff -u -r source-orig/programs/lz4io.c source/programs/lz4io.c
++--- source-orig/programs/lz4io.c	2018-05-09 03:06:04.447422696 -0300
+++++ source/programs/lz4io.c	2018-05-09 03:06:21.383557382 -0300
++@@ -66,7 +66,7 @@
++ #  include <io.h>      /* _setmode, _fileno, _get_osfhandle */
++ #  if !defined(__DJGPP__)
++ #    define SET_BINARY_MODE(file) { int unused=_setmode(_fileno(file), _O_BINARY); (void)unused; }
++-#    include <Windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
+++#    include <windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
++ #    define SET_SPARSE_FILE_MODE(file) { DWORD dw; DeviceIoControl((HANDLE) _get_osfhandle(_fileno(file)), FSCTL_SET_SPARSE, 0, 0, 0, 0, &dw, 0); }
++ #    if defined(_MSC_VER) && (_MSC_VER >= 1400)  /* Avoid MSVC fseek()'s 2GiB barrier */
++ #      define fseek _fseeki64
