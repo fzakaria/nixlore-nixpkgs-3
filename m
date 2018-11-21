@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] configuration-hackage2nix: language-puppet
-Date: Sun, 18 Nov 2018 12:59:38 +0000
-Message-ID: <42612.closed.1542545978@nixpkgs.nixlore.dev>
-In-Reply-To: <42612@nixpkgs.nixlore.dev>
-References: <42612@nixpkgs.nixlore.dev>
+Subject: Re: Purescript fail to build on darwin
+Date: Wed, 21 Nov 2018 21:35:48 +0000
+Message-ID: <42833.c440817280@nixpkgs.nixlore.dev>
+In-Reply-To: <42833@nixpkgs.nixlore.dev>
+References: <42833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42612
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42833#issuecomment-440817280
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be fixed once maintainers add v0.12.1 to hackage.
