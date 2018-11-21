@@ -1,34 +1,45 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python.pkgs.prettytable: 0.7.1 -> 0.7.2
-Date: Wed, 21 Nov 2018 18:37:55 +0000
-Message-ID: <50887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prettytable: 0.7.1 -> 0.7.2
+Date: Wed, 21 Nov 2018 18:37:56 +0000
+Message-ID: <50887.patch.6dda65e8da23@nixpkgs.nixlore.dev>
+In-Reply-To: <50887@nixpkgs.nixlore.dev>
+References: <50887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50887/commits/6dda65e8da23cc123060e3f24723471a15b3f0cd
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`staging-next` is taking too long to to reach master, so opening this in addition to #49675.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/prettytable/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50887
-base-commit: 44f8603993536aad52f456ba46e98f3976efcb76
+diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
+index 2ab922171444..be0fb7e4023a 100644
+--- a/pkgs/development/python-modules/prettytable/default.nix
++++ b/pkgs/development/python-modules/prettytable/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "prettytable";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "599bc5b4b9602e28294cf795733c889c26dd934aa7e0ee9cff9b905d4fbad188";
++    sha256 = "1ndckiniasacfqcdafzs04plskrcigk7vxprr2y34jmpkpf60m1d";
+   };
+ 
+   buildInputs = [ glibcLocales ];
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+   meta = with stdenv.lib; {
+     description = "Simple Python library for easily displaying tabular data in a visually appealing ASCII table format";
+     homepage = http://code.google.com/p/prettytable/;
+-    license = licenses.bsd0;
++    license = licenses.bsd3;
+   };
+ 
+ }
