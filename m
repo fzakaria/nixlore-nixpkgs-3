@@ -1,36 +1,36 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] postgresql_11: 11.0 -> 11.1
-Date: Wed, 21 Nov 2018 11:45:48 +0000
-Message-ID: <50876.patch.3cbc20e8c408@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.prettytable: 0.7.1 -> 0.7.2
+Date: Wed, 21 Nov 2018 11:45:49 +0000
+Message-ID: <50876.patch.a4f94bda1af0@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/3cbc20e8c408328afa1ff05a46679a2abbe417e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/a4f94bda1af05ab7b959841e5d11857aac3d7187
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://www.postgresql.org/about/news/1905/ for release information.
-Fixes CVE-2018-16850
 ---
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ pkgs/development/python-modules/prettytable/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 7f9ccff10e23..ee302b48ee42 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -130,9 +130,9 @@ in {
+diff --git a/pkgs/development/python-modules/prettytable/default.nix b/pkgs/development/python-modules/prettytable/default.nix
+index 2ab922171444..d5a917e03ce4 100644
+--- a/pkgs/development/python-modules/prettytable/default.nix
++++ b/pkgs/development/python-modules/prettytable/default.nix
+@@ -6,11 +6,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "prettytable";
+-  version = "0.7.1";
++  version = "0.7.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "599bc5b4b9602e28294cf795733c889c26dd934aa7e0ee9cff9b905d4fbad188";
++    sha256 = "1ndckiniasacfqcdafzs04plskrcigk7vxprr2y34jmpkpf60m1d";
    };
  
-   postgresql_11 = common {
--    version = "11.0";
-+    version = "11.1";
-     psqlSchema = "11.0";
--    sha256 = "0szk9ssfych1wlpyqxz3z6dllg1l6m5labpii8c2r463s01vm6xz";
-+    sha256 = "026v0sicsh7avzi45waf8shcbhivyxmi7qgn9fd1x0vl520mx0ch";
-   };
- 
- }
+   buildInputs = [ glibcLocales ];
