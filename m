@@ -1,17 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 9.4.12.v20180830 -> 9.4.14.v20181114
-Date: Wed, 21 Nov 2018 10:14:39 +0000
-Message-ID: <50719.c440609280@nixpkgs.nixlore.dev>
-In-Reply-To: <50719@nixpkgs.nixlore.dev>
-References: <50719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/firewall: Always use global firewall.allowed rules
+Date: Wed, 21 Nov 2018 10:17:03 +0000
+Message-ID: <50641.c440610070@nixpkgs.nixlore.dev>
+In-Reply-To: <50641@nixpkgs.nixlore.dev>
+References: <50641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50719#issuecomment-440609280
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50641#issuecomment-440610070
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eclipse/jetty.project/blob/jetty-9.4.14.v20181114/VERSION.txt
-
-No CVE fixes in 9.4.13 and 9.4.14
+yes, release notes. This is a breaking change and people might have already adapted to the other behavior.
