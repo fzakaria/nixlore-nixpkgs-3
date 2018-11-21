@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "coretemp" <coretemp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.menhir: 20181026 -> 20181113
-Date: Wed, 21 Nov 2018 06:12:34 +0000
-Message-ID: <50353.merged.1542780754@nixpkgs.nixlore.dev>
-In-Reply-To: <50353@nixpkgs.nixlore.dev>
-References: <50353@nixpkgs.nixlore.dev>
+Subject: Re: Prometheus bandwidth monitoring
+Date: Wed, 21 Nov 2018 08:59:29 +0000
+Message-ID: <50518.c440586697@nixpkgs.nixlore.dev>
+In-Reply-To: <50518@nixpkgs.nixlore.dev>
+References: <50518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50353
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50518#issuecomment-440586697
+X-GitHub-Login: coretemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88d20b2052bd13461bd69bf2df2e0bafbc2b5383.
+This was resolved my using the "rate" symbol in Prometheus in combination with the netdev collector as above without using snmp.
