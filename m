@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages: drop all packages and package versions for PHP5
-Date: Wed, 21 Nov 2018 12:49:19 +0000
-Message-ID: <50420.merged.1542804559@nixpkgs.nixlore.dev>
-In-Reply-To: <50420@nixpkgs.nixlore.dev>
-References: <50420@nixpkgs.nixlore.dev>
+Subject: Re: kubelet service doesn't start on a system with swap
+Date: Wed, 21 Nov 2018 13:05:59 +0000
+Message-ID: <50443.c440655678@nixpkgs.nixlore.dev>
+In-Reply-To: <50443@nixpkgs.nixlore.dev>
+References: <50443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50420
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50443#issuecomment-440655678
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1151c6af4b61d1d9659beb37e4acfae0f2e9fe76.
+/cc @johanot @offlinehacker
