@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.19.1 -> 2.19.2
-Date: Wed, 21 Nov 2018 21:49:04 +0000
-Message-ID: <50884.c440821405@nixpkgs.nixlore.dev>
-In-Reply-To: <50884@nixpkgs.nixlore.dev>
-References: <50884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
+Date: Wed, 21 Nov 2018 21:49:05 +0000
+Message-ID: <50886.c440821409@nixpkgs.nixlore.dev>
+In-Reply-To: <50886@nixpkgs.nixlore.dev>
+References: <50886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50884#issuecomment-440821405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440821409
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50884&attempt_id=632b1777-d5df-41ff-bb99-08da97616c0a)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50886&attempt_id=a88afd76-96f4-4aad-9454-0c8e0e7783f1)
 
-Attempted: git
+Attempted: python3Packages.docutils
 
 Partial log (click to expand)
 ```
-Files=832, Tests=19442, 183 wallclock secs (11.09 usr 39.04 sys + 642.39 cusr 4576.63 csys = 5269.15 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/build/git-2.19.2/t'
-rm -f -r 'chainlinttmp'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/build/git-2.19.2/t'
-make[1]: Leaving directory '/build/git-2.19.2/t'
-/nix/store/nm1gv6f5ab536j95cg3b6zy8s75w007s-git-2.19.2
+OS: Linux 4.18.17 #1-NixOS SMP PREEMPT Sun Nov 4 13:51:56 UTC 2018 (linux, Linux-4.18.17-aarch64-with-glibc2.17)
+Working directory: /build/docutils-0.14/test3
+Docutils package: /build/docutils-0.14/build/lib/docutils
+.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 1337 tests in 15.525s
+
+OK
+Elapsed time: 16.909 seconds
+/nix/store/9gffs1wgh70pykzv28pby369rinavh9g-python3.7-docutils-0.14
 ```
