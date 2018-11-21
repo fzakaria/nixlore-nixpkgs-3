@@ -1,57 +1,39 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] vcv-rack, opkowa: pname-version fixes
-Date: Wed, 21 Nov 2018 11:45:32 +0000
-Message-ID: <50876.patch.c63d3530ef68@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] oneko: switch around version and vname
+Date: Wed, 21 Nov 2018 11:45:33 +0000
+Message-ID: <50876.patch.43192446d928@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/c63d3530ef68c0b757f1c79af73d02516ba6b0d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/43192446d928f69e89fe5cb95ef7b2b060ba5e01
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Synthetica9 <git@hilhorst.be>
 ---
- pkgs/applications/audio/vcv-rack/default.nix | 5 +++--
- pkgs/misc/drivers/epkowa/default.nix         | 4 ++--
- 2 files changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/oneko/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
-index 74e041868dbc..27533084804a 100644
---- a/pkgs/applications/audio/vcv-rack/default.nix
-+++ b/pkgs/applications/audio/vcv-rack/default.nix
-@@ -3,8 +3,9 @@
- , libzip, rtaudio, rtmidi, speex }:
+diff --git a/pkgs/applications/misc/oneko/default.nix b/pkgs/applications/misc/oneko/default.nix
+index e1cc70e42779..76df2a264e26 100644
+--- a/pkgs/applications/misc/oneko/default.nix
++++ b/pkgs/applications/misc/oneko/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, xorg, xlibsWrapper }:
  
- let
--  glfw-git = glfw.overrideAttrs (oldAttrs: {
--    name = "glfw-git-20180529";
-+  glfw-git = glfw.overrideAttrs (oldAttrs: rec {
-+    name = "glfw-git-${version}";
-+    version = "unstable-2018-05-29";
-     src = fetchFromGitHub {
-       owner = "glfw";
-       repo = "glfw";
-diff --git a/pkgs/misc/drivers/epkowa/default.nix b/pkgs/misc/drivers/epkowa/default.nix
-index 3359f9e94acc..643977d829db 100644
---- a/pkgs/misc/drivers/epkowa/default.nix
-+++ b/pkgs/misc/drivers/epkowa/default.nix
-@@ -26,7 +26,7 @@ in
- 
- let plugins = {
-   x770 =   stdenv.mkDerivation rec {
--    name = "iscan-gt-x770-bundle";
-+    pname = "iscan-gt-x770-bundle";
-     version = "1.0.1";
-     pluginVersion = "2.1.2-1";
- 
-@@ -58,7 +58,7 @@ let plugins = {
-     meta = common_meta // { description = "iscan esci x770 plugin for "+passthru.hw; };
-     };
-   f720 = stdenv.mkDerivation rec {
--    name = "iscan-gt-f720-bundle";
-+    pname = "iscan-gt-f720-bundle";
-     version = "1.0.1";
-     pluginVersion = "0.1.1-2";
- 
+ stdenv.mkDerivation rec {
+-  version = "1.2.sakura.5";
+-  vname = "1.2.5";
+-  name = "oneko-${vname}";
++  version_name = "1.2.sakura.5";
++  version = "1.2.5";
++  name = "oneko-${version}";
+   src = fetchurl {
+-    url = "http://www.daidouji.com/oneko/distfiles/oneko-${version}.tar.gz";
++    url = "http://www.daidouji.com/oneko/distfiles/oneko-${version_name}.tar.gz";
+     sha256 = "2c2e05f1241e9b76f54475b5577cd4fb6670de058218d04a741a04ebd4a2b22f";
+   };
+   buildInputs = [ xorg.imake xorg.gccmakedep xlibsWrapper ];
