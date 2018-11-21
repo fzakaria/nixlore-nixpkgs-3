@@ -1,24 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix/bitwig
+Subject: Re: [PATCH 0/1] elfutils: 0.174 -> 0.175
 Date: Wed, 21 Nov 2018 23:43:23 +0000
-Message-ID: <50652.rc235567910@nixpkgs.nixlore.dev>
-In-Reply-To: <50652.rc235567445@nixpkgs.nixlore.dev>
-References: <50652@nixpkgs.nixlore.dev> <50652.rc235567445@nixpkgs.nixlore.dev>
+Message-ID: <50797.c440851661@nixpkgs.nixlore.dev>
+In-Reply-To: <50797@nixpkgs.nixlore.dev>
+References: <50797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50652#discussion_r235567910
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50797#issuecomment-440851661
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11157,7 +11157,9 @@ with pkgs;
->  
->    libxdg_basedir = callPackage ../development/libraries/libxdg-basedir { };
->  
-> -  libxkbcommon = callPackage ../development/libraries/libxkbcommon { };
-> +  libxkbcommon = libxkbcommon_8;
-> +  libxkbcommon_8 = callPackage ../development/libraries/libxkbcommon { };
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50797&attempt_id=f869d2ac-c5da-4d70-940e-519fb3cbf4a1)
 
-@Mic92 Seems unnecessary to me, you disagree?
+Attempted: linuxPackages_4_14.bpftrace
+
+Partial log (click to expand)
+```
+/build/clang/lib/CodeGen/TargetInfo.cpp: In member function 'virtual void {anonymous}::WindowsARMTargetCodeGenInfo::setTargetAttributes(const clang::Decl*, llvm::GlobalValue*, clang::CodeGen::CodeGenModule&) const':
+/build/clang/lib/CodeGen/TargetInfo.cpp:5480:17: warning: 'Kind' may be used uninitialized in this function [-Wmaybe-uninitialized]
+[ 76%] Linking CXX static library ../../../../lib/libclangTidyReadabilityModule.a
+[ 76%] Built target clangTidyReadabilityModule
+[ 76%] Linking CXX static library ../libclangCodeGen.a
+[ 76%] Built target clangCodeGen
+make: *** [Makefile:130: all] Error 2
+builder for '/nix/store/hx2if91c2p7ffg3vx0z2a8fx8z2wv8fc-clang-5.0.2.drv' failed with exit code 2
+cannot build derivation '/nix/store/bvqc25lamd70wxw2yhm1n5gq8cpp77sm-bpftrace-unstable-2018-10-27.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bvqc25lamd70wxw2yhm1n5gq8cpp77sm-bpftrace-unstable-2018-10-27.drv' failed
+```
