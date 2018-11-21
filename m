@@ -1,26 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
-Date: Wed, 21 Nov 2018 21:25:17 +0000
-Message-ID: <50886.rc235543055@nixpkgs.nixlore.dev>
-In-Reply-To: <50886.patch.db900da8d898@nixpkgs.nixlore.dev>
-References: <50886@nixpkgs.nixlore.dev> <50886.patch.db900da8d898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] msbuild: init at 15.8
+Date: Wed, 21 Nov 2018 21:30:27 +0000
+Message-ID: <50842.rc235544178@nixpkgs.nixlore.dev>
+In-Reply-To: <50842@nixpkgs.nixlore.dev>
+References: <50842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#discussion_r235543055
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#discussion_r235544178
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-> @@ -14,17 +15,17 @@ buildPythonPackage rec {
->      sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
->    };
->  
-> -  checkPhase = if isPy3k then ''
-> -    ${python.interpreter} test3/alltests.py
-> -  '' else ''
-> -    ${python.interpreter} test/alltests.py
-> +  checkInputs = [ glibcLocales ];
+> diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
+> @@ -76,6 +76,10 @@ stdenv.mkDerivation rec {
+>    # [1] https://github.com/mono/mono/blob/master/scripts/gmcs.in
+>    + ''
+>      ln -s $out/bin/mcs $out/bin/gmcs
+> +  ''
 
-glibcLocales is a linux only dependency, just setting LANG should be enough to fix the issue mentioned above.
+From the previous pr:
+
+> Update on this: I cannot recall, but I believe (knowing me probably not) the upstream Mono maintainers told me to apply this. I completely forgot about this until yesterday, though, you might have to check.
+
+I think we'd need a definitive answer on whether this is needed to merge this.
