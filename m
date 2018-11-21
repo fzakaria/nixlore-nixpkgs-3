@@ -1,16 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
-Date: Wed, 21 Nov 2018 22:58:03 +0000
-Message-ID: <50886.c440839710@nixpkgs.nixlore.dev>
-In-Reply-To: <50886@nixpkgs.nixlore.dev>
-References: <50886@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 22:58:19 +0000
+Message-ID: <50886.rc235561221@nixpkgs.nixlore.dev>
+In-Reply-To: <50886.rc235543055@nixpkgs.nixlore.dev>
+References: <50886@nixpkgs.nixlore.dev> <50886.rc235543055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440839710
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#discussion_r235561221
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam 
-Thanks again.
+> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+> @@ -14,17 +15,17 @@ buildPythonPackage rec {
+>      sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
+>    };
+>  
+> -  checkPhase = if isPy3k then ''
+> -    ${python.interpreter} test3/alltests.py
+> -  '' else ''
+> -    ${python.interpreter} test/alltests.py
+> +  checkInputs = [ glibcLocales ];
+
+In some cases you do want it on linux, but then it needs a conditional.
