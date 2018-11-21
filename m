@@ -1,36 +1,32 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fontconfig: fix enable option of penultimate
-Date: Wed, 21 Nov 2018 12:44:50 +0000
-Message-ID: <50877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fontconfig: fix enable option of penultimate
+Date: Wed, 21 Nov 2018 12:44:51 +0000
+Message-ID: <50877.patch.bfb89a3d1203@nixpkgs.nixlore.dev>
+In-Reply-To: <50877@nixpkgs.nixlore.dev>
+References: <50877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50877/commits/bfb89a3d120314e9e34d00df4335d21ca38a61b0
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit eea86c9e71b2defd82ab236a4c6c8e4f179cb80a)
-
-Backport #50472.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/fonts/fontconfig-penultimate.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50877
-base-commit: 03dc6471c12a0ef505ad8136ce07d47b332f2def
+diff --git a/nixos/modules/config/fonts/fontconfig-penultimate.nix b/nixos/modules/config/fonts/fontconfig-penultimate.nix
+index fc01c15acb9b..7e05e77d967a 100644
+--- a/nixos/modules/config/fonts/fontconfig-penultimate.nix
++++ b/nixos/modules/config/fonts/fontconfig-penultimate.nix
+@@ -269,7 +269,7 @@ in
+ 
+   };
+ 
+-  config = mkIf (config.fonts.fontconfig.enable && cfg.enable) {
++  config = mkIf (config.fonts.fontconfig.enable && config.fonts.fontconfig.penultimate.enable) {
+ 
+     fonts.fontconfig.confPackages = [ penultimateConf ];
+ 
