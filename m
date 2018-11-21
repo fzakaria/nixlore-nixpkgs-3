@@ -1,31 +1,32 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.evdi: 1.5.0.2 -> 1.5.1
-Date: Wed, 21 Nov 2018 19:22:17 +0000
-Message-ID: <50754.c440781661@nixpkgs.nixlore.dev>
-In-Reply-To: <50754@nixpkgs.nixlore.dev>
-References: <50754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Ntp default restrictions
+Date: Wed, 21 Nov 2018 19:23:18 +0000
+Message-ID: <50762.rc235513150@nixpkgs.nixlore.dev>
+In-Reply-To: <50762.patch.7b8b53938bd2@nixpkgs.nixlore.dev>
+References: <50762@nixpkgs.nixlore.dev> <50762.patch.7b8b53938bd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50754#issuecomment-440781661
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762#discussion_r235513150
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50754&attempt_id=5f23b228-a194-4001-bb9e-19a62f97b054)
+> diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
+> @@ -58,7 +63,9 @@ in
+>          type = types.listOf types.str;
+>          description = ''
+>            The restriction flags to be set on source.
+> -          This allows peers to be added by ntpd from configured pool(s), but not by other means.
+> +
 
-The following builds were skipped because they don't evaluate on x86_64-linux: displaylink
-
-Partial log (click to expand)
+Only this will give you a line break in the rendered docs:
+```nix
+''
+  Some text
+  </para>
+  <para>
+  Some more text after the line break
+''
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Same for the others
