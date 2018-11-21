@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: 2.19.1 -> 2.19.2
-Date: Wed, 21 Nov 2018 18:05:17 +0000
-Message-ID: <50884.c440760146@nixpkgs.nixlore.dev>
-In-Reply-To: <50884@nixpkgs.nixlore.dev>
-References: <50884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
+Date: Wed, 21 Nov 2018 18:07:25 +0000
+Message-ID: <50858.c440760713@nixpkgs.nixlore.dev>
+In-Reply-To: <50858@nixpkgs.nixlore.dev>
+References: <50858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50884#issuecomment-440760146
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-440760713
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50884&attempt_id=5b65355c-06ae-48ba-8d04-8b12af534420)
+I have a semi working implementation of this. I got `@jupyterlab/toc` to add but some other extensions are not as trivial. I will be closing this issue to create a much cleaner one with it working properly. Should see a PR in about a week. I will CC you. I will also be closing this along with two other PRs to combine with this one. https://github.com/NixOS/nixpkgs/pull/49807,  https://github.com/NixOS/nixpkgs/pull/49721, and https://github.com/NixOS/nixpkgs/pull/50858.
 
-Attempted: git
-
-Partial log (click to expand)
-```
-Files=832, Tests=19459, 2092 wallclock secs ( 6.09 usr  1.86 sys + 885.97 cusr 1001.42 csys = 1895.34 CPU)
-Result: PASS
-make clean-except-prove-cache
-make[2]: Entering directory '/private/tmp/nix-build-git-2.19.2.drv-0/git-2.19.2/t'
-rm -f -r 'chainlinttmp'
-rm -f -r 'trash directory'.* 'test-results'
-rm -f -r valgrind/bin
-make[2]: Leaving directory '/private/tmp/nix-build-git-2.19.2.drv-0/git-2.19.2/t'
-make[1]: Leaving directory '/private/tmp/nix-build-git-2.19.2.drv-0/git-2.19.2/t'
-/nix/store/r26d89jnb2jfsms6zad22r6kcd3h7xls-git-2.19.2
-```
+This will lead to a PR with better python 3 support for jupyter (newest releases are python 3.5+ only). Addition of 3 kernels (c, go, ansible) and 20 jupyterlab extensions. Also will have an editor that has a clean way to add kernels and extensions. This will be a big PR but I am finding that they all depend on each other.
