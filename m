@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fwupd: 1.1.2 -> 1.2.1
-Date: Wed, 21 Nov 2018 21:53:26 +0000
-Message-ID: <48519.c440822543@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 21:55:33 +0000
+Message-ID: <48519.c440823015@nixpkgs.nixlore.dev>
 In-Reply-To: <48519@nixpkgs.nixlore.dev>
 References: <48519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-440822543
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-440823015
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48519&attempt_id=89e7b3c1-a459-4bab-9e8b-f8f8671019e2)
+Well FWIW bumping to 0.1.5 (and adding a python3 dependency, apparently) and rebasing onto staging -- produces a bunch of build errors that didn't seem obvious.  My internet is being wonky or I'd be linking a branch/commit as well as logs, but anyway just a heads-up I suppose.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: fwupd
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Oh hey managed to get the logs to gist anyway: https://gist.github.com/dtzWill/6412a806c9993ef01e1b4be4e20c938d
