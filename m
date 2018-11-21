@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
-Date: Wed, 21 Nov 2018 21:16:31 +0000
-Message-ID: <50886.c440810634@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 21:17:02 +0000
+Message-ID: <50886.c440810840@nixpkgs.nixlore.dev>
 In-Reply-To: <50886@nixpkgs.nixlore.dev>
 References: <50886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440810634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440810840
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50886&attempt_id=44abaf78-ec7a-4d51-a758-926ec05c1fae)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50886&attempt_id=1c48fdc2-8111-4860-96ac-60142dc595cb)
 
 Attempted: python3Packages.docutils
 
 Partial log (click to expand)
 ```
-OS: Linux 4.14.36 #1-NixOS SMP Tue Apr 24 07:36:40 UTC 2018 (linux, Linux-4.14.36-x86_64-with-glibc2.2.5)
+OS: Linux 4.18.17 #1-NixOS SMP PREEMPT Sun Nov 4 13:51:56 UTC 2018 (linux, Linux-4.18.17-aarch64-with-glibc2.17)
 Working directory: /build/docutils-0.14/test3
 Docutils package: /build/docutils-0.14/build/lib/docutils
 .........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
 ----------------------------------------------------------------------
-Ran 1337 tests in 6.392s
+Ran 1337 tests in 11.868s
 
 OK
-Elapsed time: 6.925 seconds
-/nix/store/2b7jjgvabhnpv41gybq0r887595fbwlx-python3.7-docutils-0.14
+Elapsed time: 12.770 seconds
+/nix/store/dn931zcq65z21lbw6jfq6hgx33rmriza-python3.7-docutils-0.14
 ```
