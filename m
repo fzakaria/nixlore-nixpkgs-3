@@ -1,64 +1,46 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] patch-shebangs: use --build for auto patch shebangs
-Date: Wed, 21 Nov 2018 11:45:10 +0000
-Message-ID: <50876.patch.eb7c50a99383@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] darwin/stdenv: bash is a build input
+Date: Wed, 21 Nov 2018 11:45:11 +0000
+Message-ID: <50876.patch.2f2e635dd543@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/eb7c50a993833ecdb94cc3affb55ac4c560edf50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/2f2e635dd5431859a01bbbcae0493be90041d495
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In strictDeps=false, autoPatchshebangs should use
---build (corresponding to PATH) to lookup commands. This restores the
-previous behavior of patchshebangs so that we don’t break stuff that
-isn’t careful in the buildInputs vs. nativeBuildInputs distinction.
-Unfortunately this won’t work under cross compilation.
+patch shebangs needs to be in build inputs for it to get into
+HOST_PATH.
 ---
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 4 +++-
- pkgs/stdenv/generic/setup.sh                     | 8 --------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+ pkgs/stdenv/darwin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 441f230869b2..b35c3c876253 100644
---- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
-+++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -102,10 +102,12 @@ patchShebangs() {
- patchShebangsAuto () {
-     if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 5fb410b64ebd..d9b3c7dd29f0 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -278,8 +278,8 @@ in rec {
+     # enables patchShebangs above. Unfortunately, patchShebangs ignores our $SHELL setting
+     # and instead goes by $PATH, which happens to contain bootstrapTools. So it goes and
+     # patches our shebangs back to point at bootstrapTools. This makes sure bash comes first.
+-    extraNativeBuildInputs = with pkgs; [ xz pkgs.bash ];
+-    extraBuildInputs = [ pkgs.darwin.CF ];
++    extraNativeBuildInputs = with pkgs; [ xz ];
++    extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
+     libcxx = pkgs.libcxx;
  
-+        if [ -z "${strictDeps-}"]; then
-+            patchShebangs --build "$prefix"
-         # Dev output will end up being run on the build platform. An
-         # example case of this is sdl2-config. Otherwise, we can just
-         # use the runtime path (--host).
--        if [ "$output" != out ] && [ "$output" = "${!outputDev}" ]; then
-+        elif [ "$output" != out ] && [ "$output" = "${!outputDev}" ]; then
-             patchShebangs --build "$prefix"
-         else
-             patchShebangs --host "$prefix"
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 8af369b1d17d..81c1725f1d19 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -257,17 +257,9 @@ shopt -s nullglob
+     extraPreHook = ''
+@@ -335,8 +335,8 @@ in rec {
+     };
+   in with prevStage; stageFun 4 prevStage {
+     shell = "${pkgs.bash}/bin/bash";
+-    extraNativeBuildInputs = with pkgs; [ xz pkgs.bash ];
+-    extraBuildInputs = [ pkgs.darwin.CF ];
++    extraNativeBuildInputs = with pkgs; [ xz ];
++    extraBuildInputs = [ pkgs.darwin.CF pkgs.bash ];
+     libcxx = pkgs.libcxx;
  
- # Set up the initial path.
- PATH=
--HOST_PATH=
- for i in $initialPath; do
-     if [ "$i" = / ]; then i=; fi
-     addToSearchPath PATH "$i/bin"
--
--    # For backward compatibility, we add initial path to HOST_PATH so
--    # it can be used in auto patch-shebangs. Unfortunately this will
--    # not work with cross compilation.
--    if [ -z "${strictDeps-}" ]; then
--        addToSearchPath HOST_PATH "$i/bin"
--    fi
- done
- 
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
+     extraPreHook = ''
