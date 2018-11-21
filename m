@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.simplekml: Init at 1.3.1
-Date: Wed, 21 Nov 2018 16:14:10 +0000
-Message-ID: <50883.c440723084@nixpkgs.nixlore.dev>
-In-Reply-To: <50883@nixpkgs.nixlore.dev>
-References: <50883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 21 Nov 2018 16:19:31 +0000
+Message-ID: <50876.c440724913@nixpkgs.nixlore.dev>
+In-Reply-To: <50876@nixpkgs.nixlore.dev>
+References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50883#issuecomment-440723084
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876#issuecomment-440724913
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50883&attempt_id=067a88a4-d762-4edc-a23b-06f86cf22754)
-
-Attempted: pythonPackages.simplekml, python3Packages.simplekml
-
-Partial log (click to expand)
-```
-reading manifest file 'simplekml.egg-info/SOURCES.txt'
-writing manifest file 'simplekml.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.000s
-
-OK
-/nix/store/w6yj1q369m98rmzs5iavsq1hvzcv3jxr-python2.7-simplekml-1.3.1
-/nix/store/9pf0d1hpmp7a6pwy798479r0yk7c8l45-python3.7-simplekml-1.3.1
-```
+Updating enchant-1.6 fixed the issue. Pushed directly, hope that's okay.
