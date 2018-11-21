@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "MMesch" <MMesch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
-Date: Wed, 21 Nov 2018 21:51:11 +0000
-Message-ID: <50886.c440822081@nixpkgs.nixlore.dev>
-In-Reply-To: <50886@nixpkgs.nixlore.dev>
-References: <50886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
+Date: Wed, 21 Nov 2018 21:51:20 +0000
+Message-ID: <50858.c440822118@nixpkgs.nixlore.dev>
+In-Reply-To: <50858@nixpkgs.nixlore.dev>
+References: <50858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440822081
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-440822118
+X-GitHub-Login: MMesch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50886&attempt_id=6ee1179f-b023-4198-9e42-46d4aa30aa8b)
-
-Attempted: python3Packages.docutils
-
-Partial log (click to expand)
-```
-OS: Linux 4.14.36 #1-NixOS SMP Tue Apr 24 07:36:40 UTC 2018 (linux, Linux-4.14.36-x86_64-with-glibc2.2.5)
-Working directory: /build/docutils-0.14/test3
-Docutils package: /build/docutils-0.14/build/lib/docutils
-.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
-----------------------------------------------------------------------
-Ran 1337 tests in 6.385s
-
-OK
-Elapsed time: 6.889 seconds
-/nix/store/hbyp3jfcv0cnlxasg3hr2c5ldxz9b6r4-python3.7-docutils-0.14
-```
+looking forward to seeing it!
