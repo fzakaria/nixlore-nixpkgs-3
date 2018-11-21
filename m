@@ -1,24 +1,19 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Rust cross compilation
-Date: Wed, 21 Nov 2018 17:53:43 +0000
-Message-ID: <50866.rc235487542@nixpkgs.nixlore.dev>
-In-Reply-To: <50866.rc235239332@nixpkgs.nixlore.dev>
-References: <50866@nixpkgs.nixlore.dev> <50866.rc235239332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
+Date: Wed, 21 Nov 2018 17:59:37 +0000
+Message-ID: <50875.c440758538@nixpkgs.nixlore.dev>
+In-Reply-To: <50875@nixpkgs.nixlore.dev>
+References: <50875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866#discussion_r235487542
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875#issuecomment-440758538
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -105,6 +105,10 @@ let
->      '';
->  
->      postFixup = ''
-> +      # fixes cross-compilation to pick the right perl,
-> +      # since perl is also in nativeBuildInputs
-> +      (sed -i -e '1 s!^.*$!${perl}/bin/perl!' $bin/bin/c_rehash)
+@matthewbauer I'd recommend anyone to avoid :-1: reactions.
+However, I do understand that you can have reasons to dislike this change.
+My best guess is that I'm asking for feedback too early. Or maybe such a 'philosophical' difference doesn't matter to you? I don't know.
 
-Yeah, the stdenv was broken. Since this is the second time I think that change has a bit too much impact to merge into staging directly, we should run it through a separate jobset first to get an overview of the breakages.
+Please write a comment about what needs to improve. It seems that [4 other people](https://github.com/NixOS/nixpkgs/issues/49765#issuecomment-435970923) would like to see a change like this happen.
