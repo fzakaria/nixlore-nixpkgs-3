@@ -1,27 +1,31 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Wed, 21 Nov 2018 21:48:03 +0000
-Message-ID: <48423.rc235547862@nixpkgs.nixlore.dev>
-In-Reply-To: <48423.rc235536876@nixpkgs.nixlore.dev>
-References: <48423@nixpkgs.nixlore.dev> <48423.rc235536876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.1.2 -> 1.2.1
+Date: Wed, 21 Nov 2018 21:53:26 +0000
+Message-ID: <48519.c440822543@nixpkgs.nixlore.dev>
+In-Reply-To: <48519@nixpkgs.nixlore.dev>
+References: <48519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r235547862
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-440822543
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bees/bees-service-wrapper b/pkgs/tools/filesystems/bees/bees-service-wrapper
-> @@ -0,0 +1,196 @@
-> [...]
-> +    if ! readConfigFileIfExists "$bees_config_dir/UUID=$fs_spec.conf"; then
-> +      # Legacy approach to finding a config file: Grep for a *.conf file
-> +      # containing the UUID within its text. Permitting spaces around the "="
-> +      # appears to be a bug, but is retained for compatibility with the
-> +      # original upstream script.
-> +      allConfFiles=( "$bees_config_dir"/*.conf )
-> +      if (( ${#allConfFiles[@]} )); then
-> +        readarray -d '' -t matchingConfFiles < <(grep -E -l -Z "^[^#]*UUID[[:space:]]*=[[:space:]]*" "${allConfFiles[@]}"
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48519&attempt_id=89e7b3c1-a459-4bab-9e8b-f8f8671019e2)
 
-Argh! Lost it in the rewrite; that's what I get for considering something too trivial a change to test. :(
+The following builds were skipped because they don't evaluate on aarch64-linux: fwupd
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
