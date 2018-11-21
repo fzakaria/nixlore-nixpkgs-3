@@ -1,23 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rstudio qt error
-Date: Tue, 20 Nov 2018 06:48:13 +0000
-Message-ID: <48826.c440163162@nixpkgs.nixlore.dev>
-In-Reply-To: <48826@nixpkgs.nixlore.dev>
-References: <48826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: Fix, set current tty in interactive shell
+Date: Wed, 21 Nov 2018 01:55:16 +0000
+Message-ID: <48772.merged.1542765316@nixpkgs.nixlore.dev>
+In-Reply-To: <48772@nixpkgs.nixlore.dev>
+References: <48772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48826#issuecomment-440163162
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48772
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol, I should have mentioned :) Yes it does.
-
-On 19/11 13:29, Maximilian Bosch wrote:
->does it work **with** the `qt-` prefix?
->
->-- 
->You are receiving this because you authored the thread.
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/issues/48826#issuecomment-440047993
+Merged into master as 4a38cfbeb6a7abed9f70f4e126dcce48e1cf46c6.
