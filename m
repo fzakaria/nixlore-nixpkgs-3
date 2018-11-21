@@ -1,97 +1,110 @@
-From: "volth" <volth@webmaster.ms>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] substituteStream(): print warning if nothing done
-Date: Wed, 21 Nov 2018 11:45:08 +0000
-Message-ID: <50876.patch.5ff872aa2498@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] Revert "Revert "patch-shebangs: respect cross compilation""
+Date: Wed, 21 Nov 2018 11:45:09 +0000
+Message-ID: <50876.patch.bde99096a80e@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/5ff872aa24983cf3e1cf28bb990042846c1a97ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/bde99096a80e74692795fa2782619c46a476839e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 9c4b11e9a060de2175aef4d36881f97812ab17fe.
 ---
- pkgs/stdenv/generic/setup.sh | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ .../setup-hooks/patch-shebangs.sh             | 53 +++++++++++++++++--
+ 1 file changed, 50 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 26d28609d877..9b3ca3bf11e7 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -642,7 +642,8 @@ fi
+diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+index d26bf735d30a..441f230869b2 100644
+--- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
++++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
+@@ -5,10 +5,32 @@
+ # rewritten to /nix/store/<hash>/bin/python.  Interpreters that are
+ # already in the store are left untouched.
  
- substituteStream() {
-     local var=$1
--    shift
-+    local description=$2
-+    shift 2
+-fixupOutputHooks+=('if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then patchShebangs "$prefix"; fi')
++fixupOutputHooks+=(patchShebangsAuto)
++
++# Run patch shebangs on a directory.
++# patchShebangs [--build | --host] directory
++
++# Flags:
++# --build : Lookup commands available at build-time
++# --host  : Lookup commands available at runtime
++
++# Example use cases,
++# $ patchShebangs --host /nix/store/...-hello-1.0/bin
++# $ patchShebangs --build configure
  
-     while (( "$#" )); do
-         case "$1" in
-@@ -650,6 +651,14 @@ substituteStream() {
-                 pattern="$2"
-                 replacement="$3"
-                 shift 3
-+                local savedvar
-+                savedvar="${!var}"
-+                eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
-+                if [ "$pattern" != "$replacement" ]; then
-+                    if [ "${!var}" == "$savedvar" ]; then
-+                        echo "substituteStream(): WARNING: pattern '$pattern' doesn't match anything in $description" >&2
-+                    fi
-+                fi
-                 ;;
+ patchShebangs() {
++    local pathName
++
++    if [ "$1" = "--host" ]; then
++        pathName=HOST_PATH
++        shift
++    elif [ "$1" = "--build" ]; then
++        pathName=PATH
++        shift
++    fi
++
+     local dir="$1"
++
+     header "patching script interpreter paths in $dir"
+     local f
+     local oldPath
+@@ -27,6 +49,14 @@ patchShebangs() {
+         oldInterpreterLine=$(head -1 "$f" | tail -c+3)
+         read -r oldPath arg0 args <<< "$oldInterpreterLine"
  
-             --subst-var)
-@@ -662,11 +671,13 @@ substituteStream() {
-                 fi
-                 pattern="@$varName@"
-                 replacement="${!varName}"
-+                eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
-                 ;;
++        if [ -z "$pathName" ]; then
++            if [ -n "$strictDeps" ] && [[ "$f" = "$NIX_STORE"* ]]; then
++                pathName=HOST_PATH
++            else
++                pathName=PATH
++            fi
++        fi
++
+         if $(echo "$oldPath" | grep -q "/bin/env$"); then
+             # Check for unsupported 'env' functionality:
+             # - options: something starting with a '-'
+@@ -35,14 +65,17 @@ patchShebangs() {
+                 echo "$f: unsupported interpreter directive \"$oldInterpreterLine\" (set dontPatchShebangs=1 and handle shebang patching yourself)"
+                 exit 1
+             fi
+-            newPath="$(command -v "$arg0" || true)"
++
++            newPath="$(PATH="${!pathName}" command -v "$arg0" || true)"
+         else
+             if [ "$oldPath" = "" ]; then
+                 # If no interpreter is specified linux will use /bin/sh. Set
+                 # oldpath="/bin/sh" so that we get /nix/store/.../sh.
+                 oldPath="/bin/sh"
+             fi
+-            newPath="$(command -v "$(basename "$oldPath")" || true)"
++
++            newPath="$(PATH="${!pathName}" command -v "$(basename "$oldPath")" || true)"
++
+             args="$arg0 $args"
+         fi
  
-             --subst-var-by)
-                 pattern="@$2@"
-                 replacement="$3"
-+                eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
-                 shift 3
-                 ;;
+@@ -65,3 +98,17 @@ patchShebangs() {
  
-@@ -675,8 +686,6 @@ substituteStream() {
-                 return 1
-                 ;;
-         esac
--
--        eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
-     done
- 
-     printf "%s" "${!var}"
-@@ -704,7 +713,7 @@ substitute() {
-     consumeEntire content < "$input"
- 
-     if [ -e "$output" ]; then chmod +w "$output"; fi
--    substituteStream content "$@" > "$output"
-+    substituteStream content "file '$input'" "$@" > "$output"
+     stopNest
  }
- 
- substituteInPlace() {
-@@ -726,7 +735,7 @@ substituteAllStream() {
-     local -a args=()
-     _allFlags
- 
--    substituteStream "$1" "${args[@]}"
-+    substituteStream "$1" "$2" "${args[@]}"
- }
- 
- # Substitute all environment variables that start with a lowercase character and
-@@ -1137,7 +1146,7 @@ fixupPhase() {
-         for hook in $setupHooks; do
-             local content
-             consumeEntire content < "$hook"
--            substituteAllStream content >> "${!outputDev}/nix-support/setup-hook"
-+            substituteAllStream content "file '$hook'" >> "${!outputDev}/nix-support/setup-hook"
-             unset -v content
-         done
-         unset -v hook
++
++patchShebangsAuto () {
++    if [ -z "$dontPatchShebangs" -a -e "$prefix" ]; then
++
++        # Dev output will end up being run on the build platform. An
++        # example case of this is sdl2-config. Otherwise, we can just
++        # use the runtime path (--host).
++        if [ "$output" != out ] && [ "$output" = "${!outputDev}" ]; then
++            patchShebangs --build "$prefix"
++        else
++            patchShebangs --host "$prefix"
++        fi
++    fi
++}
