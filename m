@@ -1,31 +1,55 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/slurm: set slurmd KillMode and add extraConfigPaths
-Date: Wed, 21 Nov 2018 20:15:14 +0000
-Message-ID: <50862.c440795958@nixpkgs.nixlore.dev>
-In-Reply-To: <50862@nixpkgs.nixlore.dev>
-References: <50862@nixpkgs.nixlore.dev>
+Subject: KVM, libvirt, VirtManager ES1370 audio broken
+Date: Wed, 21 Nov 2018 20:32:26 +0000
+Message-ID: <50888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50862#issuecomment-440795958
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50888
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50862&attempt_id=6c6cf087-b831-40d3-826a-c74c664c130b)
+## Issue description
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.slurm
+I have installed Windows XP on KVM using Virtual Machine Manager.
 
-Partial log (click to expand)
+I have selected ES1370 audio device as described here: https://www.linux-kvm.org/page/Sound
+
+Virtual audio device is detected by Windows and audio can be played back, but i don't hear it.
+
+![screenshot from 2018-11-21 20-57-37](https://user-images.githubusercontent.com/91113/48866723-1f5f7780-edd4-11e8-9a07-5f219a8999b7.png)
+
+I use GNOME3 desktop with pulseaudio.
+
+I would expect that it just works (in best case). Can it be fixed or do i have to configure anything manually in addition?
+
+### Steps to reproduce
+
+1. enable KVM
+
 ```
-error: while evaluating 'recursiveUpdate' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:415:26, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:148:28:
-while evaluating 'recursiveUpdateUntil' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:384:37, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:416:5:
-while evaluating 'zipAttrsWith' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:347:21, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:394:8:
-while evaluating 'zipAttrsWithNames' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:332:33, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:347:27:
-while evaluating anonymous function at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/lists.nix:113:41, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/lib/attrsets.nix:347:46:
-while evaluating the attribute 'slurm' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/nixos/tests/all-tests.nix:189:3:
-while evaluating 'handleTest' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/nixos/tests/all-tests.nix:17:22, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/nixos/tests/all-tests.nix:189:11:
-while evaluating 'discoverTests' at /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/nixos/tests/all-tests.nix:13:19, called from /var/lib/gc-of-borg/nix-root/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/gleber-bastion/nixos/tests/all-tests.nix:18:5:
-access to path '/nix/store/sg8f9b749gym8bsg2khbxfhqwkci27ma-gleber-bastion' is forbidden in restricted mode
-
+  virtualisation.libvirtd = {
+    enable = true;
+    qemuPackage = pkgs.qemu_kvm;
+  };
 ```
+2. put user in group libvirtd
+3. install package virtmanager
+4. connect to local hypervisor
+5. install OS
+6. play audio
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.81, NixOS, 18.09.1363.b37872d4268 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-18.09.1363.b37872d4268, nixos-hardware, nixos-unstable-19.03pre159472.80738ed9dc0"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50888
