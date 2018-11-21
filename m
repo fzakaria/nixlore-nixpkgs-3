@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update gambit and gerbil to new upstream releases
-Date: Wed, 21 Nov 2018 18:10:23 +0000
-Message-ID: <50741.rc235492313@nixpkgs.nixlore.dev>
-In-Reply-To: <50741.rc234741815@nixpkgs.nixlore.dev>
-References: <50741@nixpkgs.nixlore.dev> <50741.rc234741815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Go cross compilation preparation
+Date: Wed, 21 Nov 2018 18:16:16 +0000
+Message-ID: <50885.c440763161@nixpkgs.nixlore.dev>
+In-Reply-To: <50885@nixpkgs.nixlore.dev>
+References: <50885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50741#discussion_r235492313
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50885#issuecomment-440763161
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gambit/bootstrap.nix b/pkgs/development/compilers/gambit/bootstrap.nix
-> @@ -1,16 +1,16 @@
-> [...]
-> -    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.8/source/gambit-${tarball_version}-devel.tgz";
-> -    sha256 = "b7f86c794711792ca556ce41f8bc7043dffc395c01bb6d8d119bc2f454f89fbf";
-> +    url    = "http://www.iro.umontreal.ca/~gambit/download/gambit/v4.9/source/gambit-${tarball_version}-devel.tgz";
-> +    sha256 = "10kzv568gimp9nzh5xw0h01vw50wi68z3awfp9ibqrpq2l0n7mw7";
->    };
->  
-> -  buildInputs = [ autoconf ];
-> +  buildInputs = [ autoconf git ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50885&attempt_id=12e1ea50-e9cb-4bc5-ac5a-776a9eb541a2)
 
-We are trying to move it at least new code in a direction that makes it easier to reason about cross compilation at some point.
+Attempted: direnv
+
+Partial log (click to expand)
+```
+strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sbr79xbqxdzwnikqzp1w203fnha70zp8-direnv-2.17.0-bin/bin
+patching script interpreter paths in /nix/store/sbr79xbqxdzwnikqzp1w203fnha70zp8-direnv-2.17.0-bin
+checking for references to /build/ in /nix/store/sbr79xbqxdzwnikqzp1w203fnha70zp8-direnv-2.17.0-bin...
+cannot find section .dynamic
+shrinking RPATHs of ELF executables and libraries in /nix/store/3dmkr1iq9av12dbdh4qmwfpi5z65abrh-direnv-2.17.0
+strip is /nix/store/j13c9z0z495wxdc97if8z451x53m1j25-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/3dmkr1iq9av12dbdh4qmwfpi5z65abrh-direnv-2.17.0
+checking for references to /build/ in /nix/store/3dmkr1iq9av12dbdh4qmwfpi5z65abrh-direnv-2.17.0...
+/nix/store/sbr79xbqxdzwnikqzp1w203fnha70zp8-direnv-2.17.0-bin
+```
