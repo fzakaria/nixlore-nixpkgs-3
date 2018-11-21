@@ -1,30 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.10.0 -> 0.11.0
-Date: Wed, 21 Nov 2018 22:19:55 +0000
-Message-ID: <50870.rc235554405@nixpkgs.nixlore.dev>
-In-Reply-To: <50870.rc235522966@nixpkgs.nixlore.dev>
-References: <50870@nixpkgs.nixlore.dev> <50870.rc235522966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxipng: 2.1.0 -> 2.1.6
+Date: Wed, 21 Nov 2018 22:24:26 +0000
+Message-ID: <50895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870#discussion_r235554405
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50895
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
-> @@ -4,17 +4,13 @@ with rustPlatform;
-> [...]
->    name = "pijul-${version}";
-> -  version = "0.10.0";
-> +  version = "0.11.0";
->  
->    src = fetchurl {
->      url = "https://pijul.org/releases/${name}.tar.gz";
-> -    sha256 = "1lkipcp83rfsj9yqddvb46dmqdf2ch9njwvjv8f3g91rmfjcngys";
-> +    sha256 = "e60793ab124e9054c1d5509698acbae507ebb2fab5364d964067bc9ae8b6b5e5";
+https://github.com/shssoichiro/oxipng/blob/master/CHANGELOG.md
 
-@RohanHart 
-If you want.
+###### Things done
 
-You can use ` nix-hash --to-base32 --type sha256`.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50895
+base-commit: 8a3693b20783b5faead6988b643015ec1efaa9d2
