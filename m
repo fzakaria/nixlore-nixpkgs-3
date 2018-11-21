@@ -1,15 +1,28 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: Fix CVE-2018-17082 (nixos-unstable)
-Date: Wed, 21 Nov 2018 13:47:17 +0000
-Message-ID: <50511.c440667351@nixpkgs.nixlore.dev>
-In-Reply-To: <50511@nixpkgs.nixlore.dev>
-References: <50511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Disable nscd caching
+Date: Wed, 21 Nov 2018 13:49:53 +0000
+Message-ID: <50316.rc235393370@nixpkgs.nixlore.dev>
+In-Reply-To: <50316.rc235372050@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev> <50316.rc235372050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50511#issuecomment-440667351
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#discussion_r235393370
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ekleog Status on this?
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -211,15 +211,76 @@
+> [...]
+> +      would interfere sssd in unpredictable ways as well.Because we're using nscd
+> +      not for caching, but for convincing glibc to find NSS modules in the
+> +      nix store instead of an absolute path, we have decided to disable
+> +      caching globally now, as it's usually not the behaviour the user wants
+> +      and can lead to surprising behaviour.
+> +      Furthermore, negative caching of host lookups is also disabled now by
+> +      default. This should fix the issue of dns lookups failing in the
+> +      presence of an unreliable network.
+
+This would require an implementation for dhcpcd, network-manager and networkd.
+This seems too complex to me for backporting and would need proper testing.
