@@ -1,15 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Mobile updates
-Date: Wed, 21 Nov 2018 06:24:18 +0000
-Message-ID: <50596.c440549931@nixpkgs.nixlore.dev>
-In-Reply-To: <50596@nixpkgs.nixlore.dev>
-References: <50596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] Misc fixes
+Date: Wed, 21 Nov 2018 06:39:05 +0000
+Message-ID: <50867.c440554552@nixpkgs.nixlore.dev>
+In-Reply-To: <50867@nixpkgs.nixlore.dev>
+References: <50867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-440549931
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50867#issuecomment-440554552
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @luigy. We should probably have a `nixpkgs-master` branch of reflex platform so when we upgrade to the next stable release there are no surprises.
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50867&attempt_id=5ed36f2c-fd0b-41bb-9be9-cd5248fd301d)
+
+Attempted: fontconfig, mdbtools, nspr
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: ao, libtirpc
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/private/tmp/nix-build-mdbtools-0.7.1.drv-0/source'
+glibPreFixupPhase
+post-installation fixup
+gzipping man pages under /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/share/man/
+strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/lib  /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1/bin
+patching script interpreter paths in /nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1
+/nix/store/gxmxvbd6zqrfgfr7f7czvhlxs99f3fv6-fontconfig-2.12.6-bin
+/nix/store/f3bww2h2rdbhpnqial9ji3b53h2jmgm7-mdbtools-0.7.1
+/nix/store/cpl6pkkp6aq4brcw5r7sf9h3qhjl3vrs-nspr-4.20
+```
