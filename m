@@ -1,77 +1,89 @@
 From: "Moritz Angermann" <moritz.angermann@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] use custom package database
-Date: Wed, 21 Nov 2018 06:55:44 +0000
-Message-ID: <50869.patch.9919e6a1bec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] parameterize buildMK; allow ghcFlavour to be overridden.
+Date: Wed, 21 Nov 2018 06:55:45 +0000
+Message-ID: <50869.patch.df2bbe046169@nixpkgs.nixlore.dev>
 In-Reply-To: <50869@nixpkgs.nixlore.dev>
 References: <50869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50869/commits/9919e6a1bec9e34320fd7d55c5b1270d6b9888d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50869/commits/df2bbe0461695aa9adfc2f84964f60df601d7403
 X-GitHub-Login: angerman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from https://github.com/obsidiansystems/nixpkgs/commit/b69f420121120433220c568e4b35ade539ef60f2 by @Ericson2314
 ---
- .../haskell-modules/generic-builder.nix       | 33 +++++++++++++++++--
- 1 file changed, 31 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/head.nix | 26 +++++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 3ab77c42cbba..7ffa21d60ed1 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -232,7 +232,10 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 7e1c73d166a2..c069e6eeeb6d 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -15,16 +15,26 @@
  
-     packageConfDir="$TMPDIR/package.conf.d"
-     mkdir -p $packageConfDir
--
-+  '' + (optionalString (isCross && setupHaskellDepends != []) ''
-+      setupPackageConfDir="$TMPDIR/setup-package.conf.d"
-+      mkdir -p $setupPackageConfDir
-+  '') + ''
-     setupCompileFlags="${concatStringsSep " " setupCompileFlags}"
-     configureFlags="${concatStringsSep " " defaultConfigureFlags} $configureFlags"
+ , # If enabled, GHC will be built with the GPL-free but slower integer-simple
+   # library instead of the faster but GPLed integer-gmp library.
+-  enableIntegerSimple ? false, gmp ? null
++  enableIntegerSimple ? targetPlatform != hostPlatform, gmp ? null
  
-@@ -268,6 +271,28 @@ stdenv.mkDerivation ({
-     for f in "$packageConfDir/"*.conf; do
-       sed -i "s,dynamic-library-dirs: .*,dynamic-library-dirs: $dynamicLinksDir," $f
-     done
-+  '') + (optionalString (isCross && setupHaskellDepends != []) ''
-+      # Note: We'll iterate only over pkgsHostTarget, as pkgsHostHost contain
-+      #       packages that are not build-host specific.  I (@angerman) see
-+      #       for example in pkgsHostHost: libiconv-x86_64-pc-mingw32 and libiconv-osx-10.11.6
-+      #       at the same time.
-+      #
-+      # We build the Setup.hs on the *build* machine, and as such should only add
-+      # dependencies for the build machine.
-+      #
-+      for p in "''${pkgsHostTarget[@]}"; do
-+        if [ -d "$p/lib/${nativeGhc.name}/package.conf.d" ]; then
-+          cp -f "$p/lib/${nativeGhc.name}/package.conf.d/"*.conf $setupPackageConfDir/
-+          continue
-+        fi
-+        if [ -d "$p/include" ]; then
-+          setupConfigureFlags+=" --extra-include-dirs=$p/include"
-+        fi
-+        if [ -d "$p/lib" ]; then
-+          setupConfigureFlags+=" --extra-lib-dirs=$p/lib"
-+        fi
-+      done
-+      ${nativeGhcCommand}-pkg --${packageDbFlag}="$setupPackageConfDir" recache
-   '') + ''
-     ${ghcCommand}-pkg --${packageDbFlag}="$packageConfDir" recache
+ , # If enabled, use -fPIC when compiling static libs.
+   enableRelocatedStaticLibs ? targetPlatform != hostPlatform
  
-@@ -282,7 +307,11 @@ stdenv.mkDerivation ({
-     done
+ , # Whether to build dynamic libs for the standard library (on the target
+   # platform). Static libs are always built.
+-  enableShared ? !targetPlatform.useAndroidPrebuilt
++  #
++  # We don't do this by default if target != host, or if we target windows.
++  enableShared ? (targetPlatform == hostPlatform && !targetPlatform.isWindows && !targetPlatform.useAndroidPrebuilt)
++
++, # Whetherto build terminfo.
++  enableTerminfo ? !targetPlatform.isWindows
  
-     echo setupCompileFlags: $setupCompileFlags
--    ${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
-+    ${optionalString (isCross && setupHaskellDepends != [])
-+       ''
-+       echo GHC_PACKAGE_PATH="$setupPackageConfDir:"
-+       GHC_PACKAGE_PATH="$setupPackageConfDir:" ''
-+    }${nativeGhcCommand} $setupCompileFlags --make -o Setup -odir $TMPDIR -hidir $TMPDIR $i
+ , version ? "8.5.20180118"
++, ghcRevision ? "e1d4140be4d2a1508015093b69e1ef53516e1eb6"
++, ghcSha256 ? "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58"
++, ghcFlavour ? ""
++, ghcCrossFlavour ? "perf-cross"
++, ghcDiffs ? []
+ }:
  
-     runHook postCompileBuildDriver
+ assert !enableIntegerSimple -> gmp != null;
+@@ -38,11 +48,14 @@ let
+     "${targetPlatform.config}-";
+ 
+   buildMK = ''
++    BuildFlavour = ${if targetPlatform != hostPlatform then ghcCrossFlavour else ghcFlavour}
++    ifneq \"\$(BuildFlavour)\" \"\"
++    include mk/flavours/\$(BuildFlavour).mk
++    endif
+     DYNAMIC_GHC_PROGRAMS = ${if enableShared then "YES" else "NO"}
+   '' + stdenv.lib.optionalString enableIntegerSimple ''
+     INTEGER_LIBRARY = integer-simple
+   '' + stdenv.lib.optionalString (targetPlatform != hostPlatform) ''
+-    BuildFlavour = perf-cross
+     Stage1Only = YES
+     HADDOCK_DOCS = NO
+     BUILD_SPHINX_HTML = NO
+@@ -54,8 +67,9 @@ let
+     EXTRA_CC_OPTS += -std=gnu99
    '';
+ 
++
+   # Splicer will pull out correct variations
+-  libDeps = platform: [ ncurses ]
++  libDeps = platform: stdenv.lib.optional enableTerminfo [ ncurses ]
+     ++ stdenv.lib.optional (!enableIntegerSimple) gmp
+     ++ stdenv.lib.optional (platform.libc != "glibc") libiconv;
+ 
+@@ -75,8 +89,8 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchgit {
+     url = "git://git.haskell.org/ghc.git";
+-    rev = "e1d4140be4d2a1508015093b69e1ef53516e1eb6";
+-    sha256 = "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58";
++    rev = "${ghcRevision}";
++    sha256 = "${ghcSha256}";
+   };
+ 
+   enableParallelBuilding = true;
