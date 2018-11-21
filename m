@@ -1,111 +1,60 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] mdbtools: 0.6pre1 -> 0.7.1
-Date: Wed, 21 Nov 2018 04:24:24 +0000
-Message-ID: <50867.patch.53e2dd315079@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] arb-git: remove
+Date: Wed, 21 Nov 2018 04:24:25 +0000
+Message-ID: <50867.patch.6f526af94011@nixpkgs.nixlore.dev>
 In-Reply-To: <50867@nixpkgs.nixlore.dev>
 References: <50867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50867/commits/53e2dd3150790c35e2ac1375e81cf54d3672e797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50867/commits/6f526af94011c88d4d3f719d3a87f25e2ebebcc7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also remove mbdtools_git. This was older than mbdtools!
+Older than the stable version
 ---
- pkgs/tools/misc/mdbtools/default.nix | 21 ++++++++++-------
- pkgs/tools/misc/mdbtools/git.nix     | 35 ----------------------------
- pkgs/top-level/all-packages.nix      |  4 ----
- 3 files changed, 13 insertions(+), 47 deletions(-)
- delete mode 100644 pkgs/tools/misc/mdbtools/git.nix
+ pkgs/development/libraries/arb/git.nix | 21 ---------------------
+ pkgs/top-level/all-packages.nix        |  1 -
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/arb/git.nix
 
-diff --git a/pkgs/tools/misc/mdbtools/default.nix b/pkgs/tools/misc/mdbtools/default.nix
-index d251bee71d96..8a3842322f98 100644
---- a/pkgs/tools/misc/mdbtools/default.nix
-+++ b/pkgs/tools/misc/mdbtools/default.nix
-@@ -1,15 +1,20 @@
--{ stdenv, fetchurl, glib, readline, bison, flex, pkgconfig }:
-+{ stdenv, fetchFromGitHub, glib, readline
-+, bison, flex, pkgconfig, autoreconfHook
-+, txt2man, which }:
- 
--stdenv.mkDerivation {
--  name = "mdbtools-0.6pre1";
-+let version = "0.7.1";
-+in stdenv.mkDerivation {
-+  name = "mdbtools-${version}";
- 
--  src = fetchurl {
--    url = mirror://sourceforge/mdbtools/mdbtools-0.6pre1.tar.gz;
--    sha256 = "1lz33lmqifjszad7rl1r7rpxbziprrm5rkb27wmswyl5v98dqsbi";
-+  src = fetchFromGitHub {
-+    owner = "brianb";
-+    repo = "mdbtools";
-+    rev = version;
-+    sha256 = "0gwcpp9y09xhs21g7my2fs8ncb8i6ahlyixcx8jd3q97jbzj441l";
-   };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [glib readline bison flex];
-+  nativeBuildInputs = [ pkgconfig bison flex autoreconfHook txt2man which ];
-+  buildInputs = [ glib readline ];
- 
-   preConfigure = ''
-     sed -e 's@static \(GHashTable [*]mdb_backends;\)@\1@' -i src/libmdb/backend.c
-diff --git a/pkgs/tools/misc/mdbtools/git.nix b/pkgs/tools/misc/mdbtools/git.nix
+diff --git a/pkgs/development/libraries/arb/git.nix b/pkgs/development/libraries/arb/git.nix
 deleted file mode 100644
-index b275002e1105..000000000000
---- a/pkgs/tools/misc/mdbtools/git.nix
+index a281e2a085fe..000000000000
+--- a/pkgs/development/libraries/arb/git.nix
 +++ /dev/null
-@@ -1,35 +0,0 @@
--{ stdenv, fetchgit, glib, readline, bison, flex, pkgconfig,
--  libiconv, autoreconfHook, which, txt2man, gnome-doc-utils, scrollkeeper }:
--
--stdenv.mkDerivation {
--  name = "mdbtools-git-2014-07-25";
--
--  src = fetchgit {
--    url = "http://github.com/brianb/mdbtools.git";
--    rev = "9ab40e83e6789015c965c92bdb62f92f8cdd0dbd";
--    sha256 = "0hlf5lk86xm0bpdlpk4a1zyfvbim76dhvmybxga2p7mbb1jc825l";
+@@ -1,21 +0,0 @@
+-{stdenv, fetchFromGitHub, mpir, gmp, mpfr, flint}:
+-stdenv.mkDerivation rec {
+-  name = "${pname}-${version}";
+-  pname = "arb";
+-  version = "2.9.0pre20161013";
+-  src = fetchFromGitHub {
+-    owner = "fredrik-johansson";
+-    repo = "${pname}";
+-    rev = "10bc615ce5999caf4723444b2b1219b74781d8a4";
+-    sha256 = "1xb40x3hv9nh76aizhskj5gdhalgn7r95a7zji2nn4ih3lmh40hl";
 -  };
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [
--    glib readline bison flex autoreconfHook which txt2man
--    gnome-doc-utils scrollkeeper libiconv
--  ];
--
--  preAutoreconf = ''
--    sed -e '/ENABLE_GTK_DOC/aAM_CONDITIONAL(HAVE_GNOME_DOC_UTILS, test x$enable_gtk_doc = xyes)' \
--        -e  '/ENABLE_GTK_DOC/aAM_CONDITIONAL(ENABLE_SK, test x$enable_scrollkeeper = xyes)' \
--        -i configure.ac
--  '';
--
--  preConfigure = ''
--    sed -e 's@static \(GHashTable [*]mdb_backends;\)@\1@' -i src/libmdb/backend.c
--  '';
--
--  meta = with stdenv.lib; {
--    description = ".mdb (MS Access) format tools";
--    homepage = http://mdbtools.sourceforge.net;
--    platforms = platforms.linux;
--    license = with licenses; [ gpl2 lgpl2 ];
+-  buildInputs = [ mpir gmp mpfr flint ];
+-  configureFlags = [ "--with-gmp=${gmp}" "--with-mpir=${mpir}" "--with-mpfr=${mpfr}" "--with-flint=${flint}" ];
+-  meta = {
+-    inherit version;
+-    description = ''A library for arbitrary-precision interval arithmetic'';
+-    license = stdenv.lib.licenses.lgpl21Plus;
+-    maintainers = [stdenv.lib.maintainers.raskin];
+-    platforms = stdenv.lib.platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 275c9b00387d..131fbff064f2 100644
+index 131fbff064f2..b6f62568d023 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4110,10 +4110,6 @@ with pkgs;
+@@ -9124,7 +9124,6 @@ with pkgs;
+   };
  
-   mdbtools = callPackage ../tools/misc/mdbtools { };
+   arb = callPackage ../development/libraries/arb {};
+-  arb-git = callPackage ../development/libraries/arb/git.nix {};
  
--  mdbtools_git = callPackage ../tools/misc/mdbtools/git.nix {
--    inherit (gnome2) scrollkeeper;
--  };
--
-   mdk = callPackage ../development/tools/mdk { };
+   argp-standalone = callPackage ../development/libraries/argp-standalone {};
  
-   mdp = callPackage ../applications/misc/mdp { };
