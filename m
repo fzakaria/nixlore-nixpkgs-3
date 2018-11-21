@@ -1,50 +1,120 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
-Date: Wed, 21 Nov 2018 10:18:35 +0000
-Message-ID: <50875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
+Date: Wed, 21 Nov 2018 10:18:36 +0000
+Message-ID: <50875.patch.48292eb292c6@nixpkgs.nixlore.dev>
+In-Reply-To: <50875@nixpkgs.nixlore.dev>
+References: <50875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875/commits/48292eb292c618a121d0c118e0af07796e760e9d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In response to #36217, #49510, #49765.
-
-###### Motivation for this change
-
-The general issue seems to be that `localSystem` is the wrong abstraction.
-It is documented in only [one section](https://nixos.org/nixpkgs/manual/index.html#sec-cross-usage) of the manual, about invoking nixpkgs for cross compilation and apologizing for the current situation. It does not seem to be useful outside the task of invoking nixpkgs. In this issue I (too) am proposing to use the existing *build* and *host* terminology, instead of maintaining separate terms *local* and *cross* for the singular purpose of invoking nixpkgs.
+The pair of hostSystem and buildSystem is a better abstraction than
+localSystem and crossSystem.
+The reason is that the latter definitions are optimized for the
+build *process* rather than the build *result*. Let me explain:
 
 In a declarative system, we care more about the result than the
 process, and the only useful property of the result is *hostSystem*.
 Knowing hostSystem, the only other piece of information we need
 in order to derive the previous attributes is *buildSystem*, which
 is extrinsic to the *result* and can typically be forgotten.
-
-This PR is work in progress. TODO:
- - [ ] Test more extensively
- - [ ] Decide what the impure defaults should be in `top-level/impure.nix`
-     - Probably best to have `buildSystem ? null`. Cross-users will have specify `buildSystem` or we'll have to keep `crossSystem` around for the purpose of simultaneously setting `hostSystem` and `buildSystem = currentSystem`. Any opinions?
- - [ ] Implement the impure defaults, in a backwards compatible way
- - [ ] Add deprecation message to `localSystem` and possibly `crossSystem`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/default.nix | 72 ++++++++++++++++++++++++++++++++++----
+ 1 file changed, 65 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50875
-base-commit: 206a1c00baea8678dcce8c75dcc3df48ba59539b
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index da7fc1bed34c..038dba2cb7fe 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -17,15 +17,24 @@
+    evaluation is taking place, and the configuration from environment variables
+    or dot-files. */
+ 
+-{ # The system packages will be built on. See the manual for the
+-  # subtle division of labor between these two `*System`s and the three
+-  # `*Platform`s.
+-  localSystem
+-
+-, # The system packages will ultimately be run on. Null if the two should be the
+-  # same.
++{ # DEPRECATED:
++  # If not cross-compiling, pass the localSystem as hostSystem.
++  # If cross-compiling, pass the localSystem argument as buildSystem.
++  localSystem ? null
++
++, # DEPRECATED:
++  # If cross-compiling, pass the argument as hostSystem.
++  # Otherwise, omit or null buildSystem.
+   crossSystem ? null
+ 
++  # The system that the packages will ultimately run on
++, hostSystem ? null
++
++  # The system that will build the packages. Omit or null to build on
++  # the host architecture.  See the manual for the subtle division of
++  # labor between these two `*System`s and the three `*Platform`s.
++, buildSystem ? null
++
+ , # Allow a configuration attribute set to be passed in as an argument.
+   config ? {}
+ 
+@@ -38,6 +47,55 @@
+   stdenvStages ? import ../stdenv
+ } @ args:
+ 
++# Begin conversion from new params to legacy params
++let
++  _localSystem = localSystem;
++  _crossSystem = crossSystem;
++  _hostSystem = hostSystem;
++  _buildSystem = buildSystem;
++  _args = args;
++in let
++  _isUsingLegacyParams = _localSystem != null || _crossSystem != null;
++  isUsingLegacyParams =
++    if _isUsingLegacyParams && (_buildSystem != null || _hostSystem != null)
++    then builtins.abort "You must specify either hostSystem (and optionally buildSystem) or localSystem (and optionally crossSystem)"
++    else _isUsingLegacyParams;
++  isCross = _crossSystem != null || _buildSystem != null;
++
++  crossSystem =
++    if isUsingLegacyParams
++    then _crossSystem
++    else if isCross
++      then _hostSystem
++      else null;
++
++  localSystem =
++    if isUsingLegacyParams
++    then _localSystem
++    else if isCross
++      then _buildSystem
++      else _hostSystem;
++
++  hostSystem =
++    if isUsingLegacyParams
++    then if isCross
++      then _crossSystem
++      else _localSystem
++    else _hostSystem;
++
++  buildSystem =
++    if isUsingLegacyParams
++    then if isCross
++      then _localSystem
++      else null
++    else _buildSystem;
++
++  args = _args // {
++    inherit localSystem crossSystem hostSystem buildSystem;
++  };
++in
++# End conversion from new params to legacy params
++
+ let # Rename the function arguments
+   configExpr = config;
+   crossSystem0 = crossSystem;
