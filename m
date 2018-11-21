@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
-Date: Wed, 21 Nov 2018 21:17:02 +0000
-Message-ID: <50886.c440810840@nixpkgs.nixlore.dev>
-In-Reply-To: <50886@nixpkgs.nixlore.dev>
-References: <50886@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 21:25:17 +0000
+Message-ID: <50886.rc235543055@nixpkgs.nixlore.dev>
+In-Reply-To: <50886.patch.db900da8d898@nixpkgs.nixlore.dev>
+References: <50886@nixpkgs.nixlore.dev> <50886.patch.db900da8d898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#issuecomment-440810840
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#discussion_r235543055
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50886&attempt_id=1c48fdc2-8111-4860-96ac-60142dc595cb)
+> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+> @@ -14,17 +15,17 @@ buildPythonPackage rec {
+>      sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
+>    };
+>  
+> -  checkPhase = if isPy3k then ''
+> -    ${python.interpreter} test3/alltests.py
+> -  '' else ''
+> -    ${python.interpreter} test/alltests.py
+> +  checkInputs = [ glibcLocales ];
 
-Attempted: python3Packages.docutils
-
-Partial log (click to expand)
-```
-OS: Linux 4.18.17 #1-NixOS SMP PREEMPT Sun Nov 4 13:51:56 UTC 2018 (linux, Linux-4.18.17-aarch64-with-glibc2.17)
-Working directory: /build/docutils-0.14/test3
-Docutils package: /build/docutils-0.14/build/lib/docutils
-.........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
-----------------------------------------------------------------------
-Ran 1337 tests in 11.868s
-
-OK
-Elapsed time: 12.770 seconds
-/nix/store/dn931zcq65z21lbw6jfq6hgx33rmriza-python3.7-docutils-0.14
-```
+glibcLocales is a linux only dependency, just setting LANG should be enough to fix the issue mentioned above.
