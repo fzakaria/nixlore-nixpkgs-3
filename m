@@ -1,39 +1,33 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] hex: correct version handling
-Date: Wed, 21 Nov 2018 11:45:26 +0000
-Message-ID: <50876.patch.2449bd25950c@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] enhanced-ctorrent: follow versioning guidelines
+Date: Wed, 21 Nov 2018 11:45:27 +0000
+Message-ID: <50876.patch.e2ea0573fc8d@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/2449bd25950cd552bb96a007bba58f22448f7949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/e2ea0573fc8df1797993efeefcb051d4ff5965e1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/hex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/enhanced-ctorrent/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/hex/default.nix b/pkgs/development/beam-modules/hex/default.nix
-index d0af0b59c9f9..7e91153bed51 100644
---- a/pkgs/development/beam-modules/hex/default.nix
-+++ b/pkgs/development/beam-modules/hex/default.nix
-@@ -7,13 +7,13 @@ let
-   };
+diff --git a/pkgs/applications/networking/enhanced-ctorrent/default.nix b/pkgs/applications/networking/enhanced-ctorrent/default.nix
+index 2cfde73a01a6..bb3ab98d1a4c 100644
+--- a/pkgs/applications/networking/enhanced-ctorrent/default.nix
++++ b/pkgs/applications/networking/enhanced-ctorrent/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, fetchurl, fetchpatch }:
  
-   pkg = self: stdenv.mkDerivation rec {
--    name = "hex";
--    version = "v0.17.1";
-+    pname = "hex";
-+    version = "0.17.1";
+ stdenv.mkDerivation rec {
+-  version = "dnh3.3.2";
+-  name = "enhanced-ctorrent";
++  version = "3.3.2";
++  pname = "enhanced-ctorrent-dhn";
  
-     src = fetchFromGitHub {
-         owner = "hexpm";
-         repo = "hex";
--        rev = "${version}";
-+        rev = "v${version}";
-         sha256 = "1s4asar1mcavzj3w37jcz243ka0z5jm0r42yws3h4aagawxxg02z";
-     };
- 
+   src = fetchurl {
+     url = "http://www.rahul.net/dholmes/ctorrent/ctorrent-dnh3.3.2.tar.gz";
