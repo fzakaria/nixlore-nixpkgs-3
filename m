@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pythonPackages.simplekml: Init at 1.3.1
-Date: Wed, 21 Nov 2018 15:22:46 +0000
-Message-ID: <50883.c440703145@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 15:22:55 +0000
+Message-ID: <50883.c440703198@nixpkgs.nixlore.dev>
 In-Reply-To: <50883@nixpkgs.nixlore.dev>
 References: <50883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50883#issuecomment-440703145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50883#issuecomment-440703198
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50883&attempt_id=4899bcb7-958d-4ef8-8d5b-b9287b82a2d9)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50883&attempt_id=289e19d7-da90-41c4-b45e-2d9914b78eeb)
 
 Attempted: pythonPackages.simplekml, python3Packages.simplekml
 
@@ -26,6 +26,6 @@ running build_ext
 Ran 0 tests in 0.000s
 
 OK
-/nix/store/4f9pmm78h57ddsy0j7yh2632jf665gsp-python2.7-simplekml-1.3.1
-/nix/store/wmmibwkjc7vcy2s2fpdpj9gkdgpqj6i3-python3.7-simplekml-1.3.1
+/nix/store/w6yj1q369m98rmzs5iavsq1hvzcv3jxr-python2.7-simplekml-1.3.1
+/nix/store/9pf0d1hpmp7a6pwy798479r0yk7c8l45-python3.7-simplekml-1.3.1
 ```
