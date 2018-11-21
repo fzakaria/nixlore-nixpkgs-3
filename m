@@ -1,51 +1,63 @@
-From: "Michael Bishop" <michael.bishop@iohk.io>
+From: "Rohan" <rohan.hart17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/44] fix lz4 cross-build
+Subject: [PATCH 1/2] pijul 0.10.0 -> 0.11.0
 Date: Wed, 21 Nov 2018 06:56:12 +0000
-Message-ID: <50869.patch.a7f951740058@nixpkgs.nixlore.dev>
-In-Reply-To: <50869@nixpkgs.nixlore.dev>
-References: <50869@nixpkgs.nixlore.dev>
+Message-ID: <50870.patch.c461fe8f8b23@nixpkgs.nixlore.dev>
+In-Reply-To: <50870@nixpkgs.nixlore.dev>
+References: <50870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50869/commits/a7f951740058dd619cf4d13bb64ec5db6dd8084b
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870/commits/c461fe8f8b2345fea3bc7dae6f0292d5760de6e0
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/lz4/default.nix   |  2 +-
- pkgs/tools/compression/lz4/windows.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/compression/lz4/windows.patch
+ .../version-management/pijul/default.nix      | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index 04c83fa03fcf..19c54de876ca 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   doCheck = false; # tests take a very long time
-   checkTarget = "test";
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index 7419c52c48b3..4d01f807f18e 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
  
--  patches = [ ./install-on-freebsd.patch ] ;
-+  patches = [ ./install-on-freebsd.patch ./windows.patch ] ;
+ buildRustPackage rec {
+   name = "pijul-${version}";
+-  version = "0.10.0";
++  version = "0.11.0";
  
-   postInstall = "rm $out/lib/*.a";
+   src = fetchurl {
+-    url = "https://pijul.org/releases/${name}.tar.gz";
+-    sha256 = "1lkipcp83rfsj9yqddvb46dmqdf2ch9njwvjv8f3g91rmfjcngys";
++    url = "https://pijul.org/releases/pijul-0.11.0.tar.gz";
++    sha256 = "e60793ab124e9054c1d5509698acbae507ebb2fab5364d964067bc9ae8b6b5e5";
+   };
  
-diff --git a/pkgs/tools/compression/lz4/windows.patch b/pkgs/tools/compression/lz4/windows.patch
-new file mode 100644
-index 000000000000..8d67ded90766
---- /dev/null
-+++ b/pkgs/tools/compression/lz4/windows.patch
-@@ -0,0 +1,12 @@
-+diff -u -r source-orig/programs/lz4io.c source/programs/lz4io.c
-+--- source-orig/programs/lz4io.c	2018-05-09 03:06:04.447422696 -0300
-++++ source/programs/lz4io.c	2018-05-09 03:06:21.383557382 -0300
-+@@ -66,7 +66,7 @@
-+ #  include <io.h>      /* _setmode, _fileno, _get_osfhandle */
-+ #  if !defined(__DJGPP__)
-+ #    define SET_BINARY_MODE(file) { int unused=_setmode(_fileno(file), _O_BINARY); (void)unused; }
-+-#    include <Windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
-++#    include <windows.h> /* DeviceIoControl, HANDLE, FSCTL_SET_SPARSE */
-+ #    define SET_SPARSE_FILE_MODE(file) { DWORD dw; DeviceIoControl((HANDLE) _get_osfhandle(_fileno(file)), FSCTL_SET_SPARSE, 0, 0, 0, 0, &dw, 0); }
-+ #    if defined(_MSC_VER) && (_MSC_VER >= 1400)  /* Avoid MSVC fseek()'s 2GiB barrier */
-+ #      define fseek _fseeki64
+-  cargoPatches = [
+-    ./libpijul.patch
+-  ];
++  # cargoPatches = [
++  #   ./libpijul.patch
++  # ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+@@ -23,13 +23,13 @@ buildRustPackage rec {
+     $out/bin/pijul generate-completions --zsh > $out/share/zsh/site-functions/_pijul
+     $out/bin/pijul generate-completions --fish > $out/share/fish/vendor_completions.d/pijul.fish
+   '';
+-
++  
+   buildInputs = [ openssl libsodium ] ++ stdenv.lib.optionals stdenv.isDarwin
+     (with darwin.apple_sdk.frameworks; [ Security ]);
+-
++  
+   doCheck = false;
+-
+-  cargoSha256 = "1419mlxa4p53hm5qzfd1yi2k0n1bcv8kaslls1nyx661vknhfamw";
++  
++  cargoSha256 = "1r76azmka1d76ff0ddfhzr24b0ry496qrp13945i3vs0fgzk2sdz";
+ 
+   meta = with stdenv.lib; {
+     description = "A distributed version control system";
