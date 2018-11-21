@@ -1,19 +1,19 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Wed, 21 Nov 2018 20:54:15 +0000
-Message-ID: <48423.rc235535875@nixpkgs.nixlore.dev>
-In-Reply-To: <48423.rc235273923@nixpkgs.nixlore.dev>
-References: <48423@nixpkgs.nixlore.dev> <48423.rc235273923@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 20:58:46 +0000
+Message-ID: <48423.rc235536876@nixpkgs.nixlore.dev>
+In-Reply-To: <48423.patch.7df55477fd04@nixpkgs.nixlore.dev>
+References: <48423@nixpkgs.nixlore.dev> <48423.patch.7df55477fd04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r235535875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r235536876
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/filesystems/bees/bees-service-wrapper b/pkgs/tools/filesystems/bees/bees-service-wrapper
-> @@ -0,0 +1,197 @@
+> @@ -0,0 +1,196 @@
 > [...]
 > +    if ! readConfigFileIfExists "$bees_config_dir/UUID=$fs_spec.conf"; then
 > +      # Legacy approach to finding a config file: Grep for a *.conf file
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +      # original upstream script.
 > +      allConfFiles=( "$bees_config_dir"/*.conf )
 > +      if (( ${#allConfFiles[@]} )); then
-> +        readarray -d '' -t matchingConfFiles < <(grep -E -l -Z "^[^#]*UUID[[:space:]]*=[[:space:]]*" "$bees_config_dir"/*.conf)
+> +        readarray -d '' -t matchingConfFiles < <(grep -E -l -Z "^[^#]*UUID[[:space:]]*=[[:space:]]*" "${allConfFiles[@]}"
 
-That trick about NUL is definitely worth a comment…
+Where is the closing paren for `<(` ?
