@@ -1,34 +1,70 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp" <philipp@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kodi-cli: Init at 1.1.1
-Date: Wed, 21 Nov 2018 20:47:58 +0000
-Message-ID: <50892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kodi-cli: Init at 1.1.1
+Date: Wed, 21 Nov 2018 20:47:59 +0000
+Message-ID: <50892.patch.ee197de7aa82@nixpkgs.nixlore.dev>
+In-Reply-To: <50892@nixpkgs.nixlore.dev>
+References: <50892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892/commits/ee197de7aa82914fd6bb3d3afbf3f2d4bc3a728a
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added the handy utility `kodi-cli` for controlling remote kodi instances with a cli.
-I was on the fence myself about PRing this, so I asked in #nixos. A few people wanted to have it, so here it is.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi-cli/default.nix | 31 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi-cli/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50892
-base-commit: a296b6eda746c4e06986cb961a384f6fc99ed449
+diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
+new file mode 100644
+index 000000000000..b8f2b1e21738
+--- /dev/null
++++ b/pkgs/applications/video/kodi-cli/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, makeWrapper, curl, bash, jq, youtube-dl, gnome3 }:
++
++stdenv.mkDerivation rec {
++  version = "1.1.1";
++  name = "kodi-cli";
++  
++  src = fetchFromGitHub {
++    owner = "nawar";
++    repo = name;
++    rev = version;
++    sha256 = "0f9wdq2fg8hlpk3qbjfkb3imprxkvdrhxfkcvr3dwfma0j2yfwam";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -a kodi-cli $out/bin
++    wrapProgram $out/bin/kodi-cli --prefix PATH : ${stdenv.lib.makeBinPath [ curl bash ]}
++    cp -a playlist_to_kodi $out/bin
++    wrapProgram $out/bin/playlist_to_kodi --prefix PATH : ${stdenv.lib.makeBinPath [ curl bash gnome3.zenity jq youtube-dl ]}
++  '';
++  
++  meta = with stdenv.lib; {
++    inherit (src.meta) homepage;
++    description = "Kodi/XBMC bash script to send Kodi commands using JSON RPC. It also allows sending YouTube videos to Kodi";
++    license = licenses.gpl2;
++    platforms = platforms.all;
++    maintainers = [ maintainers.pstn ];
++ };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 333373f06057..1c3681491491 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19915,6 +19915,8 @@ with pkgs;
+     kodi = kodiPlain;
+   };
+ 
++  kodi-cli = callPackage ../applications/video/kodi-cli { };
++
+   kodi-retroarch-advanced-launchers =
+     callPackage ../misc/emulators/retroarch/kodi-advanced-launchers.nix {
+       cores = retroArchCores;
