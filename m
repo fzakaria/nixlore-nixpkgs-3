@@ -1,181 +1,141 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] treewide: disable pie in more places
-Date: Wed, 21 Nov 2018 11:46:16 +0000
-Message-ID: <50876.patch.76c956be5cec@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_070/100]_meson:_0.46.1_=E2=86=92_0.48.2?=
+Date: Wed, 21 Nov 2018 11:46:17 +0000
+Message-ID: <50876.patch.340dd80175ed@nixpkgs.nixlore.dev>
 In-Reply-To: <50876@nixpkgs.nixlore.dev>
 References: <50876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/76c956be5cecfc73423d767d9243d159d7b83508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50876/commits/340dd80175ed4d29b9d30bec17daf5a5cd8c59e5
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages don’t work correctly with pie. Here I disable it for:
-
-- busybox
-- linux kernel
-- kexectools
-
-I also get rid of the Musl conditional for disabling pie in GCC and
-Binutils. Some day we might want to enable PIE without Musl and it
-will be useful to have the *just* work with our compiler and linkers.
 ---
- pkgs/development/compilers/gcc/4.8/default.nix      | 2 +-
- pkgs/development/compilers/gcc/4.9/default.nix      | 2 +-
- pkgs/development/compilers/gcc/5/default.nix        | 2 +-
- pkgs/development/compilers/gcc/6/default.nix        | 2 +-
- pkgs/development/compilers/gcc/7/default.nix        | 2 +-
- pkgs/development/compilers/gcc/8/default.nix        | 2 +-
- pkgs/development/compilers/gcc/snapshot/default.nix | 2 +-
- pkgs/development/tools/misc/binutils/default.nix    | 2 +-
- pkgs/os-specific/linux/busybox/default.nix          | 3 ++-
- pkgs/os-specific/linux/kernel/manual-config.nix     | 2 +-
- pkgs/os-specific/linux/kexectools/default.nix       | 2 +-
- 11 files changed, 12 insertions(+), 11 deletions(-)
+ .../meson/allow-dirs-outside-of-prefix.patch  |  4 ++--
+ .../tools/build-managers/meson/default.nix    |  7 ++++--
+ .../build-managers/meson/fix-rpath.patch      | 24 +++++++++++++++++--
+ .../meson/gir-fallback-path.patch             | 17 +++++++------
+ 4 files changed, 39 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index bcb724fd58c6..a7a8011b2e65 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -177,7 +177,7 @@ stdenv.mkDerivation ({
+diff --git a/pkgs/development/tools/build-managers/meson/allow-dirs-outside-of-prefix.patch b/pkgs/development/tools/build-managers/meson/allow-dirs-outside-of-prefix.patch
+index bef89c881b5a..382c2f0c05b2 100644
+--- a/pkgs/development/tools/build-managers/meson/allow-dirs-outside-of-prefix.patch
++++ b/pkgs/development/tools/build-managers/meson/allow-dirs-outside-of-prefix.patch
+@@ -1,6 +1,6 @@
+ --- a/mesonbuild/coredata.py
+ +++ b/mesonbuild/coredata.py
+-@@ -282,18 +282,13 @@
++@@ -298,18 +298,13 @@
+          '''
+          if option.endswith('dir') and os.path.isabs(value) and \
+             option not in builtin_dir_noprefix_options:
+@@ -22,4 +22,4 @@
+ +                value = value[skip:]
+          return value
+  
+-     def init_builtins(self, options):
++     def init_builtins(self):
+diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
+index 0ba44b1b17a7..13f61fb16177 100644
+--- a/pkgs/development/tools/build-managers/meson/default.nix
++++ b/pkgs/development/tools/build-managers/meson/default.nix
+@@ -1,12 +1,12 @@
+ { lib, python3Packages, stdenv, writeTextDir, substituteAll, targetPackages }:
  
-   inherit patches;
+ python3Packages.buildPythonApplication rec {
+-  version = "0.46.1";
++  version = "0.48.2";
+   pname = "meson";
  
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   outputs = [ "out" "lib" "man" "info" ];
-   setOutputFlags = false;
-diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 13ff4165a41c..a3ba03f517a8 100644
---- a/pkgs/development/compilers/gcc/4.9/default.nix
-+++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -185,7 +185,7 @@ stdenv.mkDerivation ({
- 
-   inherit patches;
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   outputs = if langJava || langGo then ["out" "man" "info"]
-     else [ "out" "lib" "man" "info" ];
-diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index a30cd6bbda97..95e3d7b84924 100644
---- a/pkgs/development/compilers/gcc/5/default.nix
-+++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -178,7 +178,7 @@ stdenv.mkDerivation ({
- 
-   libc_dev = stdenv.cc.libc_dev;
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 372a7065f2dc..ff48e485a9ad 100644
---- a/pkgs/development/compilers/gcc/6/default.nix
-+++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -178,7 +178,7 @@ stdenv.mkDerivation ({
- 
-   libc_dev = stdenv.cc.libc_dev;
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 094c26cbf696..9235908f14c9 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -149,7 +149,7 @@ stdenv.mkDerivation ({
- 
-   libc_dev = stdenv.cc.libc_dev;
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-diff --git a/pkgs/development/compilers/gcc/8/default.nix b/pkgs/development/compilers/gcc/8/default.nix
-index 1335666c54ce..363694dcf4e2 100644
---- a/pkgs/development/compilers/gcc/8/default.nix
-+++ b/pkgs/development/compilers/gcc/8/default.nix
-@@ -143,7 +143,7 @@ stdenv.mkDerivation ({
- 
-   libc_dev = stdenv.cc.libc_dev;
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   # This should kill all the stdinc frameworks that gcc and friends like to
-   # insert into default search paths.
-diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index c18189cd9496..586fb2b44e10 100644
---- a/pkgs/development/compilers/gcc/snapshot/default.nix
-+++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -137,7 +137,7 @@ stdenv.mkDerivation ({
- 
-   libc_dev = stdenv.cc.libc_dev;
- 
--  hardeningDisable = [ "format" ];
-+  hardeningDisable = [ "format" "pie" ];
- 
-   postPatch =
-     if targetPlatform != hostPlatform || stdenv.cc.libc != null then
-diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
-index 54f9b5e4031f..2d2884eda3e2 100644
---- a/pkgs/development/tools/misc/binutils/default.nix
-+++ b/pkgs/development/tools/misc/binutils/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
-     then "-Wno-string-plus-int -Wno-deprecated-declarations"
-     else "-static-libgcc";
- 
--  hardeningDisable = [ "format" ] ++ stdenv.lib.optional stdenv.targetPlatform.isMusl "pie";
-+  hardeningDisable = [ "format" "pie" ];
- 
-   # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
-   configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
-diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-index 71ad6203e325..5f4efe943ca9 100644
---- a/pkgs/os-specific/linux/busybox/default.nix
-+++ b/pkgs/os-specific/linux/busybox/default.nix
-@@ -42,7 +42,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1dzg45vgy2w1xcd3p6h8d76ykhabbvk1h0lf8yb24ikrwlv8cr4p";
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1jdxs2mkniy1hpdjc4b4jb95axsjp6j5fzphmm6d4gqmqyykjvqc";
++    sha256 = "1shfbr0mf8gmwpw5ivrmwp8282qw9mfhxmccd7fsgidp4x3nslby";
    };
  
--  hardeningDisable = [ "format" ] ++ lib.optionals enableStatic [ "fortify" ];
-+  hardeningDisable = [ "format" "pie" ]
-+    ++ lib.optionals enableStatic [ "fortify" ];
+   postFixup = ''
+@@ -16,6 +16,9 @@ python3Packages.buildPythonApplication rec {
+       mv ".$i-wrapped" "$i"
+     done
+     popd
++
++    # Do not propagate Python
++    rm $out/nix-support/propagated-build-inputs
+   '';
  
    patches = [
-     ./busybox-in-store.patch
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 1d280647c5a1..0ce6ed769a33 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -269,7 +269,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.platform kernelPatches
-       ++ optionals stdenv.lib.inNixShell [ pkgconfig ncurses ]
-       ;
- 
--  hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" ];
-+  hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ];
- 
-   # Absolute paths for compilers avoid any PATH-clobbering issues.
-   makeFlags = commonMakeFlags ++ [
-diff --git a/pkgs/os-specific/linux/kexectools/default.nix b/pkgs/os-specific/linux/kexectools/default.nix
-index 069bd17c4839..b78286a902b1 100644
---- a/pkgs/os-specific/linux/kexectools/default.nix
-+++ b/pkgs/os-specific/linux/kexectools/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1ac20jws8iys9w6dpn4q3hihyx73zkabdwv3gcb779cxfrmq2k2h";
-   };
- 
--  hardeningDisable = [ "format" "pic" "relro" ];
-+  hardeningDisable = [ "format" "pic" "relro" "pie" ];
- 
-   configureFlags = [ "BUILD_CC=${buildPackages.stdenv.cc.targetPrefix}cc" ];
-   nativeBuildInputs = [ buildPackages.stdenv.cc ];
+diff --git a/pkgs/development/tools/build-managers/meson/fix-rpath.patch b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
+index e52428a7db26..30ecb30ee932 100644
+--- a/pkgs/development/tools/build-managers/meson/fix-rpath.patch
++++ b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
+@@ -1,6 +1,15 @@
+ --- a/mesonbuild/compilers/compilers.py
+ +++ b/mesonbuild/compilers/compilers.py
+-@@ -846,8 +848,10 @@
++@@ -1112,6 +1112,8 @@
++         for p in rpath_paths:
++             if p == from_dir:
++                 relative = '' # relpath errors out in this case
+++            elif os.path.isabs(p):
+++                relative = p # These can be outside of build dir.
++             else:
++                 relative = os.path.relpath(os.path.join(build_dir, p), os.path.join(build_dir, from_dir))
++             rel_rpaths.append(relative)
++@@ -1121,8 +1123,10 @@
+              if paths != '':
+                  paths += ':'
+              paths += build_rpath
+@@ -15,7 +24,7 @@
+              else:
+ --- a/mesonbuild/scripts/depfixer.py
+ +++ b/mesonbuild/scripts/depfixer.py
+-@@ -300,6 +300,14 @@
++@@ -303,6 +303,14 @@
+              return
+          self.bf.seek(rp_off)
+          old_rpath = self.read_str()
+@@ -30,3 +39,14 @@
+          if len(old_rpath) < len(new_rpath):
+              sys.exit("New rpath must not be longer than the old one.")
+          # The linker does read-only string deduplication. If there is a
++@@ -316,6 +324,10 @@
++         if not new_rpath:
++             self.remove_rpath_entry(entrynum)
++         else:
+++            # clean old rpath to avoid stale references
+++            # (see https://github.com/NixOS/nixpkgs/pull/46020)
+++            self.bf.seek(rp_off)
+++            self.bf.write(b'\0'*len(old_rpath))
++             self.bf.seek(rp_off)
++             self.bf.write(new_rpath)
++             self.bf.write(b'\0')
+diff --git a/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch b/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
+index d8d14f188a2f..b7667ed493f2 100644
+--- a/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
++++ b/pkgs/development/tools/build-managers/meson/gir-fallback-path.patch
+@@ -1,13 +1,16 @@
+ --- a/mesonbuild/modules/gnome.py
+ +++ b/mesonbuild/modules/gnome.py
+-@@ -427,6 +427,10 @@
+-         scan_command += ['--no-libtool', '--namespace=' + ns, '--nsversion=' + nsversion, '--warn-all',
+-                          '--output', '@OUTPUT@']
++@@ -780,6 +780,13 @@
++         scan_command += self._scan_langs(state, [lc[0] for lc in langs_compilers])
++         scan_command += list(external_ldflags)
+  
+-+        fallback_libpath = girtarget.get_custom_install_dir()[0]
+++        if len(set([girtarget.get_custom_install_dir()[0] for girtarget in girtargets])) > 1:
+++            raise MesonException('generate_gir tries to build multiple libraries with different install_dir at once: {}'.format(','.join([str(girtarget) for girtarget in girtargets])))
+++
+++        fallback_libpath = girtargets[0].get_custom_install_dir()[0]
+ +        if fallback_libpath is not None and isinstance(fallback_libpath, str) and len(fallback_libpath) > 0 and fallback_libpath[0] == "/":
+ +            scan_command += ['--fallback-library-path=' + fallback_libpath]
+ +
+-         header = kwargs.pop('header', None)
+-         if header:
+-             if not isinstance(header, str):
++         scan_target = self._make_gir_target(state, girfile, scan_command, depends, kwargs)
++ 
++         typelib_output = '%s-%s.typelib' % (ns, nsversion)
