@@ -1,15 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.174 -> 0.175
-Date: Wed, 21 Nov 2018 22:56:30 +0000
-Message-ID: <50797.c440839235@nixpkgs.nixlore.dev>
-In-Reply-To: <50797@nixpkgs.nixlore.dev>
-References: <50797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
+Date: Wed, 21 Nov 2018 22:57:14 +0000
+Message-ID: <50886.r177455774@nixpkgs.nixlore.dev>
+In-Reply-To: <50886@nixpkgs.nixlore.dev>
+References: <50886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50797#issuecomment-440839235
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#pullrequestreview-177455774
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build linuxPackages_4_14.bpftrace
+Approved.
+
+Builds on darwin, ofborg isn't very useful when targeting staging.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
