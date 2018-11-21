@@ -1,15 +1,26 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] jupyter editor including extensions
-Date: Wed, 21 Nov 2018 21:51:20 +0000
-Message-ID: <50858.c440822118@nixpkgs.nixlore.dev>
-In-Reply-To: <50858@nixpkgs.nixlore.dev>
-References: <50858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
+Date: Wed, 21 Nov 2018 21:51:42 +0000
+Message-ID: <50886.rc235548603@nixpkgs.nixlore.dev>
+In-Reply-To: <50886.rc235543055@nixpkgs.nixlore.dev>
+References: <50886@nixpkgs.nixlore.dev> <50886.rc235543055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50858#issuecomment-440822118
-X-GitHub-Login: MMesch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#discussion_r235548603
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking forward to seeing it!
+> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+> @@ -14,17 +15,17 @@ buildPythonPackage rec {
+>      sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
+>    };
+>  
+> -  checkPhase = if isPy3k then ''
+> -    ${python.interpreter} test3/alltests.py
+> -  '' else ''
+> -    ${python.interpreter} test/alltests.py
+> +  checkInputs = [ glibcLocales ];
+
+I've removed `glibcLocales`, and checked if still works 👍
