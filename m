@@ -1,26 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "whohoho" <whohoho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.docutils: fix python3 build
+Subject: [PATCH 0/4] mididings package
 Date: Wed, 21 Nov 2018 22:58:19 +0000
-Message-ID: <50886.rc235561221@nixpkgs.nixlore.dev>
-In-Reply-To: <50886.rc235543055@nixpkgs.nixlore.dev>
-References: <50886@nixpkgs.nixlore.dev> <50886.rc235543055@nixpkgs.nixlore.dev>
+Message-ID: <50898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50886#discussion_r235561221
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50898
+X-GitHub-Login: whohoho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
-> @@ -14,17 +15,17 @@ buildPythonPackage rec {
->      sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
->    };
->  
-> -  checkPhase = if isPy3k then ''
-> -    ${python.interpreter} test3/alltests.py
-> -  '' else ''
-> -    ${python.interpreter} test/alltests.py
-> +  checkInputs = [ glibcLocales ];
+###### Motivation for this change
 
-In some cases you do want it on linux, but then it needs a conditional.
+New package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50898
+base-commit: 8f7e407f81e67a6fa4a9a6a54f552af0cf5fa3fa
