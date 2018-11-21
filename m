@@ -1,31 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.simplekml: correct description
-Date: Wed, 21 Nov 2018 14:35:11 +0000
-Message-ID: <50883.patch.45d9336d5c15@nixpkgs.nixlore.dev>
-In-Reply-To: <50883@nixpkgs.nixlore.dev>
-References: <50883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix haskellPackages.fltkhs
+Date: Wed, 21 Nov 2018 15:04:23 +0000
+Message-ID: <50828.c440695725@nixpkgs.nixlore.dev>
+In-Reply-To: <50828@nixpkgs.nixlore.dev>
+References: <50828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50883/commits/45d9336d5c156c3e5b56203c5b9590cdb2fb4887
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50828#issuecomment-440695725
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/simplekml/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/simplekml/default.nix b/pkgs/development/python-modules/simplekml/default.nix
-index 6cfc95684375..d97c1b0c9638 100644
---- a/pkgs/development/python-modules/simplekml/default.nix
-+++ b/pkgs/development/python-modules/simplekml/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage rec {
-   doCheck = false; # no tests are defined in 1.3.1
- 
-   meta = with lib; {
--    description = "Simplekml is a python package which enables you to generate KML with as little effort as possible.";
-+    description = "Generate KML with as little effort as possible";
-     homepage =  https://readthedocs.org/projects/simplekml/;
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ rvolosatovs ];
+I cherry-picked the addition of fltkhs 1.4.x in 0aff1d86800570799ac16912fc3cda9e177ebdb6. The necessary fixes in cabal2nix are in https://github.com/NixOS/cabal2nix/commit/210398918c9c82ea56db5c378fb7c5a318e36b59. The updated package set is in 59a8047dcb9916f342cc9c1146ef333d77316bd5. `fltkhs` should now compile fine in the `haskell-updates` branch. I'll merge to `master` soon!
