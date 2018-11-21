@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.fs-s3fs: init at 1.0.0
-Date: Wed, 21 Nov 2018 12:20:22 +0000
-Message-ID: <50471.c440643696@nixpkgs.nixlore.dev>
-In-Reply-To: <50471@nixpkgs.nixlore.dev>
-References: <50471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Disable nscd caching
+Date: Wed, 21 Nov 2018 12:40:44 +0000
+Message-ID: <50316.rc235370732@nixpkgs.nixlore.dev>
+In-Reply-To: <50316.patch.ef6ed03e2f7e@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev> <50316.patch.ef6ed03e2f7e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50471#issuecomment-440643696
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316#discussion_r235370732
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50471&attempt_id=bf049ffc-ec51-475f-8bb8-41463974f12e)
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -211,15 +211,76 @@
+> [...]
+> +      <literal>passwd</literal> and <literal>group</literal> databases by
+> +      default. This was interferring with the correct functioning of the
+> +      <literal>libnss_systemd.so</literal> module which is used by
+> +      <literal>systemd</literal> to manage uids and usernames in the presence
+> +      of <literal>DynamicUser=</literal> in systemd services.
+> +      The was already the default behaviour in presence of
+> +      <literal>services.sssd.enable = true</literal> because nscd caching
+> +      would interfere sssd in unpredictable ways as well.Because we're using nscd
 
-Attempted: pythonPackages.fs-s3fs, python3Packages.fs-s3fs
-
-Partial log (click to expand)
-```
-reading manifest file 'fs_s3fs.egg-info/SOURCES.txt'
-writing manifest file 'fs_s3fs.egg-info/SOURCES.txt'
-running build_ext
-
-----------------------------------------------------------------------
-Ran 0 tests in 0.341s
-
-OK
-/nix/store/zm0z25gsn7n4z9navvcpigs1dh8xrgf8-python2.7-fs-s3fs-1.0.0
-/nix/store/spjm31qfhcz5syrkbj8acixc4l7q28d6-python3.7-fs-s3fs-1.0.0
-```
+`well.Because` -> `well. Because`.
