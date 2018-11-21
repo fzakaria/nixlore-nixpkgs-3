@@ -1,27 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "blaxill" <blaxill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netdata: create missing /etc/netdata
-Date: Wed, 21 Nov 2018 23:24:29 +0000
-Message-ID: <50899.c440848174@nixpkgs.nixlore.dev>
-In-Reply-To: <50899@nixpkgs.nixlore.dev>
-References: <50899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/firewall: Always use global firewall.allowed rules
+Date: Wed, 21 Nov 2018 23:30:46 +0000
+Message-ID: <50641.rc235566138@nixpkgs.nixlore.dev>
+In-Reply-To: <50641.rc235562080@nixpkgs.nixlore.dev>
+References: <50641@nixpkgs.nixlore.dev> <50641.rc235562080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50899#issuecomment-440848174
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50641#discussion_r235566138
+X-GitHub-Login: blaxill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50899&attempt_id=ed74f20b-947b-474a-9216-0ce532522ec3)
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -220,6 +220,13 @@
+>       reset to the default value (<literal>false</literal>).
+>      </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +     NixOS global firewall allow options (<literal>networking.firewall.allow*</literal>)
+> +     are now preserved when setting interface specific rules such as
+> +     <literal>networking.firewall.interfaces.en0.allow*</literal>.
 
-Attempted: netdata
-
-Partial log (click to expand)
-```
-these paths will be fetched (1.63 MiB download, 7.09 MiB unpacked):
-  /nix/store/5di6k0y3md460qyl633z8r2kvij95hr7-netdata-1.11.0
-  /nix/store/c67c8rh7r8z4f00xna4x4scrppgkydjv-libossp-uuid-1.6.2
-copying path '/nix/store/c67c8rh7r8z4f00xna4x4scrppgkydjv-libossp-uuid-1.6.2' from 'https://cache.nixos.org'...
-copying path '/nix/store/5di6k0y3md460qyl633z8r2kvij95hr7-netdata-1.11.0' from 'https://cache.nixos.org'...
-/nix/store/5di6k0y3md460qyl633z8r2kvij95hr7-netdata-1.11.0
-```
+It kind of still uses a pseudo device but named `any` which allows you to overwrite individual rules by assigning to `networking.firewall.interfaces.any.allow*`. Perhaps I should rename that back if it will be less confusing?
