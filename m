@@ -1,16 +1,21 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.evdi: 1.5.0.2 -> 1.5.1
-Date: Wed, 21 Nov 2018 18:50:20 +0000
-Message-ID: <50754.c440772793@nixpkgs.nixlore.dev>
-In-Reply-To: <50754@nixpkgs.nixlore.dev>
-References: <50754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
+Date: Wed, 21 Nov 2018 18:55:30 +0000
+Message-ID: <50875.c440774227@nixpkgs.nixlore.dev>
+In-Reply-To: <50875@nixpkgs.nixlore.dev>
+References: <50875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50754#issuecomment-440772793
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875#issuecomment-440774227
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed `meta.broken` because it should build with kernel 4.15 to 4.17 after:
-https://github.com/DisplayLink/evdi/commit/90c26648acbe9a2f7ce4e0331e39045819323bf2
+Sorry about that! I was going to post a comment but didn’t have time to explain the full reasoning. Basically:
+
+- buildSystem should be the same thing as localSystem. Renames are fine but this pr seems to treat them differently.
+- hostSystem is such a loaded term that I want to avoid using. “Host” in some contexts is what in Nixpkgs we thing of as “build”. It’s the legacy of autoconf naming.
+- defaulting to null produces too many conditionals IMO. The defaults that i would like would be:
+  - localSystem is the system nix autodetects
+  - crossSystem == localSystem in native builds
