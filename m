@@ -1,26 +1,17 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autoconf 2.69 doesn't cross compile
-Date: Wed, 21 Nov 2018 09:22:51 +0000
-Message-ID: <50872.c440593550@nixpkgs.nixlore.dev>
-In-Reply-To: <50872@nixpkgs.nixlore.dev>
-References: <50872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] easysnap: 2018-10-28 -> 2018-11-20
+Date: Wed, 21 Nov 2018 09:26:11 +0000
+Message-ID: <50830.c440594514@nixpkgs.nixlore.dev>
+In-Reply-To: <50830@nixpkgs.nixlore.dev>
+References: <50830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50872#issuecomment-440593550
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50830#issuecomment-440594514
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fascinating.
+You now have pushed two separate commits. In the future you can change the commit message with `git commit --amend`. This time I can just fix it with a squash&merge.
 
-2.13 has:
-```
- nativebuildInputs = [ lzma ];
- buildInputs = [ m4 perl ];
-```
-
-2.64 has just:
-```
- buildInputs = [ m4 perl ];
-```
+@GrahamcOfBorg build easysnap
