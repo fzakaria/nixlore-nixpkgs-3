@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Go cross compilation preparation
-Date: Wed, 21 Nov 2018 18:31:30 +0000
-Message-ID: <50885.c440767579@nixpkgs.nixlore.dev>
+Date: Wed, 21 Nov 2018 18:31:33 +0000
+Message-ID: <50885.c440767586@nixpkgs.nixlore.dev>
 In-Reply-To: <50885@nixpkgs.nixlore.dev>
 References: <50885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50885#issuecomment-440767579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50885#issuecomment-440767586
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50885&attempt_id=018fe44d-a1ce-4739-8c2b-f2ab21ceb2a0)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50885&attempt_id=b0c09bf1-82b4-45c4-b95d-f899360430eb)
 
-Attempted: go_1_11
+Attempted: direnv
 
 Partial log (click to expand)
 ```
-  /nix/store/aac82p8805r99c0yfqm4na36q2fxsdlq-python3.7-lxml-4.2.5.drv
-  /nix/store/5z18z7irb036dzq5p3rlsaclf6yd75sd-python3-3.7.1-env.drv
-  /nix/store/4djy6dlamipmn4z94kckmpndwabmfzps-gnutls-3.6.2.drv
-  /nix/store/jawrz8zfi8piwwc9xsm25qfnnrfm5wv1-libmicrohttpd-0.9.60.drv
-  /nix/store/mg09vs06vss5nmlcp3najzqbd630q198-glib-2.56.0.drv
-  /nix/store/scdwbg1xbhsha37x9mffjv2mx63xqya7-systemd-239.drv
-  /nix/store/vpvn91iv8r37q75w31yyz0sxb5gl3czw-procps-3.3.15.drv
-  /nix/store/27xichdcrapq3n5y24af77851k8byf0k-go-1.11.2.drv
-waiting for locks or build slots...
-/nix/store/sa7wl4n844rws28wzzx9wm56spdi3qfn-go-1.11.2
+strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/6bbrn6giwqsvv44vkv74l9fjd4416v66-direnv-2.17.0-bin/bin
+patching script interpreter paths in /nix/store/6bbrn6giwqsvv44vkv74l9fjd4416v66-direnv-2.17.0-bin
+checking for references to /build/ in /nix/store/6bbrn6giwqsvv44vkv74l9fjd4416v66-direnv-2.17.0-bin...
+cannot find section .dynamic
+shrinking RPATHs of ELF executables and libraries in /nix/store/9z2d9c8d199ksfwsxd01x5ybcl805f7d-direnv-2.17.0
+strip is /nix/store/1jprj383qnzd50vn8qq3a0id6a08a9fi-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/9z2d9c8d199ksfwsxd01x5ybcl805f7d-direnv-2.17.0
+checking for references to /build/ in /nix/store/9z2d9c8d199ksfwsxd01x5ybcl805f7d-direnv-2.17.0...
+/nix/store/6bbrn6giwqsvv44vkv74l9fjd4416v66-direnv-2.17.0-bin
 ```
