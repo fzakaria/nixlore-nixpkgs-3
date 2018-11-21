@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.10.0 -> 0.11.0
-Date: Wed, 21 Nov 2018 23:07:49 +0000
-Message-ID: <50870.c440842771@nixpkgs.nixlore.dev>
-In-Reply-To: <50870@nixpkgs.nixlore.dev>
-References: <50870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: init at 1.2.1
+Date: Wed, 21 Nov 2018 23:09:29 +0000
+Message-ID: <50897.c440843272@nixpkgs.nixlore.dev>
+In-Reply-To: <50897@nixpkgs.nixlore.dev>
+References: <50897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870#issuecomment-440842771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50897#issuecomment-440843272
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50870&attempt_id=e3dd1132-370d-49c5-971e-68d5ec3ab036)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50897&attempt_id=6e57075e-0a6e-45cd-9e71-90f7b688cced)
 
-Attempted: pijul
+The following builds were skipped because they don't evaluate on x86_64-darwin: nordic
 
 Partial log (click to expand)
 ```
-    Finished release [optimized] target(s) in 5m 08s
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0
-shrinking /nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0/bin/pijul
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0/bin
-patching script interpreter paths in /nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0
-checking for references to /build in /nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0...
-/nix/store/2ck17yx9fy7xddr0zis6il2i26hzspw7-pijul-0.11.0
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
