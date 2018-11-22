@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Thu, 22 Nov 2018 07:43:25 +0000
-Message-ID: <48423.rc235625709@nixpkgs.nixlore.dev>
-In-Reply-To: <48423.patch.7df55477fd04@nixpkgs.nixlore.dev>
-References: <48423@nixpkgs.nixlore.dev> <48423.patch.7df55477fd04@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 15:44:33 +0000
+Message-ID: <48423.rc235767781@nixpkgs.nixlore.dev>
+In-Reply-To: <48423.rc235625709@nixpkgs.nixlore.dev>
+References: <48423@nixpkgs.nixlore.dev> <48423.rc235625709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r235625709
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#discussion_r235767781
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  if [[ $piece = *=* ]]; then
 > +    options[${piece%%=*}]=${piece#*=}
 
-I wonder if it is better just to set these as globals. Then the option renaming loop could be refactored into a function and only written once…
+I'm actually more tempted to go the other way 'round and stop using globals. That would mean no longer `source`ing the configuration files, so I'll need to look back at the historical examples and documentation from the bees project; if they only documented `key=value` files, directly loading those keys into the `options` associative array stops them from modifying environment variables with side effects.
