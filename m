@@ -1,15 +1,18 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.10.0 -> 0.11.0
-Date: Thu, 22 Nov 2018 07:32:17 +0000
-Message-ID: <50870.merged.1542871937@nixpkgs.nixlore.dev>
-In-Reply-To: <50870@nixpkgs.nixlore.dev>
-References: <50870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Mindforger-1.48
+Date: Thu, 22 Nov 2018 07:34:55 +0000
+Message-ID: <50851.c440938519@nixpkgs.nixlore.dev>
+In-Reply-To: <50851@nixpkgs.nixlore.dev>
+References: <50851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50851#issuecomment-440938519
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25e7f59516b2c8254df13b448a2ed5e28b848dd3.
+(only trusted users can invoke the bot :) )
+The previous aarch64 failure was not with mindforger but with qtwebkit it seems.. which is supposed to be multi-arch. Let's retry once, then we'll decide whether to restrict supported platforms.
+
+@GrahamcOfBorg build mindforger
