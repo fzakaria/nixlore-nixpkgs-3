@@ -1,35 +1,27 @@
-From: =?utf-8?q?Teo_Klestrup_R=C3=B6ijezon?= <teo@nullable.se>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: tell Helm what version it is
-Date: Thu, 22 Nov 2018 13:51:24 +0000
-Message-ID: <50918.patch.77cbf0db0ac5@nixpkgs.nixlore.dev>
-In-Reply-To: <50918@nixpkgs.nixlore.dev>
-References: <50918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LizardFS: 3.11.3 -> 3.12.0, add Berkeley DB support
+Date: Thu, 22 Nov 2018 13:54:24 +0000
+Message-ID: <50904.rc235733661@nixpkgs.nixlore.dev>
+In-Reply-To: <50904.patch.34f2931037c7@nixpkgs.nixlore.dev>
+References: <50904@nixpkgs.nixlore.dev> <50904.patch.34f2931037c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50918/commits/77cbf0db0ac5dc065969d44aef2cf81776d11228
-X-GitHub-Login: nightkr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50904#discussion_r235733661
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Helm uses its version to determine what version of Tiller (the server
-component) to install. Without this patch it thinks it is `v2.11+unreleased` and
-tries to download `gcr.io/kubernetes-helm/tiller:v2.11`. After the patch it
-correctly downloads `gcr.io/kubernetes-helm/tiller:v2.11.0`. Fixes #49120.
----
- pkgs/applications/networking/cluster/helm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
+> @@ -16,28 +18,44 @@
+> [...]
+> +    sha256 = "0zk73wmx82ari3m2mv0zx04x1ggsdmwcwn7k6bkl5c0jnxffc4ax";
+>    };
+>  
+> -  buildInputs = 
+> -    [ cmake fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
+> +  buildInputs =
+> +    [ cmake db fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
+>        zlib boost pkgconfig judy pam makeWrapper
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index be88dc5ae0eb..c03af2e9683d 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -18,7 +18,7 @@ buildGoPackage rec {
- 
-   # Thsese are the original flags from the helm makefile
-   buildFlagsArray = ''
--    -ldflags=
-+    -ldflags=-X k8s.io/helm/pkg/version.Version=v${version}
-     -w
-     -s
-   '';
+`cmake`, `pkgconfig`, and `makeWrapper` should go in `nativeBuildInputs`.
