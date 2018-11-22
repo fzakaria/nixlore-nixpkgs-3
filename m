@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt/neomutt: work around S/MIME issues with `application/pgp-encrypted`
-Date: Thu, 22 Nov 2018 20:46:00 +0000
-Message-ID: <50927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt/neomutt: work around S/MIME issues with `application/pgp-encrypted`
+Date: Thu, 22 Nov 2018 20:46:01 +0000
+Message-ID: <50927.patch.991d4bf68c72@nixpkgs.nixlore.dev>
+In-Reply-To: <50927@nixpkgs.nixlore.dev>
+References: <50927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50927/commits/991d4bf68c7242dfb94f6d276c23749afc8c956d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The original issue can be reproduced when sending with an unpatched
 `mutt` or `neomutt` an email with an attachement which as han `.asc`
@@ -33,30 +33,67 @@ Right now, there are the following issues in the {,neo}mutt packages:
   S/MIME database from `pkgs.mime-types` which contains the issue with
   `application/pgp-encrypted` as well.
 
-  It seems as it's more reliable to use the default `neomutt` database
-  for now which lives in `doc/mime.types` and place it into `PKGDATADIR`
-  ($out/share/neomutt).
+  After some discussion[4] it seems to be the best decision to use the
+  `mailcap` database distributed by Fedora[5] which fixes the issue
+  rather than `mime-types` v9 from 2012.
 
 [1] https://bugs.archlinux.org/task/43319
 [2] https://bugs.gentoo.org/534658
 [3] https://github.com/neomutt/neomutt/blob/neomutt-20180716/sendlib.c#L490-L496
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[4] https://github.com/NixOS/nixpkgs/pull/50927#issuecomment-441383260
+[5] https://pagure.io/mailcap
 ---
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ .../networking/mailreaders/neomutt/default.nix            | 8 +++++---
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50927
-base-commit: 5f1bb369a95efd3803702a49c30f4b8e053c1d4d
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index f2c097a43752..cb0b8c8f5b79 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -35,8 +35,8 @@ stdenv.mkDerivation rec {
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
+-    url    = "https://sources.debian.net/src/mutt/1.7.2-1/debian/patches/misc/smime.rc.patch";
+-    sha256 = "0mdqa9w1p6cmli6976v4wi0sw9r4p5prkj7lzfd1877wk11c9c73";
++    url = "https://salsa.debian.org/mutt-team/mutt/raw/debian/1.10.1-2/debian/patches/misc/smime.rc.patch";
++    sha256 = "1rl27qqwl4nw321ll5jcvfmkmz4fkvcsh5vihjcrhzzyf6vz8wmj";
+   });
+ 
+   buildInputs =
+diff --git a/pkgs/applications/networking/mailreaders/neomutt/default.nix b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+index f082c241a64c..a8c322b42b83 100644
+--- a/pkgs/applications/networking/mailreaders/neomutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/neomutt/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, fetchFromGitHub, gettext, makeWrapper, tcl, which, writeScript
+ , ncurses, perl , cyrus_sasl, gss, gpgme, kerberos, libidn, libxml2, notmuch, openssl
+-, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, mime-types }:
++, lmdb, libxslt, docbook_xsl, docbook_xml_dtd_42, mailcap
++}:
+ 
+ let
+   muttWrapper = writeScript "mutt" ''
+@@ -28,7 +29,7 @@ in stdenv.mkDerivation rec {
+   buildInputs = [
+     cyrus_sasl gss gpgme kerberos libidn ncurses
+     notmuch openssl perl lmdb
+-    mime-types
++    mailcap
+   ];
+ 
+   nativeBuildInputs = [
+@@ -47,10 +48,11 @@ in stdenv.mkDerivation rec {
+         --replace http://www.oasis-open.org/docbook/xml/4.2/docbookx.dtd ${docbook_xml_dtd_42}/xml/dtd/docbook/docbookx.dtd
+     done
+ 
++
+     # allow neomutt to map attachments to their proper mime.types if specified wrongly
+     # and use a far more comprehensive list than the one shipped with neomutt
+     substituteInPlace sendlib.c \
+-      --replace /etc/mime.types ${mime-types}/etc/mime.types
++      --replace /etc/mime.types ${mailcap}/etc/mime.types
+ 
+     # The string conversion tests all fail with the first version of neomutt
+     # that has tests (20180223) as well as 20180716 so we disable them for now.
