@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marp: 0.0.13 -> 0.0.14
-Date: Thu, 22 Nov 2018 02:43:21 +0000
-Message-ID: <50757.c440895940@nixpkgs.nixlore.dev>
-In-Reply-To: <50757@nixpkgs.nixlore.dev>
-References: <50757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] processing3: update the hash of the reference
+Date: Thu, 22 Nov 2018 02:56:07 +0000
+Message-ID: <50638.merged.1542855367@nixpkgs.nixlore.dev>
+In-Reply-To: <50638@nixpkgs.nixlore.dev>
+References: <50638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50757#issuecomment-440895940
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50638
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 yes, this is a security release
+Merged into master as 5a0423823f419175c7426e5468cbf20b19e2704a.
