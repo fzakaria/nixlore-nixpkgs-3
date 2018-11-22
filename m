@@ -1,30 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.0-873 -> 2.0-877
-Date: Thu, 22 Nov 2018 12:01:45 +0000
-Message-ID: <50873.rc235700960@nixpkgs.nixlore.dev>
-In-Reply-To: <50873.patch.6ce3525cf0ba@nixpkgs.nixlore.dev>
-References: <50873@nixpkgs.nixlore.dev> <50873.patch.6ce3525cf0ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Go cross compilation
+Date: Thu, 22 Nov 2018 12:01:57 +0000
+Message-ID: <50835.rc235701076@nixpkgs.nixlore.dev>
+In-Reply-To: <50835.rc234961808@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev> <50835.rc234961808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#discussion_r235700960
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r235701076
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
-> @@ -1,36 +1,38 @@
+> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
+> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
 > [...]
-> -  buildInputs = [ automake autoconf libtool gettext utillinux openisns.lib openssl kmod ];
-> -  
->    src = fetchFromGitHub {
->      owner = "open-iscsi";
->      repo = "open-iscsi";
-> -    rev = "4c1f2d90ef1c73e33d9f1e4ae9c206ffe015a8f9";
-> -    sha256 = "0h030zk4zih3l8z5662b3kcifdxlakbwwkz1afb7yf0cicds7va8";
-> +    rev = "refs/tags/${version}";
+> +    # Points to build platform
+> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
+> +    # The go build actually checks for CC=*/clang and does something different, so we don't
+> +    # just want the generic `cc` here.
+> +    CC=${if buildPackages.stdenv.isDarwin then
+> +        "${buildPackages.stdenv.cc}/bin/clang"
+> +      else
+> +        "${buildPackages.stdenv.cc}/bin/cc"}
 
-With the above change that should work now:
-```suggestion
-    rev = "${version}";
-```
+I think this is bit out-of-scope of what this pull request tries to achieve.
