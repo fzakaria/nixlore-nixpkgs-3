@@ -1,47 +1,32 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "luke-clifton" <luke-clifton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: golint: go: cannot find GOROOT directory: /nix/store/eeeee(...)e-go-1.11/share/go
-Date: Thu, 22 Nov 2018 05:44:20 +0000
-Message-ID: <50907.c440919362@nixpkgs.nixlore.dev>
-In-Reply-To: <50907@nixpkgs.nixlore.dev>
-References: <50907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 0.10.1 -> 0.11.0
+Date: Thu, 22 Nov 2018 05:55:30 +0000
+Message-ID: <50910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50907#issuecomment-440919362
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50910
+X-GitHub-Login: luke-clifton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, despite me not having GOROOT in my environment, go does know it's root when asked:
-```
-$ go env
-GOARCH="amd64"
-GOBIN=""
-GOCACHE="/home/james/.cache/go-build"
-GOEXE=""
-GOFLAGS=""
-GOHOSTARCH="amd64"
-GOHOSTOS="linux"
-GOOS="linux"
-GOPATH="/home/james/go"
-GOPROXY=""
-GORACE=""
-GOROOT="/nix/store/ylsa3qycj0cc83hqiay3j2zxywkd31m2-go-1.11/share/go"
-GOTMPDIR=""
-GOTOOLDIR="/nix/store/ylsa3qycj0cc83hqiay3j2zxywkd31m2-go-1.11/share/go/pkg/tool/linux_amd64"
-GCCGO="gccgo"
-CC="gcc"
-CXX="g++"
-CGO_ENABLED="1"
-GOMOD="/home/james/devel/inbucket/go.mod"
-CGO_CFLAGS="-g -O2"
-CGO_CPPFLAGS=""
-CGO_CXXFLAGS="-g -O2"
-CGO_FFLAGS="-g -O2"
-CGO_LDFLAGS="-g -O2"
-PKG_CONFIG="pkg-config"
-GOGCCFLAGS="-fPIC -m64 -pthread -fmessage-length=0 -fdebug-prefix-map=/tmp/go-build482138657=/tmp/go-build -gno-record-gcc-switches"
+###### Motivation for this change
 
-$ readlink -f (which go)
-/nix/store/ylsa3qycj0cc83hqiay3j2zxywkd31m2-go-1.11/share/go/bin/go
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50910
+base-commit: 5a0423823f419175c7426e5468cbf20b19e2704a
