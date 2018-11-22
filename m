@@ -1,31 +1,21 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: 0.174 -> 0.175
-Date: Thu, 22 Nov 2018 01:04:25 +0000
-Message-ID: <50797.c440874450@nixpkgs.nixlore.dev>
-In-Reply-To: <50797@nixpkgs.nixlore.dev>
-References: <50797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] processing3: update the hash of the reference
+Date: Thu, 22 Nov 2018 01:14:58 +0000
+Message-ID: <50638.r177476320@nixpkgs.nixlore.dev>
+In-Reply-To: <50638@nixpkgs.nixlore.dev>
+References: <50638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50797#issuecomment-440874450
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50638#pullrequestreview-177476320
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50797&attempt_id=ca922cd7-ac58-45fc-ab58-06eeb7f9366a)
+Approved.
 
-Attempted: linuxPackages_4_14.bpftrace
+Builds and executes locally.
 
-Partial log (click to expand)
-```
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/MachineIRBuilder.cpp.o
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/LegalizerHelper.cpp.o
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/Legalizer.cpp.o
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/LegalizerInfo.cpp.o
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/Localizer.cpp.o
-[ 20%] Building CXX object lib/CodeGen/GlobalISel/CMakeFiles/LLVMGlobalISel.dir/RegBankSelect.cpp.o
-building of '/nix/store/0d2s38g3dafqb4n18acgj7j39izb5mxy-llvm-5.0.2.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/0lps2cbyqn3700c3imip6gw0gqfa6ngx-clang-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/5x1cgs9zxrmw9sm9qg12wb34cy37zvzr-bpftrace-unstable-2018-10-27.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/5x1cgs9zxrmw9sm9qg12wb34cy37zvzr-bpftrace-unstable-2018-10-27.drv' failed
-```
+cc @c0bw3b @Mic92
+
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
