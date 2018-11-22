@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.0-873 -> 2.0-877
-Date: Thu, 22 Nov 2018 16:04:16 +0000
-Message-ID: <50873.c441072574@nixpkgs.nixlore.dev>
-In-Reply-To: <50873@nixpkgs.nixlore.dev>
-References: <50873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Flexget: 2.16.2 -> 2.17.4
+Date: Thu, 22 Nov 2018 16:04:22 +0000
+Message-ID: <50919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#issuecomment-441072574
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50919
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50873&attempt_id=f9bbd301-2948-4820-9f3d-8389714beb07)
+###### Motivation for this change
 
-Attempted: openiscsi
+Flexget: 2.16.2 -> 2.17.4
 
-Partial log (click to expand)
-```
-/build/source/usr/iscsid.c:355: undefined reference to `sd_notifyf'
-iscsid.o: In function `set_state_to_ready':
-/build/source/usr/iscsid.c:347: undefined reference to `sd_notify'
-/build/source/usr/iscsid.c:343: undefined reference to `sd_notify'
-collect2: error: ld returned 1 exit status
-make[1]: *** [Makefile:68: iscsid] Error 1
-make[1]: Leaving directory '/build/source/usr'
-make: *** [Makefile:53: user] Error 2
-builder for '/nix/store/f9r3visgnn98n87i84bdns8rmc6zfyn0-open-iscsi-2.0.877.drv' failed with exit code 2
-error: build of '/nix/store/f9r3visgnn98n87i84bdns8rmc6zfyn0-open-iscsi-2.0.877.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50919
+base-commit: 62882d8cd2498d4591ece59a455b700a9600ad0c
