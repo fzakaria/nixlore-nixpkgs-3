@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/slurm: set slurmd KillMode and add extraConfigPaths
-Date: Thu, 22 Nov 2018 12:51:10 +0000
-Message-ID: <50862.c441021362@nixpkgs.nixlore.dev>
-In-Reply-To: <50862@nixpkgs.nixlore.dev>
-References: <50862@nixpkgs.nixlore.dev>
+Subject: linux kernel doesn't cross compile
+Date: Thu, 22 Nov 2018 12:52:15 +0000
+Message-ID: <50915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50862#issuecomment-441021362
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50915
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50862&attempt_id=d2be7e0b-d2a4-4a7d-8c87-946a43006157)
+## Issue description
+Hello.
 
-Attempted: nixosTests.slurm
+I have the following while trying to cross compile the kernel:
 
-Partial log (click to expand)
 ```
-killing dbd (pid 597)
-killing node2 (pid 609)
-killing control (pid 621)
-killing node3 (pid 633)
-killing submit (pid 645)
-killing node1 (pid 657)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-builder for '/nix/store/lb9a6x4r9gfi9qzwswwwlr8vi0m1zbmw-vm-test-run-slurm.drv' failed with exit code 1
-error: build of '/nix/store/lb9a6x4r9gfi9qzwswwwlr8vi0m1zbmw-vm-test-run-slurm.drv' failed
+  1 output '/nix/store/kp2rz218fbcdacwbkxyix2lzgd1fmdga-linux-4.19.2-armv7l-unknown-linux-gnueabihf-dev' is not allowed to refer to the following paths:
+  2    /nix/store/08nciki42z9yxxxk1xrx02kdhrf9ap4h-perl-5.28.0
+  3    /nix/store/7hrnv8ns7bwa4dvh802nk8k8qpdmzaai-openssl-1.0.2p-dev
+  4    /nix/store/ngfsds0ad30ajgzzg0fndkp05hn4awha-gcc-wrapper-7.3.0
+  5 cannot build derivation '/nix/store/sd7d84sxh99bymcgd5nj0dwi5cv685fp-nixos-system-nixos-19.03.git.ff0acea-armv7l-unknown-linux-gnueabihf.drv': 1 dependencies couldn't be built
 ```
+
+I see the below in generic.nix
+```
+  90 
+  91     depsBuildBuild = [ buildPackages.stdenv.cc ];
+  92     nativeBuildInputs = [ perl ]
+  93       ++ lib.optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ];
+  94 
+```
+
+More leakage. Any ideas?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50915
