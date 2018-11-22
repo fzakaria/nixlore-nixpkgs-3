@@ -1,45 +1,28 @@
-From: "cx405" <inbox-bpnyjac@mail.ru>
+From: "whohoho" <whohoho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openarena: add missing dependency - openal
-Date: Thu, 22 Nov 2018 00:40:23 +0000
-Message-ID: <50903.patch.f6ea6a98b103@nixpkgs.nixlore.dev>
-In-Reply-To: <50903@nixpkgs.nixlore.dev>
-References: <50903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mididings package
+Date: Thu, 22 Nov 2018 00:44:19 +0000
+Message-ID: <50898.rc235574951@nixpkgs.nixlore.dev>
+In-Reply-To: <50898.rc235568341@nixpkgs.nixlore.dev>
+References: <50898@nixpkgs.nixlore.dev> <50898.rc235568341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50903/commits/f6ea6a98b103885c2a5c2f8744602485058158c0
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50898#discussion_r235574951
+X-GitHub-Login: whohoho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change:
-'''
------- Initializing Sound ------
-Loading "libopenal.so.1"...
-Failed to load library: "libopenal.so.1".
-'''
+> diff --git a/pkgs/development/python-modules/mididings/default.nix b/pkgs/development/python-modules/mididings/default.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "mididings";
+> +  version = "unstable-2015-11-17";
+> +
+> +
+> +  patches = [ ./0001-add-boost-suffix.patch ];
+> +
+> +  LIBRARY_PATH="${(pkgs.boost.override {enablePython = true; inherit python; })}/lib";
 
-when openal is selected. In addition, upcoming 0.19.1 openal supports 3d positioning audio via stereo (HTRF).
----
- pkgs/games/openarena/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/openarena/default.nix b/pkgs/games/openarena/default.nix
-index 212cd28d62c7..8ac020f3ce09 100644
---- a/pkgs/games/openarena/default.nix
-+++ b/pkgs/games/openarena/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libglvnd, libogg, libvorbis, curl }:
-+{ fetchurl, makeWrapper, patchelf, pkgs, stdenv, SDL, libglvnd, libogg, libvorbis, curl, openal }:
- 
- stdenv.mkDerivation rec {
-   name = "openarena-${version}";
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   installPhase = let
-     gameDir = "$out/openarena-$version";
-     interpreter = "$(< \"$NIX_CC/nix-support/dynamic-linker\")";
--    libPath = stdenv.lib.makeLibraryPath [ SDL libglvnd libogg libvorbis curl ];
-+    libPath = stdenv.lib.makeLibraryPath [ SDL libglvnd libogg libvorbis curl openal ];
-   in ''
-     mkdir -pv $out/bin
-     cd $out
+Yes, without it it gives a linker error: 
+/nix/store/vcc4svb8gy29g4pam2zja6llkbcwsyiq-binutils-2.30/bin/ld: cannot find -lboost_python
