@@ -1,41 +1,31 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openssl depends on build-time perl
-Date: Thu, 22 Nov 2018 16:59:34 +0000
-Message-ID: <50921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Go cross compilation
+Date: Thu, 22 Nov 2018 17:12:41 +0000
+Message-ID: <50835.c441087830@nixpkgs.nixlore.dev>
+In-Reply-To: <50835@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50921
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-441087830
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`openssl` cross-compiles incorrectly because `c_rehash` in `openssl.bin` refers to build perl (should refer to host perl).
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=e6fd1271-a6f7-42ff-b56c-907716498f84)
 
-### Steps to reproduce
+Attempted: go_1_11
+
+Partial log (click to expand)
 ```
-[goertzen@asusnixos:~/nixpkgs]$ nix build -f .  --arg crossSystem '{ config = "i686-unknown-linux-gnu"; }' openssl
-output '/nix/store/3z8sbrdppg0y2gi3g433j5k5qchpx3bx-openssl-1.0.2p-i686-unknown-linux-gnu-bin' is not allowed to refer to the following paths:
-        /nix/store/1dzsd6drn31dgp3hk74x2h87j6jdj55b-perl-5.28.0
-[0 built (1 failed)]
-error: build of '/nix/store/4p4wrc9biy5bvaazp3yvacf0k5ik5sg5-openssl-1.0.2p-i686-unknown-linux-gnu.drv' failed
-
-[goertzen@asusnixos:~/nixpkgs]$ head -n 1 /nix/store/3z8sbrdppg0y2gi3g433j5k5qchpx3bx-openssl-1.0.2p-i686-unknown-linux-gnu-bin/bin/c_rehash 
-#!/nix/store/1dzsd6drn31dgp3hk74x2h87j6jdj55b-perl-5.28.0/bin/perl
-```
-
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.78, NixOS, 18.09.1023.06fb0253afa (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - channels(root): `"nixos-18.09.1023.06fb0253afa, unstable-18.03pre130569.7a04c2ca296"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50921
+Installed Go for linux/arm64 in /build/source
+Installed commands in /build/source/bin
+
+The binaries expect /build/source to be copied or moved to /nix/store/vzvrmjxs2i86ichwf3ww39z1aak1hp7w-go-1.11.2/share/go
+running tests
+./run.bash: line 8: go: command not found
+./run.bash: line 48: exec: go: cannot execute: Is a directory
+builder for '/nix/store/rzx8q6gzpirzc2h1y43ymyf9b99g7iwv-go-1.11.2.drv' failed with exit code 126
+error: build of '/nix/store/rzx8q6gzpirzc2h1y43ymyf9b99g7iwv-go-1.11.2.drv' failed
+```
