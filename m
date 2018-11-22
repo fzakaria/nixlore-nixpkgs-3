@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] direnv: make cross-compile on windows
-Date: Thu, 22 Nov 2018 21:45:52 +0000
-Message-ID: <50928.c441124261@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 21:46:05 +0000
+Message-ID: <50928.c441124281@nixpkgs.nixlore.dev>
 In-Reply-To: <50928@nixpkgs.nixlore.dev>
 References: <50928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928#issuecomment-441124261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928#issuecomment-441124281
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50928&attempt_id=75c6bf64-4636-4ba0-a7d2-fb7f8eccf2a2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50928&attempt_id=5397bd04-8747-42b8-b86d-fcf25932cd46)
 
 Attempted: direnv, go_1_11
 
 Partial log (click to expand)
 ```
-stripping (with command strip and flags -S) in /nix/store/q5lfnw5lzcb5l6qzgxfi69n3azk9x7g4-direnv-2.18.1-bin/bin
-patching script interpreter paths in /nix/store/q5lfnw5lzcb5l6qzgxfi69n3azk9x7g4-direnv-2.18.1-bin
-checking for references to /build/ in /nix/store/q5lfnw5lzcb5l6qzgxfi69n3azk9x7g4-direnv-2.18.1-bin...
-cannot find section .dynamic
-shrinking RPATHs of ELF executables and libraries in /nix/store/0chyvxllsmw0jgzi7l184nmc9ypdv34y-direnv-2.18.1
-strip is /nix/store/yyx28sl7a9n4xs9f82v0llpvrmryanan-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/0chyvxllsmw0jgzi7l184nmc9ypdv34y-direnv-2.18.1
-checking for references to /build/ in /nix/store/0chyvxllsmw0jgzi7l184nmc9ypdv34y-direnv-2.18.1...
-/nix/store/q5lfnw5lzcb5l6qzgxfi69n3azk9x7g4-direnv-2.18.1-bin
-/nix/store/plicr05pvfjwijnl8rzjx9p5h6ldb4ps-go-1.11.2
+cp -R man/*.1 /nix/store/qw76dl1dqg25529n1myk7aziapsvf1bl-direnv-2.18.1-bin/share/man/man1
+post-installation fixup
+gzipping man pages under /nix/store/qw76dl1dqg25529n1myk7aziapsvf1bl-direnv-2.18.1-bin/share/man/
+strip is /nix/store/4wic98ibvzb79nfrlq4gjpnys6d1ywl6-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/qw76dl1dqg25529n1myk7aziapsvf1bl-direnv-2.18.1-bin/bin
+patching script interpreter paths in /nix/store/qw76dl1dqg25529n1myk7aziapsvf1bl-direnv-2.18.1-bin
+strip is /nix/store/4wic98ibvzb79nfrlq4gjpnys6d1ywl6-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/brd8j1bv3pixj2lgvf6pw8mxy5pwmc83-direnv-2.18.1
+/nix/store/qw76dl1dqg25529n1myk7aziapsvf1bl-direnv-2.18.1-bin
+/nix/store/9ay538168bq5yr5khnwillhxiwyir1rp-go-1.11.2
 ```
