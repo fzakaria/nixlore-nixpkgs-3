@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Purescript fail to build on darwin
-Date: Wed, 21 Nov 2018 21:35:48 +0000
-Message-ID: <42833.closed.1542836148@nixpkgs.nixlore.dev>
-In-Reply-To: <42833@nixpkgs.nixlore.dev>
-References: <42833@nixpkgs.nixlore.dev>
+Subject: Re: sysdig: failure to build
+Date: Thu, 22 Nov 2018 21:16:29 +0000
+Message-ID: <42660.c441121122@nixpkgs.nixlore.dev>
+In-Reply-To: <42660@nixpkgs.nixlore.dev>
+References: <42660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42833
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42660#issuecomment-441121122
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`sysdig` was updated to 0.23.1 since
