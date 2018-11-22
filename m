@@ -1,27 +1,25 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi-cli: Init at 1.1.1
-Date: Thu, 22 Nov 2018 11:24:49 +0000
-Message-ID: <50892.rc235690912@nixpkgs.nixlore.dev>
-In-Reply-To: <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
-References: <50892@nixpkgs.nixlore.dev> <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mididings package
+Date: Thu, 22 Nov 2018 11:24:52 +0000
+Message-ID: <50898.rc235690926@nixpkgs.nixlore.dev>
+In-Reply-To: <50898.patch.32a47646a2c7@nixpkgs.nixlore.dev>
+References: <50898@nixpkgs.nixlore.dev> <50898.patch.32a47646a2c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892#discussion_r235690912
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50898#discussion_r235690926
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +	mkdir -p "$out"/bin
-> +	cp -a kodi-cli "$out"/bin
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -22952,6 +22952,9 @@ with pkgs;
+>  
+>    tsung = callPackage ../applications/networking/tsung {};
+>  
+> +  mididings = python3Packages.callPackage ../development/python-modules/mididings { };
 
-Same here
+needs to be moved to `python-packages.nix`. Note for use as an application you could put here 
+```
+mididings = with python3Packages; toPythonApplication mididings;
+```
