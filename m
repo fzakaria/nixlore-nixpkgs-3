@@ -1,25 +1,31 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
-Date: Thu, 22 Nov 2018 11:20:43 +0000
-Message-ID: <50643.c440999347@nixpkgs.nixlore.dev>
-In-Reply-To: <50643@nixpkgs.nixlore.dev>
-References: <50643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump GHCJS 8.4
+Date: Thu, 22 Nov 2018 11:21:10 +0000
+Message-ID: <50879.c440999470@nixpkgs.nixlore.dev>
+In-Reply-To: <50879@nixpkgs.nixlore.dev>
+References: <50879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-440999347
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50879#issuecomment-440999470
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Re: re-importing ...
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50879&attempt_id=4c69f999-4000-49b2-8855-824c734fe930)
 
-Please elaborate, I don't understand what you are trying to convey in that paragraph. "mapping callPackage over the list in all-packages.nix" what list? `all-packages.nix` is not a list.
+Attempted: haskell.compiler.ghcjs84
 
-> Treewide version pinning changes might become more complicated, though.
-
-I don't see why, you can pin in `all-packages.nix` as before and then just `grep` around. If anything, it doesn't change much in that regard as many packages depend on particular versions already, so you have to `grep` anyway when you want to pin something.
-
-> quasi-sorted in an order that I fail to fully understand and that is also sometimes unintentionally violated and that is also sometimes intentionally violated
-
-Oh, yes, that bugs me too.
+Partial log (click to expand)
+```
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/esprima/bin/esparse.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/esprima/bin/esvalidate.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/har-validator/bin/har-validator: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/source-map/test/run-tests.js: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/sshpk/bin/sshpk-conv: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/sshpk/bin/sshpk-sign: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/sshpk/bin/sshpk-verify: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/ghcjs-node/node_modules/uuid/bin/uuid: interpreter directive changed from "/usr/bin/env node" to "/nix/store/2wm0059s37nmyqb0qxlsdmcj0d4hlf2a-nodejs-8.12.0/bin/node"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1/lib/ghcjs-8.4.0.1/run.sh: interpreter directive changed from "/bin/sh" to "/nix/store/ixr5kls084hdlrs1wcy4c1q9fyw3rxfb-bash-4.4-p23/bin/sh"
+/nix/store/qgkasjxar9gmq1da4v7nxh0qsnlp7904-ghcjs-8.4.0.1
+```
