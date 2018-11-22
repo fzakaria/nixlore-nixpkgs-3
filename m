@@ -1,41 +1,23 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: openssl depends on build-time perl
-Date: Thu, 22 Nov 2018 19:22:03 +0000
-Message-ID: <50921.c441107459@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 19:38:44 +0000
+Message-ID: <50921.c441109604@nixpkgs.nixlore.dev>
 In-Reply-To: <50921@nixpkgs.nixlore.dev>
 References: <50921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50921#issuecomment-441107459
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50921#issuecomment-441109604
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, fixd it. Try the following:
-```
-  85     postInstall =
-  86     stdenv.lib.optionalString (!static) ''                                                                                      
-  87       # If we're building dynamic libraries, then don't install static                                                          
-  88       # libraries.                                                                                                              
-  89       if [ -n "$(echo $out/lib/*.so $out/lib/*.dylib $out/lib/*.dll)" ]; then                                                   
-  90           rm "$out/lib/"*.a                                                                                                     
-  91       fi                                                                                                                        
-  92                                                                                                                                 
-  93     '' +
-  94     ''                                                                                                                          
-  95       mkdir -p $bin                                                                                                             
-  96       substituteInPlace $out/bin/c_rehash --replace ${buildPackages.perl} ${perl}                                               
-  97       mv $out/bin $bin/                                                                                                         
-  98                                                                                                                                 
-  99       mkdir $dev                                                                                                                
- 100       mv $out/include $dev/                                                                                                     
- 101                                                                                                                                 
- 102       # remove dependency on Perl at runtime                                                                                    
- 103       rm -r $out/etc/ssl/misc                                                                                                   
- 104                                                                                                                                 
- 105       rmdir $out/etc/ssl/{certs,private}                                                                                        
- 106     '';
-```
+I watched it crossbuild perl, but openssl still fails.
 
-Seems to work for me. Added substituteInPlace line 96. @goertzenator
+```
+[goertzen@asusnixos:~/nixpkgs]$ nix build -f .  --arg crossSystem '{ config = "i686-unknown-linux-gnu"; }' openssl
+output '/nix/store/izwn3b71qbnsgdvi8z4s1ib3g98g1w45-openssl-1.0.2p-i686-unknown-linux-gnu-dev' is not allowed to refer to the following paths:
+        /nix/store/1dzsd6drn31dgp3hk74x2h87j6jdj55b-perl-5.28.0
+[2 built (1 failed), 0.0 MiB DL]
+error: build of '/nix/store/nlk70g2zigqc4w1pjzmb882svgkdkz8j-openssl-1.0.2p-i686-unknown-linux-gnu.drv' failed
+```
