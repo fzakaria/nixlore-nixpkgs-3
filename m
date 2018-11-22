@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_11: check if we still need to set CC
-Date: Thu, 22 Nov 2018 12:48:58 +0000
-Message-ID: <50914.c441020844@nixpkgs.nixlore.dev>
-In-Reply-To: <50914@nixpkgs.nixlore.dev>
-References: <50914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openiscsi: 2.0-873 -> 2.0-877
+Date: Thu, 22 Nov 2018 12:50:43 +0000
+Message-ID: <50873.rc235714345@nixpkgs.nixlore.dev>
+In-Reply-To: <50873.rc235700960@nixpkgs.nixlore.dev>
+References: <50873@nixpkgs.nixlore.dev> <50873.rc235700960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50914#issuecomment-441020844
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#discussion_r235714345
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50914&attempt_id=bc6986d1-cb20-4061-ae21-0b4521d59859)
+> diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
+> @@ -1,36 +1,38 @@
+> [...]
+> -  buildInputs = [ automake autoconf libtool gettext utillinux openisns.lib openssl kmod ];
+> -  
+>    src = fetchFromGitHub {
+>      owner = "open-iscsi";
+>      repo = "open-iscsi";
+> -    rev = "4c1f2d90ef1c73e33d9f1e4ae9c206ffe015a8f9";
+> -    sha256 = "0h030zk4zih3l8z5662b3kcifdxlakbwwkz1afb7yf0cicds7va8";
+> +    rev = "refs/tags/${version}";
 
-Attempted: go_1_11
-
-Partial log (click to expand)
-```
-
-ALL TESTS PASSED
----
-Installed Go for darwin/amd64 in /nix/store/zq3319by0l8p46cpw0slfv7khirm6sj0-go-1.11/share/go
-Installed commands in /nix/store/zq3319by0l8p46cpw0slfv7khirm6sj0-go-1.11/share/go/bin
-post-installation fixup
-strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zq3319by0l8p46cpw0slfv7khirm6sj0-go-1.11/bin
-patching script interpreter paths in /nix/store/zq3319by0l8p46cpw0slfv7khirm6sj0-go-1.11
-/nix/store/zq3319by0l8p46cpw0slfv7khirm6sj0-go-1.11
-```
+I would recommend the dotted variant. That is how they tag the versions on github. With the dots the auto updater will be able to pick up the next updates.
