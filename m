@@ -1,15 +1,26 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pijul: 0.10.0 -> 0.11.0
-Date: Thu, 22 Nov 2018 11:42:52 +0000
-Message-ID: <50870.c441004666@nixpkgs.nixlore.dev>
-In-Reply-To: <50870@nixpkgs.nixlore.dev>
-References: <50870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openiscsi: 2.0-873 -> 2.0-877
+Date: Thu, 22 Nov 2018 11:43:39 +0000
+Message-ID: <50873.rc235695905@nixpkgs.nixlore.dev>
+In-Reply-To: <50873.patch.6ce3525cf0ba@nixpkgs.nixlore.dev>
+References: <50873@nixpkgs.nixlore.dev> <50873.patch.6ce3525cf0ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50870#issuecomment-441004666
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#discussion_r235695905
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, but why not use Carnix instead? I wrote it especially for this.
+> diff --git a/pkgs/os-specific/linux/open-iscsi/default.nix b/pkgs/os-specific/linux/open-iscsi/default.nix
+> @@ -1,36 +1,38 @@
+> -{ stdenv, fetchFromGitHub, automake, autoconf, libtool, gettext, utillinux, openisns, openssl, kmod }:
+> +{ stdenv, fetchFromGitHub, automake, autoconf, libtool, gettext,
+> +utillinux, openisns, openssl, kmod, perl, systemd, pkgconf }:
+
+```suggestion
+{ stdenv, fetchFromGitHub, automake, autoconf, libtool, gettext
+, utillinux, openisns, openssl, kmod, perl, systemd, pkgconf 
+}:
+```
+See https://nixos.org/nixpkgs/manual/#sec-syntax
