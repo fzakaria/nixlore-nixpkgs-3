@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Thu, 22 Nov 2018 12:18:23 +0000
-Message-ID: <50835.rc235705491@nixpkgs.nixlore.dev>
-In-Reply-To: <50835.rc234961808@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev> <50835.rc234961808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
+Date: Thu, 22 Nov 2018 12:26:12 +0000
+Message-ID: <50643.c441015122@nixpkgs.nixlore.dev>
+In-Reply-To: <50643@nixpkgs.nixlore.dev>
+References: <50643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r235705491
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-441015122
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Points to build platform
-> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
-> +    # The go build actually checks for CC=*/clang and does something different, so we don't
-> +    # just want the generic `cc` here.
-> +    CC=${if buildPackages.stdenv.isDarwin then
-> +        "${buildPackages.stdenv.cc}/bin/clang"
-> +      else
-> +        "${buildPackages.stdenv.cc}/bin/cc"}
-
-https://github.com/NixOS/nixpkgs/pull/50914
+This was tried before (https://github.com/NixOS/nixpkgs/commit/ece61b7cc803d374e81b1094bd9c1f6d5a9ca5d0) but was reverted. In short, it's confusing if some packages are in `all-packages.nix` and some aren't. And if you need to override an argument, you now need to modify two files. Saving a few lines didn't really justify this.
