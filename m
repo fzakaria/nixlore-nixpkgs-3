@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
-Date: Thu, 22 Nov 2018 08:27:36 +0000
-Message-ID: <46115.c440950413@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 08:58:23 +0000
+Message-ID: <46115.c440958298@nixpkgs.nixlore.dev>
 In-Reply-To: <46115@nixpkgs.nixlore.dev>
 References: <46115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-440950413
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-440958298
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed base to staging.
+Thank you.
