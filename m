@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysdig: 0.23.1 -> 0.24.1
-Date: Thu, 22 Nov 2018 22:23:58 +0000
-Message-ID: <50929.c441128266@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 22:36:31 +0000
+Message-ID: <50929.c441129425@nixpkgs.nixlore.dev>
 In-Reply-To: <50929@nixpkgs.nixlore.dev>
 References: <50929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50929#issuecomment-441128266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50929#issuecomment-441129425
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50929&attempt_id=2eb082e7-5650-4b00-840b-7e86d15ff429)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50929&attempt_id=4861d03d-cac6-43e2-add6-68c1c1a593ee)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: linuxPackages_latest.sysdig
+Attempted: linuxPackages_latest.sysdig
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+shrinking RPATHs of ELF executables and libraries in /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1
+shrinking /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/bin/csysdig
+shrinking /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/bin/sysdig
+gzipping man pages under /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/share/man/
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/lib  /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/bin
+patching script interpreter paths in /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1
+/nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1/bin/sysdig-probe-loader: interpreter directive changed from "/bin/bash" to "/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1...
+/nix/store/z90vq26wljcg9zq7dlyd7rakracxpa7r-sysdig-0.24.1
 ```
