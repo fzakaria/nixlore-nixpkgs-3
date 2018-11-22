@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix cross compile (perl)
-Date: Thu, 22 Nov 2018 21:32:45 +0000
-Message-ID: <50926.c441122921@nixpkgs.nixlore.dev>
-In-Reply-To: <50926@nixpkgs.nixlore.dev>
-References: <50926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direnv: make cross-compile on windows
+Date: Thu, 22 Nov 2018 21:38:13 +0000
+Message-ID: <50928.rc235821129@nixpkgs.nixlore.dev>
+In-Reply-To: <50928.patch.3681fa5456f7@nixpkgs.nixlore.dev>
+References: <50928@nixpkgs.nixlore.dev> <50928.patch.3681fa5456f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50926#issuecomment-441122921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928#discussion_r235821129
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer this seems like a good-enough solution to me until we can get fixing shebangs right. This way openssl does not block us too much when improving the support in other areas.
+> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+> @@ -1,24 +1,28 @@
+> [...]
+>      cd $NIX_BUILD_TOP/go/src/$goPackagePath
+>    '';
+>  
+> -  buildPhase = ''
+> -    make BASH_PATH=${bash}/bin/bash
+> -  '';
+> +  patches = [
+> +    ./build.patch
+
+https://github.com/direnv/direnv/pull/417
