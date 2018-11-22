@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxipng: 2.1.0 -> 2.1.6
-Date: Thu, 22 Nov 2018 00:55:00 +0000
-Message-ID: <50895.merged.1542848100@nixpkgs.nixlore.dev>
-In-Reply-To: <50895@nixpkgs.nixlore.dev>
-References: <50895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] processing3: update the hash of the reference
+Date: Thu, 22 Nov 2018 00:58:53 +0000
+Message-ID: <50638.c440872789@nixpkgs.nixlore.dev>
+In-Reply-To: <50638@nixpkgs.nixlore.dev>
+References: <50638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50895
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50638#issuecomment-440872789
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d7e116d0c164419acc9600e62dd32083324b885.
+@scolobb It would be nice if they had some source control on this manual or at least stable urls.
+
+Possibly open an issue upstream.
+
+@GrahamcOfBorg build processing
