@@ -1,39 +1,36 @@
-From: "Kevin Liu" <kevin@potatofrom.space>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lizardfs: enable Berkeley DB support
-Date: Thu, 22 Nov 2018 02:58:12 +0000
-Message-ID: <50904.patch.34f2931037c7@nixpkgs.nixlore.dev>
-In-Reply-To: <50904@nixpkgs.nixlore.dev>
-References: <50904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: cherry-pick upstream patch for ipv6 url parsing
+Date: Thu, 22 Nov 2018 03:02:26 +0000
+Message-ID: <50905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50904/commits/34f2931037c7be4445b4edeed5fc07978a2e6ed5
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50905
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/lizardfs/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
-index 4aeadefee348..f6637b621b8e 100644
---- a/pkgs/tools/filesystems/lizardfs/default.nix
-+++ b/pkgs/tools/filesystems/lizardfs/default.nix
-@@ -4,6 +4,7 @@
- , cmake
- , makeWrapper
- , python
-+, db
- , fuse
- , asciidoc
- , libxml2
-@@ -40,7 +41,7 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkgconfig makeWrapper ];
- 
-   buildInputs =
--    [ fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
-+    [ db fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
-       zlib boost judy pam
-     ];
- 
+Upstream bug: curl/curl#3218.
+
+This causes nixos/tests/ipv6.nix to fix since the last staging merge.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50905
+base-commit: c31cb577aed1e94e467ea1d6455fc275946d3b2d
