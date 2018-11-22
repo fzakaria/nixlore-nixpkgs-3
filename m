@@ -1,22 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Thu, 22 Nov 2018 14:40:33 +0000
-Message-ID: <50835.c441049993@nixpkgs.nixlore.dev>
-In-Reply-To: <50835@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Thu, 22 Nov 2018 14:40:34 +0000
+Message-ID: <50911.rc235748024@nixpkgs.nixlore.dev>
+In-Reply-To: <50911.rc235666040@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev> <50911.rc235666040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-441049993
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r235748024
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=3786607a-cd10-41cc-99ea-9d0a1afe13c5)
+> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    src = fetchurl{
+> +      url = http://www.ijg.org/files/jpegsrc.v8d.tar.gz;
+> +      sha256 = "1cz0dy05mgxqdgjf52p54yxpyy95rgl30cnazdrfmw7hfca9n0h0";
+> +    };
+> +  });
+> +in
+> +stdenv.mkDerivation rec {
+> +  version = "2.1.7300.1";
 
-Attempted: go_1_11
-
-Partial log (click to expand)
-```
-/nix/store/vvj9bibr92yni66p2piqz7i4zp1kh22l-go-1.11.2
-```
+Something like that, yeah
