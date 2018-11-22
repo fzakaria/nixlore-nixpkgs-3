@@ -1,35 +1,112 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] direnv: make cross-compile on windows
-Date: Thu, 22 Nov 2018 21:30:13 +0000
-Message-ID: <50928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] direnv: make cross-compile on windows
+Date: Thu, 22 Nov 2018 21:30:14 +0000
+Message-ID: <50928.patch.3681fa5456f7@nixpkgs.nixlore.dev>
+In-Reply-To: <50928@nixpkgs.nixlore.dev>
+References: <50928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928/commits/3681fa5456f7c259c3fb458807a6138195116015
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-show case of https://github.com/NixOS/nixpkgs/pull/50835 do not merge.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/kerberos/krb5.nix | 2 +-
+ pkgs/tools/misc/coreutils/default.nix        | 2 +-
+ pkgs/tools/misc/direnv/default.nix           | 9 +++++----
+ pkgs/tools/networking/openssh/default.nix    | 2 +-
+ pkgs/tools/text/gawk/default.nix             | 2 +-
+ pkgs/top-level/perl-packages.nix             | 2 +-
+ 6 files changed, 10 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50928
-base-commit: 6f2475f5bf14963e6f8bdce7bbdc15d7ce7640e1
+diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
+index afb928aff6e9..165f9139ff1f 100644
+--- a/pkgs/development/libraries/kerberos/krb5.nix
++++ b/pkgs/development/libraries/kerberos/krb5.nix
+@@ -75,7 +75,7 @@ stdenv.mkDerivation rec {
+     description = "MIT Kerberos 5";
+     homepage = http://web.mit.edu/kerberos/;
+     license = licenses.mit;
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+     maintainers = with maintainers; [ wkennington ];
+   };
+ 
+diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
+index de97e94ae42e..c465907fde80 100644
+--- a/pkgs/tools/misc/coreutils/default.nix
++++ b/pkgs/tools/misc/coreutils/default.nix
+@@ -109,7 +109,7 @@ stdenv.mkDerivation rec {
+ 
+     license = licenses.gpl3Plus;
+ 
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+ 
+     maintainers = [ maintainers.eelco ];
+   };
+diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
+index e096024e5379..089ed6ce5166 100644
+--- a/pkgs/tools/misc/direnv/default.nix
++++ b/pkgs/tools/misc/direnv/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, buildGoPackage, bash}:
++{ stdenv, fetchFromGitHub, buildGoPackage, bash, fetchpatch }:
+ 
+ buildGoPackage rec {
+   name = "direnv-${version}";
+@@ -16,9 +16,10 @@ buildGoPackage rec {
+     cd $NIX_BUILD_TOP/go/src/$goPackagePath
+   '';
+ 
+-  buildPhase = ''
+-    make BASH_PATH=${bash}/bin/bash
+-  '';
++  # we have no bash at the moment for windows
++  makeFlags = stdenv.lib.optional (!stdenv.hostPlatform.isWindows) [
++    "BASH_PATH=${bash}/bin/bash"
++  ];
+ 
+   installPhase = ''
+     mkdir -p $out
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 7aeae3ca9d12..7b3c00894667 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
+     homepage = http://www.openssh.com/;
+     description = "An implementation of the SSH protocol";
+     license = stdenv.lib.licenses.bsd2;
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+     maintainers = with maintainers; [ eelco aneeshusa ];
+   };
+ }
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 15d54f4a2a4d..33ce5a0fdb89 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -74,7 +74,7 @@ stdenv.mkDerivation rec {
+ 
+     license = licenses.gpl3Plus;
+ 
+-    platforms = platforms.unix;
++    platforms = platforms.unix ++ platforms.windows;
+ 
+     maintainers = [ ];
+   };
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 012531799c3d..569494d39b67 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8934,7 +8934,7 @@ let
+     meta = with stdenv.lib; {
+       description = "The World-Wide Web library for Perl";
+       license = with licenses; [ artistic1 gpl1Plus ];
+-      platforms = platforms.unix;
++      platforms = platforms.unix ++ platforms.windows;
+     };
+     buildInputs = [ TestFatal TestNeeds TestRequiresInternet ];
+   };
