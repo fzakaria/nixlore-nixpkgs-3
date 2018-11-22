@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Thu, 22 Nov 2018 12:01:57 +0000
-Message-ID: <50835.rc235701076@nixpkgs.nixlore.dev>
-In-Reply-To: <50835.rc234961808@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev> <50835.rc234961808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bump GHCJS 8.4
+Date: Thu, 22 Nov 2018 12:02:53 +0000
+Message-ID: <50879.merged.1542888173@nixpkgs.nixlore.dev>
+In-Reply-To: <50879@nixpkgs.nixlore.dev>
+References: <50879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r235701076
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50879
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Points to build platform
-> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
-> +    # The go build actually checks for CC=*/clang and does something different, so we don't
-> +    # just want the generic `cc` here.
-> +    CC=${if buildPackages.stdenv.isDarwin then
-> +        "${buildPackages.stdenv.cc}/bin/clang"
-> +      else
-> +        "${buildPackages.stdenv.cc}/bin/cc"}
-
-I think this is bit out-of-scope of what this pull request tries to achieve.
+Merged into master as d429dc3b065ed5bbae7f801a4ab3c9f7887eadff.
