@@ -1,15 +1,29 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.{spl,zfs}: 0.7.11 -> 0.7.12
-Date: Thu, 22 Nov 2018 19:55:55 +0000
-Message-ID: <50460.c441111736@nixpkgs.nixlore.dev>
-In-Reply-To: <50460@nixpkgs.nixlore.dev>
-References: <50460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.3 -> 2.5.0
+Date: Thu, 22 Nov 2018 20:11:16 +0000
+Message-ID: <50463.rc235812684@nixpkgs.nixlore.dev>
+In-Reply-To: <50463.rc235629437@nixpkgs.nixlore.dev>
+References: <50463@nixpkgs.nixlore.dev> <50463.rc235629437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50460#issuecomment-441111736
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50463#discussion_r235812684
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 18.09 636b2b2da96
+> diff --git a/pkgs/applications/networking/nextcloud-client/wrapper.nix b/pkgs/applications/networking/nextcloud-client/wrapper.nix
+> @@ -0,0 +1,14 @@
+> [...]
+> +  nativeBuildInputs= [ makeWrapper ];
+> +
+> +  postBuild = ''
+> +    wrapProgram "$out/bin/nextcloud" \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libgnome-keyring ]}
+> +  '';
+> +
+> +  inherit (nextcloud-client) meta;
+
+> I considered an altered derivation name to be sufficient, so whenever you rebuild, you'll see that. 
+
+Glanced over that, I think that's fine as well.
