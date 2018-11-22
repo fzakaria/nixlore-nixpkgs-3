@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openiscsi: 2.0-873 -> 2.0-877
-Date: Thu, 22 Nov 2018 13:03:38 +0000
-Message-ID: <50873.c441024537@nixpkgs.nixlore.dev>
+Date: Thu, 22 Nov 2018 13:13:05 +0000
+Message-ID: <50873.c441026996@nixpkgs.nixlore.dev>
 In-Reply-To: <50873@nixpkgs.nixlore.dev>
 References: <50873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#issuecomment-441024537
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50873#issuecomment-441026996
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50873&attempt_id=923c262a-f360-477d-bf89-2ecc78ff7c2d)
-
-Attempted: openiscsi
-
-Partial log (click to expand)
-```
-
-trying https://github.com/open-iscsi/open-iscsi/archive/2.0.877.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-100   130    0   130    0     0    550      0 --:--:-- --:--:-- --:--:--   548
-100  590k    0  590k    0     0   602k      0 --:--:-- --:--:-- --:--:--  602k
-unpacking source archive /build/2.0.877.tar.gz
-fixed-output derivation produced path '/nix/store/3xbg7574vw2g30xx8xwwrdadr045aizk-source' with sha256 hash '0v3dsrl34pdx0yl5jsanrpgg3vw466rl8k81hkshgq3a5mq5qhf6' instead of the expected hash '0icwgcgldildb3blib850f7kll1knyxdylk2ic33rcddr60rxib2'
-cannot build derivation '/nix/store/insds95494j3i6chf1ihvwan2d438487-open-iscsi-2.0.877.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/insds95494j3i6chf1ihvwan2d438487-open-iscsi-2.0.877.drv' failed
-```
+@zaninime The changes looks good now. I just seems that the hash of the source is wrong.
