@@ -1,27 +1,23 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LizardFS: 3.11.3 -> 3.12.0, add Berkeley DB support
-Date: Thu, 22 Nov 2018 13:54:24 +0000
-Message-ID: <50904.rc235733661@nixpkgs.nixlore.dev>
-In-Reply-To: <50904.patch.34f2931037c7@nixpkgs.nixlore.dev>
-References: <50904@nixpkgs.nixlore.dev> <50904.patch.34f2931037c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi-cli: Init at 1.1.1
+Date: Thu, 22 Nov 2018 13:59:52 +0000
+Message-ID: <50892.rc235735343@nixpkgs.nixlore.dev>
+In-Reply-To: <50892.rc235579624@nixpkgs.nixlore.dev>
+References: <50892@nixpkgs.nixlore.dev> <50892.rc235579624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50904#discussion_r235733661
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892#discussion_r235735343
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
-> @@ -16,28 +18,44 @@
-> [...]
-> +    sha256 = "0zk73wmx82ari3m2mv0zx04x1ggsdmwcwn7k6bkl5c0jnxffc4ax";
->    };
->  
-> -  buildInputs = 
-> -    [ cmake fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
-> +  buildInputs =
-> +    [ cmake db fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
->        zlib boost pkgconfig judy pam makeWrapper
+> diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, fetchFromGitHub, makeWrapper, pkgs, curl, bash, jq, youtube-dl, gnome3, ...}:
 
-`cmake`, `pkgconfig`, and `makeWrapper` should go in `nativeBuildInputs`.
+Since https://github.com/NixOS/nixpkgs/pull/49398 it is enough to write
+```
+pname = "kodi-cli";
+version = "1.1.1";
+```
