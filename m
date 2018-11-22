@@ -1,15 +1,17 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix/bitwig
-Date: Thu, 22 Nov 2018 09:15:36 +0000
-Message-ID: <50652.c440963157@nixpkgs.nixlore.dev>
-In-Reply-To: <50652@nixpkgs.nixlore.dev>
-References: <50652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: implement `setPrio`
+Date: Thu, 22 Nov 2018 09:19:09 +0000
+Message-ID: <50561.r177562597@nixpkgs.nixlore.dev>
+In-Reply-To: <50561@nixpkgs.nixlore.dev>
+References: <50561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50652#issuecomment-440963157
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50561#pullrequestreview-177562597
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as @worldofpeace pointed out there are some build configuration which are not correct, this was due to the fact, I used the build script for version 8 to build version 7. I fixed it by putting the build script of the older version 7 in place (from the git-history).
+Approved.
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
