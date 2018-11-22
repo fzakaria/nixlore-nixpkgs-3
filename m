@@ -1,15 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix cross compile (perl)
-Date: Thu, 22 Nov 2018 20:46:38 +0000
-Message-ID: <50926.c441117784@nixpkgs.nixlore.dev>
-In-Reply-To: <50926@nixpkgs.nixlore.dev>
-References: <50926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 0.16.0 -> 0.18.0
+Date: Thu, 22 Nov 2018 20:50:21 +0000
+Message-ID: <50922.c441118191@nixpkgs.nixlore.dev>
+In-Reply-To: <50922@nixpkgs.nixlore.dev>
+References: <50922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50926#issuecomment-441117784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50922#issuecomment-441118191
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase this on the `staging` branch. That way the rebuilds introduced by this will have smaller priority and will not block other rebuilds.
+@GrahamcOfBorg build skaffold
