@@ -1,15 +1,15 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper, bintools-wrapper: simply symlink man and info outputs
-Date: Thu, 22 Nov 2018 09:56:02 +0000
-Message-ID: <46115.c440975150@nixpkgs.nixlore.dev>
-In-Reply-To: <46115@nixpkgs.nixlore.dev>
-References: <46115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lizardfs: init module
+Date: Thu, 22 Nov 2018 10:28:54 +0000
+Message-ID: <46446.c440985162@nixpkgs.nixlore.dev>
+In-Reply-To: <46446@nixpkgs.nixlore.dev>
+References: <46446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46115#issuecomment-440975150
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46446#issuecomment-440985162
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay! Thanks! I really hope this won't get reverted...
+Would you mind adding a NixOS test?
