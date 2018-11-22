@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Thu, 22 Nov 2018 12:38:24 +0000
-Message-ID: <50835.rc235711060@nixpkgs.nixlore.dev>
-In-Reply-To: <50835.rc234961808@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev> <50835.rc234961808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insomnia: 6.0.2 -> 6.2.0
+Date: Thu, 22 Nov 2018 12:41:06 +0000
+Message-ID: <50724.c441018872@nixpkgs.nixlore.dev>
+In-Reply-To: <50724@nixpkgs.nixlore.dev>
+References: <50724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r235711060
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50724#issuecomment-441018872
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -132,27 +138,35 @@ stdenv.mkDerivation rec {
-> [...]
-> +    # Points to build platform
-> +    export GOROOT_BOOTSTRAP=$(readlink -m $(command -v go)/../../share/go)
-> +    # The go build actually checks for CC=*/clang and does something different, so we don't
-> +    # just want the generic `cc` here.
-> +    CC=${if buildPackages.stdenv.isDarwin then
-> +        "${buildPackages.stdenv.cc}/bin/clang"
-> +      else
-> +        "${buildPackages.stdenv.cc}/bin/cc"}
-
-I removed it
+Closing in favor of #50906
