@@ -1,37 +1,27 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs: introduce `package-list.nix` and `trivialPackages` stage
-Date: Thu, 22 Nov 2018 10:07:35 +0000
-Message-ID: <50643.c440978721@nixpkgs.nixlore.dev>
-In-Reply-To: <50643@nixpkgs.nixlore.dev>
-References: <50643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Thu, 22 Nov 2018 10:08:00 +0000
+Message-ID: <50911.rc235666487@nixpkgs.nixlore.dev>
+In-Reply-To: <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev> <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50643#issuecomment-440978721
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r235666487
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping. I see thumbs down, but can I have an explanation why? I see no reason not to proceed in this way except for the churn. And the churn won't be too much of an issue if we migrate in tiny installments (i.e. if we agree to merge the infra from the first commit and start adding new packages there).
+> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libfreerdp.so.2.0.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libopenh264.so.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/librdtk.so.1.1.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libSDL-1.3.so.0.0.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libsipw.so.1.0.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libwinpr.so.1.1.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} $out/lib/libxfreerdp-client.so.2.0.0
+> +    patchelf --set-rpath $out/lib:${stdenv.lib.makeLibraryPath buildInputs} --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $out/bin/sky
 
-Concerning package arguments, I think the better policy to doing what the current policy does is switching to using the following method:
-
-Now:
-
-```
-in package:
-  { stdenv, package }: ...
-
-in all-packages:
-  xxx = callPackage ... { package = package_version; };
-```
-
-After:
-
-```
-in package:
-  { stdenv, package_version, package ? package_version }: ...
-
-in all-packages:
-  xxx = callPackage ... { };
-```
+I'm guessing `autoPatchelfHook` doesn't work here?
