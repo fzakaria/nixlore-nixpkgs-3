@@ -1,25 +1,31 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KVM, libvirt, VirtManager ES1370 audio broken
-Date: Thu, 22 Nov 2018 22:17:20 +0000
-Message-ID: <50888.c441127678@nixpkgs.nixlore.dev>
-In-Reply-To: <50888@nixpkgs.nixlore.dev>
-References: <50888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysdig: 0.23.1 -> 0.24.1
+Date: Thu, 22 Nov 2018 22:19:14 +0000
+Message-ID: <50929.c441127864@nixpkgs.nixlore.dev>
+In-Reply-To: <50929@nixpkgs.nixlore.dev>
+References: <50929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50888#issuecomment-441127678
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50929#issuecomment-441127864
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emmanuelrosa no
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50929&attempt_id=31c8a35c-c213-4fce-8cbb-1125229bb4e9)
 
-![screenshot from 2018-11-22 21-25-40](https://user-images.githubusercontent.com/91113/48921078-85fc9800-ee9d-11e8-8397-af80535fcac0.png)
+The following builds were skipped because they don't evaluate on aarch64-linux: sysdig
 
-I installed elementary OS with ICH6 audio and it works.
+Partial log (click to expand)
+```
 
-![screenshot from 2018-11-22 22-25-57](https://user-images.githubusercontent.com/91113/48922236-9add2980-eea5-11e8-8a5e-baccaa625d14.png)
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
 
-But when i use that with ES1370, it also don't have sound. So i think ES1370 is broken.
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
 
-(I figured out that AC97 audio works with Windows XP out of the box)
+
+```
