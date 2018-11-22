@@ -1,39 +1,19 @@
-From: "cprussin" <cprussin@users.noreply.github.com>
+From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add option to make dhcpcd non-blocking
-Date: Thu, 22 Nov 2018 22:04:56 +0000
-Message-ID: <50930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add awk as a default tool for Bazel shell commands.
+Date: Thu, 22 Nov 2018 22:09:54 +0000
+Message-ID: <50765.c441126964@nixpkgs.nixlore.dev>
+In-Reply-To: <50765@nixpkgs.nixlore.dev>
+References: <50765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50930
-X-GitHub-Login: cprussin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50765#issuecomment-441126964
+X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Found in Kythe repo. Git is called in `check.sh` from https://github.com/kythe/kythe/blob/77e1360beca7903bc97728097d2c5e1b82204092/tools/modules/BUILD#L27. Bison&flex are used in https://github.com/kythe/kythe/blob/e410fa74554d7d024d0080ec7748d6bf85428512/tools/build_rules/lexyacc.bzl, for example.
 
-`dhcpcd` has the `-b` option as an alternative to `-w` to make it go into the background immediately, without waiting until an IP address is resolved.  I was surprised to notice that the [dhcpcd module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/dhcpcd.nix) doesn't offer any option to use `-b` instead of `-w`.  This results in my user sessions having to wait until dhcpd has received an IP before they can start, causing my startup to take much longer than it would otherwise.
+I agree `git` would be excessive to add. Maybe it's easiest to roll a customized derivation for Bazel for such one-offs. But if Kythe were to be built with Nix (well, I don't really want, just in case), I assume we would need nix-side patches to properly source these tools.
 
-I'd be happy to submit a PR to add the option, but I was quite surprised it didn't already exist and thought it might have been intentional, so I figured I'd open a ticket to discuss first.  Is there a better way to solve this problem?  Would this be an acceptable change?
-
-### Steps to reproduce
-
-Erm...
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.79, NixOS, 18.09.1228.a4c4cbb613c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50930
+Maybe there could be a `NIX_BASH_PATH` env var that lets dynamic setting of these tools. It wouldn't go against hermetic builds (at least when combined with Bazel), as Bazel by default doesn't pass any env to the commands. You have to specify `--action_env=NIX_BASH_PATH` (and `--test_env` as well) flag to `build` which makes the usage kind of explicit.
