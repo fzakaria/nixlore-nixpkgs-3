@@ -1,34 +1,15 @@
-From: "James Hillyerd" <james@hillyerd.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainer: add jhillyerd
-Date: Thu, 22 Nov 2018 18:45:45 +0000
-Message-ID: <50924.patch.6aacc6f19bb3@nixpkgs.nixlore.dev>
-In-Reply-To: <50924@nixpkgs.nixlore.dev>
-References: <50924@nixpkgs.nixlore.dev>
+Subject: Re: openssl depends on build-time perl
+Date: Thu, 22 Nov 2018 18:47:37 +0000
+Message-ID: <50921.c441102971@nixpkgs.nixlore.dev>
+In-Reply-To: <50921@nixpkgs.nixlore.dev>
+References: <50921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50924/commits/6aacc6f19bb3eaa45b8f04e19b7d46858179c38f
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50921#issuecomment-441102971
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c391832a37c5..3dd5fa6816bd 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2027,6 +2027,11 @@
-     github = "jhhuh";
-     name = "Ji-Haeng Huh";
-   };
-+  jhillyerd = {
-+    email = "james+nixos@hillyerd.com";
-+    github = "jhillyerd";
-+    name = "James Hillyerd";
-+  };
-   jirkamarsik = {
-     email = "jiri.marsik89@gmail.com";
-     github = "jirkamarsik";
+What confuses me is that this problem seems to persist for every package that requires perl as nativeBuildInput and buildInput at the same time.
