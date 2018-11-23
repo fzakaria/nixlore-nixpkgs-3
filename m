@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 2.3.3 -> 2.5.0
-Date: Fri, 23 Nov 2018 07:31:32 +0000
-Message-ID: <50463.merged.1542958292@nixpkgs.nixlore.dev>
-In-Reply-To: <50463@nixpkgs.nixlore.dev>
-References: <50463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Enable musl support for ebtables
+Date: Fri, 23 Nov 2018 10:10:52 +0000
+Message-ID: <50242.c441200498@nixpkgs.nixlore.dev>
+In-Reply-To: <50242@nixpkgs.nixlore.dev>
+References: <50242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50463
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50242#issuecomment-441200498
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e75f922e910d674a09fb2342500b0add191bad68.
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.ebtables
