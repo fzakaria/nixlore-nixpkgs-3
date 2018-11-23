@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slither: init at 0.3.0
-Date: Fri, 23 Nov 2018 17:21:53 +0000
-Message-ID: <50957.rc235996335@nixpkgs.nixlore.dev>
+Date: Fri, 23 Nov 2018 17:37:00 +0000
+Message-ID: <50957.rc235998347@nixpkgs.nixlore.dev>
 In-Reply-To: <50957.rc235990562@nixpkgs.nixlore.dev>
 References: <50957@nixpkgs.nixlore.dev> <50957.rc235990562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#discussion_r235996335
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#discussion_r235998347
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = maintainers.asymmetric;
 > +    platforms = platforms.unix;
 
-Where?
+by buildPython*
