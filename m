@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Fri, 23 Nov 2018 17:52:21 +0000
-Message-ID: <48423.c441295110@nixpkgs.nixlore.dev>
+Date: Fri, 23 Nov 2018 17:58:12 +0000
+Message-ID: <48423.c441295967@nixpkgs.nixlore.dev>
 In-Reply-To: <48423@nixpkgs.nixlore.dev>
 References: <48423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#issuecomment-441295110
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#issuecomment-441295967
+X-GitHub-Login: charles-dyfis-net
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a suspicion that the eval failure of ofborg is not caused by the code in the current PR.
+I was going to ask your advice on running that down -- I don't know ofborg's tests well enough how to locally run the steps where the failure took place.
+
+Rebasing onto current master, in case that helps.
