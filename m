@@ -1,30 +1,26 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "jonasnick" <jonasnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wpscan: init at 3.4.0
-Date: Fri, 23 Nov 2018 20:49:43 +0000
-Message-ID: <50958.rc236017138@nixpkgs.nixlore.dev>
-In-Reply-To: <50958.patch.b2ad334aebae@nixpkgs.nixlore.dev>
-References: <50958@nixpkgs.nixlore.dev> <50958.patch.b2ad334aebae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tor: add HiddenServiceVersion option
+Date: Fri, 23 Nov 2018 20:54:06 +0000
+Message-ID: <50950.rc236017455@nixpkgs.nixlore.dev>
+In-Reply-To: <50950.rc236016813@nixpkgs.nixlore.dev>
+References: <50950@nixpkgs.nixlore.dev> <50950.rc236016813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50958#discussion_r236017138
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50950#discussion_r236017455
+X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/wpscan/default.nix b/pkgs/tools/security/wpscan/default.nix
-> @@ -0,0 +1,15 @@
-> [...]
+> diff --git a/nixos/modules/services/security/tor.nix b/nixos/modules/services/security/tor.nix
+> @@ -667,6 +668,12 @@ in
+>                   };
+>                 }));
+>               };
 > +
-> +bundlerApp {
-> +  pname = "wpscan";
-> +  gemdir = ./.;
-> +  exes = [ "wpscan" ];
-> +
-> +  meta = with lib; {
-> +    description = "black box WordPress vulnerability scanner";
+> +             version = mkOption {
+> +               default = null;
+> +               description = "Rendezvous service descriptor version to publish for the hidden service. Currently, versions 2 and 3 are supported. (Default: 2)";
+> +               type = types.nullOr (types.addCheck types.int (x: x == 2 || x == 3));
 
-```suggestion
-    description = "Black box WordPress vulnerability scanner";
-```
-(nitpick)
+Makes sense. Done.
