@@ -1,27 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Ntp default restrictions
-Date: Fri, 23 Nov 2018 10:13:17 +0000
-Message-ID: <50762.rc235894289@nixpkgs.nixlore.dev>
-In-Reply-To: <50762.rc235513719@nixpkgs.nixlore.dev>
-References: <50762@nixpkgs.nixlore.dev> <50762.rc235513719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd timeout arguments to use infinity instead of 0
+Date: Fri, 23 Nov 2018 10:36:55 +0000
+Message-ID: <50934.c441206508@nixpkgs.nixlore.dev>
+In-Reply-To: <50934@nixpkgs.nixlore.dev>
+References: <50934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762#discussion_r235894289
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50934#issuecomment-441206508
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
-> @@ -40,16 +40,21 @@ in
-> [...]
->          type = types.listOf types.str;
->          description = ''
->            The restriction flags to be set by default.
-> -          As recommended by 6.5.1.1.3 "No" of http://support.ntp.org/bin/view/Support/AccessRestrictions
-> +
-> +          The default flags prevent external hosts from using ntpd as a DDoS
-> +          reflector, seting system time, and querying OS/ntpd version.
-> +          As recommended by 6.5.1.1.3 "No" of
+Oh, nice catch.
 
-For me it was clear the first time, but I wouldn't mind a rewording.
+While we're at it, it should also be fixed for:
+* _TimeoutStopSec_ : in module `google-compute-image`
+* _TimeoutSec_ : in modules `cloud-init` and `apcupsd`
