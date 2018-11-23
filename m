@@ -1,15 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig: 0.23.1 -> 0.24.1
-Date: Fri, 23 Nov 2018 07:08:51 +0000
-Message-ID: <50929.merged.1542956931@nixpkgs.nixlore.dev>
-In-Reply-To: <50929@nixpkgs.nixlore.dev>
-References: <50929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timidity: 2.14.0 -> 2.15.0
+Date: Fri, 23 Nov 2018 07:13:01 +0000
+Message-ID: <50941.c441168332@nixpkgs.nixlore.dev>
+In-Reply-To: <50941@nixpkgs.nixlore.dev>
+References: <50941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50929
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50941#issuecomment-441168332
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24b381e235d95bad877055f5c717d8633b38ae0e.
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50941&attempt_id=f97b109a-7ec0-44d6-b7b0-6c42bd873117)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: timidity
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
