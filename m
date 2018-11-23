@@ -1,17 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: semver-tool
-Date: Fri, 23 Nov 2018 09:47:17 +0000
-Message-ID: <50945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: Enable cross-compilation
+Date: Fri, 23 Nov 2018 09:51:22 +0000
+Message-ID: <50937.c441196103@nixpkgs.nixlore.dev>
+In-Reply-To: <50937@nixpkgs.nixlore.dev>
+References: <50937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50945
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50937#issuecomment-441196103
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-https://github.com/fsaintjacques/semver-tool provides a reliable method of comparing versions.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50945
+@GrahamcOfBorg build pkgsCross.aarch64-multiplatform.uriparser
