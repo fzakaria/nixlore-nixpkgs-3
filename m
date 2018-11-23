@@ -1,41 +1,49 @@
-From: "woehr" <woehr@users.noreply.github.com>
+From: "Jordan Woehr" <jordan.woehr@hubh2o.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/generic/setup.sh: More robust unpacking
-Date: Fri, 23 Nov 2018 17:07:03 +0000
-Message-ID: <50961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Make it so the unpack phase can unpack tar files containing directories that do not have their execute bit set.
+Date: Fri, 23 Nov 2018 17:07:04 +0000
+Message-ID: <50961.patch.ee25e7cbf27d@nixpkgs.nixlore.dev>
+In-Reply-To: <50961@nixpkgs.nixlore.dev>
+References: <50961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50961/commits/ee25e7cbf27d6ff388b1d25f9cc0333133eb25e4
 X-GitHub-Login: woehr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This commit makes it so the unpack phase can unpack tar files containing directories that do not have their execute bit set. This most commonly seems to happen to archives created on Windows. Two changes are required to make this work:
-1) The `--delay-directory-restore` flag needs to be set on the tar command, otherwise tar cannot enter newly created directories (that don't have their x bit set) and fails.
-2) After tar is run, directories need their execute bit set because tar restores the permissions once the extraction is complete.
-
-The --mode flag of tar isn't used because that would affect every file instead of only directories. I'm not a tar expert, but the other flag that seems like it might help (--no-same-permissions), applies the user's umask, thus doesn't set the x bit.
-
-I've rebuilt my entire NixOS system with this change successfully. Please let me know what other testing is required and I'll be happy to run it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/setup.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50961
-base-commit: 62aea9510c81ca85a500b1814e7f978c3285fb7f
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 8af369b1d17d..1438911c8049 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -810,12 +810,12 @@ _defaultUnpack() {
+         case "$fn" in
+             *.tar.xz | *.tar.lzma | *.txz)
+                 # Don't rely on tar knowing about .xz.
+-                xz -d < "$fn" | tar xf -
++                xz -d < "$fn" | tar --delay-directory-restore -xf -
+                 ;;
+             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
+                 # GNU tar can automatically select the decompression method
+                 # (info "(tar) gzip").
+-                tar xf "$fn"
++                tar --delay-directory-restore -xf "$fn"
+                 ;;
+             *)
+                 return 1
+@@ -896,6 +896,11 @@ unpackPhase() {
+ 
+     echo "source root is $sourceRoot"
+ 
++    # Make all directories enterable. This is required for archives that contain
++    # directories that do not have their execute bit set. This seems to occur
++    # most often when a tar is created in Windows.
++    find "$sourceRoot" -type d -exec chmod u+x {} \;
++
+     # By default, add write permission to the sources.  This is often
+     # necessary when sources have been copied from other store
+     # locations.
