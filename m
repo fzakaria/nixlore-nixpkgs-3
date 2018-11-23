@@ -1,17 +1,29 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rspamd: add hyperscan, drop obsoleted dependencies
-Date: Fri, 23 Nov 2018 18:28:46 +0000
-Message-ID: <49915.c441300057@nixpkgs.nixlore.dev>
-In-Reply-To: <49915@nixpkgs.nixlore.dev>
-References: <49915@nixpkgs.nixlore.dev>
+Date: Fri, 23 Nov 2018 18:38:59 +0000
+Message-ID: <49915.rc236005218@nixpkgs.nixlore.dev>
+In-Reply-To: <49915.patch.2fd6de33509c@nixpkgs.nixlore.dev>
+References: <49915@nixpkgs.nixlore.dev> <49915.patch.2fd6de33509c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#issuecomment-441300057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#discussion_r236005218
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the rationale to build rspamd with jemalloc? It does not seem to be the upstream default.
+> diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
+> @@ -16,15 +24,22 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ];
+> +    "-DENABLE_JEMALLOC=ON"
+> +  ] ++ lib.optional withFann "-DENABLE_FANN=ON"
+> +    ++ lib.optional withHyperscan "-DENABLE_HYPERSCAN=ON"
+> +    ++ lib.optional withGd "-DENABLE_GD=ON";
+>  
+>    meta = with stdenv.lib; {
+>      homepage = https://github.com/vstakhov/rspamd;
 
-(also: v1.8.2 is out)
+Homepage should be https://rspamd.com
+
+And the github repo we fetch from has moved to https://github.com/rspamd/rspamd
