@@ -1,38 +1,37 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] gitlab-workhorse: 7.0.0 -> 7.1.0
-Date: Fri, 23 Nov 2018 17:09:31 +0000
-Message-ID: <50962.patch.a33622e4d424@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] update.py: lazy workaround for wrong meta.position on go packages
+Date: Fri, 23 Nov 2018 17:09:32 +0000
+Message-ID: <50962.patch.2f2dce92f2ad@nixpkgs.nixlore.dev>
 In-Reply-To: <50962@nixpkgs.nixlore.dev>
 References: <50962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50962/commits/a33622e4d424e29609b8161c63a578f20ae19506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50962/commits/2f2dce92f2ad2d0e9edc8f264fb07ee79e49a3b9
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/gitlab/gitlab-workhorse/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitlab/update.py | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 548e34bb4588..e77dbc323a3c 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "gitlab-workhorse-${version}";
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index 02b173cc285c..765f984fba5c 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -193,7 +193,13 @@ def update_gitaly():
+             f.write(r.get_file(f"ruby/{fn}", f"v{gitaly_server_version}"))
  
--  version = "7.0.0";
-+  version = "7.1.0";
+     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
+-    _call_update_source_version('gitaly', gitaly_server_version)
++    # currently broken, as `gitaly.meta.position` returns
++    # pkgs/development/go-modules/generic/default.nix
++    # so update-source-version doesn't know where to update hashes
++    # _call_update_source_version('gitaly', gitaly_server_version)
++    gitaly_hash = r.get_git_hash(f"v{gitaly_server_version}")
++    click.echo(f"Please update gitaly/default.nix to version {gitaly_server_version} and hash {gitaly_hash}")
++
  
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-workhorse";
-     rev = "v${version}";
--    sha256 = "1mmfb7h5sbva2kv9h9cxfg7dyksxrwwikq7jwggfawqaadzwm677";
-+    sha256 = "1jq28z2kf58wnbv8jkwfx2bm8ki22hpm9ssdy2ymza22gq0zx00g";
-   };
  
-   buildInputs = [ git go ];
+ @cli.command('update-gitlab-shell')
