@@ -1,19 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marp: 0.0.13 -> 0.0.14
-Date: Fri, 23 Nov 2018 12:17:23 +0000
-Message-ID: <50757.c441227062@nixpkgs.nixlore.dev>
-In-Reply-To: <50757@nixpkgs.nixlore.dev>
-References: <50757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hound: 20170324 -> 2018-11-02
+Date: Fri, 23 Nov 2018 12:28:40 +0000
+Message-ID: <50947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50757#issuecomment-441227062
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50947
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get a different checksum:
+###### Motivation for this change
+Newer upstream version
 
-```
-fixed-output derivation produced path '/nix/store/iqmmn394wi5mmqyhp3b457pwrw9v7gif-0.0.14-Marp-linux-x64.tar.gz' with sha256 hash '0nklzxwdx5llzfwz1hl2jpp2kwz78w4y63h5l00fh6fv6zisw6j4' instead of the expected hash '0yx6qxrjfs4q4p6j11zxydr23r9y16l8arygr0yjl4dlzffdygxm'
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via `nixos/tests/hound.nix`
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50947
+base-commit: 04719a005202a9b0a8e815c90f94a5e9a1fce05d
