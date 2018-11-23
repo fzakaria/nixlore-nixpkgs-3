@@ -1,53 +1,43 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rustfmt: 0.9.0 -> 0.99.5
-Date: Fri, 23 Nov 2018 17:04:29 +0000
-Message-ID: <50960.patch.7bd3a3bd55db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] rust-bindgen: enable tests
+Date: Fri, 23 Nov 2018 17:04:30 +0000
+Message-ID: <50960.patch.c73f75dc5ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <50960@nixpkgs.nixlore.dev>
 References: <50960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960/commits/7bd3a3bd55dbb1792aa3ad5b773b73f2826c450f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960/commits/c73f75dc5ef9875aa2832c74b05d067fdcc17985
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rustfmt 1.0 has been released, but requires a more recent rustc.
+now that we have a recent enough rustfmt
 ---
- pkgs/development/tools/rust/rustfmt/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/bindgen/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/rustfmt/default.nix b/pkgs/development/tools/rust/rustfmt/default.nix
-index b8585dace544..3fddba5d08e7 100644
---- a/pkgs/development/tools/rust/rustfmt/default.nix
-+++ b/pkgs/development/tools/rust/rustfmt/default.nix
-@@ -2,16 +2,25 @@
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 836003eeb736..5a1c2364a777 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+     chmod +x $out/bin/bindgen
+   '';
  
- rustPlatform.buildRustPackage rec {
-   name = "rustfmt-${version}";
--  version = "0.9.0";
-+  version = "0.99.5";
- 
-   src = fetchFromGitHub {
--    owner = "rust-lang-nursery";
-+    owner = "rust-lang";
-     repo = "rustfmt";
-     rev = "${version}";
--    sha256 = "12l3ff0s0pzhcf5jbs8wqawjk4jghhhz8j6dq1n5201yvny12jlr";
-+    sha256 = "1gx1bsyb0f94r3f88f1j3b4rcm2x6zppcfab1c5vgpsr2dr6ch28";
-   };
- 
--  cargoSha256 = "0gppki9mgx99xipapg36ydwk1bplygnz6sbyzbg46vhn10iggfwm";
-+  cargoSha256 = "1rs6jjm75ixxhrf8b3zn991xa5kfayxlf0b70zdx6wd4r6by7w2y";
-+
-+  # As of 1.0.0 and rustc 1.30 rustfmt requires a nightly compiler
-+  RUSTC_BOOTSTRAP = 1;
-+
-+  # we run tests in debug mode so tests look for a debug build of
-+  # rustfmt. Anyway this adds nearly no compilation time.
+-  doCheck = false; # half the tests fail because our rustfmt is not nightly enough
++  doCheck = true;
+   checkInputs =
+     let fakeRustup = writeScriptBin "rustup" ''
+       #!${stdenv.shell}
+@@ -42,6 +42,10 @@ rustPlatform.buildRustPackage rec {
+     fakeRustup # the test suite insists in calling `rustup run nightly rustfmt`
+     clang
+   ];
 +  preCheck = ''
-+    cargo build
++    # for the ci folder, notably
++    patchShebangs .
 +  '';
  
    meta = with stdenv.lib; {
-     description = "A tool for formatting Rust code according to style guidelines";
+     description = "C and C++ binding generator";
