@@ -1,33 +1,37 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] urweb: 20170720 -> 20180616
-Date: Fri, 23 Nov 2018 08:44:06 +0000
-Message-ID: <50944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] urweb: 20170720 -> 20180616
+Date: Fri, 23 Nov 2018 08:44:07 +0000
+Message-ID: <50944.patch.4c1d199a12a0@nixpkgs.nixlore.dev>
+In-Reply-To: <50944@nixpkgs.nixlore.dev>
+References: <50944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50944/commits/4c1d199a12a018f437abdc310c8799953bbaa0dc
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/urweb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50944
-base-commit: 6fcc67e189e6cf21c99142ec5e01d6ca01dc0e03
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+index 68fa3d3613fd..d81ddd9b58f7 100644
+--- a/pkgs/development/compilers/urweb/default.nix
++++ b/pkgs/development/compilers/urweb/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "urweb-${version}";
+-  version = "20170720";
++  version = "20180616";
+ 
+   src = fetchurl {
+-    url = "http://www.impredicative.com/ur/${name}.tgz";
+-    sha256 = "17qh9mcmlhbv6r52yij8l9ik7j7x6x7c09lf6pznnbdh4sf8p5wb";
++    url = "https://github.com/urweb/urweb/releases/download/${version}/${name}.tar.gz";
++    sha256 = "04iy2ky78q6w0d2xyfz2a1k26g2yrwsh1hw1bgs5ia9v3ih965r1";
+   };
+ 
+   buildInputs = [ openssl mlton mysql.connector-c postgresql sqlite ];
