@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 6.1.0 -> 6.1.1
-Date: Fri, 23 Nov 2018 23:49:54 +0000
-Message-ID: <50966.c441330653@nixpkgs.nixlore.dev>
-In-Reply-To: <50966@nixpkgs.nixlore.dev>
-References: <50966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] noto-fonts-emoji: 2018-04-24-pistol-update -> 2018-08-10-unicode11
+Date: Fri, 23 Nov 2018 23:51:40 +0000
+Message-ID: <50969.c441330748@nixpkgs.nixlore.dev>
+In-Reply-To: <50969@nixpkgs.nixlore.dev>
+References: <50969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50966#issuecomment-441330653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50969#issuecomment-441330748
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50966&attempt_id=10fb7d0a-ed4f-43a6-8acc-c225559b8a80)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50969&attempt_id=ed3fee06-6aa5-428d-878d-34c67b5d3d79)
 
-Attempted: powershell
+Attempted: noto-fonts-emoji
 
 Partial log (click to expand)
 ```
-/nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1
+glibPreInstallPhase
+installing
+glibPreFixupPhase
+glibPreFixupPhase
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/zs0f1wlk844dqipi0r7yvkplsm1ckqag-noto-fonts-emoji-2018-08-10-unicode11
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/zs0f1wlk844dqipi0r7yvkplsm1ckqag-noto-fonts-emoji-2018-08-10-unicode11
+checking for references to /build in /nix/store/zs0f1wlk844dqipi0r7yvkplsm1ckqag-noto-fonts-emoji-2018-08-10-unicode11...
+/nix/store/zs0f1wlk844dqipi0r7yvkplsm1ckqag-noto-fonts-emoji-2018-08-10-unicode11
 ```
