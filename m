@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Fri, 23 Nov 2018 01:06:13 +0000
-Message-ID: <50925.c441139667@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.21.0 -> 1.20.3
+Date: Fri, 23 Nov 2018 01:14:37 +0000
+Message-ID: <50695.c441140138@nixpkgs.nixlore.dev>
+In-Reply-To: <50695@nixpkgs.nixlore.dev>
+References: <50695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-441139667
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50695#issuecomment-441140138
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3 is in nativeBuildInputs I am not sure pkg-config will pick it up from there.
+@worldofpeace based on http://wiki.mate-desktop.org/roadmap it looks like we are on the development release of Mate, which I believe doesn't match the nixpkgs's policy of packaging stable versions.
