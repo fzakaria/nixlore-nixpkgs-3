@@ -1,31 +1,48 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_rpm-ostree:_2018.5_=E2=86=92_2019.1?=
-Date: Fri, 23 Nov 2018 14:30:23 +0000
-Message-ID: <50953.c441254935@nixpkgs.nixlore.dev>
-In-Reply-To: <50953@nixpkgs.nixlore.dev>
-References: <50953@nixpkgs.nixlore.dev>
+Subject: Cassandra does not connect to service
+Date: Fri, 23 Nov 2018 14:34:49 +0000
+Message-ID: <50954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50953#issuecomment-441254935
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50954
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50953&attempt_id=a4b14b2a-6847-45ad-a96b-23c49c869c11)
+## Issue description
 
-Attempted: rpm-ostree
+I installed the cassandra service and the command line shell, but I can't connect to the service with the shell.
 
-Partial log (click to expand)
+### Steps to reproduce
+
+Set `services.cassandra.enable = true;` in your config. Then do:
+```
+$ nixos-rebuild switch
+[...]
+$ nix-env -iA nixos.cassandra
+[...]
+$ cqlsh
+Connection error: ('Unable to connect to any servers', {'127.0.0.1': error(111, "Tried connecting to [('127.0.0.1', 9042)]. Last error: Connection refused")})
 ```
 
-Caused by:
-  Permission denied (os error 13)
-make[2]: *** [Makefile:5287: /build/rpm-ostree-2018.9/target/release/librpmostree_rust.a] Error 101
-make[2]: Leaving directory '/build/rpm-ostree-2018.9'
-make[1]: *** [Makefile:4237: all-recursive] Error 1
-make[1]: Leaving directory '/build/rpm-ostree-2018.9'
-make: *** [Makefile:1762: all] Error 2
-builder for '/nix/store/07gm6d9w3416qyjinhzgmj1n0rvpfwkh-rpm-ostree-2018.9.drv' failed with exit code 2
-error: build of '/nix/store/07gm6d9w3416qyjinhzgmj1n0rvpfwkh-rpm-ostree-2018.9.drv' failed
-```
+To see the output of `strace cqlsh`:
+https://paste.pound-python.org/show/caIloaMHt0Na6VA6asvY/
+
+To see the output of `journalctl -u cassandra`:
+https://paste.pound-python.org/show/KEibuPSbBBtXRlQZa5K8/
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.82, NixOS, 18.09.1399.51076ed20c5 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"musnix, nixos-18.09.1399.51076ed20c5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Config: https://gitlab.com/turion/enigmanix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/50954
