@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "pvgoran" <pvgoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties with `kubenetes-helm` on unstable branch
-Date: Thu, 22 Nov 2018 16:15:59 +0000
-Message-ID: <49120.closed.1542903359@nixpkgs.nixlore.dev>
-In-Reply-To: <49120@nixpkgs.nixlore.dev>
-References: <49120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: include "options" directory in "data" output
+Date: Fri, 23 Nov 2018 07:29:37 +0000
+Message-ID: <49408.c441170299@nixpkgs.nixlore.dev>
+In-Reply-To: <49408@nixpkgs.nixlore.dev>
+References: <49408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49120
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49408#issuecomment-441170299
+X-GitHub-Login: pvgoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How about adding this to 18.09? @markuskowa?
