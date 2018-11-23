@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imwheel: init at 1.0.0pre12
-Date: Fri, 23 Nov 2018 23:20:20 +0000
-Message-ID: <50868.c441328867@nixpkgs.nixlore.dev>
-In-Reply-To: <50868@nixpkgs.nixlore.dev>
-References: <50868@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_rpm-ostree:_2018.5_=E2=86=92_2019.1?=
+Date: Fri, 23 Nov 2018 23:22:13 +0000
+Message-ID: <50953.c441328980@nixpkgs.nixlore.dev>
+In-Reply-To: <50953@nixpkgs.nixlore.dev>
+References: <50953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50868#issuecomment-441328867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50953#issuecomment-441328980
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50868&attempt_id=2e4d4346-088d-4008-9963-e9244b5a1950)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50953&attempt_id=a20222a4-6ccb-4294-a515-3e8610c771e8)
 
-Attempted: imwheel
+The following builds were skipped because they don't evaluate on x86_64-darwin: rpm-ostree
 
 Partial log (click to expand)
 ```
-post-installation fixup
-moving /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12/man to /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12/share/man
-shrinking RPATHs of ELF executables and libraries in /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12
-shrinking /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12/bin/imwheel
-gzipping man pages under /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12/share/man/
-strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12/bin
-patching script interpreter paths in /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12
-checking for references to /build in /nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12...
-/nix/store/bdkqpcy260mn2mg1d3d4ad860jx1k8d7-imwheel-1.0.0pre12
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
