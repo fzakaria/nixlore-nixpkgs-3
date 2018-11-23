@@ -1,15 +1,17 @@
-From: "cx405" <cx405@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Paprefs does not work
-Date: Thu, 22 Nov 2018 23:25:50 +0000
-Message-ID: <47947.c441133242@nixpkgs.nixlore.dev>
-In-Reply-To: <47947@nixpkgs.nixlore.dev>
-References: <47947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
+Date: Fri, 23 Nov 2018 02:58:24 +0000
+Message-ID: <47678.c441147317@nixpkgs.nixlore.dev>
+In-Reply-To: <47678@nixpkgs.nixlore.dev>
+References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47947#issuecomment-441133242
-X-GitHub-Login: cx405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-441147317
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, correct. I am blind, sorry.
+I would be happy to grt this merged. I haven’t had time to really clean this up and stuff. Mostly someone will need to be around if there are any regressions. I think the only notable change this brings is that macOS 10.11 will no longer work properly.
+
+I am still working on getting securitytool to build. But it’s gotten a lot harder than i expected.
