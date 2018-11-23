@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymssql: init at 2.1.4
-Date: Fri, 23 Nov 2018 12:34:55 +0000
-Message-ID: <50699.c441230435@nixpkgs.nixlore.dev>
-In-Reply-To: <50699@nixpkgs.nixlore.dev>
-References: <50699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hound: 20170324 -> 2018-11-02
+Date: Fri, 23 Nov 2018 12:44:16 +0000
+Message-ID: <50947.c441232306@nixpkgs.nixlore.dev>
+In-Reply-To: <50947@nixpkgs.nixlore.dev>
+References: <50947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50699#issuecomment-441230435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50947#issuecomment-441232306
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50699&attempt_id=22ac285b-9058-4602-b85a-3b3cfee5710f)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50947&attempt_id=1c36d342-7f53-41f3-a4e6-9b3e345033ab)
 
-Attempted: python2.pkgs.pymssql, python3.pkgs.pymssql
+Attempted: hound
 
 Partial log (click to expand)
 ```
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4
-shrinking /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4/lib/python3.7/site-packages/pymssql.cpython-37m-x86_64-linux-gnu.so
-shrinking /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4/lib/python3.7/site-packages/_mssql.cpython-37m-x86_64-linux-gnu.so
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4/lib
-patching script interpreter paths in /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4
-checking for references to /build in /nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4...
-/nix/store/aaxc22j5lk28rb56ih9xzk7v0sfr3ff3-python2.7-pymssql-2.1.4
-/nix/store/lyjfmmv66kyfh46qwqilwnwcc6biw2gz-python3.7-pymssql-2.1.4
+shrinking RPATHs of ELF executables and libraries in /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin
+shrinking /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin/bin/hound
+shrinking /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin/bin/houndd
+strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin/bin
+patching script interpreter paths in /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin
+checking for references to /build in /nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin...
+strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
+/nix/store/p7sp6vldfkd7mm0cb494xjmag9m51yws-hound-unstable-2018-11-02-bin
 ```
