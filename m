@@ -1,29 +1,19 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Impure GNU specific sed usage
-Date: Fri, 23 Nov 2018 13:57:04 +0000
-Message-ID: <50952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.nanoleaf: init at 0.4.1
+Date: Fri, 23 Nov 2018 14:04:39 +0000
+Message-ID: <50931.rc235949999@nixpkgs.nixlore.dev>
+In-Reply-To: <50931.patch.c598aab31fc9@nixpkgs.nixlore.dev>
+References: <50931@nixpkgs.nixlore.dev> <50931.patch.c598aab31fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50952
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50931#discussion_r235949999
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-For example `pkgs/build-support/fetchgit/nix-prefetch-git` contains the GNU extension of POSIX to use `+` as "one or more" of the preceding. 
+> diff --git a/pkgs/development/python-modules/nanoleaf/default.nix b/pkgs/development/python-modules/nanoleaf/default.nix
+> @@ -0,0 +1,25 @@
+> +{ stdenv, buildPythonPackage, fetchPypi, requests }: #, lxml, requests, tkinter }:
 
-Since not everyone has a working memory of POSIX, allow me to demonstrate: 
-
-`echo a | sed --posix 's|[a]\+||'`
-returns 
-`a` instead of empty result (removing --posix would return an empty result). 
-
-I don't mind using gnused, but I do mind such non portable usage patterns. 
-
-The goal of this message is to align on what implementation of sed we support when the source file does not explicitly mention `gnused`. 
-
-In particular, we should qualify all usages that are not compatible with POSIX to be bugs in any of the repositories under the NixOS organisation.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/50952
+What's going on with the commented out code?
