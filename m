@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 6.1.0 -> 6.1.1
-Date: Fri, 23 Nov 2018 22:45:53 +0000
-Message-ID: <50966.c441326474@nixpkgs.nixlore.dev>
-In-Reply-To: <50966@nixpkgs.nixlore.dev>
-References: <50966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
+Date: Fri, 23 Nov 2018 22:46:10 +0000
+Message-ID: <50965.rc236024386@nixpkgs.nixlore.dev>
+In-Reply-To: <50965@nixpkgs.nixlore.dev>
+References: <50965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50966#issuecomment-441326474
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#discussion_r236024386
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50966&attempt_id=6bc9d386-5a9f-43c8-b03d-7abfb4d669aa)
+> diff --git a/pkgs/applications/misc/echoip/default.nix b/pkgs/applications/misc/echoip/default.nix
+> @@ -0,0 +1,24 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "echoip-${version}";
+> +  version = "20181120-${lib.strings.substring 0 7 rev}";
 
-Attempted: powershell
+This should be  `unstable-2018-11-20`
 
-Partial log (click to expand)
-```
-  libstdc++.so.6 -> found: /nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib/libstdc++.so.6
-setting RPATH to: /nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib
-searching for dependencies of /nix/store/lnwj0iwfd8qkykpxkl4q8ahs1dy6d3b1-powershell-6.1.1/share/powershell/libhostfxr.so
-  libstdc++.so.6 -> found: /nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib/libstdc++.so.6
-setting RPATH to: /nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib
-searching for dependencies of /nix/store/lnwj0iwfd8qkykpxkl4q8ahs1dy6d3b1-powershell-6.1.1/share/powershell/libsos.so
-  libmscordaccore.so -> found: /nix/store/lnwj0iwfd8qkykpxkl4q8ahs1dy6d3b1-powershell-6.1.1/share/powershell/libmscordaccore.so
-  libstdc++.so.6 -> found: /nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib/libstdc++.so.6
-setting RPATH to: /nix/store/lnwj0iwfd8qkykpxkl4q8ahs1dy6d3b1-powershell-6.1.1/share/powershell:/nix/store/rgs0rl2nr5icn0c46396drqdf9267dj3-gcc-7.3.0-lib/lib
-/nix/store/lnwj0iwfd8qkykpxkl4q8ahs1dy6d3b1-powershell-6.1.1
-```
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23". 
+
+##### https://nixos.org/nixpkgs/manual/#sec-package-naming
