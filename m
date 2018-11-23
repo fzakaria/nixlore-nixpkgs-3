@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bison: 3.2.1 -> 3.2.2
-Date: Fri, 23 Nov 2018 23:09:06 +0000
-Message-ID: <50972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bison: 3.2.1 -> 3.2.2
+Date: Fri, 23 Nov 2018 23:09:07 +0000
+Message-ID: <50972.patch.84634a3b91d7@nixpkgs.nixlore.dev>
+In-Reply-To: <50972@nixpkgs.nixlore.dev>
+References: <50972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50972/commits/84634a3b91d7518fbf329e7ac7e95e784c27ebf7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://savannah.gnu.org/forum/forum.php?forum_id=9297
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/parsing/bison/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50972
-base-commit: e8bce19aeaecbae12da05049944fc4776035c15b
+diff --git a/pkgs/development/tools/parsing/bison/3.x.nix b/pkgs/development/tools/parsing/bison/3.x.nix
+index bae134ea3a51..2aca4af1deaa 100644
+--- a/pkgs/development/tools/parsing/bison/3.x.nix
++++ b/pkgs/development/tools/parsing/bison/3.x.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, m4, perl, help2man }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bison-3.2.1";
++  name = "bison-3.2.2";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/bison/${name}.tar.gz";
+-    sha256 = "1pgcvwzzlckb83sdcljz75hg71zwbc2a4pl5ycwxsxw05423gwq1";
++    sha256 = "0v3q6ym34krb4iskg0pspvpm35wmp3gx9njb9c35cv0w0h0j5z9z";
+   };
+ 
+   patches = []; # remove on another rebuild
