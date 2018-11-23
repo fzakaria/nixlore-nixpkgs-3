@@ -1,38 +1,39 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] runc: 1.0.0-rc5 -> 1.0.0-rc6
-Date: Fri, 23 Nov 2018 08:08:40 +0000
-Message-ID: <50942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runc: 1.0.0-rc5 -> 1.0.0-rc6
+Date: Fri, 23 Nov 2018 08:08:41 +0000
+Message-ID: <50942.patch.9536fa2e37a7@nixpkgs.nixlore.dev>
+In-Reply-To: <50942@nixpkgs.nixlore.dev>
+References: <50942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50942/commits/9536fa2e37a76a811e8bdb408002b1b6f10a2c26
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Bump to latest rc for `runc`, hopefully it will be the [last](https://twitter.com/lordcyphar/status/1065573386988871682)
-Changes : https://github.com/opencontainers/runc/compare/v1.0.0-rc5...v1.0.0-rc6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/runc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50942
-base-commit: f591dd2fdf240bfc10f838ae1f792d89e8b75781
+diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
+index c1ec514640d5..be5b8f621089 100644
+--- a/pkgs/applications/virtualization/runc/default.nix
++++ b/pkgs/applications/virtualization/runc/default.nix
+@@ -5,13 +5,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "runc-${version}";
+-  version = "1.0.0-rc5";
++  version = "1.0.0-rc6";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     rev = "v${version}";
+-    sha256 = "1ikqw39jn8dzb4snc4pcg3z85jb67ivskdhx028k17ss29bf4062";
++    sha256 = "1jwacb8xnmx5fr86gximhbl9dlbdwj3rpf27hav9q1si86w5pb1j";
+   };
+ 
+   outputs = [ "out" "man" ];
