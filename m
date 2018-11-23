@@ -1,29 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi-cli: Init at 1.1.1
-Date: Fri, 23 Nov 2018 07:27:49 +0000
-Message-ID: <50892.rc235859514@nixpkgs.nixlore.dev>
-In-Reply-To: <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
-References: <50892@nixpkgs.nixlore.dev> <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-desktop: 1.21.0 -> 1.20.3
+Date: Fri, 23 Nov 2018 07:47:48 +0000
+Message-ID: <50695.c441172598@nixpkgs.nixlore.dev>
+In-Reply-To: <50695@nixpkgs.nixlore.dev>
+References: <50695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892#discussion_r235859514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50695#issuecomment-441172598
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  '';
-> +  meta = with stdenv.lib; {
-> +    inherit (src.meta) homepage;
-> +    description = "Kodi/XBMC bash script to send Kodi commands using JSON RPC. It also allows sending YouTube videos to Kodi";
-> +    license = licenses.gpl2;
-> +    platforms = platforms.all;
-> +    maintainers = [ maintainers.pstn ];
-> +};
+> @worldofpeace based on http://wiki.mate-desktop.org/roadmap it looks like we are on the development release of Mate, which I believe doesn't match the nixpkgs's policy of packaging stable versions.
 
-```suggestion
-  };
-```
+@romildo I don't think this appropriate for any of these mate packages to be on this development release.
