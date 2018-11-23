@@ -1,29 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
-Date: Fri, 23 Nov 2018 23:08:50 +0000
-Message-ID: <50911.rc236025383@nixpkgs.nixlore.dev>
-In-Reply-To: <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
-References: <50911@nixpkgs.nixlore.dev> <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bison: 3.2.1 -> 3.2.2
+Date: Fri, 23 Nov 2018 23:09:06 +0000
+Message-ID: <50972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r236025383
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50972
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +    pam
-> +    curl
-> +    libX11 libXScrnSaver libGL libpulseaudio libXrandr
-> +    libXext libXcursor libXinerama libXi libuuid libv4l
-> +    libxkbfile libXv zlib libXmu libXtst libXdamage
-> +    libXfixes libXrender
-> +    libjpeg_original_fix
-> +];
+###### Motivation for this change
 
-```suggestion
-  ];
-```
+https://savannah.gnu.org/forum/forum.php?forum_id=9297
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50972
+base-commit: e8bce19aeaecbae12da05049944fc4776035c15b
