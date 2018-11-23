@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix cross compile (perl)
-Date: Fri, 23 Nov 2018 03:02:08 +0000
-Message-ID: <50926.c441147653@nixpkgs.nixlore.dev>
-In-Reply-To: <50926@nixpkgs.nixlore.dev>
-References: <50926@nixpkgs.nixlore.dev>
+Subject: Re: linux kernel doesn't cross compile
+Date: Fri, 23 Nov 2018 03:06:55 +0000
+Message-ID: <50915.c441147996@nixpkgs.nixlore.dev>
+In-Reply-To: <50915@nixpkgs.nixlore.dev>
+References: <50915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50926#issuecomment-441147653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50915#issuecomment-441147996
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you could also reference the original issue so i can clean these up once we have an easier way to do this.
+Those shouldn’t be propagated. We’ll have to look at where the references are coming from - usually it’s some debugging.
