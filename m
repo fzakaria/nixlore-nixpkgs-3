@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_rpm-ostree:_2018.5_=E2=86=92_2019.1?=
-Date: Fri, 23 Nov 2018 23:25:57 +0000
-Message-ID: <50953.c441329232@nixpkgs.nixlore.dev>
-In-Reply-To: <50953@nixpkgs.nixlore.dev>
-References: <50953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.3.0 -> 1.4.0
+Date: Fri, 23 Nov 2018 23:27:25 +0000
+Message-ID: <50970.c441329310@nixpkgs.nixlore.dev>
+In-Reply-To: <50970@nixpkgs.nixlore.dev>
+References: <50970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50953#issuecomment-441329232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50970#issuecomment-441329310
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50953&attempt_id=8ba1a0ec-268a-49df-b051-781c954ea502)
+Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50970&attempt_id=56cc2477-eb74-47d8-aca3-bbfbada3cb79)
 
-Attempted: rpm-ostree
+Attempted: hyperfine
 
 Partial log (click to expand)
 ```
-./.libs/librpmostree-1.so: undefined reference to `curl_easy_strerror'
-collect2: error: ld returned 1 exit status
-linking of temporary binary failed: Command '[u'/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/bash', u'./libtool', u'--mode=link', u'--tag=CC', u'--silent', 'gcc', u'-o', u'/build/rpm-ostree-2018.9/tmp-introspect_SAMcp/RpmOstree-1.0', u'-export-dynamic', '-g', '-O2', u'/build/rpm-ostree-2018.9/tmp-introspect_SAMcp/RpmOstree-1.0.o', '-L.', 'librpmostree-1.la', u'-L/nix/store/9vfvinsf2blx98nqxhxgs4csna3v88jn-glib-2.56.0/lib', u'-lgio-2.0', u'-lgobject-2.0', u'-Wl,--export-dynamic', u'-lgmodule-2.0', u'-pthread', u'-lglib-2.0']' returned non-zero exit status 1
-make[2]: *** [/nix/store/24bczq311y6c3msd3bxidlcb07l56wdz-gobject-introspection-1.56.0/share/gobject-introspection-1.0/Makefile.introspection:160: RpmOstree-1.0.gir] Error 1
-make[2]: Leaving directory '/build/rpm-ostree-2018.9'
-make[1]: *** [Makefile:4237: all-recursive] Error 1
-make[1]: Leaving directory '/build/rpm-ostree-2018.9'
-make: *** [Makefile:1762: all] Error 2
-builder for '/nix/store/zmrb6axn5ki8xyqszkm381pyfrrw3c44-rpm-ostree-2018.9.drv' failed with exit code 2
-error: build of '/nix/store/zmrb6axn5ki8xyqszkm381pyfrrw3c44-rpm-ostree-2018.9.drv' failed
+   Vendoring winapi v0.2.8 (/build/source/cargo-home.004/registry/src/github.com-1ecc6299db9ec823/winapi-0.2.8) to /nix/store/w70dx235pxnz5kkbw94c5mpf8yva9bgb-hyperfine-1.4.0-vendor/winapi-0.2.8
+   Vendoring winapi v0.3.6 (/build/source/cargo-home.004/registry/src/github.com-1ecc6299db9ec823/winapi-0.3.6) to /nix/store/w70dx235pxnz5kkbw94c5mpf8yva9bgb-hyperfine-1.4.0-vendor/winapi
+   Vendoring winapi-build v0.1.1 (/build/source/cargo-home.004/registry/src/github.com-1ecc6299db9ec823/winapi-build-0.1.1) to /nix/store/w70dx235pxnz5kkbw94c5mpf8yva9bgb-hyperfine-1.4.0-vendor/winapi-build
+   Vendoring winapi-i686-pc-windows-gnu v0.4.0 (/build/source/cargo-home.004/registry/src/github.com-1ecc6299db9ec823/winapi-i686-pc-windows-gnu-0.4.0) to /nix/store/w70dx235pxnz5kkbw94c5mpf8yva9bgb-hyperfine-1.4.0-vendor/winapi-i686-pc-windows-gnu
+   Vendoring winapi-x86_64-pc-windows-gnu v0.4.0 (/build/source/cargo-home.004/registry/src/github.com-1ecc6299db9ec823/winapi-x86_64-pc-windows-gnu-0.4.0) to /nix/store/w70dx235pxnz5kkbw94c5mpf8yva9bgb-hyperfine-1.4.0-vendor/winapi-x86_64-pc-windows-gnu
+To use vendored sources, add this to your .cargo/config for this project:
+
+fixed-output derivation produced path '/nix/store/g80hpycr5clhrv3iqr8cbs8xax0z7m7p-hyperfine-1.4.0-vendor' with sha256 hash '1kyx1fhz8l5m8dhwd7j3hic86xx71216775m9bslmm2z4csl7r1s' instead of the expected hash '1rwh9kyrkk5jza4lx7sf1pln68ljwsv4ccyfvzcvc140y7ya8ps0'
+cannot build derivation '/nix/store/rz8k3kgb43jr797b5396zqjqxrm3k8b3-hyperfine-1.4.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/rz8k3kgb43jr797b5396zqjqxrm3k8b3-hyperfine-1.4.0.drv' failed
 ```
