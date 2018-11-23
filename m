@@ -1,16 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Fri, 23 Nov 2018 19:42:51 +0000
-Message-ID: <50951.c441309069@nixpkgs.nixlore.dev>
-In-Reply-To: <50951@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rustfmt: 0.9.0 -> 0.99.5
+Date: Fri, 23 Nov 2018 19:54:22 +0000
+Message-ID: <50960.c441310358@nixpkgs.nixlore.dev>
+In-Reply-To: <50960@nixpkgs.nixlore.dev>
+References: <50960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#issuecomment-441309069
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960#issuecomment-441310358
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b Sorry, do you know why earlier it was failing while now, after your message, it worked?
-Did I do something wrong?
+@GrahamcOfBorg build rust-bindgen
