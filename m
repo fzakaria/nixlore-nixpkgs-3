@@ -1,47 +1,40 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nsjail: 2.7 -> 2.8
-Date: Fri, 23 Nov 2018 23:30:15 +0000
-Message-ID: <50973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nsjail: 2.7 -> 2.8
+Date: Fri, 23 Nov 2018 23:30:16 +0000
+Message-ID: <50973.patch.9e5b98c81a32@nixpkgs.nixlore.dev>
+In-Reply-To: <50973@nixpkgs.nixlore.dev>
+References: <50973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50973/commits/9e5b98c81a3240ff0f8e582fe31713a5657c0251
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog: https://github.com/google/nsjail/releases/tag/2.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-```ini
-$ ./result/bin/nsjail -Mo --chroot / -- /run/current-system/sw/bin/echo "ABC"
-[2018-11-24T00:23:06+0100] Mode: STANDALONE_ONCE
-[2018-11-24T00:23:06+0100] Jail parameters: hostname:'NSJAIL', chroot:'/', process:'/run/current-system/sw/bin/echo', bind:[::]:0, max_conns_per_ip:0, time_limit:0, personality:0, daemonize:false, clone_newnet:true, clone_newuser:true, clone_newns:true, clone_newpid:true, clone_newipc:true, clonew_newuts:true, clone_newcgroup:true, keep_caps:false, disable_no_new_privs:false, max_cpus:0
-[2018-11-24T00:23:06+0100] Mount point: '/' -> '/' flags:MS_RDONLY|MS_BIND|MS_REC|MS_PRIVATE type:'' options:'' is_dir:true
-[2018-11-24T00:23:06+0100] Mount point: '/proc' flags:MS_RDONLY type:'proc' options:'' is_dir:true
-[2018-11-24T00:23:06+0100] Uid map: inside_uid:1000 outside_uid:1000 count:1 newuidmap:false
-[2018-11-24T00:23:06+0100] Gid map: inside_gid:100 outside_gid:100 count:1 newgidmap:false
-[2018-11-24T00:23:06+0100] Executing '/run/current-system/sw/bin/echo' for '[STANDALONE MODE]'
-ABC
-[2018-11-24T00:23:06+0100] PID: 3365 ([STANDALONE MODE]) exited with status: 0, (PIDs left: 0)
-```
+ pkgs/tools/security/nsjail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50973
-base-commit: 5e159d463b641e8c66a8244030e5e33081a1907b
+diff --git a/pkgs/tools/security/nsjail/default.nix b/pkgs/tools/security/nsjail/default.nix
+index 80398d2d30cb..ae8a06e7b5c0 100644
+--- a/pkgs/tools/security/nsjail/default.nix
++++ b/pkgs/tools/security/nsjail/default.nix
+@@ -3,14 +3,14 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nsjail-${version}";
+-  version = "2.7";
++  version = "2.8";
+ 
+   src = fetchFromGitHub {
+     owner           = "google";
+     repo            = "nsjail";
+     rev             = version;
+     fetchSubmodules = true;
+-    sha256          = "13s1bi2b80rlwrgls1bx4bk140qhncwdamm9q51jd677s0i3xg3s";
++    sha256          = "0cgycj0cz74plmz4asxryqprg6mkzpmnxzqbfsp1wwackinxq5fq";
+   };
+ 
+   nativeBuildInputs = [ autoconf bison flex libtool pkgconfig which ];
