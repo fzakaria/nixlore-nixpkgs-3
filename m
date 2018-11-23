@@ -1,29 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imwheel: init at 1.0.0pre12
-Date: Fri, 23 Nov 2018 23:13:01 +0000
-Message-ID: <50868.rc236025516@nixpkgs.nixlore.dev>
-In-Reply-To: <50868.rc236024771@nixpkgs.nixlore.dev>
-References: <50868@nixpkgs.nixlore.dev> <50868.rc236024771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: 2.0 -> 2.1
+Date: Fri, 23 Nov 2018 23:15:23 +0000
+Message-ID: <50968.c441328562@nixpkgs.nixlore.dev>
+In-Reply-To: <50968@nixpkgs.nixlore.dev>
+References: <50968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50868#discussion_r236025516
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50968#issuecomment-441328562
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/imwheel/default.nix b/pkgs/tools/X11/imwheel/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    url = "mirror://sourceforge/imwheel/${name}.tar.gz";
-> +    sha256 = "2320ed019c95ca4d922968e1e1cbf0c075a914e865e3965d2bd694ca3d57cfe3";
-> +  };
-> +
-> +  buildInputs = [ libX11 libXext libXi libXmu libXt libXtst ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace "ETCDIR = " "ETCDIR = $out"
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50968&attempt_id=48c25c27-ef24-49b6-a94f-2a7e881abf2d)
 
-You'd probably need to look at the source for this but, for this to work simply, it has to look for this configuration file within the nix store. This only installs it there.
+Attempted: nnn
 
-Then someone can just override it with their user config as usual.
+Partial log (click to expand)
+```
+install -m 0644 nnn.1 /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1/share/man/man1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1
+shrinking /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1/bin/nnn
+gzipping man pages under /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1/share/man/
+strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1/bin
+patching script interpreter paths in /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1
+checking for references to /build in /nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1...
+/nix/store/jrsqrvb1hyh333rpwsd698cc064pxni0-nnn-2.1
+```
