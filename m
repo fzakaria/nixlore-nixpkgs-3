@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport #50879
-Date: Fri, 23 Nov 2018 10:42:05 +0000
-Message-ID: <50880.c441207613@nixpkgs.nixlore.dev>
-In-Reply-To: <50880@nixpkgs.nixlore.dev>
-References: <50880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Flexget: 2.16.2 -> 2.17.4
+Date: Fri, 23 Nov 2018 10:50:31 +0000
+Message-ID: <50919.c441209591@nixpkgs.nixlore.dev>
+In-Reply-To: <50919@nixpkgs.nixlore.dev>
+References: <50919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50880#issuecomment-441207613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50919#issuecomment-441209591
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50880&attempt_id=609debe2-a1ac-4b60-a792-f6fbe8bea0f4)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50919&attempt_id=86094667-f30b-4273-928a-5bd4ab53ce8c)
 
-Attempted: haskell.compiler.ghcjs84
+Attempted: flexget
 
 Partial log (click to expand)
 ```
-                                 ^
-   |
-39 |     return stable_ptr_table[(StgWord)sp].addr;
-   |                             ^
-[326 of 515] Compiling CoreUnfold       ( compiler/coreSyn/CoreUnfold.hs, dist/build/CoreUnfold.p_o )
-building of '/nix/store/1xyd6kddkra86mgq18aq6lqlfxq74r04-ghc-api-ghcjs-8.4.0.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/z3jix4v11aligclm96yyqa9mj8amkfnp-haddock-api-ghcjs-2.20.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9z8hzg31cafxczl9z8109m3vwq9vva1f-ghcjs-8.4.0.1.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/kvkmsan09zvdyfbianp2pqwyllqfxv77-ghcjs-8.4.0.1.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/kvkmsan09zvdyfbianp2pqwyllqfxv77-ghcjs-8.4.0.1.drv' failed
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14/lib  /nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14/bin
+patching script interpreter paths in /nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14
+checking for references to /build in /nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14...
+wrapping `/nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14/bin/flexget'...
+wrapping `/nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14/bin/flexget-headless'...
+pytestcachePhase
+cannot link '/nix/store/.links/03fn78l8c4d2j2kmnfylr4c5jhsvhwkpzbd0yszwrpr2a5dp6mys' to '/nix/store/hl5c0ga50zp1p8i01bxnhcb7ywjcpyml-FlexGet-2.17.14/lib/python2.7/site-packages/flexget/plugins/cli/history.pyc': No space left on device
 ```
