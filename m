@@ -1,29 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imwheel: init at 1.0.0pre12
-Date: Fri, 23 Nov 2018 22:37:52 +0000
-Message-ID: <50868.rc236024065@nixpkgs.nixlore.dev>
-In-Reply-To: <50868.patch.c5933f4bf2fb@nixpkgs.nixlore.dev>
-References: <50868@nixpkgs.nixlore.dev> <50868.patch.c5933f4bf2fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 6.1.0 -> 6.1.1
+Date: Fri, 23 Nov 2018 22:45:22 +0000
+Message-ID: <50966.c441326437@nixpkgs.nixlore.dev>
+In-Reply-To: <50966@nixpkgs.nixlore.dev>
+References: <50966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50868#discussion_r236024065
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50966#issuecomment-441326437
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/imwheel/default.nix b/pkgs/tools/X11/imwheel/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchurl, libX11, libXext, libXi, libXmu, libXt, libXtst }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "imwheel-1.0.0pre12";
-> +
-> +  src = fetchurl {
-> +    url = "http://downloads.sourceforge.net/imwheel/${name}.tar.gz";
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50966&attempt_id=d4a59e4d-6170-4a7c-b57f-892e2900da7e)
 
-```suggestion
-    url = "mirror://sourceforge/imwheel/${name}.tar.gz";
+Attempted: powershell
+
+Partial log (click to expand)
 ```
-
-fetchurl has mirror urls. See https://github.com/NixOS/nixpkgs/blob/04719a005202a9b0a8e815c90f94a5e9a1fce05d/pkgs/build-support/fetchurl/mirrors.nix#L8
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/libcoreclr.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/libclrjit.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/createdump
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.Security.Cryptography.Native.OpenSsl.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.Net.Security.Native.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.Net.Http.Native.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.Native.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.IO.Compression.Native.so
+searching for dependencies of /nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1/share/powershell/System.Globalization.Native.so
+/nix/store/9imv8kgwpw0608ksjppzdlg7al447vwy-powershell-6.1.1
+```
