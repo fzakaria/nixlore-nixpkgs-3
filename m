@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus-table-chinese: init at 1.8.2
-Date: Fri, 23 Nov 2018 11:58:54 +0000
-Message-ID: <50475.c441223447@nixpkgs.nixlore.dev>
+Date: Fri, 23 Nov 2018 13:10:34 +0000
+Message-ID: <50475.r177920758@nixpkgs.nixlore.dev>
 In-Reply-To: <50475@nixpkgs.nixlore.dev>
 References: <50475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50475#issuecomment-441223447
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50475#pullrequestreview-177920758
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50475&attempt_id=6c5d85ab-ff4b-44b8-9074-df728dc7a806)
+Approved.
 
-Attempted: ibus-engines.table-chinese
+I checked this with the following VM declaration:
 
-Partial log (click to expand)
+``` nix
+{
+  vmtest = { pkgs, ... }: {
+    services.xserver = {
+      enable = true;
+      desktopManager.gnome3.enable = true;
+      desktopManager.xterm.enable = false;
+    };
+    users.extraUsers.vm = {
+      isNormalUser= true;
+      password = "vm";
+    };
+    virtualisation.memorySize = 2048;
+    i18n.inputMethod.enabled = "ibus";
+    i18n.inputMethod.ibus.engines = [ pkgs.ibus-engines.table-chinese ];
+  };
+}
 ```
--- Installing: /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2/share/ibus-table/icons/wubi-jidian86.svg
--- Installing: /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2/share/ibus-table/tables/yong.db
--- Installing: /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2/share/ibus-table/icons/yong.png
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2
-strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2
-checking for references to /build in /nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2...
-/nix/store/bqnxc38f57l4jrf250dringfa7kd97sn-ibus-table-chinese-1.8.2
-```
+
+Thanks for the addition!
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
