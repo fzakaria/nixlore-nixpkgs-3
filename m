@@ -1,15 +1,26 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lizardfs: init module
-Date: Thu, 22 Nov 2018 14:01:42 +0000
-Message-ID: <46446.c441039555@nixpkgs.nixlore.dev>
-In-Reply-To: <46446@nixpkgs.nixlore.dev>
-References: <46446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gradient_halide: init at 2018-08-31
+Date: Fri, 23 Nov 2018 04:04:27 +0000
+Message-ID: <46349.rc235844105@nixpkgs.nixlore.dev>
+In-Reply-To: <46349.rc219691539@nixpkgs.nixlore.dev>
+References: <46349@nixpkgs.nixlore.dev> <46349.rc219691539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46446#issuecomment-441039555
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46349#discussion_r235844105
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Take a look at `nixos/tests/nfs.nix` or `nixos/tests/beegfs.nix` as a starting point.
+> diff --git a/pkgs/development/compilers/gradient-halide/default.nix b/pkgs/development/compilers/gradient-halide/default.nix
+> @@ -0,0 +1,62 @@
+> +{ llvmPackages, lib, fetchFromGitHub, cmake
+> +, libpng, libjpeg, mesa_noglu, eigen3_3, openblas
+> +}:
+> +
+> +llvmPackages.stdenv.mkDerivation rec {
+> +
+> +  pversion = "2018-08-31";
+> +  name = "gradient-halide-${builtins.replaceStrings ["_"] ["."] pversion}";
+
+Indeed; removed.
