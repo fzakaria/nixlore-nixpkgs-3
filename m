@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyjwt: fix tests to work with pytest >= 3.9.0
-Date: Thu, 22 Nov 2018 02:36:19 +0000
-Message-ID: <49602.c440894908@nixpkgs.nixlore.dev>
-In-Reply-To: <49602@nixpkgs.nixlore.dev>
-References: <49602@nixpkgs.nixlore.dev>
+Subject: Re: Fix services that have TimeoutStartSec=0
+Date: Fri, 23 Nov 2018 03:33:23 +0000
+Message-ID: <49700.c441150193@nixpkgs.nixlore.dev>
+In-Reply-To: <49700@nixpkgs.nixlore.dev>
+References: <49700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49602#issuecomment-440894908
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49700#issuecomment-441150193
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream https://github.com/jpadilla/pyjwt/issues/382
+Previous versions of systemd used `0` to disable the timeout logic.
+
+Ref: https://github.com/systemd/systemd/blob/4f7dc24f8bbb3c312a46dc8d8f25658d02d47bfe/NEWS#L2798
+
+The correct new value is `infinity`
