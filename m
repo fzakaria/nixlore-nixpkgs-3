@@ -1,28 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pixman: remove unused args
-Date: Fri, 23 Nov 2018 23:08:40 +0000
-Message-ID: <50971.patch.e90f44f94bc4@nixpkgs.nixlore.dev>
-In-Reply-To: <50971@nixpkgs.nixlore.dev>
-References: <50971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Fri, 23 Nov 2018 23:08:50 +0000
+Message-ID: <50911.rc236025383@nixpkgs.nixlore.dev>
+In-Reply-To: <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev> <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50971/commits/e90f44f94bc4456c6464c80df46b73737036d648
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r236025383
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pixman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    pam
+> +    curl
+> +    libX11 libXScrnSaver libGL libpulseaudio libXrandr
+> +    libXext libXcursor libXinerama libXi libuuid libv4l
+> +    libxkbfile libXv zlib libXmu libXtst libXdamage
+> +    libXfixes libXrender
+> +    libjpeg_original_fix
+> +];
 
-diff --git a/pkgs/development/libraries/pixman/default.nix b/pkgs/development/libraries/pixman/default.nix
-index 58dc6707c18e..61af6e7fdab8 100644
---- a/pkgs/development/libraries/pixman/default.nix
-+++ b/pkgs/development/libraries/pixman/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, autoconf, automake, libtool, autoreconfHook, pkgconfig, libpng, glib /*just passthru*/ }:
-+{ stdenv, fetchurl, fetchpatch, pkgconfig, libpng, glib /*just passthru*/ }:
- 
- stdenv.mkDerivation rec {
-   name = "pixman-${version}";
+```suggestion
+  ];
+```
