@@ -1,15 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cassandra does not connect to service
-Date: Fri, 23 Nov 2018 15:48:04 +0000
-Message-ID: <50954.c441272648@nixpkgs.nixlore.dev>
-In-Reply-To: <50954@nixpkgs.nixlore.dev>
-References: <50954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [wip] Remove lib functions from all-packages.nix attrs
+Date: Fri, 23 Nov 2018 16:01:38 +0000
+Message-ID: <50776.rc235980760@nixpkgs.nixlore.dev>
+In-Reply-To: <50776.rc234836396@nixpkgs.nixlore.dev>
+References: <50776@nixpkgs.nixlore.dev> <50776.rc234836396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50954#issuecomment-441272648
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50776#discussion_r235980760
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this simply be added to the cassandra default options? (And removed from https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/cassandra.nix?)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41,18 +49,6 @@ with pkgs;
+>    # For convenience, allow callers to get the path to Nixpkgs.
+>    path = ../..;
+>  
+> -
+> -  ### Helper functions.
+> -  inherit lib config;
+> -
+> -  inherit (lib) lowPrio hiPrio appendToName makeOverridable;
+
+Mhm. The problem is that every change in nixpkgs can break out-of-tree code.
+The question is, how much breakage would be acceptable.
