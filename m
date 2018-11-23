@@ -1,253 +1,117 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] gitlab: add update.py script
-Date: Fri, 23 Nov 2018 17:09:28 +0000
-Message-ID: <50962.patch.6d4643243cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] gitlab: 11.4.4 -> 11.5.0, add data.json, make default.nix use it
+Date: Fri, 23 Nov 2018 17:09:29 +0000
+Message-ID: <50962.patch.625e66d879fa@nixpkgs.nixlore.dev>
 In-Reply-To: <50962@nixpkgs.nixlore.dev>
 References: <50962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50962/commits/6d4643243cf6587d058105349d11175ead2b5d26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50962/commits/625e66d879fab8a771e1635185be8f69b785f638
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/gitlab/update.py       | 228 ++++++++++++++++++
- 1 file changed, 228 insertions(+)
- create mode 100755 pkgs/applications/version-management/gitlab/update.py
+ .../version-management/gitlab/data.json       | 32 +++++++++++++++++
+ .../version-management/gitlab/default.nix     | 34 ++++++++-----------
+ 2 files changed, 46 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/applications/version-management/gitlab/data.json
 
-diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
-new file mode 100755
-index 000000000000..02b173cc285c
+diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
+new file mode 100644
+index 000000000000..e2be6fb2a908
 --- /dev/null
-+++ b/pkgs/applications/version-management/gitlab/update.py
-@@ -0,0 +1,228 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i python3 -p bundix common-updater-scripts nix nix-prefetch-git python3 python3Packages.requests python3Packages.lxml python3Packages.click python3Packages.click-log
-+
-+import click
-+import click_log
-+import os
-+import re
-+import logging
-+import subprocess
-+import json
-+import pathlib
-+from typing import Iterable
-+
-+import requests
-+from xml.etree import ElementTree
-+
-+logger = logging.getLogger(__name__)
-+
-+
-+class GitLabRepo:
-+    def __init__(self, owner: str, repo: str):
-+        self.owner = owner
-+        self.repo = repo
-+
-+    @property
-+    def url(self):
-+        return f"https://gitlab.com/{self.owner}/{self.repo}"
-+
-+    @property
-+    def tags(self) -> Iterable[str]:
-+        r = requests.get(self.url + "/tags?format=atom", stream=True)
-+
-+        tree = ElementTree.fromstring(r.content)
-+        return sorted((e.text for e in tree.findall(
-+            '{http://www.w3.org/2005/Atom}entry/{http://www.w3.org/2005/Atom}title')), reverse=True)
-+
-+    def get_git_hash(self, rev: str):
-+        out = subprocess.check_output(['nix-prefetch-git', self.url, rev])
-+        j = json.loads(out)
-+        return j['sha256']
-+
-+    def get_deb_url(self, flavour: str, version: str, arch: str = 'amd64') -> str:
-+        """
-+        gitlab builds debian packages, which we currently need as we don't build the frontend on our own
-+        this returns the url of a given flavour, version and arch
-+        :param flavour: 'ce' or 'ee'
-+        :param version: a version, without 'v' prefix and '-ee' suffix
-+        :param arch: amd64
-+        :return: url of the debian package
-+        """
-+        if self.owner != "gitlab-org" or self.repo not in ['gitlab-ce', 'gitlab-ee']:
-+            raise Exception(f"don't know how to get deb_url for {self.url}")
-+        return f"https://packages.gitlab.com/gitlab/gitlab-{flavour}/packages" + \
-+               f"/debian/stretch/gitlab-{flavour}_{version}-{flavour}.0_{arch}.deb/download.deb"
-+
-+    def get_deb_hash(self, flavour: str, version: str) -> str:
-+        out = subprocess.check_output(['nix-prefetch-url', self.get_deb_url(flavour, version)])
-+        return out.decode('utf-8').strip()
-+
-+    @staticmethod
-+    def rev2version(tag: str) -> str:
-+        """
-+        normalize a tag to a version number.
-+        This obviously isn't very smart if we don't pass something that looks like a tag
-+        :param tag: the tag to normalize
-+        :return: a normalized version number
-+        """
-+        # strip v prefix
-+        version = re.sub(r"^v", '', tag)
-+        # strip -ee suffix
-+        return re.sub(r"-ee$", '', version)
-+
-+    def get_file(self, filepath, rev):
-+        """
-+        returns file contents at a given rev
-+        :param filepath: the path to the file, relative to the repo root
-+        :param rev: the rev to fetch at
-+        :return:
-+        """
-+        return requests.get(self.url + f"/raw/{rev}/{filepath}").text
-+
-+    def get_data(self, rev, flavour):
-+        version = self.rev2version(rev)
-+
-+        passthru = {v: self.get_file(v, rev).strip() for v in ['GITALY_SERVER_VERSION', 'GITLAB_PAGES_VERSION',
-+                                                               'GITLAB_SHELL_VERSION', 'GITLAB_WORKHORSE_VERSION']}
-+        return dict(version=self.rev2version(rev),
-+                    repo_hash=self.get_git_hash(rev),
-+                    deb_hash=self.get_deb_hash(flavour, version),
-+                    deb_url=self.get_deb_url(flavour, version),
-+                    owner=self.owner,
-+                    repo=self.repo,
-+                    rev=rev,
-+                    passthru=passthru)
-+
-+
-+def _flavour2gitlabrepo(flavour: str):
-+    if flavour not in ['ce', 'ee']:
-+        raise Exception(f"unknown gitlab flavour: {flavour}, needs to be ce or ee")
-+
-+    owner = 'gitlab-org'
-+    repo = 'gitlab-' + flavour
-+
-+    return GitLabRepo(owner, repo)
-+
-+
-+def _update_data_json(filename: str, repo: GitLabRepo, rev: str, flavour: str):
-+    flavour_data = repo.get_data(rev, flavour)
-+
-+    if not os.path.exists(filename):
-+        with open(filename, 'w') as f:
-+            json.dump({flavour: flavour_data}, f, indent=2)
-+    else:
-+        with open(filename, 'r+') as f:
-+            data = json.load(f)
-+            data[flavour] = flavour_data
-+            f.seek(0)
-+            json.dump(data, f, indent=2)
-+
-+
-+def _get_data_json():
-+    data_file_path = pathlib.Path(__file__).parent / 'data.json'
-+    with open(data_file_path, 'r') as f:
-+        return json.load(f)
-+
-+
-+def _call_update_source_version(pkg, version):
-+    """calls update-source-version from nixpkgs root dir"""
-+    nixpkgs_path = pathlib.Path(__file__).parent / '../../../../'
-+    return subprocess.check_output(['update-source-version', pkg, version], cwd=nixpkgs_path)
-+
-+
-+@click_log.simple_verbosity_option(logger)
-+@click.group()
-+def cli():
-+    pass
-+
-+
-+@cli.command('update-data')
-+@click.option('--rev', default='latest', help='The rev to use, \'latest\' points to the latest (stable) tag')
-+@click.argument('flavour')
-+def update_data(rev: str, flavour: str):
-+    """Update data.nix for a selected flavour"""
-+    r = _flavour2gitlabrepo(flavour)
-+
-+    if rev == 'latest':
-+        # filter out pre and re releases
-+        rev = next(filter(lambda x: not ('rc' in x or x.endswith('pre')), r.tags))
-+    logger.debug(f"Using rev {rev}")
-+
-+    version = r.rev2version(rev)
-+    logger.debug(f"Using version {version}")
-+
-+    data_file_path = pathlib.Path(__file__).parent / 'data.json'
-+
-+    _update_data_json(filename=data_file_path.as_posix(),
-+                      repo=r,
-+                      rev=rev,
-+                      flavour=flavour)
-+
-+
-+@cli.command('update-rubyenv')
-+@click.argument('flavour')
-+def update_rubyenv(flavour):
-+    """Update rubyEnv-${flavour}"""
-+    if flavour not in ['ce', 'ee']:
-+        raise Exception(f"unknown gitlab flavour: {flavour}, needs to be ce or ee")
-+
-+    r = _flavour2gitlabrepo(flavour)
-+    rubyenv_dir = pathlib.Path(__file__).parent / f"rubyEnv-{flavour}"
-+
-+    # load rev from data.json
-+    data = _get_data_json()
-+    rev = data[flavour]['rev']
-+
-+    for fn in ['Gemfile.lock', 'Gemfile']:
-+        with open(rubyenv_dir / fn, 'w') as f:
-+            f.write(r.get_file(fn, rev))
-+
-+    subprocess.check_output(['bundix'], cwd=rubyenv_dir)
-+
-+
-+@cli.command('update-gitaly')
-+def update_gitaly():
-+    """Update gitaly"""
-+    data = _get_data_json()
-+    gitaly_server_version = data['ce']['passthru']['GITALY_SERVER_VERSION']
-+    r = GitLabRepo('gitlab-org', 'gitaly')
-+    rubyenv_dir = pathlib.Path(__file__).parent / 'gitaly'
-+
-+    for fn in ['Gemfile.lock', 'Gemfile']:
-+        with open(rubyenv_dir / fn, 'w') as f:
-+            f.write(r.get_file(f"ruby/{fn}", f"v{gitaly_server_version}"))
-+
-+    subprocess.check_output(['bundix'], cwd=rubyenv_dir)
-+    _call_update_source_version('gitaly', gitaly_server_version)
-+
-+
-+@cli.command('update-gitlab-shell')
-+def update_gitlab_shell():
-+    """Update gitlab-shell"""
-+    data = _get_data_json()
-+    gitlab_shell_version = data['ce']['passthru']['GITLAB_SHELL_VERSION']
-+    _call_update_source_version('gitlab-shell', gitlab_shell_version)
-+
-+
-+@cli.command('update-gitlab-workhorse')
-+def update_gitlab_workhorse():
-+    """Update gitlab-shell"""
-+    data = _get_data_json()
-+    gitlab_workhorse_version = data['ce']['passthru']['GITLAB_WORKHORSE_VERSION']
-+    _call_update_source_version('gitlab-workhorse', gitlab_workhorse_version)
-+
-+
-+@cli.command('update-all')
-+@click.pass_context
-+def update_all(ctx):
-+    """Update gitlab ce and ee data.nix and rubyenvs to the latest stable release"""
-+    for flavour in ['ce', 'ee']:
-+        ctx.invoke(update_data, rev='latest', flavour=flavour)
-+        ctx.invoke(update_rubyenv, flavour=flavour)
-+    ctx.invoke(update_gitaly)
-+    ctx.invoke(update_gitlab_shell)
-+    ctx.invoke(update_gitlab_workhorse)
-+
-+
-+if __name__ == '__main__':
-+    cli()
++++ b/pkgs/applications/version-management/gitlab/data.json
+@@ -0,0 +1,32 @@
++{
++  "ce": {
++    "version": "11.5.0",
++    "repo_hash": "0cjkkap3n9g9zahrxk99a330ahyb6cvx97dsnrxcdsn0cbrsxsrb",
++    "deb_hash": "0kn7mg1lk4gvc3x76z4rbh0j03b0wk6x1p5938wx8sc50k0bgrcp",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.5.0-ce.0_amd64.deb/download.deb",
++    "owner": "gitlab-org",
++    "repo": "gitlab-ce",
++    "rev": "v11.5.0",
++    "passthru": {
++      "GITALY_SERVER_VERSION": "0.129.0",
++      "GITLAB_PAGES_VERSION": "1.3.0",
++      "GITLAB_SHELL_VERSION": "8.4.1",
++      "GITLAB_WORKHORSE_VERSION": "7.1.0"
++    }
++  },
++  "ee": {
++    "version": "11.5.0",
++    "repo_hash": "1s2jr7vhbpklpcfjxgxnmq0zq14hh2aa6akdsb7ld7fj5lmzp00z",
++    "deb_hash": "108mgmlf947h200qrwg71ilhq5ihr4awxns6lqs2wa90ph9yq25c",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.5.0-ee.0_amd64.deb/download.deb",
++    "owner": "gitlab-org",
++    "repo": "gitlab-ee",
++    "rev": "v11.5.0-ee",
++    "passthru": {
++      "GITALY_SERVER_VERSION": "0.129.0",
++      "GITLAB_PAGES_VERSION": "1.3.0",
++      "GITLAB_SHELL_VERSION": "8.4.1",
++      "GITLAB_WORKHORSE_VERSION": "7.1.0"
++    }
++  }
++}
+\ No newline at end of file
+diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
+index c1c4d20feacb..2ffe1141b5a0 100644
+--- a/pkgs/applications/version-management/gitlab/default.nix
++++ b/pkgs/applications/version-management/gitlab/default.nix
+@@ -11,32 +11,22 @@ let
+     groups = [ "default" "unicorn" "ed25519" "metrics" ];
+   };
+ 
+-  version = "11.4.4";
++  flavour = if gitlabEnterprise then "ee" else "ce";
++  data = (builtins.fromJSON (builtins.readFile ./data.json)).${flavour};
+ 
+-  sources = if gitlabEnterprise then {
+-    gitlabDeb = fetchurl {
+-      url = "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_${version}-ee.0_amd64.deb/download.deb";
+-      sha256 = "15lpcdjcw6lpmzlhqnpd6pgaxh7wvx2mldjd1vqr414r4bcnhgy4";
+-    };
++  version = data.version;
++  sources = {
+     gitlab = fetchFromGitLab {
+-      owner = "gitlab-org";
+-      repo = "gitlab-ee";
+-      rev = "v${version}-ee";
+-      sha256 = "046hchr7q4jnx3j4yxg3rdixfzlva35al3ci26pf9vxrbbl5y8cg";
++      owner = data.owner;
++      repo = data.repo;
++      rev = data.rev;
++      sha256 = data.repo_hash;
+     };
+-  } else {
+     gitlabDeb = fetchurl {
+-      url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_${version}-ce.0_amd64.deb/download.deb";
+-      sha256 = "02p7azyjgb984bk491q6f4zk1mikbcd38rif08kl07bjjzzkir81";
+-    };
+-    gitlab = fetchFromGitLab {
+-      owner = "gitlab-org";
+-      repo = "gitlab-ce";
+-      rev = "v${version}";
+-      sha256 = "1hq9iyp0xrxwmncn61ja3pdj9h2hmdy1l63d1ic3r1dyacybaf2g";
++      url = data.deb_url;
++      sha256 = data.deb_hash;
+     };
+   };
+-
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -101,6 +91,10 @@ stdenv.mkDerivation rec {
+   passthru = {
+     inherit rubyEnv;
+     ruby = rubyEnv.wrappedRuby;
++    GITALY_SERVER_VERSION = data.passthru.GITALY_SERVER_VERSION;
++    GITLAB_PAGES_VERSION = data.passthru.GITLAB_PAGES_VERSION;
++    GITLAB_SHELL_VERSION = data.passthru.GITLAB_SHELL_VERSION;
++    GITLAB_WORKHORSE_VERSION = data.passthru.GITLAB_WORKHORSE_VERSION;
+   };
+ 
+   meta = with lib; {
