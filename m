@@ -1,17 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Matplotlib 2.2.3 fails to launch a plot window, under SageMath 8.4
-Date: Fri, 23 Nov 2018 23:04:54 +0000
-Message-ID: <50959.c441327767@nixpkgs.nixlore.dev>
-In-Reply-To: <50959@nixpkgs.nixlore.dev>
-References: <50959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Fri, 23 Nov 2018 23:06:54 +0000
+Message-ID: <50911.rc236025306@nixpkgs.nixlore.dev>
+In-Reply-To: <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev> <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50959#issuecomment-441327767
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r236025306
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My understanding is that there are two problems here:
-* matplotlib is a lib but requires a specific runtime environment (environment variables for the chosen backend), a bit like libsane, which depends on LD_LIBRARY_PATH. The naive solution would be to wrap all dependent packages, with `wrapGappsHook` for example.
-* The required environment variables depend on the backend chosen by the user. My impression is that most packages in nixpkgs come with all their optional dependencies included by default, but here I am afraid having matplotlib depend on qt, gtk, tk and others at the same time might be too much.
+> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +  version = version_major + "." + version_minor;
+> +  name = "sky-${version}";
+> +  src = fetchurl {
+> +    url = "https://tel.red/repos/archlinux/sky-archlinux-${version_major + "-" + version_minor}-x86_64.pkg.tar.xz";
+> +    sha256 = "1423d4c091faa56fcda5ccf53c87a151a8fe7f1cc8cda748c4198cb51f7b7143";
+> +  };
+> +  buildInputs = [ 
+> +    stdenv
+
+Probably not necessary
