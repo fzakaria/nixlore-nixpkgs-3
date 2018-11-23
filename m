@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hound: 20170324 -> 2018-11-02
-Date: Fri, 23 Nov 2018 12:44:50 +0000
-Message-ID: <50947.c441232428@nixpkgs.nixlore.dev>
-In-Reply-To: <50947@nixpkgs.nixlore.dev>
-References: <50947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-build-vms: fix eval
+Date: Fri, 23 Nov 2018 12:44:59 +0000
+Message-ID: <50948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50947#issuecomment-441232428
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50948
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50947&attempt_id=046d19c0-582a-4fff-b39c-6a9293763e36)
+###### Motivation for this change
 
-Attempted: hound
+Previously I got the following error message:
+```
+error: opening file '/home/ma27/Projects/nixpkgs/nixos/modules/installer/default.nix': No such file or directory
+```
+Probably related to 6c68fbd4e1f8beac39cb1f499ff90c78256262d6.
 
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin
-shrinking /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin/bin/houndd
-shrinking /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin/bin/hound
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin/bin
-patching script interpreter paths in /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin
-checking for references to /build in /nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin...
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-/nix/store/hr72z2xmc5h3q82hbnyi42qphl215mdb-hound-unstable-2018-11-02-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50948
+base-commit: 04719a005202a9b0a8e815c90f94a5e9a1fce05d
