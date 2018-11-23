@@ -1,32 +1,22 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iwd: disable parallel building
-Date: Fri, 23 Nov 2018 15:22:21 +0000
-Message-ID: <50956.patch.5a6ee6a4e70c@nixpkgs.nixlore.dev>
-In-Reply-To: <50956@nixpkgs.nixlore.dev>
-References: <50956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-web: init at 0.3.5
+Date: Fri, 23 Nov 2018 15:22:23 +0000
+Message-ID: <50955.c441266993@nixpkgs.nixlore.dev>
+In-Reply-To: <50955@nixpkgs.nixlore.dev>
+References: <50955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50956/commits/5a6ee6a4e70c314a03fc2ead88e88d995bb303f4
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50955#issuecomment-441266993
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iwd/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50955&attempt_id=a0e7765f-7f2e-43bc-8ff2-ea60324f41f5)
 
-diff --git a/pkgs/os-specific/linux/iwd/default.nix b/pkgs/os-specific/linux/iwd/default.nix
-index 762b46bb5526..a7a78be6a10b 100644
---- a/pkgs/os-specific/linux/iwd/default.nix
-+++ b/pkgs/os-specific/linux/iwd/default.nix
-@@ -32,7 +32,8 @@ in stdenv.mkDerivation rec {
-     python3Packages.pygobject3
-   ];
- 
--  enableParallelBuilding = true;
-+  # Enable when it works again
-+  enableParallelBuilding = false;
- 
-   configureFlags = [
-     "--with-dbus-datadir=$(out)/etc/"
+Attempted: sqlite-web
+
+Partial log (click to expand)
+```
+/nix/store/l9s2kjxyfj0srn1d1fs684j0mkjikbhj-sqlite-web-0.3.5
+```
