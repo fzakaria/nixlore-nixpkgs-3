@@ -1,85 +1,68 @@
 From: "Massimo Redaelli" <m.redaelli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pythonPackages.cartopy: init at 0.17.0
-Date: Fri, 23 Nov 2018 13:49:40 +0000
-Message-ID: <50951.patch.39d1108b8066@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pythonPackages.rasterio: init at 1.0.10
+Date: Fri, 23 Nov 2018 13:49:41 +0000
+Message-ID: <50951.patch.46aedcafb39d@nixpkgs.nixlore.dev>
 In-Reply-To: <50951@nixpkgs.nixlore.dev>
 References: <50951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951/commits/39d1108b80662e49aa5535ec4c2215b26cdb8254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951/commits/46aedcafb39d2ea840d5ebd1316c547cb0dbaa41
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cartopy/default.nix        | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/cartopy/default.nix
+ .../python-modules/rasterio/default.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rasterio/default.nix
 
-diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
 new file mode 100644
-index 000000000000..64f649ad28ab
+index 000000000000..562d8aac5277
 --- /dev/null
-+++ b/pkgs/development/python-modules/cartopy/default.nix
-@@ -0,0 +1,46 @@
-+{ buildPythonPackage, lib, fetchPypi
-+, pytest, filelock, mock, pep8
-+, cython, isPy37, glibcLocales
-+, six, pyshp, shapely, geos, proj, numpy
-+, gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
++++ b/pkgs/development/python-modules/rasterio/default.nix
+@@ -0,0 +1,29 @@
++{ buildPythonPackage, lib, fetchFromGitHub
++, cython
++, numpy, affine, attrs, cligj, click-plugins, snuggs, gdal
++, pytest, pytestcov, packaging, hypothesis, boto3
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cartopy";
-+  version = "0.17.0";
++  pname = "rasterio";
++  version = "1.0.10";
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "Cartopy";
-+    sha256 = "0q9ckfi37cxj7jwnqnzij62vwcf4krccx576vv5lhvpgvplxjjs2";
++  # Pypi doesn't ship the tests, so we fetch directly from GitHub
++  src = fetchFromGitHub {
++    owner = "mapbox";
++    repo = "rasterio";
++    rev = version;
++    sha256 = "0gnck9y3n31nnazlrw54swab8wql9qjx5r5x9r7hrmzy72xlzjqq";
 +  };
 +
-+  checkInputs = [ filelock mock pytest pep8 ];
-+
-+  # several tests require network connectivity: we disable them
-+  checkPhase = ''
-+    export HOME=$(mktemp -d)
-+    pytest --pyargs cartopy \
-+      -m "not network and not natural_earth" \
-+      -k "not test_nightshade_image"
-+  '';
-+
-+  buildInputs = [ cython glibcLocales ];
-+  LC_ALL = "en_US.UTF-8";
-+
-+  propagatedBuildInputs = [
-+    # required
-+    six pyshp shapely geos proj numpy
-+
-+    # optional
-+    gdal pillow matplotlib pyepsg pykdtree scipy fiona owslib
-+  ];
++  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ];
++  buildInputs = [ cython ];
++  propagatedBuildInputs = [ gdal numpy attrs affine cligj click-plugins snuggs ];
 +
 +  meta = with lib; {
-+    description = "Process geospatial data to create maps and perform analyses";
-+    license = licenses.lgpl3;
-+    homepage = https://scitools.org.uk/cartopy/docs/latest/;
++    description = "Python package to read and write geospatial raster data";
++    license = licenses.bsd3;
++    homepage = https://rasterio.readthedocs.io/en/latest/;
 +    maintainers = with maintainers; [ mredaelli ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ad9bdd62da7b..481e7a9b60cf 100644
+index 481e7a9b60cf..aafdad82c67b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1136,6 +1136,8 @@ in {
+@@ -3661,6 +3661,8 @@ in {
  
-   carrot = callPackage ../development/python-modules/carrot {};
+   rabbitpy = callPackage ../development/python-modules/rabbitpy { };
  
-+  cartopy = callPackage ../development/python-modules/cartopy {};
++  rasterio = callPackage ../development/python-modules/rasterio { };
 +
-   case = callPackage ../development/python-modules/case {};
+   radicale_infcloud = callPackage ../development/python-modules/radicale_infcloud {};
  
-   cassandra-driver = callPackage ../development/python-modules/cassandra-driver { };
+   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
