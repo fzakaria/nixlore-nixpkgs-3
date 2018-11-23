@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpa_supplicant: copy sample config into output
-Date: Fri, 23 Nov 2018 11:46:42 +0000
-Message-ID: <50038.c441221178@nixpkgs.nixlore.dev>
-In-Reply-To: <50038@nixpkgs.nixlore.dev>
-References: <50038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Google Compute Engine image module
+Date: Fri, 23 Nov 2018 15:28:31 +0000
+Message-ID: <49854.rc235972067@nixpkgs.nixlore.dev>
+In-Reply-To: <49854.patch.bf967e6f9a88@nixpkgs.nixlore.dev>
+References: <49854@nixpkgs.nixlore.dev> <49854.patch.bf967e6f9a88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50038#issuecomment-441221178
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49854#discussion_r235972067
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50038&attempt_id=b32a4898-a859-4c94-9ce5-25c9a37055ac)
+> diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
+> @@ -8,17 +8,17 @@ in
+> [...]
+>        tar -Szcf nixos-image-${config.system.nixos.label}-${pkgs.stdenv.hostPlatform.system}.raw.tar.gz disk.raw
+>        rm $out/disk.raw
+>        popd
+>      '';
+> -    configFile = <nixpkgs/nixos/modules/virtualisation/google-compute-config.nix>;
+> +    configFile = ./google-compute-config.nix;
+>      format = "raw";
+>      inherit diskSize;
 
-Attempted: wpa_supplicant
-
-Partial log (click to expand)
-```
-shrinking /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/sbin/wpa_cli
-shrinking /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/sbin/wpa_supplicant
-shrinking /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/sbin/wpa_passphrase
-gzipping man pages under /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/share/man/
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/sbin
-patching script interpreter paths in /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6
-checking for references to /build in /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6...
-moving /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/sbin/* to /nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6/bin
-/nix/store/j32pv9xwbpf2aa49504h6l10vqj91zn3-wpa_supplicant-2.6
-```
+Indeed this `diskSize` should become a module option instead.
