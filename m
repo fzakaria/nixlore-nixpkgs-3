@@ -1,31 +1,26 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pymssql: init at 2.1.4
-Date: Fri, 23 Nov 2018 12:33:55 +0000
-Message-ID: <50699.c441230227@nixpkgs.nixlore.dev>
-In-Reply-To: <50699@nixpkgs.nixlore.dev>
-References: <50699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 0.16.0 -> 0.18.0
+Date: Fri, 23 Nov 2018 12:34:46 +0000
+Message-ID: <50922.rc235928195@nixpkgs.nixlore.dev>
+In-Reply-To: <50922.rc235817469@nixpkgs.nixlore.dev>
+References: <50922@nixpkgs.nixlore.dev> <50922.rc235817469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50699#issuecomment-441230227
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50922#discussion_r235928195
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50699&attempt_id=b533d58d-59ad-44d3-a7a5-d391889ea5e6)
+> diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
+> @@ -2,9 +2,9 @@
+>  
+>  buildGoPackage rec {
+>    name = "skaffold-${version}";
+> -  version = "0.16.0";
+> +  version = "0.18.0";
+>    # rev is the 0.16.0 commit, mainly for skaffold version command output
+> -  rev = "78e443973ee7475ee66d227431596351cf5e2caf";
+> +  rev = "34651689be78b2c6bcfbace5072b00b93661f895";
 
-Attempted: python2.pkgs.pymssql, python3.pkgs.pymssql
-
-Partial log (click to expand)
-```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4
-shrinking /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4/lib/python3.7/site-packages/_mssql.cpython-37m-aarch64-linux-gnu.so
-shrinking /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4/lib/python3.7/site-packages/pymssql.cpython-37m-aarch64-linux-gnu.so
-strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4/lib
-patching script interpreter paths in /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4
-checking for references to /build in /nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4...
-/nix/store/ij95pfgv3s746pvl5yfwq6qygwdc8pk4-python2.7-pymssql-2.1.4
-/nix/store/h3id44b8pgwjg431pp35mp3ykfl7z3c7-python3.7-pymssql-2.1.4
-```
+@timokau Ah, wasn't sure how simple to make it work with `buildGoPackage`. I feel like we can merge this one as is and think to enhance it as a follow-up :angel:
