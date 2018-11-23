@@ -1,27 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imwheel: init at 1.0.0pre12
-Date: Fri, 23 Nov 2018 22:55:25 +0000
-Message-ID: <50868.rc236024771@nixpkgs.nixlore.dev>
-In-Reply-To: <50868.patch.c5933f4bf2fb@nixpkgs.nixlore.dev>
-References: <50868@nixpkgs.nixlore.dev> <50868.patch.c5933f4bf2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webkitgtk: 2.22.3 -> 2.22.4
+Date: Fri, 23 Nov 2018 22:56:29 +0000
+Message-ID: <50967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50868#discussion_r236024771
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50967
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/imwheel/default.nix b/pkgs/tools/X11/imwheel/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    url = "mirror://sourceforge/imwheel/${name}.tar.gz";
-> +    sha256 = "2320ed019c95ca4d922968e1e1cbf0c075a914e865e3965d2bd694ca3d57cfe3";
-> +  };
-> +
-> +  buildInputs = [ libX11 libXext libXi libXmu libXt libXtst ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile.in --replace "ETCDIR = " "ETCDIR = $out"
+https://webkitgtk.org/2018/11/21/webkitgtk2.22.4-released.html
 
-Will this program need the rc file at `/etc/X11/imwheel` at runtime?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50967
+base-commit: 5e159d463b641e8c66a8244030e5e33081a1907b
