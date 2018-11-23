@@ -1,22 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
-Date: Fri, 23 Nov 2018 20:06:39 +0000
-Message-ID: <50618.rc236013775@nixpkgs.nixlore.dev>
-In-Reply-To: <50618.rc234468365@nixpkgs.nixlore.dev>
-References: <50618@nixpkgs.nixlore.dev> <50618.rc234468365@nixpkgs.nixlore.dev>
+Subject: Re: Matplotlib 2.2.3 fails to launch a plot window, under SageMath 8.4
+Date: Fri, 23 Nov 2018 20:10:47 +0000
+Message-ID: <50959.c441312148@nixpkgs.nixlore.dev>
+In-Reply-To: <50959@nixpkgs.nixlore.dev>
+References: <50959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r236013775
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50959#issuecomment-441312148
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -336,6 +336,7 @@
->        solr = 309;
->        alerta = 310;
->        minetest = 311;
-> +      bitcoin = 333;
+sage does have `matplotlib` as a dependency, so you don't need to pull it in explicitly.
 
-This is the user id, has nothing to do with ports.
+Thank you for reporting this. Relying on the user to somehow find out they have to `nix-shell -p gobjectIntrospection gtk3` is very bad UX, so I do consider this a bug. @symphorien do you know if there is an easy way to fix that in the matplotlib package without user interaction?
+
+@fusion809 just FYI in case you planned to invest much time in it, the sage notebook is deprecated.
