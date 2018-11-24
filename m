@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixman: 0.34.0 -> 0.36.0
-Date: Sat, 24 Nov 2018 00:41:25 +0000
-Message-ID: <50971.c441333329@nixpkgs.nixlore.dev>
-In-Reply-To: <50971@nixpkgs.nixlore.dev>
-References: <50971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bison: 3.2.1 -> 3.2.2
+Date: Sat, 24 Nov 2018 00:46:46 +0000
+Message-ID: <50972.c441333560@nixpkgs.nixlore.dev>
+In-Reply-To: <50972@nixpkgs.nixlore.dev>
+References: <50972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50971#issuecomment-441333329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50972#issuecomment-441333560
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50971&attempt_id=5f123f3f-4f7a-4979-a9d6-5763586f7d74)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50972&attempt_id=9c9ebafd-2195-4dcd-ac53-a52e939435d9)
 
-Attempted: pixman
+Attempted: bison
 
 Partial log (click to expand)
 ```
-make[2]: Leaving directory '/build/pixman-0.36.0'
-make[1]: Leaving directory '/build/pixman-0.36.0'
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
-shrinking /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0/lib/libpixman-1.so.0.36.0
-strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0/lib
-patching script interpreter paths in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
-checking for references to /build/ in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0...
-/nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
+shrinking RPATHs of ELF executables and libraries in /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2
+shrinking /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2/bin/bison
+gzipping man pages under /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2/share/man/
+strip is /nix/store/8ka8xfsc330vavalzkpsl2war3hfavb4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2/lib  /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2/bin
+patching script interpreter paths in /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2
+/nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2/bin/yacc: interpreter directive changed from " /bin/sh" to "/nix/store/3r0y46ddyam52pvl5f6hjw6i5n0vp705-bash-4.4-p23/bin/sh"
+checking for references to /build/ in /nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2...
+/nix/store/xrm0dvjg9l6gpw9xcp2v8cxd0q0vxh70-bison-3.2.2
 ```
