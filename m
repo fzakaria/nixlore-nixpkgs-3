@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsjail: 2.7 -> 2.8
-Date: Sat, 24 Nov 2018 08:01:47 +0000
-Message-ID: <50973.merged.1543046507@nixpkgs.nixlore.dev>
-In-Reply-To: <50973@nixpkgs.nixlore.dev>
-References: <50973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Sat, 24 Nov 2018 08:41:28 +0000
+Message-ID: <50951.rc236036195@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236032087@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236032087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50973
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236036195
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f79bf0a924867bc1672ec7cda3905950c6e6091e.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -4998,6 +4998,18 @@ in {
+>  
+>    nanoleaf = callPackage ../development/python-modules/nanoleaf { };
+>  
+> +  affine = callPackage ../development/python-modules/affine { };
+
+OK, give it another try
