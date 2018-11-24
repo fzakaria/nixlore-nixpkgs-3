@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
-Date: Sat, 24 Nov 2018 10:04:24 +0000
-Message-ID: <50618.rc236037773@nixpkgs.nixlore.dev>
-In-Reply-To: <50618.rc235833242@nixpkgs.nixlore.dev>
-References: <50618@nixpkgs.nixlore.dev> <50618.rc235833242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyCA: init at 2.1
+Date: Sat, 24 Nov 2018 10:04:52 +0000
+Message-ID: <50834.c441356640@nixpkgs.nixlore.dev>
+In-Reply-To: <50834@nixpkgs.nixlore.dev>
+References: <50834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r236037773
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50834#issuecomment-441356640
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
-> @@ -0,0 +1,196 @@
-> [...]
-> +        type = types.path;
-> +        default = "/var/lib/bitcoind";
-> +        description = "The data directory for bitcoind.";
-> +      };
-> +
-> +      user = mkOption {
-> +        type = types.str;
-> +        default = "bitcoin";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50834&attempt_id=5788eeea-ea69-47b0-917e-9b31924ad27d)
 
-Make sense to do what upstream does.
+Attempted: pyCA
+
+Partial log (click to expand)
+```
+test_servicestate (tests.test_db.TestPycaDb) ... ok
+test_status (tests.test_db.TestPycaDb) ... ok
+test_get_schedule (tests.test_schedule.TestPycaCapture) ... ok
+test_run (tests.test_schedule.TestPycaCapture) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 5.553s
+
+OK
+/nix/store/b348djhpc8v0brjc99x3064zgnkwiv1x-pyCA-2.1
+```
