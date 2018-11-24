@@ -1,115 +1,117 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] Treewide: use https for people.redhat.com
-Date: Sat, 24 Nov 2018 23:54:58 +0000
-Message-ID: <51001.patch.126f94d80855@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] Treewide: use https for www.spice-space.org
+Date: Sat, 24 Nov 2018 23:54:59 +0000
+Message-ID: <51001.patch.b911f22730da@nixpkgs.nixlore.dev>
 In-Reply-To: <51001@nixpkgs.nixlore.dev>
 References: <51001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001/commits/126f94d8085507a45bd54760a2b7700af0b9aa83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001/commits/b911f22730da1a80ae95c2506637f8f5bb1b9f87
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/driver/win-spice/default.nix | 2 +-
- pkgs/development/tools/misc/prelink/default.nix               | 2 +-
- pkgs/os-specific/linux/audit/default.nix                      | 2 +-
- pkgs/os-specific/linux/ioport/default.nix                     | 2 +-
- pkgs/os-specific/linux/keyutils/default.nix                   | 2 +-
- pkgs/os-specific/linux/libcap-ng/default.nix                  | 2 +-
- pkgs/tools/filesystems/nixpart/0.4/dmraid.nix                 | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
+ .../virtualization/driver/win-spice/default.nix        | 10 +++++-----
+ .../virtualization/spice-vdagent/default.nix           |  2 +-
+ pkgs/development/libraries/spice-gtk/default.nix       |  2 +-
+ pkgs/development/libraries/spice-protocol/default.nix  |  2 +-
+ pkgs/development/libraries/spice/default.nix           |  2 +-
+ 5 files changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
-index 19a28410d5c6..a29d6a8e6def 100644
+index a29d6a8e6def..a2402ff4ad0c 100644
 --- a/pkgs/applications/virtualization/driver/win-spice/default.nix
 +++ b/pkgs/applications/virtualization/driver/win-spice/default.nix
-@@ -12,7 +12,7 @@ let
+@@ -2,12 +2,12 @@
+ 
+ let
+   src_usbdk_x86 = fetchurl {
+-    url = "http://www.spice-space.org/download/windows/usbdk/UsbDk_1.0.4_x86.msi";
++    url = "https://www.spice-space.org/download/windows/usbdk/UsbDk_1.0.4_x86.msi";
+     sha256 = "17hv8034wk1xqnanm5jxs4741nl7asps1fdz6lhnrpp6gvj6yg9y";
    };
  
-   src_qxlwddm = fetchurl {
--    url = "http://people.redhat.com/~vrozenfe/qxlwddm/qxlwddm-0.11.zip";
-+    url = "https://people.redhat.com/~vrozenfe/qxlwddm/qxlwddm-0.11.zip";
-     sha256 = "082zdpbh9i3bq2ds8g33rcbcw390jsm7cqf46rrlx02x8r03dm98";
+   src_usbdk_amd64 = fetchurl {
+-    url = "http://www.spice-space.org/download/windows/usbdk/UsbDk_1.0.4_x64.msi";
++    url = "https://www.spice-space.org/download/windows/usbdk/UsbDk_1.0.4_x64.msi";
+     sha256 = "0alcqsivp33pm8sy0lmkvq7m5yh6mmcmxdl39zjxjra67kw8r2sd";
    };
  
-diff --git a/pkgs/development/tools/misc/prelink/default.nix b/pkgs/development/tools/misc/prelink/default.nix
-index 89b1ed6ee40c..f99c904ed01c 100644
---- a/pkgs/development/tools/misc/prelink/default.nix
-+++ b/pkgs/development/tools/misc/prelink/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+@@ -17,12 +17,12 @@ let
    };
  
-   meta = {
--    homepage = http://people.redhat.com/jakub/prelink/;
-+    homepage = https://people.redhat.com/jakub/prelink/;
-     license = "GPL";
-     description = "ELF prelinking utility to speed up dynamic linking";
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
-index ad21a6a4dcd6..c8edd865479e 100644
---- a/pkgs/os-specific/linux/audit/default.nix
-+++ b/pkgs/os-specific/linux/audit/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
-   '';
-   meta = {
-     description = "Audit Library";
--    homepage = http://people.redhat.com/sgrubb/audit/;
-+    homepage = https://people.redhat.com/sgrubb/audit/;
-     license = stdenv.lib.licenses.gpl2;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-diff --git a/pkgs/os-specific/linux/ioport/default.nix b/pkgs/os-specific/linux/ioport/default.nix
-index 56e622df2ce8..c14d9f146eb0 100644
---- a/pkgs/os-specific/linux/ioport/default.nix
-+++ b/pkgs/os-specific/linux/ioport/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-   buildInputs = [ perl ];
-   meta = with stdenv.lib; {
-     description = "Direct access to I/O ports from the command line";
--    homepage = http://people.redhat.com/rjones/ioport/;
-+    homepage = https://people.redhat.com/rjones/ioport/;
-     license = licenses.gpl2Plus;
-     platforms = [ "x86_64-linux" "i686-linux" ];
-     maintainers = [ maintainers.cleverca22 ];
-diff --git a/pkgs/os-specific/linux/keyutils/default.nix b/pkgs/os-specific/linux/keyutils/default.nix
-index 6932afdf478d..e9bce8a11684 100644
---- a/pkgs/os-specific/linux/keyutils/default.nix
-+++ b/pkgs/os-specific/linux/keyutils/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   ];
+   src_vdagent_x86 = fetchurl {
+-    url = "http://www.spice-space.org/download/windows/vdagent/vdagent-win-0.7.3/vdagent_0_7_3_x86.zip";
++    url = "https://www.spice-space.org/download/windows/vdagent/vdagent-win-0.7.3/vdagent_0_7_3_x86.zip";
+     sha256 = "0d928g49rf4dl79jmvnqh6g864hp1flw1f0384sfp82himm3bxjs";
+   };
+ 
+   src_vdagent_amd64 = fetchurl {
+-    url = "http://www.spice-space.org/download/windows/vdagent/vdagent-win-0.7.3/vdagent_0_7_3_x64.zip";
++    url = "https://www.spice-space.org/download/windows/vdagent/vdagent-win-0.7.3/vdagent_0_7_3_x64.zip";
+     sha256 = "0djmvm66jcmcyhhbjppccbai45nqpva7vyvry6w8nyc0fwi1vm9l";
+   };
+ in
+@@ -62,7 +62,7 @@ stdenv.mkDerivation  {
  
    meta = with stdenv.lib; {
--    homepage = http://people.redhat.com/dhowells/keyutils/;
-+    homepage = https://people.redhat.com/dhowells/keyutils/;
-     description = "Tools used to control the Linux kernel key management system";
-     license = licenses.gpl2Plus;
+     description = ''Windows SPICE Drivers'';
+-    homepage = http://www.spice-space.org;
++    homepage = https://www.spice-space.org;
+     maintainers = [ maintainers.tstrobel ];
      platforms = platforms.linux;
-diff --git a/pkgs/os-specific/linux/libcap-ng/default.nix b/pkgs/os-specific/linux/libcap-ng/default.nix
-index 845e4e704eba..e530850221c0 100644
---- a/pkgs/os-specific/linux/libcap-ng/default.nix
-+++ b/pkgs/os-specific/linux/libcap-ng/default.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+   };
+diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
+index b12e7bd5f470..70ae09aa6ef8 100644
+--- a/pkgs/applications/virtualization/spice-vdagent/default.nix
++++ b/pkgs/applications/virtualization/spice-vdagent/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+          to the client resolution
+        * Multiple displays
+     '';
+-    homepage = http://www.spice-space.org/home.html;
++    homepage = https://www.spice-space.org/;
+     license = stdenv.lib.licenses.gpl3;
+     maintainers = [ stdenv.lib.maintainers.aboseley ];
+     platforms = stdenv.lib.platforms.linux;
+diff --git a/pkgs/development/libraries/spice-gtk/default.nix b/pkgs/development/libraries/spice-gtk/default.nix
+index f5258c1cd6d8..a42084ba841f 100644
+--- a/pkgs/development/libraries/spice-gtk/default.nix
++++ b/pkgs/development/libraries/spice-gtk/default.nix
+@@ -74,7 +74,7 @@ in stdenv.mkDerivation rec {
+       Python bindings are available too.
+     '';
  
-   meta = let inherit (stdenv.lib) platforms licenses maintainers; in {
-     description = "Library for working with POSIX capabilities";
--    homepage = http://people.redhat.com/sgrubb/libcap-ng/;
-+    homepage = https://people.redhat.com/sgrubb/libcap-ng/;
-     platforms = platforms.linux;
+-    homepage = http://www.spice-space.org/;
++    homepage = https://www.spice-space.org/;
      license = licenses.lgpl21;
-     maintainers = with maintainers; [ wkennington ];
-diff --git a/pkgs/tools/filesystems/nixpart/0.4/dmraid.nix b/pkgs/tools/filesystems/nixpart/0.4/dmraid.nix
-index a4dcb408e058..fd6088891023 100644
---- a/pkgs/tools/filesystems/nixpart/0.4/dmraid.nix
-+++ b/pkgs/tools/filesystems/nixpart/0.4/dmraid.nix
-@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "dmraid-1.0.0.rc15";
+     maintainers = [ maintainers.xeji ];
+     platforms = platforms.linux;
+diff --git a/pkgs/development/libraries/spice-protocol/default.nix b/pkgs/development/libraries/spice-protocol/default.nix
+index fc337f22b56f..08c92ee9ea48 100644
+--- a/pkgs/development/libraries/spice-protocol/default.nix
++++ b/pkgs/development/libraries/spice-protocol/default.nix
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
  
-   src = fetchurl {
--    url = "http://people.redhat.com/~heinzm/sw/dmraid/src/old/${name}.tar.bz2";
-+    url = "https://people.redhat.com/~heinzm/sw/dmraid/src/old/${name}.tar.bz2";
-     sha256 = "01bcaq0sc329ghgj7f182xws7jgjpdc41bvris8fsiprnxc7511h";
-   };
+   meta = with stdenv.lib; {
+     description = "Protocol headers for the SPICE protocol";
+-    homepage = http://www.spice-space.org;
++    homepage = https://www.spice-space.org/;
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bluescreen303 ];
+     platforms = platforms.linux;
+diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+index e9b12d169849..dadbe57dccdd 100644
+--- a/pkgs/development/libraries/spice/default.nix
++++ b/pkgs/development/libraries/spice/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+       VD-Interfaces. The VD-Interfaces (VDI) enable both ends of the solution to be easily
+       utilized by a third-party component.
+     '';
+-    homepage = http://www.spice-space.org/;
++    homepage = https://www.spice-space.org/;
+     license = licenses.lgpl21;
  
+     maintainers = [ maintainers.bluescreen303 ];
