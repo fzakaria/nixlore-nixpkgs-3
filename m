@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Sage refactor
-Date: Sat, 24 Nov 2018 21:59:00 +0000
-Message-ID: <50998.c441398390@nixpkgs.nixlore.dev>
+Date: Sat, 24 Nov 2018 21:59:16 +0000
+Message-ID: <50998.c441398410@nixpkgs.nixlore.dev>
 In-Reply-To: <50998@nixpkgs.nixlore.dev>
 References: <50998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50998#issuecomment-441398390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50998#issuecomment-441398410
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50998&attempt_id=ad8ad4e1-971a-4ed7-9909-9771c2e6c713)
+No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50998&attempt_id=6ece9cb5-6769-40be-97cd-558e7785cbfc)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: "sage.tests.override, {, longTests, =, false;, }"
+The following builds were skipped because they don't evaluate on x86_64-linux: "sage.tests.override, {, longTests, =, false;, }"
 
 Partial log (click to expand)
 ```
