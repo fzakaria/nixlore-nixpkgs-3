@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dfc: 3.0.5 -> 3.1.1
-Date: Sat, 24 Nov 2018 19:34:20 +0000
-Message-ID: <50991.c441390619@nixpkgs.nixlore.dev>
-In-Reply-To: <50991@nixpkgs.nixlore.dev>
-References: <50991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
+Date: Sat, 24 Nov 2018 19:40:16 +0000
+Message-ID: <50900.c441390962@nixpkgs.nixlore.dev>
+In-Reply-To: <50900@nixpkgs.nixlore.dev>
+References: <50900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50991#issuecomment-441390619
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441390962
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50991&attempt_id=147756f6-ee55-41c9-b900-9b39d8828020)
-
-Attempted: dfc
-
-Partial log (click to expand)
+When I try to open this I get the following error message:
 ```
--- Installing: /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1/share/locale/nl/LC_MESSAGES/dfc.mo
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1
-shrinking /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1/bin/dfc
-gzipping man pages under /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1/share/man/
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1/bin
-patching script interpreter paths in /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1
-checking for references to /build in /nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1...
-/nix/store/gcr24wd0na3qg957q671f1r90k8bpdjx-dfc-3.1.1
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/sxbibflcy8kl659mc2vxr7p8pkpy36bm-python-2.7.15-env/lib/python2.7/site-packages/drmaa/__init__.py", line 65, in <module>
+    from .session import JobInfo, JobTemplate, Session
+  File "/nix/store/sxbibflcy8kl659mc2vxr7p8pkpy36bm-python-2.7.15-env/lib/python2.7/site-packages/drmaa/session.py", line 39, in <module>
+    from drmaa.helpers import (adapt_rusage, Attribute, attribute_names_iterator,
+  File "/nix/store/sxbibflcy8kl659mc2vxr7p8pkpy36bm-python-2.7.15-env/lib/python2.7/site-packages/drmaa/helpers.py", line 36, in <module>
+    from drmaa.wrappers import (drmaa_attr_names_t, drmaa_attr_values_t,
+  File "/nix/store/sxbibflcy8kl659mc2vxr7p8pkpy36bm-python-2.7.15-env/lib/python2.7/site-packages/drmaa/wrappers.py", line 54, in <module>
+    '{0}').format(_drmaa_lib_env_name))
+RuntimeError: Could not find drmaa library.  Please specify its full path using the environment variable DRMAA_LIBRARY_PATH
 ```
+As we aim to produce pure package builds I'd suggest to patch the software to ensure that `libdrmaa` can be found by the python module.
