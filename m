@@ -1,26 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
-Date: Sat, 24 Nov 2018 00:24:49 +0000
-Message-ID: <50965.c441332557@nixpkgs.nixlore.dev>
-In-Reply-To: <50965@nixpkgs.nixlore.dev>
-References: <50965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizinc: 2.2.1 -> 2.2.3
+Date: Sat, 24 Nov 2018 00:24:57 +0000
+Message-ID: <50975.c441332566@nixpkgs.nixlore.dev>
+In-Reply-To: <50975@nixpkgs.nixlore.dev>
+References: <50975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#issuecomment-441332557
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50975#issuecomment-441332566
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The project uses go modules - I did not find an automated solution to convert the go module files into deps.nix, so I first converted it to use dep, then used to dep2nix to generate the deps.nix.
-Still had to do some manual tweaking to make it build, however, as golang.org/x/sys was not included in deps.nix by some reason.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50975&attempt_id=d1b235bb-d972-48b3-b727-e8793aeb25a0)
 
-To be fair that sounds kind of scary :smile: 
-I'm not sure if anything is being done for the new go modules stuff.
+Attempted: minizinc
 
-Tried to build it and got
+Partial log (click to expand)
 ```
-fixed-output derivation produced path '/nix/store/ll9hiknw3w3n4l3l0in3fff0p52wmraq-geoip2-golang-7118115' with sha256 hash '0d3kykb1xqh4a1qkpsbl7bbk1pcffshj2dvp5b3xrhyvxfs2cdxs' instead of the expected hash '0zpgpz577rghvgis6ji9l99pq87z5izbgzmnbyn3dy533bayrgpw'
+moving /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/doc to /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/share/doc
+shrinking RPATHs of ELF executables and libraries in /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3
+shrinking /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/bin/mzn2fzn
+shrinking /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/bin/minizinc
+shrinking /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/bin/mzn2doc
+shrinking /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/bin/solns2out
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/lib  /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3/bin
+patching script interpreter paths in /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3
+checking for references to /build in /nix/store/0yrlzk3378js5j6i4yra4qwix5d64fpr-minizinc-2.2.3...
 ```
-
-So I think one of the hashes in the `deps.nix` is wrong.
