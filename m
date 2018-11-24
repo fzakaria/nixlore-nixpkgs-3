@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperfine: 1.3.0 -> 1.4.0
-Date: Sat, 24 Nov 2018 01:26:12 +0000
-Message-ID: <50970.merged.1543022772@nixpkgs.nixlore.dev>
-In-Reply-To: <50970@nixpkgs.nixlore.dev>
-References: <50970@nixpkgs.nixlore.dev>
+Subject: Re: Impure GNU specific sed usage
+Date: Sat, 24 Nov 2018 01:40:01 +0000
+Message-ID: <50952.closed.1543023601@nixpkgs.nixlore.dev>
+In-Reply-To: <50952@nixpkgs.nixlore.dev>
+References: <50952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50970
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50952
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af9ba3758fe4061ca755ae3a1baee17800c09d9f.
+Closed.
