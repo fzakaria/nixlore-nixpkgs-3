@@ -1,22 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rspamd: add hyperscan, drop obsoleted dependencies
-Date: Fri, 23 Nov 2018 22:21:27 +0000
-Message-ID: <49915.c441324592@nixpkgs.nixlore.dev>
-In-Reply-To: <49915@nixpkgs.nixlore.dev>
-References: <49915@nixpkgs.nixlore.dev>
+Date: Sat, 24 Nov 2018 01:18:52 +0000
+Message-ID: <49915.rc236029099@nixpkgs.nixlore.dev>
+In-Reply-To: <49915.rc236009257@nixpkgs.nixlore.dev>
+References: <49915@nixpkgs.nixlore.dev> <49915.rc236009257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#issuecomment-441324592
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49915#discussion_r236029099
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem for building hyperscan on x64-linux
+> diff --git a/pkgs/development/libraries/hyperscan/default.nix b/pkgs/development/libraries/hyperscan/default.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +
+> +  buildInputs = [ boost ];
+> +  nativeBuildInputs = [ cmake ragel python27 ];
+> +
+> +  cmakeFlags = [
+> +    "-DFAT_RUNTIME=ON"
+> +    "-DBUILD_AVX512=ON"
+> +    "-DBUILD_STATIC_AND_SHARED=ON"
 
-```shell
-Result in /[...]/nox-review-_kylyhod
-total 0
-lrwxrwxrwx 1 zzzz users 56 23 nov.  21:23 result -> /nix/store/yn5rqbk5spf3s52khk76szjbk2b81134-rspamd-1.8.1
-lrwxrwxrwx 1 zzzz users 59 23 nov.  21:23 result-2 -> /nix/store/d4m0im5a8dnh6gb2cqr6vlpnn59slnnm-hyperscan-5.0.0
-```
+I understand that -DBUILD_SHARED_LIBS=ON and -DBUILD_STATIC_LIBS=ON side by side is more readable, but it don't produce static libraries in this case. Their CMakeFIle looks pretty non-standard.
