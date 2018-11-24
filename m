@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Sage refactor
-Date: Sat, 24 Nov 2018 22:30:10 +0000
-Message-ID: <50998.c441400025@nixpkgs.nixlore.dev>
-In-Reply-To: <50998@nixpkgs.nixlore.dev>
-References: <50998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyproj: 1.9.5.1 -> unstable-2018-11-13
+Date: Sat, 24 Nov 2018 22:33:44 +0000
+Message-ID: <50982.c441400179@nixpkgs.nixlore.dev>
+In-Reply-To: <50982@nixpkgs.nixlore.dev>
+References: <50982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50998#issuecomment-441400025
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50982#issuecomment-441400179
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50998&attempt_id=3b7c6288-fabc-494c-acf2-a3f9070e6855)
-
-The following builds were skipped because they don't evaluate on aarch64-linux: sage
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@GrahamcOfBorg build pythonPackages.geopandas python3Packages.geopandas
