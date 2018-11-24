@@ -1,35 +1,33 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "Jean-Philippe Cugnet" <jean-philippe@cugnet.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] erlangR21: 21.1.2 -> 21.1.3
-Date: Sat, 24 Nov 2018 11:32:12 +0000
-Message-ID: <50981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] erlangR21: 21.1.2 -> 21.1.3
+Date: Sat, 24 Nov 2018 11:32:13 +0000
+Message-ID: <50981.patch.48518b481d6f@nixpkgs.nixlore.dev>
+In-Reply-To: <50981@nixpkgs.nixlore.dev>
+References: <50981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50981/commits/48518b481d6f3f8ae0114d00a54fd086575c3984
 X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-An new version is available
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/R21.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50981
-base-commit: 6dbf15d627ecd1a18bf965000c86b63b70629ac6
+diff --git a/pkgs/development/interpreters/erlang/R21.nix b/pkgs/development/interpreters/erlang/R21.nix
+index 1ca652eed660..965845c5a33a 100644
+--- a/pkgs/development/interpreters/erlang/R21.nix
++++ b/pkgs/development/interpreters/erlang/R21.nix
+@@ -1,8 +1,8 @@
+ { mkDerivation }:
+ 
+ mkDerivation rec {
+-  version = "21.1.2";
+-  sha256 = "0kn6ghr151b1qmbazc1c8k1r0wpsrqh9l3wrhfyxix3ld5yc3a5c";
++  version = "21.1.3";
++  sha256 = "0374qpafrpnfspsvjaa3sgs0h8ryi3ah8fvmr7dm7zsmgb4ihdsg";
+ 
+   prePatch = ''
+     substituteInPlace configure.in --replace '`sw_vers -productVersion`' '10.10'
