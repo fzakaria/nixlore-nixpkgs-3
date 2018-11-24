@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyCA: init at 2.1
-Date: Sat, 24 Nov 2018 09:55:50 +0000
-Message-ID: <50834.rc236037590@nixpkgs.nixlore.dev>
-In-Reply-To: <50834.rc236032337@nixpkgs.nixlore.dev>
-References: <50834@nixpkgs.nixlore.dev> <50834.rc236032337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rustfmt: 0.9.0 -> 0.99.5
+Date: Sat, 24 Nov 2018 10:02:05 +0000
+Message-ID: <50960.c441356511@nixpkgs.nixlore.dev>
+In-Reply-To: <50960@nixpkgs.nixlore.dev>
+References: <50960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50834#discussion_r236037590
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50960#issuecomment-441356511
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/pyca/default.nix b/pkgs/applications/video/pyca/default.nix
-> @@ -0,0 +1,27 @@
-> +{ stdenv, buildPythonApplication, fetchFromGitHub, pycurl, dateutil, configobj, sqlalchemy, sdnotify, flask }:
-> +
-> +buildPythonApplication rec {
-> +  pname = "pyCA";
-
-I mean't that derivation names should be lowercase as per the documentation.
+The rust error is hopefully fixed, when we merge: https://github.com/NixOS/nixpkgs/pull/50876
