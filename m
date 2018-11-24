@@ -1,59 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
-Date: Sat, 24 Nov 2018 16:03:49 +0000
-Message-ID: <50986.patch.b6c96c6419a7@nixpkgs.nixlore.dev>
-In-Reply-To: <50986@nixpkgs.nixlore.dev>
-References: <50986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi-cli: Init at 1.1.1
+Date: Sat, 24 Nov 2018 16:24:24 +0000
+Message-ID: <50892.rc236046966@nixpkgs.nixlore.dev>
+In-Reply-To: <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
+References: <50892@nixpkgs.nixlore.dev> <50892.patch.0da6575a63d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986/commits/b6c96c6419a71ff3cd50d0e6b5c0bf370503eee6
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892#discussion_r236046966
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/dovecot/default.nix                    | 4 ++--
- pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, makeWrapper, curl, bash, jq, youtube-dl, gnome3 }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "1.1.1";
+> +  name = "kodi-cli";
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index f80a01e20f88..6c6ddf651e62 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -9,7 +9,7 @@
- }:
- 
- stdenv.mkDerivation rec {
--  name = "dovecot-2.3.3";
-+  name = "dovecot-2.3.4";
- 
-   nativeBuildInputs = [ perl pkgconfig ];
-   buildInputs =
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dovecot.org/releases/2.3/${name}.tar.gz";
--    sha256 = "13kd0rxdg9scwnx6n24p6mv8p6dyh7v8s7sqv55gp2i54pp2gbqm";
-+    sha256 = "01ggzf7b3jpl89mjiqr7xbpbs181g2gjf6wzg70qaqfzz3ppc6yr";
-   };
- 
-   preConfigure = ''
-diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index a0b03193729a..73d6b5d593c9 100644
---- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-+++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "dovecot-pigeonhole-${version}";
--  version = "0.5.3";
-+  version = "0.5.4";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/2.3/dovecot-2.3-pigeonhole-${version}.tar.gz";
--    sha256 = "08i6vw6k2v906s4sc6wl9ffpz6blzdga6vglqpqjm7jzq10jfbz0";
-+    sha256 = "05l5y0gc8ycswdbl58j7kbx5gq1z7mjkazjccmgbq6h0gbk9jyal";
-   };
- 
-   buildInputs = [ dovecot openssl ];
+```suggestion
+  pname = "kodi-cli";
+```
+
+then `name` will be made to be `"${pname}-${version}"`
