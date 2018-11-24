@@ -1,27 +1,31 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sat, 24 Nov 2018 23:15:41 +0000
-Message-ID: <50951.rc236056039@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236054134@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236054134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyproj: 1.9.5.1 -> unstable-2018-11-13
+Date: Sat, 24 Nov 2018 23:18:31 +0000
+Message-ID: <50982.c441402978@nixpkgs.nixlore.dev>
+In-Reply-To: <50982@nixpkgs.nixlore.dev>
+References: <50982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236056039
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50982#issuecomment-441402978
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snug/default.nix b/pkgs/development/python-modules/snug/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "15h74q6q4w960jfiyrj9zly65rizcqf15yknigj6dfyrla146zg4";
-> +  };
-> +
-> +  buildInputs = [ glibcLocales ];
-> +  LC_ALL = "en_US.UTF-8";
-> +
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50982&attempt_id=734841f2-1e50-45f0-936f-f4cc379bc5fa)
 
-Oh, I used isPy35 and isPy34, too, even though I don't think those versions are even available. Hope that's OK
+Attempted: pythonPackages.geopandas, python3Packages.geopandas
+
+Partial log (click to expand)
+```
+    result = overlay(df1, df2, how=how, use_sindex=use_sindex)
+
+geopandas/tests/test_types.py::TestSeries::()::test_select
+  /build/source/geopandas/geoseries.py:131: FutureWarning: 'select' is deprecated and will be removed in a future release. You can use .loc[labels.map(crit)] as a replacement
+    val = getattr(super(GeoSeries, self), mtd)(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+ 301 passed, 14 skipped, 1 deselected, 7 xfailed, 38 warnings in 109.38 seconds
+pytestcachePhase
+error: build of '/nix/store/kwqxss6fidlks2i3vrwfiqkhkj2f7252-python3.7-geopandas-0.4.0.drv' failed
+```
