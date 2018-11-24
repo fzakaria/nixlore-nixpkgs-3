@@ -1,192 +1,33 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/redshift: rework to use config files
-Date: Sat, 24 Nov 2018 05:25:23 +0000
-Message-ID: <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <50979@nixpkgs.nixlore.dev>
-References: <50979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grpc, pythonPackges.grpcio, pythonPackages.grpcio-tools: update to 1.16.1
+Date: Sat, 24 Nov 2018 05:29:08 +0000
+Message-ID: <50672.c441345000@nixpkgs.nixlore.dev>
+In-Reply-To: <50672@nixpkgs.nixlore.dev>
+References: <50672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979/commits/3eb1de3fb4a3f354712360531624c065dfa5481d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50672#issuecomment-441345000
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also uses an earlier target for the drm adjustment method,
-and allows using dawn / dusk time even if a location provider is set
----
- nixos/modules/services/x11/redshift.nix | 120 ++++++++++++------------
- 1 file changed, 62 insertions(+), 58 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50672&attempt_id=6ac7eefe-c58c-4bf5-bdce-8c0137f6b490)
 
-diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-index 21b0b33553ac..12e7b58d5847 100644
---- a/nixos/modules/services/x11/redshift.nix
-+++ b/nixos/modules/services/x11/redshift.nix
-@@ -1,4 +1,4 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, pkgs, options, ... }:
- 
- with lib;
- 
-@@ -7,6 +7,10 @@ let
-   cfg = config.services.redshift;
-   lcfg = config.location;
- 
-+  target = if (cfg.settings.redshift.adjustment-method or null) == "drm" then "basic.target" else "graphical-session.target";
-+
-+  generatedConfig = pkgs.writeText "redshift-generated.conf" (generators.toINI {} cfg.settings);
-+
- in {
- 
-   imports = [
-@@ -23,7 +27,14 @@ in {
-           throw "services.redshift.longitude is set to null, you can remove this"
-           else builtins.fromJSON value))
-     (mkRenamedOptionModule [ "services" "redshift" "provider" ] [ "location" "provider" ])
--  ];
-+    (mkRemovedOptionModule [ "services" "redshift" "extraOptions" ] "All Redshift configuration is now available through services.redshift.settings instead.")
-+  ] ++
-+  (map (option: mkRenamedOptionModule ([ "services" "redshift" ] ++ option.old) [ "services" "redshift" "settings" "redshift" option.new ]) [
-+      { old = [ "temperature" "day" ];    new = "temp-day"; }
-+      { old = [ "temperature" "night" ];  new = "temp-night"; }
-+      { old = [ "brightness" "day" ];     new = "brightness-day"; }
-+      { old = [ "brightness" "night" ];   new = "brightness-night"; }
-+    ]);
- 
-   options.services.redshift = {
-     enable = mkOption {
-@@ -35,42 +46,41 @@ in {
-       '';
-     };
- 
--    temperature = {
--      day = mkOption {
--        type = types.int;
--        default = 5500;
--        description = ''
--          Colour temperature to use during the day, between
--          <literal>1000</literal> and <literal>25000</literal> K.
--        '';
--      };
--      night = mkOption {
--        type = types.int;
--        default = 3700;
--        description = ''
--          Colour temperature to use at night, between
--          <literal>1000</literal> and <literal>25000</literal> K.
--        '';
--      };
-+    settings = mkOption {
-+      type = with types; attrsOf (attrsOf (nullOr (oneOf [ str float bool int ])));
-+      default = {};
-+      description = ''
-+        The configuration to pass to redshift.
-+        See <command>man redshift</command> under the section
-+        CONFIGURATION FILE for options.
-+      '';
-+      example = literalExample ''{
-+        redshift = {
-+          dawn-time = "05:00-06:00";
-+          dusk-time = "22:00-23:00";
-+          temp-night = 3000;
-+        };
-+      };'';
-+      apply = c:
-+        if !(c ? redshift.dawn-time || c ? redshift.dusk-time) && !(c ? redshift.location-provider) && options.locations.provider.isDefined then
-+          c // {
-+            redshift.location-provider = lcfg.provider;
-+          }
-+        else
-+          c;
-     };
- 
--    brightness = {
--      day = mkOption {
--        type = types.str;
--        default = "1";
--        description = ''
--          Screen brightness to apply during the day,
--          between <literal>0.1</literal> and <literal>1.0</literal>.
--        '';
--      };
--      night = mkOption {
--        type = types.str;
--        default = "1";
--        description = ''
--          Screen brightness to apply during the night,
--          between <literal>0.1</literal> and <literal>1.0</literal>.
--        '';
--      };
-+    configFile = mkOption {
-+      type = types.path;
-+      example = "~/.config/redshift/redshift.conf";
-+      description = ''
-+        Configuration file for redshift. It is recommended to use the
-+        <option>settings</option> option instead.
-+        </para>
-+        <para>
-+        Setting this option will override any configuration file auto-generated
-+        through the <option>settings</option> option.
-+      '';
-     };
- 
-     package = mkOption {
-@@ -82,18 +92,21 @@ in {
-       '';
-     };
- 
--    extraOptions = mkOption {
--      type = types.listOf types.str;
--      default = [];
--      example = [ "-v" "-m randr" ];
--      description = ''
--        Additional command-line arguments to pass to
--        <command>redshift</command>.
--      '';
--    };
-   };
- 
-   config = mkIf cfg.enable {
-+    services.redshift.configFile = mkDefault generatedConfig;
-+
-+    assertions = mkIf (cfg.configFile == generatedConfig) [ {
-+        assertion = (cfg.settings ? redshift.dawn-time) == (cfg.settings ? redshift.dusk-time);
-+        message = "Time of dawn and time of dusk must be provided together.";
-+    } ];
-+
-+    services.redshift.settings.manual = {
-+      lat = mkIf options.location.latitude.isDefined lcfg.latitude;
-+      lon = mkIf options.location.longitude.isDefined lcfg.longitude;
-+    };
-+
-     # needed so that .desktop files are installed, which geoclue cares about
-     environment.systemPackages = [ cfg.package ];
- 
-@@ -102,23 +115,14 @@ in {
-       isSystem = true;
-     };
- 
--    systemd.user.services.redshift =
--    let
--      providerString = if lcfg.provider == "manual"
--        then "${toString lcfg.latitude}:${toString lcfg.longitude}"
--        else lcfg.provider;
--    in
--    {
-+    systemd.user.services.redshift = {
-       description = "Redshift colour temperature adjuster";
--      wantedBy = [ "graphical-session.target" ];
--      partOf = [ "graphical-session.target" ];
-+      wantedBy = [ target ];
-+      partOf = [ target ];
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/redshift \
--            -l ${providerString} \
--            -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
--            -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
--            ${lib.strings.concatStringsSep " " cfg.extraOptions}
-+            -c ${cfg.configFile}
-         '';
-         RestartSec = 3;
-         Restart = "always";
+Attempted: grpc, pythonPackages.grpcio, python3Packages.grpcio, pythonPackages.grpcio-tools, python3Packages.grpcio-tools, pythonPackages.tensorflow
+
+The following builds were skipped because they don't evaluate on aarch64-linux: python3Packages.tensorflow
+
+Partial log (click to expand)
+```
+Successfully installed grpcio-tools-1.16.1
+/build/grpcio-tools-1.16.1
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/ry731msk6pg91z8w4f00466x91nnz3fg-python2.7-grpcio-tools-1.16.1
+shrinking /nix/store/ry731msk6pg91z8w4f00466x91nnz3fg-python2.7-grpcio-tools-1.16.1/lib/python2.7/site-packages/grpc_tools/_protoc_compiler.so
+strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ry731msk6pg91z8w4f00466x91nnz3fg-python2.7-grpcio-tools-1.16.1/lib
+patching script interpreter paths in /nix/store/ry731msk6pg91z8w4f00466x91nnz3fg-python2.7-grpcio-tools-1.16.1
+checking for references to /build in /nix/store/ry731msk6pg91z8w4f00466x91nnz3fg-python2.7-grpcio-tools-1.16.1...
+error: build of '/nix/store/3gqx3df2phy3k6q4x36026d5n6jj1vk1-python2.7-tensorflow-1.11.0.drv', '/nix/store/9s1waiq82jhxickkalgkj7s9hj0kg4ys-python3.7-grpcio-1.16.1.drv', '/nix/store/nk79bwv061kgvkjd6jiynv75hlk344bm-python3.7-grpcio-tools-1.16.1.drv' failed
+```
