@@ -1,17 +1,18 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
-Date: Sat, 24 Nov 2018 01:04:24 +0000
-Message-ID: <50965.c441334604@nixpkgs.nixlore.dev>
-In-Reply-To: <50965@nixpkgs.nixlore.dev>
-References: <50965@nixpkgs.nixlore.dev>
+Subject: Re: Impure GNU specific sed usage
+Date: Sat, 24 Nov 2018 01:05:43 +0000
+Message-ID: <50952.c441334659@nixpkgs.nixlore.dev>
+In-Reply-To: <50952@nixpkgs.nixlore.dev>
+References: <50952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#issuecomment-441334604
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50952#issuecomment-441334659
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corrected the hash manually just to test with https://github.com/rvolosatovs/infrastructure/blob/fae0779f897a527a628f5faeca88bcb61df12be4/nixos/echoip.nix#L17 and it does work.
+sed should be an alias for gnused. I think the only times you have to worry about non-GNU tools is:
 
-A NixOS module would be nice too, but it's not required.
+- In the unpack-bootstrap-tools.sh script
+- Bootstrapping when using the native stdenv
