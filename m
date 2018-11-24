@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sat, 24 Nov 2018 21:26:06 +0000
-Message-ID: <50951.rc236054134@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.patch.440f19a36fee@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.patch.440f19a36fee@nixpkgs.nixlore.dev>
+Date: Sat, 24 Nov 2018 21:29:14 +0000
+Message-ID: <50951.rc236054195@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236054134@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236054134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236054134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236054195
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  LC_ALL = "en_US.UTF-8";
 > +
 
-Tests aren't being ran for snug https://github.com/ariebovenberg/snug/tree/master/tests
+We're also going to need to add these as inputs dependent on a whether it's that python interpreter version https://github.com/ariebovenberg/snug/blob/ce0e1ee4a984ee5beab3f7477baff1dff483c44d/setup.py#L42
