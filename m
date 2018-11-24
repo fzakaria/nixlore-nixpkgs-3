@@ -1,44 +1,31 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome3.updateScript: reuse gnome-update-script
-Date: Sat, 24 Nov 2018 00:36:00 +0000
-Message-ID: <50977.patch.30f090ff7b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <50977@nixpkgs.nixlore.dev>
-References: <50977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixman: 0.34.0 -> 0.36.0
+Date: Sat, 24 Nov 2018 00:37:40 +0000
+Message-ID: <50971.c441333158@nixpkgs.nixlore.dev>
+In-Reply-To: <50971@nixpkgs.nixlore.dev>
+References: <50971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50977/commits/30f090ff7b3bc35dc36ae2d47ff96a022af5f25d
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50971#issuecomment-441333158
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/update.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50971&attempt_id=5a011d57-012a-4f69-a904-e051dfcdf5cd)
 
-diff --git a/pkgs/desktops/gnome-3/update.nix b/pkgs/desktops/gnome-3/update.nix
-index 216ae9cb8b38..2ee72d46993d 100644
---- a/pkgs/desktops/gnome-3/update.nix
-+++ b/pkgs/desktops/gnome-3/update.nix
-@@ -3,10 +3,14 @@
- 
- let
-   python = python3.withPackages (p: [ p.requests ]);
--in writeScript "update-${packageName}" ''
--  #!${stdenv.shell}
--  set -o errexit
--  PATH=${lib.makeBinPath [ common-updater-scripts coreutils gnugrep gnused python ]}
--  latest_tag=$(python "${./find-latest-version.py}" "${packageName}" "${versionPolicy}" "stable")
--  update-source-version "${attrPath}" "$latest_tag"
--''
-+  updateScript = writeScript "gnome-update-script" ''
-+    #!${stdenv.shell}
-+    set -o errexit
-+    package_name="$1"
-+    attr_path="$2"
-+    version_policy="$3"
-+    PATH=${lib.makeBinPath [ common-updater-scripts coreutils gnugrep gnused python ]}
-+    latest_tag=$(python "${./find-latest-version.py}" "$package_name" "$version_policy" "stable")
-+    update-source-version "$attr_path" "$latest_tag"
-+  '';
-+in [ updateScript packageName attrPath versionPolicy ]
+Attempted: pixman
+
+Partial log (click to expand)
+```
+make[2]: Leaving directory '/build/pixman-0.36.0'
+make[1]: Leaving directory '/build/pixman-0.36.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0
+shrinking /nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0/lib/libpixman-1.so.0.36.0
+strip is /nix/store/yyx28sl7a9n4xs9f82v0llpvrmryanan-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0/lib
+patching script interpreter paths in /nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0
+checking for references to /build/ in /nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0...
+/nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0
+```
