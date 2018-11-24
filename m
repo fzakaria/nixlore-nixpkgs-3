@@ -1,39 +1,33 @@
-From: "seanparsons" <seanparsons@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Electron 3.0.5 crashes out with GLib-GIO-ERROR when launching open file dialog.
-Date: Sat, 24 Nov 2018 15:16:58 +0000
-Message-ID: <50985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
+Date: Sat, 24 Nov 2018 16:03:48 +0000
+Message-ID: <50986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50985
-X-GitHub-Login: seanparsons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Electron 3.0.5 from latest nixpkgs bombs out with the following error when the open file dialog is attempted to be displayed from within an Electron app:
+###### Things done
 
-`(electron:28153): GLib-GIO-ERROR **: 15:06:08.283: No GSettings schemas are installed on the system`
-
-Previously with the 1.8.2 version this did not occur.
-
-### Steps to reproduce
-
-In my case I'm using a shell.nix file triggered from direnv to pull Electron onto my path for a particular shell session. An Electron application which uses the `showOpenDialog` function to trigger the open file dialog (I assume any dialog also triggers this) would be needed, as the Electron binary itself will start fine and load the web content with no problem.
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.03.133295.c56ede78a08 (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(sean): `""`
- - channels(root): `"nixos-18.03"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/50985
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50986
+base-commit: 56cad36f7541dfb906b1ecc8858c73da4fbd1010
