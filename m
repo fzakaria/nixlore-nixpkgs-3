@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Sat, 24 Nov 2018 11:45:55 +0000
-Message-ID: <50835.c441362110@nixpkgs.nixlore.dev>
-In-Reply-To: <50835@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev>
+Subject: Re: Matplotlib 2.2.3 fails to launch a plot window, under SageMath 8.4
+Date: Sat, 24 Nov 2018 11:48:45 +0000
+Message-ID: <50959.c441362240@nixpkgs.nixlore.dev>
+In-Reply-To: <50959@nixpkgs.nixlore.dev>
+References: <50959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-441362110
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50959#issuecomment-441362240
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=32797463-ac31-40e9-8027-1a40d8a0f7c3)
+@fusion809 that is right, it won't be removed until its a complete replacement. There is an increasing push in that direction currently though. One of the reasons is that nobody wants to port the sage notebook to python3 and python3 compatibility is planned soon-ish (given the [deadline](https://pythonclock.org/)).
 
-Attempted: go_1_11
-
-Partial log (click to expand)
-```
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-/nix/store/vam7x53xk3b63yg5rvmrshqr6pn2ln01-go-1.11.2
-```
+Reopening because the matplotlib issue is still around, even though there is a workaround.
