@@ -1,41 +1,37 @@
-From: "timor" <timor.dd@googlemail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmtp: 1.1.15 -> 1.1.16
-Date: Sat, 24 Nov 2018 18:06:01 +0000
-Message-ID: <50988.patch.5be73b4b1df0@nixpkgs.nixlore.dev>
-In-Reply-To: <50988@nixpkgs.nixlore.dev>
-References: <50988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Treewide: use HTTPS for repo.or.cz and SF.net
+Date: Sat, 24 Nov 2018 18:25:01 +0000
+Message-ID: <50989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50988/commits/5be73b4b1df0185f99dca89adef313a075522faa
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50989
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the problem of connecting android phones via MTP in kde/dolphin.
+###### Motivation for this change
 
-Original Bug description: https://bugs.kde.org/show_bug.cgi?id=387454
+https://repo.or.cz/ repo now uses a trusted Let's Encrypt certificate and http:// redirects to https://
 
-(cherry picked from commit 79f148c2e0c12a41f377dcf6b5e74022de28857c)
+\+ replaced links to SourceForge still using `http://`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/libmtp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
-index c3061626a6ae..43e3ac7784bc 100644
---- a/pkgs/development/libraries/libmtp/default.nix
-+++ b/pkgs/development/libraries/libmtp/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, pkgconfig, libusb1, libiconv }:
- 
- stdenv.mkDerivation rec {
--  name = "libmtp-1.1.15";
-+  name = "libmtp-1.1.16";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libmtp/${name}.tar.gz";
--    sha256 = "089h79nkz7wcr3lbqi7025l8p75hbp0aigxk3wdk2zkm8q5r0h6h";
-+    sha256 = "185vh9bds6dcy00ycggg69g4v7m3api40zv8vrcfb3fk3vfzjs2v";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50989
+base-commit: a33ee551ce2a9e5ec2b788f1e82008693d116693
