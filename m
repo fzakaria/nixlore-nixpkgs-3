@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: add updateScript to passthru
-Date: Sat, 24 Nov 2018 13:58:29 +0000
-Message-ID: <50983.rc236043280@nixpkgs.nixlore.dev>
-In-Reply-To: <50983.rc236041527@nixpkgs.nixlore.dev>
-References: <50983@nixpkgs.nixlore.dev> <50983.rc236041527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kodi-cli: Init at 1.1.1
+Date: Sat, 24 Nov 2018 14:10:58 +0000
+Message-ID: <50892.rc236043541@nixpkgs.nixlore.dev>
+In-Reply-To: <50892.rc236014749@nixpkgs.nixlore.dev>
+References: <50892@nixpkgs.nixlore.dev> <50892.rc236014749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50983#discussion_r236043280
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50892#discussion_r236043541
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -106,4 +108,13 @@ toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attrs [
+> diff --git a/pkgs/applications/video/kodi-cli/default.nix b/pkgs/applications/video/kodi-cli/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> -}))
-> +}));
+> +  buildInputs = [ makeWrapper ];
 > +
-> +passthru = {
-> +  updateScript = let
-> +    filename = builtins.head (lib.splitString ":" self.meta.position);
-> +  in writeScript "update-python" ''
-> +    ${update-python-libraries} ${filename} --commit
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp -a kodi-cli $out/bin
+> +    wrapProgram $out/bin/kodi-cli --prefix PATH : ${stdenv.lib.makeBinPath [ curl bash ]}
+> +    cp -a playlist_to_kodi $out/bin
+> +    wrapProgram $out/bin/playlist_to_kodi --prefix PATH : ${stdenv.lib.makeBinPath [ curl bash gnome3.zenity jq youtube-dl]}
 
-Yes, I agree.
+Rightly so :+1:
