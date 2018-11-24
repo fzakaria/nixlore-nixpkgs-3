@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mailcap: init at 2.1.48
-Date: Sat, 24 Nov 2018 17:30:10 +0000
-Message-ID: <50987.c441382972@nixpkgs.nixlore.dev>
+Date: Sat, 24 Nov 2018 17:30:33 +0000
+Message-ID: <50987.c441383001@nixpkgs.nixlore.dev>
 In-Reply-To: <50987@nixpkgs.nixlore.dev>
 References: <50987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50987#issuecomment-441382972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50987#issuecomment-441383001
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50987&attempt_id=97abe7e7-2ec1-48e6-8398-34e268378e1e)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50987&attempt_id=5ca55ea0-c769-4caa-86df-65194a1bd0da)
 
 Attempted: mailcap
 
