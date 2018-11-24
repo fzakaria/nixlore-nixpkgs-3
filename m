@@ -1,15 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 3.0.5 crashes out with GLib-GIO-ERROR when launching open file dialog.
-Date: Sat, 24 Nov 2018 16:53:25 +0000
-Message-ID: <50985.c441380740@nixpkgs.nixlore.dev>
-In-Reply-To: <50985@nixpkgs.nixlore.dev>
-References: <50985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailcap: init at 2.1.48
+Date: Sat, 24 Nov 2018 17:16:57 +0000
+Message-ID: <50987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50985#issuecomment-441380740
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50987
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Electron now uses GTK3, which requires `${gtk3}/share/gsettings-schemas/${gtk3.name}` and `${gsettings-desktop-schemas}/share/gsettings-schemas/${gnome3.gsettings-desktop-schemas.name}` in `XDG_DATA_DIRS`. Adding `wrapGAppsHook` to `nativeBuildInputs` will do that for you.
+###### Motivation for this change
+
+Helper application and MIME type associations for file types (made to be fixed-output).
+Provides a fresher `mime.types` than pkg `mime-types` v9 which dates back to 2012-10-05
+It lives under `${mailcap.out}/etc/`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50987
+base-commit: 56cad36f7541dfb906b1ecc8858c73da4fbd1010
