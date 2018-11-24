@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang: respect TERMINFO_DIRS and ignore FHS paths
-Date: Sat, 24 Nov 2018 11:02:00 +0000
-Message-ID: <50976.c441359642@nixpkgs.nixlore.dev>
-In-Reply-To: <50976@nixpkgs.nixlore.dev>
-References: <50976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Go cross compilation
+Date: Sat, 24 Nov 2018 11:04:30 +0000
+Message-ID: <50835.c441359764@nixpkgs.nixlore.dev>
+In-Reply-To: <50835@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50976#issuecomment-441359642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#issuecomment-441359764
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50976&attempt_id=4715677f-8a46-4348-b72d-81cab9d5f63f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50835&attempt_id=7af9e91a-696d-477d-b257-7eac9d501ae0)
 
-Attempted: slang
+Attempted: go_1_11
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/q2xzzdrk5f3aamplvv81isrzh5k5930x-clang-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/ns60bj3pm5hy9z30882l0j5sw90yvp3v-compiler-rt-5.0.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nyyjs5lbq9w2mgvvc29di4b780qzgp7a-cctools-binutils-darwin.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/nx05yjf0hk158jxpvhfdq9jca8awjhlm-cctools-binutils-darwin-wrapper.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/48d7s7x8qxyxyk6i36cy0xqf5a4jvxpg-clang-wrapper-5.0.2.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/l7wd296rqa1sj137x2nixmhxj2l00j6d-stdenv-darwin.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/jmxff2mvgai4h5z7x1rnd4gnjrfbjcvy-libpng-apng-1.6.35.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/vkki0aqnj5rn8z53bmjld8p225488zpl-readline-6.3p08.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/9djzbwzykgx4ganv9n9w0i0ac49gcsw7-slang-2.3.2.drv': 3 dependencies couldn't be built
-error: build of '/nix/store/9djzbwzykgx4ganv9n9w0i0ac49gcsw7-slang-2.3.2.drv' failed
+cannot link '/nix/store/.links/1jchy1jmkdq6my7vcmnk56x00q2bbm4s1mip4n4scay8bigi19wh' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/fb/fbb0eda0c454d8d2f780469cb2fb6235675cf4cb345ab9d44b69c4672373a43f-a': No space left on device
+cannot link '/nix/store/.links/0mw627aj6sy7aj8wf1sin64rwh8xqa0061z3s0874r4ykyajclc2' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/83/83e1cd4a716131e1ca2fa2f2787ed592968ac88f3884aa833b83cb0cd6be0499-a': No space left on device
+cannot link '/nix/store/.links/09yiihsb5842cis12pca6lsn3lai20dskrlmll0chmavnr97ncg5' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/0c/0c179afb59aac0c7d9a73725509c78d875b9b3056e218cb4e90ea181e09996a9-a': No space left on device
+cannot link '/nix/store/.links/0gqvw9a637j62qb6jgy5vgn3mwprzfdv5729dhk2d9r2gydbhbb7' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/dd/dd5b4f8fe28c29093f687225652120b8f42cf10de99388ad6989dc7c62fa8e56-a': No space left on device
+cannot link '/nix/store/.links/1qiw99r6846zcz7n92v90ihwd1fw54c325cmxip35899d2bvhiqp' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/ff/ff540062b0cbec72f2d8d03011dcb4bbbd88b0d88574cd8c244e1c7f086542c6-d': No space left on device
+cannot link '/nix/store/.links/1cibh2s3nlx8yr15j5sllf75jpqlz4jbqpl7wljhw24ivfw5am5v' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/be/beeb2facd4d3fb8710f66c10b57e07475cebb24d632d886e2ff8ec3f0e529e59-a': No space left on device
+cannot link '/nix/store/.links/1v6ybr5sr4wn1q3ycjfxn7rji7c0h7kq4byjp6xd3w34gmflsm9x' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/be/be9fa9ffb4812fc1d2d5a0930712aefc38b19a94afbbf14c55a9daec060963e6-a': No space left on device
+cannot link '/nix/store/.links/1hkfwc6i8890s7am7pgvaaipjlq4vxzcsvbvn6bsv6v3f250cfkw' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/97/9781425a9515ae564fc48178f8ae0bd6451cee09acb8fca0da6dcc96ff8c3c38-a': No space left on device
+cannot link '/nix/store/.links/17w6ynl3fass0cn16a87k2zm8sy5bh6k2fmpx03r2a8sh1cl8cwn' to '/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2/share/go/pkg/obj/go-build/db/dbd92e5fd29233bf2729cd73e0c3c6a40abd1d8fc78a431ebf1bb6b95e4e07c2-d': No space left on device
+/nix/store/6wh20fc34r5kdb82ni53r2lmg9bb8k70-go-1.11.2
 ```
