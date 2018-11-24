@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyproj: 1.9.5.1 -> unstable-2018-11-13
-Date: Sat, 24 Nov 2018 23:18:31 +0000
-Message-ID: <50982.c441402978@nixpkgs.nixlore.dev>
-In-Reply-To: <50982@nixpkgs.nixlore.dev>
-References: <50982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Sage refactor
+Date: Sat, 24 Nov 2018 23:20:36 +0000
+Message-ID: <50998.c441403066@nixpkgs.nixlore.dev>
+In-Reply-To: <50998@nixpkgs.nixlore.dev>
+References: <50998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50982#issuecomment-441402978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50998#issuecomment-441403066
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50982&attempt_id=734841f2-1e50-45f0-936f-f4cc379bc5fa)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50998&attempt_id=57f4d1c8-f577-495a-bd46-c33359b6dbcc)
 
-Attempted: pythonPackages.geopandas, python3Packages.geopandas
+Attempted: sage
 
 Partial log (click to expand)
 ```
-    result = overlay(df1, df2, how=how, use_sindex=use_sindex)
-
-geopandas/tests/test_types.py::TestSeries::()::test_select
-  /build/source/geopandas/geoseries.py:131: FutureWarning: 'select' is deprecated and will be removed in a future release. You can use .loc[labels.map(crit)] as a replacement
-    val = getattr(super(GeoSeries, self), mtd)(*args, **kwargs)
-
--- Docs: https://docs.pytest.org/en/latest/warnings.html
- 301 passed, 14 skipped, 1 deselected, 7 xfailed, 38 warnings in 109.38 seconds
-pytestcachePhase
-error: build of '/nix/store/kwqxss6fidlks2i3vrwfiqkhkj2f7252-python3.7-geopandas-0.4.0.drv' failed
+    [41 tests, 0.03 s]
+sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/misc/sage_input.py
+    [735 tests, 0.29 s]
+sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/misc/sage_timeit.py
+    [44 tests, 1.08 s]
+sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/misc/sage_unittest.py
+    [88 tests, 0.45 s]
+building of '/nix/store/ab3pzhz8n3c0l63g4yznhiihw7an3053-sage-tests-8.4.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/bxj63ipkgbqz834izspnhiy3d09ngpa1-sage-8.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/bxj63ipkgbqz834izspnhiy3d09ngpa1-sage-8.4.drv' failed
 ```
