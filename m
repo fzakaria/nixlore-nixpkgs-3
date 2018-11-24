@@ -1,37 +1,15 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git: wrap git-credential-netrc to set PERL5LIB
-Date: Sat, 24 Nov 2018 19:26:00 +0000
-Message-ID: <50992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Treewide: use HTTPS for repo.or.cz and SF.net
+Date: Sat, 24 Nov 2018 19:26:01 +0000
+Message-ID: <50989.merged.1543087561@nixpkgs.nixlore.dev>
+In-Reply-To: <50989@nixpkgs.nixlore.dev>
+References: <50989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50992
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50989
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/48199
-
-@manveru @volth
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50992
-base-commit: b62e1440a94d6dda6d316f6c662acb68b031183a
+Merged into master as 2b2b8af9f4d6f179f7c82b978035885696762ed9.
