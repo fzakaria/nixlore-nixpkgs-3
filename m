@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Fri, 23 Nov 2018 02:58:24 +0000
-Message-ID: <47678.c441147317@nixpkgs.nixlore.dev>
+Date: Sat, 24 Nov 2018 13:40:37 +0000
+Message-ID: <47678.c441368676@nixpkgs.nixlore.dev>
 In-Reply-To: <47678@nixpkgs.nixlore.dev>
 References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-441147317
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-441368676
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be happy to grt this merged. I haven’t had time to really clean this up and stuff. Mostly someone will need to be around if there are any regressions. I think the only notable change this brings is that macOS 10.11 will no longer work properly.
-
-I am still working on getting securitytool to build. But it’s gotten a lot harder than i expected.
+We should definitively move the symbols to a separate repo, but we don't have to wait for that to test it further. I would propose to rebase against a hydra eval (eg. 206a1c00baea8678dcce8c75dcc3df48ba59539b for [trunk 1490895](https://hydra.nixos.org/eval/1490895)) and start off a darwin eval.
