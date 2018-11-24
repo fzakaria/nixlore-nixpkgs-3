@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmtp: 1.1.15 -> 1.1.16
-Date: Sat, 24 Nov 2018 19:24:36 +0000
-Message-ID: <50988.c441390047@nixpkgs.nixlore.dev>
-In-Reply-To: <50988@nixpkgs.nixlore.dev>
-References: <50988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: wrap git-credential-netrc to set PERL5LIB
+Date: Sat, 24 Nov 2018 19:26:00 +0000
+Message-ID: <50992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50988#issuecomment-441390047
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50992
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50988&attempt_id=9089c05f-ebc4-4bba-ab23-65d1ce77b5de)
+###### Motivation for this change
 
-Attempted: libmtp
+Fixes https://github.com/NixOS/nixpkgs/issues/48199
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/paqd497gjmfvx9dgqzy6lgf0aq7hz15v-libmtp-1.1.16-dev/lib
-patching script interpreter paths in /nix/store/paqd497gjmfvx9dgqzy6lgf0aq7hz15v-libmtp-1.1.16-dev
-checking for references to /build in /nix/store/paqd497gjmfvx9dgqzy6lgf0aq7hz15v-libmtp-1.1.16-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/8bxcx3137ypfkabgv8dfxdnqkdkggx6z-libmtp-1.1.16
-shrinking /nix/store/8bxcx3137ypfkabgv8dfxdnqkdkggx6z-libmtp-1.1.16/lib/libmtp.so.9.4.0
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8bxcx3137ypfkabgv8dfxdnqkdkggx6z-libmtp-1.1.16/lib
-patching script interpreter paths in /nix/store/8bxcx3137ypfkabgv8dfxdnqkdkggx6z-libmtp-1.1.16
-checking for references to /build in /nix/store/8bxcx3137ypfkabgv8dfxdnqkdkggx6z-libmtp-1.1.16...
-/nix/store/mkb5lpgbr792dh6vca0r9w627vpycs4y-libmtp-1.1.16-bin
-```
+@manveru @volth
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50992
+base-commit: b62e1440a94d6dda6d316f6c662acb68b031183a
