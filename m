@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: 3.2.1 -> 3.2.2
-Date: Sat, 24 Nov 2018 01:44:35 +0000
-Message-ID: <50972.c441336385@nixpkgs.nixlore.dev>
-In-Reply-To: <50972@nixpkgs.nixlore.dev>
-References: <50972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nghttp2: 1.34.0 -> 1.35.0
+Date: Sat, 24 Nov 2018 01:53:50 +0000
+Message-ID: <50978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50972#issuecomment-441336385
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50978
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50972&attempt_id=dd0b678a-d6ab-47ac-a4be-d8d0512ee700)
+###### Motivation for this change
 
-Attempted: bison
+https://nghttp2.org/blog/2018/11/23/nghttp2-v1-35-0/
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/yfcbjslgf7yrkwwp2bmqgrjnq690pvy6-libev-4.24.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/67xfxv64is3643lvgwjnvk451bbs46hc-perl-5.28.0.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/fl61qlpsq3dmgsfng8si6nq3li63kgb7-pkg-config-0.29.2.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/knb960z0d516ml9a518mv6f0r2q26azs-openssl-1.0.2q.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/hglbdxlp0di827iy4rphgafpsj7927y6-libssh2-1.8.0.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/pfn3pab769xav15xfmq6205n0ld90drj-nghttp2-1.34.0.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/i71b0vbja008acj836w89k2kdjgjv82m-curl-7.62.0.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/f7xp9l9r5rsdywz9rgx7bn3vzkc4k2wx-bison-3.2.2.tar.gz.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/2qk6mfjnalhn2lf9rqh0l5ndp05vs3bv-bison-3.2.2.drv': 4 dependencies couldn't be built
-error: build of '/nix/store/2qk6mfjnalhn2lf9rqh0l5ndp05vs3bv-bison-3.2.2.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50978
+base-commit: e8bce19aeaecbae12da05049944fc4776035c15b
