@@ -1,37 +1,192 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/redshift: rework to use config file
-Date: Sat, 24 Nov 2018 05:25:22 +0000
-Message-ID: <50979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/redshift: rework to use config files
+Date: Sat, 24 Nov 2018 05:25:23 +0000
+Message-ID: <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979/commits/3eb1de3fb4a3f354712360531624c065dfa5481d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Redshift has some more options that are not reachable via the CLI (for example dawn-time and dusk-time) - this inspired me to rework the module to allow configuring it via the config file directly, automatically allowing users to take advantage of any options redshift might offer with a convenient (although less directly documented) interface while decreasing the burden of maintaining the module.
-
-This is more of a proposal and not yet tested at all, I'd like to gather some input if this model is something that has a chance of getting merged at all, if there are any big improvements that could be made to it, any big problems I've overlooked etc.
-Specifically I'd be interested in adding back some level of in-line documentation, implementing backwards-compatibility if wished and the most elegant way to check if an attribute is set (for the asserts) - that last one might interact with the first one; I've just put a placeholder for now, checking for null would obviously throw errors.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also uses an earlier target for the drm adjustment method,
+and allows using dawn / dusk time even if a location provider is set
 ---
+ nixos/modules/services/x11/redshift.nix | 120 ++++++++++++------------
+ 1 file changed, 62 insertions(+), 58 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/50979
-base-commit: c6785de41cb9ab5e12d32f0269e9b823d2eef7bf
+diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+index 21b0b33553ac..12e7b58d5847 100644
+--- a/nixos/modules/services/x11/redshift.nix
++++ b/nixos/modules/services/x11/redshift.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, options, ... }:
+ 
+ with lib;
+ 
+@@ -7,6 +7,10 @@ let
+   cfg = config.services.redshift;
+   lcfg = config.location;
+ 
++  target = if (cfg.settings.redshift.adjustment-method or null) == "drm" then "basic.target" else "graphical-session.target";
++
++  generatedConfig = pkgs.writeText "redshift-generated.conf" (generators.toINI {} cfg.settings);
++
+ in {
+ 
+   imports = [
+@@ -23,7 +27,14 @@ in {
+           throw "services.redshift.longitude is set to null, you can remove this"
+           else builtins.fromJSON value))
+     (mkRenamedOptionModule [ "services" "redshift" "provider" ] [ "location" "provider" ])
+-  ];
++    (mkRemovedOptionModule [ "services" "redshift" "extraOptions" ] "All Redshift configuration is now available through services.redshift.settings instead.")
++  ] ++
++  (map (option: mkRenamedOptionModule ([ "services" "redshift" ] ++ option.old) [ "services" "redshift" "settings" "redshift" option.new ]) [
++      { old = [ "temperature" "day" ];    new = "temp-day"; }
++      { old = [ "temperature" "night" ];  new = "temp-night"; }
++      { old = [ "brightness" "day" ];     new = "brightness-day"; }
++      { old = [ "brightness" "night" ];   new = "brightness-night"; }
++    ]);
+ 
+   options.services.redshift = {
+     enable = mkOption {
+@@ -35,42 +46,41 @@ in {
+       '';
+     };
+ 
+-    temperature = {
+-      day = mkOption {
+-        type = types.int;
+-        default = 5500;
+-        description = ''
+-          Colour temperature to use during the day, between
+-          <literal>1000</literal> and <literal>25000</literal> K.
+-        '';
+-      };
+-      night = mkOption {
+-        type = types.int;
+-        default = 3700;
+-        description = ''
+-          Colour temperature to use at night, between
+-          <literal>1000</literal> and <literal>25000</literal> K.
+-        '';
+-      };
++    settings = mkOption {
++      type = with types; attrsOf (attrsOf (nullOr (oneOf [ str float bool int ])));
++      default = {};
++      description = ''
++        The configuration to pass to redshift.
++        See <command>man redshift</command> under the section
++        CONFIGURATION FILE for options.
++      '';
++      example = literalExample ''{
++        redshift = {
++          dawn-time = "05:00-06:00";
++          dusk-time = "22:00-23:00";
++          temp-night = 3000;
++        };
++      };'';
++      apply = c:
++        if !(c ? redshift.dawn-time || c ? redshift.dusk-time) && !(c ? redshift.location-provider) && options.locations.provider.isDefined then
++          c // {
++            redshift.location-provider = lcfg.provider;
++          }
++        else
++          c;
+     };
+ 
+-    brightness = {
+-      day = mkOption {
+-        type = types.str;
+-        default = "1";
+-        description = ''
+-          Screen brightness to apply during the day,
+-          between <literal>0.1</literal> and <literal>1.0</literal>.
+-        '';
+-      };
+-      night = mkOption {
+-        type = types.str;
+-        default = "1";
+-        description = ''
+-          Screen brightness to apply during the night,
+-          between <literal>0.1</literal> and <literal>1.0</literal>.
+-        '';
+-      };
++    configFile = mkOption {
++      type = types.path;
++      example = "~/.config/redshift/redshift.conf";
++      description = ''
++        Configuration file for redshift. It is recommended to use the
++        <option>settings</option> option instead.
++        </para>
++        <para>
++        Setting this option will override any configuration file auto-generated
++        through the <option>settings</option> option.
++      '';
+     };
+ 
+     package = mkOption {
+@@ -82,18 +92,21 @@ in {
+       '';
+     };
+ 
+-    extraOptions = mkOption {
+-      type = types.listOf types.str;
+-      default = [];
+-      example = [ "-v" "-m randr" ];
+-      description = ''
+-        Additional command-line arguments to pass to
+-        <command>redshift</command>.
+-      '';
+-    };
+   };
+ 
+   config = mkIf cfg.enable {
++    services.redshift.configFile = mkDefault generatedConfig;
++
++    assertions = mkIf (cfg.configFile == generatedConfig) [ {
++        assertion = (cfg.settings ? redshift.dawn-time) == (cfg.settings ? redshift.dusk-time);
++        message = "Time of dawn and time of dusk must be provided together.";
++    } ];
++
++    services.redshift.settings.manual = {
++      lat = mkIf options.location.latitude.isDefined lcfg.latitude;
++      lon = mkIf options.location.longitude.isDefined lcfg.longitude;
++    };
++
+     # needed so that .desktop files are installed, which geoclue cares about
+     environment.systemPackages = [ cfg.package ];
+ 
+@@ -102,23 +115,14 @@ in {
+       isSystem = true;
+     };
+ 
+-    systemd.user.services.redshift =
+-    let
+-      providerString = if lcfg.provider == "manual"
+-        then "${toString lcfg.latitude}:${toString lcfg.longitude}"
+-        else lcfg.provider;
+-    in
+-    {
++    systemd.user.services.redshift = {
+       description = "Redshift colour temperature adjuster";
+-      wantedBy = [ "graphical-session.target" ];
+-      partOf = [ "graphical-session.target" ];
++      wantedBy = [ target ];
++      partOf = [ target ];
+       serviceConfig = {
+         ExecStart = ''
+           ${cfg.package}/bin/redshift \
+-            -l ${providerString} \
+-            -t ${toString cfg.temperature.day}:${toString cfg.temperature.night} \
+-            -b ${toString cfg.brightness.day}:${toString cfg.brightness.night} \
+-            ${lib.strings.concatStringsSep " " cfg.extraOptions}
++            -c ${cfg.configFile}
+         '';
+         RestartSec = 3;
+         Restart = "always";
