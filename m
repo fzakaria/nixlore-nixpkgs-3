@@ -1,27 +1,31 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Subject: Re: [PATCH 0/6] Sage refactor
 Date: Sat, 24 Nov 2018 23:14:02 +0000
-Message-ID: <50951.rc236056008@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236054134@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236054134@nixpkgs.nixlore.dev>
+Message-ID: <50998.c441402816@nixpkgs.nixlore.dev>
+In-Reply-To: <50998@nixpkgs.nixlore.dev>
+References: <50998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236056008
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50998#issuecomment-441402816
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snug/default.nix b/pkgs/development/python-modules/snug/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "15h74q6q4w960jfiyrj9zly65rizcqf15yknigj6dfyrla146zg4";
-> +  };
-> +
-> +  buildInputs = [ glibcLocales ];
-> +  LC_ALL = "en_US.UTF-8";
-> +
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50998&attempt_id=6e5b85fc-d7de-4d28-bf0c-2e5e72e71767)
 
-They were not in the pypi package. I switched to github, and then had to add a new package that is needed for the tests.
+Attempted: sage
+
+Partial log (click to expand)
+```
+ static void mpz_to_ZZ(struct ZZ* output, mpz_srcptr x)
+             ^~~~~~~~~
+g++ -pthread -shared -lgcc_s build/temp.linux-x86_64-2.7/build/cythonized/sage/libs/ntl/ntl_lzz_pContext.o -L/build/sage-src-8.4/lib -L/nix/store/irrwwhym6v41phf2707jb8nccf6jzai3-python-2.7.15/lib -lntl -lgmp -lm -lstdc++ -lpython2.7 -o build/lib.linux-x86_64-2.7/sage/libs/ntl/ntl_lzz_pContext.so -lpari
+building of '/nix/store/ji4jkikwdl2723aisakbwijhkkx7av49-python2.7-sagelib-8.4.drv' timed out after 3600 seconds
+cannot build derivation '/nix/store/66hhhzs4xhs6n80l0m3avn4ifijpcspb-python-2.7.15-env.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/iwnyn2iyxqk6b3wm80w3r080cviwmim9-sage-env.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/xldrgsf9cnvyrwkrnbyhncxyh0dwn6zf-sage-with-env-8.4.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/ab3pzhz8n3c0l63g4yznhiihw7an3053-sage-tests-8.4.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/bxj63ipkgbqz834izspnhiy3d09ngpa1-sage-8.4.drv': 2 dependencies couldn't be built
+error: build of '/nix/store/bxj63ipkgbqz834izspnhiy3d09ngpa1-sage-8.4.drv' failed
+```
