@@ -1,30 +1,36 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sat, 24 Nov 2018 20:00:28 +0000
-Message-ID: <50951.rc236052280@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.patch.39d1108b8066@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.patch.39d1108b8066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cython: 0.29 -> 0.29.1
+Date: Sat, 24 Nov 2018 20:03:56 +0000
+Message-ID: <50995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236052280
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50995
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    six pyshp shapely geos proj numpy
-> +
-> +    # optional
-> +    gdal pillow matplotlib pyepsg pykdtree scipy fiona
-> +  ] ++ lib.optionals (!isPy37) [ owslib ]; # owslib is broken with python3.7
-> +
-> +  meta = with lib; {
-> +    description = ''Process geospatial data to create maps and perform analyses.'';
+https://cython.readthedocs.io/en/latest/src/changes.html#id2
+(link not stable/permanent as new versions release)
 
-```suggestion
-    description = "Process geospatial data to create maps and perform analyses"';
-```
-Double quotes are fine here, and we'd don't use periods at the end of the description.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50995
+base-commit: 6f2475f5bf14963e6f8bdce7bbdc15d7ce7640e1
