@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang: respect TERMINFO_DIRS and ignore FHS paths
-Date: Sat, 24 Nov 2018 00:40:02 +0000
-Message-ID: <50976.c441333276@nixpkgs.nixlore.dev>
-In-Reply-To: <50976@nixpkgs.nixlore.dev>
-References: <50976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pixman: 0.34.0 -> 0.36.0
+Date: Sat, 24 Nov 2018 00:41:25 +0000
+Message-ID: <50971.c441333329@nixpkgs.nixlore.dev>
+In-Reply-To: <50971@nixpkgs.nixlore.dev>
+References: <50971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50976#issuecomment-441333276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50971#issuecomment-441333329
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50976&attempt_id=4ef70d8c-20c2-4822-9fb3-51312a094010)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50971&attempt_id=5f123f3f-4f7a-4979-a9d6-5763586f7d74)
 
-Attempted: slang
+Attempted: pixman
 
 Partial log (click to expand)
 ```
-patching script interpreter paths in /nix/store/c2d0nrjn63rlvyh233xyczf07sp3i2zr-slang-2.3.2
-strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/sshza93lrn4hsk6p89phmqw82xdpccfg-slang-2.3.2-dev/lib
-patching script interpreter paths in /nix/store/sshza93lrn4hsk6p89phmqw82xdpccfg-slang-2.3.2-dev
-gzipping man pages under /nix/store/dn6pvlp4v4ppdd0ygdd90jlw617236dj-slang-2.3.2-man/share/man/
-strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/dn6pvlp4v4ppdd0ygdd90jlw617236dj-slang-2.3.2-man
-strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/98cx6vxwlbxshpa001i7zsic8jrwbsih-slang-2.3.2-doc
-/nix/store/c2d0nrjn63rlvyh233xyczf07sp3i2zr-slang-2.3.2
+make[2]: Leaving directory '/build/pixman-0.36.0'
+make[1]: Leaving directory '/build/pixman-0.36.0'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
+shrinking /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0/lib/libpixman-1.so.0.36.0
+strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0/lib
+patching script interpreter paths in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
+checking for references to /build/ in /nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0...
+/nix/store/shw0zii6dr7qilwz3ifq53hmni371mkb-pixman-0.36.0
 ```
