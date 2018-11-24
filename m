@@ -1,34 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] win-spice: add meta.license
-Date: Sat, 24 Nov 2018 23:55:03 +0000
-Message-ID: <51001.patch.d7d3fa9aeb1f@nixpkgs.nixlore.dev>
-In-Reply-To: <51001@nixpkgs.nixlore.dev>
-References: <51001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract_4: 4.00.00alpha-git-20170410 -> 4.0.0
+Date: Sat, 24 Nov 2018 23:58:19 +0000
+Message-ID: <51000.c441404662@nixpkgs.nixlore.dev>
+In-Reply-To: <51000@nixpkgs.nixlore.dev>
+References: <51000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001/commits/d7d3fa9aeb1fde6206c63947824fca2d44f9f8ba
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51000#issuecomment-441404662
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/virtualization/driver/win-spice/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51000&attempt_id=7f1bf51d-107a-461a-83f3-b41e036f8fa8)
 
-diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
-index a2402ff4ad0c..2b2d8568a5b7 100644
---- a/pkgs/applications/virtualization/driver/win-spice/default.nix
-+++ b/pkgs/applications/virtualization/driver/win-spice/default.nix
-@@ -61,8 +61,9 @@ stdenv.mkDerivation  {
-       (copy "amd64" "w8.1") + (copy "x86" "w8.1");
- 
-   meta = with stdenv.lib; {
--    description = ''Windows SPICE Drivers'';
--    homepage = https://www.spice-space.org;
-+    description = "Windows SPICE Drivers";
-+    homepage = https://www.spice-space.org/;
-+    license = [ licenses.asl20 ]; # See https://github.com/vrozenfe/qxl-dod
-     maintainers = [ maintainers.tstrobel ];
-     platforms = platforms.linux;
-   };
+The following builds were skipped because they don't evaluate on x86_64-darwin: tesseract_4
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
