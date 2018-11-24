@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.22.3 -> 2.22.4
-Date: Sat, 24 Nov 2018 01:25:18 +0000
-Message-ID: <50967.merged.1543022718@nixpkgs.nixlore.dev>
-In-Reply-To: <50967@nixpkgs.nixlore.dev>
-References: <50967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.3.0 -> 1.4.0
+Date: Sat, 24 Nov 2018 01:26:12 +0000
+Message-ID: <50970.merged.1543022772@nixpkgs.nixlore.dev>
+In-Reply-To: <50970@nixpkgs.nixlore.dev>
+References: <50970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50970
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3c85e3314f23e40f993bd4e27a0ad42ecb20b04.
+Merged into master as af9ba3758fe4061ca755ae3a1baee17800c09d9f.
