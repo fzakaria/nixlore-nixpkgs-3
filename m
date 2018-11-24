@@ -1,58 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pyproj: 1.9.5.1 -> unstable-2018-11-13
-Date: Sat, 24 Nov 2018 11:52:35 +0000
-Message-ID: <50982.patch.6a5129961697@nixpkgs.nixlore.dev>
-In-Reply-To: <50982@nixpkgs.nixlore.dev>
-References: <50982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildPython*: add updateScript to passthru
+Date: Sat, 24 Nov 2018 11:58:03 +0000
+Message-ID: <50983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50982/commits/6a5129961697c770a932368a572b725c55422984
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50983
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows us to build pyproj with python3.7.
+All Python packages now have an updateScript. The script calls
+`update-python-libraries` and passes it the position of the derivation
+expression obtained using `meta.position`. This works fine in case a Nix
+expression represents only a single derivation. If there are more in it,
+`update-python-libraries` will fail.
 
-See: https://github.com/jswhit/pyproj/issues/136
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../python-modules/pyproj/default.nix           | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
-index a16819cab348..f08625f62b6d 100644
---- a/pkgs/development/python-modules/pyproj/default.nix
-+++ b/pkgs/development/python-modules/pyproj/default.nix
-@@ -1,21 +1,26 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , python
- , nose2
-+, cython
- , proj ? null
- }:
- 
- buildPythonPackage (rec {
-   pname = "pyproj";
--  version = "1.9.5.1";
-+  version = "unstable-2018-11-13";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "53fa54c8fa8a1dfcd6af4bf09ce1aae5d4d949da63b90570ac5ec849efaf3ea8";
-+  src = fetchFromGitHub {
-+    owner = "jswhit";
-+    repo = pname;
-+    rev = "78540f5ff40da92160f80860416c91ee74b7643c";
-+    sha256 = "1vq5smxmpdjxialxxglsfh48wx8kaq9sc5mqqxn4fgv1r5n1m3n9";
-   };
- 
--  buildInputs = [ nose2 ];
-+  buildInputs = [ cython ];
-+
-+  checkInputs = [ nose2 ];
- 
-   checkPhase = ''
-     runHook preCheck
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/50983
+base-commit: 4cf1d88d12ff894968a6a406d6ee62f26f998625
