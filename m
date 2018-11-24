@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd timeout arguments to use infinity instead of 0
-Date: Sat, 24 Nov 2018 20:13:38 +0000
-Message-ID: <50934.c441392802@nixpkgs.nixlore.dev>
-In-Reply-To: <50934@nixpkgs.nixlore.dev>
-References: <50934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mako: 1.1 -> 1.2
+Date: Sat, 24 Nov 2018 20:14:37 +0000
+Message-ID: <50994.c441392865@nixpkgs.nixlore.dev>
+In-Reply-To: <50994@nixpkgs.nixlore.dev>
+References: <50994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50934#issuecomment-441392802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50994#issuecomment-441392865
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50934&attempt_id=eabc5ae0-5efe-4c19-b0ab-3b37d8de38be)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50994&attempt_id=41e7292f-e8dd-4763-9409-18ce8ed59347)
 
-The following builds were skipped because they don't evaluate on x86_64-linux: tests.cloud-init
+Attempted: mako
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `tests.cloud-init' because:
-error: while evaluating 'recursiveUpdate' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:415:26, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:148:28:
-while evaluating 'recursiveUpdateUntil' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:384:37, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:416:5:
-while evaluating 'zipAttrsWith' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:347:21, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:394:8:
-while evaluating 'zipAttrsWithNames' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:332:33, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/lib/attrsets.nix:347:27:
-while evaluating the attribute 'cloud-init' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/tests/all-tests.nix:42:3:
-while evaluating 'handleTest' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/tests/all-tests.nix:17:22, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/tests/all-tests.nix:42:16:
-while evaluating 'discoverTests' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/tests/all-tests.nix:13:19, called from /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/builder-0-gustav.ewr1.nix.ci/nixos/tests/all-tests.nix:18:5:
-access to path '/nix/store/2ms9wnjbi4r6lb9jsinf9z6p6girn485-builder-0-gustav.ewr1.nix.ci' is forbidden in restricted mode
-
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2
+shrinking /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2/bin/mako
+gzipping man pages under /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2/share/man/
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2/bin
+patching script interpreter paths in /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2
+/nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2/bin/makoctl: interpreter directive changed from "/bin/sh" to "/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2...
+/nix/store/kavni1l30k8gm2f3l43yjhr8gpfck1fc-mako-1.2
 ```
