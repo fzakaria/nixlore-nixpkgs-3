@@ -1,25 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pixman: 0.34.0 -> 0.36.0
-Date: Sat, 24 Nov 2018 00:37:43 +0000
-Message-ID: <50971.c441333160@nixpkgs.nixlore.dev>
-In-Reply-To: <50971@nixpkgs.nixlore.dev>
-References: <50971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperfine: 1.3.0 -> 1.4.0
+Date: Sat, 24 Nov 2018 00:38:42 +0000
+Message-ID: <50970.c441333213@nixpkgs.nixlore.dev>
+In-Reply-To: <50970@nixpkgs.nixlore.dev>
+References: <50970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50971#issuecomment-441333160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50970#issuecomment-441333213
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50971&attempt_id=ce00f767-1630-4cd9-8846-94c03c9c897b)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50970&attempt_id=db533123-25eb-4c37-8a41-2ba971c4520a)
 
-Attempted: pixman
+Attempted: hyperfine
 
 Partial log (click to expand)
 ```
-these derivations will be built:
-  /nix/store/vj3iqrlnfmrzmhk9wyaf2px5adwf6psl-pixman-0.36.0.drv
-waiting for locks or build slots...
-/nix/store/yilwsh9xpv822fpphr04pwbp2dn9rb25-pixman-0.36.0
+test hyperfine::units::test_unit_short_name ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+
+installing
+post-installation fixup
+strip is /nix/store/rk3p99jbj4idl3dkkg1rxja5gz0qgs98-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/q549dscp7a4sa6phn4xz6873yrv9cywg-hyperfine-1.4.0/bin
+patching script interpreter paths in /nix/store/q549dscp7a4sa6phn4xz6873yrv9cywg-hyperfine-1.4.0
+/nix/store/q549dscp7a4sa6phn4xz6873yrv9cywg-hyperfine-1.4.0
 ```
