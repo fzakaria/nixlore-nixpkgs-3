@@ -1,27 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update.nix: Run update scripts in parallel
-Date: Sun, 25 Nov 2018 15:03:37 +0000
-Message-ID: <50977.rc236076592@nixpkgs.nixlore.dev>
-In-Reply-To: <50977.rc236041464@nixpkgs.nixlore.dev>
-References: <50977@nixpkgs.nixlore.dev> <50977.rc236041464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: add jupyter notebook support
+Date: Sun, 25 Nov 2018 15:09:43 +0000
+Message-ID: <51030.c441447301@nixpkgs.nixlore.dev>
+In-Reply-To: <51030@nixpkgs.nixlore.dev>
+References: <51030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50977#discussion_r236076592
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51030#issuecomment-441447301
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -0,0 +1,68 @@
-> [...]
-> +import os
-> +import subprocess
-> +import sys
-> +
-> +def run_update_script(package):
-> +    print(f" - {package['name']}: UPDATING ...", file=sys.stderr)
-> +
-> +    subprocess.run(package['updateScript'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=True)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51030&attempt_id=e1fa5e21-2b73-46a4-b85a-5206365fbb17)
 
-Just to be clear, I am not saying we should have it with arguments. If we need to create a derivation for every update we may as well have arguments in there.
+The following builds were skipped because they don't evaluate on aarch64-linux: sage
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnfree = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnfree = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
