@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: enable subtitles filter
-Date: Sun, 25 Nov 2018 04:09:54 +0000
-Message-ID: <50996.c441413858@nixpkgs.nixlore.dev>
-In-Reply-To: <50996@nixpkgs.nixlore.dev>
-References: <50996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] deskew: init at 1.25
+Date: Sun, 25 Nov 2018 04:25:56 +0000
+Message-ID: <51011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50996#issuecomment-441413858
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51011
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50996&attempt_id=6452605a-35b8-4a18-9565-323d51099f0a)
+###### Motivation for this change
 
-Attempted: ffmpeg
+package not in nixpkgs that is useful for auto-rotating images
 
-Partial log (click to expand)
-```
-gzipping man pages under /nix/store/1g71pfmbx06vfh1d0m0mpncxfqnaj8jd-ffmpeg-3.4.4-man/share/man/
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/1g71pfmbx06vfh1d0m0mpncxfqnaj8jd-ffmpeg-3.4.4-man
-checking for references to /build in /nix/store/1g71pfmbx06vfh1d0m0mpncxfqnaj8jd-ffmpeg-3.4.4-man...
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-Moving /nix/store/h92d2y8mx65ihnq7c9zv6gqv0kvmhfai-ffmpeg-3.4.4/bin to /nix/store/mn6y0wjn8s5srfn22mfnwkldf26qis3c-ffmpeg-3.4.4-bin/bin
-rmdir: failed to remove '/nix/store/h92d2y8mx65ihnq7c9zv6gqv0kvmhfai-ffmpeg-3.4.4': Directory not empty
-Moving /nix/store/h92d2y8mx65ihnq7c9zv6gqv0kvmhfai-ffmpeg-3.4.4/share/ffmpeg/examples to /nix/store/qaynzwmxzs4ncq28v4sknbidirm4i0wh-ffmpeg-3.4.4-doc/share/ffmpeg/examples
-rmdir: failed to remove '/nix/store/h92d2y8mx65ihnq7c9zv6gqv0kvmhfai-ffmpeg-3.4.4/share/ffmpeg': Directory not empty
-/nix/store/mn6y0wjn8s5srfn22mfnwkldf26qis3c-ffmpeg-3.4.4-bin
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51011
+base-commit: 3a393eecafb3fcd9db5ff94783ddab0c55d15860
