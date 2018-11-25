@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Sun, 25 Nov 2018 16:46:15 +0000
-Message-ID: <50835.rc236080765@nixpkgs.nixlore.dev>
-In-Reply-To: <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev> <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
+Date: Sun, 25 Nov 2018 16:51:17 +0000
+Message-ID: <50835.rc236080972@nixpkgs.nixlore.dev>
+In-Reply-To: <50835.rc236080765@nixpkgs.nixlore.dev>
+References: <50835@nixpkgs.nixlore.dev> <50835.rc236080765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r236080765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r236080972
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # to be different from CC/CXX
 > +  CC_FOR_TARGET = if (stdenv.hostPlatform != stdenv.targetPlatform) then
 
-The first case should cover the second one too, leaving just the 3rd working around the upstream bug.
+You can also a do `depsBuildTarget = [ targetPackages.stdenv.cc ]` and its env hook will set `CC_FOR_TARGET` to the executable name (no path though).
