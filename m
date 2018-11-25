@@ -1,27 +1,31 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
-Date: Sun, 25 Nov 2018 23:22:26 +0000
-Message-ID: <50965.rc236095823@nixpkgs.nixlore.dev>
-In-Reply-To: <50965.rc236094987@nixpkgs.nixlore.dev>
-References: <50965@nixpkgs.nixlore.dev> <50965.rc236094987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pew: fix build
+Date: Sun, 25 Nov 2018 23:23:08 +0000
+Message-ID: <51051.c441483351@nixpkgs.nixlore.dev>
+In-Reply-To: <51051@nixpkgs.nixlore.dev>
+References: <51051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#discussion_r236095823
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51051#issuecomment-441483351
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mpolden";
-> +    repo = "echoip";
-> +    rev = "4bfaf671b9f75a7b2b37543b2991401cbf57f1f0";
-> +    sha256 = "0n5d9i8cc5lqgy5apqd3zhyl3h1xjacf612z8xpvbm75jnllcvxy";
-> +  };
-> +
-> +  goDeps = ./deps.nix;
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51051&attempt_id=e3779267-14f7-4b78-9172-31b6e32ee2db)
 
-I discovered https://github.com/adisbladis/vgo2nix and replaced the `deps.nix` by the one generated, so no need for this anymore I assume.
+Attempted: pew
+
+Partial log (click to expand)
+```
+reading manifest template 'MANIFEST.in'
+warning: no previously-included files matching '*~' found under directory 'pew'
+writing manifest file 'pew.egg-info/SOURCES.txt'
+running build_ext
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.000s
+
+OK
+/nix/store/f3377ag4m9lxpv9payliwf2c7hnbjl4j-pew-1.1.2
+```
