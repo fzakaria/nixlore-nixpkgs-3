@@ -1,34 +1,38 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.effect: fix python3.7 build
-Date: Sun, 25 Nov 2018 10:49:03 +0000
-Message-ID: <51022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.effect: fix python3.7 build
+Date: Sun, 25 Nov 2018 10:49:04 +0000
+Message-ID: <51022.patch.ff369224b22a@nixpkgs.nixlore.dev>
+In-Reply-To: <51022@nixpkgs.nixlore.dev>
+References: <51022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51022/commits/ff369224b22a4a1b3e4cb3e04b71223a36d45834
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/51017
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/effect/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51022
-base-commit: bea10bfcab52b43020f78b80921caaeec70767e9
+diff --git a/pkgs/development/python-modules/effect/default.nix b/pkgs/development/python-modules/effect/default.nix
+index 2738d2283395..3a026103a15c 100644
+--- a/pkgs/development/python-modules/effect/default.nix
++++ b/pkgs/development/python-modules/effect/default.nix
+@@ -1,5 +1,6 @@
+ { buildPythonPackage
+ , fetchPypi
++, isPy37
+ , lib
+ , six
+ , attrs
+@@ -25,6 +26,8 @@ buildPythonPackage rec {
+   checkPhase = ''
+     pytest .
+   '';
++  # Tests fails on python3.7 https://github.com/python-effect/effect/issues/78
++  doCheck = !isPy37;
+   meta = with lib; {
+     description = "Pure effects for Python";
+     homepage = https://github.com/python-effect/effect;
