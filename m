@@ -1,61 +1,44 @@
-From: "fishyfriend" <fishyfriend@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/urxvtd: remove socket activation
-Date: Sun, 25 Nov 2018 20:45:31 +0000
-Message-ID: <51043.patch.b34b39cab486@nixpkgs.nixlore.dev>
-In-Reply-To: <51043@nixpkgs.nixlore.dev>
-References: <51043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud-client: switch to libsecret and use it by default
+Date: Sun, 25 Nov 2018 20:48:16 +0000
+Message-ID: <51044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51043/commits/b34b39cab4861125cfe4b719a1e6d8e8b472c25e
-X-GitHub-Login: fishyfriend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51044
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes #23193. urxvtd is not presently compatible with socket activation.
----
- nixos/modules/services/x11/urxvtd.nix | 30 +++++++++------------------
- 1 file changed, 10 insertions(+), 20 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
-index f2ce089ce19a..5531d7f153c2 100644
---- a/nixos/modules/services/x11/urxvtd.nix
-+++ b/nixos/modules/services/x11/urxvtd.nix
-@@ -18,27 +18,17 @@ in {
-   };
- 
-   config = mkIf cfg.enable {
--    systemd.user = {
--      sockets.urxvtd = {
--        description = "socket for urxvtd, the urxvt terminal daemon";
--        wantedBy = [ "graphical-session.target" ];
--        partOf = [ "graphical-session.target" ];
--        socketConfig = {
--          ListenStream = "%t/urxvtd-socket";
--        };
-+    systemd.user.services.urxvtd = {
-+      description = "urxvt terminal daemon";
-+      wantedBy = [ "graphical-session.target" ];
-+      partOf = [ "graphical-session.target" ];
-+      path = [ pkgs.xsel ];
-+      serviceConfig = {
-+        ExecStart = "${pkgs.rxvt_unicode-with-plugins}/bin/urxvtd -o";
-+        Environment = "RXVT_SOCKET=%t/urxvtd-socket";
-+        Restart = "on-failure";
-+        RestartSec = "5s";
-       };
--
--      services.urxvtd = {
--        description = "urxvt terminal daemon";
--        path = [ pkgs.xsel ];
--        serviceConfig = {
--          ExecStart = "${pkgs.rxvt_unicode-with-plugins}/bin/urxvtd -o";
--          Environment = "RXVT_SOCKET=%t/urxvtd-socket";
--          Restart = "on-failure";
--          RestartSec = "5s";
--        };
--      };
--
-     };
- 
-     environment.systemPackages = [ pkgs.rxvt_unicode-with-plugins ];
+This change makes it easier for users to setup the nextcloud client with
+GNOME keyring support as discussed in the IRC[1][2].
+
+Additionaly we now use `libsecret` instead of `libgnome-keyring` which
+integrates better in a GNOME setup (libgnome-keyring defaults to the
+Gnome2 library)[3].
+
+[1] https://logs.nix.samueldr.com/nixos/2018-11-24#1745871;
+[2] https://logs.nix.samueldr.com/nixos/2018-11-24#1746033;
+[3] #38266
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after) (as stated in the commit message it has been discussed about this, we accept the increased closure size for usability)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51044
+base-commit: ed99c2266f76e93ed22e60337061208b9891afc4
