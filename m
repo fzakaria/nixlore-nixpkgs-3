@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deskew: init at 1.25
-Date: Sun, 25 Nov 2018 15:53:46 +0000
-Message-ID: <51011.c441450562@nixpkgs.nixlore.dev>
-In-Reply-To: <51011@nixpkgs.nixlore.dev>
-References: <51011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sun, 25 Nov 2018 15:59:06 +0000
+Message-ID: <50979.rc236078990@nixpkgs.nixlore.dev>
+In-Reply-To: <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev> <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51011#issuecomment-441450562
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#discussion_r236078990
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51011&attempt_id=5ed9b00e-b337-415c-9071-4a1efe88ab7a)
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -93,52 +34,59 @@ in {
+> [...]
+> -    ];
+> +    assertions =
+> +      with lib; let
+> +        allThe = x: !(any (map isNull x));
+> +        no = x: all (map isNull x);
+> +        oneOf = xs: (count id xs) == 1;
+> +        together = x: {
+> +          assertion = (allThe x.items) || (no x.items);
 
-Attempted: deskew
-
-Partial log (click to expand)
-```
-18 note(s) issued
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
-shrinking /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25/bin/deskew
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25/bin
-patching script interpreter paths in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
-checking for references to /build in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25...
-/nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
-```
+This abstraction is really unnecessary and more confusing than helpful.
