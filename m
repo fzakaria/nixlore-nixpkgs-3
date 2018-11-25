@@ -1,126 +1,40 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] keybase-gui: 2.7.0 -> 2.11.0
-Date: Sun, 25 Nov 2018 02:35:25 +0000
-Message-ID: <51008.patch.ab65d6c9ebc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] keybase: 2.7.3 -> 2.10.1
+Date: Sun, 25 Nov 2018 02:35:26 +0000
+Message-ID: <51008.patch.f442f56e2b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <51008@nixpkgs.nixlore.dev>
 References: <51008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51008/commits/ab65d6c9ebc7437992e514fa80bec971669b7234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51008/commits/f442f56e2b0fa41bab4be51483c8e9294fbf9edc
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use `autoPatchelfHook`
-- Don't explicitly set phases - Part of #28910
-- Correct `version` by hoisting out the suffix
 ---
- pkgs/tools/security/keybase/gui.nix | 55 ++++++++++++++++++-----------
- 1 file changed, 35 insertions(+), 20 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index 8831f26a42d5..422ca4ac9cfa 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -1,9 +1,26 @@
--{ stdenv, fetchurl, alsaLib, atk, cairo, cups
--, dbus, expat, fontconfig, freetype, gcc, gdk_pixbuf, glib, gnome2, gtk3
--, libnotify, nspr, nss, pango, systemd, xorg }:
-+{ stdenv, fetchurl, alsaLib, atk, cairo, cups, udev, hicolor-icon-theme
-+, dbus, expat, fontconfig, freetype, gdk_pixbuf, glib, gnome2, gtk3, gnome3
-+, libnotify, nspr, nss, pango, systemd, xorg, autoPatchelfHook, wrapGAppsHook }:
+diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
+index 720c382ebd67..a13adad037d1 100644
+--- a/pkgs/tools/security/keybase/default.nix
++++ b/pkgs/tools/security/keybase/default.nix
+@@ -5,7 +5,7 @@
  
- let
--  libPath = stdenv.lib.makeLibraryPath [
-+  versionSuffix = "20181121195344.99751ac04f";
-+in
-+
-+stdenv.mkDerivation rec {
-+  name = "keybase-gui-${version}";
-+  version = "2.11.0"; # Find latest version from https://prerelease.keybase.io/deb/dists/stable/main/binary-amd64/Packages
-+
-+  src = fetchurl {
-+    url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version + "-" + versionSuffix}_amd64.deb";
-+    sha256 = "1gh7brdw2p4xfdgc43vrmv0lvki2f3691mfh6lvksy1dv43yb8zl";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-     alsaLib
-     atk
-     cairo
-@@ -12,10 +29,10 @@ let
-     expat
-     fontconfig
-     freetype
--    gcc.cc
-     gdk_pixbuf
-     glib
-     gnome2.GConf
-+    gnome3.gsettings-desktop-schemas
-     gtk3
-     libnotify
-     nspr
-@@ -23,7 +40,7 @@ let
-     pango
-     systemd
-     xorg.libX11
--    xorg.libxcb
-+    xorg.libXScrnSaver
-     xorg.libXcomposite
-     xorg.libXcursor
-     xorg.libXdamage
-@@ -32,22 +49,23 @@ let
-     xorg.libXi
-     xorg.libXrandr
-     xorg.libXrender
--    xorg.libXScrnSaver
-     xorg.libXtst
-+    xorg.libxcb
-   ];
--in
--stdenv.mkDerivation rec {
--  name = "keybase-gui-${version}";
--  version = "2.7.0-20180926133747.0d62c866fc";
--  src = fetchurl {
--    url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version}_amd64.deb";
--    sha256 = "0a0ax3skfw398vcjl7822qp7160lbll1snwdqsa13dy8qrjl1byp";
--  };
--  phases = ["unpackPhase" "installPhase" "fixupPhase"];
-+
-+  runtimeDependencies = [
-+    udev.lib
-+  ];
-+
-+  dontBuild = true;
-+  dontConfigure = true;
-+  dontPatchElf = true;
-+
-   unpackPhase = ''
-     ar xf $src
-     tar xf data.tar.xz
-   '';
-+
-   installPhase = ''
-     mkdir -p $out/bin
-     mv usr/share $out/share
-@@ -83,13 +101,10 @@ stdenv.mkDerivation rec {
-     substituteInPlace $out/share/applications/keybase.desktop \
-       --replace run_keybase $out/bin/keybase-gui
-   '';
--  postFixup = ''
--    patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) --set-rpath "${libPath}:\$ORIGIN" "$out/share/keybase/Keybase"
--  '';
+ buildGoPackage rec {
+   name = "keybase-${version}";
+-  version = "2.7.3";
++  version = "2.10.1";
  
-   meta = with stdenv.lib; {
-     homepage = https://www.keybase.io/;
--    description = "The Keybase official GUI.";
-+    description = "The Keybase official GUI";
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ puffnfresh np ];
-     license = licenses.bsd3;
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -16,7 +16,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "1sw6v3vf544vp8grw8p287cx078mr9v0v1wffcj6f9p9shlwj7ic";
++    sha256 = "1gfxnqzs8msxmykg1zrhrrl2slmb29gl7b8s4m2g44zxaj91gfi9";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
