@@ -1,21 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] semver-tool: init at 2.1.0
-Date: Sun, 25 Nov 2018 03:02:09 +0000
-Message-ID: <51004.c441411666@nixpkgs.nixlore.dev>
-In-Reply-To: <51004@nixpkgs.nixlore.dev>
-References: <51004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt/neomutt: work around S/MIME issues with `application/pgp-encrypted`
+Date: Sun, 25 Nov 2018 03:03:25 +0000
+Message-ID: <50927.c441411721@nixpkgs.nixlore.dev>
+In-Reply-To: <50927@nixpkgs.nixlore.dev>
+References: <50927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#issuecomment-441411666
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50927#issuecomment-441411721
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-test/documentation-test
-/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/bash: test/documentation-test: /usr/bin/env: bad interpreter: No such file or directory
-make: *** [Makefile:4: test] Error 126
-```
+> I believe mime-types-9 is outdated.
 
-Probably need to have `patchShebangs` ran earlier.
+@c0bw3b I figured that, but I orignally thought that it would be best to use the default MIME database distributed with the package.
+
+I'll have a deeper look at `mailcap` tomorrow (the patch itself seems good), then we can optionally merge that PR and continue with the discussion here whether to use `mailcap` for MIME discovery :)
