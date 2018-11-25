@@ -1,20 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Treewide: use more HTTPS-enabled sources
-Date: Sun, 25 Nov 2018 12:03:26 +0000
-Message-ID: <51001.rc236070704@nixpkgs.nixlore.dev>
-In-Reply-To: <51001.patch.d7d3fa9aeb1f@nixpkgs.nixlore.dev>
-References: <51001@nixpkgs.nixlore.dev> <51001.patch.d7d3fa9aeb1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] semver-tool: init at 2.1.0
+Date: Sun, 25 Nov 2018 12:11:03 +0000
+Message-ID: <51004.rc236070972@nixpkgs.nixlore.dev>
+In-Reply-To: <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
+References: <51004@nixpkgs.nixlore.dev> <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001#discussion_r236070704
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#discussion_r236070972
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
-> @@ -62,7 +62,7 @@ stdenv.mkDerivation  {
->  
->    meta = with stdenv.lib; {
+> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "fsaintjacques";
+> +    repo = "semver-tool";
+> +    rev = version;
+> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
+> +  };
+> +
+> +  installPhase = ''
 
-Can we add a license attribute here?
+Please add `runHook preInstall` and `runHook postInstall`. And also report the issue with path hardcoded in the install path.
