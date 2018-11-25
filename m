@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LizardFS: 3.11.3 -> 3.12.0, add Berkeley DB support
-Date: Sun, 25 Nov 2018 00:49:23 +0000
-Message-ID: <50904.c441406849@nixpkgs.nixlore.dev>
-In-Reply-To: <50904@nixpkgs.nixlore.dev>
-References: <50904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Sun, 25 Nov 2018 00:49:51 +0000
+Message-ID: <50951.rc236057485@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.patch.440f19a36fee@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.patch.440f19a36fee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50904#issuecomment-441406849
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236057485
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50904&attempt_id=f07245ee-3ff0-481c-8769-690c006f0769)
+> diff --git a/pkgs/development/python-modules/snug/default.nix b/pkgs/development/python-modules/snug/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  LC_ALL = "en_US.UTF-8";
+> +
+> +  propagatedBuildInputs =
+> +    lib.optionals (isPy27 || isPy33) [ singledispatch ] ++
+> +    lib.optionals (isPy27 || isPy33 || isPy34) [ typing ];
+> +
+> +  checkInputs = [ pytest pytest-mock gentools ];
+> +  checkPhase ="pytest";
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: lizardfs
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+```suggestion
+  checkPhase = "pytest";
 ```
