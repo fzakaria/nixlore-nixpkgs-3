@@ -1,15 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steamPackages.steam-runtime-wrapped: don't include all of gcc
-Date: Sat, 24 Nov 2018 12:11:07 +0000
-Message-ID: <49808.merged.1543061467@nixpkgs.nixlore.dev>
-In-Reply-To: <49808@nixpkgs.nixlore.dev>
-References: <49808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/rspamd: Multiple workers, extraConfig priority & postfix integration
+Date: Sun, 25 Nov 2018 01:22:24 +0000
+Message-ID: <49809.rc236057991@nixpkgs.nixlore.dev>
+In-Reply-To: <49809.patch.e01605be1539@nixpkgs.nixlore.dev>
+References: <49809@nixpkgs.nixlore.dev> <49809.patch.e01605be1539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49808
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r236057991
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9b19a4a976a826ac2cb0897f672956a648f60d.
+> diff --git a/nixos/modules/services/mail/rspamd.nix b/nixos/modules/services/mail/rspamd.nix
+> @@ -58,7 +59,7 @@ let
+>        };
+>        type = mkOption {
+>          type = types.nullOr (types.enum [
+> -          "normal" "controller" "fuzzy_storage" "proxy" "lua"
+
+Why was `"proxy"` removed? This broke https://gitlab.com/simple-nixos-mailserver/nixos-mailserver
+
+https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/blob/c2ca4d1bb05a5c3886b433dc10b2c4d55bfa1f29/mail-server/rspamd.nix#L45
