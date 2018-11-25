@@ -1,27 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
-Date: Sun, 25 Nov 2018 23:24:53 +0000
-Message-ID: <50965.rc236095942@nixpkgs.nixlore.dev>
-In-Reply-To: <50965.rc236094987@nixpkgs.nixlore.dev>
-References: <50965@nixpkgs.nixlore.dev> <50965.rc236094987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/urxvtd: remove socket activation
+Date: Sun, 25 Nov 2018 23:27:13 +0000
+Message-ID: <51043.c441483614@nixpkgs.nixlore.dev>
+In-Reply-To: <51043@nixpkgs.nixlore.dev>
+References: <51043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#discussion_r236095942
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51043#issuecomment-441483614
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "mpolden";
-> +    repo = "echoip";
-> +    rev = "4bfaf671b9f75a7b2b37543b2991401cbf57f1f0";
-> +    sha256 = "0n5d9i8cc5lqgy5apqd3zhyl3h1xjacf612z8xpvbm75jnllcvxy";
-> +  };
-> +
-> +  goDeps = ./deps.nix;
-
-:fireworks: Now I can review some other pr's properly now. Thanks for finding that.
+FInally someone figured it out. Thank you.
+I'm a bit disappointed that the socket activation must be removed, though.
+This probably should be reported upstream.
