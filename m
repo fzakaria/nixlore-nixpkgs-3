@@ -1,42 +1,108 @@
-From: "dawehner" <dawehner@users.noreply.github.com>
+From: "Daniel Wehner" <dawehner@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add the tychus application
-Date: Sun, 25 Nov 2018 21:47:30 +0000
-Message-ID: <51047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tychus: init at version 0.6.3
+Date: Sun, 25 Nov 2018 21:47:31 +0000
+Message-ID: <51047.patch.b200613f4e33@nixpkgs.nixlore.dev>
+In-Reply-To: <51047@nixpkgs.nixlore.dev>
+References: <51047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51047/commits/b200613f4e33cc92f28dfc18cd63d791a200acd7
 X-GitHub-Login: dawehner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds the [tychus](https://github.com/devlocker/tychus) package which is a really neat go program which restarts servers during development. Its main trick is to keep around http requests as long the server restarts, so "reloads" always work.
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-  Fails with 
-```
-dyld: Library not loaded: @rpath/CoreFoundation.framework/Versions/A/CoreFoundation
-  Referenced from: /nix/store/317hbs85qqygc903idn8gvgg2yx9xqbl-go-1.11/bin/go
-  Reason: no suitable image found.  Did find:
-        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation: file system sandbox blocked sta
-``` 
-though.
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/tychus/default.nix | 28 +++++++++++++++++++++
+ pkgs/development/tools/tychus/deps.nix    | 30 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 +++
+ 3 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/tools/tychus/default.nix
+ create mode 100644 pkgs/development/tools/tychus/deps.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51047
-base-commit: 48b64cfb3225c9afbd652bd301b56f5ce3a67146
+diff --git a/pkgs/development/tools/tychus/default.nix b/pkgs/development/tools/tychus/default.nix
+new file mode 100644
+index 000000000000..775e26eb6a8c
+--- /dev/null
++++ b/pkgs/development/tools/tychus/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, buildGoPackage, CoreFoundation }:
++
++buildGoPackage rec {
++  name = "tychus-${version}";
++  version = "0.6.3";
++
++  goPackagePath = "github.com/devlocker/tychus";
++  goDeps = ./deps.nix;
++  subPackages = [];
++
++  src = fetchFromGitHub {
++    owner = "devlocker";
++    repo = "tychus";
++    rev = "v${version}";
++    sha256 = "02ybxjsfga89gpg0k21zmykhhnpx1vy3ny8fcwj0qsg73i11alvw";
++  };
++
++  buildInputs = stdenv.lib.optionals stdenv.hostPlatform.isDarwin [ CoreFoundation ];
++
++  buildFlags = "--tags release";
++
++  meta = {
++    description = "Command line utility to live-reload your application.";
++    homepage = https://github.com/devlocker/tychus;
++    license = stdenv.lib.licenses.mit;
++    platforms = stdenv.lib.platforms.all;
++  };
++}
+diff --git a/pkgs/development/tools/tychus/deps.nix b/pkgs/development/tools/tychus/deps.nix
+new file mode 100644
+index 000000000000..194aa96ae3ce
+--- /dev/null
++++ b/pkgs/development/tools/tychus/deps.nix
+@@ -0,0 +1,30 @@
++# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
++[
++  {
++    goPackagePath  = "github.com/inconshreveable/mousetrap";
++    fetch = {
++      type = "git";
++      url = "https://github.com/inconshreveable/mousetrap";
++      rev =  "76626ae9c91c4f2a10f34cad8ce83ea42c93bb75";
++      sha256 = "1mn0kg48xkd74brf48qf5hzp0bc6g8cf5a77w895rl3qnlpfw152";
++    };
++  }
++  {
++    goPackagePath  = "github.com/spf13/cobra";
++    fetch = {
++      type = "git";
++      url = "https://github.com/spf13/cobra";
++      rev =  "f91529fc609202eededff4de2dc0ba2f662240a3";
++      sha256 = "10c3d5dp98rys134dnsl19ldj8bca183z91lj8rkbsy78qzrr9af";
++    };
++  }
++  {
++    goPackagePath  = "github.com/spf13/pflag";
++    fetch = {
++      type = "git";
++      url = "https://github.com/spf13/pflag";
++      rev =  "e57e3eeb33f795204c1ca35f56c44f83227c6e66";
++      sha256 = "13mhx4i913jil32j295m3a36jzvq1y64xig0naadiz7q9ja011r2";
++    };
++  }
++]
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 76f9067f787a..a3b17612a3c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9009,6 +9009,10 @@ with pkgs;
+ 
+   tweak = callPackage ../applications/editors/tweak { };
+ 
++  tychus = callPackage ../development/tools/tychus {
++    inherit (darwin.apple_sdk.frameworks) CoreFoundation;
++  };
++
+   uhd = callPackage ../development/tools/misc/uhd { };
+ 
+   uisp = callPackage ../development/tools/misc/uisp { };
