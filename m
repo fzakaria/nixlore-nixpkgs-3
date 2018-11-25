@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] semver-tool: init at 2.1.0
-Date: Sun, 25 Nov 2018 19:08:11 +0000
-Message-ID: <51004.rc236085827@nixpkgs.nixlore.dev>
-In-Reply-To: <51004.rc236070972@nixpkgs.nixlore.dev>
-References: <51004@nixpkgs.nixlore.dev> <51004.rc236070972@nixpkgs.nixlore.dev>
+Date: Sun, 25 Nov 2018 19:14:25 +0000
+Message-ID: <51004.rc236086030@nixpkgs.nixlore.dev>
+In-Reply-To: <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
+References: <51004@nixpkgs.nixlore.dev> <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#discussion_r236085827
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#discussion_r236086030
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
-> @@ -0,0 +1,26 @@
+> @@ -0,0 +1,32 @@
 > [...]
-> +  src = fetchFromGitHub {
 > +    owner = "fsaintjacques";
 > +    repo = "semver-tool";
 > +    rev = version;
 > +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
 > +  };
 > +
-> +  installPhase = ''
+> +  postPatch = ''
+> +    patchShebangs .
 
-Oh, glad to see that's something we're caring about now :)
+You should only patch the tests – this will patch `src/semver` with build-time bash as well.
