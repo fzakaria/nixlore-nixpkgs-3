@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove confuse (duplicate) and pommed (obsolete)
-Date: Sun, 25 Nov 2018 18:28:24 +0000
-Message-ID: <51036.merged.1543170504@nixpkgs.nixlore.dev>
-In-Reply-To: <51036@nixpkgs.nixlore.dev>
-References: <51036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Sun, 25 Nov 2018 18:34:00 +0000
+Message-ID: <50951.rc236084722@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236070030@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236070030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51036
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236084722
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c720866b7c0882c34301a45ef3c95505a7054450.
+> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    # required
+> +    six pyshp shapely geos proj numpy
+> +
+> +    # optional
+> +    gdal pillow matplotlib pyepsg pykdtree scipy fiona
+> +  ] ++ lib.optionals (!isPy37) [ owslib ]; # owslib is broken with python3.7
+
+Ready for review :)
