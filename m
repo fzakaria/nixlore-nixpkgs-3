@@ -1,27 +1,31 @@
-From: "kliu128" <kliu128@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LizardFS: 3.11.3 -> 3.12.0, add Berkeley DB support
-Date: Sun, 25 Nov 2018 00:44:12 +0000
-Message-ID: <50904.rc236057414@nixpkgs.nixlore.dev>
-In-Reply-To: <50904.rc235733661@nixpkgs.nixlore.dev>
-References: <50904@nixpkgs.nixlore.dev> <50904.rc235733661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] semver-tool: init at 2.1.0
+Date: Sun, 25 Nov 2018 00:44:34 +0000
+Message-ID: <51004.c441406670@nixpkgs.nixlore.dev>
+In-Reply-To: <51004@nixpkgs.nixlore.dev>
+References: <51004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50904#discussion_r236057414
-X-GitHub-Login: kliu128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#issuecomment-441406670
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/lizardfs/default.nix b/pkgs/tools/filesystems/lizardfs/default.nix
-> @@ -16,28 +18,44 @@
-> [...]
-> +    sha256 = "0zk73wmx82ari3m2mv0zx04x1ggsdmwcwn7k6bkl5c0jnxffc4ax";
->    };
->  
-> -  buildInputs = 
-> -    [ cmake fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
-> +  buildInputs =
-> +    [ cmake db fuse asciidoc libxml2 libxslt docbook_xml_dtd_412 docbook_xsl
->        zlib boost pkgconfig judy pam makeWrapper
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51004&attempt_id=2a360c35-8639-4c17-b95e-8cb9bcafe342)
 
-Fixed!
+Attempted: semver-tool
+
+Partial log (click to expand)
+```
+patching sources
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/bash
+test/documentation-test
+/nix/store/n2hjbpkf4c0m48945ivxs3lmsczzw2rg-bash-4.4-p23/bin/bash: test/documentation-test: /usr/bin/env: bad interpreter: No such file or directory
+make: *** [Makefile:4: test] Error 126
+builder for '/nix/store/yc626b3z3gg38r3jlbjba7vpw41vbd93-semver-2.1.0.drv' failed with exit code 2
+error: build of '/nix/store/yc626b3z3gg38r3jlbjba7vpw41vbd93-semver-2.1.0.drv' failed
+```
