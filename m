@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deskew: init at 1.25
-Date: Sun, 25 Nov 2018 15:53:25 +0000
-Message-ID: <51011.c441450526@nixpkgs.nixlore.dev>
+Date: Sun, 25 Nov 2018 15:53:46 +0000
+Message-ID: <51011.c441450562@nixpkgs.nixlore.dev>
 In-Reply-To: <51011@nixpkgs.nixlore.dev>
 References: <51011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51011#issuecomment-441450526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51011#issuecomment-441450562
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51011&attempt_id=24656a50-053b-4bcb-96a8-38c4633cc082)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51011&attempt_id=5ed9b00e-b337-415c-9071-4a1efe88ab7a)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: deskew
+Attempted: deskew
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+18 note(s) issued
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
+shrinking /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25/bin/deskew
+strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25/bin
+patching script interpreter paths in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
+checking for references to /build in /nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25...
+/nix/store/s9gccygdzz0x45yjr90z00afajr22g81-deskew-1.25
 ```
