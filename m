@@ -1,47 +1,41 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-github: broken on unstable for darwin
-Date: Sun, 25 Nov 2018 09:26:44 +0000
-Message-ID: <51017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rtl8821a: init at 5.1.5
+Date: Sun, 25 Nov 2018 09:32:23 +0000
+Message-ID: <51018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51017
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51018
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-builder for '/nix/store/5hhcjz4aaijpm545njjc97i35g20zhv1-python3.7-effect-0.11.0.drv' failed with exit code 2; last 10 log lines:
-  E                 ^
-  E   SyntaxError: invalid syntax
-  =============================== warnings summary ===============================
-  /nix/store/f2a1pyrsxfcfsl9s5bg4my7xf83r1f94-python3.7-unittest2-1.1.0/lib/python3.7/site-packages/unittest2/compatibility.py:143
-    /nix/store/f2a1pyrsxfcfsl9s5bg4my7xf83r1f94-python3.7-unittest2-1.1.0/lib/python3.7/site-packages/unittest2/compatibility.py:143: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated, and in 3.8 it will stop working
-      class ChainMap(collections.MutableMapping):
+###### Motivation for this change
+I needed this driver for my new USB WLAN adapter (rtl8811au).
 
-  -- Docs: https://docs.pytest.org/en/latest/warnings.html
-  !!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
-  ===================== 1 warnings, 2 error in 2.02 seconds ======================
-cannot build derivation '/nix/store/7g68q2hp566xcs1bnx9d7ikgjabvx0cj-nix-prefetch-github-1.3.drv': 1 dependencies couldn't be built
-```
-cc @seppeljordan
+###### Things done
+For this I've merged together
+- https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=rtl8821au-dkms-git
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/rtl8812au/default.nix
+- https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/rtl8814au/default.nix
+And the result works fine for me.
 
+I guess there's an argument to be made to add a make flag  `CONFIG_RTL8812A=n`, so the resulting module is named "8821a" instead of "8812a" and so doesn't conflict with the better suited driver for this chipset.
 
-### Steps to reproduce
-
-
-
-## Technical details
-```
- - system: `"x86_64-darwin"`
- - host os: `Darwin 18.0.0, macOS 10.14`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixpkgs-18.09pre149107.3878342ef02"`
- - nixpkgs: `/Users/username/path/to/nixpkgs`
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51017
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51018
+base-commit: 1a4bb5adc789a1de71c4fd009252760360a96dec
