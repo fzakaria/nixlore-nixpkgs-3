@@ -1,27 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sun, 25 Nov 2018 13:30:25 +0000
-Message-ID: <50951.rc236073346@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236070030@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236070030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: make the nixpkgs symlink permanent
+Date: Sun, 25 Nov 2018 13:36:02 +0000
+Message-ID: <51026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236073346
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51026
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [
-> +    # required
-> +    six pyshp shapely geos proj numpy
-> +
-> +    # optional
-> +    gdal pillow matplotlib pyepsg pykdtree scipy fiona
-> +  ] ++ lib.optionals (!isPy37) [ owslib ]; # owslib is broken with python3.7
+###### Motivation for this change
 
-You should be able to rebase on master and get rid of this.
+This change allows to set `NIX_PATH=/path/to/nixpkgs` and still have a working
+`<nixpkgs>`.
+
+The `./nixpkgs -> .` symlink was initially introduced as a way to allow
+backward-compatibility. Instead of generating it on channel creation,
+add it to the repository directly. That way even a git checkout will
+work the same way.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51026
+base-commit: c1d760f0bf7f6bbc095852ad01d3b329772a9875
