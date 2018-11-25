@@ -1,17 +1,20 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pidgin-sipe: 1.23.3 -> 1.24.0
-Date: Sun, 25 Nov 2018 12:50:16 +0000
-Message-ID: <50658.c441438202@nixpkgs.nixlore.dev>
-In-Reply-To: <50658@nixpkgs.nixlore.dev>
-References: <50658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Treewide: use more HTTPS-enabled sources
+Date: Sun, 25 Nov 2018 13:10:53 +0000
+Message-ID: <51001.rc236072805@nixpkgs.nixlore.dev>
+In-Reply-To: <51001.rc236070704@nixpkgs.nixlore.dev>
+References: <51001@nixpkgs.nixlore.dev> <51001.rc236070704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50658#issuecomment-441438202
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001#discussion_r236072805
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like meson didn't build, trying an ofborg run again hoping it has been fixed in master since then.
+> diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
+> @@ -62,7 +62,7 @@ stdenv.mkDerivation  {
+>  
+>    meta = with stdenv.lib; {
 
-@GrahamcOfBorg build pidgin-sipe
+Done
