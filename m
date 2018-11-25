@@ -1,27 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sun, 25 Nov 2018 23:21:37 +0000
-Message-ID: <50951.rc236095783@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.patch.d9d8bcbb99f6@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.patch.d9d8bcbb99f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echoip: Init at unstable-2018-11-20
+Date: Sun, 25 Nov 2018 23:22:26 +0000
+Message-ID: <50965.rc236095823@nixpkgs.nixlore.dev>
+In-Reply-To: <50965.rc236094987@nixpkgs.nixlore.dev>
+References: <50965@nixpkgs.nixlore.dev> <50965.rc236094987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236095783
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50965#discussion_r236095823
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyepsg/default.nix b/pkgs/development/python-modules/pyepsg/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/servers/echoip/default.nix b/pkgs/servers/echoip/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
-> +  pname = "pyepsg";
-> +  version = "0.3.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0ng0k140kzq3xcffi4vy10py4cmwzfy8anccysw3vgn1x30ghzjr";
+> +  src = fetchFromGitHub {
+> +    owner = "mpolden";
+> +    repo = "echoip";
+> +    rev = "4bfaf671b9f75a7b2b37543b2991401cbf57f1f0";
+> +    sha256 = "0n5d9i8cc5lqgy5apqd3zhyl3h1xjacf612z8xpvbm75jnllcvxy";
 > +  };
 > +
+> +  goDeps = ./deps.nix;
 
-I'm not seeing any tests so they need to be disabled.
+I discovered https://github.com/adisbladis/vgo2nix and replaced the `deps.nix` by the one generated, so no need for this anymore I assume.
