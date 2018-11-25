@@ -1,13 +1,13 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/rspamd: Multiple workers, extraConfig priority & postfix integration
-Date: Sun, 25 Nov 2018 05:25:18 +0000
-Message-ID: <49809.rc236061016@nixpkgs.nixlore.dev>
+Date: Sun, 25 Nov 2018 10:02:26 +0000
+Message-ID: <49809.rc236067137@nixpkgs.nixlore.dev>
 In-Reply-To: <49809.rc236057991@nixpkgs.nixlore.dev>
 References: <49809@nixpkgs.nixlore.dev> <49809.rc236057991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r236061016
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r236067137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          type = types.nullOr (types.enum [
 > -          "normal" "controller" "fuzzy_storage" "proxy" "lua"
 
-I have made #51012 to address this issue.
+I don't think reallowing `proxy` is necessary or a good thing to do. These kind of workarounds just increase the complexity of NixOS modules. Nixos-mailserver can fix this with https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/merge_requests/142.
