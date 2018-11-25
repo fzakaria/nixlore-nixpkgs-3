@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "griff" <griff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/rspamd: Multiple workers, extraConfig priority & postfix integration
-Date: Sun, 25 Nov 2018 01:32:54 +0000
-Message-ID: <49809.rc236058119@nixpkgs.nixlore.dev>
+Date: Sun, 25 Nov 2018 01:42:58 +0000
+Message-ID: <49809.rc236058260@nixpkgs.nixlore.dev>
 In-Reply-To: <49809.rc236057991@nixpkgs.nixlore.dev>
 References: <49809@nixpkgs.nixlore.dev> <49809.rc236057991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r236058119
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49809#discussion_r236058260
+X-GitHub-Login: griff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          type = types.nullOr (types.enum [
 > -          "normal" "controller" "fuzzy_storage" "proxy" "lua"
 
-What's an easy fix for this on the nixpkgs side? I can't expect nixos-mailserver to fix this because they need to support multiple versions.
+I am working on a fix and warning for this
