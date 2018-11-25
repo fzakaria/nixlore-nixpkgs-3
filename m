@@ -1,30 +1,26 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deskew: init at 1.25
-Date: Sun, 25 Nov 2018 15:29:05 +0000
-Message-ID: <51011.rc236077699@nixpkgs.nixlore.dev>
-In-Reply-To: <51011.patch.e883866fbd2c@nixpkgs.nixlore.dev>
-References: <51011@nixpkgs.nixlore.dev> <51011.patch.e883866fbd2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sun, 25 Nov 2018 15:38:31 +0000
+Message-ID: <50979.rc236078067@nixpkgs.nixlore.dev>
+In-Reply-To: <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev> <50979.patch.3eb1de3fb4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51011#discussion_r236077699
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#discussion_r236078067
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/deskew/default.nix b/pkgs/applications/graphics/deskew/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  installPhase = ''
-> +    install -Dt $out/bin Bin/*
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "A command line tool for deskewing scanned text documents.";
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -18,73 +18,14 @@ in {
+>        '';
+>      };
+>  
+> -    latitude = mkOption {
+> -      type = types.nullOr types.str;
+> -      default = null;
+> +    config = mkOption {
+> +      type = types.attrs;
 
-```suggestion
-    description = "A command line tool for deskewing scanned text documents";
-```
-:p
+Use a concrete type instead here, such that merging works correctly. Maybe `attrsOf (attrsOf (nullOr (either str int)))`
