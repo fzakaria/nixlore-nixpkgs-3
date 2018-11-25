@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
-Date: Thu, 22 Nov 2018 14:48:08 +0000
-Message-ID: <45950.c441052039@nixpkgs.nixlore.dev>
-In-Reply-To: <45950@nixpkgs.nixlore.dev>
-References: <45950@nixpkgs.nixlore.dev>
+Subject: Re: Vivaldi browser (chromium) unable to use pepperFlash and widevine plugins
+Date: Sun, 25 Nov 2018 21:33:51 +0000
+Message-ID: <45947.c441475556@nixpkgs.nixlore.dev>
+In-Reply-To: <45947@nixpkgs.nixlore.dev>
+References: <45947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-441052039
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45947#issuecomment-441475556
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks great, good work.
+There is a package called `vivaldi-ffmpeg-codecs` but i don't know how to run it
