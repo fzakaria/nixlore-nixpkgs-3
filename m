@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Remove confuse (duplicate) and pommed (obsolete)
-Date: Sun, 25 Nov 2018 18:24:52 +0000
-Message-ID: <51036.c441461160@nixpkgs.nixlore.dev>
-In-Reply-To: <51036@nixpkgs.nixlore.dev>
-References: <51036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordic: 1.2.1 -> 1.3.0
+Date: Sun, 25 Nov 2018 18:25:45 +0000
+Message-ID: <51038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51036#issuecomment-441461160
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51038
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51036&attempt_id=905d7299-19bd-46ff-be07-77ad27b72692)
+###### Motivation for this change
 
-Attempted: udisks_glue, dispad, bmon, xbursttools
+Update to version [1.3.0](https://github.com/EliverLara/Nordic/releases)
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26
-shrinking /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26/bin/xbboot
-shrinking /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26/bin/usbboot
-shrinking /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26/bin/jzboot
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26/bin
-mipsel-unknown-linux-uclibc-strip is /nix/store/5pwkb222mnyqrc3i7kpl1fadsxz19igc-mipsel-unknown-linux-uclibc-binutils-2.30/bin/mipsel-unknown-linux-uclibc-strip
-stripping (with command mipsel-unknown-linux-uclibc-strip and flags -S) in /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26/bin
-patching script interpreter paths in /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26
-checking for references to /build in /nix/store/v3piqj6myiqwfr9jq00sp8dq5vqi1rba-xburst-tools-2011-12-26...
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51038
+base-commit: 2fbde72556c981b5005e2dbe8599b5d3adb5c13f
