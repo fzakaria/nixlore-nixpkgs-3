@@ -1,15 +1,37 @@
-From: "gallexme" <gallexme@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: how to run 64 bit programs with wine?
-Date: Sun, 25 Nov 2018 16:07:50 +0000
-Message-ID: <50615.closed.1543162070@nixpkgs.nixlore.dev>
-In-Reply-To: <50615@nixpkgs.nixlore.dev>
-References: <50615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crack-attack: enable custom sounds
+Date: Sun, 25 Nov 2018 16:08:51 +0000
+Message-ID: <51031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50615
-X-GitHub-Login: gallexme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51031
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+Closes #22905
+crack-attack will search for user-provided musics and sounds
+under ~/.crack-attack/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51031
+base-commit: fe551d1d5359abfbdf90fd3f70d2025ac26c7400
