@@ -1,27 +1,42 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
-Date: Sun, 25 Nov 2018 17:15:25 +0000
-Message-ID: <50979.rc236082015@nixpkgs.nixlore.dev>
-In-Reply-To: <50979.rc236079318@nixpkgs.nixlore.dev>
-References: <50979@nixpkgs.nixlore.dev> <50979.rc236079318@nixpkgs.nixlore.dev>
+Subject: pew: broken build
+Date: Sun, 25 Nov 2018 17:16:17 +0000
+Message-ID: <51034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#discussion_r236082015
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51034
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
-> @@ -93,52 +34,59 @@ in {
-> [...]
-> +            items = times;
-> +          }
-> +        ])
-> +        ++
-> +        [
-> +          {
-> +            assertion = oneOf mechanisms;
-> +            message = "The transitions must be set via exactly one mechanism.";
+## Issue description
+```
+building '/nix/store/7xhmjy8hxp340hr2z2qql25c727ppiy1-pew-1.1.2.drv'...
+builder for '/nix/store/7xhmjy8hxp340hr2z2qql25c727ppiy1-pew-1.1.2.drv' failed with exit code 1; last 10 log lines:
+      raise ValueError('unknown locale: %s' % localename)
+  ValueError: unknown locale: UTF-8
 
-Nothing bad, the manually set times will take precedence; but I thought if we had a chance to only allow configurations that follow the user's expectations and disallow ambiguous ones where we could that'd be a win.
+
+  ----------------------------------------------------------------------
+  Ran 1 test in 0.000s
+
+  FAILED (errors=1)
+  Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+  error: Test failed: <unittest.runner.TextTestResult run=1 errors=1 failures=0>
+```
+cc @berdario
+
+## Technical details
+```
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.0.0, macOS 10.14`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixpkgs-18.09pre149107.3878342ef02"`
+ - nixpkgs: `/Users/username/path/to/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51034
