@@ -1,31 +1,24 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sage: add tkinter as matplotlib backend
-Date: Sun, 25 Nov 2018 16:21:56 +0000
-Message-ID: <51032.patch.1710a898c395@nixpkgs.nixlore.dev>
-In-Reply-To: <51032@nixpkgs.nixlore.dev>
-References: <51032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sun, 25 Nov 2018 16:22:35 +0000
+Message-ID: <50979.c441452678@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51032/commits/1710a898c395bb70b10d1ec8096e389116ebb337
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-441452678
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #50959.
----
- pkgs/applications/science/math/sage/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Ah and I just read the description again, you mention the problems with unset attributes and that you didn't test it yet, disregard my comments on that. You can check whether a nested attribute exists with:
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 6403b649af49..832b2f110565 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -110,6 +110,7 @@ let
-     sympy
-     fpylll
-     matplotlib
-+    tkinter # optional, as a matplotlib backend (use with `%matplotlib tk`)
-     scipy
-     ipywidgets
-     rpy2
+```nix
+foo.bar ? baz.qux
+```
+
+And this also works even when `foo.bar` doesn't have a `baz`:
+```nix
+foo.bar.baz.qux or "fallback value"
+```
