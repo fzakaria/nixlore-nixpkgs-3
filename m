@@ -1,102 +1,81 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] sage: preload openblasCompat
-Date: Sun, 25 Nov 2018 18:38:00 +0000
-Message-ID: <51039.patch.4900bbee179f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] sage: 8.5.beta5 -> 8.5.beta6
+Date: Sun, 25 Nov 2018 18:38:01 +0000
+Message-ID: <51039.patch.90bc5ce04ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <51039@nixpkgs.nixlore.dev>
 References: <51039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51039/commits/4900bbee179f393c447671424b5cab6e35c29bd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51039/commits/90bc5ce04ddc5dfda7d29486061ebf980424f161
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/sage/default.nix             | 22 ++++---------------
- .../science/math/sage/sage-env.nix            | 11 ++++++++++
- 2 files changed, 15 insertions(+), 18 deletions(-)
+ .../math/sage/patches/dont-test-guess-gaproot.patch | 13 +++++++++++++
+ pkgs/applications/science/math/sage/sage-src.nix    | 11 +++--------
+ 2 files changed, 16 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/science/math/sage/patches/dont-test-guess-gaproot.patch
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index dfdf210eec04..84cd5758acb2 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -32,8 +32,9 @@ let
+diff --git a/pkgs/applications/science/math/sage/patches/dont-test-guess-gaproot.patch b/pkgs/applications/science/math/sage/patches/dont-test-guess-gaproot.patch
+new file mode 100644
+index 000000000000..32b877428d51
+--- /dev/null
++++ b/pkgs/applications/science/math/sage/patches/dont-test-guess-gaproot.patch
+@@ -0,0 +1,13 @@
++diff --git a/src/sage/libs/gap/util.pyx b/src/sage/libs/gap/util.pyx
++index 5ff67107c1..1318df86fd 100644
++--- a/src/sage/libs/gap/util.pyx
+++++ b/src/sage/libs/gap/util.pyx
++@@ -165,7 +165,7 @@ def _guess_gap_root():
++     EXAMPLES::
++ 
++         sage: from sage.libs.gap.util import _guess_gap_root
++-        sage: _guess_gap_root()
+++        sage: _guess_gap_root() # not tested (not necessary on nixos)
++         The gap-4.5.5.spkg (or later) seems to be not installed!
++         ...
++     """
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 81386533a39c..4685ee61957d 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -9,14 +9,14 @@
+ # all get the same sources with the same patches applied.
  
-       # `sagelib`, i.e. all of sage except some wrappers and runtime dependencies
-       sagelib = self.callPackage ./sagelib.nix {
--        inherit flint ecl arb;
--        inherit sage-src pynac singular;
-+        inherit ecl;
-+        inherit sage-src;
-+        pynac = pkgs.pynac; # *not* python.pkgs.pynac
-         linbox = pkgs.linbox.override { withSage = true; };
-       };
-     };
-@@ -59,7 +60,6 @@ let
-   # the files its looking fore are located. Also see `sage-env`.
-   env-locations = callPackage ./env-locations.nix {
-     inherit pari_data ecl;
--    inherit singular;
-     cysignals = python.pkgs.cysignals;
-     three = nodePackages.three;
-     mathjax = nodePackages.mathjax;
-@@ -70,7 +70,7 @@ let
-   sage-env = callPackage ./sage-env.nix {
-     sagelib = python.pkgs.sagelib;
-     inherit env-locations;
--    inherit python ecl singular palp flint pynac pythonEnv;
-+    inherit python ecl palp pythonEnv;
-     pkg-config = pkgs.pkgconfig; # not to confuse with pythonPackages.pkgconfig
+ stdenv.mkDerivation rec {
+-  version = "8.5.beta5";
++  version = "8.5.beta6";
+   name = "sage-src-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "sagemath";
+     repo = "sage";
+     rev = version;
+-    sha256 = "1jnlk4y7njkg095kd3rhsi5929k6q90lzgyb7pshsjz251866nyv";
++    sha256 = "0b3f7m1mxqh2sjb8q2bci7202gw8qi1kin13fzsmvfd3caxvxzcy";
    };
  
-@@ -84,7 +84,6 @@ let
-   sage-with-env = callPackage ./sage-with-env.nix {
-     inherit pythonEnv;
-     inherit sage-env;
--    inherit pynac singular;
-     pkg-config = pkgs.pkgconfig; # not to confuse with pythonPackages.pkgconfig
-     three = nodePackages.three;
-   };
-@@ -124,19 +123,6 @@ let
-     ignoreCollisions = true;
-   } // { extraLibs = pythonRuntimeDeps; }; # make the libs accessible
+   # Patches needed because of particularities of nix or the way this is packaged.
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+     # https://trac.sagemath.org/ticket/26110 for an upstream discussion.
+     ./patches/Only-test-py2-py3-optional-tests-when-all-of-sage-is.patch
  
--  arb = pkgs.arb.override { inherit flint; };
--
--  singular = pkgs.singular.override { inherit flint; };
--
--  # *not* to confuse with the python package "pynac"
--  pynac = pkgs.pynac.override { inherit singular flint; };
--
--  # With openblas (64 bit), the tests fail the same way as when sage is build with
--  # openblas instead of openblasCompat. Apparently other packages somehow use flints
--  # blas when it is available. Alternative would be to override flint to use
--  # openblasCompat.
--  flint = pkgs.flint.override { withBlas = false; };
--
-   # Multiple palp dimensions need to be available and sage expects them all to be
-   # in the same folder.
-   palp = symlinkJoin {
-diff --git a/pkgs/applications/science/math/sage/sage-env.nix b/pkgs/applications/science/math/sage/sage-env.nix
-index 7d4a66ea2b9c..c7f0a19f1768 100644
---- a/pkgs/applications/science/math/sage/sage-env.nix
-+++ b/pkgs/applications/science/math/sage/sage-env.nix
-@@ -163,6 +163,17 @@ writeTextFile rec {
+-    ./patches/no-invalid-gap-test.patch
++    ./patches/dont-test-guess-gaproot.patch
+   ];
  
-   # for find_library
-     export DYLD_LIBRARY_PATH="${lib.makeLibraryPath [stdenv.cc.libc singular]}:$DYLD_LIBRARY_PATH"
-+
-+    # Make sure the correct openblas library is picked up. Without this, sage
-+    # can either end up using flints openblas (which is not openblasCopmat, thus
-+    # leading to the issues described in https://trac.sagemath.org/ticket/26000)
-+    # or R's blas, leading to the issues described in
-+    # https://bitbucket.org/rpy2/rpy2/issues/491.
-+    # The first issue could alternatively be solved by overriding flint's
-+    # openblas dependency and the second one is effectively solved by loading
-+    # rpy2 lazily in sage. Preloading explicitly makes all the headaches go
-+    # away much easier and more future proof though.
-+    export LD_PRELOAD="${openblasCompat}/lib/libopenblas.so:$LD_PRELOAD"
-   '';
- } // {
-   lib = sagelib; # equivalent of `passthru`, which `writeTextFile` doesn't support
+   # Patches needed because of package updates. We could just pin the versions of
+@@ -79,11 +79,6 @@ stdenv.mkDerivation rec {
+       stripLen = 1;
+     })
+ 
+-    (fetchpatch {
+-      name = "cython-0.29.patch";
+-      url = "https://git.sagemath.org/sage.git/patch/?h=f77de1d0e7f90ee12761140500cb8cbbb789ab20";
+-      sha256 = "14wrpy8jgbnpza1j8a2nx8y2r946y82pll1fv3cn6gpfmm6640l3";
+-    })
+     # https://trac.sagemath.org/ticket/26360
+     (fetchpatch {
+       name = "arb-2.15.1.patch";
