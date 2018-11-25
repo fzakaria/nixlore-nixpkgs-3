@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: 3.4.3 -> 3.4.4
-Date: Sun, 25 Nov 2018 10:44:07 +0000
-Message-ID: <51021.c441431002@nixpkgs.nixlore.dev>
-In-Reply-To: <51021@nixpkgs.nixlore.dev>
-References: <51021@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.effect: fix python3.7 build
+Date: Sun, 25 Nov 2018 10:49:03 +0000
+Message-ID: <51022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51021#issuecomment-441431002
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51022
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51021&attempt_id=fb0ea97d-d451-4e0b-a19f-b2d186e1869a)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/51017
 
-Attempted: opencv3
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib/libopencv_ml.so.3.4.4
-shrinking /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib/libopencv_imgproc.so.3.4.4
-shrinking /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib/libopencv_hdf.so.3.4.4
-shrinking /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib/libopencv_flann.so.3.4.4
-shrinking /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib/libopencv_core.so.3.4.4
-strip is /nix/store/6dpnd5aniypn8124mmy8f88s4mq2zl07-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/lib  /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/bin
-patching script interpreter paths in /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4
-/nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4/bin/setup_vars_opencv3.sh: interpreter directive changed from "/bin/bash" to "/nix/store/n1kfdl37qpzh3xn6klbym1ay6xpxvmw1-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/bq2vlp2csa1ysvgbndmgrb5am4q3n61k-opencv-3.4.4...
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51022
+base-commit: bea10bfcab52b43020f78b80921caaeec70767e9
