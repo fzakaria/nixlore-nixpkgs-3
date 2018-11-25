@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Treewide: use more HTTPS-enabled sources
-Date: Sun, 25 Nov 2018 15:22:34 +0000
-Message-ID: <51001.merged.1543159354@nixpkgs.nixlore.dev>
-In-Reply-To: <51001@nixpkgs.nixlore.dev>
-References: <51001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] autoPatchelfHook: Fixes/improvements for Android SDK emulator
+Date: Sun, 25 Nov 2018 15:23:48 +0000
+Message-ID: <50802.c441448307@nixpkgs.nixlore.dev>
+In-Reply-To: <50802@nixpkgs.nixlore.dev>
+References: <50802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51001
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50802#issuecomment-441448307
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a5fff3741007bd51811d09cc4d6235d3fb33186.
+@svanderburg: Added the mentioned `addAutoPatchelfSearchPath` function.
