@@ -1,27 +1,17 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "mroi" <mroi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sun, 25 Nov 2018 10:50:52 +0000
-Message-ID: <50951.rc236068598@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236066892@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236066892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: enable subtitles filter
+Date: Sun, 25 Nov 2018 11:03:55 +0000
+Message-ID: <50996.c441432044@nixpkgs.nixlore.dev>
+In-Reply-To: <50996@nixpkgs.nixlore.dev>
+References: <50996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236068598
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50996#issuecomment-441432044
+X-GitHub-Login: mroi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snuggs/default.nix b/pkgs/development/python-modules/snuggs/default.nix
-> @@ -0,0 +1,20 @@
-> [...]
-> +  pname = "snuggs";
-> +  version = "1.4.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1wg18xjmszifh3198dx3y3l31kjiaz9snsag529ih6iyr0pihmld";
-> +  };
-> +
+I just realised that I probably got the ffmpeg packaging philosophy wrong. The `ffmpeg-full` package already supports the subtitles filter, so maybe the correct fix here would be to remove libass from the build dependencies of the minimal `ffmpeg` packages instead of enabling its use.
 
-Fetched from github and added
+I just tried this and ffmpeg als builds correctly when removing libass. So this is now more of a design decision.
