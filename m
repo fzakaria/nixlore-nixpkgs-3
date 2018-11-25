@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: add tkinter as matplotlib backend
-Date: Sun, 25 Nov 2018 17:40:01 +0000
-Message-ID: <51032.c441457926@nixpkgs.nixlore.dev>
-In-Reply-To: <51032@nixpkgs.nixlore.dev>
-References: <51032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.17.2 -> 0.17.3
+Date: Sun, 25 Nov 2018 17:48:58 +0000
+Message-ID: <51035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51032#issuecomment-441457926
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51035
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51032&attempt_id=d80c9404-9485-4094-bdf7-ec841b5837f5)
+###### Motivation for this change
 
-Attempted: sage
+###### Things done
 
-Partial log (click to expand)
-```
-sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/combinat/designs/orthogonal_arrays_find_recursive.pyx
-    [60 tests, 12.30 s]
-sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/combinat/designs/ext_rep.py
-    [100 tests, 0.19 s]
-sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/combinat/designs/designs_pyx.pyx
-    [99 tests, 0.51 s]
-sage -t --long /nix/store/fbsf0hqqqj1qj5wxj5mr2n5658f2nzy4-sage-src-8.4/src/sage/combinat/designs/database.py
-building of '/nix/store/nsml5m478d3hsb1r9zci5hb50qaj28xh-sage-tests-8.4.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/fi98rvkv9fa88b5d59wjgkws1fh8dhf7-sage-8.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/fi98rvkv9fa88b5d59wjgkws1fh8dhf7-sage-8.4.drv' failed
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51035
+base-commit: 2fbde72556c981b5005e2dbe8599b5d3adb5c13f
