@@ -1,17 +1,15 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux kernel doesn't cross compile
-Date: Sun, 25 Nov 2018 19:47:45 +0000
-Message-ID: <50915.c441467171@nixpkgs.nixlore.dev>
-In-Reply-To: <50915@nixpkgs.nixlore.dev>
-References: <50915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Sun, 25 Nov 2018 19:56:44 +0000
+Message-ID: <50979.c441467899@nixpkgs.nixlore.dev>
+In-Reply-To: <50979@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50915#issuecomment-441467171
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-441467899
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't bisect it, but this is probably caused by #49417, which disallows references to native build inputs. The references are not new, that PR just causes them to be disallowed.
-
-Note that the dev output is failing, and it contains lots of scripts that help build kernel modules and other software that uses kernel headers. When the kernel is cross compiled, we can probably expect that anything that depends on the dev output is also cross-compiled, so it makes sense that it would contain references to build packages.
+One of the main motivations for the `config` option for ZNC was that there isn't the need anymore to maintain docs in NixOS. Docs should be part of the package and if redshift doesn't have that then it should be fixed on the redshift side imo.
