@@ -1,19 +1,40 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Keybase software
-Date: Sun, 25 Nov 2018 17:51:39 +0000
-Message-ID: <51008.r178090937@nixpkgs.nixlore.dev>
-In-Reply-To: <51008@nixpkgs.nixlore.dev>
-References: <51008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Remove confuse (duplicate) and pommed (obsolete)
+Date: Sun, 25 Nov 2018 17:57:44 +0000
+Message-ID: <51036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51008#pullrequestreview-178090937
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51036
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-`kbfs` and `keybase` CLI seem to work fine. Didn't try the GUI.
+Some cleanup:
+* `confuse` is a duplicate of `libconfuse` -> keep the latter which respects upstream name and is up-to-date ;
+* replaced `confuse` with `libconfuse` in all packages depending on it
+* `pommed` is removed entirely since it's obsolete since before 16.03
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+See commit messages.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51036
+base-commit: 2fbde72556c981b5005e2dbe8599b5d3adb5c13f
