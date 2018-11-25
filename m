@@ -1,27 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direnv: make cross-compile on windows
-Date: Sun, 25 Nov 2018 20:24:08 +0000
-Message-ID: <50928.rc236088589@nixpkgs.nixlore.dev>
-In-Reply-To: <50928.rc235821129@nixpkgs.nixlore.dev>
-References: <50928@nixpkgs.nixlore.dev> <50928.rc235821129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Sun, 25 Nov 2018 20:25:53 +0000
+Message-ID: <50951.rc236088667@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236040744@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236040744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50928#discussion_r236088589
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236088667
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/direnv/default.nix b/pkgs/tools/misc/direnv/default.nix
-> @@ -1,24 +1,28 @@
-> [...]
->      cd $NIX_BUILD_TOP/go/src/$goPackagePath
->    '';
->  
-> -  buildPhase = ''
-> -    make BASH_PATH=${bash}/bin/bash
-> -  '';
-> +  patches = [
-> +    ./build.patch
+> diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
+> @@ -0,0 +1,28 @@
+> +{ buildPythonPackage, lib, fetchFromGitHub,
+> +  cython,
+> +  numpy, affine, attrs, cligj, click-plugins, snuggs, gdal,
+> +  pytest, pytestcov, packaging, hypothesis, boto3
+> +}:
 
-Yes. nixpkgs already included this upgrade.
+My bad, no idea why they came back at the end. Should have fixed it
