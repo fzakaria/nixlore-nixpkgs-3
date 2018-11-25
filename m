@@ -1,15 +1,23 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terragrunt: 0.17.2 -> 0.17.3
-Date: Sun, 25 Nov 2018 20:35:18 +0000
-Message-ID: <51035.merged.1543178118@nixpkgs.nixlore.dev>
-In-Reply-To: <51035@nixpkgs.nixlore.dev>
-References: <51035@nixpkgs.nixlore.dev>
+Subject: ghcHEAD seems to depend on ghc802 which is no longer in nixpkgs
+Date: Sun, 25 Nov 2018 20:40:30 +0000
+Message-ID: <51042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51035
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51042
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed99c2266f76e93ed22e60337061208b9891afc4.
+## Issue description
+
+[This line in configuration-ghc-head.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/configuration-ghc-head.nix#L43) refers to `ghc802` but there's no `8.0.2.nix` in [.../compilers/ghc](
+https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/ghc). This makes `nix-env -iA nixpkgs.ghcEnv` fail with a message along the lines of ``missing attribute `ghc802` in /longhashpath/configuration-ghc-head.nix line:...``
+
+### Steps to reproduce
+
+I ran `nix-channel --update` then `nix-env -u --leq`, however when running `nix-env -iA nixpkgs.ghcHEAD` the build simply started so the problem didn't seem to show up.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51042
