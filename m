@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunxi-tools: 20171130 -> 20181113
-Date: Sun, 25 Nov 2018 02:23:01 +0000
-Message-ID: <51007.c441410240@nixpkgs.nixlore.dev>
-In-Reply-To: <51007@nixpkgs.nixlore.dev>
-References: <51007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update Keybase software
+Date: Sun, 25 Nov 2018 02:35:24 +0000
+Message-ID: <51008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51007#issuecomment-441410240
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51008
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51007&attempt_id=e703f7dd-dcfd-4aa9-9246-13b825c16e91)
+###### Motivation for this change
+Requested in https://github.com/NixOS/nixpkgs/issues/50999
 
-Attempted: sunxi-tools
+###### Things done
 
-Partial log (click to expand)
-```
-shrinking /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin/sunxi-fel
-shrinking /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin/phoenix_info
-shrinking /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin/sunxi-nand-part
-shrinking /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin/sunxi-bootinfo
-shrinking /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin/sunxi-pio
-strip is /nix/store/rpbg8gmqxhz8g61p1plz5d2srs84pvmv-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113/bin
-patching script interpreter paths in /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113
-checking for references to /build in /nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113...
-/nix/store/wqr5lf47xbxg13j2q07kfrhv6h77hlfj-sunxi-tools-20181113
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51008
+base-commit: e6a528854e23229faf98cfded6812c3effdc9bcb
