@@ -1,36 +1,40 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Florian Jacob" <projects+git@florianjacob.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] nvidia_legacy_340: 340.104 -> 340.107
-Date: Sun, 25 Nov 2018 07:43:10 +0000
-Message-ID: <51014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nvidia_legacy_340: 340.104 -> 340.107
+Date: Sun, 25 Nov 2018 07:43:11 +0000
+Message-ID: <51014.patch.70cf0cba42a8@nixpkgs.nixlore.dev>
+In-Reply-To: <51014@nixpkgs.nixlore.dev>
+References: <51014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51014/commits/70cf0cba42a823aee5f97dd0c68eb5f1eca6d4ba
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 (cherry picked from commit 045575e744cd581a20929c63590d9b555099c22d)
-Backport of #50841
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/nvidia-x11/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51014
-base-commit: 5340848b616ce88a2e04178182cd5b3f0f3084fc
+diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+index d9ff157e1429..f62d2b199563 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/default.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
+@@ -30,11 +30,11 @@ rec {
+ 
+ 
+   legacy_340 = generic {
+-    version = "340.104";
+-    sha256_32bit = "1l8w95qpxmkw33c4lsf5ar9w2fkhky4x23rlpqvp1j66wbw1b473";
+-    sha256_64bit = "18k65gx6jg956zxyfz31xdp914sq3msn665a759bdbryksbk3wds";
+-    settingsSha256 = "1vvpqimvld2iyfjgb9wvs7ca0b0f68jzfdpr0icbyxk4vhsq7sxk";
+-    persistencedSha256 = "0zqws2vsrxbxhv6z0nn2galnghcsilcn3s0f70bpm6jqj9wzy7x8";
++    version = "340.107";
++    sha256_32bit = "0mh83affz6bim26ws7kkwwcfj2s6vkdy4d45hifsbshr82qd52wd";
++    sha256_64bit = "0pv9yv3x0kg9hfkmc50xb54ahxkbnyy2vyy4hj2h0s6m9sb5kqz3";
++    settingsSha256 = "1rgaa24acdyqa1rqrx56293vxpskr792njqqpigqmps04llsx703";
++    persistencedSha256 = "0nwv6kh4gxgy80x1zs6gcg5hy3amg25xhsfa2v4mwqa36sblxz6l";
+     useGLVND = false;
+ 
+     patches = maybePatch_drm_legacy ++ [ ./vm_operations_struct-fault.patch ];
