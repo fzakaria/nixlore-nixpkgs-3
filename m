@@ -1,27 +1,15 @@
-From: "mredaelli" <mredaelli@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Sun, 25 Nov 2018 08:44:50 +0000
-Message-ID: <50951.rc236065005@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236057471@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236057471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Adding sphinx as build dependency to build man pages
+Date: Sun, 25 Nov 2018 08:48:06 +0000
+Message-ID: <50920.closed.1543135686@nixpkgs.nixlore.dev>
+In-Reply-To: <50920@nixpkgs.nixlore.dev>
+References: <50920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236065005
-X-GitHub-Login: mredaelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50920
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/snug/default.nix b/pkgs/development/python-modules/snug/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    sha256 = "0jmg0sivz9ljazlnsrrqaizrb3r7asy5pa0dj3idx49gbig4589i";
-> +  };
-> +
-> +  buildInputs = [ glibcLocales ];
-> +  LC_ALL = "en_US.UTF-8";
-> +
-> +  propagatedBuildInputs =
-> +    lib.optionals (isPy27 || isPy33) [ singledispatch ] ++
-
-Absolutely. I didn't know that, thanks.
+Closed without merging.
