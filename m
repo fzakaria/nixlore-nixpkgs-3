@@ -1,30 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc: add example usage for breakpointHook
-Date: Sun, 25 Nov 2018 08:01:13 +0000
-Message-ID: <51005.rc236063840@nixpkgs.nixlore.dev>
-In-Reply-To: <51005.patch.eae491cabb17@nixpkgs.nixlore.dev>
-References: <51005@nixpkgs.nixlore.dev> <51005.patch.eae491cabb17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] nvidia_legacy_340: 340.104 -> 340.107
+Date: Sun, 25 Nov 2018 08:02:50 +0000
+Message-ID: <51014.merged.1543132970@nixpkgs.nixlore.dev>
+In-Reply-To: <51014@nixpkgs.nixlore.dev>
+References: <51014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51005#discussion_r236063840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51014
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-> @@ -2455,7 +2455,17 @@ addEnvHooks "$hostOffset" myBashFunction
-> [...]
->         needs to be executed on the machine that is doing the build, which might
->         be not the case when remote builders are enabled.
-> -       <command>cntr</command> is only supported on linux based platforms.
-> +       <command>cntr</command> is only supported on linux based platforms. To
-> +       use it first add <literal>cntr</literal> to your
-> +       <literal>environment.systemPackaes</literal> on NixOS or alternativly to
-> +       the root user on non-nixos systems. Then in the package that is supposed
-> +       to be inspected, add <literal>cntr</literal> to
-
-```suggestion
-       to be inspected, add <literal>breakpointHook</literal> to
-```
-rather?
+Merged into release-18.09 as f3cc68c5052eb16180f0ed0196fd72ca5a44c6d9.
