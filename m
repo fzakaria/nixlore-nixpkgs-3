@@ -1,32 +1,36 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update doc/stdenv.xml
-Date: Sun, 25 Nov 2018 01:51:22 +0000
-Message-ID: <51005.patch.eae491cabb17@nixpkgs.nixlore.dev>
-In-Reply-To: <51005@nixpkgs.nixlore.dev>
-References: <51005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edex-ui: init at 2.2.2
+Date: Sun, 25 Nov 2018 01:54:54 +0000
+Message-ID: <51006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51005/commits/eae491cabb17855eceb11f13415f2da58449d85c
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51006
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Mic92 <Mic92@users.noreply.github.com>
----
- doc/stdenv.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Works on x86_64 at the very least. Should work on i686 if I did the native module correctly.
 
-diff --git a/doc/stdenv.xml b/doc/stdenv.xml
-index 81359a0ce8c1..40ff17aafa09 100644
---- a/doc/stdenv.xml
-+++ b/doc/stdenv.xml
-@@ -2459,7 +2459,7 @@ addEnvHooks "$hostOffset" myBashFunction
-        use it first add <literal>cntr</literal> to your
-        <literal>environment.systemPackages</literal> on NixOS or alternatively to
-        the root user on non-NixOS systems. Then in the package that is supposed
--       to be inspected, add <literal>cntr</literal> to
-+       to be inspected, add <literal>breakpointHook</literal> to
-        <literal>nativeBuildInputs</literal>.
- <programlisting>
-          nativeBuildInputs = [ breakpointHook ];
+Electron packages are messy, the format/structure might be a bit meh.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51006
+base-commit: 7c5cba5dd8b7cf32478c8200d57e18eb5a696bde
