@@ -1,15 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
-Date: Sun, 25 Nov 2018 19:56:44 +0000
-Message-ID: <50979.c441467899@nixpkgs.nixlore.dev>
-In-Reply-To: <50979@nixpkgs.nixlore.dev>
-References: <50979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rspamd: Allow worker type to be proxy again
+Date: Sun, 25 Nov 2018 20:07:42 +0000
+Message-ID: <51012.merged.1543176462@nixpkgs.nixlore.dev>
+In-Reply-To: <51012@nixpkgs.nixlore.dev>
+References: <51012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#issuecomment-441467899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51012
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One of the main motivations for the `config` option for ZNC was that there isn't the need anymore to maintain docs in NixOS. Docs should be part of the package and if redshift doesn't have that then it should be fixed on the redshift side imo.
+Merged into master as b5f4f228d666aebdda2506a55d94c4ce6fb9a6e1.
