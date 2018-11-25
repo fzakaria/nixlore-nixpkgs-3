@@ -1,33 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] semver-tool: run install hooks
-Date: Sun, 25 Nov 2018 00:28:19 +0000
-Message-ID: <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
-In-Reply-To: <51004@nixpkgs.nixlore.dev>
-References: <51004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
+Date: Sun, 25 Nov 2018 00:38:54 +0000
+Message-ID: <50900.c441406419@nixpkgs.nixlore.dev>
+In-Reply-To: <50900@nixpkgs.nixlore.dev>
+References: <50900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004/commits/240e5c3c1f54f5f84a759298e390b1a51eaad72c
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441406419
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/semver-tool/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+My plan for `libcondordrmaa` was to provide a "`setupHook`" that would set `DRMAA_LIBRARY_PATH` environment variable. That should provide a matching functionality without need to patch `pythonPackages.drmaa`.
 
-diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
-index fda54d68b0bf..ce34517cf9a6 100644
---- a/pkgs/development/tools/misc/semver-tool/default.nix
-+++ b/pkgs/development/tools/misc/semver-tool/default.nix
-@@ -16,8 +16,10 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin
-     install src/semver $out/bin
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+> I don't think that we want to have packages that are not functional by default.
+
+Unfortunately simply nailing `pythonPackages.drmaa` to `libcondordrmaa` will not achieve this. The iceberg goes a bit further down to packaging HTCondor itself. Also, most people don't run their own batch systems, they use systems run by others (universities, government, private companies). Those systems usually run without any help of NixOS, so the purity of the environment will have some natural boundaries.
