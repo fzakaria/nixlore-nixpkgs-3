@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fuerbringer" <fuerbringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] semver-tool: init at 2.1.0
-Date: Sun, 25 Nov 2018 12:11:03 +0000
-Message-ID: <51004.rc236070972@nixpkgs.nixlore.dev>
-In-Reply-To: <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
-References: <51004@nixpkgs.nixlore.dev> <51004.patch.240e5c3c1f54@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] diskus: 0.4.0 -> 0.5.0
+Date: Sun, 25 Nov 2018 12:17:02 +0000
+Message-ID: <51023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51004#discussion_r236070972
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51023
+X-GitHub-Login: fuerbringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/semver-tool/default.nix b/pkgs/development/tools/misc/semver-tool/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "fsaintjacques";
-> +    repo = "semver-tool";
-> +    rev = version;
-> +    sha256 = "0lpwsa86qb5w6vbnsn892nb3qpxxx9ifxch8pw3ahzx2dqhdgnrr";
-> +  };
-> +
-> +  installPhase = ''
+###### Motivation for this change
+https://github.com/sharkdp/diskus/releases/tag/v0.5.0
 
-Please add `runHook preInstall` and `runHook postInstall`. And also report the issue with path hardcoded in the install path.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51023
+base-commit: a339dda0d4eeb74ae9e7eb81cd9ec9d45cf5b167
