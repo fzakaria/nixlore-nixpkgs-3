@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/urxvtd: remove socket activation
-Date: Sun, 25 Nov 2018 23:27:13 +0000
-Message-ID: <51043.c441483614@nixpkgs.nixlore.dev>
-In-Reply-To: <51043@nixpkgs.nixlore.dev>
-References: <51043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_rpi: enable aarch64 build on hydra
+Date: Sun, 25 Nov 2018 23:27:43 +0000
+Message-ID: <51052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51043#issuecomment-441483614
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51052
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FInally someone figured it out. Thank you.
-I'm a bit disappointed that the socket activation must be removed, though.
-This probably should be reported upstream.
+I think this makes sense to build for AArch64.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51052
+base-commit: 71c49d5796a9bc276b7823e38807e41bcc2c887e
