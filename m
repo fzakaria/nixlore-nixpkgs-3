@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] synthv1: 0.9.2 -> 0.9.3
-Date: Sat, 24 Nov 2018 23:37:00 +0000
-Message-ID: <50553.merged.1543102620@nixpkgs.nixlore.dev>
-In-Reply-To: <50553@nixpkgs.nixlore.dev>
-References: <50553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fs-s3fs: init at 1.0.0
+Date: Sun, 25 Nov 2018 03:04:07 +0000
+Message-ID: <50471.c441411740@nixpkgs.nixlore.dev>
+In-Reply-To: <50471@nixpkgs.nixlore.dev>
+References: <50471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50553
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50471#issuecomment-441411740
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22ec5128d4e6e2473046b37340ff387da02b96c3.
+rebuilding due to timeouts (I guess that's been an issue with borg as the package is actually trivial)
+
+@GrahamcOfBorg build pythonPackages.fs-s3fs python3Packages.fs-s3fs
