@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyproj: 1.9.5.1 -> unstable-2018-11-13
-Date: Sun, 25 Nov 2018 11:47:19 +0000
-Message-ID: <50982.merged.1543146439@nixpkgs.nixlore.dev>
-In-Reply-To: <50982@nixpkgs.nixlore.dev>
-References: <50982@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.postgresql-libpq fails to link on Darwin
+Date: Sun, 25 Nov 2018 11:52:54 +0000
+Message-ID: <50902.c441434904@nixpkgs.nixlore.dev>
+In-Reply-To: <50902@nixpkgs.nixlore.dev>
+References: <50902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50982
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50902#issuecomment-441434904
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a339dda0d4eeb74ae9e7eb81cd9ec9d45cf5b167.
+Broken since ab1a64fe6a0a3cfb54061a94a869e95b9bbbc43b
