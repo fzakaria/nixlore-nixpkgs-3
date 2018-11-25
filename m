@@ -1,46 +1,31 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Write cargo config to temporary file instead of source dir.
-Date: Sun, 25 Nov 2018 14:35:28 +0000
-Message-ID: <51028.patch.8d4fbc55d839@nixpkgs.nixlore.dev>
-In-Reply-To: <51028@nixpkgs.nixlore.dev>
-References: <51028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
+Date: Sun, 25 Nov 2018 14:40:21 +0000
+Message-ID: <51027.c441445355@nixpkgs.nixlore.dev>
+In-Reply-To: <51027@nixpkgs.nixlore.dev>
+References: <51027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51028/commits/8d4fbc55d839374090fbf45250d40e18e12b4e48
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441445355
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... as this fails if the source dir contains a "config" directory.
----
- pkgs/build-support/rust/fetchcargo.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=2f1211fc-1c0b-45fb-837f-f240cc720170)
 
-diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
-index 9e77f8817b24..c231799552f4 100644
---- a/pkgs/build-support/rust/fetchcargo.nix
-+++ b/pkgs/build-support/rust/fetchcargo.nix
-@@ -38,18 +38,19 @@ stdenv.mkDerivation {
-     fi
- 
-     export CARGO_HOME=$(mktemp -d cargo-home.XXX)
-+    CARGO_CONFIG=$(mktemp cargo-config.XXXX)
- 
-     ${cargoUpdateHook}
- 
-     mkdir -p $out
--    cargo vendor $out | cargo-vendor-normalise > config
-+    cargo vendor $out | cargo-vendor-normalise > $CARGO_CONFIG
-     # fetchcargo used to never keep the config output by cargo vendor
-     # and instead hardcode the config in ./fetchcargo-default-config.toml.
-     # This broke on packages needing git dependencies, so now we keep the config.
-     # But not to break old cargoSha256, if the previous behavior was enough,
-     # we don't store the config.
--    if ! cmp config ${./fetchcargo-default-config.toml} > /dev/null; then
--      install -Dt $out/.cargo config;
-+    if ! cmp $CARGO_CONFIG ${./fetchcargo-default-config.toml} > /dev/null; then
-+      install -Dt $out/.cargo $CARGO_CONFIG;
-     fi;
-   '';
- 
+Attempted: opencv4
+
+Partial log (click to expand)
+```
+      objc-class-ref in cap_avfoundation_mac.mm.o
+  "_OBJC_CLASS_$_NSURL", referenced from:
+      objc-class-ref in cap_avfoundation_mac.mm.o
+ld: symbol(s) not found for architecture x86_64
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [modules/videoio/CMakeFiles/opencv_videoio.dir/build.make:193: lib/libopencv_videoio.4.0.0.dylib] Error 1
+make[1]: *** [CMakeFiles/Makefile2:3485: modules/videoio/CMakeFiles/opencv_videoio.dir/all] Error 2
+make: *** [Makefile:163: all] Error 2
+builder for '/nix/store/679857lf8iay78pn2k1k6yzyna15dip7-opencv-4.0.0.drv' failed with exit code 2
+error: build of '/nix/store/679857lf8iay78pn2k1k6yzyna15dip7-opencv-4.0.0.drv' failed
+```
