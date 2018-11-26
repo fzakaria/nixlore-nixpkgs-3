@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Luz" <Luz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetail: install completions
-Date: Mon, 26 Nov 2018 21:35:04 +0000
-Message-ID: <51083.c441807348@nixpkgs.nixlore.dev>
-In-Reply-To: <51083@nixpkgs.nixlore.dev>
-References: <51083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librepcb: 20181031 -> 0.1.0
+Date: Mon, 26 Nov 2018 21:37:07 +0000
+Message-ID: <51087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51083#issuecomment-441807348
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51087
+X-GitHub-Login: Luz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51083&attempt_id=98c64aa0-8a13-4071-b56a-1a05cb4a3580)
+###### Motivation for this change
+Update version to the first stable release.
 
-Attempted: kubetail
+###### Things done
 
-Partial log (click to expand)
-```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5/bin
-patching script interpreter paths in /nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5
-/nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5/bin/kubetail: interpreter directive changed from "/bin/bash" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5...
-/nix/store/zpzbqsz9y7fx7f44xmhkg58xj5q58dls-kubetail-1.6.5
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51087
+base-commit: 284c3edbc80db94ab62e54d0302152af8839056e
