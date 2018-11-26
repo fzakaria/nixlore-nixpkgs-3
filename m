@@ -1,37 +1,32 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Alexey Muranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cups-toshiba-estudio: fix homepage
-Date: Mon, 26 Nov 2018 21:26:27 +0000
-Message-ID: <51086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups-toshiba-estudio: fix homepage
+Date: Mon, 26 Nov 2018 21:26:28 +0000
+Message-ID: <51086.patch.7725d9de4221@nixpkgs.nixlore.dev>
+In-Reply-To: <51086@nixpkgs.nixlore.dev>
+References: <51086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51086/commits/7725d9de4221191dbee89c7a6d5f85a415e0764b
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Provide an URL that works.
-
-###### Motivation for this change
-
-The URL in `homepage` attribute does not work.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/cups/drivers/estudio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51086
-base-commit: 284c3edbc80db94ab62e54d0302152af8839056e
+diff --git a/pkgs/misc/cups/drivers/estudio/default.nix b/pkgs/misc/cups/drivers/estudio/default.nix
+index aca668add374..83093da9c0aa 100644
+--- a/pkgs/misc/cups/drivers/estudio/default.nix
++++ b/pkgs/misc/cups/drivers/estudio/default.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
+       TOSHIBA e-STUDIO6540C, TOSHIBA e-STUDIO6550C, TOSHIBA e-STUDIO6560C,
+       TOSHIBA e-STUDIO6570C and TOSHIBA e-STUDIO7506AC.
+     '';
+-    homepage = https://www.toshiba-business.com.au/support/drivers;
++    homepage = http://business.toshiba.com/support/downloads/index.html;
+     license = licenses.unfree;
+     maintainers = [ maintainers.jpotier ];
+   };
