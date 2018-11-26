@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt/neomutt: work around S/MIME issues with `application/pgp-encrypted`
-Date: Mon, 26 Nov 2018 08:54:51 +0000
-Message-ID: <50927.c441562822@nixpkgs.nixlore.dev>
-In-Reply-To: <50927@nixpkgs.nixlore.dev>
-References: <50927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slang: respect TERMINFO_DIRS and ignore FHS paths
+Date: Mon, 26 Nov 2018 09:03:56 +0000
+Message-ID: <50976.c441565376@nixpkgs.nixlore.dev>
+In-Reply-To: <50976@nixpkgs.nixlore.dev>
+References: <50976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50927#issuecomment-441562822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50976#issuecomment-441565376
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50927&attempt_id=537387d1-957f-4df5-80d7-bc0a8e7ee816)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50976&attempt_id=5c5f8ff9-0e40-4186-b69f-901ac71ba6ee)
 
-Attempted: mutt
+Attempted: slang
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/bin/pgpewrap
-gzipping man pages under /nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/share/man/
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/bin
-patching script interpreter paths in /nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1
-/nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/bin/flea: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
-/nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1
-/nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/bin/smime_keys: interpreter directive changed from " /usr/bin/perl -w" to "/nix/store/svqh993szsgi152vywx5ybyh1k22l5j1-perl-5.28.0/bin/perl -w"
-/nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1/bin/muttbug: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/hawpc70ky7cm0q0d6iqny05wnpx6lyr8-mutt-1.10.1...
+checking for references to /build/ in /nix/store/p2nnjr1bdxsk8p5f2sd7l8fcj8pdynkr-slang-2.3.2-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man
+gzipping man pages under /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man/share/man/
+strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man
+checking for references to /build/ in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc
+strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc
+checking for references to /build/ in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc...
 ```
