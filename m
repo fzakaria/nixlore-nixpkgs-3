@@ -1,44 +1,31 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 18.09 font rendering issue in KDE Plasma 5 panel
-Date: Mon, 26 Nov 2018 21:56:58 +0000
-Message-ID: <51088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.rpy2: various fixes
+Date: Mon, 26 Nov 2018 21:57:09 +0000
+Message-ID: <51084.c441814276@nixpkgs.nixlore.dev>
+In-Reply-To: <51084@nixpkgs.nixlore.dev>
+References: <51084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51088
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51084#issuecomment-441814276
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The first time I booted my NixOS 18.09 system I see this font rendering issue in the plasma panel:
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51084&attempt_id=3fb316a4-30e1-4d82-97ac-c7f731549ec7)
 
-![screenshot_20181127_075540](https://user-images.githubusercontent.com/4717341/49044537-db2c0700-f219-11e8-8dad-8446e9b96c00.png)
+Attempted: python2.pkgs.rpy2, python3.pkgs.rpy2
 
-Note how several letters are hidden in the plasma panel task manager. This is a completely fresh NixOS 18.09 install.
-
-### Steps to reproduce
-With my configs, which are in: https://github.com/fusion809/NixOS/tree/0a832bac4f787f88a2df3a69550513adefe90bae, install NixOS, reboot, set your password in TTY2 (after pressing Ctrl-Alt-F2), login as fusion809, open an application and lo and behold, you should see this bug. 
-
-## Technical details
-
-```bash
-$ nix-shell -p nix-info --run "nix-info -m"
-these paths will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev
-copying path '/nix/store/kic17fw8wil74k04kzh3dha43izrr9j3-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 18.09.800.21293d2576a (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+Partial log (click to expand)
 ```
-
-(Neofetch output appearing in the above screenshot is deliberate, I'm hoping it proves helpful). 
-
-Thanks for your time,
-Brenton
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51088
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4
+shrinking /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4/lib/python3.7/site-packages/rpy2/rinterface/_rinterface.cpython-37m-x86_64-linux-gnu.so
+shrinking /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4/lib/python3.7/site-packages/rpy2/rinterface/_rpy_device.cpython-37m-x86_64-linux-gnu.so
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4/lib
+patching script interpreter paths in /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4
+checking for references to /build in /nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4...
+/nix/store/br5f8jg9lrb75i9iczmibnbfp1r95php-python2.7-rpy2-2.8.6
+/nix/store/kikk68kg9qixwd9xwnchb5jf19r4lq75-python3.7-rpy2-2.9.4
+```
