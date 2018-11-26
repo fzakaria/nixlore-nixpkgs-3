@@ -1,27 +1,17 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
-Date: Mon, 26 Nov 2018 05:44:33 +0000
-Message-ID: <50911.rc236127467@nixpkgs.nixlore.dev>
-In-Reply-To: <50911.rc236025306@nixpkgs.nixlore.dev>
-References: <50911@nixpkgs.nixlore.dev> <50911.rc236025306@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ulauncher
+Date: Mon, 26 Nov 2018 06:01:01 +0000
+Message-ID: <51049.c441527819@nixpkgs.nixlore.dev>
+In-Reply-To: <51049@nixpkgs.nixlore.dev>
+References: <51049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r236127467
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51049#issuecomment-441527819
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  version = version_major + "." + version_minor;
-> +  name = "sky-${version}";
-> +  src = fetchurl {
-> +    url = "https://tel.red/repos/archlinux/sky-archlinux-${version_major + "-" + version_minor}-x86_64.pkg.tar.xz";
-> +    sha256 = "1423d4c091faa56fcda5ccf53c87a151a8fe7f1cc8cda748c4198cb51f7b7143";
-> +  };
-> +  buildInputs = [ 
-> +    stdenv
+For those interested I made a [derivation](https://gist.github.com/worldofpeace/62626ac5cb437dc7e77b1ff7ee6a520f) really quick. 
 
-removed
+However, if you build and execute it you'll realize there's definitely some problems.
