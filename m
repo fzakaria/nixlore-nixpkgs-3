@@ -1,27 +1,31 @@
-From: "woehr" <woehr@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/generic/setup.sh: More robust unpacking
-Date: Mon, 26 Nov 2018 15:57:21 +0000
-Message-ID: <50961.c441690952@nixpkgs.nixlore.dev>
-In-Reply-To: <50961@nixpkgs.nixlore.dev>
-References: <50961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: write cargo config to temporary file instead of source dir
+Date: Mon, 26 Nov 2018 15:59:40 +0000
+Message-ID: <51028.c441691983@nixpkgs.nixlore.dev>
+In-Reply-To: <51028@nixpkgs.nixlore.dev>
+References: <51028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50961#issuecomment-441690952
-X-GitHub-Login: woehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51028#issuecomment-441691983
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to summarise what I've learned from the previous comment and further perusal of the man pages.
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51028&attempt_id=b1880a0e-6eab-47cf-a018-a4c225e1d840)
 
-1) --delay-directory-restore may cause high memory usage for large tarbals (many files/directories, not physical size) because the meta-data of all files is retained in memory so the restore can happen once unpacking complete.
+Attempted: fd
 
-2) The default behaviour of tar is good enough to work for a lot of files, but not all, particularly when directories in the archive are read-only or don't have their execute bit set (on a related note, this PR may resolve issue #15527, but I haven't tried it).
-
-   - By default tar _assumes_ the files in an archive are ordered, and can therefore restore directory metadata once all the contents of a directory have been unpacked. In this case, tar will succeed even when directories are read-only. However, the chmod +x on directories is still required, otherwise the "make sources writable" step of the unpack phase will fail.
-
-   - The second case is when files in an archive are not ordered; for example, a directory is unpacked, it's metadata restored, then tar encounters another file later in the archive belonging to the previous directory. In this case, --delay-directory-restore is required to delay permission restoration so the latter file can be added. Without the delayed restore, tar fails.
-
-3) As far as I can tell, tar does not provide a means of modifying the contents of an archive before unpacking. This answer (https://unix.stackexchange.com/a/125487) provides a couple of suggestions. Mounting the archive as a filesystem is one way to modify permissions before unpacking. Presumably that incurs a lot of overhead, especially if a compressed archive is modified.
-
-For reference, the same issue https://github.com/npm/node-tar/issues/7
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/kvihld40wj79li1kmf7dq8wjdig8ik2x-docbook2X-0.8.8.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/af54z0kwggvwsfcxhvnv0cwgbjrz4ykn-apple-framework-Security.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/dm0k9xlb50pj15bk5x9gyhgs7w3792ya-git-2.19.1.drv': 22 dependencies couldn't be built
+cannot build derivation '/nix/store/sv89ydx8axccrcp48mcwpqx56yd7774g-libgit2-0.26.8.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/5i65wj4b20dq7cz1449jq03a6j6djadv-rustc-bootstrap-1.29.2.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/68jb9jp8rzdm96881l27wkkz121pl68g-cargo-bootstrap-1.29.2.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/awxnkzy6ls7ki8s7n12bw1qf15hkc9lw-rustc-1.30.0.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/pn1d764lcjqmyy6hjick36yawify5pd3-cargo-1.30.0.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/z8acgv73hfap909cxi4i12ydya4xf664-fd-7.2.0.drv': 5 dependencies couldn't be built
+error: build of '/nix/store/z8acgv73hfap909cxi4i12ydya4xf664-fd-7.2.0.drv' failed
+```
