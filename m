@@ -1,16 +1,22 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
-Date: Mon, 26 Nov 2018 22:42:31 +0000
-Message-ID: <51027.c441828940@nixpkgs.nixlore.dev>
-In-Reply-To: <51027@nixpkgs.nixlore.dev>
-References: <51027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edex-ui: init at 2.2.2
+Date: Mon, 26 Nov 2018 22:42:38 +0000
+Message-ID: <51006.rc236456738@nixpkgs.nixlore.dev>
+In-Reply-To: <51006.rc236393703@nixpkgs.nixlore.dev>
+References: <51006@nixpkgs.nixlore.dev> <51006.rc236393703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441828940
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51006#discussion_r236456738
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note: @basvandijk no need to manually call the bot, since you are a trusted user for ofBorg a build job will start _automatically_ every time you open a PR or push new commits to one of your PR.
-It creates a duplicate build job if you call for the bot on top of it.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21997,6 +21997,30 @@ with pkgs;
+>  
+>    dpkg = callPackage ../tools/package-management/dpkg { };
+>  
+> +  edex-ui = let
+
+It causes an error regarding infinite recursion, still trying to find a nice way to do that.
