@@ -1,52 +1,40 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: =?utf-8?q?Kristoffer_Th=C3=B8mt_Ravneberg?= <ktra@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] gitlab-runner: 11.2.0 -> 11.5.0
-Date: Mon, 26 Nov 2018 18:10:23 +0000
-Message-ID: <51072.patch.aa4599bef04d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] gitlab-shell: don't hardcode gitlab-shell paths in authorized_keys
+Date: Mon, 26 Nov 2018 18:10:24 +0000
+Message-ID: <51072.patch.bb287f821ff9@nixpkgs.nixlore.dev>
 In-Reply-To: <51072@nixpkgs.nixlore.dev>
 References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/aa4599bef04d36aef19dbb2916854a11c73dc00d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/bb287f821ff96c7d343b28f506d05ad99d8796bf
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3c57c798f95ed2653d579868ec2d2fded994bf7)
+(cherry picked from commit a3ec5dce2bcc7b346acd7a507821dc2bc105fbac)
 ---
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../gitlab-shell/remove-hardcoded-locations.patch   | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 0b6d0cd28efd..04f0c5cb66fa 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
- 
- let
--  version = "11.2.0";
-+  version = "11.5.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
--    sha256 = "1dphrws6118l0ryvgny0z5h9fsdbwckm4x21bh8hwb6bxdbqr0yn";
-+    sha256 = "1siiws19qzfv2nnyp9fy215yd08iv70x830b61kr1742ywc0jcbn";
-   };
- 
-   docker_arm = fetchurl {
-     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
--    sha256 = "162lzbi7z9afp470w0qkcja728jyb48s7krzinmvg45fb3fb0lfn";
-+    sha256 = "0d7wnpry4861dcmpspbaar97mkf0jf2bcxvr4nph9xnkw8w7fs2z";
-   };
- in
- buildGoPackage rec {
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "1y4fb5jbks6xab7zim10s112h11bq04hh3lddmhm4f2nyqcmlrqh";
-+    sha256 = "028bl249yfccdnwskbn6sxzf1xsg94chbm107n2h83j7a81cz8kw";
-   };
- 
-   patches = [ ./fix-shell-path.patch ];
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
+index 6d29f5f9e6c5..3d381404c63b 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
+@@ -43,3 +43,16 @@ index 57c70f5..700569b 100644
+    end
+  
+    def api
++diff --git a/lib/gitlab_keys.rb b/lib/gitlab_keys.rb
++index 0600a18..6814f0a 100644
++--- a/lib/gitlab_keys.rb
+++++ b/lib/gitlab_keys.rb
++@@ -10,7 +10,7 @@ class GitlabKeys # rubocop:disable Metrics/ClassLength
++   attr_accessor :auth_file, :key
++
++   def self.command(whatever)
++-    "#{ROOT_PATH}/bin/gitlab-shell #{whatever}"
+++    "/run/current-system/sw/bin/gitlab-shell #{whatever}"
++   end
++
++   def self.command_key(key_id)
