@@ -1,40 +1,15 @@
-From: =?utf-8?q?Kristoffer_Th=C3=B8mt_Ravneberg?= <ktra@dbc.dk>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] gitlab-shell: don't hardcode gitlab-shell paths in authorized_keys
-Date: Mon, 26 Nov 2018 18:10:24 +0000
-Message-ID: <51072.patch.bb287f821ff9@nixpkgs.nixlore.dev>
-In-Reply-To: <51072@nixpkgs.nixlore.dev>
-References: <51072@nixpkgs.nixlore.dev>
+Subject: Re: Unable to nixos-rebuild from local copy of staging
+Date: Mon, 26 Nov 2018 18:24:59 +0000
+Message-ID: <51071.c441744712@nixpkgs.nixlore.dev>
+In-Reply-To: <51071@nixpkgs.nixlore.dev>
+References: <51071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/bb287f821ff96c7d343b28f506d05ad99d8796bf
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51071#issuecomment-441744712
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3ec5dce2bcc7b346acd7a507821dc2bc105fbac)
----
- .../gitlab-shell/remove-hardcoded-locations.patch   | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
-index 6d29f5f9e6c5..3d381404c63b 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
-+++ b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
-@@ -43,3 +43,16 @@ index 57c70f5..700569b 100644
-    end
-  
-    def api
-+diff --git a/lib/gitlab_keys.rb b/lib/gitlab_keys.rb
-+index 0600a18..6814f0a 100644
-+--- a/lib/gitlab_keys.rb
-++++ b/lib/gitlab_keys.rb
-+@@ -10,7 +10,7 @@ class GitlabKeys # rubocop:disable Metrics/ClassLength
-+   attr_accessor :auth_file, :key
-+
-+   def self.command(whatever)
-+-    "#{ROOT_PATH}/bin/gitlab-shell #{whatever}"
-++    "/run/current-system/sw/bin/gitlab-shell #{whatever}"
-+   end
-+
-+   def self.command_key(key_id)
+See https://github.com/NixOS/nixpkgs/pull/50364
