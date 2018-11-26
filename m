@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.fs-s3fs: init at 1.0.0
-Date: Mon, 26 Nov 2018 02:02:14 +0000
-Message-ID: <50471.c441497371@nixpkgs.nixlore.dev>
-In-Reply-To: <50471@nixpkgs.nixlore.dev>
-References: <50471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchgit: add tag argument
+Date: Mon, 26 Nov 2018 03:34:19 +0000
+Message-ID: <50492.c441509530@nixpkgs.nixlore.dev>
+In-Reply-To: <50492@nixpkgs.nixlore.dev>
+References: <50492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50471#issuecomment-441497371
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#issuecomment-441509530
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to skip the tests in `pyftpdlib` for now. I'm not that surprised that an FTP library has a certain set of impure tests (that behave differently in Hydra builds and Borg tests, locally the simply worked).
+> While it is possible to pass rev = tag to fetchgit, it may result in ambiguity when here is a branch with the same name as the tag. To be sure, we need to use rev = "refs/tags/${tag}".
+
+AFAIK tags have precedence over a branch refs https://git-scm.com/docs/git-rev-parse.html#_specifying_revisions, i.e. `rev = "refs/tags/${tag}"` should not be necessary
