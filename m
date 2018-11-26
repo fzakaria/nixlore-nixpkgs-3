@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Mon, 26 Nov 2018 10:49:45 +0000
-Message-ID: <50951.r178223983@nixpkgs.nixlore.dev>
-In-Reply-To: <50951@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: add example usage for breakpointHook
+Date: Mon, 26 Nov 2018 10:51:01 +0000
+Message-ID: <51005.rc236204362@nixpkgs.nixlore.dev>
+In-Reply-To: <51005.rc236175850@nixpkgs.nixlore.dev>
+References: <51005@nixpkgs.nixlore.dev> <51005.rc236175850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#pullrequestreview-178223983
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51005#discussion_r236204362
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2455,7 +2455,17 @@ addEnvHooks "$hostOffset" myBashFunction
+> [...]
+> +       use it first add <literal>cntr</literal> to your
+> +       <literal>environment.systemPackages</literal> on NixOS or alternatively to
+> +       the root user on non-NixOS systems. Then in the package that is supposed
+> +       to be inspected, add <literal>breakpointHook</literal> to
+> +       <literal>nativeBuildInputs</literal>.
+> +<programlisting>
+> +         nativeBuildInputs = [ breakpointHook ];
+> +       </programlisting>
+
+Then ignore my comment :)
