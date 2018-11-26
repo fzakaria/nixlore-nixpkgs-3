@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighttpd: enable cross-compilation
-Date: Mon, 26 Nov 2018 15:52:34 +0000
-Message-ID: <50935.rc236310301@nixpkgs.nixlore.dev>
-In-Reply-To: <50935.rc235889963@nixpkgs.nixlore.dev>
-References: <50935@nixpkgs.nixlore.dev> <50935.rc235889963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
+Date: Mon, 26 Nov 2018 15:52:47 +0000
+Message-ID: <51027.c441689040@nixpkgs.nixlore.dev>
+In-Reply-To: <51027@nixpkgs.nixlore.dev>
+References: <51027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50935#discussion_r236310301
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441689040
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
-> @@ -24,15 +25,16 @@ stdenv.mkDerivation rec {
->      patchShebangs tests
->    '';
->  
-> -  nativeBuildInputs = [ pkgconfig ];
-> +  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.pkgconfig ];
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-I also would add `autoreconfHook` because this is best practice.
+https://discourse.nixos.org/t/need-some-help-with-nix-for-macos/1151/7
