@@ -1,15 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
-Date: Mon, 26 Nov 2018 15:08:33 +0000
-Message-ID: <50986.c441671697@nixpkgs.nixlore.dev>
-In-Reply-To: <50986@nixpkgs.nixlore.dev>
-References: <50986@nixpkgs.nixlore.dev>
+Subject: Re: Sound doesn't work properly: subwoofer not recognized
+Date: Mon, 26 Nov 2018 15:15:04 +0000
+Message-ID: <51037.c441674016@nixpkgs.nixlore.dev>
+In-Reply-To: <51037@nixpkgs.nixlore.dev>
+References: <51037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986#issuecomment-441671697
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51037#issuecomment-441674016
+X-GitHub-Login: JonathanReeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.dovecot
+Yep. I do have it. I'm guessing `hdajackretask` has something hard-coded somewhere to a path like `/usr/bin/tee` that doesn't exist on nix, and/or a way to spawn external commands that isn't sensitive to symlinks. 
+
+The script is just a bunch of lines that look like this: 
+
+```
+echo "0x12 0x411111f0" | tee /sys/class/sound/hwC0D0/user_pin_configs 2>>/tmp/hda-jack-retask-KJRUSZ/errors.log
+echo "0x13 0x40000000" | tee /sys/class/sound/hwC0D0/user_pin_configs 2>>/tmp/hda-jack-retask-KJRUSZ/errors.log
+```
+
+And of course, the script runs fine if I run it manually. 
+
+In the meantime, though, if anyone has an idea of how to reassign these pins manually, it'd be much appreciated.
