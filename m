@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
-Date: Mon, 26 Nov 2018 17:00:26 +0000
-Message-ID: <50986.c441715582@nixpkgs.nixlore.dev>
-In-Reply-To: <50986@nixpkgs.nixlore.dev>
-References: <50986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
+Date: Mon, 26 Nov 2018 17:04:04 +0000
+Message-ID: <51027.c441716902@nixpkgs.nixlore.dev>
+In-Reply-To: <51027@nixpkgs.nixlore.dev>
+References: <51027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986#issuecomment-441715582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441716902
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50986&attempt_id=e1e425b7-39d1-43fe-ab7e-726ffa930071)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=6f772962-d212-4dea-9345-863f625c3898)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: nixosTests.dovecot
+Attempted: opencv4
 
 Partial log (click to expand)
 ```
-while evaluating the attribute 'linux_4_14' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/top-level/all-packages.nix:14355:3:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/top-level/all-packages.nix:14355:16:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:112:8:
-while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/os-specific/linux/kernel/linux-4.14.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:69:12:
-while evaluating 'buildLinux' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/top-level/all-packages.nix:14653:16, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/os-specific/linux/kernel/linux-4.14.nix:5:1:
-while evaluating 'callPackageWith' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:108:35, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/top-level/all-packages.nix:14653:23:
-while evaluating 'makeOverridable' at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:67:24, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:112:8:
-while evaluating anonymous function at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/os-specific/linux/kernel/generic.nix:1:1, called from /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/lib/customisation.nix:69:12:
-assertion failed at /private/var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-ndndx-vm/pkgs/os-specific/linux/kernel/generic.nix:51:1
-
+shrinking /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/lib/libopencv_bgsegm.so.4.0.0
+shrinking /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/lib/libopencv_flann.so.4.0.0
+shrinking /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/lib/libopencv_hfs.so.4.0.0
+shrinking /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/lib/libopencv_text.so.4.0.0
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/lib  /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/bin
+patching script interpreter paths in /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0
+/nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/bin/setup_vars_opencv4.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/bash"
+checking for references to /build in /nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0...
+cannot link '/nix/store/.links/03q0mlbzwaw3aj67irglx79rbnnfyzsq1zgh3kmghrl5hdaf3p8a' to '/nix/store/8d3721blyyvs1z8vi8n8ji9m1kjdlgij-opencv-4.0.0/include/opencv4/opencv2/gapi/gcall.hpp': No space left on device
 ```
