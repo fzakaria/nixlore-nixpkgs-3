@@ -1,63 +1,83 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.hopcroftkarp: init at 1.2.4
-Date: Mon, 26 Nov 2018 20:25:15 +0000
-Message-ID: <51080.patch.a6dc1123e0a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.uarray: init at 0.4
+Date: Mon, 26 Nov 2018 20:25:16 +0000
+Message-ID: <51080.patch.8b6b45c7424b@nixpkgs.nixlore.dev>
 In-Reply-To: <51080@nixpkgs.nixlore.dev>
 References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/a6dc1123e0a6492f67d7cfb4e4ff14abd25125cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/8b6b45c7424bd9c9c3ff416054fc78774ab1fd5b
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hopcroftkarp/default.nix   | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/hopcroftkarp/default.nix
+ .../python-modules/uarray/default.nix         | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uarray/default.nix
 
-diff --git a/pkgs/development/python-modules/hopcroftkarp/default.nix b/pkgs/development/python-modules/hopcroftkarp/default.nix
+diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
 new file mode 100644
-index 000000000000..4acf05b41426
+index 000000000000..fad2dee2d165
 --- /dev/null
-+++ b/pkgs/development/python-modules/hopcroftkarp/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/uarray/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
++, matchpy
++, numpy
++, astunparse
++, typing-extensions
++, black
++, pytest
++, pytestcov
++, numba
++, nbval
++, python
++, isPy37
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "hopcroftkarp";
-+  version = "1.2.4";
++  pname = "uarray";
++  version = "0.4";
++  format = "flit";
++  # will have support soon see
++  # https://github.com/Quansight-Labs/uarray/pull/64
++  disabled = isPy37;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "cc6fc7ad348bbe5c9451f8116845c46ae26290c92b2dd14690aae2d55ba5e3a6";
++    sha256 = "4ec88f477d803a914d58fdf83aeedfb1986305355775cf55525348c62cce9aa4";
 +  };
 +
-+  # tests fail due to bad package name
-+  doCheck = false;
++  checkInputs = [ pytest nbval pytestcov numba ];
++  propagatedBuildInputs = [ matchpy numpy astunparse typing-extensions black ];
++
++  checkPhase = ''
++    ${python.interpreter} extract_readme_tests.py
++    pytest
++  '';
 +
 +  meta = with lib; {
-+    description = "Implementation of HopcroftKarp's algorithm";
-+    homepage = https://github.com/sofiat-olaosebikan/hopcroftkarp;
-+    license = licenses.gpl1;
++    description = "Universal array library";
++    homepage = https://github.com/Quansight-Labs/uarray;
++    license = licenses.bsd0;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1299631cab32..cd752b05ec06 100644
+index cd752b05ec06..5a39faaae809 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -398,6 +398,8 @@ in {
-     inherit python;
-   });
+@@ -3961,6 +3961,8 @@ in {
  
-+  hopcroftkarp = callPackage ../development/python-modules/hopcroftkarp { };
+   ua-parser = callPackage ../development/python-modules/ua-parser { };
+ 
++  uarray = callPackage ../development/python-modules/uarray { };
 +
-   httpsig = callPackage ../development/python-modules/httpsig { };
+   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
  
-   i3ipc = callPackage ../development/python-modules/i3ipc { };
+   umemcache = callPackage ../development/python-modules/umemcache {};
