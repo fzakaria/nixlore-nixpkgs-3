@@ -1,38 +1,44 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-zsh-completions: 0.4.0 -> 0.4.1
-Date: Mon, 26 Nov 2018 00:14:34 +0000
-Message-ID: <51055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-zsh-completions: 0.4.0 -> 0.4.1
+Date: Mon, 26 Nov 2018 00:14:35 +0000
+Message-ID: <51055.patch.e446261e51c0@nixpkgs.nixlore.dev>
+In-Reply-To: <51055@nixpkgs.nixlore.dev>
+References: <51055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51055/commits/e446261e51c0e95fa2290b8fc638f5d26c092a5f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Contains several bugfixes that improve the ZSH completion for nix*
 commands.
 
 For further reference: https://github.com/spwhitt/nix-zsh-completions/releases/tag/0.4.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/nix-zsh-completions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51055
-base-commit: 5f1bb369a95efd3803702a49c30f4b8e053c1d4d
+diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+index 4405902ec3e0..861a6d05df69 100644
+--- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
++++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub }:
+ 
+ let
+-  version = "0.4.0";
++  version = "0.4.1";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "spwhitt";
+     repo = "nix-zsh-completions";
+     rev = "${version}";
+-    sha256 = "0m8b9xgbz2nvk1q7m0gqy83gbqa49n062gymhk9x93zhbdh8vwky";
++    sha256 = "1p2y1sg6jghixv2j3fwxnkyl3idj44gcm71bbn25mnqfhm0z25hr";
+   };
+ 
+   installPhase = ''
