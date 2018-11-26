@@ -1,23 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Rust cross compilation
-Date: Mon, 26 Nov 2018 06:31:21 +0000
-Message-ID: <50866.rc236134575@nixpkgs.nixlore.dev>
-In-Reply-To: <50866.rc235238605@nixpkgs.nixlore.dev>
-References: <50866@nixpkgs.nixlore.dev> <50866.rc235238605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighttpd: enable cross-compilation
+Date: Mon, 26 Nov 2018 06:51:30 +0000
+Message-ID: <50935.rc236137925@nixpkgs.nixlore.dev>
+In-Reply-To: <50935.rc235889963@nixpkgs.nixlore.dev>
+References: <50935@nixpkgs.nixlore.dev> <50935.rc235889963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866#discussion_r236134575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50935#discussion_r236137925
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
-> @@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+> @@ -24,15 +25,16 @@ stdenv.mkDerivation rec {
+>      patchShebangs tests
+>    '';
 >  
->    installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
->  
-> +  makeFlags = [
-> +    "ARCH=${stdenv.targetPlatform.uname.processor}"
+> -  nativeBuildInputs = [ pkgconfig ];
+> +  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.pkgconfig ];
 
-It does: https://fuchsia.googlesource.com/third_party/cmake/+/v3.5.1/Modules/CMakeDetermineSystem.cmake#50
+Back then it looked like it where using the compiler for the build architecture, but buildPackages.stdenv.cc indeed will produce binaries for the host architecture.
