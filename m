@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "zfs cannot be distributed. Disabling it in the isos."
-Date: Mon, 26 Nov 2018 22:54:18 +0000
-Message-ID: <51090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "zfs cannot be distributed. Disabling it in the isos."
+Date: Mon, 26 Nov 2018 22:54:19 +0000
+Message-ID: <51090.patch.6db866cbd2e9@nixpkgs.nixlore.dev>
+In-Reply-To: <51090@nixpkgs.nixlore.dev>
+References: <51090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51090/commits/6db866cbd2e90525163074788dabbb3d7374e0ba
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,25 +22,20 @@ we're a small fish. If a copyright holder asks us to, we can
 definitely revert it again.
 
 This reverts commit 33d07c7ea9f0d05d47dd4b41ded3b261380acfac.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/profiles/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51090
-base-commit: 39bfdab345e49ad01011d67ecf31d048944e6bf0
+diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
+index 7e14b0e21143..2a2fe119d30c 100644
+--- a/nixos/modules/profiles/base.nix
++++ b/nixos/modules/profiles/base.nix
+@@ -49,7 +49,7 @@
+   ];
+ 
+   # Include support for various filesystems.
+-  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" "cifs" ];
++  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "zfs" "ntfs" "cifs" ];
+ 
+   # Configure host id for ZFS to work
+   networking.hostId = lib.mkDefault "8425e349";
