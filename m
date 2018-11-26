@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Threats from @domenkozar
-Date: Mon, 26 Nov 2018 22:18:01 +0000
-Message-ID: <51078.closed.1543270681@nixpkgs.nixlore.dev>
-In-Reply-To: <51078@nixpkgs.nixlore.dev>
-References: <51078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gauge: 1.0.2 -> 1.0.3
+Date: Mon, 26 Nov 2018 22:20:11 +0000
+Message-ID: <51068.merged.1543270811@nixpkgs.nixlore.dev>
+In-Reply-To: <51068@nixpkgs.nixlore.dev>
+References: <51068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51078
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51068
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 39bfdab345e49ad01011d67ecf31d048944e6bf0.
