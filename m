@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
-Date: Mon, 26 Nov 2018 17:59:52 +0000
-Message-ID: <51027.c441736268@nixpkgs.nixlore.dev>
-In-Reply-To: <51027@nixpkgs.nixlore.dev>
-References: <51027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: 3.4.3 -> 3.4.4
+Date: Mon, 26 Nov 2018 18:00:36 +0000
+Message-ID: <51021.c441736516@nixpkgs.nixlore.dev>
+In-Reply-To: <51021@nixpkgs.nixlore.dev>
+References: <51021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441736268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51021#issuecomment-441736516
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=f6e95c42-14ca-4a00-acd5-bf24ab39ae31)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51021&attempt_id=2f0bf1fb-385a-4cb3-80a9-456400205083)
 
-Attempted: opencv4
+Attempted: opencv3
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/lib/libopencv_bgsegm.so.4.0.0
-shrinking /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/lib/libopencv_flann.so.4.0.0
-shrinking /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/lib/libopencv_hfs.so.4.0.0
-shrinking /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/lib/libopencv_text.so.4.0.0
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/lib  /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/bin
-patching script interpreter paths in /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0
-/nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/bin/setup_vars_opencv4.sh: interpreter directive changed from "/bin/bash" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0...
-cannot link '/nix/store/.links/03q0mlbzwaw3aj67irglx79rbnnfyzsq1zgh3kmghrl5hdaf3p8a' to '/nix/store/4l0gwflsw080gzmpn1wz0zrji036z7v9-opencv-4.0.0/include/opencv4/opencv2/gapi/gcall.hpp': No space left on device
+cannot build derivation '/nix/store/r2dmvln4h2ci08r3ij00ph5q8asg2b9k-apple-framework-QuickTime.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/m508f73y9wnf4dnq67br7gl6lvrr0nl1-apple-framework-AppKit.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/lkgrp94wwk73v8qs9v79iywzg2s1xm9q-apple-framework-CoreMedia.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/qf06qks45y4q6h6bdrbcpvs9x4jzkgkv-apple-framework-Cocoa.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/s5gcykf60nagka4q38jkxsv337mf1bdd-apple-framework-CoreMediaIO.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/59spkff5a393qymsy0axirc5g2nklabm-apple-framework-MediaToolbox.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/dwsr3y8ij1blphzr9nl4vr1hf0nc8dsx-apple-framework-VideoToolbox.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/pwhs0hj9scn55y7gkcmdxm0irwvdcgd8-apple-framework-QTKit.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/z9alm9vvynaiwz8ma1si4ad5141zfml6-opencv-3.4.4.drv': 21 dependencies couldn't be built
+error: build of '/nix/store/z9alm9vvynaiwz8ma1si4ad5141zfml6-opencv-3.4.4.drv' failed
 ```
