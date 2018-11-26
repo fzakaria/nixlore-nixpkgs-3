@@ -1,22 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: 3.4.3 -> 3.4.4
-Date: Mon, 26 Nov 2018 15:25:51 +0000
-Message-ID: <51021.c441678057@nixpkgs.nixlore.dev>
-In-Reply-To: <51021@nixpkgs.nixlore.dev>
-References: <51021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
+Date: Mon, 26 Nov 2018 15:26:47 +0000
+Message-ID: <50986.c441678421@nixpkgs.nixlore.dev>
+In-Reply-To: <50986@nixpkgs.nixlore.dev>
+References: <50986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51021#issuecomment-441678057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986#issuecomment-441678421
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51021&attempt_id=ac08919e-2c5e-4f3c-9909-9b148c1fd652)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50986&attempt_id=67e2b0e3-7f5a-43ca-9a85-8cab4d612ab0)
 
-Attempted: opencv3
+Attempted: nixosTests.dovecot
 
 Partial log (click to expand)
 ```
-/nix/store/4l2pnvza6jf4lzx7rr282v4q712qg1wi-opencv-3.4.4
+machine: exit status 1
+syncing
+machine: running command: sync
+machine: exit status 0
+test script finished in 31.95s
+cleaning up
+killing machine (pid 597)
+vde_switch: EOF on stdin, cleaning up and exiting
+vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
+/nix/store/zl3l6m8sv9i33gsjrbvsyycnlrzh5dy9-vm-test-run-dovecot
 ```
