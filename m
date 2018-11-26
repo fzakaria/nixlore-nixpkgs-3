@@ -1,27 +1,31 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stern: Include bash & zsh completion support
-Date: Mon, 26 Nov 2018 18:05:33 +0000
-Message-ID: <49668.rc236365578@nixpkgs.nixlore.dev>
-In-Reply-To: <49668.rc235914890@nixpkgs.nixlore.dev>
-References: <49668@nixpkgs.nixlore.dev> <49668.rc235914890@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 19:04:27 +0000
+Message-ID: <49668.c441757846@nixpkgs.nixlore.dev>
+In-Reply-To: <49668@nixpkgs.nixlore.dev>
+References: <49668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49668#discussion_r236365578
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49668#issuecomment-441757846
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/stern/default.nix b/pkgs/applications/networking/cluster/stern/default.nix
-> @@ -15,11 +15,18 @@ buildGoPackage rec {
-> [...]
-> -   meta = with lib; {
-> -      description      = "Multi pod and container log tailing for Kubernetes";
-> -      homepage         = "https://github.com/wercker/stern";
-> -      license          = licenses.asl20;
-> -      maintainers      = with maintainers; [ mbode ];
-> -      platforms        = platforms.unix;
-> -    };
-> +  postInstall = ''
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.49668&attempt_id=084acbe0-7df2-43e4-adfb-228284865e02)
 
-Oh nice, that's what I should have done 23 days ago. Coming right up.
+Attempted: stern
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin
+shrinking /nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin/bin/stern
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin/bin
+patching script interpreter paths in /nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin
+checking for references to /build in /nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin...
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+/nix/store/2mc8j39gbsf3hcfyd2zpc70k4pzsha6d-stern-1.10.0-bin
+```
