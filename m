@@ -1,41 +1,19 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "zfs cannot be distributed. Disabling it in the isos."
-Date: Mon, 26 Nov 2018 22:54:19 +0000
-Message-ID: <51090.patch.6db866cbd2e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "zfs cannot be distributed. Disabling it in the isos."
+Date: Mon, 26 Nov 2018 22:55:33 +0000
+Message-ID: <51090.c441832140@nixpkgs.nixlore.dev>
 In-Reply-To: <51090@nixpkgs.nixlore.dev>
 References: <51090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51090/commits/6db866cbd2e90525163074788dabbb3d7374e0ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51090#issuecomment-441832140
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZFS's popularity is growing, and not including it by default is a
-bit frustrating. On top of that, the base iso includes ZFS
-_anyway_ due to other packages depending upon it.
+@armijnhemel says:
 
-I think we're in the clear to do this on the basis that Oracle
-probably doesn't care, it is probably fine (the SFLC agrees) and
-we're a small fish. If a copyright holder asks us to, we can
-definitely revert it again.
+> "if we ship the ZFS source code, then for all practical purposes the GPL has been fullfilled in my opinion. This also seems to be the opinion of Ubuntu and SFLC."
 
-This reverts commit 33d07c7ea9f0d05d47dd4b41ded3b261380acfac.
----
- nixos/modules/profiles/base.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
-index 7e14b0e21143..2a2fe119d30c 100644
---- a/nixos/modules/profiles/base.nix
-+++ b/nixos/modules/profiles/base.nix
-@@ -49,7 +49,7 @@
-   ];
- 
-   # Include support for various filesystems.
--  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "ntfs" "cifs" ];
-+  boot.supportedFilesystems = [ "btrfs" "reiserfs" "vfat" "f2fs" "xfs" "zfs" "ntfs" "cifs" ];
- 
-   # Configure host id for ZFS to work
-   networking.hostId = lib.mkDefault "8425e349";
+and we do distribute the source code via binary cache, and the build instructions by virtue of having nixpkgs in the image.
