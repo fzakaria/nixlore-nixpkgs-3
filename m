@@ -1,34 +1,37 @@
-From: "Eric Bailey" <e.bailey@sportradar.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubetail: install completions
-Date: Mon, 26 Nov 2018 21:18:01 +0000
-Message-ID: <51083.patch.e8b06fbada99@nixpkgs.nixlore.dev>
-In-Reply-To: <51083@nixpkgs.nixlore.dev>
-References: <51083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rpy2: various fixes
+Date: Mon, 26 Nov 2018 21:22:20 +0000
+Message-ID: <51084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51083/commits/e8b06fbada99cdd5a1dd727500eaca29245db4f6
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51084
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubetail/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubetail/default.nix b/pkgs/applications/networking/cluster/kubetail/default.nix
-index 38892cdf0396..b2cf486b6123 100644
---- a/pkgs/applications/networking/cluster/kubetail/default.nix
-+++ b/pkgs/applications/networking/cluster/kubetail/default.nix
-@@ -12,7 +12,10 @@ stdenv.mkDerivation rec {
-   };
- 
-   installPhase = ''
--    install -Dm755 kubetail $out/bin/kubetail
-+    install -Dm755 kubetail                 "$out/bin/kubetail"
-+    install -Dm755 completion/kubetail.bash "$out/share/bash-completion/completions/kubetail"
-+    install -Dm755 completion/kubetail.fish "$out/share/fish/vendor_completions.d/kubetail.fish"
-+    install -Dm755 completion/kubetail.zsh  "$out/share/zsh/site-functions/_kubetail"
-   '';
- 
-   meta = with lib; {
+- make sure libreadline is found at runtime
+- make sure python libraries are found at runtime
+- add libraries necessary to pass the testsuite and standard libraries
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51084
+base-commit: 284c3edbc80db94ab62e54d0302152af8839056e
