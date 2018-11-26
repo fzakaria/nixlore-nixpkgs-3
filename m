@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kube-prompt: 1.0.4 -> 1.0.5
-Date: Mon, 26 Nov 2018 18:52:29 +0000
-Message-ID: <51070.rc236382046@nixpkgs.nixlore.dev>
-In-Reply-To: <51070.patch.edd52b4fa5d5@nixpkgs.nixlore.dev>
-References: <51070@nixpkgs.nixlore.dev> <51070.patch.edd52b4fa5d5@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 18:58:27 +0000
+Message-ID: <51070.rc236384285@nixpkgs.nixlore.dev>
+In-Reply-To: <51070.rc236382046@nixpkgs.nixlore.dev>
+References: <51070@nixpkgs.nixlore.dev> <51070.rc236382046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51070#discussion_r236382046
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51070#discussion_r236384285
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    goDeps = ./deps.nix;
 
-I think this needs to be regenerated since the `Gopkg.lock` changed during this release https://github.com/c-bata/kube-prompt/commit/eb06ef3efdc5ffa63696a944618b5df2a69be2c2
+@worldofpeace oh you are right, my bad :sweat_smile: I'll update tomorrow morning :wink:
