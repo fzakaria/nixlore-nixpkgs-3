@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: disable parallel building on Darwin
-Date: Mon, 26 Nov 2018 17:23:37 +0000
-Message-ID: <51066.c441723812@nixpkgs.nixlore.dev>
-In-Reply-To: <51066@nixpkgs.nixlore.dev>
-References: <51066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] traefik: 1.7.1 -> 1.7.4
+Date: Mon, 26 Nov 2018 17:28:38 +0000
+Message-ID: <51067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51066#issuecomment-441723812
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51067
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51066&attempt_id=5bb4741b-a6cf-400d-b95e-6f7780c6b218)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-Attempted: valgrind
+###### Motivation for this change
 
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/h6lr87bb4sjjrcrw8k3x0ccg9jk2zsc2-valgrind-3.14.0-man
-gzipping man pages under /nix/store/h6lr87bb4sjjrcrw8k3x0ccg9jk2zsc2-valgrind-3.14.0-man/share/man/
-patching script interpreter paths in /nix/store/h6lr87bb4sjjrcrw8k3x0ccg9jk2zsc2-valgrind-3.14.0-man
-checking for references to /build in /nix/store/h6lr87bb4sjjrcrw8k3x0ccg9jk2zsc2-valgrind-3.14.0-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/bdn08fb7ckhbpxh2c5khmb8lq0d4ypd9-valgrind-3.14.0-doc
-patching script interpreter paths in /nix/store/bdn08fb7ckhbpxh2c5khmb8lq0d4ypd9-valgrind-3.14.0-doc
-checking for references to /build in /nix/store/bdn08fb7ckhbpxh2c5khmb8lq0d4ypd9-valgrind-3.14.0-doc...
-shrinking RPATHs of ELF executables and libraries in /nix/store/sln97md1yjzydxl0j6x3x59jhw3w1scv-valgrind-3.14.0-debug
-patching script interpreter paths in /nix/store/sln97md1yjzydxl0j6x3x59jhw3w1scv-valgrind-3.14.0-debug
-checking for references to /build in /nix/store/sln97md1yjzydxl0j6x3x59jhw3w1scv-valgrind-3.14.0-debug...
-```
+Bump to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51067
+base-commit: 128a446c59872f1df38070655a903b885293b995
