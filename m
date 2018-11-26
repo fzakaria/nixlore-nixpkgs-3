@@ -1,17 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Ulauncher
-Date: Mon, 26 Nov 2018 06:01:01 +0000
-Message-ID: <51049.c441527819@nixpkgs.nixlore.dev>
-In-Reply-To: <51049@nixpkgs.nixlore.dev>
-References: <51049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Rust cross compilation
+Date: Mon, 26 Nov 2018 06:14:15 +0000
+Message-ID: <50866.rc236131998@nixpkgs.nixlore.dev>
+In-Reply-To: <50866.rc235238605@nixpkgs.nixlore.dev>
+References: <50866@nixpkgs.nixlore.dev> <50866.rc235238605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51049#issuecomment-441527819
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866#discussion_r236131998
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those interested I made a [derivation](https://gist.github.com/worldofpeace/62626ac5cb437dc7e77b1ff7ee6a520f) really quick. 
+> diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
+> @@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+>  
+>    installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
+>  
+> +  makeFlags = [
+> +    "ARCH=${stdenv.targetPlatform.uname.processor}"
 
-However, if you build and execute it you'll realize there's definitely some problems.
+Very weird! Is this doc incorrect:
+
+https://cmake.org/cmake/help/latest/variable/CMAKE_HOST_SYSTEM_PROCESSOR.html#variable:CMAKE_HOST_SYSTEM_PROCESSOR
+
+? At least cmake should use uname -m in this case.
