@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Mon, 26 Nov 2018 15:01:00 +0000
-Message-ID: <50951.rc236287936@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236200671@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236200671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildRustPackage: write cargo config to temporary file instead of source dir
+Date: Mon, 26 Nov 2018 15:01:03 +0000
+Message-ID: <51028.c441669017@nixpkgs.nixlore.dev>
+In-Reply-To: <51028@nixpkgs.nixlore.dev>
+References: <51028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236287936
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51028#issuecomment-441669017
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +, pytest, filelock, mock, pep8
-> +, cython, isPy37, glibcLocales
-> +, six, pyshp, shapely, geos, proj, numpy
-> +, gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "cartopy";
-
-Judging by https://github.com/costrouc/nixpkgs-dev-tools/pull/3/commits/1953ac72be9cd4fdc8ee31be16c7999812c91a15, it seems like we should indeed normalize `pname`s.
+merged to staging: dc8aca448d0570ade231f92272c4453bc9837fc9
