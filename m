@@ -1,22 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librepcb: 20181031 -> 0.1.0
-Date: Mon, 26 Nov 2018 22:21:34 +0000
-Message-ID: <51087.c441822314@nixpkgs.nixlore.dev>
-In-Reply-To: <51087@nixpkgs.nixlore.dev>
-References: <51087@nixpkgs.nixlore.dev>
+Subject: Re: Threats from @domenkozar
+Date: Mon, 26 Nov 2018 22:23:26 +0000
+Message-ID: <51078.c441822942@nixpkgs.nixlore.dev>
+In-Reply-To: <51078@nixpkgs.nixlore.dev>
+References: <51078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51087#issuecomment-441822314
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51078#issuecomment-441822942
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage should be `https://librepcb.org/` now.
+To make it absolutely clear why the ban is in effect now, here’s a pretty infographic that was shared on IRC:
 
-Note: nix won't see this as a newer version so users will need to uninstall `librepcb-20181031` then install `librepcb-0.1.0`
-
-```shell
-nix-repl> lib.versionOlder "20181031" "0.1.0"
-false
-```
+https://en.wikipedia.org/wiki/Ad_hominem#/media/File:Graham%27s_Hierarchy_of_Disagreement-en.svg
