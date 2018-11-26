@@ -1,35 +1,22 @@
-From: "LisannaAtHome" <LisannaAtHome@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vmTools.runInLinuxImage doesn't work with keepBuildTree and directory src
-Date: Mon, 26 Nov 2018 12:27:55 +0000
-Message-ID: <51062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: allow to disable clusterCidr
+Date: Mon, 26 Nov 2018 14:12:56 +0000
+Message-ID: <51061.rc236269264@nixpkgs.nixlore.dev>
+In-Reply-To: <51061.patch.8264f23f24a4@nixpkgs.nixlore.dev>
+References: <51061@nixpkgs.nixlore.dev> <51061.patch.8264f23f24a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51062
-X-GitHub-Login: LisannaAtHome
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51061#discussion_r236269264
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A derivation that looks like this:
-```
-vmTools.runInLinuxImage
-  ( stdenv.mkDerivation
-      { src = builtins.fetchgit { ... };
-        nativeBuildInputs = [ keepBuildTree ];
-        ...
-      }
-  )
-```
-will fail to unpack the source with errors like:
-```
-cp: cannot create regular file 'myproj-8d186c1/somefile': Permission denied
-```
-Inspecting the stdenv script shows that the command in question looks like this:
-```
-cp -pr --reflink=auto -- /nix/store/vikd42y394jiw9jw7p7dpg29lpl96spk-myproj-8d186c1 myproj-8d186c1
-```
+> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+> @@ -1018,9 +1018,9 @@ in {
+>              ${if (cfg.controllerManager.rootCaFile!=null)
+>                then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
+>                else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
+> +            ${optionalString (cfg.clusterCidr==null) "--allocate-node-cidrs=false"} \
 
-I'm not sure what the right solution is for this. Closest thing to a workaround is to not use `keepBuildTree` with `runInLinuxImage` ):
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51062
+I think `if then else` would be more explicit and readable.
