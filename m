@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
-Date: Mon, 26 Nov 2018 13:05:12 +0000
-Message-ID: <51027.c441631933@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 13:07:58 +0000
+Message-ID: <51027.c441632673@nixpkgs.nixlore.dev>
 In-Reply-To: <51027@nixpkgs.nixlore.dev>
 References: <51027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441631933
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441632673
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=18a0650a-4bff-4a16-b307-77c47d17d239)
+@Ma27 thanks for the review. I've made some attempts at fixing the darwin build but failed so far. 
 
-Attempted: pythonPackages.opencv4
+So it looks like a linker issue:
 
-Partial log (click to expand)
 ```
-shrinking /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib/libopencv_ml.so.4.0.0
-shrinking /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib/libopencv_imgproc.so.4.0.0
-shrinking /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib/libopencv_hdf.so.4.0.0
-shrinking /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib/libopencv_flann.so.4.0.0
-shrinking /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib/libopencv_core.so.4.0.0
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/lib  /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/bin
-patching script interpreter paths in /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0
-/nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0/bin/setup_vars_opencv4.sh: interpreter directive changed from "/bin/bash" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/6wsxa3d7069rc35pjkrps3ilpxjsqciv-opencv-4.0.0...
+[ 62%] Linking CXX shared library ../../lib/libopencv_videoio.dylib
+Undefined symbols for architecture x86_64:
+  "_OBJC_CLASS_$_NSData", referenced from:
+      objc-class-ref in cap_avfoundation_mac.mm.o
+  "_OBJC_CLASS_$_NSDate", referenced from:
+      objc-class-ref in cap_avfoundation_mac.mm.o
+  "_OBJC_CLASS_$_NSDictionary", referenced from:
+      objc-class-ref in cap_avfoundation_mac.mm.o
+  "_OBJC_CLASS_$_NSURL", referenced from:
+      objc-class-ref in cap_avfoundation_mac.mm.o
+ld: symbol(s) not found for architecture x86_64
+clang-5.0: error: linker command failed with exit code 1 (use -v to see invocation)
+make[2]: *** [modules/videoio/CMakeFiles/opencv_videoio.dir/build.make:193: lib/libopencv_videoio.4.0.0.dylib] Error 1
 ```
+
+Apparently [`NSData` is part of the Foundation framework](https://developer.apple.com/documentation/foundation/nsdata). I don't see `-framework foundation` anywhere in the opencv sources so I tried adding it to the makefile of the failing videoio module [here](https://github.com/opencv/opencv/blob/4.0.0/modules/videoio/CMakeLists.txt#L16). I also added `foundation` to the dependencies of `4.0.0.nix`. Unfortunately that didn't fix the problem.
+
+Instead of disabling darwin support I could try just disabling the `videoio` module on darwin.
