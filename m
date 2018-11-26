@@ -1,10 +1,12 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "Jean-Philippe Braun" <eon@patapon.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/kubernetes: allow to disable clusterCidr
-Date: Mon, 26 Nov 2018 11:12:37 +0000
-Message-ID: <51061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/kubernetes: allow to disable clusterCidr
+Date: Mon, 26 Nov 2018 11:12:38 +0000
+Message-ID: <51061.patch.8264f23f24a4@nixpkgs.nixlore.dev>
+In-Reply-To: <51061@nixpkgs.nixlore.dev>
+References: <51061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51061/commits/8264f23f24a43d74b336ca199a3b2aeec4182b48
 X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Fix option type and set --allocate-node-cidr to false if no clusterCidr
 is defined.
-
-###### Motivation for this change
-
-Using calico we don't need k8s to allocate cidr, it is all done by calico.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/cluster/kubernetes/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51061
-base-commit: 1ec18b032cb1178f273fede7849c065cfa376a88
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index e63d91eb9aca..6f3c45b29bf2 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -784,7 +784,7 @@ in {
+     clusterCidr = mkOption {
+       description = "Kubernetes controller manager and proxy CIDR Range for Pods in cluster.";
+       default = "10.1.0.0/16";
+-      type = types.str;
++      type = types.nullOr types.str;
+     };
+ 
+     flannel.enable = mkOption {
+@@ -1018,9 +1018,9 @@ in {
+             ${if (cfg.controllerManager.rootCaFile!=null)
+               then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
+               else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
+-            ${optionalString (cfg.clusterCidr!=null)
+-              "--cluster-cidr=${cfg.clusterCidr}"} \
+-            --allocate-node-cidrs=true \
++            ${if (cfg.clusterCidr!=null)
++              then "--cluster-cidr=${cfg.clusterCidr} --allocate-node-cidrs=true"
++              else "--allocate-node-cidrs=false"} \
+             ${optionalString (cfg.controllerManager.featureGates != [])
+               "--feature-gates=${concatMapStringsSep "," (feature: "${feature}=true") cfg.controllerManager.featureGates}"} \
+             ${optionalString cfg.verbose "--v=6"} \
