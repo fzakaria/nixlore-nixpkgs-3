@@ -1,33 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Mon, 26 Nov 2018 10:46:19 +0000
-Message-ID: <50951.rc236202708@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.patch.962bc254a0df@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.patch.962bc254a0df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc: add example usage for breakpointHook
+Date: Mon, 26 Nov 2018 10:47:48 +0000
+Message-ID: <51005.rc236203181@nixpkgs.nixlore.dev>
+In-Reply-To: <51005.rc236175850@nixpkgs.nixlore.dev>
+References: <51005@nixpkgs.nixlore.dev> <51005.rc236175850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236202708
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51005#discussion_r236203181
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/affine/default.nix b/pkgs/development/python-modules/affine/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -2455,7 +2455,17 @@ addEnvHooks "$hostOffset" myBashFunction
 > [...]
-> +  version = "2.2.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0j3mvcnmgjvvm0znqyf7xylq7i89zjf4dq0g8280xs6bwbl5cvih";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
+> +       use it first add <literal>cntr</literal> to your
+> +       <literal>environment.systemPackages</literal> on NixOS or alternatively to
+> +       the root user on non-NixOS systems. Then in the package that is supposed
+> +       to be inspected, add <literal>breakpointHook</literal> to
+> +       <literal>nativeBuildInputs</literal>.
+> +<programlisting>
+> +         nativeBuildInputs = [ breakpointHook ];
+> +       </programlisting>
 
-You might want to add
-```
-checkPhase = ''
-  py.test
-'';
-```
-because that runs 62 instead of only 46 tests and it's what upstream uses.
+This was formatted with `make format`.
