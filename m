@@ -1,49 +1,52 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] gitlab tests: enable recommendedProxySettings, test redirection works as it should
-Date: Mon, 26 Nov 2018 18:10:22 +0000
-Message-ID: <51072.patch.86e84c6d1545@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] gitlab-runner: 11.2.0 -> 11.5.0
+Date: Mon, 26 Nov 2018 18:10:23 +0000
+Message-ID: <51072.patch.aa4599bef04d@nixpkgs.nixlore.dev>
 In-Reply-To: <51072@nixpkgs.nixlore.dev>
 References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/86e84c6d15458434b85e27020091801941ab7500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/aa4599bef04d36aef19dbb2916854a11c73dc00d
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test is a bit misleading, as the given nginx configuration
-would always cause gitlab to redirect to localhost, which is clearly not
-what you want in a production setup.
-
-Instead we now enable services.nginx.recommendedProxySettings,
-curl against http://gitlab, and assure we get redirected to that same
-hostname, too.
-
-(cherry picked from commit 6870eafe724a4f864ae54a5ae75cb6e00a4f76ad)
+(cherry picked from commit c3c57c798f95ed2653d579868ec2d2fded994bf7)
 ---
- nixos/tests/gitlab.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index 661caa8aa832..269da8aa215f 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -16,6 +16,7 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 0b6d0cd28efd..04f0c5cb66fa 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
  
-       services.nginx = {
-         enable = true;
-+        recommendedProxySettings = true;
-         virtualHosts = {
-           "localhost" = {
-             locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
-@@ -75,7 +76,8 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-     $gitlab->waitForUnit("gitlab.service");
-     $gitlab->waitForUnit("gitlab-sidekiq.service");
-     $gitlab->waitForFile("/var/gitlab/state/tmp/sockets/gitlab.socket");
--    $gitlab->waitUntilSucceeds("curl -sSf http://localhost/users/sign_in");
-+    $gitlab->waitUntilSucceeds("curl -sSf http://gitlab/users/sign_in");
-+    $gitlab->succeed("curl -isSf http://gitlab  | grep -i location | grep -q http://gitlab/users/sign_in");
-     $gitlab->succeed("${pkgs.sudo}/bin/sudo -u gitlab -H gitlab-rake gitlab:check 1>&2")
-   '';
- })
+ let
+-  version = "11.2.0";
++  version = "11.5.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "1dphrws6118l0ryvgny0z5h9fsdbwckm4x21bh8hwb6bxdbqr0yn";
++    sha256 = "1siiws19qzfv2nnyp9fy215yd08iv70x830b61kr1742ywc0jcbn";
+   };
+ 
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "162lzbi7z9afp470w0qkcja728jyb48s7krzinmvg45fb3fb0lfn";
++    sha256 = "0d7wnpry4861dcmpspbaar97mkf0jf2bcxvr4nph9xnkw8w7fs2z";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1y4fb5jbks6xab7zim10s112h11bq04hh3lddmhm4f2nyqcmlrqh";
++    sha256 = "028bl249yfccdnwskbn6sxzf1xsg94chbm107n2h83j7a81cz8kw";
+   };
+ 
+   patches = [ ./fix-shell-path.patch ];
