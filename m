@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Mon, 26 Nov 2018 16:29:07 +0000
-Message-ID: <44086.c441703915@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 16:30:11 +0000
+Message-ID: <44086.c441704333@nixpkgs.nixlore.dev>
 In-Reply-To: <44086@nixpkgs.nixlore.dev>
 References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-441703915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-441704333
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44086&attempt_id=2ab5f215-0cad-4032-9466-332a24c13a1f)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.44086&attempt_id=611ef132-f1fc-4d03-b4bc-b304f7e770dc)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: tests.paperless
+Attempted: paperless
 
 Partial log (click to expand)
 ```
-Cannot nix-instantiate `tests.paperless' because:
-error: while evaluating 'recursiveUpdate' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:415:26, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:148:28:
-while evaluating 'recursiveUpdateUntil' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:384:37, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:416:5:
-while evaluating 'zipAttrsWith' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:347:21, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:394:8:
-while evaluating 'zipAttrsWithNames' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:332:33, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/lib/attrsets.nix:347:27:
-while evaluating the attribute 'paperless' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/nixos/tests/all-tests.nix:161:3:
-while evaluating 'handleTest' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/nixos/tests/all-tests.nix:17:22, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/nixos/tests/all-tests.nix:161:15:
-while evaluating 'discoverTests' at /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/nixos/tests/all-tests.nix:13:19, called from /var/lib/gc-of-borg/nix-test-rs-17/repo/38dca4e3aa6bca43ea96d2fcc04e8229/builder/grahamc-aarch64-community-17/nixos/tests/all-tests.nix:18:5:
-access to path '/nix/store/5z48qs22dazpdfv4d0ylpjh5wfv4h50a-grahamc-aarch64-community-17' is forbidden in restricted mode
 
+tests/tests_cuneiform.py::TestContext::()::test_version
+  source:36: DeprecationWarning: invalid escape sequence \w
+
+-- Docs: https://docs.pytest.org/en/latest/warnings.html
+========= 2 failed, 51 passed, 15 skipped, 2 warnings in 54.56 seconds =========
+builder for '/nix/store/lbq7q8bdpygmgwv6jkrc6xi9gb5gxn2k-python3.6-pyocr-0.5.3.drv' failed with exit code 1
+cannot build derivation '/nix/store/2ahpbiaci0a3qbrpmywa96fz69830nn1-python3-3.6.7-env.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/dg0mf8in8y8ak4xw0881lq8a7295lpx9-paperless-2.6.0-pre.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/dg0mf8in8y8ak4xw0881lq8a7295lpx9-paperless-2.6.0-pre.drv' failed
 ```
