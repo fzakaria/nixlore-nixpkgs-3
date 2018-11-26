@@ -1,32 +1,31 @@
-From: "cprussin" <cprussin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add option to make dhcpcd non-blocking
-Date: Mon, 26 Nov 2018 19:55:43 +0000
-Message-ID: <50930.c441775955@nixpkgs.nixlore.dev>
-In-Reply-To: <50930@nixpkgs.nixlore.dev>
-References: <50930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
+Date: Mon, 26 Nov 2018 20:01:57 +0000
+Message-ID: <51027.c441777910@nixpkgs.nixlore.dev>
+In-Reply-To: <51027@nixpkgs.nixlore.dev>
+References: <51027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50930#issuecomment-441775955
-X-GitHub-Login: cprussin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441777910
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the last few days, I've done a bit more research, and I now think the problem here is actually about unit ordering.
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=5c1a4c80-a5ff-4dfa-a805-2e4d45e07ead)
 
-I think it makes sense for `dhcpcd.service` to block `network-online.target`, however as it is configured, it blocks `network.target` (see [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/dhcpcd.nix#L165)).
+Attempted: opencv4
 
-I've solved this locally by adding `systemd.services.dhcpcd.before = lib.mkForce [ "network-online.target" ];`.  Since `systemd-user-sessions` blocks on `network.target`, this is sufficient.  However, I notice that `multi-user.target` (and thus `graphical.target`) blocks on `network-online.target` as well (I'm not sure where this is coming from, I haven't found any unit setting up a `Before` or `After` that would cause this).  This hasn't posed a problem for me, but it sure seems wrong.
-
-So essentially it seems to me like `network.target` and `network-online.target` are used inconsistently, and certainly not consistent with the [systemd docs](https://www.freedesktop.org/software/systemd/man/systemd.special.html), which specifically mention that:
-
-> Units that strictly require a configured network connection should pull in network-online.target (via a Wants= type dependency) and order themselves after it. This target unit is intended to pull in a service that delays further execution until the network is sufficiently set up. What precisely this requires is left to the implementation of the network managing service.
-
-> Note the distinction between this unit and network.target. This unit is an active unit (i.e. pulled in by the consumer rather than the provider of this functionality) and pulls in a service which possibly adds substantial delays to further execution. In contrast, network.target is a passive unit (i.e. pulled in by the provider of the functionality, rather than the consumer) that usually does not delay execution much. Usually, network.target is part of the boot of most systems, while network-online.target is not, except when at least one unit requires it. Also see Running Services After the Network is up for more information.
-
-I believe the correct fix here is:
-
-1) Change the `dhcpcd` (and any other similar package) unit definition to block `network-online.target` instead of `network.target`.
-2) Fix the dependency between `multi-user.target` and `network-online.target`.
-
-If some of you lovely more experienced nixos contributors can weigh in and let me know if this plan sounds right (and help me track down whatever is enforcing that `multi-user.target` is after `network-online.target`), I'm happy to whip up a PR.
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/r2dmvln4h2ci08r3ij00ph5q8asg2b9k-apple-framework-QuickTime.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/m508f73y9wnf4dnq67br7gl6lvrr0nl1-apple-framework-AppKit.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/lkgrp94wwk73v8qs9v79iywzg2s1xm9q-apple-framework-CoreMedia.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/qf06qks45y4q6h6bdrbcpvs9x4jzkgkv-apple-framework-Cocoa.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/s5gcykf60nagka4q38jkxsv337mf1bdd-apple-framework-CoreMediaIO.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/59spkff5a393qymsy0axirc5g2nklabm-apple-framework-MediaToolbox.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/dwsr3y8ij1blphzr9nl4vr1hf0nc8dsx-apple-framework-VideoToolbox.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/pwhs0hj9scn55y7gkcmdxm0irwvdcgd8-apple-framework-QTKit.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/cpa4lnm1p0a3kvyzji35f2xpqnw8zh2d-opencv-4.0.0.drv': 21 dependencies couldn't be built
+error: build of '/nix/store/cpa4lnm1p0a3kvyzji35f2xpqnw8zh2d-opencv-4.0.0.drv' failed
+```
