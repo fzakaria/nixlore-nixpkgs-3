@@ -1,17 +1,20 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libjpeg-turbo: 1.5.3 -> 2.0.1
-Date: Mon, 26 Nov 2018 09:16:49 +0000
-Message-ID: <50249.c441569099@nixpkgs.nixlore.dev>
-In-Reply-To: <50249@nixpkgs.nixlore.dev>
-References: <50249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] exiv2: 0.26.x -> 0.27.x
+Date: Mon, 26 Nov 2018 09:19:27 +0000
+Message-ID: <50496.c441569902@nixpkgs.nixlore.dev>
+In-Reply-To: <50496@nixpkgs.nixlore.dev>
+References: <50496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50249#issuecomment-441569099
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50496#issuecomment-441569902
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CVE-2018-11813
+Expected dates [have been announced](http://dev.exiv2.org/boards/3/topics/2830):
 
-@Mic92 Whitelisted. Thanks for the heads-up.
+> GM will be v0.27.0.0 Scheduled: 28 December 2018
+> RC3 will be v0.27.0.3 Scheduled: 07 November 2018
+
+But I guess RC3 should be 07 _December_, given that the announcement was on 16 November :-)
