@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Threats from @domenkozar
-Date: Mon, 26 Nov 2018 22:23:26 +0000
-Message-ID: <51078.c441822942@nixpkgs.nixlore.dev>
-In-Reply-To: <51078@nixpkgs.nixlore.dev>
-References: <51078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantomatic: init at 0.7
+Date: Mon, 26 Nov 2018 22:25:31 +0000
+Message-ID: <51064.c441823708@nixpkgs.nixlore.dev>
+In-Reply-To: <51064@nixpkgs.nixlore.dev>
+References: <51064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51078#issuecomment-441822942
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51064#issuecomment-441823708
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make it absolutely clear why the ban is in effect now, here’s a pretty infographic that was shared on IRC:
-
-https://en.wikipedia.org/wiki/Ad_hominem#/media/File:Graham%27s_Hierarchy_of_Disagreement-en.svg
+(Darwin builder looks congested)
