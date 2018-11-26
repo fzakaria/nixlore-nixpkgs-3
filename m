@@ -1,23 +1,29 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgs.foobar` has no nativeDrv in nixos modules
-Date: Mon, 26 Nov 2018 00:41:52 +0000
-Message-ID: <51057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.yattag: init at 1.10.1
+Date: Mon, 26 Nov 2018 01:05:45 +0000
+Message-ID: <51056.rc236100601@nixpkgs.nixlore.dev>
+In-Reply-To: <51056.patch.f8e2484f748b@nixpkgs.nixlore.dev>
+References: <51056@nixpkgs.nixlore.dev> <51056.patch.f8e2484f748b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51057
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51056#discussion_r236100601
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using packages from the `pkgs` arguments of NixOS modules, that package won't have any `nativeDrv` or `crossDrv` (it is not spliced). This has the implication that the following won't work inside NixOS modules when cross compiling:
+> diff --git a/pkgs/development/python-modules/yattag/default.nix b/pkgs/development/python-modules/yattag/default.nix
+> @@ -0,0 +1,16 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0r3pwfygvpkgc0hzxc6z8dl56g6brlh52r0x8kcjhywr1biahqb2";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "Generate HTML or XML in a pythonic way. Pure python alternative to web template engines. Can fill HTML forms with default values and error messages.";
+> +    homepage = http://www.yattag.org/;
+> +  };
 
+We actually want to have a `license` field in the meta section for documentation purposes and to prevent possible legal issues in certain setups.
 
-```
-  let customizedFoobar = pkgs.foobar.override { hello = config.mymodule.hello-package };
-```
-
-If I set `mymodule.hello-package = pkgs.hello` when using the module, that'll break cross compilation since `foobar` will then get a non-spliced hello as argument (thus `nativeBuildInputs` are not working correctly anymore). In some cases it is possible to work around this by directly using `buildPackages` but that seems ugly. Is there a better solution? Should we make `pkgs` be the spliced `pkgs` in NixOS modules at least?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51057
+Also, have you thought about adding yourself as maintainer to the package?
