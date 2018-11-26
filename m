@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-web: init at 0.3.5
-Date: Mon, 26 Nov 2018 10:37:24 +0000
-Message-ID: <50955.merged.1543228644@nixpkgs.nixlore.dev>
-In-Reply-To: <50955@nixpkgs.nixlore.dev>
-References: <50955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add the tychus application
+Date: Mon, 26 Nov 2018 10:37:48 +0000
+Message-ID: <51047.rc236199632@nixpkgs.nixlore.dev>
+In-Reply-To: <51047.patch.b200613f4e33@nixpkgs.nixlore.dev>
+References: <51047@nixpkgs.nixlore.dev> <51047.patch.b200613f4e33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50955
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51047#discussion_r236199632
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aadeacfd5dfff4380c34266bec8814104d98edf1.
+> diff --git a/pkgs/development/tools/tychus/default.nix b/pkgs/development/tools/tychus/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "devlocker";
+> +    repo = "tychus";
+> +    rev = "v${version}";
+> +    sha256 = "02ybxjsfga89gpg0k21zmykhhnpx1vy3ny8fcwj0qsg73i11alvw";
+> +  };
+> +
+> +
+
+Only one blank line should be enough here.
