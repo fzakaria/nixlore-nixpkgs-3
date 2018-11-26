@@ -1,83 +1,82 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] pythonPackages.uarray: init at 0.4
-Date: Mon, 26 Nov 2018 20:25:16 +0000
-Message-ID: <51080.patch.8b6b45c7424b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] pythonPackages.perf: init at 1.5.1
+Date: Mon, 26 Nov 2018 20:25:17 +0000
+Message-ID: <51080.patch.0b7522d0f66c@nixpkgs.nixlore.dev>
 In-Reply-To: <51080@nixpkgs.nixlore.dev>
 References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/8b6b45c7424bd9c9c3ff416054fc78774ab1fd5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/0b7522d0f66cfc11a54b79d48435abcc8a4f7db5
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uarray/default.nix         | 44 +++++++++++++++++++
+ .../python-modules/perf/default.nix           | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/uarray/default.nix
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/perf/default.nix
 
-diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
+diff --git a/pkgs/development/python-modules/perf/default.nix b/pkgs/development/python-modules/perf/default.nix
 new file mode 100644
-index 000000000000..fad2dee2d165
+index 000000000000..558886ce6228
 --- /dev/null
-+++ b/pkgs/development/python-modules/uarray/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/perf/default.nix
+@@ -0,0 +1,43 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, matchpy
-+, numpy
-+, astunparse
-+, typing-extensions
-+, black
-+, pytest
-+, pytestcov
-+, numba
-+, nbval
++, six
++, statistics
++, pythonOlder
++, nose
++, psutil
++, contextlib2
++, mock
++, unittest2
++, isPy27
 +, python
-+, isPy37
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "uarray";
-+  version = "0.4";
-+  format = "flit";
-+  # will have support soon see
-+  # https://github.com/Quansight-Labs/uarray/pull/64
-+  disabled = isPy37;
++  pname = "perf";
++  version = "1.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4ec88f477d803a914d58fdf83aeedfb1986305355775cf55525348c62cce9aa4";
++    sha256 = "5aae76e58bd3edd0c50adcc7c16926ebb9ed8c0e5058b435a30d58c6bb0394a8";
 +  };
 +
-+  checkInputs = [ pytest nbval pytestcov numba ];
-+  propagatedBuildInputs = [ matchpy numpy astunparse typing-extensions black ];
++  checkInputs = [ nose psutil ] ++
++    lib.optionals isPy27 [ contextlib2 mock unittest2 ];
++  propagatedBuildInputs = [ six ] ++
++    lib.optionals (pythonOlder "3.4") [ statistics ];
++
++  # tests not included in pypi repository
++  doCheck = false;
 +
 +  checkPhase = ''
-+    ${python.interpreter} extract_readme_tests.py
-+    pytest
++    ${python.interpreter} -m nose
 +  '';
 +
 +  meta = with lib; {
-+    description = "Universal array library";
-+    homepage = https://github.com/Quansight-Labs/uarray;
-+    license = licenses.bsd0;
++    description = "Python module to generate and modify perf";
++    homepage = https://github.com/vstinner/perf;
++    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cd752b05ec06..5a39faaae809 100644
+index 5a39faaae809..a60ef2eab90b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3961,6 +3961,8 @@ in {
+@@ -488,6 +488,8 @@ in {
  
-   ua-parser = callPackage ../development/python-modules/ua-parser { };
+   pdfx = callPackage ../development/python-modules/pdfx { };
  
-+  uarray = callPackage ../development/python-modules/uarray { };
++  perf = callPackage ../development/python-modules/perf { };
 +
-   ukpostcodeparser = callPackage ../development/python-modules/ukpostcodeparser { };
+   phonopy = callPackage ../development/python-modules/phonopy { };
  
-   umemcache = callPackage ../development/python-modules/umemcache {};
+   pims = callPackage ../development/python-modules/pims { };
