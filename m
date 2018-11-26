@@ -1,42 +1,55 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Mon, 26 Nov 2018 20:25:09 +0000
-Message-ID: <51080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pythonPackages.astunparse: 1.5.0 -> 1.6.1
+Date: Mon, 26 Nov 2018 20:25:10 +0000
+Message-ID: <51080.patch.0e3c1e7801e8@nixpkgs.nixlore.dev>
+In-Reply-To: <51080@nixpkgs.nixlore.dev>
+References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/0e3c1e7801e8db0ac0887206bab9d6d717ef0eb9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Will be working on uarray and want support in nixpkgs
-
-###### Things done
-
-- pythonPackages.astunparse: 1.5.0 -> 1.6.1
-- pythonPackages.nbval: init at 0.9.1
-- pythonPackages.multiset: init at 2.1.1
-- pythonPackages.matchpy: init at 0.4.6
-- pythonPackages.hopcroftkarp: init at 1.2.4
-- pythonPackages.uarray: init at 0.4
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/astunparse/default.nix     | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51080
-base-commit: 24865963f0e7886e1a42d8aa112306d7cc6cfbd8
+diff --git a/pkgs/development/python-modules/astunparse/default.nix b/pkgs/development/python-modules/astunparse/default.nix
+index 4c46f93b547c..703a6e68167f 100644
+--- a/pkgs/development/python-modules/astunparse/default.nix
++++ b/pkgs/development/python-modules/astunparse/default.nix
+@@ -1,16 +1,27 @@
+-{ stdenv, fetchPypi, buildPythonPackage, six }:
++{ stdenv
++, fetchPypi
++, buildPythonPackage
++, six
++, wheel
++ }:
+ 
+ buildPythonPackage rec {
+   pname = "astunparse";
+-  version =  "1.5.0";
++  version =  "1.6.1";
++
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1kc9lm2jvfcip3z8snj04dar5a9jh857a704m6lvcv4xclm3rpsm";
++    sha256 = "d27b16fb33dea0778c5a2c01801554eae0d3f8a8d6f604f15627589c3d6f11ca";
+   };
+-  propagatedBuildInputs = [ six ];
+-  doCheck = false; # no tests
++
++  propagatedBuildInputs = [ six wheel ];
++
++  # tests not included with pypi release
++  doCheck = false;
++
+   meta = with stdenv.lib; {
+     description = "This is a factored out version of unparse found in the Python source distribution";
++    homepage = https://github.com/simonpercivall/astunparse;
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jyp ];
+   };
