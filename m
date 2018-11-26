@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.3.1 -> 3.3.2
-Date: Mon, 26 Nov 2018 18:00:53 +0000
-Message-ID: <51063.c441736613@nixpkgs.nixlore.dev>
-In-Reply-To: <51063@nixpkgs.nixlore.dev>
-References: <51063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 1.7.1 -> 1.7.4
+Date: Mon, 26 Nov 2018 18:01:56 +0000
+Message-ID: <51067.c441736952@nixpkgs.nixlore.dev>
+In-Reply-To: <51067@nixpkgs.nixlore.dev>
+References: <51067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51063#issuecomment-441736613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51067#issuecomment-441736952
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51063&attempt_id=842b9c1c-5fba-4359-b1c2-721e99e59f4d)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51067&attempt_id=d2713100-3cf0-49a5-879e-3db42bae6a7c)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: postfix
+Attempted: traefik
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
+shrinking /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin/bin/traefik
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin/bin
+patching script interpreter paths in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
+checking for references to /build in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin...
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+/nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
 ```
