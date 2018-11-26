@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot: 2.3.3 -> 2.3.4, dovecot_pigeonhole: 0.5.3 -> 0.5.4
-Date: Mon, 26 Nov 2018 18:18:07 +0000
-Message-ID: <50986.merged.1543256287@nixpkgs.nixlore.dev>
-In-Reply-To: <50986@nixpkgs.nixlore.dev>
-References: <50986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] msbuild: init at 15.8
+Date: Mon, 26 Nov 2018 18:29:27 +0000
+Message-ID: <50842.c441746211@nixpkgs.nixlore.dev>
+In-Reply-To: <50842@nixpkgs.nixlore.dev>
+References: <50842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50986
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50842#issuecomment-441746211
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00a51b4012ba43f0eda39b5c2b4e5b35d2070fe9.
+Nice GitHub bug 😛 I'll create a new PR *again*, I guess.
