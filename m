@@ -1,15 +1,15 @@
-From: "coretemp" <coretemp@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: commit access
-Date: Mon, 26 Nov 2018 10:01:46 +0000
-Message-ID: <50889.c441582728@nixpkgs.nixlore.dev>
-In-Reply-To: <50889@nixpkgs.nixlore.dev>
-References: <50889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: 3.4.3 -> 3.4.4
+Date: Mon, 26 Nov 2018 10:14:10 +0000
+Message-ID: <51021.c441586417@nixpkgs.nixlore.dev>
+In-Reply-To: <51021@nixpkgs.nixlore.dev>
+References: <51021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50889#issuecomment-441582728
-X-GitHub-Login: coretemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51021#issuecomment-441586417
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why it should take 5 days to process something like this.
+@GrahamcOfBorg build opencv3
