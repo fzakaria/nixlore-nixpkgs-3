@@ -1,27 +1,28 @@
 From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
-Date: Mon, 26 Nov 2018 12:39:34 +0000
-Message-ID: <50951.rc236237872@nixpkgs.nixlore.dev>
-In-Reply-To: <50951.rc236202708@nixpkgs.nixlore.dev>
-References: <50951@nixpkgs.nixlore.dev> <50951.rc236202708@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 12:40:31 +0000
+Message-ID: <50951.rc236238130@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236200671@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236200671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236237872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236238130
 X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/affine/default.nix b/pkgs/development/python-modules/affine/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  version = "2.2.1";
+> +, pytest, filelock, mock, pep8
+> +, cython, isPy37, glibcLocales
+> +, six, pyshp, shapely, geos, proj, numpy
+> +, gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
+> +}:
 > +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0j3mvcnmgjvvm0znqyf7xylq7i89zjf4dq0g8280xs6bwbl5cvih";
-> +  };
-> +
-> +  checkInputs = [ pytest ];
+> +buildPythonPackage rec {
+> +  pname = "cartopy";
 
-Sure, will do that
+Ehm, this would basically undo another change that was requested earlier by @worldofpeace .
+It starts to feel like this review is not converging :D
