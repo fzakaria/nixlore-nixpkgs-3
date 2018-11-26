@@ -1,53 +1,32 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] gitlab-workhorse: drop deterministic-build.patch
-Date: Mon, 26 Nov 2018 18:10:16 +0000
-Message-ID: <51072.patch.c3b6aab73cb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] gitlab-workhorse: rename srcs attribute to src
+Date: Mon, 26 Nov 2018 18:10:17 +0000
+Message-ID: <51072.patch.3905118d6df5@nixpkgs.nixlore.dev>
 In-Reply-To: <51072@nixpkgs.nixlore.dev>
 References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/c3b6aab73cb5cea1da9eba7d03d3bac405559704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072/commits/3905118d6df55fd2f01eaeb230a75c8fbaa3eb59
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we already set VERSION in makeFlags below.
-
-(cherry picked from commit 8b51e837b993d3b8ed3165c4245297b72f032b68)
+(cherry picked from commit 3233efb33be2a1a48419af894e91d79a2704b6cf)
 ---
- .../gitlab/gitlab-workhorse/default.nix               |  2 +-
- .../gitlab/gitlab-workhorse/deterministic-build.patch | 11 -----------
- 2 files changed, 1 insertion(+), 12 deletions(-)
- delete mode 100644 pkgs/applications/version-management/gitlab/gitlab-workhorse/deterministic-build.patch
+ .../version-management/gitlab/gitlab-workhorse/default.nix      | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 3fab965bf547..956515897a61 100644
+index 956515897a61..548e34bb4588 100644
 --- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
 +++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ git go ];
+   version = "7.0.0";
  
--  patches = [ ./remove-hardcoded-paths.patch ./deterministic-build.patch ];
-+  patches = [ ./remove-hardcoded-paths.patch ];
- 
-   makeFlags = [ "PREFIX=$(out)" "VERSION=${version}" ];
- 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/deterministic-build.patch b/pkgs/applications/version-management/gitlab/gitlab-workhorse/deterministic-build.patch
-deleted file mode 100644
-index da6dc5493ac5..000000000000
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/deterministic-build.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/Makefile	2018-10-08 12:45:15.206269937 +0200
--+++ b/Makefile	2018-10-08 12:45:24.435366307 +0200
--@@ -6,7 +6,7 @@
-- BIN_BUILD_DIR := $(TARGET_DIR)/bin
-- PKG_BUILD_DIR := $(TARGET_DIR)/src/$(PKG)
-- COVERAGE_DIR := $(TARGET_DIR)/cover
---VERSION := $(shell git describe)-$(shell date -u +%Y%m%d.%H%M%S)
--+VERSION := 6.1.1
-- GOBUILD := go build -ldflags "-X main.Version=$(VERSION)"
-- EXE_ALL := gitlab-zip-cat gitlab-zip-metadata gitlab-workhorse
-- INSTALL := install
+-  srcs = fetchFromGitLab {
++  src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-workhorse";
+     rev = "v${version}";
