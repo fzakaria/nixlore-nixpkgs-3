@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildRustPackage: write cargo config to temporary file instead of source dir
-Date: Mon, 26 Nov 2018 14:54:58 +0000
-Message-ID: <51028.c441666692@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 14:55:25 +0000
+Message-ID: <51028.c441666878@nixpkgs.nixlore.dev>
 In-Reply-To: <51028@nixpkgs.nixlore.dev>
 References: <51028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51028#issuecomment-441666692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51028#issuecomment-441666878
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51028&attempt_id=a1a78b81-62df-48e4-a749-4b5ae814d423)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51028&attempt_id=c3f04711-58c6-4132-9bd9-fc23d8bba14d)
 
 Attempted: fd
 
