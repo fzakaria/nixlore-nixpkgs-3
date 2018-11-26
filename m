@@ -1,28 +1,15 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broken cmake file with Qt5.10 full
-Date: Wed, 21 Nov 2018 15:16:14 +0000
-Message-ID: <40706.c440700889@nixpkgs.nixlore.dev>
-In-Reply-To: <40706@nixpkgs.nixlore.dev>
-References: <40706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfe: 1.2.1 -> 1.3
+Date: Mon, 26 Nov 2018 21:16:38 +0000
+Message-ID: <40785.closed.1543266998@nixpkgs.nixlore.dev>
+In-Reply-To: <40785@nixpkgs.nixlore.dev>
+References: <40785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40706#issuecomment-440700889
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40785
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you guys still run qtcreator from a `nix-shell -p qtcreator -p qt5.full` environment? With @viric 's patch, running `qtcreator` prints:
-```
-libGL error: unable to load driver: i965_dri.so
-libGL error: driver pointer missing
-libGL error: failed to load driver: i965
-libGL error: unable to load driver: i965_dri.so
-libGL error: driver pointer missing
-libGL error: failed to load driver: i965
-libGL error: unable to load driver: swrast_dri.so
-libGL error: failed to load driver: swrast
-Unrecognized OpenGL version
-Unrecognized OpenGL version
-```
-Afterwards, it just hangs.
+Closed without merging.
