@@ -1,33 +1,45 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mopidy-iris: 3.31.1 -> 3.31.2
-Date: Mon, 26 Nov 2018 19:10:09 +0000
-Message-ID: <51074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mopidy-iris: 3.31.1 -> 3.31.2
+Date: Mon, 26 Nov 2018 19:10:10 +0000
+Message-ID: <51074.patch.f5b030002b63@nixpkgs.nixlore.dev>
+In-Reply-To: <51074@nixpkgs.nixlore.dev>
+References: <51074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51074/commits/f5b030002b637b7af705351d866cf2da55df41f8
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/mopidy/iris.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51074
-base-commit: af31c4ef4c9b374ef7538179601c0b827e9a6efc
+diff --git a/pkgs/applications/audio/mopidy/iris.nix b/pkgs/applications/audio/mopidy/iris.nix
+index 847e67ebd8ee..c3f45caf5311 100644
+--- a/pkgs/applications/audio/mopidy/iris.nix
++++ b/pkgs/applications/audio/mopidy/iris.nix
+@@ -2,11 +2,11 @@
+ 
+ pythonPackages.buildPythonApplication rec {
+   pname = "Mopidy-Iris";
+-  version = "3.31.1";
++  version = "3.31.2";
+ 
+   src = pythonPackages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1djxkgjvfzijvlq3gill1p20l0q64dbv9wd55whbir1l7y8wdga5";
++    sha256 = "0639ib5nicrabckjd17wdmhl8n3822gc2p1bn0xv8mq70paspar6";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -17,7 +17,7 @@ pythonPackages.buildPythonApplication rec {
+     pylast
+     spotipy
+     raven
+-    tornado
++    tornado_4
+   ]);
+ 
+   postPatch = "sed -i /tornado/d setup.py";
