@@ -1,22 +1,33 @@
-From: "eonpatapon" <eonpatapon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: allow to disable clusterCidr
-Date: Mon, 26 Nov 2018 15:01:20 +0000
-Message-ID: <51061.rc236288077@nixpkgs.nixlore.dev>
-In-Reply-To: <51061.rc236269264@nixpkgs.nixlore.dev>
-References: <51061@nixpkgs.nixlore.dev> <51061.rc236269264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] postfix: 3.3.1 -> 3.3.2
+Date: Mon, 26 Nov 2018 15:30:57 +0000
+Message-ID: <51063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51061#discussion_r236288077
-X-GitHub-Login: eonpatapon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-> @@ -1018,9 +1018,9 @@ in {
->              ${if (cfg.controllerManager.rootCaFile!=null)
->                then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
->                else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
-> +            ${optionalString (cfg.clusterCidr==null) "--allocate-node-cidrs=false"} \
+###### Motivation for this change
 
-Done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51063
+base-commit: 1ec18b032cb1178f273fede7849c065cfa376a88
