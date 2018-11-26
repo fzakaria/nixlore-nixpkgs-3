@@ -1,31 +1,29 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang: respect TERMINFO_DIRS and ignore FHS paths
-Date: Mon, 26 Nov 2018 09:03:56 +0000
-Message-ID: <50976.c441565376@nixpkgs.nixlore.dev>
-In-Reply-To: <50976@nixpkgs.nixlore.dev>
-References: <50976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sky: init at 2.1.7369
+Date: Mon, 26 Nov 2018 09:04:44 +0000
+Message-ID: <50911.rc236167930@nixpkgs.nixlore.dev>
+In-Reply-To: <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
+References: <50911@nixpkgs.nixlore.dev> <50911.patch.c1e95a3efb89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50976#issuecomment-441565376
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50911#discussion_r236167930
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50976&attempt_id=5c5f8ff9-0e40-4186-b69f-901ac71ba6ee)
+> diff --git a/pkgs/applications/networking/instant-messengers/sky/default.nix b/pkgs/applications/networking/instant-messengers/sky/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +, libuuid, openh264, libv4l, libxkbfile, libXv, zlib, libXmu
+> +, libXtst, libXdamage, pam, patchelfUnstable, libXfixes, libXrender, libjpeg_original
+> +}:
+> + let
+> +   # Sky is linked to the libjpeg 8 version and checks for the version number in the code.
+> +   libjpeg_original_fix = libjpeg_original.overrideAttrs (oldAttrs: {
+> +    src = fetchurl{
+> +      url = http://www.ijg.org/files/jpegsrc.v8d.tar.gz;
 
-Attempted: slang
-
-Partial log (click to expand)
-```
-checking for references to /build/ in /nix/store/p2nnjr1bdxsk8p5f2sd7l8fcj8pdynkr-slang-2.3.2-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man
-gzipping man pages under /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man/share/man/
-strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man
-checking for references to /build/ in /nix/store/5fj1ki0sa2ya2valw567lgislrblmq2g-slang-2.3.2-man...
-shrinking RPATHs of ELF executables and libraries in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc
-strip is /nix/store/br51frm28n8n85bs9wrcx6g8rpa42ain-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc
-checking for references to /build/ in /nix/store/ck43lhfrkrdfw7jr1vhadfpd76vp6rqb-slang-2.3.2-doc...
+```suggestion
+      url = https://www.ijg.org/files/jpegsrc.v8d.tar.gz;
 ```
