@@ -1,20 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] exiv2: 0.26.x -> 0.27.x
-Date: Mon, 26 Nov 2018 09:19:27 +0000
-Message-ID: <50496.c441569902@nixpkgs.nixlore.dev>
-In-Reply-To: <50496@nixpkgs.nixlore.dev>
-References: <50496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchgit: add tag argument
+Date: Mon, 26 Nov 2018 09:19:32 +0000
+Message-ID: <50492.rc236172691@nixpkgs.nixlore.dev>
+In-Reply-To: <50492.patch.46dca0121474@nixpkgs.nixlore.dev>
+References: <50492@nixpkgs.nixlore.dev> <50492.patch.46dca0121474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50496#issuecomment-441569902
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50492#discussion_r236172691
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expected dates [have been announced](http://dev.exiv2.org/boards/3/topics/2830):
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -315,6 +315,23 @@ rec {
+> [...]
+> +
+> +     Type: string -> string
+> +
+> +     Example:
+> +       escapeUriSegment "foo/bar?baz=qux&quux=quuz#corge"
+> +       => "foo%2Fbar%3Fbaz%3Dqux%26quux%3Dquuz%23corge"
+> +  */
+> +  escapeUriSegment = arg:
 
-> GM will be v0.27.0.0 Scheduled: 28 December 2018
-> RC3 will be v0.27.0.3 Scheduled: 07 November 2018
-
-But I guess RC3 should be 07 _December_, given that the announcement was on 16 November :-)
+This sort of thing should not be done in Nix code because it's slow. You can also do escaping in the builder.
