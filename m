@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.3.1 -> 3.3.2
-Date: Mon, 26 Nov 2018 15:53:24 +0000
-Message-ID: <51063.c441689284@nixpkgs.nixlore.dev>
-In-Reply-To: <51063@nixpkgs.nixlore.dev>
-References: <51063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quantomatic: init at 0.7
+Date: Mon, 26 Nov 2018 16:52:10 +0000
+Message-ID: <51064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51063#issuecomment-441689284
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51064
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51063&attempt_id=af987d40-1ccc-4412-ab75-9b2c534f9321)
+###### Motivation for this change
 
-Attempted: postfix
+Introduce an expression for the [Quantomatic](https://quantomatic.github.io/) tool.
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec  /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/bin  /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/sbin
-patching script interpreter paths in /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec/postfix/.postfix-script-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/sh"
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec/postfix/.post-install-wrapped: interpreter directive changed from "/bin/sh" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/sh"
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec/postfix/postmulti-script: interpreter directive changed from " /bin/sh" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/sh"
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec/postfix/postfix-wrapper: interpreter directive changed from "/bin/sh" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/sh"
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/libexec/postfix/postfix-tls-script: interpreter directive changed from "/bin/sh" to "/nix/store/bpspdmsl0yys24gs70flsvcw3wcnl7lx-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2...
-moving /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/sbin/* to /nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2/bin
-/nix/store/kmskcfrf1pj6xz66jdxbia5d6yxvqf75-postfix-3.3.2
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51064
+base-commit: 284c3edbc80db94ab62e54d0302152af8839056e
