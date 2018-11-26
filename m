@@ -1,25 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: fix missing libatk-bridge-2.0.so.0
-Date: Mon, 26 Nov 2018 18:03:21 +0000
-Message-ID: <51060.rc236364866@nixpkgs.nixlore.dev>
-In-Reply-To: <51060.patch.e7fd32d2f1de@nixpkgs.nixlore.dev>
-References: <51060@nixpkgs.nixlore.dev> <51060.patch.e7fd32d2f1de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 1.7.1 -> 1.7.4
+Date: Mon, 26 Nov 2018 18:08:45 +0000
+Message-ID: <51067.c441739306@nixpkgs.nixlore.dev>
+In-Reply-To: <51067@nixpkgs.nixlore.dev>
+References: <51067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51060#discussion_r236364866
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51067#issuecomment-441739306
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
-> @@ -66,6 +66,7 @@ buildFHSUserEnv {
->      dbus-glib
->      libav
->      atk
-> +    at_spi2_atk
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51067&attempt_id=84d84dea-e97a-451b-b53c-6fe2cbbf4630)
 
-```suggestion
-    at-spi2-atk
+Attempted: traefik
+
+Partial log (click to expand)
 ```
-That's actually an alias to that if I remember correctly.
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin
+shrinking /nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin/bin/traefik
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin/bin
+patching script interpreter paths in /nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin
+checking for references to /build in /nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin...
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+/nix/store/gacwaydy44y08h29p2b4vjnmmyxjx3lm-traefik-1.7.4-bin
+```
