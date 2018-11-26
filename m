@@ -1,29 +1,27 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc: manpages missing
-Date: Mon, 26 Nov 2018 21:22:38 +0000
-Message-ID: <50325.c441802725@nixpkgs.nixlore.dev>
-In-Reply-To: <50325@nixpkgs.nixlore.dev>
-References: <50325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvisor: init at 2018-11-10
+Date: Mon, 26 Nov 2018 21:53:56 +0000
+Message-ID: <50218.rc236441810@nixpkgs.nixlore.dev>
+In-Reply-To: <50218.rc236068961@nixpkgs.nixlore.dev>
+References: <50218@nixpkgs.nixlore.dev> <50218.rc236068961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50325#issuecomment-441802725
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50218#discussion_r236441810
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is what is needed but I am having trouble with `hackage2nix` (see https://github.com/NixOS/cabal2nix/issues/391)
+> diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
+> @@ -0,0 +1,176 @@
+> [...]
+> +    owner = "google";
+> +    repo  = "gvisor";
+> +    rev   = "d97ccfa346d23d99dcbe634a10fa5d81b089100d";
+> +
+> +    # NOTE: this is the output of the whole fixed-output derivation, so
+> +    # `nix-prefetch-git` won't work to obtain this. The easiest way is to just
+> +    # change it and see what breaks :)
+> +    sha256 = "1bcnq7kazbf6l5j0g82x2lvg1nbp7z70klk139dxi0jkw0j8dh3r";
 
-```
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5f56dc3a9b6..4941c403e6c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1185,4 +1185,6 @@ self: super: {
-   # });
-   libnix = dontCheck super.libnix;
-
-+  pandoc = appendConfigureFlag super.pandoc "--mandir=$out/share/man/man1";
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-```
+If possible, it would be better to patch shebangs in the patch phase of the `bazelDependencies` derivation.
