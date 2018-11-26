@@ -1,23 +1,32 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-iris: 3.31.1 -> 3.31.2
-Date: Mon, 26 Nov 2018 19:59:09 +0000
-Message-ID: <51074.c441777033@nixpkgs.nixlore.dev>
-In-Reply-To: <51074@nixpkgs.nixlore.dev>
-References: <51074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stern: build shell completion scripts even when cross-compiling
+Date: Mon, 26 Nov 2018 19:59:55 +0000
+Message-ID: <51075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51074#issuecomment-441777033
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51075
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Found duplicated packages in closure for dependency 'tornado':
-  tornado 4.5.3 (/nix/store/kmfa8k4pdslpqrwhjdv7m09ixfkrryr5-python2.7-tornado-4.5.3/lib/python2.7/site-packages)
-  tornado 5.1 (/nix/store/865yhm74nfj4cr7kpzfqjgzpsbg3c720-python2.7-tornado-5.1/lib/python2.7/site-packages)
+Moments after merging #49668 I realized that this is not hard to do correctly, so here it is now.
 
-Package duplicates found in closure, see above. Usually this happens if two packages depend on different version of the same dependency.
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`Mopidy` is using [`tornado_4`](https://github.com/NixOS/nixpkgs/blob/5087dcf24759bf16fd3a7b1330b079d72404d7be/pkgs/applications/audio/mopidy/default.nix#L24) and we don't need to specify it here because it's propagated by mopidy.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51075
+base-commit: 5087dcf24759bf16fd3a7b1330b079d72404d7be
