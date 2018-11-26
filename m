@@ -1,30 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the tychus application
-Date: Mon, 26 Nov 2018 10:37:52 +0000
-Message-ID: <51047.rc236199653@nixpkgs.nixlore.dev>
-In-Reply-To: <51047.patch.b200613f4e33@nixpkgs.nixlore.dev>
-References: <51047@nixpkgs.nixlore.dev> <51047.patch.b200613f4e33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Mon, 26 Nov 2018 10:40:15 +0000
+Message-ID: <50951.rc236200671@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.patch.39d1108b8066@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.patch.39d1108b8066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51047#discussion_r236199653
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236200671
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tychus/default.nix b/pkgs/development/tools/tychus/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/cartopy/default.nix b/pkgs/development/python-modules/cartopy/default.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +    sha256 = "02ybxjsfga89gpg0k21zmykhhnpx1vy3ny8fcwj0qsg73i11alvw";
-> +  };
+> +, pytest, filelock, mock, pep8
+> +, cython, isPy37, glibcLocales
+> +, six, pyshp, shapely, geos, proj, numpy
+> +, gdal, pillow, matplotlib, pyepsg, pykdtree, scipy, owslib, fiona
+> +}:
 > +
-> +
-> +  buildFlags = "--tags release";
-> +
-> +  meta = {
-> +    description = "Command line utility to live-reload your application.";
+> +buildPythonPackage rec {
+> +  pname = "cartopy";
 
 ```suggestion
-    description = "Command line utility to live-reload your application";
+  pname = "Cartopy";
 ```
-as per manual guidelines https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes
