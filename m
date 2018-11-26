@@ -1,32 +1,38 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appimage-run: fix missing libatk-bridge-2.0.so.0
-Date: Mon, 26 Nov 2018 09:53:51 +0000
-Message-ID: <51060.patch.e7fd32d2f1de@nixpkgs.nixlore.dev>
-In-Reply-To: <51060@nixpkgs.nixlore.dev>
-References: <51060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kubernetes: allow to disable clusterCidr
+Date: Mon, 26 Nov 2018 11:12:37 +0000
+Message-ID: <51061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51060/commits/e7fd32d2f1de4d8ead3faf3ddb28566169bea1b5
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51061
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix `error while loading shared libraries: libatk-bridge-2.0.so.0`
-when trying to run Beaker Browser >= 0.8.0
----
- pkgs/tools/package-management/appimage-run/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fix option type and set --allocate-node-cidr to false if no clusterCidr
+is defined.
 
-diff --git a/pkgs/tools/package-management/appimage-run/default.nix b/pkgs/tools/package-management/appimage-run/default.nix
-index e744b897f46a..af42b579a423 100644
---- a/pkgs/tools/package-management/appimage-run/default.nix
-+++ b/pkgs/tools/package-management/appimage-run/default.nix
-@@ -66,6 +66,7 @@ buildFHSUserEnv {
-     dbus-glib
-     libav
-     atk
-+    at-spi2-atk
-     libudev0-shim
-     networkmanager098
- 
+###### Motivation for this change
+
+Using calico we don't need k8s to allocate cidr, it is all done by calico.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51061
+base-commit: 1ec18b032cb1178f273fede7849c065cfa376a88
