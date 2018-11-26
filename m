@@ -1,31 +1,45 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] traefik: 1.7.1 -> 1.7.4
-Date: Mon, 26 Nov 2018 18:01:56 +0000
-Message-ID: <51067.c441736952@nixpkgs.nixlore.dev>
-In-Reply-To: <51067@nixpkgs.nixlore.dev>
-References: <51067@nixpkgs.nixlore.dev>
+Subject: Unable to nixos-rebuild from local copy of staging
+Date: Mon, 26 Nov 2018 18:02:47 +0000
+Message-ID: <51071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51067#issuecomment-441736952
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51071
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51067&attempt_id=d2713100-3cf0-49a5-879e-3db42bae6a7c)
+## Issue description
 
-Attempted: traefik
+Following the instructions at https://nixos.wiki/wiki/Nixpkgs/Create_and_debug_packages , I'm unable to `nixos-rebuild` using a local clone of nixpkgs on the `staging` branch. `master` works fine.
 
-Partial log (click to expand)
+### Steps to reproduce
 ```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
-shrinking /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin/bin/traefik
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin/bin
-patching script interpreter paths in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
-checking for references to /build in /nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin...
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-/nix/store/lfrck6wxlafdg4da1whcd1bpa8mmyrmc-traefik-1.7.4-bin
+# git clone https://github.com/NixOS/nixpkgs.git
+# cd nixpkgs
+# git remote add upstream https://github.com/NixOS/nixpkgs.git
+# git fetch upstream
+# git checkout upstream/staging
+# nixos-rebuild -I nixpkgs=/root/nixpkgs switch --show-trace
+building Nix...
+building the system configuration...
+trace: version 19.03.git.dc8aca4 does not appear in name nixos-version
 ```
+
+Full output: https://gist.github.com/cyounkins/4d8c4ced79742c47d01586078f00dbea
+
+Seems related to this commit https://github.com/NixOS/nixpkgs/commit/320c9c10de8489604c459127079f59a3ef4d8475  @Synthetica9 ?
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.83, NixOS, 18.09.1420.5d4a1a3897e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1420.5d4a1a3897e"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51071
