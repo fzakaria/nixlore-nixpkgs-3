@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discourse: Activating account
-Date: Mon, 26 Nov 2018 08:13:20 +0000
-Message-ID: <50946.closed.1543220000@nixpkgs.nixlore.dev>
-In-Reply-To: <50946@nixpkgs.nixlore.dev>
-References: <50946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt/neomutt: work around S/MIME issues with `application/pgp-encrypted`
+Date: Mon, 26 Nov 2018 08:20:06 +0000
+Message-ID: <50927.c441553627@nixpkgs.nixlore.dev>
+In-Reply-To: <50927@nixpkgs.nixlore.dev>
+References: <50927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50946
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50927#issuecomment-441553627
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build mutt
