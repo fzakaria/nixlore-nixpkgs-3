@@ -1,15 +1,23 @@
-From: "mbode" <mbode@users.noreply.github.com>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptio-ark: 0.9.6 -> 0.10.0
-Date: Mon, 26 Nov 2018 19:13:40 +0000
-Message-ID: <50597.c441760916@nixpkgs.nixlore.dev>
-In-Reply-To: <50597@nixpkgs.nixlore.dev>
-References: <50597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgpg-error: Enable Aarch32 support for musl
+Date: Mon, 26 Nov 2018 19:13:50 +0000
+Message-ID: <51013.rc236389512@nixpkgs.nixlore.dev>
+In-Reply-To: <51013.rc236388341@nixpkgs.nixlore.dev>
+References: <51013@nixpkgs.nixlore.dev> <51013.rc236388341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50597#issuecomment-441760916
-X-GitHub-Login: mbode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51013#discussion_r236389512
+X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b thanks for noticing! I am not so sure about the semantics of the release notes. If I am not mistaken, _heptio-ark_ is only available as a CLI in nixpkgs (no NixOS service). The breaking changes pertain to the server-side components (living in a Kubernetes cluster) afaict. Should I still mention it in _nixos/doc/manual/release-notes/rl-1903.xml_?
+> diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+> @@ -28,8 +28,11 @@ in stdenv.mkDerivation (rec {
+>      sed '/BUILD_TIMESTAMP=/s/=.*/=1970-01-01T00:01+0000/' -i ./configure
+>    '' + lib.optionalString (stdenv.hostPlatform.isAarch32 && stdenv.buildPlatform != stdenv.hostPlatform) ''
+>      ln -s lock-obj-pub.arm-unknown-linux-gnueabi.h src/syscfg/lock-obj-pub.linux-gnueabihf.h
+> -  '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+> +  '' + lib.optionalString (stdenv.hostPlatform.isx86_64 && stdenv.hostPlatform.isMusl) ''
+
+It is unused. The configure script only includes the header for the arch being built.
