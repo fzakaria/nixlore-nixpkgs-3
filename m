@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Mon, 26 Nov 2018 20:43:59 +0000
-Message-ID: <51080.c441791106@nixpkgs.nixlore.dev>
+Date: Mon, 26 Nov 2018 20:44:38 +0000
+Message-ID: <51080.c441791319@nixpkgs.nixlore.dev>
 In-Reply-To: <51080@nixpkgs.nixlore.dev>
 References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-441791106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-441791319
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51080&attempt_id=a52d1920-86d4-4348-9ec9-543c1b832fa5)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51080&attempt_id=e3842bd6-85eb-492f-9a54-e16ff65b4e59)
 
 Attempted: python36Packages.uarray
 
@@ -25,7 +25,7 @@ uarray/optimize_test.py::test_reshape[arr2-new_shape2]
     all_replaced = list(replace_scan(wrapped_expr))
 
 -- Docs: https://docs.pytest.org/en/latest/warnings.html
-=================== 97 passed, 10 warnings in 82.42 seconds ====================
+=================== 97 passed, 10 warnings in 53.11 seconds ====================
 pytestcachePhase
-/nix/store/ras283hprzrb3sjyj0x0k7xzxnv2fax9-python3.6-uarray-0.4
+/nix/store/28p5hpp61zn2l2ax7ypppa6qwvbzlkm5-python3.6-uarray-0.4
 ```
