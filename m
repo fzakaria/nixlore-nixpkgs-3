@@ -1,22 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv4: init at 4.0.0
-Date: Mon, 26 Nov 2018 17:13:35 +0000
-Message-ID: <51027.c441720349@nixpkgs.nixlore.dev>
-In-Reply-To: <51027@nixpkgs.nixlore.dev>
-References: <51027@nixpkgs.nixlore.dev>
+Subject: Re: commit access
+Date: Mon, 26 Nov 2018 17:16:46 +0000
+Message-ID: <50889.c441721498@nixpkgs.nixlore.dev>
+In-Reply-To: <50889@nixpkgs.nixlore.dev>
+References: <50889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441720349
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50889#issuecomment-441721498
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51027&attempt_id=7750afe9-d4f7-448b-925c-1a1457ee46bf)
+@domenkozar Thank you! Will do my best.
 
-Attempted: opencv4
-
-Partial log (click to expand)
-```
-/nix/store/vjm5hivy29lb1p1jwbs3ap5fiba8fbx7-opencv-4.0.0
-```
+@coretemp Thank you for your interest in my issue. I think there can be few reasons that are not obvious from the outside. There are some basic reasons, that were already mentioned, like lack of people's attention and time. There are also some downsides to making snap decisions when one have to take responsibility for consequences. This can be really frustrating for both users and maintainers. Overall, if you think something doesn't go the right way, a one effective way to resolve an issue is to put more work into it and exercise more patience. Though, complaining also works sometimes :)
