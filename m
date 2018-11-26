@@ -1,66 +1,70 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pythonPackages.multiset: init at 2.1.1
-Date: Mon, 26 Nov 2018 20:25:12 +0000
-Message-ID: <51080.patch.b5d58552c07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pythonPackages.matchpy: init at 0.4.6
+Date: Mon, 26 Nov 2018 20:25:13 +0000
+Message-ID: <51080.patch.fe5a7e5ed6f9@nixpkgs.nixlore.dev>
 In-Reply-To: <51080@nixpkgs.nixlore.dev>
 References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/b5d58552c07e4b6cf7e682d258498a0b632bd8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080/commits/fe5a7e5ed6f94283f591a73ceaf3716c462516e9
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/multiset/default.nix       | 27 +++++++++++++++++++
+ .../python-modules/matchpy/default.nix        | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/multiset/default.nix
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/matchpy/default.nix
 
-diff --git a/pkgs/development/python-modules/multiset/default.nix b/pkgs/development/python-modules/multiset/default.nix
+diff --git a/pkgs/development/python-modules/matchpy/default.nix b/pkgs/development/python-modules/matchpy/default.nix
 new file mode 100644
-index 000000000000..5cc159dc2059
+index 000000000000..925490967586
 --- /dev/null
-+++ b/pkgs/development/python-modules/multiset/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/matchpy/default.nix
+@@ -0,0 +1,31 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, setuptools_scm
-+, pytestrunner
++, hopcroftkarp
++, multiset
 +, pytest
++, pytestrunner
++, hypothesis
++, setuptools_scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "multiset";
-+  version = "2.1.1";
++  pname = "matchpy";
++  version = "0.4.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4801569c08bfcecfe7b0927b17f079c90f8607aca8fecaf42ded92b737162bc7";
++    sha256 = "eefa1e50a10e1255db61bc2522a6768ad0701f8854859f293ebaa442286faadd";
 +  };
 +
 +  buildInputs = [ setuptools_scm pytestrunner ];
-+  checkInputs = [ pytest ];
++  checkInputs = [ pytest hypothesis ];
++  propagatedBuildInputs = [ hopcroftkarp multiset ];
 +
 +  meta = with lib; {
-+    description = "An implementation of a multiset";
-+    homepage = https://github.com/wheerd/multiset;
++    description = "A library for pattern matching on symbolic expressions";
++    homepage = https://github.com/HPAC/matchpy;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.costrouc ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eb0334d8b8f7..bb273cbdb4fb 100644
+index bb273cbdb4fb..1299631cab32 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -430,6 +430,8 @@ in {
-     mpi = pkgs.openmpi;
-   };
+@@ -422,6 +422,8 @@ in {
  
-+  multiset = callPackage ../development/python-modules/multiset { };
+   markerlib = callPackage ../development/python-modules/markerlib { };
+ 
++  matchpy = callPackage ../development/python-modules/matchpy { };
 +
-   mwclient = callPackage ../development/python-modules/mwclient { };
+   monty = callPackage ../development/python-modules/monty { };
  
-   mwoauth = callPackage ../development/python-modules/mwoauth { };
+   mininet-python = (toPythonModule (pkgs.mininet.override{ inherit python; })).py;
