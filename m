@@ -1,15 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "mredaelli" <mredaelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang: respect TERMINFO_DIRS and ignore FHS paths
-Date: Mon, 26 Nov 2018 12:22:48 +0000
-Message-ID: <50976.c441620590@nixpkgs.nixlore.dev>
-In-Reply-To: <50976@nixpkgs.nixlore.dev>
-References: <50976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.affine: init at 2.2.1
+Date: Mon, 26 Nov 2018 12:36:26 +0000
+Message-ID: <50951.rc236236983@nixpkgs.nixlore.dev>
+In-Reply-To: <50951.rc236203617@nixpkgs.nixlore.dev>
+References: <50951@nixpkgs.nixlore.dev> <50951.rc236203617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50976#issuecomment-441620590
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50951#discussion_r236236983
+X-GitHub-Login: mredaelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin failure seems to be unrelated to my changes, looks like resource exhaustion or something on the build machine.
+> diff --git a/pkgs/development/python-modules/snug/default.nix b/pkgs/development/python-modules/snug/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    owner = "ariebovenberg";
+> +    repo = "snug";
+> +    rev = "v${version}";
+> +    sha256 = "0jmg0sivz9ljazlnsrrqaizrb3r7asy5pa0dj3idx49gbig4589i";
+> +  };
+> +
+> +  buildInputs = [ glibcLocales ];
+> +  LC_ALL = "en_US.UTF-8";
+
+It certainly was when I was fetching from Pypi. I will take a look
