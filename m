@@ -1,39 +1,47 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
-Date: Tue, 27 Nov 2018 16:46:30 +0000
-Message-ID: <51122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Tue, 27 Nov 2018 16:46:31 +0000
+Message-ID: <51122.patch.be14e9fa299f@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122/commits/be14e9fa299f0909847fa4d2c5d7f10f42d478fb
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.14.4/NEWS
-
-1.12.4 info:
-* https://gitlab.freedesktop.org/NetworkManager/NetworkManager/blob/1.12.4/NEWS
-* https://gitlab.freedesktop.org/NetworkManager/NetworkManager/tags/1.12.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51122
-base-commit: f48e430f1ea8f1edbe320b1bf0c012fdc636115b
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 7b06b521aaa8..01b6de53325b 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -9,11 +9,11 @@ let
+   pname = "NetworkManager";
+ in stdenv.mkDerivation rec {
+   name = "network-manager-${version}";
+-  version = "1.12.2";
++  version = "1.14.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "09hsh34m8hg4m402pw5n11f29vsfjw6lm3p5m56yxwq57bwnzq3b";
++    sha256 = "064cgj9za0kzarks0lrv0qw2ysdphb5l97iw0c964bfiqzjfv8rm";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -71,10 +71,6 @@ in stdenv.mkDerivation rec {
+       url = https://bugzilla.gnome.org/attachment.cgi?id=372953;
+       sha256 = "0xg7bzs6dvkbv2qp67i7mi1c5yrmfd471xgmlkn15b33pqkzy3mc";
+     })
+-    (fetchpatch {
+-      url = https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/0a3755c1799d3a4dc1875d4c59c7c568a64c8456.patch;
+-      sha256 = "0r7338q3za7mf419a244vi65b1q497rg84avijybmv6w4x6p1ksd";
+-    })
+     (substituteAll {
+       src = ./fix-paths.patch;
+       inherit inetutils kmod openconnect;
