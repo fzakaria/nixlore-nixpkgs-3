@@ -1,40 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: tweak the coding conventions
-Date: Tue, 27 Nov 2018 15:50:16 +0000
-Message-ID: <51113.rc236724794@nixpkgs.nixlore.dev>
-In-Reply-To: <51113.patch.80cff57b50f1@nixpkgs.nixlore.dev>
-References: <51113@nixpkgs.nixlore.dev> <51113.patch.80cff57b50f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lm_sensors: 3.4.0 -> 3.5.0
+Date: Tue, 27 Nov 2018 15:52:20 +0000
+Message-ID: <51117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51113#discussion_r236724794
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51117
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-> @@ -56,25 +56,30 @@ foo { arg = ...; }
-> [...]
-> -    elem2
-> -    elem3
-> -  ];
-> +list = [
-> +  elem1
-> +  elem2
-> +  elem3
-> +];
+Using releases posted on github,
+they work and I'm not sure how those fedora URL's are found anyway.
 
-What would you suggest for this common case?
+###### Motivation for this change
 
-```nix
-{
-  list =
-    [
-      elem1
-      elem2
-      elem4
-    ] ++ lib.optionals stdenv.isDarwin [ elem4 elem5 ];
-}
-```
+https://github.com/lm-sensors/lm-sensors/blob/V3-5-0/CHANGES
 
-I like the extra indentation, since it needs top-level keys easy to spot, but if the `[` is on the same line as the `=`, that doesn't really make sense.
+https://github.com/lm-sensors/lm-sensors/releases/tag/V3-5-0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51117
+base-commit: bb5d2505062d2704b073a90abe640073d57f3f08
