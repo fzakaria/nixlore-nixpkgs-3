@@ -1,34 +1,22 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresql: conditionalize systemd (on darwin)
-Date: Tue, 27 Nov 2018 19:26:54 +0000
-Message-ID: <51137.patch.91dd7031c005@nixpkgs.nixlore.dev>
-In-Reply-To: <51137@nixpkgs.nixlore.dev>
-References: <51137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.docutils: fix on darwin
+Date: Tue, 27 Nov 2018 19:27:24 +0000
+Message-ID: <51135.c442185491@nixpkgs.nixlore.dev>
+In-Reply-To: <51135@nixpkgs.nixlore.dev>
+References: <51135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51137/commits/91dd7031c00578040f2e0139ddb08cbcfb05494b
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51135#issuecomment-442185491
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f31ea5a2d58c2487b4927bd2e59ae3269ae24368)
-Signed-off-by: Domen Kožar <domen@dev.si>
----
- pkgs/servers/sql/postgresql/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51135&attempt_id=7b823cba-3da9-4d9f-8086-e40a72b8bdd1)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index e7194a4a012c..3343ebf60b02 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -16,7 +16,8 @@ let
-     setOutputFlags = false; # $out retains configureFlags :-/
- 
-     buildInputs =
--      [ zlib readline openssl libxml2 makeWrapper systemd ]
-+      [ zlib readline openssl libxml2 makeWrapper ]
-+      ++ lib.optionals (atLeast "9.6" && !stdenv.isDarwin) [ systemd ]
-       ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
- 
-     enableParallelBuilding = true;
+Attempted: python37Packages.docutils
+
+Partial log (click to expand)
+```
+/nix/store/wcvkbv6733k4nvzrwhc3kiy4yaq12h5s-python3.7-docutils-0.14
+```
