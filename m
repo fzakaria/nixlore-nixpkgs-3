@@ -1,31 +1,37 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: init latest
-Date: Tue, 27 Nov 2018 21:56:16 +0000
-Message-ID: <51147.c442232364@nixpkgs.nixlore.dev>
-In-Reply-To: <51147@nixpkgs.nixlore.dev>
-References: <51147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] pdns-recursor: 4.1.7 -> 4.1.8 (security)
+Date: Tue, 27 Nov 2018 22:01:14 +0000
+Message-ID: <51148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51147#issuecomment-442232364
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51148
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51147&attempt_id=0028ef9e-4221-4819-b8d1-e5244d21c0b3)
+###### Motivation for this change
 
-Attempted: conky
+Backport of #51138
+https://docs.powerdns.com/recursor/changelog/4.1.html#change-4.1.8
+(cherry picked from commit 14342e8c6d7f1ac2d8792c8cc5bae6b2d1c227d0)
 
-Partial log (click to expand)
-```
-shrinking /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/bin/conky
-shrinking /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/lib/conky/libcairo_imlib2_helper.so
-shrinking /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/lib/conky/libimlib2.so
-shrinking /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/lib/conky/libcairo.so
-gzipping man pages under /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/share/man/
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/lib  /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8/bin
-patching script interpreter paths in /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8
-checking for references to /build in /nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8...
-/nix/store/1iah1g57nmd8x1snvib8fnpvj3kd6kpg-conky-1.10.8
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51148
+base-commit: 5c1cf68a949d535d3498aa405d584fe55fe9061e
