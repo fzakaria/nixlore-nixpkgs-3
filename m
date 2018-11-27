@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
-Date: Tue, 27 Nov 2018 13:14:40 +0000
-Message-ID: <51072.c442053759@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 13:17:42 +0000
+Message-ID: <51072.c442054687@nixpkgs.nixlore.dev>
 In-Reply-To: <51072@nixpkgs.nixlore.dev>
 References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442053759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442054687
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=ded26916-9dfd-40e8-8d84-347d7aa732ba)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=7e3a496d-1039-4845-ae65-5af8cafbab35)
 
-Attempted: gitaly, gitlab-runner, gitlab-shell, gitlab-workhorse
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: gitlab
+Attempted: gitaly, gitlab, gitlab-runner, gitlab-shell, gitlab-workhorse
 
 Partial log (click to expand)
 ```
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
-error: build of '/nix/store/3z289kx7jqg5gikby344skvvq7jvfp1m-gitaly-0.129.0.drv' failed
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/oci
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/storage/cache
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/storage/cache/memory
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/client
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/client/auth
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/jsonmessage
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/httputils
+builder for '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed with exit code 28
+error: build of '/nix/store/1qpdv9xpr8c850p14lx5idq4ysxhmnl7-gitaly-0.129.0.drv', '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv', '/nix/store/gm93lky6f5p0hxqa16k56ckxkcc9n8xz-gitlab-11.5.0.drv' failed
 ```
