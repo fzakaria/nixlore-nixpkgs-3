@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pandoc: manpages missing
-Date: Tue, 27 Nov 2018 18:42:17 +0000
-Message-ID: <50325.closed.1543344137@nixpkgs.nixlore.dev>
-In-Reply-To: <50325@nixpkgs.nixlore.dev>
-References: <50325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modularity: Document the ability to use non-files in imports
+Date: Tue, 27 Nov 2018 21:35:08 +0000
+Message-ID: <50503.c442225793@nixpkgs.nixlore.dev>
+In-Reply-To: <50503@nixpkgs.nixlore.dev>
+References: <50503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50325
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50503#issuecomment-442225793
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can you please squash the commits.
