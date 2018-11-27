@@ -1,18 +1,18 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.sure: 1.2.24 -> 1.4.11
-Date: Tue, 27 Nov 2018 23:37:40 +0000
-Message-ID: <51140.c442260305@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 23:38:11 +0000
+Message-ID: <51140.c442260426@nixpkgs.nixlore.dev>
 In-Reply-To: <51140@nixpkgs.nixlore.dev>
 References: <51140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51140#issuecomment-442260305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51140#issuecomment-442260426
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51140&attempt_id=279f44e5-50e2-4f84-806e-f42eab3651f1)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51140&attempt_id=1d944e3a-ad81-4d80-82b8-e95ea3d3df78)
 
 Attempted: python2Packages.sure, python3Packages.sure
 
@@ -25,7 +25,7 @@ test_safe_repr.test_unicode
 dicts with unicode should work properly ... ok
 
 ----------------------------------------------------------------------
-Ran 142 tests in 0.917s
+Ran 142 tests in 1.075s
 
 OK
 ```
