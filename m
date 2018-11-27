@@ -1,22 +1,25 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scss_lint: init at 0.57.1
-Date: Tue, 27 Nov 2018 21:20:43 +0000
-Message-ID: <51103.rc236850611@nixpkgs.nixlore.dev>
-In-Reply-To: <51103.rc236734885@nixpkgs.nixlore.dev>
-References: <51103@nixpkgs.nixlore.dev> <51103.rc236734885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfsutils: fix cross compilation
+Date: Tue, 27 Nov 2018 21:21:06 +0000
+Message-ID: <51145.rc236850748@nixpkgs.nixlore.dev>
+In-Reply-To: <51145.patch.4a0c80c107e0@nixpkgs.nixlore.dev>
+References: <51145@nixpkgs.nixlore.dev> <51145.patch.4a0c80c107e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51103#discussion_r236850611
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51145#discussion_r236850748
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/scss_lint/default.nix b/pkgs/development/tools/scss_lint/default.nix
-> @@ -0,0 +1,15 @@
-> +{ lib, bundlerApp }:
-> +
-> +bundlerApp {
-> +  pname = "scss_lint";
+> diff --git a/pkgs/tools/filesystems/jfsutils/ar-fix.patch b/pkgs/tools/filesystems/jfsutils/ar-fix.patch
+> @@ -0,0 +1,10 @@
+> +--- jfsutils-1.1.15/configure.in.orig	2018-11-27 20:46:55.830242385 +0300
+> ++++ jfsutils-1.1.15/configure.in	2018-11-27 20:47:00.596307630 +0300
+> +@@ -15,6 +15,7 @@
+> + AC_PATH_PROG(LN, ln, ln)
+> + AC_PROG_LN_S
+> + AC_PROG_RANLIB
+> ++AM_PROG_AR
 
-:+1: I'll update.
+It would be great if you could send this also to jfsutils maintainer.
