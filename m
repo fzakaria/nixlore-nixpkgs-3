@@ -1,27 +1,30 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Tue, 27 Nov 2018 18:01:55 +0000
-Message-ID: <44086.rc236780665@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.rc236716804@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.rc236716804@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 18:02:25 +0000
+Message-ID: <44086.rc236780823@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.rc236718724@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.rc236718724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r236780665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r236780823
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
-> @@ -0,0 +1,22 @@
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -0,0 +1,181 @@
 > [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0mkgi0xn2c1yxa9rs4sjnpnzhcjw1qr50ysn422ifl8il70lnkkg";
-> +  };
+> +      default = pkgs.paperless;
+> +      defaultText = "pkgs.paperless";
+> +      description = "The Paperless package to use.";
+> +    };
 > +
-> +  checkInputs = [ django django-crispy-forms djangorestframework mock pytz ];
-> +
-> +  checkPhase = "python runtests.py";
+> +    manage = mkOption {
+> +      type = types.package;
+> +      readOnly = true;
 
-Done. But isn't this equivalent, as the same `python` is already an input to the derivation?
+To aid discoverability and to ease scripting: The manage script is also symlinked to dataDir, but it's only available when the service has been run at least once – which might be confusing. But I'm fine with removing it if you'd recommend it.
+By the way: `autoSetupDB` may also be a fine candidate for removal, as there are few good reasons to disable it.
+
+Thanks a lot for having another look at this PR, I really appreciate your attention to the details!
