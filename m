@@ -1,36 +1,31 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jfsutils doesn't cross compile
-Date: Tue, 27 Nov 2018 17:52:04 +0000
-Message-ID: <51126.c442154114@nixpkgs.nixlore.dev>
-In-Reply-To: <51126@nixpkgs.nixlore.dev>
-References: <51126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmime3: 3.2.1 -> 3.2.3
+Date: Tue, 27 Nov 2018 17:54:28 +0000
+Message-ID: <51125.c442154907@nixpkgs.nixlore.dev>
+In-Reply-To: <51125@nixpkgs.nixlore.dev>
+References: <51125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51126#issuecomment-442154114
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51125#issuecomment-442154907
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix is below:
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51125&attempt_id=02eae660-8ca8-4edc-95ed-f6644bb43ee4)
 
-```
-[void@fermat:~/nixpkgs/pkgs/tools/filesystems/jfsutils]$ cat ar-fix.patch 
---- jfsutils-1.1.15/configure.in.orig	2018-11-27 20:46:55.830242385 +0300
-+++ jfsutils-1.1.15/configure.in	2018-11-27 20:47:00.596307630 +0300
-@@ -15,6 +15,7 @@
- AC_PATH_PROG(LN, ln, ln)
- AC_PROG_LN_S
- AC_PROG_RANLIB
-+AM_PROG_AR
- 
- dnl Checks for header files.
- AC_HEADER_STDC
-```
+Attempted: gmime, gmime3
 
-and 
+Partial log (click to expand)
 ```
-  patches = [ ./types.patch ./hardening-format.patch ./ar-fix.patch ];
-
-  nativeBuildInputs = [ autoreconfHook ];
+shrinking /nix/store/xbm9y01l9r157xz40ap3nlspakrycszy-gmime-3.2.3/lib/libgmime-3.0.so.0.201.2
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xbm9y01l9r157xz40ap3nlspakrycszy-gmime-3.2.3/lib
+patching script interpreter paths in /nix/store/xbm9y01l9r157xz40ap3nlspakrycszy-gmime-3.2.3
+checking for references to /build in /nix/store/xbm9y01l9r157xz40ap3nlspakrycszy-gmime-3.2.3...
+shrinking RPATHs of ELF executables and libraries in /nix/store/ma22833chvzlyvqnnsvgwimkihdzpmbh-gmime-3.2.3-dev
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/ma22833chvzlyvqnnsvgwimkihdzpmbh-gmime-3.2.3-dev/lib
+patching script interpreter paths in /nix/store/ma22833chvzlyvqnnsvgwimkihdzpmbh-gmime-3.2.3-dev
+checking for references to /build in /nix/store/ma22833chvzlyvqnnsvgwimkihdzpmbh-gmime-3.2.3-dev...
 ```
