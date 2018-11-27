@@ -1,37 +1,40 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphin: enable wayland
-Date: Tue, 27 Nov 2018 07:47:32 +0000
-Message-ID: <51098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphin: enable wayland
+Date: Tue, 27 Nov 2018 07:47:33 +0000
+Message-ID: <51098.patch.507adacaa08e@nixpkgs.nixlore.dev>
+In-Reply-To: <51098@nixpkgs.nixlore.dev>
+References: <51098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51098/commits/507adacaa08e70d8c9e15693aa8aafde60ce808f
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This probably ought to be systematically done for most (all?) qt/kde packages, but I only use and can test `dolphin`, so just doing this for now.
-
-Tested under `sway`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/kde/dolphin.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51098
-base-commit: f12bd000b9a7f72965c726012fd0d6cca6d4c629
+diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
+index dcc797743035..241bb71983a0 100644
+--- a/pkgs/applications/kde/dolphin.nix
++++ b/pkgs/applications/kde/dolphin.nix
+@@ -4,7 +4,8 @@
+   baloo, baloo-widgets, kactivities, kbookmarks, kcmutils,
+   kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
+   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
+-  kparts, ktexteditor, kwindowsystem, phonon, solid
++  kparts, ktexteditor, kwindowsystem, phonon, solid,
++  wayland, qtwayland
+ }:
+ 
+ mkDerivation {
+@@ -19,6 +20,7 @@ mkDerivation {
+     kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
+     kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
+     phonon solid
++    wayland qtwayland
+   ];
+   outputs = [ "out" "dev" ];
+   # We need the RPATH for linking, because the `libkdeinit5_dolphin.so` links
