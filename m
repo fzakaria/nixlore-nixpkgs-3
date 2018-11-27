@@ -1,37 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add mill build tool
-Date: Tue, 27 Nov 2018 20:56:11 +0000
-Message-ID: <51110.rc236842520@nixpkgs.nixlore.dev>
-In-Reply-To: <51110.patch.5c51ed9e1d27@nixpkgs.nixlore.dev>
-References: <51110@nixpkgs.nixlore.dev> <51110.patch.5c51ed9e1d27@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spdlog: 0.14.0 -> 0.17.0 & 1.1.0 -> 1.2.1
+Date: Tue, 27 Nov 2018 20:59:12 +0000
+Message-ID: <51143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110#discussion_r236842520
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51143
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-> @@ -1,26 +1,33 @@
-> [...]
-> -   propagatedBuildInputs = [ jre ] ;
-> -  buildInputs = [ makeWrapper gnused ] ;
-> -   phases = "installPhase";
-> -   installPhase = ''
-> +
-> +  propagatedBuildInputs = [ jre ] ;
-> +
-> +  phases = "installPhase";
+###### Motivation for this change
+Version bump.
 
-This is not a good way. You are throwing away the standard `unpackPhase` and `fixupPhase`.
-I think its fine to instead let the standard phases fail here, they should not terminate the build. You can ask to skip some of the phases by setting
-```nix
-stdenv.mkDerivation {
-# ...
-dontConfigure = true;
-dontBuild = true;
-# ...
-}
-```
-Note that `dontConfigure` doesn't work at the moment, but it's worth to state the intent.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51143
+base-commit: 63c7ed978828b9561bcc22185d32f4d67c57c117
