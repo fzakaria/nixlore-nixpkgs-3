@@ -1,50 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: tweak the coding conventions
-Date: Tue, 27 Nov 2018 16:37:23 +0000
-Message-ID: <51113.rc236747302@nixpkgs.nixlore.dev>
-In-Reply-To: <51113.rc236724794@nixpkgs.nixlore.dev>
-References: <51113@nixpkgs.nixlore.dev> <51113.rc236724794@nixpkgs.nixlore.dev>
+Subject: gnome3.gnome-keyring fails test suite on i686
+Date: Tue, 27 Nov 2018 16:40:08 +0000
+Message-ID: <51121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51113#discussion_r236747302
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51121
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-> @@ -56,25 +56,30 @@ foo { arg = ...; }
-> [...]
-> -    elem2
-> -    elem3
-> -  ];
-> +list = [
-> +  elem1
-> +  elem2
-> +  elem3
-> +];
+I recently tried to install NixOS with gnome on a i686 machine, but ran into trouble when `gnome-keyring` would not pass its test suite. The issue does not seem to exist on `x86-64`.  The issue exists in both recent versions of `nixos-18.09` as well as `master`:
 
-```nix
-{
-  list = [
-    elem1
-    elem2
-    elem3
-  ] ++ lib.optionals stdenv.isDarwin [
-    elem4
-    elem5
-  ];
-}
-```
+~~~
+ERROR:pkcs11/gkm/test-data-der.c:639:test_write_pkcs8_encrypted: assertion failed: (res == GKM_DATA_SUCCESS)
+FAIL: test-data-der 18 /gkm/data-der/write_pkcs8_encrypted
+ERROR: test-data-der process failed: 250
 
-looks good to me, though it is kind of similar to
+ERROR:pkcs11/gnome2-store/test-gnome2-private-key.c:147:test_save_private_key: assertion failed: (gkm_data_der_read_private_pkcs8_crypted (data, "booo", 4, &sexp) == GKM_DATA_SUCCESS)
+FAIL: test-gnome2-private-key 2 /gnome2-store/private-key/save
+ERROR: test-gnome2-private-key process failed: 250
+~~~
 
-```
-someParameter = [ {
-    foo = bar;
-    baz = quux;
-  } {
-    some = more;
-    stuff = here;
-} ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51121
