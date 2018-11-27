@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundix: 2.3.1 -> 2.4.0
-Date: Tue, 27 Nov 2018 21:53:43 +0000
-Message-ID: <51146.c442231572@nixpkgs.nixlore.dev>
-In-Reply-To: <51146@nixpkgs.nixlore.dev>
-References: <51146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: init latest
+Date: Tue, 27 Nov 2018 21:54:36 +0000
+Message-ID: <51147.c442231837@nixpkgs.nixlore.dev>
+In-Reply-To: <51147@nixpkgs.nixlore.dev>
+References: <51147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51146#issuecomment-442231572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51147#issuecomment-442231837
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51146&attempt_id=8dcd3b73-b13a-4c86-885b-7f15d74690d8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51147&attempt_id=6c2291b0-d6b3-487f-bea3-950abedb7e9c)
 
-Attempted: bundix
+Attempted: conky
 
 Partial log (click to expand)
 ```
-  Bin dir: /nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0/lib/ruby/gems/2.5.0/bin
-  Gem home: /nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0/lib/ruby/gems/2.5.0
-Successfully installed bundix-2.4.0
-1 gem installed
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0
-patching script interpreter paths in /nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0
-/nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0/lib/ruby/gems/2.5.0/gems/bundix-2.4.0/bin/bundix: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/caf5a0v9s94j17z3f8db6jjhysdpa0j8-ruby-2.5.3/bin/ruby"
-checking for references to /build in /nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0...
-/nix/store/zwwnnp7rhy30wn8bqrl0w7fsrbccgqg1-bundix-2.4.0
+shrinking /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/bin/conky
+shrinking /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/lib/conky/libcairo_imlib2_helper.so
+shrinking /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/lib/conky/libcairo.so
+shrinking /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/lib/conky/libimlib2.so
+gzipping man pages under /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/share/man/
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/lib  /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8/bin
+patching script interpreter paths in /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8
+checking for references to /build in /nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8...
+/nix/store/mj42g7h09qlc9qv6vhadbkv5rj4pd325-conky-1.10.8
 ```
