@@ -1,15 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains-editors: 2018.2 -> 2018.3
-Date: Tue, 27 Nov 2018 14:06:04 +0000
-Message-ID: <51108.c442069865@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 14:06:29 +0000
+Message-ID: <51108.c442070006@nixpkgs.nixlore.dev>
 In-Reply-To: <51108@nixpkgs.nixlore.dev>
 References: <51108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51108#issuecomment-442069865
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51108#issuecomment-442070006
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build jetbrains.pycharm-community
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51108&attempt_id=b918c16e-d2c3-401a-9a30-1f026231fb90)
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: jetbrains.pycharm-community
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
