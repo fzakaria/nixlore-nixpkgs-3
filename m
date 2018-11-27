@@ -1,24 +1,25 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [aarch64] The sd-image-aarch64 FAT32 partition does not pass `fsck`
-Date: Tue, 27 Nov 2018 22:33:39 +0000
-Message-ID: <51150@nixpkgs.nixlore.dev>
+Subject: Re: Haskell mkDerivation env attribute sucks in the source
+Date: Tue, 27 Nov 2018 22:34:03 +0000
+Message-ID: <51079.c442243805@nixpkgs.nixlore.dev>
+In-Reply-To: <51079@nixpkgs.nixlore.dev>
+References: <51079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51150
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-442243805
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Aha! I found the culprit. It's these lines originally introduced by @ElvishJerricco in https://github.com/NixOS/nixpkgs/pull/36393#discussion_r172656016:
 
-Long log here:
+https://github.com/NixOS/nixpkgs/blob/483914b30c793b1d88b9e37a4982052eb642d971/pkgs/development/haskell-modules/make-package-set.nix#L272-L277
 
- * https://logs.nix.samueldr.com/nixos/2018-11-27#1543351343-1543357884;
+It's to filter out dependencies that are in the selected package list, because those usually want to get build by cabal directly (for development), not through nix.
 
-It has been reported as broken not only on the download image, but from a nix-built image by two separate users (@tilpner and @timclassic), while the pre-built image has been seen as broken by @bennofs and I.
+The `input.outPath != p.outPath` comparison requires both `input` and `p` to be evaluated as derivations, which means strictly. And because `p` comes from `selected` which comes from `packages` which comes from the package you use the `.env` of, the source of it gets evaluated.
 
-cc @dezgeg.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51150
+Now how could we solve this:
+- Do a smarter filter that doesn't need to compare derivations `a` with `a`'s direct dependencies (because those will never be equal)
+- Just change the filter to a name comparison (`input.name != p.name`)
