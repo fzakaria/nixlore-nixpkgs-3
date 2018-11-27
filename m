@@ -1,27 +1,15 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Tue, 27 Nov 2018 17:26:06 +0000
-Message-ID: <50925.c442145297@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Mobile updates
+Date: Tue, 27 Nov 2018 18:02:27 +0000
+Message-ID: <50596.c442157688@nixpkgs.nixlore.dev>
+In-Reply-To: <50596@nixpkgs.nixlore.dev>
+References: <50596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-442145297
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-442157688
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello back @matthewbauer ,
-
-I get 
-```
-  9987 checking for zlib... yes
-  9988 checking for libzstd >= 1.0.0... yes
-  9989 checking for a Python interpreter with version >= 3.4... none
-  9990 configure: error: no suitable Python interpreter found
-```
-
-The python I get in the build env is 2.7.15. How did you get python3 w/ the settings above?
-
-best.
+@svanderburg so I think the "android ndk packages" file I made you'll basically want to keep as-is. The point of it is to take the NDK stuff, however that is gotten, and chop it up into things that we can replace normal nixpkgs derivations with (gcc, bionic libc, etc). Maybe with your new finer-grained plugin approach, it will be easier to get just those bits rather than downloading more and then throwing array the rest, but most of the complicatedness in that file has to do with the fact that tools and library overrides belong in different bootstrapping stages, and that much remains the same.
