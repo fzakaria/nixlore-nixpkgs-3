@@ -1,41 +1,33 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jfsutils doesn't cross compile
-Date: Tue, 27 Nov 2018 17:36:38 +0000
-Message-ID: <51126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avldrums.lv2: 0.3.0 -> 0.3.1
+Date: Tue, 27 Nov 2018 17:38:42 +0000
+Message-ID: <51127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51126
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51127
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-  9984 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c logredo.c
-  9985 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_work.c
-  9986 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_read.c
-  9987 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_map.c
-  9988 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c fsckmsgdef.c
-  9989 rm -f libfs.a
-  9990 ar cru libfs.a fssubs.o unicode_to_utf8.o devices.o utilsubs.o super.o inode.o diskmap.o message.o uniupr.o jfs_endian.o open_by_label.o log_dump.o logform.o logredo.o log_work.o log_read.o log_map.o fsckmsgdef.o
-  9991 /nix/store/06vmwfva8phjx2s8a53xvq0p062kyqsf-bash-4.4-p23/bin/bash: ar: command not found
-  9992 make[2]: *** [Makefile:211: libfs.a] Error 127
-  9993 make[2]: Leaving directory '/build/jfsutils-1.1.15/libfs'
-  9994 make[1]: *** [Makefile:260: all-recursive] Error 1
-  9995 make[1]: Leaving directory '/build/jfsutils-1.1.15'
-  9996 make: *** [Makefile:196: all] Error 2
-  9997 builder for '/nix/store/1p120awq4l35vis7dfqdbbd16aa7xnpz-jfsutils-1.1.15-armv7l-unknown-linux-gnueabihf.drv' failed with exit code 2
-  9998 error: build of '/nix/store/1p120awq4l35vis7dfqdbbd16aa7xnpz-jfsutils-1.1.15-armv7l-unknown-linux-gnueabihf.drv' failed
-```
-### Steps to reproduce
-```
-  9996 [void@fermat:~/pi]$ cat ./jfsutils.sh
-  9997 #!/bin/sh
-  9998 nix-build -I nixpkgs=/home/void/nixpkgs -E 'let t1 = import <nixpkgs> {}; in let pkgs = import <nixpkgs> { crossSystem = t1.lib.systems.examples.armv7l-hf-multiplatform // { system = "armv7l-linux"; }; }; in pkgs.jfsutils ' --show-\
-       trace
-```
-It's an ar problem, I guess we need a patch to fix the location of ar.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51126
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51127
+base-commit: 63b39af496505034fd5125f9a94dccd795d1b648
