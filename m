@@ -1,40 +1,15 @@
-From: "ldesgoui" <ldesgoui@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Question] Using AMDVLK on NixOS? (Does it even matter?)
-Date: Tue, 27 Nov 2018 16:49:31 +0000
-Message-ID: <51123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
+Date: Tue, 27 Nov 2018 16:53:26 +0000
+Message-ID: <51080.c442133236@nixpkgs.nixlore.dev>
+In-Reply-To: <51080@nixpkgs.nixlore.dev>
+References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51123
-X-GitHub-Login: ldesgoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-442133236
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
-
-I recently started playing around with the Vulkan API, everything seems to work fine but it seems that I am using RADV isntead of AMDVLK, the earlier popping such messages:
-`WARNING: radv is not a conformant vulkan implementation, testing use only.`
-Does that mean I should try to get AMDVLK working ? How does one achieve that on NixOS?
-
-My NixOS options related to AMD:
-
-    services.xserver.videoDrivers = [ "amdgpu" ];
-    boot.kernelParams = [
-      "radeon.si_support=0"
-      "amdgpu.si_support=1"
-      "radeon.cik_support=0"
-      "amdgpu.cik_support=1"
-    ];
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.2, NixOS, 19.03pre159472.80738ed9dc0 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre159472.80738ed9dc0"`
- - channels(ldesgoui): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51123
+@GrahamcOfBorg build python2.pkgs.astunparse python3.pkgs.astunparse python2.pkgs.nbval python3.pkgs.nbval python2.pkgs.multiset python3.pkgs.multiset python2.pkgs.matchpy python3.pkgs.matchpy python2.pkgs.hopcroftkarp python3.pkgs.hopcroftkarp python2.pkgs.uarray python3.pkgs.uarray
