@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.7 -> 4.1.8 (security)
-Date: Tue, 27 Nov 2018 20:21:38 +0000
-Message-ID: <51138.c442203355@nixpkgs.nixlore.dev>
-In-Reply-To: <51138@nixpkgs.nixlore.dev>
-References: <51138@nixpkgs.nixlore.dev>
+Subject: Re: ifxetex.sty problem
+Date: Tue, 27 Nov 2018 20:26:43 +0000
+Message-ID: <51141.c442204867@nixpkgs.nixlore.dev>
+In-Reply-To: <51141@nixpkgs.nixlore.dev>
+References: <51141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51138#issuecomment-442203355
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51141#issuecomment-442204867
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry for not indicating as such--my build hadn't completed at the time and I forgot to come back when it was done. :innocent:
+> ! LaTeX Error: File `ifetex.sty' not found.
+
+That looks like a typo? There's no `x` after `if`.
