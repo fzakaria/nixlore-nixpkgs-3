@@ -1,31 +1,38 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gauge: 1.0.2 -> 1.0.3
-Date: Mon, 26 Nov 2018 23:02:52 +0000
-Message-ID: <51068.c441833960@nixpkgs.nixlore.dev>
-In-Reply-To: <51068@nixpkgs.nixlore.dev>
-References: <51068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] php: 7.2.11 -> 7.2.12, 7.1.23 -> 7.1.24 (CVE-2018-17082)
+Date: Tue, 27 Nov 2018 00:45:47 +0000
+Message-ID: <51091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51068#issuecomment-441833960
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51068&attempt_id=dddc81dc-c42c-4710-a61c-93bf2df17e39)
+Also align Darwin with Linux versions by introducing some trivial configure.ac
+patches. This requires running autoconf/autoheader (through ./buildconf), which
+also made a change to fix-paths-php7.patch necessary since it patched ./configure
+directly instead of the .m4 inputs.
 
-Attempted: gauge
+Supersedes #50511 with backwards compatibility on Darwin. @Ekleog @etu
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/dwhz4sd735pk7l7pa7nzs4brrlix44qm-top-osx-10.11.6.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ajw9qf20c1qahk1l7bznq32g35xlcdg3-system_cmds-osx-10.11.6.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/3gb7y31c9mcsjjrmga0fbhz65q11scyi-top-1003.1-2008.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/brl8cnz9bqihmpk5hlwkmii0qy89jqjz-sysctl-1003.1-2008.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/xd51xjyxmrpdmdzrma76jqym3dcva0v5-procps-1003.1-2008.drv': 6 dependencies couldn't be built
-cannot build derivation '/nix/store/frdndal97j907fgwz1d0bf0sv378frx2-go-1.11.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/kd8s08kbz0y9qy1h9pbkvddrvh24rlhn-parallel-20181022.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/qa3ylsdv4b2g8kzppp3ps0n3lj6zj79q-govers-20150109-3b5f175.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/0sfy5ap04hllyncv1zdarm3sz8pab589-gauge-1.0.3.drv': 6 dependencies couldn't be built
-error: build of '/nix/store/0sfy5ap04hllyncv1zdarm3sz8pab589-gauge-1.0.3.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51091
+base-commit: 551cee25b6751897fe34975ca60ac6636601ed9a
