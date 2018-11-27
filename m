@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: 1.13.0 -> 1.15.0
-Date: Tue, 27 Nov 2018 19:58:53 +0000
-Message-ID: <51136.c442195964@nixpkgs.nixlore.dev>
-In-Reply-To: <51136@nixpkgs.nixlore.dev>
-References: <51136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginxMainline: 1.15.6 -> 1.15.7
+Date: Tue, 27 Nov 2018 20:00:37 +0000
+Message-ID: <51139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51136#issuecomment-442195964
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51139
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51136&attempt_id=cd19d17a-6f5f-440c-846e-5bb42e52b7ba)
+###### Motivation for this change
 
-Attempted: rustup
+https://nginx.org/en/CHANGES
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wfls14zzr9b64m9rlg6k9y55v1lnrknn-cargo-vendor-normalise/bin
-patching script interpreter paths in /nix/store/wfls14zzr9b64m9rlg6k9y55v1lnrknn-cargo-vendor-normalise
-wrapping `/nix/store/wfls14zzr9b64m9rlg6k9y55v1lnrknn-cargo-vendor-normalise/bin/cargo-vendor-normalise'...
-running install tests
-cannot build derivation '/nix/store/5m0m4qyrx8l50h4srp6x1q0y7w14rci5-rustup-1.15.0-vendor.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/73r22lld07r6bb1943razsyf7vqlx3nb-rustup-1.15.0.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/73r22lld07r6bb1943razsyf7vqlx3nb-rustup-1.15.0.drv' failed
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51139
+base-commit: af31c4ef4c9b374ef7538179601c0b827e9a6efc
