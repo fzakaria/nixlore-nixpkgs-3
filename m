@@ -1,15 +1,22 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xcpretty init
-Date: Tue, 27 Nov 2018 18:14:25 +0000
-Message-ID: <48494.c442161487@nixpkgs.nixlore.dev>
-In-Reply-To: <48494@nixpkgs.nixlore.dev>
-References: <48494@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 20:03:27 +0000
+Message-ID: <48494.rc236825725@nixpkgs.nixlore.dev>
+In-Reply-To: <48494.patch.4ff8d19e8221@nixpkgs.nixlore.dev>
+References: <48494@nixpkgs.nixlore.dev> <48494.patch.4ff8d19e8221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48494#issuecomment-442161487
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48494#discussion_r236825725
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved to `pkgs/development/tools/xcpretty` and the `DEVELOPMENT / TOOLS` section.
+> diff --git a/pkgs/development/tools/xcpretty/default.nix b/pkgs/development/tools/xcpretty/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, bundlerEnv, ruby }:
+> +
+> +bundlerEnv rec {
+> +  inherit ruby;
+
+I don't think this is necessary?
