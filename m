@@ -1,43 +1,31 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustup: 1.13.0 -> 1.15.0
-Date: Tue, 27 Nov 2018 19:22:20 +0000
-Message-ID: <51136.patch.7e8cc5552828@nixpkgs.nixlore.dev>
-In-Reply-To: <51136@nixpkgs.nixlore.dev>
-References: <51136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Tue, 27 Nov 2018 19:24:27 +0000
+Message-ID: <51122.c442184561@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51136/commits/7e8cc555282885d3bfb561b3f8809819a15d0a03
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442184561
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rustup/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=d50ca176-8a2e-4194-a60e-57d1d6062a42)
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index fd6dbc7aeaa2..7647478b7f47 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   name = "rustup-${version}";
--  version = "1.13.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
--    owner = "rust-lang-nursery";
-+    owner = "rust-lang";
-     repo = "rustup.rs";
-     rev = version;
--    sha256 = "1h0786jx64nc9q8x6fv7a5sf1xijxhn02m2pq5v2grl9ks0vxidn";
-+    sha256 = "12d8z53vixrrbhvadw8fgifik0xi3hyfj1s75my8lcqwmij91gkn";
-   };
- 
--  cargoSha256 = "09lbm2k189sri3vwcwzv7j07ah39c8ajbpkg0kzvjsjwr7ypli8a";
-+  cargoSha256 = "0syp53s285ixshp6yswly0mwkcl0y2ddj5hc110irqsrvwgss32r";
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+Attempted: networkmanager
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/img7xdbrlqs6m1b0a1b4vppsrkzkcy84-vala-0.40.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/0akil5869qky40pqdkpchanl66jp09dg-libical-3.0.4.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/052wzfi7m4vkmy751hznq7ayw1wnd41k-libsoup-2.62.2.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/bvyzcfw76b17633s1fwbw103n69ivh75-modem-manager-1.7.990.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/r7f5p78ds6zdh3hx4bj5lldjivm5b8qq-stoken-0.92.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/r7zvss1gp0j46pnw0dmflkpcnhyhk5qk-bluez-5.50.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/zwqh91k2lqqhkr42dmf8457h9plm9adp-openconnect-7.08.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/zqnv33wy8yh5vspkhkkn04yqx4gqyclj-fix-paths.patch.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/ha3zgffi4yfl7k8alfpsdcc6b3mx07pg-network-manager-1.12.4.drv': 34 dependencies couldn't be built
+error: build of '/nix/store/ha3zgffi4yfl7k8alfpsdcc6b3mx07pg-network-manager-1.12.4.drv' failed
+```
