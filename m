@@ -1,40 +1,32 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "mat8913" <mat8913@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolphin: enable wayland
-Date: Tue, 27 Nov 2018 07:47:33 +0000
-Message-ID: <51098.patch.507adacaa08e@nixpkgs.nixlore.dev>
-In-Reply-To: <51098@nixpkgs.nixlore.dev>
-References: <51098@nixpkgs.nixlore.dev>
+Subject: Bluetooth audio not working in GNOME
+Date: Tue, 27 Nov 2018 08:03:50 +0000
+Message-ID: <51099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51098/commits/507adacaa08e70d8c9e15693aa8aafde60ce808f
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51099
+X-GitHub-Login: mat8913
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/dolphin.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
-index dcc797743035..241bb71983a0 100644
---- a/pkgs/applications/kde/dolphin.nix
-+++ b/pkgs/applications/kde/dolphin.nix
-@@ -4,7 +4,8 @@
-   baloo, baloo-widgets, kactivities, kbookmarks, kcmutils,
-   kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
-   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
--  kparts, ktexteditor, kwindowsystem, phonon, solid
-+  kparts, ktexteditor, kwindowsystem, phonon, solid,
-+  wayland, qtwayland
- }:
- 
- mkDerivation {
-@@ -19,6 +20,7 @@ mkDerivation {
-     kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
-     kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
-     phonon solid
-+    wayland qtwayland
-   ];
-   outputs = [ "out" "dev" ];
-   # We need the RPATH for linking, because the `libkdeinit5_dolphin.so` links
+My bluetooth headphones wont connect in GNOME. The solution described in the [Arch wiki](https://wiki.archlinux.org/index.php/Talk:Bluetooth_headset#GDMs_pulseaudio_instance_captures_bluetooth_headset) works for me, but it would be nice to have a fix included in NixOS.
+
+### Steps to reproduce
+
+Attempt to connect to bluetooth headphones and play audio through them in GNOME.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.4, NixOS, 18.09.1420.5d4a1a3897e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1420.5d4a1a3897e"`
+ - nixpkgs: `/home/matthew/.nix-defexpr`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51099
