@@ -1,35 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxMainline: 1.15.6 -> 1.15.7
-Date: Tue, 27 Nov 2018 20:00:37 +0000
-Message-ID: <51139@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxMainline: 1.15.6 -> 1.15.7
+Date: Tue, 27 Nov 2018 20:00:38 +0000
+Message-ID: <51139.patch.ca7e32238da0@nixpkgs.nixlore.dev>
+In-Reply-To: <51139@nixpkgs.nixlore.dev>
+References: <51139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51139
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51139/commits/ca7e32238da01168e1d3fca74f686b4f444de30f
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://nginx.org/en/CHANGES
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51139
-base-commit: af31c4ef4c9b374ef7538179601c0b827e9a6efc
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 93dfbbad2b41..8f33fa8d33b1 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.15.6";
+-  sha256 = "1ikchbnq1dv8wjnsf6jj24xkb36vcgigyps71my8r01m41ycdn53";
++  version = "1.15.7";
++  sha256 = "14yz5cag9jdi088kdyammpi0ixrzi91bc0nwdldj42hfdhpyl8lg";
+ })
