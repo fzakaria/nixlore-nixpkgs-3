@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Carnix: 0.8 -> 0.9
-Date: Tue, 27 Nov 2018 16:54:30 +0000
-Message-ID: <50923.c442133658@nixpkgs.nixlore.dev>
-In-Reply-To: <50923@nixpkgs.nixlore.dev>
-References: <50923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] grpc, pythonPackges.grpcio, pythonPackages.grpcio-tools: update to 1.16.1
+Date: Tue, 27 Nov 2018 16:57:19 +0000
+Message-ID: <50672.r178897669@nixpkgs.nixlore.dev>
+In-Reply-To: <50672@nixpkgs.nixlore.dev>
+References: <50672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50923#issuecomment-442133658
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50672#pullrequestreview-178897669
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50923&attempt_id=7bbf5252-8bf8-42e5-9631-1e6b1770e3d7)
+Approved.
 
-Attempted: carnix, cargo-vendor
+All usual checks pass for me. Thanks for picking this up :+1:
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13
-shrinking /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13/bin/cargo-vendor
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13/lib  /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13/bin
-patching script interpreter paths in /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13
-checking for references to /build in /nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13...
-/nix/store/bhy3c4csc9nssb3yvm5q910lhrg6711a-rust_carnix-0.9.1
-/nix/store/ai26m6j8zhvl99x734kccsplcf927lfn-rust_cargo-vendor-0.1.13
-```
+Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
