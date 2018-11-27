@@ -1,31 +1,22 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] pdns-recursor: 4.1.7 -> 4.1.8 (security)
-Date: Tue, 27 Nov 2018 22:19:08 +0000
-Message-ID: <51148.c442239583@nixpkgs.nixlore.dev>
-In-Reply-To: <51148@nixpkgs.nixlore.dev>
-References: <51148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scss_lint: init at 0.57.1
+Date: Tue, 27 Nov 2018 22:19:11 +0000
+Message-ID: <51103.rc236869876@nixpkgs.nixlore.dev>
+In-Reply-To: <51103.rc236869015@nixpkgs.nixlore.dev>
+References: <51103@nixpkgs.nixlore.dev> <51103.rc236869015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51148#issuecomment-442239583
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51103#discussion_r236869876
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51148&attempt_id=a4503c01-69f6-4ca5-8743-c1b7d2365e95)
+> diff --git a/pkgs/development/tools/scss-lint/default.nix b/pkgs/development/tools/scss-lint/default.nix
+> @@ -0,0 +1,15 @@
+> +{ lib, bundlerApp }:
+> +
+> +bundlerApp {
+> +  pname = "scss_lint";
 
-Attempted: pdns-recursor
-
-Partial log (click to expand)
-```
-shrinking RPATHs of ELF executables and libraries in /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8
-shrinking /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/sbin/pdns_recursor
-shrinking /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/bin/rec_control
-gzipping man pages under /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/share/man/
-strip is /nix/store/y4ymnvgxygpq05h03kyzbj572zmh6zla-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/bin  /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/sbin
-patching script interpreter paths in /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8
-checking for references to /build in /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8...
-moving /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/sbin/* to /nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8/bin
-/nix/store/09wyf3vkxvmmyw4zacy39ch9wjsng722-pdns-recursor-4.1.8
-```
+Yeah, it won't work without the underscore there. It used to be called `scss-lint`, but apparently the convention in ruby land is for an underscore.
