@@ -1,31 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lovek323" <lovek323@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-prompt: 1.0.4 -> 1.0.5
-Date: Tue, 27 Nov 2018 21:33:43 +0000
-Message-ID: <51070.c442225339@nixpkgs.nixlore.dev>
-In-Reply-To: <51070@nixpkgs.nixlore.dev>
-References: <51070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conky: init latest
+Date: Tue, 27 Nov 2018 21:37:20 +0000
+Message-ID: <51147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51070#issuecomment-442225339
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51147
+X-GitHub-Login: lovek323
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51070&attempt_id=ff74b872-1760-4327-b4be-d20eb875e3e5)
+###### Motivation for this change
 
-Attempted: kube-prompt
+I am not sure why conky haven't released a new version, but this issue was fixed in April: https://github.com/brndnmtthws/conky/issues/471 (with this commit: https://github.com/brndnmtthws/conky/pull/479/commits/8790281fa56eb0ec5e2ecf992e66cee94208d878)
 
-Partial log (click to expand)
-```
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
-shrinking /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin/bin/kube-prompt
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin/bin
-patching script interpreter paths in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
-checking for references to /build in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin...
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-/nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
-```
+I use docker and conky and without this fix it's broken.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'm not sure where to place things like this or if there's a better way to create a new derivation that only changes the version and the hash. Any advice appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51147
+base-commit: 3b2741780b36a0711599e9938c96dfd67ba5bc3a
