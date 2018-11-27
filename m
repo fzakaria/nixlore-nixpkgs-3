@@ -1,18 +1,47 @@
-From: "lovek323" <lovek323@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: init latest
-Date: Tue, 27 Nov 2018 23:24:23 +0000
-Message-ID: <51147.c442257241@nixpkgs.nixlore.dev>
-In-Reply-To: <51147@nixpkgs.nixlore.dev>
-References: <51147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Adding xnd packages: libndtypes, ndtypes, libxnd, xnd, libgumath, gumath
+Date: Tue, 27 Nov 2018 23:27:40 +0000
+Message-ID: <51151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51147#issuecomment-442257241
-X-GitHub-Login: lovek323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51151
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also are we sure we can just need to override the default conky?
-> Lots of things have changed in the 118 commits since the last release.
+###### Motivation for this change
 
-@worldofpeace, Are you suggesting that I just replace the default with the latest `master`? I've been using this version of conky for a few hours now and it is working fine for me, so I'm happy to do that.
+Packages that have hopes of being a future replacement for numpy.
+
+###### Things done
+
+libgumath: init at unstable-2018-11-27
+
+libxnd: 0.2.0dev3 -> unstable-2018-11-27
+
+libndtypes: 0.2.0dev3 -> unstable-2018-11-27
+
+pythonPackages.ndtypes: init at unstable-2018-11-27
+
+pythonPackages.xnd: init at unstable-2018-11-27
+
+pythonPackages.gumath: init at unstable-2018-11-27
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51151
+base-commit: bea06ac613befbba4ca30a75a0492f5bd959d3ca
