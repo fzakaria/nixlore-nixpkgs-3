@@ -1,27 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kustomize: 1.0.9 -> 1.0.10
-Date: Tue, 27 Nov 2018 16:18:17 +0000
-Message-ID: <51069.rc236738503@nixpkgs.nixlore.dev>
-In-Reply-To: <51069.patch.2d5908f89bab@nixpkgs.nixlore.dev>
-References: <51069@nixpkgs.nixlore.dev> <51069.patch.2d5908f89bab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] php: 7.2.11 -> 7.2.12, 7.1.23 -> 7.1.24 (CVE-2018-17082)
+Date: Tue, 27 Nov 2018 16:20:32 +0000
+Message-ID: <51091.c442120423@nixpkgs.nixlore.dev>
+In-Reply-To: <51091@nixpkgs.nixlore.dev>
+References: <51091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51069#discussion_r236738503
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091#issuecomment-442120423
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
-> @@ -3,9 +3,9 @@
-> [...]
->  buildGoPackage rec {
->    name = "kustomize-${version}";
-> -  version = "1.0.9";
-> -  # rev is the 1.0.8 commit, mainly for kustomize version command output
-> -  rev = "ec86b30d2b01a8fa62e645f024f26bfea5dcd30d";
-> +  version = "1.0.10";
-> +  # rev is the 1.0.10 commit, mainly for kustomize version command output
-> +  rev = "383b3e798b7042f8b7431f93e440fb85631890a3";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51091&attempt_id=84a1acf1-f27f-4110-9ee0-3a299e6def24)
 
-Not sure I understand why we don't use the `v1.0.10` release tag
+Attempted: php71, php72
+
+Partial log (click to expand)
+```
+/nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12/lib/build/shtool: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
+/nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12/lib/build/config.sub: interpreter directive changed from " /bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12...
+moving /nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12/sbin/* to /nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/cb4j9qnjcrx8h8b7n4gdckphbrq2h4nz-php-7.2.12-dev
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/cb4j9qnjcrx8h8b7n4gdckphbrq2h4nz-php-7.2.12-dev
+checking for references to /build in /nix/store/cb4j9qnjcrx8h8b7n4gdckphbrq2h4nz-php-7.2.12-dev...
+/nix/store/gliwgjkyg1qakghls3xx4fp9j2mz5d8v-php-7.1.24
+/nix/store/48cl4x86sv8g11bv6l5hqgk29ay7c8zh-php-7.2.12
+```
