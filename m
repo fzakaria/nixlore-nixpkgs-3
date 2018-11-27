@@ -1,16 +1,36 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 53: qpdf-8.2.1: 1 advisory
-Date: Tue, 27 Nov 2018 09:47:59 +0000
-Message-ID: <51101.c441994720@nixpkgs.nixlore.dev>
-In-Reply-To: <51101@nixpkgs.nixlore.dev>
-References: <51101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjpeg: fix for CVE-2018-18088
+Date: Tue, 27 Nov 2018 09:52:38 +0000
+Message-ID: <51104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51101#issuecomment-441994720
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51104
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed. CVSSv3 score of 3.3 and worst case scenario is the app hangs for 10min.
-It should be safe to just wait for the next release.
+###### Motivation for this change
+Addresses advisory #51100
+
+cc @codyopel
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51104
+base-commit: afbdeb7b9b0dab1fd502407103958608c9ba1e1e
