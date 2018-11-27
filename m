@@ -1,12 +1,12 @@
 From: "peterromfeldhk" <peterromfeldhk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pulumi: init at 0.16.2
-Date: Tue, 27 Nov 2018 08:52:49 +0000
-Message-ID: <49633.rc236567324@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 08:55:09 +0000
+Message-ID: <49633.rc236568163@nixpkgs.nixlore.dev>
 In-Reply-To: <49633.rc236565278@nixpkgs.nixlore.dev>
 References: <49633@nixpkgs.nixlore.dev> <49633.rc236565278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49633#discussion_r236567324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49633#discussion_r236568163
 X-GitHub-Login: peterromfeldhk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "x86_64-linux" = {
 > +      url = "https://get.pulumi.com/releases/sdk/pulumi-v${version}-linux-x64.tar.gz";
 
-crazy spa.. you have to switch the dropdown to manual: https://pulumi.io/quickstart/install.html
+i initially tried to build form source.. but it got too painful after having to deal with `yarn` + `pip` in addition to `go`
