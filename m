@@ -1,33 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Tue, 27 Nov 2018 16:55:58 +0000
-Message-ID: <51080.c442134215@nixpkgs.nixlore.dev>
-In-Reply-To: <51080@nixpkgs.nixlore.dev>
-References: <51080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vivaldi: 2.1.1337.47-1 -> 2.1.1337.51-1
+Date: Tue, 27 Nov 2018 16:57:37 +0000
+Message-ID: <51124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-442134215
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51124
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51080&attempt_id=f69f04cc-ca36-46b6-a111-2bc162face5a)
+###### Motivation for this change
 
-Attempted: python2.pkgs.astunparse, python3.pkgs.astunparse, python2.pkgs.nbval, python3.pkgs.nbval, python2.pkgs.multiset, python3.pkgs.multiset, python3.pkgs.matchpy, python2.pkgs.hopcroftkarp, python3.pkgs.hopcroftkarp
+Update to version [2.1.1337.51-1](https://vivaldi.com/blog/minor-update-2-for-vivaldi-2-1/)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: python2.pkgs.matchpy, python2.pkgs.uarray, python3.pkgs.uarray
+###### Things done
 
-Partial log (click to expand)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-/nix/store/mpxqfv031f9zgja1j0qg4593nn0l1mdw-python2.7-astunparse-1.6.1
-/nix/store/k8ggf1jal0yvq28b0w699wafwhgidbqr-python3.7-astunparse-1.6.1
-/nix/store/yfspwmvzi9y95347yg5dmkjh7p63n19n-python2.7-nbval-0.9.1
-/nix/store/x9m2w315sfap4rmlycis27pzlx18mjjw-python3.7-nbval-0.9.1
-/nix/store/3xwbpimfmh3m7as3x3kzc96ccbxyni8g-python2.7-multiset-2.1.1
-/nix/store/nyni4djn8vmx23vsgn4g49aw3hksmxkv-python3.7-multiset-2.1.1
-/nix/store/zn4khxcx29qjk5d6cgkgg8mksl4z6lbj-python3.7-matchpy-0.4.6
-/nix/store/4mcs9c0kvzy55nv5kwpmaqg0jkr1knlv-python2.7-hopcroftkarp-1.2.4
-/nix/store/gk53kbpbwfn3jldkdm02igamrsxqdsrp-python3.7-hopcroftkarp-1.2.4
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51124
+base-commit: 00a8fdac61c987b0253b40658dac929883f7400e
