@@ -1,27 +1,35 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Tue, 27 Nov 2018 16:03:36 +0000
-Message-ID: <51080.rc236731774@nixpkgs.nixlore.dev>
-In-Reply-To: <51080.rc236712634@nixpkgs.nixlore.dev>
-References: <51080@nixpkgs.nixlore.dev> <51080.rc236712634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkpasswd: fix cross compilation
+Date: Tue, 27 Nov 2018 16:05:58 +0000
+Message-ID: <51118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#discussion_r236731774
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51118
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hopcroftkarp/default.nix b/pkgs/development/python-modules/hopcroftkarp/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  version = "1.2.4";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "cc6fc7ad348bbe5c9451f8116845c46ae26290c92b2dd14690aae2d55ba5e3a6";
-> +  };
-> +
-> +  # tests fail due to bad package name
+###### Motivation for this change
 
-The package has not been updated in over 3 years but is a necessary dependency of `matchpy`. The tests import `HopcroftKarp` instead of `hopcroftkarp` which is the package name. I could `substituteInPlace ....` but I didn't think that it was worth it. https://github.com/sofiatolaosebikan/hopcroftkarp/blob/master/test/test_hopcroftkarp.py#L18
+Fixes #51112
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51118
+base-commit: 84cda85962e98176adba81a1b364ccf200c62d32
