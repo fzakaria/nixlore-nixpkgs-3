@@ -1,38 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gmime3: 3.2.2 -> 3.2.3
-Date: Tue, 27 Nov 2018 17:34:51 +0000
-Message-ID: <51125.patch.ce4e3a3d4646@nixpkgs.nixlore.dev>
-In-Reply-To: <51125@nixpkgs.nixlore.dev>
-References: <51125@nixpkgs.nixlore.dev>
+Subject: jfsutils doesn't cross compile
+Date: Tue, 27 Nov 2018 17:36:38 +0000
+Message-ID: <51126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51125/commits/ce4e3a3d4646cfb2bd01800254d1417578613289
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51126
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jstedfast/gmime/blob/3.2.3/NEWS
----
- pkgs/development/libraries/gmime/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+```
+  9984 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c logredo.c
+  9985 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_work.c
+  9986 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_read.c
+  9987 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c log_map.c
+  9988 armv7l-unknown-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I.. -I../include    -g -O2 -c fsckmsgdef.c
+  9989 rm -f libfs.a
+  9990 ar cru libfs.a fssubs.o unicode_to_utf8.o devices.o utilsubs.o super.o inode.o diskmap.o message.o uniupr.o jfs_endian.o open_by_label.o log_dump.o logform.o logredo.o log_work.o log_read.o log_map.o fsckmsgdef.o
+  9991 /nix/store/06vmwfva8phjx2s8a53xvq0p062kyqsf-bash-4.4-p23/bin/bash: ar: command not found
+  9992 make[2]: *** [Makefile:211: libfs.a] Error 127
+  9993 make[2]: Leaving directory '/build/jfsutils-1.1.15/libfs'
+  9994 make[1]: *** [Makefile:260: all-recursive] Error 1
+  9995 make[1]: Leaving directory '/build/jfsutils-1.1.15'
+  9996 make: *** [Makefile:196: all] Error 2
+  9997 builder for '/nix/store/1p120awq4l35vis7dfqdbbd16aa7xnpz-jfsutils-1.1.15-armv7l-unknown-linux-gnueabihf.drv' failed with exit code 2
+  9998 error: build of '/nix/store/1p120awq4l35vis7dfqdbbd16aa7xnpz-jfsutils-1.1.15-armv7l-unknown-linux-gnueabihf.drv' failed
+```
+### Steps to reproduce
+```
+  9996 [void@fermat:~/pi]$ cat ./jfsutils.sh
+  9997 #!/bin/sh
+  9998 nix-build -I nixpkgs=/home/void/nixpkgs -E 'let t1 = import <nixpkgs> {}; in let pkgs = import <nixpkgs> { crossSystem = t1.lib.systems.examples.armv7l-hf-multiplatform // { system = "armv7l-linux"; }; }; in pkgs.jfsutils ' --show-\
+       trace
+```
+It's an ar problem, I guess we need a patch to fix the location of ar.
 
-diff --git a/pkgs/development/libraries/gmime/3.nix b/pkgs/development/libraries/gmime/3.nix
-index 9d36c192df79..443200c17b1d 100644
---- a/pkgs/development/libraries/gmime/3.nix
-+++ b/pkgs/development/libraries/gmime/3.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, pkgconfig, glib, zlib, gnupg, gpgme, libidn2, libunistring, gobjectIntrospection }:
- 
- stdenv.mkDerivation rec {
--  version = "3.2.2";
-+  version = "3.2.3";
-   name = "gmime-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gmime/3.2/${name}.tar.xz";
--    sha256 = "02bjv8nh50182g23figi67c5rhmdyd5wyida0rmkyyrjrpzi8c31";
-+    sha256 = "04bk7rqs5slpvlvqf11i6s37s8b2xn6acls8smyl9asjnpp7a23a";
-   };
- 
-   outputs = [ "out" "dev" ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51126
