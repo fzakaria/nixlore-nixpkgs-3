@@ -1,13 +1,13 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: add basic module documentation and warn about current upgrading issues
-Date: Tue, 27 Nov 2018 22:44:29 +0000
-Message-ID: <51053.rc236877439@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 22:48:04 +0000
+Message-ID: <51053.rc236878457@nixpkgs.nixlore.dev>
 In-Reply-To: <51053.rc236178175@nixpkgs.nixlore.dev>
 References: <51053@nixpkgs.nixlore.dev> <51053.rc236178175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51053#discussion_r236877439
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51053#discussion_r236878457
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      <link linkend="opt-services.nextcloud.config.dbtype">dbtype</link> = "pgsql";
 > +      <link linkend="opt-services.nextcloud.config.dbpass">dbpass</link> = "certainly-very-secret";
 
-Thanks! And yes, unfortunately this appears to be a limitation of the `postgresql` module, that doesn't allow for declaratively defining databases and users. For an example of nix handling user content there's `services.openldap.declarativeContents`, but here we'd want something lighter, like `services.mysql.ensureDatabases` / `services.mysql.ensureUsers`.
-
-Anyway, this is quite unrelated to this PR now :)
+I think @globin was working on a solution for declaratively defining that, similar to how it's allowed in the mysql module.
