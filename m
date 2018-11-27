@@ -1,17 +1,29 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add the tychus application
-Date: Tue, 27 Nov 2018 21:12:29 +0000
-Message-ID: <51047.c442218716@nixpkgs.nixlore.dev>
-In-Reply-To: <51047@nixpkgs.nixlore.dev>
-References: <51047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add basic module documentation and warn about current upgrading issues
+Date: Tue, 27 Nov 2018 21:35:18 +0000
+Message-ID: <51053.rc236855699@nixpkgs.nixlore.dev>
+In-Reply-To: <51053.rc236178175@nixpkgs.nixlore.dev>
+References: <51053@nixpkgs.nixlore.dev> <51053.rc236178175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51047#issuecomment-442218716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51053#discussion_r236855699
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dawehner as you only filled out the `macOS` checkbox I assume that you want to use this package on a macOS with darwin, right? (Otherwise I we could simply disable `darwin` build for now).
+> diff --git a/nixos/modules/services/web-apps/nextcloud.xml b/nixos/modules/services/web-apps/nextcloud.xml
+> @@ -0,0 +1,91 @@
+> [...]
+> +{
+> +  services.nextcloud = {
+> +    <link linkend="opt-services.nextcloud.enable">enable</link> = true;
+> +    <link linkend="opt-services.nextcloud.hostName">hostName</link> = "nextcloud.tld";
+> +    <link linkend="opt-services.nextcloud.nginx.enable">nginx.enable</link> = true;
+> +    config = {
+> +      <link linkend="opt-services.nextcloud.config.dbtype">dbtype</link> = "pgsql";
+> +      <link linkend="opt-services.nextcloud.config.dbpass">dbpass</link> = "certainly-very-secret";
 
-I recommend to ask in `#nix-darwin` or `#nixos` channel on freenode, I'm not a macOS user, so I can't help you here, sorry.
+btw I updated the documentation, in fact you're right, we shouldn't promote user/password auth :)
+
+I kept the `initialScript` example, it's IMHO the easiest way for a setup, in case of an existing database you'd have to do this manually right? In the end Nix doesn't work for user data, so there's actually no way around,right?
