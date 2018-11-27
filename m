@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: disable parallel check, fix
-Date: Tue, 27 Nov 2018 18:46:38 +0000
-Message-ID: <51120.c442171972@nixpkgs.nixlore.dev>
-In-Reply-To: <51120@nixpkgs.nixlore.dev>
-References: <51120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Tue, 27 Nov 2018 18:46:49 +0000
+Message-ID: <51122.c442172049@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51120#issuecomment-442171972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442172049
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51120&attempt_id=486a60c9-2731-4e0a-a8e9-045925a090ab)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=e665ad1e-145b-46c3-8d01-731b93661371)
 
-Attempted: libical
+Attempted: networkmanager
 
 Partial log (click to expand)
 ```
-54/56 Test #54: libical-glib-recurrence-type .....   Passed    0.12 sec
-      Start 55: libical-glib-timezone
-55/56 Test #55: libical-glib-timezone ............   Passed    0.13 sec
-      Start 56: libical-glib-value
-56/56 Test #56: libical-glib-value ...............   Passed    0.12 sec
-
-100% tests passed, 0 tests failed out of 56
-
-Total Test time (real) =  10.98 sec
-/nix/store/ri2ql8s4sv4an35amw3ka5rn74s2qh8n-libical-3.0.4
+stripping (with command strip and flags -S) in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2/lib
+patching script interpreter paths in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2
+checking for references to /build/ in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2...
+shrinking RPATHs of ELF executables and libraries in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev
+strip is /nix/store/8ka8xfsc330vavalzkpsl2war3hfavb4-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev/lib
+patching script interpreter paths in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev
+checking for references to /build/ in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev...
+cannot build derivation '/nix/store/vr84m636358yn9lmhk51km3kg9wq620r-network-manager-1.12.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/vr84m636358yn9lmhk51km3kg9wq620r-network-manager-1.12.4.drv' failed
 ```
