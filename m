@@ -1,48 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spdlog: 0.14.0 -> 0.17.0 & 1.1.0 -> 1.2.1
-Date: Tue, 27 Nov 2018 20:59:13 +0000
-Message-ID: <51143.patch.5a1eb1819b21@nixpkgs.nixlore.dev>
-In-Reply-To: <51143@nixpkgs.nixlore.dev>
-References: <51143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: disable parallel building on Darwin
+Date: Tue, 27 Nov 2018 20:59:42 +0000
+Message-ID: <51142.c442214920@nixpkgs.nixlore.dev>
+In-Reply-To: <51142@nixpkgs.nixlore.dev>
+References: <51142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51143/commits/5a1eb1819b21d876d79cac5f205520e04f982de1
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51142#issuecomment-442214920
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/spdlog/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51142&attempt_id=646474db-d29d-4eac-b3c4-9a3f38f8b4ba)
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index a96cd455f554..198c61d37b5a 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -15,7 +15,7 @@ let
- 
-       nativeBuildInputs = [ cmake ];
- 
--      # cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=ON" ];
-+      cmakeFlags = [ "-DSPDLOG_BUILD_EXAMPLES=OFF" ];
- 
-       outputs = [ "out" "doc" ];
- 
-@@ -35,12 +35,12 @@ let
- in
- {
-   spdlog_1 = generic {
--    version = "1.1.0";
--    sha256 = "0yckz5w02v8193jhxihk9v4i8f6jafyg2a33amql0iclhk17da8f";
-+    version = "1.2.1";
-+    sha256 = "0gdj8arfz4r9419zbcxk9y9nv47qr7kyjjzw9m3ijgmn2pmxk88n";
-   };
- 
-   spdlog_0 = generic {
--    version = "0.14.0";
--    sha256 = "13730429gwlabi432ilpnja3sfvy0nn2719vnhhmii34xcdyc57q";
-+    version = "0.17.0";
-+    sha256 = "112kfh4fbpm5cvrmgbgz4d8s802db91mhyjpg7cwhlywffnzkwr9";
-   };
- }
+Attempted: postgresql
+
+Partial log (click to expand)
+```
+checking for references to /build in /nix/store/ns72q9ms8xl5ziqn26v3yafv9y7pyv0l-postgresql-9.6.10-lib...
+shrinking RPATHs of ELF executables and libraries in /nix/store/8xrs0ip6p0xasqaqszhkr2nw18iw8ixf-postgresql-9.6.10-doc
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/8xrs0ip6p0xasqaqszhkr2nw18iw8ixf-postgresql-9.6.10-doc
+checking for references to /build in /nix/store/8xrs0ip6p0xasqaqszhkr2nw18iw8ixf-postgresql-9.6.10-doc...
+shrinking RPATHs of ELF executables and libraries in /nix/store/prnx1lc8cbksff31c4i4ygzkkqx2qppx-postgresql-9.6.10-man
+gzipping man pages under /nix/store/prnx1lc8cbksff31c4i4ygzkkqx2qppx-postgresql-9.6.10-man/share/man/
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/prnx1lc8cbksff31c4i4ygzkkqx2qppx-postgresql-9.6.10-man
+checking for references to /build in /nix/store/prnx1lc8cbksff31c4i4ygzkkqx2qppx-postgresql-9.6.10-man...
+```
