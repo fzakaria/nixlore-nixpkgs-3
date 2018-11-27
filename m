@@ -1,19 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conky: init latest
-Date: Tue, 27 Nov 2018 22:32:37 +0000
-Message-ID: <51147.c442243419@nixpkgs.nixlore.dev>
-In-Reply-To: <51147@nixpkgs.nixlore.dev>
-References: <51147@nixpkgs.nixlore.dev>
+Subject: [aarch64] The sd-image-aarch64 FAT32 partition does not pass `fsck`
+Date: Tue, 27 Nov 2018 22:33:39 +0000
+Message-ID: <51150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51147#issuecomment-442243419
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51150
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also the version of this package should be in the format `unstable-YYYY-MM-DD` with that date being from the commit.
-> ##### https://nixos.org/nixpkgs/manual/#sec-package-naming
+## Issue description
 
-Also are we sure we can just override the default conky?
-Lots of things have changed in the [118 commits](https://github.com/brndnmtthws/conky/compare/v1.10.8...master)  since the last release.
+Long log here:
+
+ * https://logs.nix.samueldr.com/nixos/2018-11-27#1543351343-1543357884;
+
+It has been reported as broken not only on the download image, but from a nix-built image by two separate users (@tilpner and @timclassic), while the pre-built image has been seen as broken by @bennofs and I.
+
+cc @dezgeg.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51150
