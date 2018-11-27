@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
-Date: Tue, 27 Nov 2018 18:46:49 +0000
-Message-ID: <51122.c442172049@nixpkgs.nixlore.dev>
-In-Reply-To: <51122@nixpkgs.nixlore.dev>
-References: <51122@nixpkgs.nixlore.dev>
+Subject: gnome3.mutter does not compile on i686-linux
+Date: Tue, 27 Nov 2018 18:48:44 +0000
+Message-ID: <51133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442172049
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51133
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=e665ad1e-145b-46c3-8d01-731b93661371)
+I recently tried to install NixOS with gnome on a i686 machine, but ran into trouble when `mutter` would not build. The issue does not seem to exist on x86_64. I see the following errors in both `release-18.09` and `master`:
 
-Attempted: networkmanager
+~~~
+  GISCAN   Clutter-2.gir
+/nix/store/919xbryjwccvhdw1rf7z44bzia42ymqp-gcc-7.3.0/lib/gcc/i686-unknown-linux-gnu/7.3.0/include/stddef.h:435: syntax error, unexpected identifier in '  __float128 __max_align_f128 __attribute__((__aligned__(__alignof(__float128))));' at '__float128'
 
-Partial log (click to expand)
-```
-stripping (with command strip and flags -S) in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2/lib
-patching script interpreter paths in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2
-checking for references to /build/ in /nix/store/j1n62r2a449c7bir99361zf0minv08vs-libsoup-2.62.2...
-shrinking RPATHs of ELF executables and libraries in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev
-strip is /nix/store/8ka8xfsc330vavalzkpsl2war3hfavb4-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev/lib
-patching script interpreter paths in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev
-checking for references to /build/ in /nix/store/8z9xdhiabcn3l028xllsa1vg9hi43gh1-libsoup-2.62.2-dev...
-cannot build derivation '/nix/store/vr84m636358yn9lmhk51km3kg9wq620r-network-manager-1.12.4.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/vr84m636358yn9lmhk51km3kg9wq620r-network-manager-1.12.4.drv' failed
-```
+  GISCAN   ClutterX11-2.gir
+/nix/store/919xbryjwccvhdw1rf7z44bzia42ymqp-gcc-7.3.0/lib/gcc/i686-unknown-linux-gnu/7.3.0/include/stddef.h:435: syntax error, unexpected identifier in '  __float128 __max_align_f128 __attribute__((__aligned__(__alignof(__float128))));' at '__float128'
+/nix/store/919xbryjwccvhdw1rf7z44bzia42ymqp-gcc-7.3.0/lib/gcc/i686-unknown-linux-gnu/7.3.0/include/stddef.h:435: syntax error, unexpected identifier in '  __float128 __max_align_f128 __attribute__((__aligned__(__alignof(__float128))));' at '__float128'
+
+  CC       compositor/meta-surface-actor-wayland.lo
+core/window.c: In function 'find_monitor_by_winsys_id':
+core/window.c:3783:38: error: comparison between signed and unsigned integer expressions [-Werror=sign-compare]
+       if (logical_monitor->winsys_id == winsys_id)
+                                      ^~
+core/window.c: In function 'meta_window_move_resize_internal':
+core/window.c:4016:32: error: comparison between signed and unsigned integer expressions [-Werror=sign-compare]
+       if (old_output_winsys_id != window->monitor->winsys_id &&
+                                ^~
+~~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51133
