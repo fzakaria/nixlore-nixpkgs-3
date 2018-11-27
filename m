@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Tue, 27 Nov 2018 15:54:42 +0000
-Message-ID: <51080.c442110433@nixpkgs.nixlore.dev>
-In-Reply-To: <51080@nixpkgs.nixlore.dev>
-References: <51080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gist: 4.6.2 -> 5.0.0, simplify
+Date: Tue, 27 Nov 2018 15:56:47 +0000
+Message-ID: <51114.c442111279@nixpkgs.nixlore.dev>
+In-Reply-To: <51114@nixpkgs.nixlore.dev>
+References: <51114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-442110433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51114#issuecomment-442111279
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51080&attempt_id=6d8e5536-33e6-4af7-b700-b4c119a4c12f)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51114&attempt_id=298de3e2-7fcb-4ada-8cb6-4086a6908eb5)
 
-Attempted: python2.pkgs.astunparse, python3.pkgs.astunparse, python2.pkgs.nbval, python3.pkgs.nbval, python2.pkgs.multiset, python3.pkgs.multiset, python2.pkgs.matchpy, python3.pkgs.matchpy, python2.pkgs.hopcroftkarp, python3.pkgs.hopcroftkarp
-
-The following builds were skipped because they don't evaluate on aarch64-linux: python2.pkgs.uarray, python3.pkgs.uarray
+Attempted: gist
 
 Partial log (click to expand)
 ```
-Successfully installed nbval-0.9.1
-/build/nbval-0.9.1
+  Build root: /
+  Bin dir: /nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0/lib/ruby/gems/2.5.0/bin
+  Gem home: /nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0/lib/ruby/gems/2.5.0
+Successfully installed gist-5.0.0
+1 gem installed
 post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/yfspwmvzi9y95347yg5dmkjh7p63n19n-python2.7-nbval-0.9.1
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/yfspwmvzi9y95347yg5dmkjh7p63n19n-python2.7-nbval-0.9.1/lib
-patching script interpreter paths in /nix/store/yfspwmvzi9y95347yg5dmkjh7p63n19n-python2.7-nbval-0.9.1
-checking for references to /build in /nix/store/yfspwmvzi9y95347yg5dmkjh7p63n19n-python2.7-nbval-0.9.1...
-pytestcachePhase
-error: build of '/nix/store/v2wmvmvhwwc5r5165s6krqibkwvvsv7i-python2.7-matchpy-0.4.6.drv' failed
+patching script interpreter paths in /nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0
+/nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0/lib/ruby/gems/2.5.0/gems/gist-5.0.0/bin/gist: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/l977nffsm9vikszj4znjlnhgg57gzdc1-ruby-2.5.3/bin/ruby"
+/nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0/lib/ruby/gems/2.5.0/gems/gist-5.0.0/build/gist: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/l977nffsm9vikszj4znjlnhgg57gzdc1-ruby-2.5.3/bin/ruby"
+/nix/store/r6yjybi1gbnj5jrc7k17r64kga7vl89m-gist-5.0.0
 ```
