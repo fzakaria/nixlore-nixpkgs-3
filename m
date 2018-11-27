@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Mobile updates
-Date: Tue, 27 Nov 2018 18:02:27 +0000
-Message-ID: <50596.c442157688@nixpkgs.nixlore.dev>
-In-Reply-To: <50596@nixpkgs.nixlore.dev>
-References: <50596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redshift: rework to use config file
+Date: Tue, 27 Nov 2018 18:53:16 +0000
+Message-ID: <50979.rc236799665@nixpkgs.nixlore.dev>
+In-Reply-To: <50979.rc236078630@nixpkgs.nixlore.dev>
+References: <50979@nixpkgs.nixlore.dev> <50979.rc236078630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-442157688
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50979#discussion_r236799665
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@svanderburg so I think the "android ndk packages" file I made you'll basically want to keep as-is. The point of it is to take the NDK stuff, however that is gotten, and chop it up into things that we can replace normal nixpkgs derivations with (gcc, bionic libc, etc). Maybe with your new finer-grained plugin approach, it will be easier to get just those bits rather than downloading more and then throwing array the rest, but most of the complicatedness in that file has to do with the fact that tools and library overrides belong in different bootstrapping stages, and that much remains the same.
+> diff --git a/nixos/modules/services/x11/redshift.nix b/nixos/modules/services/x11/redshift.nix
+> @@ -93,52 +34,59 @@ in {
+> [...]
+> -        message = "Latitude and longitude must be provided together, and with provider set to null.";
+> -      }
+> -    ];
+> +    assertions =
+> +      with lib; let
+> +        allThe = x: !(any (map isNull x));
+> +        no = x: all (map isNull x);
+> +        oneOf = xs: (count id xs) == 1;
+
+Now that the method of inspection is determined, I've renamed the first two functions; and inlined the last one.
