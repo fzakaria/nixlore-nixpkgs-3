@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sure: 1.2.24 -> 1.4.11
-Date: Tue, 27 Nov 2018 21:39:36 +0000
-Message-ID: <51140.c442227155@nixpkgs.nixlore.dev>
-In-Reply-To: <51140@nixpkgs.nixlore.dev>
-References: <51140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dragonfly-reverb: 0.9.4 -> 1.0.0
+Date: Tue, 27 Nov 2018 21:46:05 +0000
+Message-ID: <51128.c442229155@nixpkgs.nixlore.dev>
+In-Reply-To: <51128@nixpkgs.nixlore.dev>
+References: <51128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51140#issuecomment-442227155
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51128#issuecomment-442229155
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll will do that. Should I rebase to staging?
+Changelogs: https://github.com/michaelwillis/dragonfly-reverb/releases
