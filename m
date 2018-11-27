@@ -1,15 +1,35 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkpasswd doesn't cross compile
-Date: Tue, 27 Nov 2018 16:31:28 +0000
-Message-ID: <51112.c442124576@nixpkgs.nixlore.dev>
-In-Reply-To: <51112@nixpkgs.nixlore.dev>
-References: <51112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libical: disable parallel check, fix
+Date: Tue, 27 Nov 2018 16:33:13 +0000
+Message-ID: <51120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51112#issuecomment-442124576
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51120
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do get it, but it doesn't seem to affect anything in the output (still builds and runs)
+###### Motivation for this change
+
+Otherwise test failure on my builders and laptop.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51120
+base-commit: 42213e49628a971510f4f585a2029a9bd296679a
