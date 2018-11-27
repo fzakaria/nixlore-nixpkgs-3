@@ -1,60 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] networkmanager: cleanup using more placeholder
-Date: Tue, 27 Nov 2018 16:46:33 +0000
-Message-ID: <51122.patch.36c5f30d2490@nixpkgs.nixlore.dev>
-In-Reply-To: <51122@nixpkgs.nixlore.dev>
-References: <51122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize: 1.0.9 -> 1.0.10
+Date: Tue, 27 Nov 2018 16:48:38 +0000
+Message-ID: <51069.rc236752283@nixpkgs.nixlore.dev>
+In-Reply-To: <51069.rc236738503@nixpkgs.nixlore.dev>
+References: <51069@nixpkgs.nixlore.dev> <51069.rc236738503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122/commits/36c5f30d2490295567c209041d877a421f62deb4
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51069#discussion_r236752283
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/development/tools/kustomize/default.nix b/pkgs/development/tools/kustomize/default.nix
+> @@ -3,9 +3,9 @@
+> [...]
+>  buildGoPackage rec {
+>    name = "kustomize-${version}";
+> -  version = "1.0.9";
+> -  # rev is the 1.0.8 commit, mainly for kustomize version command output
+> -  rev = "ec86b30d2b01a8fa62e645f024f26bfea5dcd30d";
+> +  version = "1.0.10";
+> +  # rev is the 1.0.10 commit, mainly for kustomize version command output
+> +  rev = "383b3e798b7042f8b7431f93e440fb85631890a3";
 
-diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-index 07b5629bba75..48848c0ead72 100644
---- a/pkgs/tools/networking/network-manager/default.nix
-+++ b/pkgs/tools/networking/network-manager/default.nix
-@@ -25,8 +25,6 @@ in stdenv.mkDerivation rec {
-   preConfigure = ''
-     substituteInPlace configure --replace /usr/bin/uname ${coreutils}/bin/uname
-     substituteInPlace configure --replace /usr/bin/file ${file}/bin/file
--    # to enable link-local connections
--    configureFlags="$configureFlags --with-udev-dir=$out/lib/udev"
- 
-     # Fixes: error: po/Makefile.in.in was not created by intltoolize.
-     intltoolize --automake --copy --force
-@@ -42,10 +40,11 @@ in stdenv.mkDerivation rec {
-     "--with-dhcpcd=no"
-     "--with-pppd=${ppp}/bin/pppd"
-     "--with-iptables=${iptables}/bin/iptables"
--    #"--with-udev-dir=$(out)/lib/udev"
-+    # to enable link-local connections
-+    "--with-udev-dir=${placeholder "out"}/lib/udev"
-     "--with-resolvconf=${openresolv}/sbin/resolvconf"
-     "--sysconfdir=/etc" "--localstatedir=/var"
--    "--with-dbus-sys-dir=\${out}/etc/dbus-1/system.d"
-+    "--with-dbus-sys-dir=${placeholder "out"}/etc/dbus-1/system.d"
-     "--with-crypto=gnutls" "--disable-more-warnings"
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
-     "--with-kernel-firmware-dir=/run/current-system/firmware"
-@@ -77,9 +76,11 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = false; # requires /sys, the net
- 
--  preInstall = ''
--    installFlagsArray=( "sysconfdir=$out/etc" "localstatedir=$out/var" "runstatedir=$out/var/run" )
--  '';
-+  installFlags = [
-+    "sysconfdir=${placeholder "out"}/etc"
-+    "localstatedir=${placeholder "out"}/var"
-+    "runstatedir=${placeholder "out"}/var/run"
-+  ];
- 
-   postInstall = ''
-     mkdir -p $out/lib/NetworkManager
+@c0bw3b it's to populate the `gitCommit` field of the `version` output (as the published releases)
