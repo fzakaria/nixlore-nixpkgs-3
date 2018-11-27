@@ -1,21 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
-Date: Tue, 27 Nov 2018 04:18:53 +0000
-Message-ID: <50900.c441901981@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 04:55:00 +0000
+Message-ID: <50900.c441912485@nixpkgs.nixlore.dev>
 In-Reply-To: <50900@nixpkgs.nixlore.dev>
 References: <50900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441901981
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441912485
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Thank you for your continued interest. I think we are still not on the same page. Let me go through your points. You mention some of your preferred properties for `pythonPackages.drmaa`:
+Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50900&attempt_id=38b06c41-5bb5-4e58-ba47-ff40360b1ed0)
 
-1. **To have a sensible default**. Every grid system will have its own different backend, the user will have to explicitly choose it to match what is running in their system. Having `libcondordrmaa` enabled by default will do nothing for a user if user is given a Slurm or SGE, or PBS, or GridWay, or some other system. Also, I think, DRMAA specification targets quite a specific niche of problems. So most of the software that use this API will be custom-made and there is not much room for user's ignorance in the first place here.
-2. **To have a working default**. As I said before, I have no plans to implement HTCondor in NixOS, so having a default `libcondordrmaa` will not provide a working `pythonPackages.drmaa`.
-3. **To avoid possible impurities**. It is a common pattern in nixpkgs to have software rely on environment variables to operate. For example, the `setupHook` in python will set PYTHONPATH accordingly so that python packages can work. User still can override that variable and impurely use different modules if they want, we don't treat this case as impurity. What you propose looks more like `python.withPackages` to me. That is another idiom that we also use in nixpkgs. It is also not my favourite.
+Attempted: snakemake
 
-Overall I'm not against your approach. I have some reservations because I'm not sure how it would work to wrap proprietary backends for it. At this point I can't really tell which way would be better here.
+Partial log (click to expand)
+```
+             ^~~~~~~~~~~~~
+             curexc_traceback
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/3czskr88g0zda1rkk6q8wjd885bivq7n-python3.7-drmaa-0.7.9/lib
+patching script interpreter paths in /nix/store/3czskr88g0zda1rkk6q8wjd885bivq7n-python3.7-drmaa-0.7.9
+checking for references to /build in /nix/store/3czskr88g0zda1rkk6q8wjd885bivq7n-python3.7-drmaa-0.7.9...
+error: command 'gcc' failed with exit status 1
+builder for '/nix/store/vdpf9gfbk8yvgbc454cykmjs7p37yy8a-python3.7-datrie-0.7.1.drv' failed with exit code 1
+cannot build derivation '/nix/store/04gl8j59ipxfjdd3xqkisqncyjjjmxsw-python3.7-snakemake-5.2.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/04gl8j59ipxfjdd3xqkisqncyjjjmxsw-python3.7-snakemake-5.2.2.drv' failed
+```
