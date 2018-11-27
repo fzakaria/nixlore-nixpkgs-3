@@ -1,21 +1,37 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell mkDerivation env attribute sucks in the source
-Date: Tue, 27 Nov 2018 20:54:36 +0000
-Message-ID: <51079.c442213314@nixpkgs.nixlore.dev>
-In-Reply-To: <51079@nixpkgs.nixlore.dev>
-References: <51079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add mill build tool
+Date: Tue, 27 Nov 2018 20:56:11 +0000
+Message-ID: <51110.rc236842520@nixpkgs.nixlore.dev>
+In-Reply-To: <51110.patch.5c51ed9e1d27@nixpkgs.nixlore.dev>
+References: <51110@nixpkgs.nixlore.dev> <51110.patch.5c51ed9e1d27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51079#issuecomment-442213314
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110#discussion_r236842520
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay.  I followed your example through.  The `shell.nix` file generated as you did above doesn't reference `./.` and building it doesn't suck any of it in as you would expect.  I understand your point to be that the current directory was only sucked in because it was referenced in my `.nix` file.
+> diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
+> @@ -1,26 +1,33 @@
+> [...]
+> -   propagatedBuildInputs = [ jre ] ;
+> -  buildInputs = [ makeWrapper gnused ] ;
+> -   phases = "installPhase";
+> -   installPhase = ''
+> +
+> +  propagatedBuildInputs = [ jre ] ;
+> +
+> +  phases = "installPhase";
 
-I don't disagree with this.  What I am saying is when you used to use the `.env` attribute, it seemed to totally ignore the `src` variable.  Now it seems to suck it in despite (at least to my understanding) not needing to.  You can see this above in my example where I set `src` to throw an exception.  Under 18.03 no exceptions are raised.  Under 18.09 it explodes in your face.
-
-Strangely, in my testing, whether it explodes or not seems to depend on exactly what libraries you include.  If you include just `base` it is okay.  If you include `bytestring` it is okay.  If you include `unamb` or `linear` it explodes in your face.  Seems a bit strange.
-
-Thanks!  -Tyson
+This is not a good way. You are throwing away the standard `unpackPhase` and `fixupPhase`.
+I think its fine to instead let the standard phases fail here, they should not terminate the build. You can ask to skip some of the phases by setting
+```nix
+stdenv.mkDerivation {
+# ...
+dontConfigure = true;
+dontBuild = true;
+# ...
+}
+```
+Note that `dontConfigure` doesn't work at the moment, but it's worth to state the intent.
