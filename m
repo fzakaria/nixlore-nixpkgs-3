@@ -1,38 +1,31 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundix: 2.3.1 -> 2.4.0
-Date: Tue, 27 Nov 2018 21:32:11 +0000
-Message-ID: <51146.patch.1b7713ab7b2e@nixpkgs.nixlore.dev>
-In-Reply-To: <51146@nixpkgs.nixlore.dev>
-References: <51146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-prompt: 1.0.4 -> 1.0.5
+Date: Tue, 27 Nov 2018 21:33:43 +0000
+Message-ID: <51070.c442225339@nixpkgs.nixlore.dev>
+In-Reply-To: <51070@nixpkgs.nixlore.dev>
+References: <51070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51146/commits/1b7713ab7b2e5010bfffb2c3ca448fddfbdff1d9
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51070#issuecomment-442225339
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51070&attempt_id=ff74b872-1760-4327-b4be-d20eb875e3e5)
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 4ac62da7f4a3..d0782513c759 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -6,13 +6,13 @@ buildRubyGem rec {
- 
-   name = "${gemName}-${version}";
-   gemName = "bundix";
--  version = "2.3.1";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "manveru";
-     repo = "bundix";
-     rev = version;
--    sha256 = "0ap23abv6chiv7v97ic6b1qf5by6b26as5yrpxg5q7p2giyiv33v";
-+    sha256 = "1lq8nday6031mj7ivnk2wd47v2smz6frnb8xh2yhyhpld045v1rz";
-   };
- 
-   buildInputs = [ ruby bundler ];
+Attempted: kube-prompt
+
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
+shrinking /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin/bin/kube-prompt
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin/bin
+patching script interpreter paths in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
+checking for references to /build in /nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin...
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+/nix/store/rfzmvr35wj90wc5zdh837nqlqmk4gpxg-kube-prompt-1.0.5-bin
+```
