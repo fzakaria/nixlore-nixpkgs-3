@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php: 7.2.11 -> 7.2.12, 7.1.23 -> 7.1.24 (CVE-2018-17082)
-Date: Tue, 27 Nov 2018 01:13:43 +0000
-Message-ID: <51091.c441860298@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 01:21:20 +0000
+Message-ID: <51091.c441861833@nixpkgs.nixlore.dev>
 In-Reply-To: <51091@nixpkgs.nixlore.dev>
 References: <51091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091#issuecomment-441860298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091#issuecomment-441861833
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51091&attempt_id=502d8231-5830-4f4c-a05b-e572571c72fd)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51091&attempt_id=2514d60d-1b48-4706-b8b3-e6bdbeab4dcd)
 
-Attempted: nixosTests.elk
-
-The following builds were skipped because they don't evaluate on x86_64-linux: nixosTests.owncload
+Attempted: php71, php72
 
 Partial log (click to expand)
 ```
-syncing
-one: running command: sync
-one: exit status 0
-test script finished in 92.22s
-cleaning up
-killing one (pid 597)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/d555zaavlm0623d8lprf6r19kqfh6v83-vm-test-run-ELK-5
-/nix/store/xpnyxdxikd6gxavxafif8ykij33zv1z8-vm-test-run-ELK-6
+/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin/peardev: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
+/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin/pecl: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
+checking for references to /build in /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12...
+moving /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/sbin/* to /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin
+shrinking RPATHs of ELF executables and libraries in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev
+checking for references to /build in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev...
+/nix/store/hhq6kpq8lnqd4kkfkiwprjan6kp2c106-php-7.1.24
+/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12
 ```
