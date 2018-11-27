@@ -1,27 +1,27 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Tue, 27 Nov 2018 18:00:14 +0000
-Message-ID: <44086.rc236780072@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.rc236716202@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.rc236716202@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 18:01:55 +0000
+Message-ID: <44086.rc236780665@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.rc236716804@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.rc236716804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r236780072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r236780665
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
-> @@ -0,0 +1,222 @@
+> diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0mkgi0xn2c1yxa9rs4sjnpnzhcjw1qr50ysn422ifl8il70lnkkg";
+> +  };
 > +
-> +      # A shell snippet that can be sourced to setup a paperless env
-> +      cat > $out/share/paperless/setup-env.sh <<EOF
-> +      export PATH=${pythonEnv}/bin:${extraBin}''${PATH:+:}$PATH
-> +      export paperlessSrc=$out/share/paperless
-> +      EOF
+> +  checkInputs = [ django django-crispy-forms djangorestframework mock pytz ];
 > +
-> +      ${optionalString enableTests ''
+> +  checkPhase = "python runtests.py";
 
-Done.
+Done. But isn't this equivalent, as the same `python` is already an input to the derivation?
