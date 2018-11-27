@@ -1,33 +1,45 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x42-plugins: 20180812 -> 20181103
-Date: Tue, 27 Nov 2018 17:57:29 +0000
-Message-ID: <51130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x42-plugins: 20180812 -> 20181103
+Date: Tue, 27 Nov 2018 17:57:30 +0000
+Message-ID: <51130.patch.b72a68cea431@nixpkgs.nixlore.dev>
+In-Reply-To: <51130@nixpkgs.nixlore.dev>
+References: <51130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130/commits/b72a68cea4316fbd276af5b587c95cea7f2c05b8
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/x42-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51130
-base-commit: c315b9ec52fa209a65a8be4b37fb7296e0e42fa7
+diff --git a/pkgs/applications/audio/x42-plugins/default.nix b/pkgs/applications/audio/x42-plugins/default.nix
+index 7c57b884c8eb..e6041dc9b1c5 100644
+--- a/pkgs/applications/audio/x42-plugins/default.nix
++++ b/pkgs/applications/audio/x42-plugins/default.nix
+@@ -3,12 +3,12 @@
+ , libGLU, lv2, gtk2, cairo, pango, fftwFloat, zita-convolver }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20180812";
++  version = "20181103";
+   name = "x42-plugins-${version}";
+ 
+   src = fetchurl {
+     url = "https://gareus.org/misc/x42-plugins/${name}.tar.xz";
+-    sha256 = "0gzwzxpa2k2w9c6j3pspwi9slfyd57wb192d6yqcg92pfmnxy9dz";
++    sha256 = "085d6qjj7nl22f0xamqdrnfxwi8zrfwgkwm1svm73bjkdv270438";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+@@ -34,6 +34,6 @@ stdenv.mkDerivation rec {
+       homepage = https://github.com/x42/x42-plugins;
+       maintainers = with maintainers; [ magnetophon ];
+       license = licenses.gpl2;
+-      platforms = platforms.linux;
++      platforms = [ "i686-linux" "x86_64-linux" ];
+     };
+ }
