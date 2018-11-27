@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs doesn't select correct /bin/sh for cross builds
-Date: Wed, 21 Nov 2018 21:11:59 +0000
-Message-ID: <21138.closed.1542834719@nixpkgs.nixlore.dev>
-In-Reply-To: <21138@nixpkgs.nixlore.dev>
-References: <21138@nixpkgs.nixlore.dev>
+Subject: Re: `nix-instantiate --strict --eval` not terminating
+Date: Tue, 27 Nov 2018 02:32:02 +0000
+Message-ID: <21309.c441875332@nixpkgs.nixlore.dev>
+In-Reply-To: <21309@nixpkgs.nixlore.dev>
+References: <21309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21138
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21309#issuecomment-441875332
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+(triage) This still happens as of 604b0f34c96
