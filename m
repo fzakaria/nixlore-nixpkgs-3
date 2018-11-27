@@ -1,38 +1,31 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.1.7 -> 4.1.8 (security)
-Date: Tue, 27 Nov 2018 22:01:15 +0000
-Message-ID: <51148.patch.6a0c135870dc@nixpkgs.nixlore.dev>
-In-Reply-To: <51148@nixpkgs.nixlore.dev>
-References: <51148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scss_lint: init at 0.57.1
+Date: Tue, 27 Nov 2018 22:10:21 +0000
+Message-ID: <51103.c442236808@nixpkgs.nixlore.dev>
+In-Reply-To: <51103@nixpkgs.nixlore.dev>
+References: <51103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51148/commits/6a0c135870dc4d0cd9de735f46d5a624a1bdc8e8
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51103#issuecomment-442236808
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.powerdns.com/recursor/changelog/4.1.html#change-4.1.8
-(cherry picked from commit 14342e8c6d7f1ac2d8792c8cc5bae6b2d1c227d0)
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51103&attempt_id=e4cba0de-96ab-4a96-9245-55f918a0c3d5)
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 1f8429a60d1b..e4a4bcf5760a 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "pdns-recursor-${version}";
--  version = "4.1.7";
-+  version = "4.1.8";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "0syvxlfxy3h2x1kvqkj7qqk8k85y42qjq30pcqqmy69v3pymq14s";
-+    sha256 = "1xg5swappik8v5mjyl7magw7picf5cqp6rbhckd6ijssz16qzy38";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Attempted: scss-lint
+
+Partial log (click to expand)
+```
+  Gem home: /nix/store/ijfynaxxq8l7ga72lfyb71rrkxkdx6db-ruby2.5.3-scss_lint-0.57.1/lib/ruby/gems/2.5.0
+Successfully installed scss_lint-0.57.1
+1 gem installed
+post-installation fixup
+patching script interpreter paths in /nix/store/ijfynaxxq8l7ga72lfyb71rrkxkdx6db-ruby2.5.3-scss_lint-0.57.1
+/nix/store/ijfynaxxq8l7ga72lfyb71rrkxkdx6db-ruby2.5.3-scss_lint-0.57.1/lib/ruby/gems/2.5.0/gems/scss_lint-0.57.1/bin/scss-lint: interpreter directive changed from "/usr/bin/env ruby" to "/nix/store/l977nffsm9vikszj4znjlnhgg57gzdc1-ruby-2.5.3/bin/ruby"
+building '/nix/store/6r3kalmsdvfa50qr3hg2rb9qb7r752fj-scss_lint-0.57.1.drv'...
+created 32 symlinks in user environment
+building '/nix/store/spwi1sry2hl2ai6vfa50vpmqi5p98qx3-scss_lint-0.57.1.drv'...
+/nix/store/2mrj0qfbpipv0f4s2cs34qc7i5q5dis1-scss_lint-0.57.1
+```
