@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 46 (release-18.03)
-Date: Tue, 27 Nov 2018 09:09:21 +0000
-Message-ID: <44458.closed.1543309761@nixpkgs.nixlore.dev>
-In-Reply-To: <44458@nixpkgs.nixlore.dev>
-References: <44458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless: add package and service
+Date: Tue, 27 Nov 2018 15:29:44 +0000
+Message-ID: <44086.c442100581@nixpkgs.nixlore.dev>
+In-Reply-To: <44086@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44458
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-442100581
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build paperless
