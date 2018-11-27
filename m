@@ -1,37 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdns-recursor: 4.1.7 -> 4.1.8 (security)
-Date: Tue, 27 Nov 2018 19:48:52 +0000
-Message-ID: <51138.patch.14342e8c6d7f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdns-recursor: 4.1.7 -> 4.1.8 (security)
+Date: Tue, 27 Nov 2018 19:52:24 +0000
+Message-ID: <51138.c442193837@nixpkgs.nixlore.dev>
 In-Reply-To: <51138@nixpkgs.nixlore.dev>
 References: <51138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51138/commits/14342e8c6d7f1ac2d8792c8cc5bae6b2d1c227d0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51138#issuecomment-442193837
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.powerdns.com/recursor/changelog/4.1.html#change-4.1.8
----
- pkgs/servers/dns/pdns-recursor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Someone must be busy fuzzing DNS implementations.
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 1f8429a60d1b..e4a4bcf5760a 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -8,11 +8,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "pdns-recursor-${version}";
--  version = "4.1.7";
-+  version = "4.1.8";
- 
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-recursor-${version}.tar.bz2";
--    sha256 = "0syvxlfxy3h2x1kvqkj7qqk8k85y42qjq30pcqqmy69v3pymq14s";
-+    sha256 = "1xg5swappik8v5mjyl7magw7picf5cqp6rbhckd6ijssz16qzy38";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+@dtzWill have you tested building it?
