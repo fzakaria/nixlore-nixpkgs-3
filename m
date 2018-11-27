@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] php: 7.2.11 -> 7.2.12, 7.1.23 -> 7.1.24 (CVE-2018-17082)
-Date: Tue, 27 Nov 2018 01:21:20 +0000
-Message-ID: <51091.c441861833@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 01:22:49 +0000
+Message-ID: <51091.c441862112@nixpkgs.nixlore.dev>
 In-Reply-To: <51091@nixpkgs.nixlore.dev>
 References: <51091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091#issuecomment-441861833
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51091#issuecomment-441862112
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51091&attempt_id=2514d60d-1b48-4706-b8b3-e6bdbeab4dcd)
-
-Attempted: php71, php72
-
-Partial log (click to expand)
-```
-/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin/peardev: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
-/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin/pecl: interpreter directive changed from "/bin/sh" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/sh"
-checking for references to /build in /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12...
-moving /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/sbin/* to /nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12/bin
-shrinking RPATHs of ELF executables and libraries in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev
-checking for references to /build in /nix/store/g9ilcf7dikfx9fda2g2af7lk19pi2070-php-7.2.12-dev...
-/nix/store/hhq6kpq8lnqd4kkfkiwprjan6kp2c106-php-7.1.24
-/nix/store/07ri5086z0c149j6dir2yqs9n0lkb5lk-php-7.2.12
-```
+Summary of ofborg's messages as their status is currently confused with 3 calls, for later reference:
+ * `php71` and `php72` builds passed for `x86_64-linux`
+ * `php71` and  `php72` builds are still pending for `aarch64-linux` and `x86_64-darwin`
+ * `owncloud` and `elk` failed with a “Success” error message on `x86_64-darwin` (I don't think it's a big deal, it's nixos tests anyway, but it's kind of weird)
+ * `owncloud` and `elk` are still pending on `aarch64-linux` and `x86_64-linux`
