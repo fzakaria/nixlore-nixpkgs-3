@@ -1,15 +1,17 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: adding widevine CDM support for qutebrowser
-Date: Mon, 26 Nov 2018 18:13:38 +0000
-Message-ID: <46506.c441740931@nixpkgs.nixlore.dev>
-In-Reply-To: <46506@nixpkgs.nixlore.dev>
-References: <46506@nixpkgs.nixlore.dev>
+Subject: Re: Provide builder or tool for Electron
+Date: Tue, 27 Nov 2018 23:43:09 +0000
+Message-ID: <46382.c442261534@nixpkgs.nixlore.dev>
+In-Reply-To: <46382@nixpkgs.nixlore.dev>
+References: <46382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46506#issuecomment-441740931
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-442261534
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ma9e Just to make this easily reproducible, could you post your overlay with the widevine and qutebrowser packages?
+Slight aside to the main concern of electron's own challenges. This may be misguided as I only stumbled on this while looking into packaging an Electron app for use on both NixOS/macOS and lack much sense of the pressures shaping the expressions in existing packages.
+
+I see some repetitious work in packages already producing desktop apps for both platforms, which makes me think there may be one or a few missing abstractions/patterns between mkDerivation and something I can imagine the Electron-app-builder sitting atop neatly. An Electron builder might be an ideal time to iron out those patterns/abstractions (before the current patterns spread further...), especially since I imagine Electron apps are a large share of the in-demand cross-platform GUI apps.
