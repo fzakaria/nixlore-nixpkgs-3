@@ -1,13 +1,13 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjpeg: fix for CVE-2018-18088
-Date: Tue, 27 Nov 2018 10:22:55 +0000
-Message-ID: <51104.rc236599682@nixpkgs.nixlore.dev>
-In-Reply-To: <51104.patch.92591280571e@nixpkgs.nixlore.dev>
-References: <51104@nixpkgs.nixlore.dev> <51104.patch.92591280571e@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 10:24:33 +0000
+Message-ID: <51104.rc236600348@nixpkgs.nixlore.dev>
+In-Reply-To: <51104.rc236599682@nixpkgs.nixlore.dev>
+References: <51104@nixpkgs.nixlore.dev> <51104.rc236599682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51104#discussion_r236599682
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51104#discussion_r236600348
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,5 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "CVE-2018-18088.patch";
 > +      url = "https://github.com/uclouvain/openjpeg/pull/1160.patch";
 
-I'd rather fetch the actual commit to master:
-https://github.com/uclouvain/openjpeg/commit/92023cd6c377e0384a7725949b25655d4d94dced.patch
+ah ic, it's more stable if someone rewrites :)
