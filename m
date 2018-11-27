@@ -1,15 +1,26 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx: 1.7.9 -> 1.8.2
-Date: Sun, 25 Nov 2018 21:59:04 +0000
-Message-ID: <48841.c441477467@nixpkgs.nixlore.dev>
-In-Reply-To: <48841@nixpkgs.nixlore.dev>
-References: <48841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
+Date: Tue, 27 Nov 2018 20:08:28 +0000
+Message-ID: <48803.rc236827293@nixpkgs.nixlore.dev>
+In-Reply-To: <48803.patch.a3a6ad7a01e9@nixpkgs.nixlore.dev>
+References: <48803@nixpkgs.nixlore.dev> <48803.patch.a3a6ad7a01e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48841#issuecomment-441477467
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#discussion_r236827293
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased. @FRidh (I still don't know what the policy for non-trivial python package changes is)
+> diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
+> @@ -26,19 +26,24 @@ in lib.init bootStages ++ [
+>        assert vanillaPackages.stdenv.buildPlatform == localSystem;
+>        assert vanillaPackages.stdenv.hostPlatform == localSystem;
+>        assert vanillaPackages.stdenv.targetPlatform == localSystem;
+> -      vanillaPackages.stdenv.override { targetPlatform = crossSystem; };
+> +      vanillaPackages.stdenv.override {
+> +        targetPlatform = if crossSystem == null
+> +                         then localSystem
+> +                         else crossSystem;
+
+I think would be better to in `pkgs/top-level/default.nix` default `crossSystem` to be `localSystem`. Then all these can stay the same.
