@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
-Date: Tue, 27 Nov 2018 05:18:52 +0000
-Message-ID: <50900.c441919753@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 05:44:22 +0000
+Message-ID: <50900.c441928489@nixpkgs.nixlore.dev>
 In-Reply-To: <50900@nixpkgs.nixlore.dev>
 References: <50900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441919753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-441928489
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50900&attempt_id=7f9ae179-80f0-4b18-a050-24bffc5ed775)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50900&attempt_id=77d60f1e-e59d-483d-91f2-8224f9416521)
 
 Attempted: snakemake
 
 Partial log (click to expand)
 ```
-Successfully installed requests-2.19.1
-/private/tmp/nix-build-python3.7-requests-2.19.1.drv-0/requests-2.19.1
 post-installation fixup
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/y9890dc460i5cga2nvllzq11qiw1y954-python3.7-requests-2.19.1/lib
-patching script interpreter paths in /nix/store/y9890dc460i5cga2nvllzq11qiw1y954-python3.7-requests-2.19.1
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
+shrinking RPATHs of ELF executables and libraries in /nix/store/63bkf98md0pkjmj6sh0jpi4kdbjadpjr-python3.7-requests-2.19.1
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/63bkf98md0pkjmj6sh0jpi4kdbjadpjr-python3.7-requests-2.19.1/lib
+patching script interpreter paths in /nix/store/63bkf98md0pkjmj6sh0jpi4kdbjadpjr-python3.7-requests-2.19.1
+checking for references to /build in /nix/store/63bkf98md0pkjmj6sh0jpi4kdbjadpjr-python3.7-requests-2.19.1...
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
 pytestcachePhase
-cannot build derivation '/nix/store/jadmadlxl58ip1kxqd22xj0dwmkgcxnj-python3.7-snakemake-5.2.2.drv': 2 dependencies couldn't be built
-error: build of '/nix/store/jadmadlxl58ip1kxqd22xj0dwmkgcxnj-python3.7-snakemake-5.2.2.drv' failed
+cannot build derivation '/nix/store/ghg0c3xdpkx1f0jb2j2rhq3n9b61sjpg-python3.7-snakemake-5.2.2.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ghg0c3xdpkx1f0jb2j2rhq3n9b61sjpg-python3.7-snakemake-5.2.2.drv' failed
 ```
