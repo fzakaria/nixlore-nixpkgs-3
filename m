@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-prompt: 1.0.4 -> 1.0.5
-Date: Tue, 27 Nov 2018 21:39:33 +0000
-Message-ID: <51070.c442227139@nixpkgs.nixlore.dev>
-In-Reply-To: <51070@nixpkgs.nixlore.dev>
-References: <51070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sure: 1.2.24 -> 1.4.11
+Date: Tue, 27 Nov 2018 21:39:36 +0000
+Message-ID: <51140.c442227155@nixpkgs.nixlore.dev>
+In-Reply-To: <51140@nixpkgs.nixlore.dev>
+References: <51140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51070#issuecomment-442227139
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51140#issuecomment-442227155
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester  Thanks :sparkle:
+I'll will do that. Should I rebase to staging?
