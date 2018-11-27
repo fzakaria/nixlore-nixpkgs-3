@@ -1,35 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python37Packages.docutils: fix on darwin
-Date: Tue, 27 Nov 2018 19:14:42 +0000
-Message-ID: <51135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python37Packages.docutils: fix on darwin
+Date: Tue, 27 Nov 2018 19:14:43 +0000
+Message-ID: <51135.patch.debf23b18cde@nixpkgs.nixlore.dev>
+In-Reply-To: <51135@nixpkgs.nixlore.dev>
+References: <51135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51135/commits/debf23b18cde43cf566041f62e0bdff4b9c22ae6
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #51096
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/docutils/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51135
-base-commit: b3fb2d5c1c871a3c154037e14fa0815d1d0891ba
+diff --git a/pkgs/development/python-modules/docutils/default.nix b/pkgs/development/python-modules/docutils/default.nix
+index c31cfceebbaa..6bed23eae2a6 100644
+--- a/pkgs/development/python-modules/docutils/default.nix
++++ b/pkgs/development/python-modules/docutils/default.nix
+@@ -14,6 +14,11 @@ buildPythonPackage rec {
+     sha256 = "0x22fs3pdmr42kvz6c654756wja305qv6cx1zbhwlagvxgr4xrji";
+   };
+ 
++  # Fix checkPhase on Darwin
++  # Otherwise it fails with  "ValueError: unknown locale: UTF-8"
++  # https://bugs.python.org/issue18378
++  LC_CTYPE = "en_US.UTF-8";
++
+   checkPhase = if isPy3k then ''
+     ${python.interpreter} test3/alltests.py
+   '' else ''
