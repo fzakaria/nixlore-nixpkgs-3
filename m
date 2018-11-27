@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackagesNg.trivialBuild: cleanup and standardize function
-Date: Tue, 27 Nov 2018 05:27:12 +0000
-Message-ID: <51095.c441922349@nixpkgs.nixlore.dev>
-In-Reply-To: <51095@nixpkgs.nixlore.dev>
-References: <51095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librepcb: 20181031 -> 0.1.0
+Date: Tue, 27 Nov 2018 06:01:59 +0000
+Message-ID: <51087.c441934772@nixpkgs.nixlore.dev>
+In-Reply-To: <51087@nixpkgs.nixlore.dev>
+References: <51087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51095#issuecomment-441922349
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51087#issuecomment-441934772
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @ttuegel
+Still I see no alternative to not using this version as version number.
