@@ -1,21 +1,27 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "reardencode" <reardencode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Carnix: 0.8 -> 0.9
-Date: Tue, 27 Nov 2018 19:01:12 +0000
-Message-ID: <50923.c442176994@nixpkgs.nixlore.dev>
-In-Reply-To: <50923@nixpkgs.nixlore.dev>
-References: <50923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Ntp default restrictions
+Date: Tue, 27 Nov 2018 19:22:48 +0000
+Message-ID: <50762.rc236810249@nixpkgs.nixlore.dev>
+In-Reply-To: <50762.rc235066371@nixpkgs.nixlore.dev>
+References: <50762@nixpkgs.nixlore.dev> <50762.rc235066371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50923#issuecomment-442176994
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50762#discussion_r236810249
+X-GitHub-Login: reardencode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cache has changed, it no longer needs sqlite and uses plain text instead. Carnix 0.9.1 has a bug in that part actually, which was fixed by Carnix 0.9.2. I'd prefer to keep working on compiling Rust to WASM using this before submitting a new PR.
+> diff --git a/nixos/modules/services/networking/ntpd.nix b/nixos/modules/services/networking/ntpd.nix
+> @@ -36,9 +40,34 @@ in
+> [...]
+> +
+> +      restrictDefault = mkOption {
+> +        type = types.listOf types.str;
+> +        description = ''
+> +          The restriction flags to be set by default.
+> +
+> +          The default flags prevent external hosts from using ntpd as a DDoS
+> +          reflector, seting system time, and querying OS/ntpd version.
 
-`carnix merge` takes several versions of `crates-io.nix` as input, and outputs a merger of them. These files need to have been produced with carnix >= 0.9, as the parsing is extremely basic and relies on markers placed in the file.
-
-The idea is that contributors submit the larger single `crates-io.nix` in their PRs. When Carnix reaches 1.0, we will need to check that these commits only add to that file. There is not "per crate" `crates-io.nix`, only a `Cargo.nix`.
-
-I wonder what the Hydra will think of that. Will it speed up release mode deployments by pre-compiling common libraries? That would be very cool and would make Nix the most convenient platform for writing web services in Rust.
+I fixed the typo on `setting`, but I believe the other two words should stay as they were.
