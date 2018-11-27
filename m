@@ -1,15 +1,17 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Mon, 26 Nov 2018 17:55:22 +0000
-Message-ID: <44086.c441734613@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: gnutar: unpacks from remote if filename contains colon / --force-local should be default
+Date: Tue, 27 Nov 2018 09:07:36 +0000
+Message-ID: <44213.c441981390@nixpkgs.nixlore.dev>
+In-Reply-To: <44213@nixpkgs.nixlore.dev>
+References: <44213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-441734613
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44213#issuecomment-441981390
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything left to do to get this merged?
+I'd propose to include the patch and provide a `gnutarRemote` attr which carries the old behaviour, so people can put that into PATH if they really need it.
+
+But this change should get included only on master and a release note for 19.03 should be published.
