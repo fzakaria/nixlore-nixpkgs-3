@@ -1,22 +1,20 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xcpretty init
-Date: Tue, 27 Nov 2018 20:03:27 +0000
-Message-ID: <48494.rc236825725@nixpkgs.nixlore.dev>
-In-Reply-To: <48494.patch.4ff8d19e8221@nixpkgs.nixlore.dev>
-References: <48494@nixpkgs.nixlore.dev> <48494.patch.4ff8d19e8221@nixpkgs.nixlore.dev>
+Date: Tue, 27 Nov 2018 20:04:38 +0000
+Message-ID: <48494.rc236826099@nixpkgs.nixlore.dev>
+In-Reply-To: <48494.r178983066@nixpkgs.nixlore.dev>
+References: <48494@nixpkgs.nixlore.dev> <48494.r178983066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48494#discussion_r236825725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48494#discussion_r236826099
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/xcpretty/default.nix b/pkgs/development/tools/xcpretty/default.nix
-> @@ -0,0 +1,20 @@
-> +{ lib, bundlerEnv, ruby }:
-> +
-> +bundlerEnv rec {
-> +  inherit ruby;
+> diff --git a/pkgs/development/tools/xcpretty/update b/pkgs/development/tools/xcpretty/update
+> @@ -0,0 +1,10 @@
+> +#!/usr/bin/env nix-shell
+> +#! nix-shell -i bash -p bash ruby bundler bundix
 
-I don't think this is necessary?
+Ruby isn't necessary here.
