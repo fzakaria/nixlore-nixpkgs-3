@@ -1,64 +1,39 @@
 From: "Scalavision" <scalavision@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] update according to feedback
-Date: Tue, 27 Nov 2018 12:51:13 +0000
-Message-ID: <51110.patch.d524d19355ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] changing to platformas.all, added longDescription
+Date: Tue, 27 Nov 2018 12:51:14 +0000
+Message-ID: <51110.patch.5c51ed9e1d27@nixpkgs.nixlore.dev>
 In-Reply-To: <51110@nixpkgs.nixlore.dev>
 References: <51110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110/commits/d524d19355ec2e07f600fb204e484a1e423e7a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110/commits/5c51ed9e1d2788bf40b527bbe4c56b1e29100a7e
 X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/mill/default.nix      | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/development/tools/build-managers/mill/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/build-managers/mill/default.nix b/pkgs/development/tools/build-managers/mill/default.nix
-index 933a7e56cca2..10f570d9e54b 100644
+index 10f570d9e54b..73a9f7455459 100644
 --- a/pkgs/development/tools/build-managers/mill/default.nix
 +++ b/pkgs/development/tools/build-managers/mill/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, jre }:
-+{ stdenv, fetchurl, jre, makeWrapper }:
- stdenv.mkDerivation rec {
-   name = "mill-${version}";
-   version = "0.3.5";
-@@ -8,21 +8,17 @@ stdenv.mkDerivation rec {
-     sha256 = "19ka81f6vjr85gd8cadn0fv0i0qcdspx2skslfksklxdxs2gasf8";
-   };
- 
--  propagatedBuildInputs = [ jre ] ;
--
--  unpackPhase = ''
--    # Skipping unpackphase, nothing to unpack
--  '';
-+  nativeBuildInputs = [ makeWrapper ];
- 
-+  unpackPhase = "true";
-   dontConfigure = true;
--  
-   dontBuild = true;
-     
-   installPhase = ''
-     runHook preInstall
--    mkdir -p $out/bin
--    cp ${src} $out/bin/mill
--    chmod +x $out/bin/mill
-+    install -Dm555 "$src" "$out/bin/.mill-wrapped"
-+    # can't use wrapProgram because it sets --argv0
-+    makeWrapper "$out/bin/.mill-wrapped" "$out/bin/mill" --prefix PATH : ${stdenv.lib.makeBinPath [ jre ]}
-     runHook postInstall
-   '';
- 
-@@ -31,7 +27,7 @@ stdenv.mkDerivation rec {
+@@ -26,8 +26,15 @@ stdenv.mkDerivation rec {
+     homepage = https://www.lihaoyi.com/mill;
      license = licenses.mit;
      description = "A build tool for Scala, Java and more";
++    longDescription = ''
++      Mill is a build tool borrowing ideas from modern tools like Bazel, to let you build
++      your projects in a way that's simple, fast, and predictable. Mill has built in
++      support for the Scala programming language, and can serve as a replacement for
++      SBT, but can also be extended to support any other language or platform via
++      modules (written in Java or Scala) or through an external subprocesses.
++    '';
      maintainers = with maintainers; [ scalavision ];
--    platforms = platforms.unix;
-+    inherit (jre.meta) platforms;
+-    inherit (jre.meta) platforms;
++    platforms = stdenv.lib.platforms.all;
    };
  
  }
