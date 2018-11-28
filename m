@@ -1,31 +1,17 @@
-From: "JonathanReeve" <JonathanReeve@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sound doesn't work properly: subwoofer not recognized
-Date: Wed, 28 Nov 2018 15:39:45 +0000
-Message-ID: <51037.c442492061@nixpkgs.nixlore.dev>
-In-Reply-To: <51037@nixpkgs.nixlore.dev>
-References: <51037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/urxvtd: remove socket activation
+Date: Wed, 28 Nov 2018 15:49:20 +0000
+Message-ID: <51043.c442495756@nixpkgs.nixlore.dev>
+In-Reply-To: <51043@nixpkgs.nixlore.dev>
+References: <51043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51037#issuecomment-442492061
-X-GitHub-Login: JonathanReeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51043#issuecomment-442495756
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@fishyfriend Nice catch, thank you! Could you consider opening a backport PR with a cherry-pick of this PR's commit against `release-18.09`? The problem appears to be present there too.
 
-Indeed, I now have a "bass speaker" channel show up in alsamixer.
-But
-the volume level on it can't be changed, and it's stuck on zero.
-Also,
-any sound still seems to be lacking bass.
-
-Emmanuel Rosa <notifications@github.com> writes:
-
-> After running the script to set the pins, do you see any
-> additional volume
-> controls in alsamixer?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the
-> thread.*
+The procedure for cherry-picking is `git cherry-pick -x [your commit]`, so that the reference to the cherry-picked commit is kept in the new commit.
