@@ -1,44 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [aarch64] The sd-image-aarch64 FAT32 partition does not pass `fsck`
-Date: Wed, 28 Nov 2018 00:47:43 +0000
-Message-ID: <51150.c442275510@nixpkgs.nixlore.dev>
-In-Reply-To: <51150@nixpkgs.nixlore.dev>
-References: <51150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaru: init at 18.10.7
+Date: Wed, 28 Nov 2018 00:50:59 +0000
+Message-ID: <51153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51150#issuecomment-442275510
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51153
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With this diff:
+###### Motivation for this change
 
-```diff
-diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
-index b6e1d11c2b5..8d0b53efe90 100644
---- a/nixos/modules/installer/cd-dvd/sd-image.nix
-+++ b/nixos/modules/installer/cd-dvd/sd-image.nix
-@@ -128,6 +128,7 @@ in
-         eval $(partx $img -o START,SECTORS --nr 1 --pairs)
-         truncate -s $((SECTORS * 512)) bootpart.img
-         faketime "1970-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.bootPartitionID} -n NIXOS_BOOT bootpart.img
-+        fsck.vfat -vn bootpart.img
- 
-         # Populate the files intended for /boot
-         mkdir boot
-@@ -135,6 +136,9 @@ in
- 
-         # Copy the populated /boot into the SD image
-         (cd boot; mcopy -bpsvm -i ../bootpart.img ./* ::)
-+
-+        fsck.vfat -vn bootpart.img
-+
-         dd conv=notrunc if=bootpart.img of=$img seek=$START count=$SECTORS
-       '';
-     }) {};
-```
+Community theme(s) from Ubuntu.
 
-I can attest that the failure happens at build time, after using `mcopy` from `mtools` to build the FS, on nixos-unstable, nixos-18.09 and nixos-18.03 as well.
+GTK and icon themes (Saru?) appear to work.
 
-This test probably should be added to the build scripts.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51153
+base-commit: c1ba7f4378daa5af8e3881b0cc6d0fa7ac89cbb2
