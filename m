@@ -1,15 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vivaldi browser (chromium) unable to use pepperFlash and widevine plugins
-Date: Sun, 25 Nov 2018 21:33:51 +0000
-Message-ID: <45947.c441475556@nixpkgs.nixlore.dev>
-In-Reply-To: <45947@nixpkgs.nixlore.dev>
-References: <45947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluejeans-gui: init at 1.6.39
+Date: Wed, 28 Nov 2018 14:55:33 +0000
+Message-ID: <45934.c442475074@nixpkgs.nixlore.dev>
+In-Reply-To: <45934@nixpkgs.nixlore.dev>
+References: <45934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45947#issuecomment-441475556
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45934#issuecomment-442475074
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a package called `vivaldi-ffmpeg-codecs` but i don't know how to run it
+The sound isn't working for me here. Did it work for you out of the box? If so, which desktop environment are you using?
