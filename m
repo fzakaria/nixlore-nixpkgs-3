@@ -1,60 +1,77 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/jenkins-job-builder: stop reloadScript on error
-Date: Wed, 28 Nov 2018 06:44:21 +0000
-Message-ID: <51166.patch.363eef33e60d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/jenkins-job-builder: add accessTokenFile option
+Date: Wed, 28 Nov 2018 06:44:22 +0000
+Message-ID: <51166.patch.b79f57939dbd@nixpkgs.nixlore.dev>
 In-Reply-To: <51166@nixpkgs.nixlore.dev>
 References: <51166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51166/commits/363eef33e60d091bda1826be2a5c95c4b3bafb29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51166/commits/b79f57939dbd5f014f8b2ded34c4325ec28f6de9
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently there are two calls to curl in the reloadScript, neither which
-check for errors. If something is misconfigured (like wrong authToken),
-the only trace that something wrong happened is this log message:
-
-  Asking Jenkins to reload config
-  <h1>Bad Message 400</h1><pre>reason: Illegal character VCHAR='<'</pre>
-
-The service isn't marked as failed, so it's easy to miss.
-
-Fix it by passing --fail to curl.
-
-While at it:
-* Add $curl_opts and $jenkins_url variables to keep the curl command
-  lines DRY.
-* Add --show-error to curl to show short error message explanation when
-  things go wrong (like HTTP 401 error).
-* Lower-case the $CRUMB variable as upper case is for exported environment
-  variables.
-
-The new behaviour, when having wrong accessToken:
-
-  Asking Jenkins to reload config
-  curl: (22) The requested URL returned error: 401
-
-And the service is clearly marked as failed in `systemctl --failed`.
+The new option allows storing the secret access token outside the world
+readable Nix store.
 ---
- .../services/continuous-integration/jenkins/job-builder.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../jenkins/job-builder.nix                   | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-index 861b46a2d642..682586b83e34 100644
+index 682586b83e34..5d1bfe4ec407 100644
 --- a/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
 +++ b/nixos/modules/services/continuous-integration/jenkins/job-builder.nix
-@@ -128,8 +128,10 @@ in {
-           ownerStamp = ".config-xml-managed-by-nixos-jenkins-job-builder";
+@@ -42,6 +42,18 @@ in {
+         type = types.str;
+         description = ''
+           User token in Jenkins used to reload config.
++          WARNING: This token will be world readable in the Nix store. To keep
++          it secret, use the <option>accessTokenFile</option> option instead.
++        '';
++      };
++
++      accessTokenFile = mkOption {
++        default = "";
++        type = types.str;
++        example = "/run/keys/jenkins-job-builder-access-token";
++        description = ''
++          File containing the API token for the <option>accessUser</option>
++          user.
+         '';
+       };
+ 
+@@ -103,6 +115,21 @@ in {
+   };
+ 
+   config = mkIf (jenkinsCfg.enable && cfg.enable) {
++    assertions = [
++      { assertion =
++          if cfg.accessUser != ""
++          then (cfg.accessToken != "" && cfg.accessTokenFile == "") ||
++               (cfg.accessToken == "" && cfg.accessTokenFile != "")
++          else true;
++        message = ''
++          One of accessToken and accessTokenFile options must be non-empty
++          strings, but not both. Current values:
++            services.jenkins.jobBuilder.accessToken = "${cfg.accessToken}"
++            services.jenkins.jobBuilder.accessTokenFile = "${cfg.accessTokenFile}"
++        '';
++      }
++    ];
++
+     systemd.services.jenkins-job-builder = {
+       description = "Jenkins Job Builder Service";
+       # JJB can run either before or after jenkins. We chose after, so we can
+@@ -129,7 +156,10 @@ in {
            reloadScript = ''
              echo "Asking Jenkins to reload config"
--            CRUMB=$(curl -s 'http://${cfg.accessUser}:${cfg.accessToken}@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)')
--            curl --silent -X POST -H "$CRUMB" http://${cfg.accessUser}:${cfg.accessToken}@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}/reload
-+            curl_opts="--silent --fail --show-error"
-+            jenkins_url="http://${cfg.accessUser}:${accessToken}@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
-+            crumb=$(curl $curl_opts "$jenkins_url"'/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)')
-+            curl $curl_opts -X POST -H "$crumb" "$jenkins_url"/reload
+             curl_opts="--silent --fail --show-error"
+-            jenkins_url="http://${cfg.accessUser}:${accessToken}@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
++            access_token=${if cfg.accessTokenFile != ""
++                           then "$(cat '${cfg.accessTokenFile}')"
++                           else cfg.accessToken}
++            jenkins_url="http://${cfg.accessUser}:$access_token@${jenkinsCfg.listenAddress}:${toString jenkinsCfg.port}${jenkinsCfg.prefix}"
+             crumb=$(curl $curl_opts "$jenkins_url"'/crumbIssuer/api/xml?xpath=concat(//crumbRequestField,":",//crumb)')
+             curl $curl_opts -X POST -H "$crumb" "$jenkins_url"/reload
            '';
-         in
-           ''
