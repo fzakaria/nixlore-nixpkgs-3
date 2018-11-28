@@ -1,23 +1,29 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] get nix-writers into nixpkgs
-Date: Wed, 28 Nov 2018 19:01:33 +0000
-Message-ID: <49290.c442564997@nixpkgs.nixlore.dev>
-In-Reply-To: <49290@nixpkgs.nixlore.dev>
-References: <49290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-shell: 8.3.3->8.4.1, fix hardcoded paths
+Date: Wed, 28 Nov 2018 19:49:32 +0000
+Message-ID: <49385.rc237235823@nixpkgs.nixlore.dev>
+In-Reply-To: <49385.patch.3caeeabb1484@nixpkgs.nixlore.dev>
+References: <49385@nixpkgs.nixlore.dev> <49385.patch.3caeeabb1484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49290#issuecomment-442564997
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49385#discussion_r237235823
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we need better criteria of where this can be used. Is this intended for internal use within Nixpkgs? If so, we need some usages inside the tree. If not, why not just release this as a separate repo? I just don't think we have a good enough use for this right now.
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -241,8 +241,22 @@
+> [...]
+> +   <para>
+> +     GitLab Shell previously used the nix store paths for the
+> +     <literal>gitlab-shell</literal> command in its
+> +     <literal>authorized_keys</literal> file, which might stop working after
+> +     garbage collection. To circumvent that, we regenerated that file on each
+> +     startup.  As <literal>gitlab-shell</literal> has now been changed to use
+> +     <literal>/var/run/current-system/sw/bin/gitlab-shell</literal>, this is
+> +     not necesary anymore, but there might be leftover lines with a nix store
 
-Also, it critically doesn't support external files, which seems pretty important. You can kind of "fake" it with something like:
-
+```suggestion
+     not necessary anymore, but there might be leftover lines with a nix store
 ```
-writeBash "examples" (builtins.readFile ./example.sh)
-```
-
-But this just reads the file and writes it back to the store twice! Anyway, this seems like something that is an interesting use of Nix, but should be left out of Nixpkgs.
