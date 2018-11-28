@@ -1,20 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Mobile updates
-Date: Wed, 28 Nov 2018 19:56:46 +0000
-Message-ID: <50596.c442583409@nixpkgs.nixlore.dev>
-In-Reply-To: <50596@nixpkgs.nixlore.dev>
-References: <50596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marp: 0.0.13 -> 0.0.14
+Date: Wed, 28 Nov 2018 19:59:51 +0000
+Message-ID: <50757.c442584415@nixpkgs.nixlore.dev>
+In-Reply-To: <50757@nixpkgs.nixlore.dev>
+References: <50757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-442583409
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50757#issuecomment-442584415
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shell
-$ nix-build -A pkgsCross.aarch64-android-prebuilt.hello
-```
-will build GNU hello with ndk's GCC and bionic.
-
-[I pinged you on IRC if you have any follow-up questions.]
+@GrahamcOfBorg build marp
