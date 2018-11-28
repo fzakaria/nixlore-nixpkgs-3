@@ -1,19 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Remove static libs using host platform extension
-Date: Wed, 28 Nov 2018 16:33:10 +0000
-Message-ID: <51155.r179394235@nixpkgs.nixlore.dev>
-In-Reply-To: <51155@nixpkgs.nixlore.dev>
-References: <51155@nixpkgs.nixlore.dev>
+Subject: Re: cross compilation: xxx-config binaries
+Date: Wed, 28 Nov 2018 16:33:38 +0000
+Message-ID: <51176.c442512925@nixpkgs.nixlore.dev>
+In-Reply-To: <51176@nixpkgs.nixlore.dev>
+References: <51176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51155#pullrequestreview-179394235
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51176#issuecomment-442512925
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Nice to see this being used!
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+That might work for some core libraries but is hard to generalize/maintain and needs to be checked for every upgrade.
