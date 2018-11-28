@@ -1,51 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wayland: fix cross-build
-Date: Wed, 28 Nov 2018 01:04:28 +0000
-Message-ID: <51154.patch.fbb114107d7f@nixpkgs.nixlore.dev>
-In-Reply-To: <51154@nixpkgs.nixlore.dev>
-References: <51154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [18.09] php: 7.2.10 -> 7.2.12, 7.1.22 -> 7.1.24 (CVE-2018-17082)
+Date: Wed, 28 Nov 2018 01:04:38 +0000
+Message-ID: <51092.c442278753@nixpkgs.nixlore.dev>
+In-Reply-To: <51092@nixpkgs.nixlore.dev>
+References: <51092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51154/commits/fbb114107d7fae6c0488cc7cc30d4786fc1dd9c6
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51092#issuecomment-442278753
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 866b1232aef5..c694cc7b4452 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkgconfig
--, libffi, libxml2
-+, libffi, libxml2, wayland
- , expat ? null # Build wayland-scanner (currently cannot be disabled as of 1.7.0)
- }:
- 
-@@ -15,9 +15,18 @@ stdenv.mkDerivation rec {
-     sha256 = "1xajhxad43izq9f7sbww1hlg42nayijy8xnp21kgpk09c6sw4wjf";
-   };
- 
--  configureFlags = [ "--with-scanner" "--disable-documentation" ];
--
--  nativeBuildInputs = [ pkgconfig ];
-+  configureFlags = [
-+    "--disable-documentation"
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "--with-host-scanner"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    # for wayland-scanner during build
-+    wayland
-+  ];
- 
-   buildInputs = [ libffi /* docbook_xsl doxygen graphviz libxslt xmlto */ expat libxml2 ];
- 
+Looks like we won't get much better than these timeouts… let's go for the merge, then :)
