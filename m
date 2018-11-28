@@ -1,37 +1,15 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jackett: 0.10.446 -> 0.10.471
-Date: Wed, 28 Nov 2018 09:03:36 +0000
-Message-ID: <51169.patch.fd41dd53f1e4@nixpkgs.nixlore.dev>
-In-Reply-To: <51169@nixpkgs.nixlore.dev>
-References: <51169@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey_52 doesn't cross compile
+Date: Wed, 28 Nov 2018 09:18:08 +0000
+Message-ID: <51134.c442375880@nixpkgs.nixlore.dev>
+In-Reply-To: <51134@nixpkgs.nixlore.dev>
+References: <51134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51169/commits/fd41dd53f1e4a98ae236baa0b618d76f6d85ab39
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51134#issuecomment-442375880
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c0601713730cc8e732e0c2410b6af2652ae6902)
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index 9f297873dd0c..b33285384960 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jackett-${version}";
--  version = "0.10.446";
-+  version = "0.10.471";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "1vmgywklax5br3pynjp5b74l2mkmhk3njiccjrl0l7j8ikyar1fw";
-+    sha256 = "0la05akvpvfg9jdgfd39wnc87zi7axzx7499w9m3py7qqqyvgyin";
-   };
- 
-   buildInputs = [ makeWrapper ];
+ping @garbas
