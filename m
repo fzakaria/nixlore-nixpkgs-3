@@ -1,46 +1,31 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Get rid of bootstrap-tools for compatible architectures
-Date: Wed, 28 Nov 2018 20:12:13 +0000
-Message-ID: <51185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aminal: init at 0.7.4
+Date: Wed, 28 Nov 2018 20:12:44 +0000
+Message-ID: <51163.c442588361@nixpkgs.nixlore.dev>
+In-Reply-To: <51163@nixpkgs.nixlore.dev>
+References: <51163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51185
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51163#issuecomment-442588361
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51163&attempt_id=c90eac8f-3663-4e85-91b4-a7bcf5357ad4)
 
-We provide a lot of bootstrap tools for linux: https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/linux/default.nix#L11-L26
+Attempted: aminal
 
-The full list for glibc is:
-
-- "i686-linux"
-- "x86_64-linux"
-- "armv5tel-linux"
-- "armv6l-linux"
-- "armv7l-linux"
-- "aarch64-linux"
-- "mipsel-linux"
-- "powerpc64le-linux"
-
-But some of these are compatible architectures! We should only need to provide bootstrap tools for families of architectures. Because bootstrap-tools are guaranteed to not leak into the stdenv, this should not cost us anything. This can help reduce the maintenence costs of supporting bootstrap tools.
-
-As a proposed alternative, we can provide bootstrapping tools for:
-
-- x86 (supporting all the way back to i486, glibc & musl don't support i386 anymore)
-- x86_64 (needed for things like WSL that don't support 32-bit)
-- aarch32 (supporting back to armv5, little endian)
-- aarch64 (some CPUs don't support 32-bit mode, little endian)
-- mips (32-bit, big endian)
-- powerpc (32-bit, big endian)
-
-Hopefully with this approach, we can support even more platforms. Potential new architectures could include:
-
-- alpha
-- sparc
-- riscv?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51185
+Partial log (click to expand)
+```
+installing
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin
+shrinking /nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin/bin/aminal
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin/bin
+patching script interpreter paths in /nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin
+checking for references to /build in /nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin...
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+/nix/store/8zslpb5gzmhiwnymqi2f7nxv73dzv9qp-aminal-0.7.4-bin
+```
