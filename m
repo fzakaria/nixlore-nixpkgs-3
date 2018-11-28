@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "tuuzdu" <tuuzdu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Raspberry Pi 3 Support
-Date: Wed, 14 Nov 2018 11:25:25 +0000
-Message-ID: <22014.c438629983@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 20:59:32 +0000
+Message-ID: <22014.c442602481@nixpkgs.nixlore.dev>
 In-Reply-To: <22014@nixpkgs.nixlore.dev>
 References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-438629983
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-442602481
+X-GitHub-Login: tuuzdu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob There is always discussion about it a Linux Conferences but there are some concerns about security and stability. I don't have any resources describing the status of upstream work in that direction.
+Why doesn't work `bootdelay=0` in u-boot?
+Parameters in `kernelParams = [""]`  don't impact on boot process too.
+How is possible disable interrupt on autoboot by serial input?
