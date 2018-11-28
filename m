@@ -1,16 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "DevElCuy" <DevElCuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20180812 -> 20181103
-Date: Wed, 28 Nov 2018 18:36:57 +0000
-Message-ID: <51130.c442556800@nixpkgs.nixlore.dev>
-In-Reply-To: <51130@nixpkgs.nixlore.dev>
-References: <51130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] palemoon: 27.9.4 -> 28.2.1
+Date: Wed, 28 Nov 2018 18:45:02 +0000
+Message-ID: <51161.c442559462@nixpkgs.nixlore.dev>
+In-Reply-To: <51161@nixpkgs.nixlore.dev>
+References: <51161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130#issuecomment-442556800
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51161#issuecomment-442559462
+X-GitHub-Login: DevElCuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-msse` is an x86 specific flag and Hydra confirms it never builds successfully on ARMv8.
-@magnetophon can you restrict platforms to x86 or mark as broken on aarch64 ?
+> @develCuy you're missing gconf.
+
+Just added a note about my troubles with gconf to the description of this PR.
