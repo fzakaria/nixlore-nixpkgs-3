@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubetail: install completions
-Date: Wed, 28 Nov 2018 22:33:39 +0000
-Message-ID: <51083.c442631023@nixpkgs.nixlore.dev>
-In-Reply-To: <51083@nixpkgs.nixlore.dev>
-References: <51083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
+Date: Wed, 28 Nov 2018 22:35:52 +0000
+Message-ID: <51072.c442631609@nixpkgs.nixlore.dev>
+In-Reply-To: <51072@nixpkgs.nixlore.dev>
+References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51083#issuecomment-442631023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442631609
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51083&attempt_id=4d480cdf-3877-4679-9514-1558248540e6)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=0fbaf03f-d1f1-44af-a787-ad4b80777b1c)
 
-Attempted: kubetail
+Attempted: gitaly, gitlab-runner, gitlab-shell, gitlab-workhorse
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: gitlab
 
 Partial log (click to expand)
 ```
-no Makefile, doing nothing
-installing
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5/bin
-patching script interpreter paths in /nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5
-/nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5/bin/kubetail: interpreter directive changed from "/bin/bash" to "/nix/store/yal8k8rgbaj8p9vi08q1kh21ls0ndq95-bash-4.4-p23/bin/bash"
-checking for references to /build in /nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5...
-/nix/store/5lpd0sxr4hj47prp2kd8hf1hf2aj9lpi-kubetail-1.6.5
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+find: '/nix/store/ai4napm1y6lqq82shpz0kwvk7hiilg5z-gitlab-runner-11.5.0': No such file or directory
+error: build of '/nix/store/3z289kx7jqg5gikby344skvvq7jvfp1m-gitaly-0.129.0.drv' failed
 ```
