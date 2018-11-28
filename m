@@ -1,37 +1,32 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack.kelly@data61.csiro.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresql: Remove static libs using host platform extension
-Date: Wed, 28 Nov 2018 01:50:21 +0000
-Message-ID: <51155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresql: Remove static libs using host platform extension
+Date: Wed, 28 Nov 2018 01:50:22 +0000
+Message-ID: <51155.patch.64f4eebca706@nixpkgs.nixlore.dev>
+In-Reply-To: <51155@nixpkgs.nixlore.dev>
+References: <51155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51155/commits/64f4eebca7060af860540fd48834e0b109e4ac65
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes #50902. See [LnL7's comment](https://github.com/NixOS/nixpkgs/issues/50902#issuecomment-442276324) to understand what's going on.
-
-This allows `haskellPackages.postgresql-libpq` to build on macOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51155
-base-commit: 41d887af6f56ce1b9eb1f82ff4a53f9f52bc056d
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index ee302b48ee42..ff365beb3014 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -67,7 +67,8 @@ let
+           # Remove static libraries in case dynamic are available.
+           for i in $out/lib/*.a; do
+             name="$(basename "$i")"
+-            if [ -e "$lib/lib/''${name%.a}.so" ] || [ -e "''${i%.a}.so" ]; then
++            ext="${stdenv.hostPlatform.extensions.sharedLibrary}"
++            if [ -e "$lib/lib/''${name%.a}$ext" ] || [ -e "''${i%.a}$ext" ]; then
+               rm "$i"
+             fi
+           done
