@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.frontc: 3.4 -> 3.4.1
-Date: Wed, 28 Nov 2018 08:28:10 +0000
-Message-ID: <51167.c442361242@nixpkgs.nixlore.dev>
-In-Reply-To: <51167@nixpkgs.nixlore.dev>
-References: <51167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Wed, 28 Nov 2018 08:33:32 +0000
+Message-ID: <51122.c442362674@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51167#issuecomment-442361242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442362674
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51167&attempt_id=cad156d5-f44e-410a-9ffa-3941df32f5c6)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=87f410fd-9df8-4b8f-ba11-2e4f7cb79e93)
 
-Attempted: libbap
+Attempted: networkmanager
 
 Partial log (click to expand)
 ```
-install -m644 _build/bap/libbap.so /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01/lib/
-install -m644 _build/bap/generated/bap.h /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01/include/
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01
-shrinking /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01/lib/libbap.so
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01/lib
-patching script interpreter paths in /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01
-checking for references to /build in /nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01...
-/nix/store/x34zb23kdd5jm1q6sxbw0jmzr7il4iy6-libbap-master-2018-03-01
+setting SOURCE_DATE_EPOCH to timestamp 1540369249 of file NetworkManager-1.14.4/src/settings/plugins/ifcfg-rh/tests/network-scripts/ifcfg-aliasem3:1
+patching sources
+applying patch /nix/store/kas9wik0c24cypwvdc2cmr1r9i67hkf9-attachment.cgi?id=372953
+patching file clients/common/nm-vpn-helpers.c
+applying patch /nix/store/a3vqyf8k23vq06k38lrw9v220zq50xrf-0a3755c1799d3a4dc1875d4c59c7c568a64c8456.patch
+patching file libnm-core/nm-version.h
+Hunk #1 FAILED at 161.
+1 out of 1 hunk FAILED -- saving rejects to file libnm-core/nm-version.h.rej
+builder for '/nix/store/igq55rhpmflja0gkhriy8rbqnmkndf02-network-manager-1.14.4.drv' failed with exit code 1
+error: build of '/nix/store/igq55rhpmflja0gkhriy8rbqnmkndf02-network-manager-1.14.4.drv' failed
 ```
