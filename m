@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Wed, 28 Nov 2018 06:04:38 +0000
-Message-ID: <51080.rc236949227@nixpkgs.nixlore.dev>
-In-Reply-To: <51080.patch.0b7522d0f66c@nixpkgs.nixlore.dev>
-References: <51080@nixpkgs.nixlore.dev> <51080.patch.0b7522d0f66c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport: Ghc 8.4.4 default 18.09
+Date: Wed, 28 Nov 2018 06:19:37 +0000
+Message-ID: <51156.r179136195@nixpkgs.nixlore.dev>
+In-Reply-To: <51156@nixpkgs.nixlore.dev>
+References: <51156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#discussion_r236949227
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51156#pullrequestreview-179136195
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/perf/default.nix b/pkgs/development/python-modules/perf/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  version = "1.5.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "5aae76e58bd3edd0c50adcc7c16926ebb9ed8c0e5058b435a30d58c6bb0394a8";
-> +  };
-> +
-> +
+Approved.
 
-newline is still present
+Since 8.4.4 [fixes](https://downloads.haskell.org/~ghc/8.4.4/docs/html/users_guide/8.4.4-notes.html) several serious bugs in 8.4.3 I think it's important to make it the default.
+
+Reviewed-by: basvandijk <basvandijk@users.noreply.github.com>
