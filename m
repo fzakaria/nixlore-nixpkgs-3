@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 18.2.5 -> 18.2.6
-Date: Wed, 28 Nov 2018 22:37:19 +0000
-Message-ID: <51190.c442632008@nixpkgs.nixlore.dev>
-In-Reply-To: <51190@nixpkgs.nixlore.dev>
-References: <51190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sage: fix test timeout and downgraded R tests
+Date: Wed, 28 Nov 2018 22:51:32 +0000
+Message-ID: <51191.c442635953@nixpkgs.nixlore.dev>
+In-Reply-To: <51191@nixpkgs.nixlore.dev>
+References: <51191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51190#issuecomment-442632008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51191#issuecomment-442635953
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51190&attempt_id=b7a6e8ef-3f40-40d4-be54-8254252caa63)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51191&attempt_id=a2c8e584-4664-4657-ba91-f8a0232ca96a)
 
-Attempted: mesa
+Attempted: sage
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/ylnw33l74qpnbf1cg93d7rm6mzlighvp-libSM-1.2.2.drv': 7 dependencies couldn't be built
-cannot build derivation '/nix/store/zly91mir5nkcll5iyhibw3w7m7xha4pn-python2.7-pathlib2-2.3.2.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/c4jpbg104f46rnva258r1gdj1656jzs9-libXt-1.1.5.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/dcbx4iq6mwy5vxrj4m31wizjb84gxs9l-libarchive-3.3.3.drv': 12 dependencies couldn't be built
-cannot build derivation '/nix/store/g0qyzyxyas96pmsqp77c00lv2a8ixi66-python2.7-pytest-3.9.3.drv': 19 dependencies couldn't be built
-cannot build derivation '/nix/store/19jixgsvjbw19xic9ww7nfq0bbmrn435-cmake-3.12.1.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/664jiirjm99d21d2cs3zfqcd6g7874k2-python2.7-Mako-1.0.7.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/qky04b696w9vdb9gw65jp04kvjcakp98-llvm-6.0.1.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/1kbahkbg5v28a6py1ymxd7l8h3yk00mm-mesa-noglu-18.2.6.drv': 37 dependencies couldn't be built
-error: build of '/nix/store/1kbahkbg5v28a6py1ymxd7l8h3yk00mm-mesa-noglu-18.2.6.drv' failed
+sage -t --long /nix/store/wl8xb3diwn6kvaqanb1dp6a2bav612ym-sage-src-8.4/src/sage/misc/six.py
+    [26 tests, 0.01 s]
+sage -t --long /nix/store/wl8xb3diwn6kvaqanb1dp6a2bav612ym-sage-src-8.4/src/sage/misc/sphinxify.py
+    [9 tests, 1.29 s]
+sage -t --long /nix/store/wl8xb3diwn6kvaqanb1dp6a2bav612ym-sage-src-8.4/src/sage/misc/stopgap.pyx
+    [11 tests, 0.01 s]
+sage -t --long /nix/store/wl8xb3diwn6kvaqanb1dp6a2bav612ym-sage-src-8.4/src/sage/misc/superseded.py
+building of '/nix/store/ac6w9dnp2xg46jab6xl45f81f4ry1aiv-sage-tests-8.4.drv' timed out after 1800 seconds
+cannot build derivation '/nix/store/ngcd06px6dh6dq6hwm5w63sbxva5rxs3-sage-8.4.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/ngcd06px6dh6dq6hwm5w63sbxva5rxs3-sage-8.4.drv' failed
 ```
