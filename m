@@ -1,17 +1,15 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql parallel builds fail on Darwin
-Date: Wed, 28 Nov 2018 00:53:13 +0000
-Message-ID: <51093.c442276564@nixpkgs.nixlore.dev>
-In-Reply-To: <51093@nixpkgs.nixlore.dev>
-References: <51093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmime3: 3.2.1 -> 3.2.3
+Date: Wed, 28 Nov 2018 00:55:09 +0000
+Message-ID: <51125.merged.1543366509@nixpkgs.nixlore.dev>
+In-Reply-To: <51125@nixpkgs.nixlore.dev>
+References: <51125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51093#issuecomment-442276564
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51125
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found https://seclists.org/nmap-dev/2009/q1/166 which seems to discuss a similar problem with races in ranlib invocations on ~~OSX~~ macOS.
-
-I note that the build log calls `ar crs libpgtypes.a ...` multiple times. Is it possible that they are stepping over each other?
+Merged into master as 6ef78a415e2ad82ee266df9e856a25dd93d2bb9e.
