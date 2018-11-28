@@ -1,19 +1,23 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: 2018-11-04 -> 4.0.10
-Date: Wed, 28 Nov 2018 01:35:24 +0000
-Message-ID: <51105.r179089502@nixpkgs.nixlore.dev>
-In-Reply-To: <51105@nixpkgs.nixlore.dev>
-References: <51105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Various cross-compilation fixes
+Date: Wed, 28 Nov 2018 01:44:59 +0000
+Message-ID: <51154.rc236914094@nixpkgs.nixlore.dev>
+In-Reply-To: <51154.patch.f17ff7d6efa1@nixpkgs.nixlore.dev>
+References: <51154@nixpkgs.nixlore.dev> <51154.patch.f17ff7d6efa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51105#pullrequestreview-179089502
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51154#discussion_r236914094
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+> @@ -62,6 +62,9 @@ in stdenv.mkDerivation rec {
+>    doCheck = true;
+>  
+>    postInstall = glib.flattenInclude + ''
+> +    substituteInPlace $dev/bin/freetype-config \
+> +      --replace ${buildPackages.pkgconfig} ${pkgconfig}
 
-Could you rebase this against `staging-next`? The [RFC](https://github.com/NixOS/rfcs/blob/master/rfcs/0026-staging-workflow.md#detailed-design) states that mass-rebuild security fixes should go there, to reduce its time-to-upstream :)
-
-Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
+Is this correct? I would think you would want buildPackages pkgconfig in this case.
