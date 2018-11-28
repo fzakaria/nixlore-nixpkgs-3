@@ -1,58 +1,35 @@
-From: "fx-chun" <fx-chun@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ModemManager.service fails to start on nixos-unstable
-Date: Wed, 28 Nov 2018 20:53:04 +0000
-Message-ID: <51187.c442600545@nixpkgs.nixlore.dev>
-In-Reply-To: <51187@nixpkgs.nixlore.dev>
-References: <51187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boohu: 0.10 -> 0.11
+Date: Wed, 28 Nov 2018 21:02:06 +0000
+Message-ID: <51188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51187#issuecomment-442600545
-X-GitHub-Login: fx-chun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51188
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Looks like the unit file the package is generating is invalid:~~ EDIT: service file is valid, nevermind!
+###### Motivation for this change
 
-ModemManager.service (nixos-unstable):
-```
-[Unit]
-Description=Modem Manager
+The boohu package has been updated to version 0.11.
 
-[Service]
-Type=dbus
-BusName=org.freedesktop.ModemManager1
-ExecStart=/nix/store/cgzvb0mv6p73d10yq0q903xw1q68xiaw-modem-manager-1.7.990/sbin/ModemManager
-StandardError=null
-Restart=on-abort
-CapabilityBoundingSet=CAP_SYS_ADMIN
-ProtectSystem=true
-ProtectHome=true
-PrivateTmp=true
-RestrictAddressFamilies=AF_NETLINK AF_UNIX
-NoNewPrivileges=true
+###### Things done
 
-[Install]
-WantedBy=multi-user.target
-Alias=dbus-org.freedesktop.ModemManager1.service
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-ModemManager.service (nixos-stable):
-```
-[Unit]
-Description=Modem Manager
-After=syslog.target
+---
 
-[Service]
-Type=dbus
-BusName=org.freedesktop.ModemManager1
-ExecStart=/nix/store/chnd3lmvqgkm89kqzc5n1x5xjr9kgrbk-ModemManager-1.6.8/sbin/ModemManager
-StandardError=null
-Restart=on-abort
-
-[Install]
-WantedBy=multi-user.target
-Alias=dbus-org.freedesktop.ModemManager1.service
-```
-
-Will look into.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51188
+base-commit: 5c26dc3d8460a747622bffd89139b27762154015
