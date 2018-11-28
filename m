@@ -1,29 +1,19 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
-Date: Wed, 28 Nov 2018 12:35:35 +0000
-Message-ID: <51080.rc237065157@nixpkgs.nixlore.dev>
-In-Reply-To: <51080.rc236949140@nixpkgs.nixlore.dev>
-References: <51080@nixpkgs.nixlore.dev> <51080.rc236949140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc: adapt postInstall hook to embedded-data-files build
+Date: Wed, 28 Nov 2018 12:37:16 +0000
+Message-ID: <51177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#discussion_r237065157
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51177
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/uarray/default.nix b/pkgs/development/python-modules/uarray/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  };
-> +
-> +  checkInputs = [ pytest nbval pytestcov numba ];
-> +  propagatedBuildInputs = [ matchpy numpy astunparse typing-extensions black ];
-> +
-> +  checkPhase = ''
-> +    ${python.interpreter} extract_readme_tests.py
-> +    pytest
+Make sure `pandoc` has its man page installed.
 
-https://stackoverflow.com/questions/39495429/py-test-vs-pytest-command
+(cherry picked from commit b38bfe18c72d7f7ff54729b5537e04b04c1ce00b)
 
-`pytest` is the new way to invoke the command `py.test` since 3.0
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51177
+base-commit: aacc0164222fd8062be76f7359a7295a544ef91f
