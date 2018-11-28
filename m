@@ -1,78 +1,31 @@
-From: "Will Dietz" <github@wdtz.org>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] mtools: 4.0.20 -> 4.0.21
-Date: Wed, 28 Nov 2018 03:10:11 +0000
-Message-ID: <51159.patch.84f7a5ed07e7@nixpkgs.nixlore.dev>
-In-Reply-To: <51159@nixpkgs.nixlore.dev>
-References: <51159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Various cross-compilation fixes
+Date: Wed, 28 Nov 2018 03:10:57 +0000
+Message-ID: <51154.c442303226@nixpkgs.nixlore.dev>
+In-Reply-To: <51154@nixpkgs.nixlore.dev>
+References: <51154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51159/commits/84f7a5ed07e7faf27fc451473467a1e3fe86f40f
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51154#issuecomment-442303226
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* mtools: 4.0.20 -> 4.0.21 (#50993)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51154&attempt_id=da425839-aa53-4ef9-8bec-8758746db8cf)
 
-https://lists.gnu.org/archive/html/info-mtools/2018-11/msg00009.html
+Attempted: freetype, libpfm, wayland
 
-* mtools: homepage is https-capable
-
-(cherry picked from commit 51b526d86e350b4f8086c5f61a2f1bf2ba8b087e)
----
- pkgs/tools/filesystems/mtools/default.nix             | 11 ++++-------
- .../mtools/fix-dos_to_wchar-declaration.patch         | 11 -----------
- 2 files changed, 4 insertions(+), 18 deletions(-)
- delete mode 100644 pkgs/tools/filesystems/mtools/fix-dos_to_wchar-declaration.patch
-
-diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
-index 1cbe48ecee54..de9d1a16fdbc 100644
---- a/pkgs/tools/filesystems/mtools/default.nix
-+++ b/pkgs/tools/filesystems/mtools/default.nix
-@@ -1,17 +1,14 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "mtools-4.0.20";
-+  name = "mtools-4.0.21";
- 
-   src = fetchurl {
-     url = "mirror://gnu/mtools/${name}.tar.bz2";
--    sha256 = "1vcahr9s6zv1hnrx2bgjnzcas2y951q90r1jvvv4q9v5kwfd6qb0";
-+    sha256 = "1kybydx74qgbwpnjvjn49msf8zipchl43d4cq8zzwcyvfkdzw7h2";
-   };
- 
--  # Prevents errors such as "mainloop.c:89:15: error: expected ')'"
--  # Upstream issue https://lists.gnu.org/archive/html/info-mtools/2014-02/msg00000.html
--  patches = [ ./fix-dos_to_wchar-declaration.patch ] ++
--    stdenv.lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
-+  patches = stdenv.lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
- 
-   # fails to find X on darwin
-   configureFlags = stdenv.lib.optional stdenv.isDarwin "--without-x";
-@@ -19,7 +16,7 @@ stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.gnu.org/software/mtools/;
-+    homepage = https://www.gnu.org/software/mtools/;
-     description = "Utilities to access MS-DOS disks";
-     platforms = platforms.unix;
-     license = licenses.gpl3;
-diff --git a/pkgs/tools/filesystems/mtools/fix-dos_to_wchar-declaration.patch b/pkgs/tools/filesystems/mtools/fix-dos_to_wchar-declaration.patch
-deleted file mode 100644
-index 576a14b1cb46..000000000000
---- a/pkgs/tools/filesystems/mtools/fix-dos_to_wchar-declaration.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- mtools-4.0.20.org/charsetConv.c	2018-11-19 10:16:14.183820865 +0000
--+++ mtools-4.0.20/charsetConv.c	2018-11-19 10:15:39.808451465 +0000
--@@ -266,7 +266,7 @@
-- 	free(cp);
-- }
-- 
---int dos_to_wchar(doscp_t *cp, char *dos, wchar_t *wchar, size_t len)
--+int dos_to_wchar(doscp_t *cp, const char *dos, wchar_t *wchar, size_t len)
-- {
-- 	int i;
-- 
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/bhk6vzw9f73ss6q7f8fj87indlqq44p6-openssl-1.0.2q.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/4c2s058z9az4gqm6qpmgv7004ljrhpws-expect-5.45.4.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/hwk5r2wkq3m1zyp6q5xqfgp9nh7jickm-freetype-2.9.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/q56cz2vdpk2ixbnsq5a071ccaxgi28js-readline-6.3p08.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/xjdvzp1l5rka2gh55mwf078yr1l9vxwv-dejagnu-1.6.1.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/vjzvg856fw71ij0r0g8hqn512za74vag-python-2.7.15.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/fci7i864jx1gcq27fj90j9jwp7x0dd2h-libffi-3.2.1.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/d0l2zahr99nczia73bn8kaf934yljvw2-libxml2-2.9.8.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/9jvgk4q91rp881y8zvvp0l1zr2ys4nz1-wayland-1.16.0.drv': 6 dependencies couldn't be built
+error: build of '/nix/store/7jkfrffmj7l43zacn0xlngl8jsbcf164-libpfm-4.10.1.drv', '/nix/store/9jvgk4q91rp881y8zvvp0l1zr2ys4nz1-wayland-1.16.0.drv', '/nix/store/hwk5r2wkq3m1zyp6q5xqfgp9nh7jickm-freetype-2.9.drv' failed
+```
