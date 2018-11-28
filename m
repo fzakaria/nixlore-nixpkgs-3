@@ -1,37 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [18.09] mtools 4.0.18 -> 4.0.21
-Date: Wed, 28 Nov 2018 03:10:06 +0000
-Message-ID: <51159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mtools: add license
+Date: Wed, 28 Nov 2018 03:10:07 +0000
+Message-ID: <51159.patch.9be0cb168b84@nixpkgs.nixlore.dev>
+In-Reply-To: <51159@nixpkgs.nixlore.dev>
+References: <51159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51159/commits/9be0cb168b847fce9936e0a2708cb2c6c4735161
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backports the history to update `mtools`, which is necessary for clean FAT32 boot partitions on `sd-image` based images. See #51158. This will be required for its backport to 18.09.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4f83467ba42b00714f317fd56987fbc6a38b96a1)
 ---
+ pkgs/tools/filesystems/mtools/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Only tested that `sd-image-aarch64` builds correctly.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51159
-base-commit: 6ea49f6f8630eab8824daf3542d11fafcbcd525c
+diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+index e7a9963f6501..f153e59019e3 100644
+--- a/pkgs/tools/filesystems/mtools/default.nix
++++ b/pkgs/tools/filesystems/mtools/default.nix
+@@ -17,10 +17,10 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://www.gnu.org/software/mtools/;
+     description = "Utilities to access MS-DOS disks";
+-    platforms = stdenv.lib.platforms.unix;
+-    maintainers = [ ];
++    platforms = platforms.unix;
++    license = licenses.gpl3;
+   };
+ }
