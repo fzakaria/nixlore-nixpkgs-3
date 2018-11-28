@@ -1,17 +1,22 @@
-From: "DevElCuy" <DevElCuy@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] palemoon: 27.9.4 -> 28.2.1
-Date: Wed, 28 Nov 2018 18:45:02 +0000
-Message-ID: <51161.c442559462@nixpkgs.nixlore.dev>
-In-Reply-To: <51161@nixpkgs.nixlore.dev>
-References: <51161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aminal: init at 0.7.4
+Date: Wed, 28 Nov 2018 18:48:27 +0000
+Message-ID: <51163.c442560582@nixpkgs.nixlore.dev>
+In-Reply-To: <51163@nixpkgs.nixlore.dev>
+References: <51163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51161#issuecomment-442559462
-X-GitHub-Login: DevElCuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51163#issuecomment-442560582
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @develCuy you're missing gconf.
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51163&attempt_id=ddf50046-8acd-4f5f-8514-34ff4c6e97f6)
 
-Just added a note about my troubles with gconf to the description of this PR.
+Attempted: aminal
+
+Partial log (click to expand)
+```
+/nix/store/j13ldjm5fi8vliawpi7q2443s73r5li0-aminal-0.7.4-bin
+```
