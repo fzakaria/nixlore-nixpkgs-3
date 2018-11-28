@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc: adapt postInstall hook to embedded-data-files build
-Date: Wed, 28 Nov 2018 12:37:40 +0000
-Message-ID: <51177.c442432427@nixpkgs.nixlore.dev>
-In-Reply-To: <51177@nixpkgs.nixlore.dev>
-References: <51177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
+Date: Wed, 28 Nov 2018 12:39:10 +0000
+Message-ID: <51080.rc237066157@nixpkgs.nixlore.dev>
+In-Reply-To: <51080.rc236949227@nixpkgs.nixlore.dev>
+References: <51080@nixpkgs.nixlore.dev> <51080.rc236949227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51177#issuecomment-442432427
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#discussion_r237066157
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pandoc
+> diff --git a/pkgs/development/python-modules/perf/default.nix b/pkgs/development/python-modules/perf/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  version = "1.5.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "5aae76e58bd3edd0c50adcc7c16926ebb9ed8c0e5058b435a30d58c6bb0394a8";
+> +  };
+> +
+> +
+
+Fixed. Apologies for missing this one.
