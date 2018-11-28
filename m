@@ -1,35 +1,18 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Mumble doesn't display anything
-Date: Wed, 28 Nov 2018 23:51:09 +0000
-Message-ID: <51196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix FAT32 partition issues on sd-image-based images
+Date: Wed, 28 Nov 2018 23:51:50 +0000
+Message-ID: <51158.c442651262@nixpkgs.nixlore.dev>
+In-Reply-To: <51158@nixpkgs.nixlore.dev>
+References: <51158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51196
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51158#issuecomment-442651262
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When mumble is started, the window is entirely grey. The same happens with both mumble and mumble_git.
-
-cc maintainers @jgeerds @wkennington 
-cc @umazalakain who also experienced this
-
-### Steps to reproduce
-
-`nix-shell -p mumble --run mumble`
-`nix-shell -p mumble_git --run mumble`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 18.09.1436.a7fd4310c0c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1436.a7fd4310c0c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51196
+Also this where this was copy-pasted from should be fixed as well:
+````
+nixos/modules/installer/cd-dvd/iso-image.nix:      mcopy -bpsvm -i "$out" ./* ::
+````
