@@ -1,31 +1,36 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20180812 -> 20181103
-Date: Wed, 28 Nov 2018 19:25:10 +0000
-Message-ID: <51130.c442572705@nixpkgs.nixlore.dev>
-In-Reply-To: <51130@nixpkgs.nixlore.dev>
-References: <51130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aminal: init at 0.7.4
+Date: Wed, 28 Nov 2018 19:26:50 +0000
+Message-ID: <51163.rc237227355@nixpkgs.nixlore.dev>
+In-Reply-To: <51163.patch.9ba423b09a24@nixpkgs.nixlore.dev>
+References: <51163@nixpkgs.nixlore.dev> <51163.patch.9ba423b09a24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130#issuecomment-442572705
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51163#discussion_r237227355
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51130&attempt_id=a93b862e-e836-4d4c-ba9d-0aec240c62a9)
+> diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "liamg";
+> +    repo = "aminal";
+> +    rev = "v${version}";
+> +    sha256 = "0wnzxjlv98pi3gy4hp3d19pwpa4kf1h5rqy03s9bcqdbpb1v1b7v";
+> +  };
+> +
+> +  buildFlagsArray = [ "-ldflags=" "-X ${goPackagePath}/version.Version=${version}" ];
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: x42-plugins
+This should be a string and `buildFlags` instead. There's a subtile but important difference between `buildFlags` and `buildFlagsArray`, the first is a space separated string and the second is a bash array. Until [structured builder attributes](https://github.com/NixOS/nix/commit/6de33a9c675b187437a2e1abbcb290981a89ecb1) are supported by the stdenv it's not possible to pass an array to the builder without a bash snippet. eg.
 
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+```nix
+stdenv.mkDerivation {
+  name = "foo";
+  preBuild = ''
+    buildFlagsArray+=("FOO=bar")
+  '';
+}
 ```
