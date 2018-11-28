@@ -1,27 +1,15 @@
 From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mnist: init at 2018-11-16
-Date: Wed, 28 Nov 2018 07:10:32 +0000
-Message-ID: <50448.rc236961253@nixpkgs.nixlore.dev>
-In-Reply-To: <50448.rc236670030@nixpkgs.nixlore.dev>
-References: <50448@nixpkgs.nixlore.dev> <50448.rc236670030@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 07:13:17 +0000
+Message-ID: <50448.c442343743@nixpkgs.nixlore.dev>
+In-Reply-To: <50448@nixpkgs.nixlore.dev>
+References: <50448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50448#discussion_r236961253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50448#issuecomment-442343743
 X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/machine-learning/mnist/default.nix b/pkgs/data/machine-learning/mnist/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      mkdir -p "$out"
-> +      ln -s "${srcs.train-images}" "$out/${srcs.train-images.name}"
-> +      ln -s "${srcs.train-labels}" "$out/${srcs.train-labels.name}"
-> +      ln -s "${srcs.test-images}" "$out/${srcs.test-images.name}"
-> +      ln -s "${srcs.test-labels}" "$out/${srcs.test-labels.name}"
-> +    '';
-> +    phases = [ "installPhase" ];
-> +    meta = with stdenvNoCC.lib; {
-
-Done
+@c0bw3b What do you think of using `ln` vs `cp`?
