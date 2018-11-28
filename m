@@ -1,19 +1,27 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: newlib is missing hardware floating support
-Date: Wed, 28 Nov 2018 19:43:57 +0000
-Message-ID: <51184.c442579188@nixpkgs.nixlore.dev>
-In-Reply-To: <51184@nixpkgs.nixlore.dev>
-References: <51184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix breaking changes to make-derivation
+Date: Wed, 28 Nov 2018 19:46:16 +0000
+Message-ID: <51183.rc237234457@nixpkgs.nixlore.dev>
+In-Reply-To: <51183.patch.a56fe056ece1@nixpkgs.nixlore.dev>
+References: <51183@nixpkgs.nixlore.dev> <51183.patch.a56fe056ece1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51184#issuecomment-442579188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51183#discussion_r237234457
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On qmk_firmware it is especially difficult, because we will not know ahead of time whether it will need hard float. Some use it and some don't. But it's the same gcc target for both:
+> diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+> @@ -81,28 +81,22 @@ rec {
+> [...]
+>  
+>        fixedOutputDrv = attrs ? outputHash;
+>        noNonNativeDeps = builtins.length (depsBuildTarget ++ depsBuildTargetPropagated
+>                                        ++ depsHostHost ++ depsHostHostPropagated
+>                                        ++ buildInputs ++ propagatedBuildInputs
+>                                        ++ depsTargetTarget ++ depsTargetTargetPropagated) == 0;
+> -      runtimeSensativeIfFixedOutput = fixedOutputDrv -> !noNonNativeDeps;
+> +      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || stdenv.cc == null;
 
-https://github.com/qmk/qmk_firmware/blob/239f02408e219567be060be7e65e92e888304ed0/tmk_core/arm_atsam.mk#L24
-
-Otherwise I suppose we could get the gcc wrapper to just ignore ```-mfloat-abi=hard```? That would be a little bit unexpected but give us some compatibility with old arm-gcc-embedded stuff.
+@ericson2314 Does this preserve the original condition? I'm confused as to whether you want the suffix when you have non-native deps or not?
