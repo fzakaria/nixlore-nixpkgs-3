@@ -1,17 +1,27 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-index: Wrap with nix-env in PATH
-Date: Wed, 28 Nov 2018 05:31:09 +0000
-Message-ID: <51165.r179127775@nixpkgs.nixlore.dev>
-In-Reply-To: <51165@nixpkgs.nixlore.dev>
-References: <51165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
+Date: Wed, 28 Nov 2018 05:42:41 +0000
+Message-ID: <51080.rc236946256@nixpkgs.nixlore.dev>
+In-Reply-To: <51080.rc236902504@nixpkgs.nixlore.dev>
+References: <51080@nixpkgs.nixlore.dev> <51080.rc236902504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51165#pullrequestreview-179127775
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#discussion_r236946256
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  buildInputs = [ glibcLocales ];
+> +  propagatedBuildInputs = [ coverage ipykernel jupyter_client nbformat pytest six ];
+> +
+> +  # tests freeze
+> +  doCheck = false;
+> +
+> +  checkPhase = ''
 
-Reviewed-by: cleverca22 <cleverca22@users.noreply.github.com>
+Awesome :sparkle:
