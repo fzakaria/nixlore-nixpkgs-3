@@ -1,15 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pandoc: adapt postInstall hook to embedded-data-files build
-Date: Wed, 28 Nov 2018 14:09:53 +0000
-Message-ID: <51177.merged.1543414193@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 14:16:08 +0000
+Message-ID: <51177.c442461432@nixpkgs.nixlore.dev>
 In-Reply-To: <51177@nixpkgs.nixlore.dev>
 References: <51177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51177
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51177#issuecomment-442461432
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 2c848ea92d967f761c54e4be45b979b01c1cb738.
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51177&attempt_id=e6ea52c6-2f74-4738-ae96-7a2e2ee9f93d)
+
+Attempted: pandoc
+
+Partial log (click to expand)
+```
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/hzz4wvcp2fid0y04g7fxnvqgv1fmiigm-pandoc-2.2.1/lib  /nix/store/hzz4wvcp2fid0y04g7fxnvqgv1fmiigm-pandoc-2.2.1/bin
+patching script interpreter paths in /nix/store/hzz4wvcp2fid0y04g7fxnvqgv1fmiigm-pandoc-2.2.1
+checking for references to /build in /nix/store/hzz4wvcp2fid0y04g7fxnvqgv1fmiigm-pandoc-2.2.1...
+wrong ELF type
+shrinking RPATHs of ELF executables and libraries in /nix/store/04mb16787qrc42i8anx266a7si4wlk9m-pandoc-2.2.1-data
+strip is /nix/store/h0lbngpv6ln56hjj59i6l77vxq25flbz-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/04mb16787qrc42i8anx266a7si4wlk9m-pandoc-2.2.1-data
+checking for references to /build in /nix/store/04mb16787qrc42i8anx266a7si4wlk9m-pandoc-2.2.1-data...
+/nix/store/hzz4wvcp2fid0y04g7fxnvqgv1fmiigm-pandoc-2.2.1
+```
