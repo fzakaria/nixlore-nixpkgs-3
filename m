@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
-Date: Wed, 28 Nov 2018 22:36:05 +0000
-Message-ID: <51072.c442631670@nixpkgs.nixlore.dev>
-In-Reply-To: <51072@nixpkgs.nixlore.dev>
-References: <51072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 18.2.5 -> 18.2.6
+Date: Wed, 28 Nov 2018 22:37:19 +0000
+Message-ID: <51190.c442632008@nixpkgs.nixlore.dev>
+In-Reply-To: <51190@nixpkgs.nixlore.dev>
+References: <51190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442631670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51190#issuecomment-442632008
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=500738d4-8642-47e0-8a45-7bcb024c4206)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51190&attempt_id=b7a6e8ef-3f40-40d4-be54-8254252caa63)
 
-Attempted: gitaly, gitlab, gitlab-runner, gitlab-shell, gitlab-workhorse
+Attempted: mesa
 
 Partial log (click to expand)
 ```
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/storage/cache
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/storage/cache/memory
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/prometheus/client_model/go
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/matttproud/golang_protobuf_extensions/pbutil
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/client
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/client/auth
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/jsonmessage
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/httputils
-builder for '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed with exit code 29
-error: build of '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed
+cannot build derivation '/nix/store/ylnw33l74qpnbf1cg93d7rm6mzlighvp-libSM-1.2.2.drv': 7 dependencies couldn't be built
+cannot build derivation '/nix/store/zly91mir5nkcll5iyhibw3w7m7xha4pn-python2.7-pathlib2-2.3.2.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/c4jpbg104f46rnva258r1gdj1656jzs9-libXt-1.1.5.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/dcbx4iq6mwy5vxrj4m31wizjb84gxs9l-libarchive-3.3.3.drv': 12 dependencies couldn't be built
+cannot build derivation '/nix/store/g0qyzyxyas96pmsqp77c00lv2a8ixi66-python2.7-pytest-3.9.3.drv': 19 dependencies couldn't be built
+cannot build derivation '/nix/store/19jixgsvjbw19xic9ww7nfq0bbmrn435-cmake-3.12.1.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/664jiirjm99d21d2cs3zfqcd6g7874k2-python2.7-Mako-1.0.7.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/qky04b696w9vdb9gw65jp04kvjcakp98-llvm-6.0.1.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/1kbahkbg5v28a6py1ymxd7l8h3yk00mm-mesa-noglu-18.2.6.drv': 37 dependencies couldn't be built
+error: build of '/nix/store/1kbahkbg5v28a6py1ymxd7l8h3yk00mm-mesa-noglu-18.2.6.drv' failed
 ```
