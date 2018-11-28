@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20180812 -> 20181103
-Date: Wed, 28 Nov 2018 14:41:59 +0000
-Message-ID: <51130.c442470285@nixpkgs.nixlore.dev>
-In-Reply-To: <51130@nixpkgs.nixlore.dev>
-References: <51130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlcheck: init at 1.2
+Date: Wed, 28 Nov 2018 14:42:39 +0000
+Message-ID: <51164.c442470502@nixpkgs.nixlore.dev>
+In-Reply-To: <51164@nixpkgs.nixlore.dev>
+References: <51164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130#issuecomment-442470285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51164#issuecomment-442470502
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51130&attempt_id=aff629d7-ac31-4489-b5b4-781eab268fc1)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51164&attempt_id=cd961c47-75e5-4c77-8dbb-cee9a952cb05)
 
-Attempted: x42-plugins
+Attempted: sqlcheck
 
 Partial log (click to expand)
 ```
-  -o build/balance.so balance.c \
-  -shared -Wl,-Bstatic -Wl,-Bdynamic  -lm
-g++: error: unrecognized command line option '-msse'; did you mean '-fdse'?
-g++: error: unrecognized command line option '-msse2'
-g++: error: unrecognized command line option '-mfpmath=sse'
-make[1]: *** [Makefile:192: build/balance.so] Error 1
-make[1]: Leaving directory '/build/x42-plugins-20181103/balance.lv2'
-make: *** [Makefile:34: balance.lv2] Error 2
-builder for '/nix/store/0xs62sqdfinkkgyfp4wdxs1p0vphag2n-x42-plugins-20181103.drv' failed with exit code 2
-error: build of '/nix/store/0xs62sqdfinkkgyfp4wdxs1p0vphag2n-x42-plugins-20181103.drv' failed
+-- Installing: /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/lib/pkgconfig/gflags.pc
+-- Installing: /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/bin/sqlcheck
+-- Installing: /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/bin/libsqlcheck_library.a
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2
+shrinking /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/bin/sqlcheck
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/lib  /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2/bin
+patching script interpreter paths in /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2
+checking for references to /build in /nix/store/jh4rlxk4d5a99ab4x25bq3gd901zffp7-sqlcheck-1.2...
 ```
