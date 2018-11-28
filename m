@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
-Date: Wed, 28 Nov 2018 20:31:56 +0000
-Message-ID: <48803.c442594215@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 20:32:08 +0000
+Message-ID: <48803.c442594276@nixpkgs.nixlore.dev>
 In-Reply-To: <48803@nixpkgs.nixlore.dev>
 References: <48803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-442594215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#issuecomment-442594276
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=ba5082c3-622e-4e9d-b8e1-bf50d1ed0ef8)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48803&attempt_id=e367822c-6434-4fc4-8123-de7c87258271)
 
-Attempted: c-ares, ncurses, openssl, perl, stdenv, zlib
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: proot
+Attempted: c-ares, ncurses, openssl, perl, proot, stdenv, zlib
 
 Partial log (click to expand)
 ```
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-/nix/store/pnf2j3642cx94bsz21wyz194mv76zivn-c-ares-1.15.0
-/nix/store/ja4av83fr8mnqxamkf7dwy4rw51k0inh-ncurses-6.1
-/nix/store/9vidwdsdm5iawn5law05xy412x3qdbl8-openssl-1.0.2p-bin
-/nix/store/maxij11md81wwwc9nh9c7nz40b7m0n1w-perl-5.28.0
-/nix/store/ljh3mi6z5xdqz92vp99pilq6z242v3na-stdenv-darwin
-/nix/store/xa206623g1r8z56x9qaf2kqzvk5qvrb3-zlib-1.2.11
+stripping (with command strip and flags -S) in /nix/store/sa95f5njr6rglrk6y2sl06h6vpmyqjgl-proot-5.1.0.20171015/bin
+patching script interpreter paths in /nix/store/sa95f5njr6rglrk6y2sl06h6vpmyqjgl-proot-5.1.0.20171015
+checking for references to /build in /nix/store/sa95f5njr6rglrk6y2sl06h6vpmyqjgl-proot-5.1.0.20171015...
+/nix/store/8r7ijp8iqkh6j2f6cw7kazjbsa7a256y-c-ares-1.15.0
+/nix/store/9xhs46vn458874r7im4533d27dhdy6m0-ncurses-6.1
+/nix/store/wprnsc7ifyhdk2iij43dblwf8xg73k2q-openssl-1.0.2p-bin
+/nix/store/svqh993szsgi152vywx5ybyh1k22l5j1-perl-5.28.0
+/nix/store/sa95f5njr6rglrk6y2sl06h6vpmyqjgl-proot-5.1.0.20171015
+/nix/store/f2cjn7937v93q7kq1nxy42z7h2navq0m-stdenv-linux
+/nix/store/q9kcy4r6fw5n2qmnpg4daf8injp7d64g-zlib-1.2.11
 ```
