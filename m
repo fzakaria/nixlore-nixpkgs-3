@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
-Date: Wed, 28 Nov 2018 10:00:13 +0000
-Message-ID: <51122.c442389075@nixpkgs.nixlore.dev>
-In-Reply-To: <51122@nixpkgs.nixlore.dev>
-References: <51122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] swig: fix cross compilation
+Date: Wed, 28 Nov 2018 10:03:16 +0000
+Message-ID: <51172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442389075
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51172
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=d233cc80-ad33-44b4-842e-e327be39b9bb)
+###### Motivation for this change
 
-Attempted: networkmanager
+Fixes https://github.com/NixOS/nixpkgs/issues/51171
 
-Partial log (click to expand)
-```
-cannot build derivation '/nix/store/1yggg5wyy8a5rzz4iw91sygf8n23yq58-vala-0.40.6.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/91vhsc2n1q779sslavz0a2p7n9w8vwya-libical-3.0.4.drv': 16 dependencies couldn't be built
-cannot build derivation '/nix/store/30v5m3k8nm1vg2qiknqbg9msdzlqaivp-libsoup-2.62.2.drv': 10 dependencies couldn't be built
-cannot build derivation '/nix/store/bfchf0clypn1rxw6pgcjqlgn2pjphcs4-modem-manager-1.7.990.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/gg8555gzcf1r2s3fpgqzqjj68mhbsyrz-stoken-0.92.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/q0908m7vcq1ry3nynjcb4b0d082c48fq-bluez-5.50.drv': 15 dependencies couldn't be built
-cannot build derivation '/nix/store/aanc96imv4qymamjln3bci9kww6mcgcx-openconnect-7.08.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/a85rw0f4ngwvynzsl3nd8d5rw38c281z-fix-paths.patch.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/mb9vl3gkcr61638qfnhhnll6c9yz3q8f-network-manager-1.14.4.drv': 34 dependencies couldn't be built
-error: build of '/nix/store/mb9vl3gkcr61638qfnhhnll6c9yz3q8f-network-manager-1.14.4.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51172
+base-commit: 834e7c4f0b46ac499166536551a18c008398a464
