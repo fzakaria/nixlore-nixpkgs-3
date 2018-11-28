@@ -1,24 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Remove static libs using host platform extension
-Date: Wed, 28 Nov 2018 02:08:16 +0000
-Message-ID: <51155.rc236918074@nixpkgs.nixlore.dev>
-In-Reply-To: <51155.patch.64f4eebca706@nixpkgs.nixlore.dev>
-References: <51155@nixpkgs.nixlore.dev> <51155.patch.64f4eebca706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Backport: Ghc 8.4.4 default 18.09
+Date: Wed, 28 Nov 2018 02:09:15 +0000
+Message-ID: <51156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51155#discussion_r236918074
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51156
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -70,7 +70,8 @@ let
->            # Remove static libraries in case dynamic are available.
->            for i in $out/lib/*.a; do
->              name="$(basename "$i")"
-> -            if [ -e "$lib/lib/''${name%.a}.so" ] || [ -e "''${i%.a}.so" ]; then
-> +            ext="${stdenv.hostPlatform.extensions.sharedLibrary}"
-> +            if [ -e "$lib/lib/''${name%.a}$ext" ] || [ -e "''${i%.a}$ext" ]; then
+###### Motivation for this change
 
-You can remove this conditional with ```rm -f``` I think.
+Backporting the minor update to GHC 8.4.4 as the default to 18.09
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51156
+base-commit: 6ea49f6f8630eab8824daf3542d11fafcbcd525c
