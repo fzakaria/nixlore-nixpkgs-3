@@ -1,31 +1,44 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [18.09] php: 7.2.10 -> 7.2.12, 7.1.22 -> 7.1.24 (CVE-2018-17082)
-Date: Wed, 28 Nov 2018 00:47:05 +0000
-Message-ID: <51092.c442275378@nixpkgs.nixlore.dev>
-In-Reply-To: <51092@nixpkgs.nixlore.dev>
-References: <51092@nixpkgs.nixlore.dev>
+Subject: Re: [aarch64] The sd-image-aarch64 FAT32 partition does not pass `fsck`
+Date: Wed, 28 Nov 2018 00:47:43 +0000
+Message-ID: <51150.c442275510@nixpkgs.nixlore.dev>
+In-Reply-To: <51150@nixpkgs.nixlore.dev>
+References: <51150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51092#issuecomment-442275378
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51150#issuecomment-442275510
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51092&attempt_id=5d6092cf-9d07-4fa8-a3e3-5a20f6fc1526)
+With this diff:
 
-Attempted: tests.elk, tests.owncloud
+```diff
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index b6e1d11c2b5..8d0b53efe90 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -128,6 +128,7 @@ in
+         eval $(partx $img -o START,SECTORS --nr 1 --pairs)
+         truncate -s $((SECTORS * 512)) bootpart.img
+         faketime "1970-01-01 00:00:00" mkfs.vfat -i ${config.sdImage.bootPartitionID} -n NIXOS_BOOT bootpart.img
++        fsck.vfat -vn bootpart.img
+ 
+         # Populate the files intended for /boot
+         mkdir boot
+@@ -135,6 +136,9 @@ in
+ 
+         # Copy the populated /boot into the SD image
+         (cd boot; mcopy -bpsvm -i ../bootpart.img ./* ::)
++
++        fsck.vfat -vn bootpart.img
++
+         dd conv=notrunc if=bootpart.img of=$img seek=$START count=$SECTORS
+       '';
+     }) {};
+```
 
-Partial log (click to expand)
-```
-web: exit status 1
-syncing
-web: running command: sync
-web: exit status 0
-test script finished in 67.18s
-cleaning up
-killing web (pid 631)
-vde_switch: EOF on stdin, cleaning up and exiting
-vde_switch: Could not remove ctl dir '/build/vde1.ctl': Directory not empty
-/nix/store/49ri20ffkrwsyq0nn94r4cacl6nw08kb-vm-test-run-owncloud
-```
+I can attest that the failure happens at build time, after using `mcopy` from `mtools` to build the FS, on nixos-unstable, nixos-18.09 and nixos-18.03 as well.
+
+This test probably should be added to the build scripts.
