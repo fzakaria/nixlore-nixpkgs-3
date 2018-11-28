@@ -1,23 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Various cross-compilation fixes
-Date: Wed, 28 Nov 2018 11:14:24 +0000
-Message-ID: <51154.rc237039826@nixpkgs.nixlore.dev>
-In-Reply-To: <51154.rc236914094@nixpkgs.nixlore.dev>
-References: <51154@nixpkgs.nixlore.dev> <51154.rc236914094@nixpkgs.nixlore.dev>
+Subject: Please also add opencascade alongside opencascade-oce
+Date: Wed, 28 Nov 2018 11:15:22 +0000
+Message-ID: <51174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51154#discussion_r237039826
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51174
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-> @@ -62,6 +62,9 @@ in stdenv.mkDerivation rec {
->    doCheck = true;
->  
->    postInstall = glib.flattenInclude + ''
-> +    substituteInPlace $dev/bin/freetype-config \
-> +      --replace ${buildPackages.pkgconfig} ${pkgconfig}
+## Issue description
+Currently the nixpkgs repo supports: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/opencascade/default.nix which is https://repology.org/metapackage/opencascade-oce/versions
+This is different than https://repology.org/metapackage/opencascade/versions
+They provide different functionality, especially for programs like FreeCAD. 
+Could you provide this formula alongside the opencascade-oce formula?
 
-Dealing with `-config` style applications is a different challenge we have to face. This would need some kind of `buildPackage` that points to the host packages.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51174
