@@ -1,31 +1,20 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: Remove static libs using host platform extension
-Date: Wed, 28 Nov 2018 04:39:39 +0000
-Message-ID: <51155.rc236938411@nixpkgs.nixlore.dev>
-In-Reply-To: <51155.rc236918074@nixpkgs.nixlore.dev>
-References: <51155@nixpkgs.nixlore.dev> <51155.rc236918074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] palemoon: 27.9.4 -> 28.2.1
+Date: Wed, 28 Nov 2018 04:44:19 +0000
+Message-ID: <51161.c442318038@nixpkgs.nixlore.dev>
+In-Reply-To: <51161@nixpkgs.nixlore.dev>
+References: <51161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51155#discussion_r236938411
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51161#issuecomment-442318038
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-> @@ -70,7 +70,8 @@ let
->            # Remove static libraries in case dynamic are available.
->            for i in $out/lib/*.a; do
->              name="$(basename "$i")"
-> -            if [ -e "$lib/lib/''${name%.a}.so" ] || [ -e "''${i%.a}.so" ]; then
-> +            ext="${stdenv.hostPlatform.extensions.sharedLibrary}"
-> +            if [ -e "$lib/lib/''${name%.a}$ext" ] || [ -e "''${i%.a}$ext" ]; then
+@develCuy thank you for your contribution!
+- I added `closes #51160` to your description so Github closes that issue automatically when the PR is merged.
+- Please review [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) carefully, the title of your PR should not start with a capital letter.
+- I'll ask the CI to build the package to make sure all good, although we have to figure out if the flags you've mentioned should to be removed.
 
-I'm quite convinced that the conditional code needs to stay:
-```
-$ nix-build -A postgresql -A postgresql.lib`
-# -snip-
-$ ls result/lib/*.a
-result/lib/libpgcommon.a  result/lib/libpgfeutils.a  result/lib/libpgport.a
-```
-Which would be removed if I dropped the conditionals and used `rm -f`.
+@GrahamcOfBorg build palemoon
