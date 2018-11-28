@@ -1,23 +1,35 @@
-From: "cmhe" <cmhe@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run x86 binaries on x86_64 (Exec format error)
-Date: Wed, 28 Nov 2018 21:54:20 +0000
-Message-ID: <51097.c442619298@nixpkgs.nixlore.dev>
-In-Reply-To: <51097@nixpkgs.nixlore.dev>
-References: <51097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sage: fix test timeout and downgraded R tests
+Date: Wed, 28 Nov 2018 21:57:19 +0000
+Message-ID: <51191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51097#issuecomment-442619298
-X-GitHub-Login: cmhe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51191
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I solved it now for me.
+###### Motivation for this change
 
-Instead of using the 'linuxPackages_testing_hardened' 4.20 linux kernel I switched back to 'linuxPackages_4_19' 4.19.2 kernel and now executing 32 binaries work again.
+Hydra build failures. Downgraded R failures actually on release-18.09, but there is no reason they couldn't happen on master too. I'll cherry-pick that to 18.09.
 
-So I guess the hardened kernel does not support executing 32 bit binaries.
+###### Things done
 
-Does it make sense to have some kind of visible warning here?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I normally would not have used the hardened kernel, if that wouldn't have been the only 4.20 version is I get. Its not clear to me when and how those changes in master appear in my nixpkgs/nixos channel (I am on unstable). I would like to use the master branch directly, but I haven't figured out how to best do that yet.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51191
+base-commit: 5c26dc3d8460a747622bffd89139b27762154015
