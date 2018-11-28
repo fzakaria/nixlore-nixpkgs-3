@@ -1,30 +1,30 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sage: don't test the downgraded R
-Date: Wed, 28 Nov 2018 22:15:46 +0000
-Message-ID: <51192.c442625729@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 22:16:07 +0000
+Message-ID: <51192.c442625833@nixpkgs.nixlore.dev>
 In-Reply-To: <51192@nixpkgs.nixlore.dev>
 References: <51192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51192#issuecomment-442625729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51192#issuecomment-442625833
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51192&attempt_id=bdc09884-06c0-44f7-8425-67726b67266e)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51192&attempt_id=8e71415f-f1b5-46ca-8e55-da6c113f4fce)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: sage
+The following builds were skipped because they don't evaluate on x86_64-darwin: sage
 
 Partial log (click to expand)
 ```
 
 a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
+  { nixpkgs.config.allowUnsupportedSystem = true; }
 in configuration.nix to override this.
 
 b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
+  { allowUnsupportedSystem = true; }
 to ~/.config/nixpkgs/config.nix.
 
 
