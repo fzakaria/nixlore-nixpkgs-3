@@ -1,31 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] z3: 4.8.1 -> 4.8.3
-Date: Wed, 28 Nov 2018 04:30:28 +0000
-Message-ID: <51162.c442315944@nixpkgs.nixlore.dev>
-In-Reply-To: <51162@nixpkgs.nixlore.dev>
-References: <51162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlcheck: init at 1.2
+Date: Wed, 28 Nov 2018 04:39:09 +0000
+Message-ID: <51164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51162#issuecomment-442315944
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51164
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51162&attempt_id=55f9bddb-da1c-4e34-ad2c-8fb4ea5ee43e)
+###### Motivation for this change
 
-Attempted: z3
+###### Things done
 
-Partial log (click to expand)
-```
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/96d0m6jmjq47hcgs9wy20hxvvfji2rcr-z3-4.8.3-lib/lib
-patching script interpreter paths in /nix/store/96d0m6jmjq47hcgs9wy20hxvvfji2rcr-z3-4.8.3-lib
-/nix/store/96d0m6jmjq47hcgs9wy20hxvvfji2rcr-z3-4.8.3-lib/lib/libz3.dylib: fixing dylib
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
-patching script interpreter paths in /nix/store/37kzybhqwbjnqklxgv1agn5z02cl5xi1-z3-4.8.3-dev
-strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/fl1lnxwk28fkspv60yk2aizp5qbjm2mf-z3-4.8.3-python/lib
-patching script interpreter paths in /nix/store/fl1lnxwk28fkspv60yk2aizp5qbjm2mf-z3-4.8.3-python
-/nix/store/ja7dd8kx971vrfmvb06q8z8ndbsr4bds-z3-4.8.3
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51164
+base-commit: a5a239ca2d2229e10d35ce2c2c9c31aba7510c8f
