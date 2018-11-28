@@ -1,84 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.frontc: 3.4 -> 3.4.1
-Date: Wed, 28 Nov 2018 06:46:22 +0000
-Message-ID: <51167.patch.75e275f634e3@nixpkgs.nixlore.dev>
-In-Reply-To: <51167@nixpkgs.nixlore.dev>
-References: <51167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Wed, 28 Nov 2018 06:59:52 +0000
+Message-ID: <51122.c442340935@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51167/commits/75e275f634e3ca137378d1d9ceb5c113f22fa0ee
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-442340935
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/frontc/default.nix          | 47 ++++++++++---------
- 1 file changed, 24 insertions(+), 23 deletions(-)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51122&attempt_id=3e4a7041-40b9-4a92-9009-ef69f14de014)
 
-diff --git a/pkgs/development/ocaml-modules/frontc/default.nix b/pkgs/development/ocaml-modules/frontc/default.nix
-index e5330789e262..39ec4c011f85 100644
---- a/pkgs/development/ocaml-modules/frontc/default.nix
-+++ b/pkgs/development/ocaml-modules/frontc/default.nix
-@@ -1,37 +1,38 @@
--{ lib, buildOcaml, fetchurl, ocaml }:
-+{ stdenv, lib, fetchurl, fetchpatch, fetchFromGitHub, ocaml, findlib }:
- 
--if lib.versionAtLeast ocaml.version "4.06"
--then throw "FrontC is not available for OCaml ${ocaml.version}"
--else
-+let
-+  meta_file = fetchurl {
-+    url = https://raw.githubusercontent.com/ocaml/opam-repository/3c191ae9356ca7b3b628f2707cfcb863db42480f/packages/FrontC/FrontC.3.4.1/files/META;
-+    sha256 = "0s2wsinycldk8y5p09xd0hsgbhckhy7bkghzl63bph6mwv64kq2d";
-+  };
-+in
- 
--buildOcaml rec {
--  name = "FrontC";
--  version = "3.4";
-+stdenv.mkDerivation rec {
-+  name = "ocaml${ocaml.version}-FrontC-${version}";
-+  version = "3.4.1";
- 
--  src = fetchurl {
--    url = "http://www.irit.fr/recherches/ARCHI/MARCH/frontc/Frontc-${version}.tgz";
--    sha256 = "16dz153s92dgbw1rrfwbhscy73did87kfmjwyh3qpvs748h1sc4g";
-+  src = fetchFromGitHub {
-+    owner = "BinaryAnalysisPlatform";
-+    repo = "FrontC";
-+    rev = "V_3_4_1";
-+    sha256 = "1dq5nks0c9gsbr1m8k39m1bniawr5hqcy1r8x5px7naa95ch06ak";
-   };
- 
-+  buildInputs = [ ocaml findlib ];
-+
-   meta = with lib; {
--    homepage = https://www.irit.fr/recherches/ARCHI/MARCH/rubrique.php3?id_rubrique=61;
-+    inherit (src.meta) homepage;
-+    inherit (ocaml.meta) platforms;
-     description = "C Parsing Library";
-     license = licenses.lgpl21;
-     maintainers = [ maintainers.maurer ];
-   };
- 
--  meta_file = fetchurl {
--    url = https://raw.githubusercontent.com/ocaml/opam-repository/0f0e610f6499bdf0151e4170411b4f05e4d076d4/packages/FrontC/FrontC.3.4/files/META;
--    sha256 = "1flhvwr01crn7d094kby0418s1m4198np85ymjp3b4maz0n7m2mx";
--  };
--
--  opam_patch = fetchurl {
--    url = https://raw.githubusercontent.com/ocaml/opam-repository/0f0e610f6499bdf0151e4170411b4f05e4d076d4/packages/FrontC/FrontC.3.4/files/opam.patch;
--    sha256 = "0xf83ixx0mf3mznwpwp2mjflii0njdzikhhfxpnms7vhnnmlfzy5";
--  };
--
--  patches = [ opam_patch ];
--  patchFlags = "-p4";
-+  patches = [ (fetchpatch {
-+      url = https://raw.githubusercontent.com/ocaml/opam-repository/3c191ae9356ca7b3b628f2707cfcb863db42480f/packages/FrontC/FrontC.3.4.1/files/opam.patch;
-+      sha256 = "0v4f6740jbj1kxg1y03dzfa3x3gsrhv06wpzdj30gl4ki5fvj4hs";
-+    })
-+  ];
- 
-   makeFlags = "PREFIX=$(out) OCAML_SITE=$(OCAMLFIND_DESTDIR)";
- 
+Attempted: networkmanager
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/1yggg5wyy8a5rzz4iw91sygf8n23yq58-vala-0.40.6.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/91vhsc2n1q779sslavz0a2p7n9w8vwya-libical-3.0.4.drv': 16 dependencies couldn't be built
+cannot build derivation '/nix/store/30v5m3k8nm1vg2qiknqbg9msdzlqaivp-libsoup-2.62.2.drv': 10 dependencies couldn't be built
+cannot build derivation '/nix/store/bfchf0clypn1rxw6pgcjqlgn2pjphcs4-modem-manager-1.7.990.drv': 11 dependencies couldn't be built
+cannot build derivation '/nix/store/gg8555gzcf1r2s3fpgqzqjj68mhbsyrz-stoken-0.92.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/q0908m7vcq1ry3nynjcb4b0d082c48fq-bluez-5.50.drv': 15 dependencies couldn't be built
+cannot build derivation '/nix/store/aanc96imv4qymamjln3bci9kww6mcgcx-openconnect-7.08.drv': 8 dependencies couldn't be built
+cannot build derivation '/nix/store/a85rw0f4ngwvynzsl3nd8d5rw38c281z-fix-paths.patch.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/s0743fi9iizp7pj8qb3g1c9r0pcj1fak-network-manager-1.14.4.drv': 34 dependencies couldn't be built
+error: build of '/nix/store/s0743fi9iizp7pj8qb3g1c9r0pcj1fak-network-manager-1.14.4.drv' failed
+```
