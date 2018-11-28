@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jfsutils: fix cross compilation
-Date: Wed, 28 Nov 2018 00:28:03 +0000
-Message-ID: <51145.rc236900484@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 00:29:23 +0000
+Message-ID: <51145.rc236900753@nixpkgs.nixlore.dev>
 In-Reply-To: <51145.rc236850748@nixpkgs.nixlore.dev>
 References: <51145@nixpkgs.nixlore.dev> <51145.rc236850748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51145#discussion_r236900484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51145#discussion_r236900753
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > + AC_PROG_RANLIB
 > ++AM_PROG_AR
 
-Should be `-p1` unless patchFlags is set: https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L932
+if upstream does not react we can still merge this as is.
