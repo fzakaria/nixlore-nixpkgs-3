@@ -1,27 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bencef" <bencef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] piexif: 1.0.13 -> 1.1.2 (and bunch of other packages)
-Date: Wed, 28 Nov 2018 12:13:16 +0000
-Message-ID: <49409.rc237057722@nixpkgs.nixlore.dev>
-In-Reply-To: <49409.rc236848773@nixpkgs.nixlore.dev>
-References: <49409@nixpkgs.nixlore.dev> <49409.rc236848773@nixpkgs.nixlore.dev>
+Subject: Re: Pharo window freezes on startup
+Date: Wed, 28 Nov 2018 12:23:13 +0000
+Message-ID: <49375.c442428665@nixpkgs.nixlore.dev>
+In-Reply-To: <49375@nixpkgs.nixlore.dev>
+References: <49375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409#discussion_r237057722
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49375#issuecomment-442428665
+X-GitHub-Login: bencef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cairosvg/1_x.nix b/pkgs/development/python-modules/cairosvg/1_x.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  checkInputs = [ nose fontconfig cssselect2 defusedxml pillow tinycss2 ];
-> +
-> +  # Almost all tests just fail. Not sure how to fix them.
-> +  doCheck = false;
-> +
-> +  checkPhase = ''
-> +    FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf nosetests .
+Running a 32bit image with the 32 VM still works.
+The only suspect change I see in the logs is the `mesa` -> `libGLU_combined` move in 0acec7e984ff38b7a296a459ba4b539a3b719c1b
 
-that's even better! We don't want to pull check dependencies we don't need (yet) :+1:
+BTW I do see the windows when it starts up, and can even move them around.  They are just solid black.
