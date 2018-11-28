@@ -1,31 +1,29 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [18.03] libtiff: fix download url
-Date: Wed, 28 Nov 2018 23:49:05 +0000
-Message-ID: <51193.c442650675@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 23:49:20 +0000
+Message-ID: <51193.c442650741@nixpkgs.nixlore.dev>
 In-Reply-To: <51193@nixpkgs.nixlore.dev>
 References: <51193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51193#issuecomment-442650675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51193#issuecomment-442650741
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51193&attempt_id=871cb279-7a1e-4429-997b-d84e5a401289)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51193&attempt_id=40ac4668-6067-4304-b181-5e59332fcfe7)
 
 Attempted: libtiff
 
 Partial log (click to expand)
 ```
-  /nix/store/xgk8y984kz4ha5zrya8a88d2s4dcm5d2-libjpeg-turbo-1.5.3
-  /nix/store/zha5kjbpdiks0w37399sbxnxpj2r3614-zlib-1.2.11
-copying path '/nix/store/kxqm82pkbpwkc8rhic1a6ih4p4js8321-glibc-2.26-131' from 'https://cache.nixos.org'...
-copying path '/nix/store/n2vqwh97dy6p5i93vri7yagj8ascaj00-gcc-7.3.0-lib' from 'https://cache.nixos.org'...
-copying path '/nix/store/xgk8y984kz4ha5zrya8a88d2s4dcm5d2-libjpeg-turbo-1.5.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/mrg5c2765rgcinsmf3p6qj10pm9cx82q-xz-5.2.3' from 'https://cache.nixos.org'...
-copying path '/nix/store/zha5kjbpdiks0w37399sbxnxpj2r3614-zlib-1.2.11' from 'https://cache.nixos.org'...
-copying path '/nix/store/d2hzwshwbb2rab86lqckihw7akqw7ax4-libtiff-4.0.9' from 'https://cache.nixos.org'...
-copying path '/nix/store/rz8187b7j6i7hfzlnmzpckm1rzc3cq6l-libtiff-4.0.9-bin' from 'https://cache.nixos.org'...
-/nix/store/rz8187b7j6i7hfzlnmzpckm1rzc3cq6l-libtiff-4.0.9-bin
+these paths will be fetched (0.38 MiB download, 1.22 MiB unpacked):
+  /nix/store/0pw5xflvkchcgbscli9qhyf025ijr38p-libtiff-4.0.9-bin
+  /nix/store/p0hfz1v6kbfm3si7kz4myyln7aikwwyy-libtiff-4.0.9
+  /nix/store/zwlzkh9kp3fs9aa8mgljv574rs5gbby3-libjpeg-8d
+copying path '/nix/store/zwlzkh9kp3fs9aa8mgljv574rs5gbby3-libjpeg-8d' from 'https://cache.nixos.org'...
+copying path '/nix/store/p0hfz1v6kbfm3si7kz4myyln7aikwwyy-libtiff-4.0.9' from 'https://cache.nixos.org'...
+copying path '/nix/store/0pw5xflvkchcgbscli9qhyf025ijr38p-libtiff-4.0.9-bin' from 'https://cache.nixos.org'...
+/nix/store/0pw5xflvkchcgbscli9qhyf025ijr38p-libtiff-4.0.9-bin
 ```
