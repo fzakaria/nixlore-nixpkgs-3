@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.frontc: 3.4 -> 3.4.1
-Date: Wed, 28 Nov 2018 08:53:27 +0000
-Message-ID: <51167.c442368382@nixpkgs.nixlore.dev>
-In-Reply-To: <51167@nixpkgs.nixlore.dev>
-References: <51167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackett: 0.10.446 -> 0.10.471
+Date: Wed, 28 Nov 2018 08:55:40 +0000
+Message-ID: <51168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51167#issuecomment-442368382
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51168
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51167&attempt_id=82a23d91-071e-48d8-9d0b-5699e0c34327)
+###### Motivation for this change
 
-Attempted: libbap
+Multiple trackers corrections
 
-Partial log (click to expand)
-```
-[ 55%] Updating X86GenDAGISel.inc...
-[ 55%] Building X86GenFastISel.inc...
-[ 55%] Updating X86GenFastISel.inc...
-[ 55%] Building X86GenCallingConv.inc...
-[ 55%] Updating X86GenCallingConv.inc...
-[ 55%] Building X86GenSubtargetInfo.inc...
-building of '/nix/store/68ks2xi46agjxg5cs5z0rhl5y7qa84js-llvm-3.8.1.drv' timed out after 3600 seconds
-cannot build derivation '/nix/store/rm1wcgijmk0n1n4kxyp1v4xm30lfk0v6-ocaml4.05.0-bap-1.4.0.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/8g8qf227kfz35k4hh70bn0y0c8sdw0q8-libbap-master-2018-03-01.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/8g8qf227kfz35k4hh70bn0y0c8sdw0q8-libbap-master-2018-03-01.drv' failed
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51168
+base-commit: d209180c78903dd563a317a0fd34076f66c5e159
