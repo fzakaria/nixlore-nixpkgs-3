@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport: Ghc 8.4.4 default 18.09
-Date: Wed, 28 Nov 2018 06:36:38 +0000
-Message-ID: <51156.c442336526@nixpkgs.nixlore.dev>
-In-Reply-To: <51156@nixpkgs.nixlore.dev>
-References: <51156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/jenkins-job-builder: improve error handling and add accessTokenFile option
+Date: Wed, 28 Nov 2018 06:44:20 +0000
+Message-ID: <51166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51156#issuecomment-442336526
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51166
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51156&attempt_id=dbaef26e-4330-406f-84db-73bd725471b6)
+###### Motivation for this change
+* stop reloadScript on error
+* add accessTokenFile option. This new option allows storing the secret access token outside the world readable Nix store.
 
-The following builds were skipped because they don't evaluate on aarch64-linux: haskellPackages.hnix
+###### Things done
 
-Partial log (click to expand)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
+---
 
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51166
+base-commit: 243417fa44136184b273932de5d3a45d16c7016e
