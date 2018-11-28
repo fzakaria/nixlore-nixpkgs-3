@@ -1,39 +1,37 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] treewide: cross-fixes
-Date: Wed, 28 Nov 2018 13:32:20 +0000
-Message-ID: <51180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] xorg.libX11: fix cross
+Date: Wed, 28 Nov 2018 13:32:21 +0000
+Message-ID: <51180.patch.602efddc24de@nixpkgs.nixlore.dev>
+In-Reply-To: <51180@nixpkgs.nixlore.dev>
+References: <51180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180/commits/602efddc24de418c96f03e3d5af4f39a1845da3a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes xorg and luasocket cross builds.
-
-Perl code could be deduplicated but not sure if worth the hassle.
-
-Fixes #51178
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/overrides.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51180
-base-commit: 5987c5c694f3910e308beda967192cccf9a63610
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 8f4c251335a9..94e19d921170 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -1,5 +1,5 @@
+ { abiCompat ? null,
+-  stdenv, makeWrapper, lib, fetchurl, fetchpatch,
++  stdenv, makeWrapper, lib, fetchurl, fetchpatch, buildPackages,
+ 
+   automake, autoconf, libtool, intltool, mtdev, libevdev, libinput,
+   python, freetype, tradcpp, fontconfig,
+@@ -98,6 +98,7 @@ self: super:
+     outputs = [ "out" "dev" "man" ];
+     configureFlags = attrs.configureFlags or []
+       ++ malloc0ReturnsNullCrossFlag;
++    depsBuildBuild = [ buildPackages.stdenv.cc ];
+     preConfigure = ''
+       sed 's,^as_dummy.*,as_dummy="\$PATH",' -i configure
+     '';
