@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/roundcube: add roundcube module
-Date: Wed, 28 Nov 2018 14:44:06 +0000
-Message-ID: <48049.rc237111693@nixpkgs.nixlore.dev>
+Date: Wed, 28 Nov 2018 14:48:17 +0000
+Message-ID: <48049.rc237113469@nixpkgs.nixlore.dev>
 In-Reply-To: <48049.patch.1262a5ca975b@nixpkgs.nixlore.dev>
 References: <48049@nixpkgs.nixlore.dev> <48049.patch.1262a5ca975b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48049#discussion_r237111693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48049#discussion_r237113469
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
 > @@ -0,0 +1,146 @@
 > [...]
-> +    services.postgresql = mkIf (cfg.database.host == "localhost") {
-> +      enable = true;
+> +      };
 > +    };
 > +
-> +    services.phpfpm.poolConfigs.${cfg.hostName} = ''
-> +      listen = /run/phpfpm/roundcube
-> +      listen.owner = nginx
-> +      listen.group = nginx
+> +    plugins = mkOption {
+> +      type = types.listOf types.str;
+> +      default = [];
+> +      description = ''
+> +        List of roundcube plugins to enable.
 
-This might trigger the same issue as https://github.com/NixOS/nixpkgs/issues/48881, if nginx is not enabled.
+```suggestion
+        List of roundcube plugins to enable. Currently, only those directly shipped with Roundcube are supported.
+```
 
-Until we have something like https://github.com/NixOS/nixpkgs/issues/22067, we probably just want to always enable nginx (and document that).
+This currently seems to only influence the plugin list in `config.inc.php`.
+
+Being able to add external modules can be done in a followup PR, but we should still document that.
