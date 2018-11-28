@@ -1,31 +1,28 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sage: don't test the downgraded R
-Date: Wed, 28 Nov 2018 22:16:07 +0000
-Message-ID: <51192.c442625833@nixpkgs.nixlore.dev>
-In-Reply-To: <51192@nixpkgs.nixlore.dev>
-References: <51192@nixpkgs.nixlore.dev>
+Subject: Re: newlib is missing hardware floating support
+Date: Wed, 28 Nov 2018 22:16:17 +0000
+Message-ID: <51184.c442625891@nixpkgs.nixlore.dev>
+In-Reply-To: <51184@nixpkgs.nixlore.dev>
+References: <51184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51192#issuecomment-442625833
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51184#issuecomment-442625891
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51192&attempt_id=8e71415f-f1b5-46ca-8e55-da6c113f4fce)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: sage
-
-Partial log (click to expand)
+```diff
+--- a/config.sub
++++ b/config.sub
+@@ -1507,6 +1507,8 @@ case $os in
+                ;;
+        none)
+                ;;
++       none-eabi | none-eabihf | none-gnueabi | none-gnueabihf)
++               ;;
+        *-eabi)
+                ;;
+        *)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+makes GNU Config a bit more flexible. But the long term politics of reconciling the LLVM and GNU approach is still needed.
