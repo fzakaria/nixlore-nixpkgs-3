@@ -1,86 +1,31 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ilmbase: fix cross
-Date: Wed, 28 Nov 2018 13:32:28 +0000
-Message-ID: <51180.patch.694b4d29e1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <51180@nixpkgs.nixlore.dev>
-References: <51180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix efivar cross compilation
+Date: Wed, 28 Nov 2018 13:33:54 +0000
+Message-ID: <51175.c442448026@nixpkgs.nixlore.dev>
+In-Reply-To: <51175@nixpkgs.nixlore.dev>
+References: <51175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180/commits/694b4d29e1d0e4c86d497da437a3eed90910a7db
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51175#issuecomment-442448026
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/ilmbase/cross.patch | 35 +++++++++++++++++++
- .../development/libraries/ilmbase/default.nix |  7 ++--
- 2 files changed, 39 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/ilmbase/cross.patch
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51175&attempt_id=b5c8e93a-0991-494c-868e-b42086e9746c)
 
-diff --git a/pkgs/development/libraries/ilmbase/cross.patch b/pkgs/development/libraries/ilmbase/cross.patch
-new file mode 100644
-index 000000000000..207a440a0d85
---- /dev/null
-+++ b/pkgs/development/libraries/ilmbase/cross.patch
-@@ -0,0 +1,35 @@
-+From: Helmut Grohne <>
-+Subject: compile build tools with the build architecture compiler
-+
-+Patch-Source: https://github.com/openexr/openexr/issues/221
-+
-+Index: ilmbase-2.2.0/configure.ac
-+===================================================================
-+--- ilmbase-2.2.0.orig/configure.ac
-++++ ilmbase-2.2.0/configure.ac
-+@@ -28,6 +28,7 @@
-+ AC_PROG_LN_S
-+ AC_PROG_LIBTOOL
-+ AC_PROG_MAKE_SET
-++AX_PROG_CXX_FOR_BUILD
-+ 
-+ dnl
-+ dnl PKGCONFIG preparations
-+Index: ilmbase-2.2.0/Half/Makefile.am
-+===================================================================
-+--- ilmbase-2.2.0.orig/Half/Makefile.am
-++++ ilmbase-2.2.0/Half/Makefile.am
-+@@ -17,9 +17,11 @@
-+ 
-+ CLEANFILES = eLut eLut.h toFloat toFloat.h
-+ 
-+-eLut_SOURCES = eLut.cpp
-++eLut$(EXEEXT): eLut.cpp
-++	$(CXX_FOR_BUILD) $(CXXFLAGS_FOR_BUILD) $< -o $@
-+ 
-+-toFloat_SOURCES = toFloat.cpp
-++toFloat$(EXEEXT): toFloat.cpp
-++	$(CXX_FOR_BUILD) $(CXXFLAGS_FOR_BUILD) $< -o $@
-+ 
-+ eLut.h:	eLut
-+ 	./eLut > eLut.h
-diff --git a/pkgs/development/libraries/ilmbase/default.nix b/pkgs/development/libraries/ilmbase/default.nix
-index 3989e941b6b2..98370f52e183 100644
---- a/pkgs/development/libraries/ilmbase/default.nix
-+++ b/pkgs/development/libraries/ilmbase/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, automake, autoconf, libtool, which }:
-+{ stdenv, fetchurl, buildPackages, automake, autoconf, libtool, which }:
- 
- stdenv.mkDerivation rec {
-   name = "ilmbase-${version}";
-@@ -16,11 +16,12 @@ stdenv.mkDerivation rec {
-     ./bootstrap
-   '';
- 
--  buildInputs = [ automake autoconf libtool which ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  nativeBuildInputs = [ automake autoconf libtool which ];
- 
-   NIX_CFLAGS_LINK = [ "-pthread" ];
- 
--  patches = [ ./bootstrap.patch ];
-+  patches = [ ./bootstrap.patch ./cross.patch ];
- 
-   # fails 1 out of 1 tests with
-   # "lt-ImathTest: testBoxAlgo.cpp:892: void {anonymous}::boxMatrixTransform(): Assertion `b21 == b2' failed"
+Attempted: efivar
+
+Partial log (click to expand)
+```
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/c21y9zad6975rpbmdjq0ii2rnf7alq9n-efivar-36-dev/lib
+patching script interpreter paths in /nix/store/c21y9zad6975rpbmdjq0ii2rnf7alq9n-efivar-36-dev
+checking for references to /build in /nix/store/c21y9zad6975rpbmdjq0ii2rnf7alq9n-efivar-36-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/8rbims328shy7c2a0hfsd1d4gig45n6f-efivar-36-man
+gzipping man pages under /nix/store/8rbims328shy7c2a0hfsd1d4gig45n6f-efivar-36-man/share/man/
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/8rbims328shy7c2a0hfsd1d4gig45n6f-efivar-36-man
+checking for references to /build in /nix/store/8rbims328shy7c2a0hfsd1d4gig45n6f-efivar-36-man...
+/nix/store/3b488kh5i63l1hywnv3nmr8k05bwx4jm-efivar-36-bin
+```
