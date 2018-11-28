@@ -1,31 +1,33 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Various cross-compilation fixes
-Date: Wed, 28 Nov 2018 01:48:32 +0000
-Message-ID: <51154.c442287408@nixpkgs.nixlore.dev>
-In-Reply-To: <51154@nixpkgs.nixlore.dev>
-References: <51154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.uarray: init at 0.4
+Date: Wed, 28 Nov 2018 01:49:27 +0000
+Message-ID: <51080.c442287577@nixpkgs.nixlore.dev>
+In-Reply-To: <51080@nixpkgs.nixlore.dev>
+References: <51080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51154#issuecomment-442287408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51080#issuecomment-442287577
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unexpected error: command failed with exit code 1 on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51154&attempt_id=597008e8-9b6e-4c1c-80e7-bbfc54698486)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51080&attempt_id=b9d039d0-92aa-4b5b-940f-266291ff25bd)
 
-Attempted: freetype, libpfm, wayland
+Attempted: python2.pkgs.astunparse, python3.pkgs.astunparse, python2.pkgs.nbval, python3.pkgs.nbval, python2.pkgs.multiset, python3.pkgs.multiset, python3.pkgs.matchpy, python2.pkgs.hopcroftkarp, python3.pkgs.hopcroftkarp, python3.pkgs.pytest-mypy, python2.pkgs.perf, python3.pkgs.perf
+
+The following builds were skipped because they don't evaluate on x86_64-linux: python2.pkgs.matchpy, python2.pkgs.uarray, python3.pkgs.uarray
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/krqp3zpym4l4dyzi874mfqfnxghgh9rb-openssl-1.0.2q.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/018wc0ckbi6qi8yrx2g67chb67hkx809-expect-5.45.4.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/ql5cn68lhj4wqfy61rnifzmarbp2bnb3-freetype-2.9.drv': 8 dependencies couldn't be built
-cannot build derivation '/nix/store/k11nfl656vacnzrd7768114b8rf8kril-readline-6.3p08.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/zf3pw47barhsmd8rpcd8rslzr7cb2gic-dejagnu-1.6.1.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/yhnbnlijqfa48p4x3c8x60jg2m0l3phw-libffi-3.2.1.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/8h8iinyvbcmsvgqkw1mwbvm094pafgqh-python-2.7.15.drv': 11 dependencies couldn't be built
-cannot build derivation '/nix/store/9aagphgv9n09hjcxgix7d04wgrpafzka-libxml2-2.9.8.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/fs56h4isaapmdmd60kghfmcm12bgxvx9-wayland-1.16.0.drv': 6 dependencies couldn't be built
-error: build of '/nix/store/3ck7z0f50s2qk2x6wdq44c53nxqqzyd5-libpfm-4.10.1.drv', '/nix/store/fs56h4isaapmdmd60kghfmcm12bgxvx9-wayland-1.16.0.drv', '/nix/store/ql5cn68lhj4wqfy61rnifzmarbp2bnb3-freetype-2.9.drv' failed
+/nix/store/arh1h4dz8gnq2pkvkzrmhxslmln1zsrh-python2.7-nbval-0.9.1
+/nix/store/i6csh64xn36rm459rxkaxbg0ipkjppmv-python3.7-nbval-0.9.1
+/nix/store/315f1lyiqal9xa620145bvz582r2liaa-python2.7-multiset-2.1.1
+/nix/store/lz5qvbyw7isfkxkhinwnrqa1wr32fi54-python3.7-multiset-2.1.1
+/nix/store/rdslk68v5ngc978cbwgqxfkdk80jq8zp-python3.7-matchpy-0.4.6
+/nix/store/lvjdlhh1aplgbrzar1ycv1y51wps9dld-python2.7-hopcroftkarp-1.2.4
+/nix/store/47q56s8m2zvs22pb8izrq735r9ri7fai-python3.7-hopcroftkarp-1.2.4
+/nix/store/xnwdhlfsxyhmxj9dgr6nm6p47b1d3w2k-python3.7-pytest-mypy-0.3.2
+/nix/store/lzkb6rd6z4n9d2nq4gak2j1wyh5xhsxi-python2.7-perf-1.5.1
+/nix/store/lg5nf6rh4s83p600xgxia4kqhvvjxjdq-python3.7-perf-1.5.1
 ```
