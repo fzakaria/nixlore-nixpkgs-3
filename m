@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql parallel builds fail on Darwin
-Date: Wed, 28 Nov 2018 00:43:02 +0000
-Message-ID: <51093.c442274570@nixpkgs.nixlore.dev>
-In-Reply-To: <51093@nixpkgs.nixlore.dev>
-References: <51093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: disable parallel building on Darwin
+Date: Wed, 28 Nov 2018 00:44:24 +0000
+Message-ID: <51142.c442274824@nixpkgs.nixlore.dev>
+In-Reply-To: <51142@nixpkgs.nixlore.dev>
+References: <51142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51093#issuecomment-442274570
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51142#issuecomment-442274824
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see what you mean. It could indeed be something different, and if we see it again after disabling parallel builds I'm more than happy to be reverted, but I think it's worth a shot, given what @endgame says.
+At least ofborg seems to agree.
