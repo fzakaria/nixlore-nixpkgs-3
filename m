@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi: init at 0.16.2
-Date: Wed, 28 Nov 2018 01:12:56 +0000
-Message-ID: <49633.merged.1543367576@nixpkgs.nixlore.dev>
-In-Reply-To: <49633@nixpkgs.nixlore.dev>
-References: <49633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-with-extensions: fix insiders build
+Date: Wed, 28 Nov 2018 04:25:58 +0000
+Message-ID: <49717.c442315271@nixpkgs.nixlore.dev>
+In-Reply-To: <49717@nixpkgs.nixlore.dev>
+References: <49717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49633
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49717#issuecomment-442315271
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08699733bbf38cb2ab587688db727e0fd8b83cce.
+Can you explain what problem are you trying to solve? How to reproduce the build failure?
