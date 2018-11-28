@@ -1,21 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
-Date: Wed, 28 Nov 2018 01:24:31 +0000
-Message-ID: <50900.c442282508@nixpkgs.nixlore.dev>
-In-Reply-To: <50900@nixpkgs.nixlore.dev>
-References: <50900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gettext: remove cross suffix from envHook
+Date: Wed, 28 Nov 2018 01:36:22 +0000
+Message-ID: <50881.c442285065@nixpkgs.nixlore.dev>
+In-Reply-To: <50881@nixpkgs.nixlore.dev>
+References: <50881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-442282508
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50881#issuecomment-442285065
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Absolutely pure software is useless as it has no side effects
+> I believe a note on pkgconfig should be added somewhere. If pkgconfig is used just for compiling (ie autoconf), it should go into nativeBuildInputs. On the other hand, if it is a library which generates .pc, than it should go into propagatedNativeBuildInputs because there will be a ref to pkgconfig.
 
-I'm talking not about the software itself, I'm talking about the software build where we have explicitly defined dependencies and an isolated environment to provide a working build result in the end.
-
-My point is that relying on an external, not explicitly defined package to make your python bindings work is needed and I think that's a problem (that's basically the detail I'm criticising) :)
-
-But it's getting late now, please let me write an answer tomorrow :)
+I don't think it's worth propagating pkgconfig. There are multiple ways to resolve libraries, so just because a package supports pkgconfig, doesn't mean it won't also support .cmake or plain old LDFLAGS.
