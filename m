@@ -1,32 +1,31 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cups: fix cross
-Date: Wed, 28 Nov 2018 13:32:25 +0000
-Message-ID: <51180.patch.adaffa3c0107@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ssmtp: fix cross
+Date: Wed, 28 Nov 2018 13:32:26 +0000
+Message-ID: <51180.patch.b014cdd2928c@nixpkgs.nixlore.dev>
 In-Reply-To: <51180@nixpkgs.nixlore.dev>
 References: <51180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180/commits/adaffa3c0107f38753a32e31985ea7be04c5b8b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180/commits/b014cdd2928c37ad68149428a7d5b87962ea1c22
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/cups/default.nix | 2 ++
+ pkgs/tools/networking/ssmtp/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index 38ad73d01600..227886e126fc 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -60,7 +60,9 @@ stdenv.mkDerivation rec {
-     ++ optional (libpaper != null) "--enable-libpaper"
-     ++ optional stdenv.isDarwin "--disable-launchd";
+diff --git a/pkgs/tools/networking/ssmtp/default.nix b/pkgs/tools/networking/ssmtp/default.nix
+index 24e96491f9d8..4c906812f64d 100644
+--- a/pkgs/tools/networking/ssmtp/default.nix
++++ b/pkgs/tools/networking/ssmtp/default.nix
+@@ -26,6 +26,8 @@ stdenv.mkDerivation {
+       sed -e '/INSTALLED_CONFIGURATION_FILE/d' \
+           -e 's|/lib/sendmail|$(TMPDIR)/sendmail|' \
+           -i Makefile
++      substituteInPlace Makefile \
++        --replace '$(INSTALL) -s' '$(INSTALL) -s --strip-program $(STRIP)'
+     '';
  
-+  # AR has to be an absolute path
-   preConfigure = ''
-+    export AR="${getBin stdenv.cc.bintools.bintools}/bin/${stdenv.cc.targetPrefix}ar"
-     configureFlagsArray+=(
-       # Put just lib/* and locale into $lib; this didn't work directly.
-       # lib/cups is moved back to $out in postInstall.
+   installFlags = "etcdir=$(out)/etc";
