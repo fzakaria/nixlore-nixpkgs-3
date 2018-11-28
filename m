@@ -1,22 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postgresql parallel builds fail on Darwin
-Date: Wed, 28 Nov 2018 02:09:21 +0000
-Message-ID: <51093.c442291514@nixpkgs.nixlore.dev>
-In-Reply-To: <51093@nixpkgs.nixlore.dev>
-References: <51093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-reparent: init at 2018-11-27
+Date: Wed, 28 Nov 2018 02:14:58 +0000
+Message-ID: <51157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51093#issuecomment-442291514
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51157
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@endgame I think that's indeed what's happening. Starting in 9.1.0 (postgres/postgres@19e231bb) this is in the postgres codebase:
+###### Motivation for this change
 
-```
-./src/interfaces/ecpg/compatlib/Makefile:       $(MAKE) -C $(top_builddir)/src/interfaces/ecpg/pgtypeslib all
-./src/interfaces/ecpg/ecpglib/Makefile: $(MAKE) -C $(top_builddir)/src/interfaces/ecpg/pgtypeslib all
-```
+###### Things done
 
-If both of these end up happening in parallel then they would race over libpgtypes.a. Can you pass this back to upstream? I can't easily reply to the existing thread...
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51157
+base-commit: 8231e7181b285cfc8c53bcd3c433455a7079135b
