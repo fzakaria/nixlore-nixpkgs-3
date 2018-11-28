@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] palemoon: 27.9.4 -> 28.2.1
-Date: Wed, 28 Nov 2018 19:29:42 +0000
-Message-ID: <51161.c442574235@nixpkgs.nixlore.dev>
-In-Reply-To: <51161@nixpkgs.nixlore.dev>
-References: <51161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-plugins: 20180812 -> 20181103
+Date: Wed, 28 Nov 2018 19:31:31 +0000
+Message-ID: <51130.c442574878@nixpkgs.nixlore.dev>
+In-Reply-To: <51130@nixpkgs.nixlore.dev>
+References: <51130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51161#issuecomment-442574235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51130#issuecomment-442574878
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51161&attempt_id=a6247d6d-0bea-4997-9dac-2dd74d369f61)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51130&attempt_id=181fbdec-a7d7-42fd-a1fa-e3d43d68c06b)
 
-Attempted: palemoon
+Attempted: x42-plugins
 
 Partial log (click to expand)
 ```
- 0:19.14 DEBUG: int main() {
- 0:19.14 DEBUG: pthread_create()
- 0:19.14 DEBUG: ; return 0; }
- 0:19.14 DEBUG: configure: error:  --with-pthreads specified for a system without pthread support
- 0:19.14 ERROR: old-configure failed
- 0:19.19 *** Fix above errors and then restart with\
- 0:19.19                "/nix/store/2rnw4pxq934hf0yazdrszs91rf7v7kjg-gnumake-4.2.1/bin/make -f client.mk build"
- 0:19.19 make: *** [client.mk:378: configure] Error 1
-builder for '/nix/store/75zdw7amparpj4k42zlb61ym4jqi5ydi-palemoon-28.2.1.drv' failed with exit code 2
-error: build of '/nix/store/75zdw7amparpj4k42zlb61ym4jqi5ydi-palemoon-28.2.1.drv' failed
+shrinking /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/bin/x42-fat1
+shrinking /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/bin/x42-scope
+shrinking /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/bin/x42-meter
+shrinking /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/bin/x42-fil4
+gzipping man pages under /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/share/man/
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/lib  /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103/bin
+patching script interpreter paths in /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103
+checking for references to /build in /nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103...
+/nix/store/s4za4kmw6m422pgn0ipzxj9y4aspfpfn-x42-plugins-20181103
 ```
