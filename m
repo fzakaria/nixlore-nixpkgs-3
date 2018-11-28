@@ -1,46 +1,28 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "svanderburg" <svanderburg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chmod cannot operate on dangling symlink
-Date: Wed, 28 Nov 2018 19:24:04 +0000
-Message-ID: <51025.c442572350@nixpkgs.nixlore.dev>
-In-Reply-To: <51025@nixpkgs.nixlore.dev>
-References: <51025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] Mobile updates
+Date: Wed, 28 Nov 2018 19:50:07 +0000
+Message-ID: <50596.c442581216@nixpkgs.nixlore.dev>
+In-Reply-To: <50596@nixpkgs.nixlore.dev>
+References: <50596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025#issuecomment-442572350
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-442581216
+X-GitHub-Login: svanderburg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hitting this too on a freshly booted VBox OVA of nixos-unstable when I try my first nixos-rebuild.
-Nothing special in my config, just the default `configuration.nix` of the demo VM + some keymap/locale/xserver resolution settings.
+@Ericson2314 I now started investigating whether I can separate the androidndkPackages from androidenv (on the upstream master branch).
 
-```shell
-# nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 19.03pre159818.bac76e8a9ef (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+The idea is that I first try to separate it and check whether the functionality still works (e.g. whether there are no regressions). If this succeeds, then I apply the patches that provide my new SDK implementation. Finally, I will fix the androidndk packages to work with the NDK bundled with the new SDK implementation (version 18b).
 
-# nixos-rebuild boot
-building Nix...
-building the system configuration...
-[...]
-building '/nix/store/6jn1j9ryxrdvbi01nazakzx3s8yj5a8x-set-environment.drv'...
-building '/nix/store/w4lrzblw5q2g747lnpkirkf24ddh9dib-nixos-19.03pre159472.80738ed9dc0.drv'...
-chmod: cannot operate on dangling symlink '/nix/store/fas87vgv43ryxnmkilrkm0bg963rs7kx-nixos-19.03pre159472.80738ed9dc0/nixos'
-builder for '/nix/store/w4lrzblw5q2g747lnpkirkf24ddh9dib-nixos-19.03pre159472.80738ed9dc0.drv' failed with exit code 1
-building '/nix/store/h90ghh3jar3ng6dh7r8ids7rkza9nkk3-etc-profile.drv'...
-cannot build derivation '/nix/store/ayhky4w3hvsn118f0169rv1wdzi216fj-local-cmds.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/pfz685ixkdx9phny0iv9m610xqnicnz2-stage-2-init.sh.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/lvmbmv94mh5sn4swnximvnh74b7n3z2h-nixos-system-nixos-19.03pre159472.80738ed9dc0.drv': 1 dependencies couldn't be built
-error: build of '/nix/store/lvmbmv94mh5sn4swnximvnh74b7n3z2h-nixos-system-nixos-19.03pre159472.80738ed9dc0.drv' failed
+Is there simple way to test how this cross compiling stuff works? I noticed that there is `bionic` in `all-packages.nix`, but I can't seem to build it by running:
 
-# echo $NIX_PATH
-/root/.nix-defexpr/channels:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels
+```bash
+$ nix-build -A bionic
 ```
+The above command throws an assertion error.
 
-All paths in my NIX_PATH points to an existing directory.
+I probably need to supply a bunch of cross compiling parameters, but from the documentation it is not clear to me how I can, for example, build on my `x86_64-linux` system a `bionic` implementation for ARM or x86_64 (or whatever targets are supported).
+
+Is there simple testcase that I can run to make `bionic` build properly?
