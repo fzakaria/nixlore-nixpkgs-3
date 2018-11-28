@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chmod cannot operate on dangling symlink
-Date: Wed, 28 Nov 2018 23:58:07 +0000
-Message-ID: <51025.c442652575@nixpkgs.nixlore.dev>
-In-Reply-To: <51025@nixpkgs.nixlore.dev>
-References: <51025@nixpkgs.nixlore.dev>
+Subject: Re: Add option to make dhcpcd non-blocking
+Date: Wed, 28 Nov 2018 23:59:12 +0000
+Message-ID: <50930.c442652807@nixpkgs.nixlore.dev>
+In-Reply-To: <50930@nixpkgs.nixlore.dev>
+References: <50930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025#issuecomment-442652575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50930#issuecomment-442652807
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-May be related to @zimbatm's changes wrt channels and stuff? Just a guess though.
+This has been discussed in #44524 already
