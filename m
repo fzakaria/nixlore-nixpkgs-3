@@ -1,48 +1,49 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/26] oneko: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:00 +0000
-Message-ID: <51205.patch.a858113076b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/26] xcruiser: add setup hook
+Date: Thu, 29 Nov 2018 02:20:01 +0000
+Message-ID: <51205.patch.3d3f87365c16@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/a858113076b9012664237eb619b9289936b187a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/3d3f87365c160f27bd6d1455ef1bd3fc4cebe915
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplifies some things here.
+Cleans things up a bit here.
 ---
- pkgs/applications/misc/oneko/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/xcruiser/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/oneko/default.nix b/pkgs/applications/misc/oneko/default.nix
-index e1cc70e42779..311f093ba6d8 100644
---- a/pkgs/applications/misc/oneko/default.nix
-+++ b/pkgs/applications/misc/oneko/default.nix
+diff --git a/pkgs/applications/misc/xcruiser/default.nix b/pkgs/applications/misc/xcruiser/default.nix
+index 3a25147971a9..945072ce026e 100644
+--- a/pkgs/applications/misc/xcruiser/default.nix
++++ b/pkgs/applications/misc/xcruiser/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, xorg, xlibsWrapper }:
-+{ stdenv, fetchurl, imake, gccmakedep, xlibsWrapper }:
+-{ stdenv, fetchurl, gccmakedep, xorg }:
++{ stdenv, fetchurl, gccmakedep, xorg, imake, libXt, libXaw, libXpm, libXext }:
  
- stdenv.mkDerivation rec {
-   version = "1.2.sakura.5";
-@@ -8,14 +8,11 @@ stdenv.mkDerivation rec {
-     url = "http://www.daidouji.com/oneko/distfiles/oneko-${version}.tar.gz";
-     sha256 = "2c2e05f1241e9b76f54475b5577cd4fb6670de058218d04a741a04ebd4a2b22f";
-   };
--  buildInputs = [ xorg.imake xorg.gccmakedep xlibsWrapper ];
-+  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ xlibsWrapper ];
+ stdenv.mkDerivation {
+   name = "xcruiser-0.30";
+@@ -8,13 +8,13 @@ stdenv.mkDerivation {
+       sha256 = "1r8whva38xizqdh7jmn6wcmfmsndc67pkw22wzfzr6rq0vf6hywi";
+     };
  
--  configurePhase = "xmkmf";
+-  buildInputs = with xorg; [ gccmakedep imake libXt libXaw libXpm libXext ];
++  nativeBuildInputs = [ gccmakedep imake ];
++  buildInputs = [ libXt libXaw libXpm libXext ];
+ 
+-  configurePhase = "xmkmf -a";
 -
--  installPhase = ''
--    make install BINDIR=$out/bin
--    make install.man MANPATH=$out/share/man
+-  preBuild = ''
+-    makeFlagsArray=( BINDIR=$out/bin XAPPLOADDIR=$out/etc/X11/app-defaults)
 -  '';
-+  makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
-+  installTargets = "install install.man";
++  makeFlags = [
++    "BINDIR=$(out)/bin"
++    "XAPPLOADDIR=$(out)/etc/X11/app-defaults"
++  ];
  
    meta = with stdenv.lib; {
-     description = "Creates a cute cat chasing around your mouse cursor";
+     description = "Filesystem visualization utility";
