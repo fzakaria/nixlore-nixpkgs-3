@@ -1,50 +1,46 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/26] xearth: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:04 +0000
-Message-ID: <51205.patch.8a4da418491f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/26] larswm: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:05 +0000
+Message-ID: <51205.patch.cbf9b5610b83@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/8a4da418491fab6185ce3c7cf88f38cc1c2ba2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/cbf9b5610b83d86d7f831b3440dc9195b2e54766
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/astronomy/xearth/default.nix            | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/applications/window-managers/larswm/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/xearth/default.nix b/pkgs/applications/science/astronomy/xearth/default.nix
-index 5f276a1b3c70..fef4ca1907fd 100644
---- a/pkgs/applications/science/astronomy/xearth/default.nix
-+++ b/pkgs/applications/science/astronomy/xearth/default.nix
-@@ -1,21 +1,20 @@
--{ stdenv, fetchurl, xorg }:
-+{ stdenv, fetchurl, imake, gccmakedep, libXt, libXext }:
-+
- stdenv.mkDerivation rec {
-   name = "xearth-${version}";
-   version = "1.1";
--  
-+
-   src = fetchurl {
-     url = "http://xearth.org/${name}.tar.gz";
-     sha256 = "bcb1407cc35b3f6dd3606b2c6072273b6a912cbd9ed1ae22fb2d26694541309c";
+diff --git a/pkgs/applications/window-managers/larswm/default.nix b/pkgs/applications/window-managers/larswm/default.nix
+index 21ea00d110e0..4ec1a4bcd059 100644
+--- a/pkgs/applications/window-managers/larswm/default.nix
++++ b/pkgs/applications/window-managers/larswm/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, imake, libX11, libXext, libXmu}:
++{ stdenv, fetchurl, imake, gccmakedep, libX11, libXext, libXmu }:
+ 
+ stdenv.mkDerivation {
+   name = "larswm-7.5.3";
+@@ -8,13 +8,11 @@ stdenv.mkDerivation {
+     sha256 = "1xmlx9g1nhklxjrg0wvsya01s4k5b9fphnpl9zdwp29mm484ni3v";
    };
  
--  buildInputs = with xorg; [  imake libXt libXext ];
--
--  dontAddPrefix = true;
--  configureScript="xmkmf";
+-  buildInputs = [ imake libX11 libXext libXmu ];
 +  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ libXt libXext ];
++  buildInputs = [ libX11 libXext libXmu ];
  
-   installFlags=[ "DESTDIR=$(out)/" "BINDIR=bin" "MANDIR=man/man1"];
-   installTargets="install install.man";
--  
-+
-   meta = with stdenv.lib; {
-     description = "sets the X root window to an image of the Earth";
-     homepage = "http://xplanet.org";
+-  configurePhase = ''
+-    xmkmf
+-    makeFlags="BINDIR=$out/bin MANPATH=$out/share/man"
+-    installTargets="install install.man"
+-  '';
++  makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
++  installTargets = "install install.man";
+ 
+   meta = {
+     homepage = http://www.fnurt.net/larswm;
