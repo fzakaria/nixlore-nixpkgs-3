@@ -1,27 +1,33 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Upgrade and fix few broken python packages
-Date: Thu, 29 Nov 2018 16:00:00 +0000
-Message-ID: <51230.rc237547483@nixpkgs.nixlore.dev>
-In-Reply-To: <51230.rc237544309@nixpkgs.nixlore.dev>
-References: <51230@nixpkgs.nixlore.dev> <51230.rc237544309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cht-sh: init at unstable-2018-11-02
+Date: Thu, 29 Nov 2018 16:00:40 +0000
+Message-ID: <51236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230#discussion_r237547483
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51236
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
-> @@ -1,27 +1,20 @@
-> [...]
->    pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
->  }:
->  
->  buildPythonPackage rec {
-> -  pname = "quandl";
-> -  version = "3.2.1";
-> -  sha256 = "0vc0pzs2px9yaqkqcmd2m1b2bq1iils8fs0xbl0989hjq791a4jr";
-> +  pname = "Quandl";
+###### Motivation for this change
 
-The attribute names and folders should be normalized but not the pname.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51236
+base-commit: e5c07bde107075d317c1079b94acae8603e986ab
