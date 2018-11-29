@@ -1,64 +1,39 @@
-From: "Uri Baghin" <uri@canva.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perceptualdiff: init at 2.1
-Date: Thu, 29 Nov 2018 19:09:34 +0000
-Message-ID: <51244.patch.3f806a0ae7f0@nixpkgs.nixlore.dev>
-In-Reply-To: <51244@nixpkgs.nixlore.dev>
-References: <51244@nixpkgs.nixlore.dev>
+Subject: Trouble using nixos-containers programmatically as non-wheel user
+Date: Thu, 29 Nov 2018 19:16:47 +0000
+Message-ID: <51245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244/commits/3f806a0ae7f00fc0bb629a8d2d45ffe306db95d7
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51245
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/graphics/perceptualdiff/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/graphics/perceptualdiff/default.nix
+## Issue description
 
-diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
-new file mode 100644
-index 000000000000..d394a816a49d
---- /dev/null
-+++ b/pkgs/tools/graphics/perceptualdiff/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub, cmake, freeimage }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "perceptualdiff";
-+  name = "${pname}-${version}";
-+  version = "2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "myint";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "176n518xv0pczf1yyz9r5a8zw5r6sh5ym596kmvw30qznp8n4a8j";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ freeimage ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A program that compares two images using a perceptually based image metric";
-+    homepage = "https://github.com/myint/perceptualdiff";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ uri-canva ];
-+    platforms = platforms.x86;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a1b72ff1b38..29c4e7cabe61 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4662,6 +4662,8 @@ with pkgs;
- 
-   pepper = callPackage ../tools/admin/salt/pepper { };
- 
-+  perceptualdiff = callPackage ../tools/graphics/perceptualdiff { };
-+
-   percona-xtrabackup = callPackage ../tools/backup/percona-xtrabackup {
-     boost = boost159;
-   };
+Maybe I'm looking at this wrong, but it seems like there are some security issues with certain use cases of containers. You've gotta be in a wheel group to use `nixos-container run`, for instance, and it would be quite ideal for our particular use case if non-admin users could make use of nixos-containers from a programmatic standpoint.
+
+`nixos-container login` currently seems to be the only way to do this, which is fairly interactive in nature.
+
+I might be able to work on a solution for this, but not sure it will be very simple. Best thing I can think of at the moment, which isn't perfect:
+
+1. Install ssh in container.
+2. Create wrapper/utility to inject ssh authorized keys into container user that host user has the private key for. 
+3. Create a wrapper command to automatically call ssh as desired to get into the container user from the host.
+
+From what I could tell (which could be wrong) systemd doesn't seem to provide a more direct way to achieve non-password based authentication.
+
+##  tech  details:
+
+  - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.83, NixOS, 18.03.133379.9c96d120aa7 (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(nixos): `""`
+ - channels(root): `"nixos-18.03.133379.9c96d120aa7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51245
