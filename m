@@ -1,31 +1,27 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add mill build tool
-Date: Thu, 29 Nov 2018 16:19:25 +0000
-Message-ID: <51110.c442895188@nixpkgs.nixlore.dev>
-In-Reply-To: <51110@nixpkgs.nixlore.dev>
-References: <51110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Upgrade and fix few broken python packages
+Date: Thu, 29 Nov 2018 16:19:41 +0000
+Message-ID: <51230.rc237556335@nixpkgs.nixlore.dev>
+In-Reply-To: <51230.rc237544309@nixpkgs.nixlore.dev>
+References: <51230@nixpkgs.nixlore.dev> <51230.rc237544309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110#issuecomment-442895188
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230#discussion_r237556335
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51110&attempt_id=6dcdab9f-08de-435e-88a7-91db8693897f)
+> diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
+> @@ -1,27 +1,20 @@
+> [...]
+>    pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
+>  }:
+>  
+>  buildPythonPackage rec {
+> -  pname = "quandl";
+> -  version = "3.2.1";
+> -  sha256 = "0vc0pzs2px9yaqkqcmd2m1b2bq1iils8fs0xbl0989hjq791a4jr";
+> +  pname = "Quandl";
 
-The following builds were skipped because they don't evaluate on aarch64-linux: mill
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnfree = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnfree = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+@worldofpeace you are right. I will set `pname` in `fetchPypi`
