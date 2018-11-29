@@ -1,31 +1,35 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 2.0.0 -> 2.1.1
-Date: Thu, 29 Nov 2018 20:46:17 +0000
-Message-ID: <51247.c442986914@nixpkgs.nixlore.dev>
-In-Reply-To: <51247@nixpkgs.nixlore.dev>
-References: <51247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [NOT READY TO MERGE] perceptualdiff: 1.2 -> 2.1
+Date: Thu, 29 Nov 2018 20:53:18 +0000
+Message-ID: <51249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51247#issuecomment-442986914
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51249
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51247&attempt_id=6fa4c2d3-844e-4278-9a65-b836f269e77f)
+###### Motivation for this change
 
-Attempted: cockroachdb
+Based on https://github.com/NixOS/nixpkgs/pull/51244
 
-Partial log (click to expand)
-```
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-find: '/nix/store/xwqwdwwf39746qfb05m7aascz6n00iiw-cockroach-2.1.1': No such file or directory
-/nix/store/x3fi7q6fp44fmdiby88rpjjw2bmms13b-cockroach-2.1.1-bin
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51249
+base-commit: 43762227f89acb8d882475d206752987688e4a98
