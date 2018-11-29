@@ -1,31 +1,38 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libpcap: fix hash for v1.9.0
-Date: Thu, 29 Nov 2018 08:48:10 +0000
-Message-ID: <51216.patch.b4656c0812ee@nixpkgs.nixlore.dev>
-In-Reply-To: <51216@nixpkgs.nixlore.dev>
-References: <51216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] set-source-date-epoch-to-latest: fix warning
+Date: Thu, 29 Nov 2018 08:54:58 +0000
+Message-ID: <51217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51216/commits/b4656c0812ee9dd30e845167551e5955e9c02e8a
-X-GitHub-Login: locallycompact
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51217
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpcap/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
-index 644912fd320c..62b8126dbc79 100644
---- a/pkgs/development/libraries/libpcap/default.nix
-+++ b/pkgs/development/libraries/libpcap/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://www.tcpdump.org/release/${name}.tar.gz";
--    sha256 = "18sw7nr97gfjr2rg0k82zlcllpy0ymqdknh3a2kf8qaqg100h7m4";
-+    sha256 = "06bhydl4vr4z9c3vahl76f2j96z1fbrcl7wwismgs4sris08inrf";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
+If there was no older file than $NIX_BUILD_TOP this would result in a
+warning, e.g. with nix-info.
+```
+/nix/store/15kgcm8hnd99p7plqzx7p4lcr2jni4df-set-source-date-epoch-to-latest.sh: line 13: [: : integer expression expected
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51217
+base-commit: 9b81c7e455c278a45db0f6c21d7e16bb0ff9bf37
