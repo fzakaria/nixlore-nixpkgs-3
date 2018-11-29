@@ -1,38 +1,31 @@
-From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boohu: 0.11 -> 0.11.1
-Date: Thu, 29 Nov 2018 20:24:09 +0000
-Message-ID: <51248.patch.68a62a6ede8f@nixpkgs.nixlore.dev>
-In-Reply-To: <51248@nixpkgs.nixlore.dev>
-References: <51248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
+Date: Thu, 29 Nov 2018 20:24:29 +0000
+Message-ID: <51072.c442980435@nixpkgs.nixlore.dev>
+In-Reply-To: <51072@nixpkgs.nixlore.dev>
+References: <51072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51248/commits/68a62a6ede8f51e16a7acfb913f9b53f68b84e37
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442980435
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/boohu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=c7e4ef7b-f69d-4245-9c39-4f76cd861d8a)
 
-diff --git a/pkgs/games/boohu/default.nix b/pkgs/games/boohu/default.nix
-index ccfdf8d905c2..2504e6935abd 100644
---- a/pkgs/games/boohu/default.nix
-+++ b/pkgs/games/boohu/default.nix
-@@ -3,13 +3,13 @@
- buildGoPackage rec {
- 
-   name = "boohu-${version}";
--  version = "0.11.0";
-+  version = "0.11.1";
- 
-   goPackagePath = "git.tuxfamily.org/boohu/boohu.git";
- 
-   src = fetchurl {
-     url = "https://download.tuxfamily.org/boohu/downloads/boohu-${version}.tar.gz";
--    sha256 = "1qc3mz1mj6byyslmx1afprg1l7x8rcy7i004sy32g590jaahwqdr";
-+    sha256 = "0m0ajxiyx8qwxj2zq33s5qpjr65cr33f7dpirg6b4w4y9gyhhv1g";
-   };
- 
-   buildFlags = "--tags ansi";
+Attempted: gitlab-runner
+
+Partial log (click to expand)
+```
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/pools
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/vbatts/tar-split/tar/asm
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/api/types/reference
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/api/v2
+gitlab.com/gitlab-org/gitlab-runner/vendor/gitlab.com/ayufan/golang-cli-helpers
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/prometheus/client_model/go
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/matttproud/golang_protobuf_extensions/pbutil
+gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/prometheus/common/expfmt
+builder for '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed with exit code 27
+error: build of '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed
+```
