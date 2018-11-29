@@ -1,33 +1,17 @@
-From: "WhittlesJr" <WhittlesJr@users.noreply.github.com>
+From: "scalavision" <scalavision@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nzbget service not creating its default configFIle
-Date: Thu, 29 Nov 2018 15:17:26 +0000
-Message-ID: <51234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add mill build tool
+Date: Thu, 29 Nov 2018 15:19:09 +0000
+Message-ID: <51110.c442871488@nixpkgs.nixlore.dev>
+In-Reply-To: <51110@nixpkgs.nixlore.dev>
+References: <51110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51234
-X-GitHub-Login: WhittlesJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51110#issuecomment-442871488
+X-GitHub-Login: scalavision
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+oh.. hm... do you think there is a way to solve it? I used this as my recipe originally, I see they have used patform.all in there. 
 
-I'm not sure how the nzbget service could ever have run as intended without a pre-existing config file at `/var/lib/nzbget/nzbget.conf`. The `test` bash function that's used there doesn't seem to do what the author thought it did (checking for the file or directory's existence). So neither the config file nor its parent directory is ever actually created.
-
-PR incoming with proposed fix. 
-
-### Steps to reproduce
-
-Add `services.nzbget.enable = true;` to your nix config and rebuild. The `nzbget` service will fail because its config file doesn't exist.
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 19.03pre159472.80738ed9dc0 (Koi)`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51234
+https://github.com/NixOS/nixpkgs/blob/dd46b1adb6da5e98fa5850cef6a07c29e3659fa0/pkgs/development/tools/ammonite/default.nix
