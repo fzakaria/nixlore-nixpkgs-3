@@ -1,15 +1,21 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bbarker" <bbarker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boohu: 0.10 -> 0.11
-Date: Thu, 29 Nov 2018 20:22:31 +0000
-Message-ID: <51188.c442979872@nixpkgs.nixlore.dev>
-In-Reply-To: <51188@nixpkgs.nixlore.dev>
-References: <51188@nixpkgs.nixlore.dev>
+Subject: Re: Add container-user option for nixos-container run
+Date: Thu, 29 Nov 2018 20:23:22 +0000
+Message-ID: <51246.c442980103@nixpkgs.nixlore.dev>
+In-Reply-To: <51246@nixpkgs.nixlore.dev>
+References: <51246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51188#issuecomment-442979872
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51246#issuecomment-442980103
+X-GitHub-Login: bbarker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks and have fun! :alien:
+This functionality can be accomplished like so under the hood:
+
+```
+sudo machinectl shell user@container
+```
+
+Which, is already simple enough I suppose, but requires some digging, and I suppose, exposes details behind the abstraction.
