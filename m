@@ -1,54 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_7: fix cross-compiling
-Date: Thu, 29 Nov 2018 12:01:25 +0000
-Message-ID: <51226.patch.2ca39fe86b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <51226@nixpkgs.nixlore.dev>
-References: <51226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfsprogs: fix cross compilation
+Date: Thu, 29 Nov 2018 12:12:45 +0000
+Message-ID: <51170.c442811918@nixpkgs.nixlore.dev>
+In-Reply-To: <51170@nixpkgs.nixlore.dev>
+References: <51170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51226/commits/2ca39fe86b4c5581e4a3aa9d716df05db895d582
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51170#issuecomment-442811918
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/7/llvm.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51170&attempt_id=26a0894e-1f18-4662-a3aa-493b4ee8bde0)
 
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index 67bde813feed..06024856356f 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -23,6 +23,18 @@ let
-   # Used when creating a version-suffixed symlink of libLLVM.dylib
-   shortVersion = with stdenv.lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
-+
-+  llvmTarget = platform:
-+    if platform.parsed.cpu.family == "x86" then
-+      "X86"
-+    else if platform.parsed.cpu.name == "aarch64" then
-+      "AArch64"
-+    else if platform.parsed.cpu.family == "arm" then
-+      "ARM"
-+    else if platform.parsed.cpu.family == "mips" then
-+      "Mips"
-+    else
-+      throw "Unsupported system";
- in stdenv.mkDerivation (rec {
-   name = "llvm-${version}";
- 
-@@ -78,10 +90,9 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_BUILD_TESTS=ON"
-     "-DLLVM_ENABLE_FFI=ON"
-     "-DLLVM_ENABLE_RTTI=ON"
--
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
-+    "-DLLVM_TARGETS_TO_BUILD=${llvmTarget stdenv.hostPlatform};${llvmTarget stdenv.targetPlatform}"
- 
-     "-DLLVM_ENABLE_DUMP=ON"
-   ]
+Attempted: pkgsCross.aarch64-multiplatform.xfsprogs
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: xfsprogs
+
+Partial log (click to expand)
+```
+cannot build derivation '/nix/store/kf4wgmddnp6g2pdj5viqaa99cm858jhy-python2.7-setuptools-40.4.3.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/4fwzbzf1knxnnhsmnpq7d49ydw6h1pfa-zlib-1.2.11-aarch64-unknown-linux-gnu.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/d6ng8jpl0ch6fw2cc81347q0pgf6byam-cracklib-2.9.6-aarch64-unknown-linux-gnu.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/2qh4r8774pjpqnbia6jjy43yn9hj5v9h-gnome-doc-utils-0.20.10.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/qd8lapz3akk28mfy5yb3v1rfdb47gm96-readline-6.3p08-aarch64-unknown-linux-gnu.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/vv1aifnnxs76f6drc6jwwwj7g124s36c-linux-pam-1.3.0-aarch64-unknown-linux-gnu.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/jb0dfrdzwzi5bhvsaylz2szwpv2mck4l-shadow-4.6-aarch64-unknown-linux-gnu.drv': 13 dependencies couldn't be built
+cannot build derivation '/nix/store/d98whwyanzdnfwgzm18s5xn2wsl9vim2-util-linux-2.33-aarch64-unknown-linux-gnu.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/86kkq6a220rl9dcjf94xry4d0jq3qif1-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv': 8 dependencies couldn't be built
+error: build of '/nix/store/86kkq6a220rl9dcjf94xry4d0jq3qif1-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv' failed
+```
