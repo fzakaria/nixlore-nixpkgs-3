@@ -1,35 +1,43 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elasticsearch-curator: 5.5.4 -> 5.6.0
-Date: Thu, 29 Nov 2018 23:17:15 +0000
-Message-ID: <51256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.certifi: 2018.10.15 -> 2018.11.29
+Date: Thu, 29 Nov 2018 23:17:16 +0000
+Message-ID: <51256.patch.1ce2cc47fc61@nixpkgs.nixlore.dev>
+In-Reply-To: <51256@nixpkgs.nixlore.dev>
+References: <51256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51256/commits/1ce2cc47fc61c5d3fc3e8a6285f373cc9732803c
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/elastic/curator/releases/tag/v5.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/certifi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51256
-base-commit: de989390bcdfb990f304e4622ad2f78c15033f84
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index ef8d1e52fe07..8ccfd2e9efb7 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "certifi";
+-  version = "2018.10.15";
++  version = "2018.11.29";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6d58c986d22b038c8c0df30d639f23a3e6d172a05c3583e766f4c0b785c0986a";
++    sha256 = "1dvccavd2fzq4j37w0sznylp92ps14zi6gvlxzm23in0yhzciya7";
+   };
+ 
+   meta = {
+@@ -18,4 +18,4 @@ buildPythonPackage rec {
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ koral ];
+   };
+-}
+\ No newline at end of file
++}
