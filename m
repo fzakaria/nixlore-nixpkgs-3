@@ -1,31 +1,39 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.math-classes: 1.0.7 -> 8.8.1
-Date: Thu, 29 Nov 2018 11:01:43 +0000
-Message-ID: <51222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.math-classes: 1.0.7 -> 8.8.1
+Date: Thu, 29 Nov 2018 11:01:44 +0000
+Message-ID: <51222.patch.b37dc280076c@nixpkgs.nixlore.dev>
+In-Reply-To: <51222@nixpkgs.nixlore.dev>
+References: <51222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51222/commits/b37dc280076c877d8f68c7ee1ebe8c33776ce23b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/math-classes/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51222
-base-commit: 98a2a5b5370c1e2092d09cb38b9dcff6d98a109f
+diff --git a/pkgs/development/coq-modules/math-classes/default.nix b/pkgs/development/coq-modules/math-classes/default.nix
+index 1831cd0c5714..364366ced497 100644
+--- a/pkgs/development/coq-modules/math-classes/default.nix
++++ b/pkgs/development/coq-modules/math-classes/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+ 
+   name = "coq${coq.coq-version}-math-classes-${version}";
+-  version = "1.0.7";
++  version = "8.8.1";
+ 
+   src = fetchFromGitHub {
+-    owner = "math-classes";
++    owner = "coq-community";
+     repo = "math-classes";
+     rev = version;
+-    sha256 = "0wgnczacvkb2pc3vjbni9bwjijfyd5jcdnyyjg8185hkf9zzabgi";
++    sha256 = "05vlrrwnlfhd7l3xwn4zwpnkwvziw84zpd9775c6ffb83z48ri1r";
+   };
+ 
+   buildInputs = [ coq bignums ];
