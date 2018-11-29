@@ -1,20 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Repackage rust nightly
-Date: Thu, 29 Nov 2018 03:18:00 +0000
-Message-ID: <51208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 0.56.12 -> 0.56.15 (70.0.3538.77 -> 70.0.3538.110)
+Date: Thu, 29 Nov 2018 03:28:30 +0000
+Message-ID: <51194.c442693485@nixpkgs.nixlore.dev>
+In-Reply-To: <51194@nixpkgs.nixlore.dev>
+References: <51194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51208
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51194#issuecomment-442693485
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I require to build rust nightly from source. This issue is simply for gathering willing comments/recommendations if there are any.
-
-Do you consider the old nightly-rust expression to be a decent starting point, or was it a hacky mess?
-
-Thanks in advance.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51208
+Oh. I assumed it was, sorry for the noise 😅
