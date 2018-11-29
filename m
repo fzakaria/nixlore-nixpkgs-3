@@ -1,15 +1,16 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "s5bug" <s5bug@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-with-extensions: fix insiders build
-Date: Wed, 28 Nov 2018 22:23:33 +0000
-Message-ID: <49717.closed.1543443813@nixpkgs.nixlore.dev>
-In-Reply-To: <49717@nixpkgs.nixlore.dev>
-References: <49717@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-unstable broken: error loading shared libraries: libatspi.so.0
+Date: Thu, 29 Nov 2018 13:59:14 +0000
+Message-ID: <49634.c442842908@nixpkgs.nixlore.dev>
+In-Reply-To: <49634@nixpkgs.nixlore.dev>
+References: <49634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49717
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49634#issuecomment-442842908
+X-GitHub-Login: s5bug
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+![image](https://user-images.githubusercontent.com/7751296/49226545-cd9e8a80-f39b-11e8-92a2-aabd6a2c7134.png)
+I'm still getting this issue for some reason. Is there something I need to do to update my nix packages?
