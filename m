@@ -1,20 +1,22 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: cross-fixes
-Date: Thu, 29 Nov 2018 05:32:05 +0000
-Message-ID: <51180.c442711897@nixpkgs.nixlore.dev>
+Date: Thu, 29 Nov 2018 05:33:25 +0000
+Message-ID: <51180.c442712127@nixpkgs.nixlore.dev>
 In-Reply-To: <51180@nixpkgs.nixlore.dev>
 References: <51180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#issuecomment-442711897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#issuecomment-442712127
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51180&attempt_id=cfaf1036-a63c-4312-9050-3ac8dc18b4b4)
+Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51180&attempt_id=2cc7806f-98c9-43d7-bf23-fb8bbe746ebd)
 
 Attempted: cups, luaPackages.luasocket, xorg.libX11, xorg.libXv
+
+The following builds were skipped because they don't evaluate on x86_64-darwin: ssmtp
 
 Partial log (click to expand)
 ```
