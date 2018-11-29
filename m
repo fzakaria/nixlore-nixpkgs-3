@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "BrianHicks" <BrianHicks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.82.1 -> 0.83.0
-Date: Thu, 29 Nov 2018 13:08:01 +0000
-Message-ID: <51224.c442827109@nixpkgs.nixlore.dev>
-In-Reply-To: <51224@nixpkgs.nixlore.dev>
-References: <51224@nixpkgs.nixlore.dev>
+Subject: Re: ghcWithPackages does not properly install aeson
+Date: Thu, 29 Nov 2018 13:13:08 +0000
+Message-ID: <51227.c442828643@nixpkgs.nixlore.dev>
+In-Reply-To: <51227@nixpkgs.nixlore.dev>
+References: <51227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51224#issuecomment-442827109
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51227#issuecomment-442828643
+X-GitHub-Login: BrianHicks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to upgrade the frontend. That might be it but I will not be able to check until next week.
+TBQH I’m not sure how to test if that works or not… I am in over my head in Nix still 😅
+
+How would you recommend?
