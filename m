@@ -1,13 +1,13 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SOLR version is way out of date
-Date: Wed, 07 Nov 2018 08:52:24 +0000
-Message-ID: <24306.closed.1541580744@nixpkgs.nixlore.dev>
-In-Reply-To: <24306@nixpkgs.nixlore.dev>
-References: <24306@nixpkgs.nixlore.dev>
+Subject: Re: Build error for uwsgi when php plugin enabled
+Date: Thu, 29 Nov 2018 00:52:08 +0000
+Message-ID: <24357.closed.1543452728@nixpkgs.nixlore.dev>
+In-Reply-To: <24357@nixpkgs.nixlore.dev>
+References: <24357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24306
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24357
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
