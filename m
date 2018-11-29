@@ -1,16 +1,38 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptables: 1.6.2 -> 1.8.2
-Date: Thu, 29 Nov 2018 22:35:19 +0000
-Message-ID: <51252.c443019551@nixpkgs.nixlore.dev>
-In-Reply-To: <51252@nixpkgs.nixlore.dev>
-References: <51252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] balsa: switch from enchant to gtkspell3
+Date: Thu, 29 Nov 2018 22:35:25 +0000
+Message-ID: <51254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51252#issuecomment-443019551
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51254
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meh? What's wrong with brave `version` ?
-Fixed in fe6a9a37b99a89288db055ddda1916ec83ec0d31
+
+###### Motivation for this change
+
+The build fails with enchant-1.6.1 (upgrade is in #50876) and enchant2. use gtkspell3 instead.
+
+cc maintainer @romildo
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51254
+base-commit: 99a720d2bb5fce2a2310f588aaab56eb9b87b8e2
