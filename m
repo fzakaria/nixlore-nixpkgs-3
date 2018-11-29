@@ -1,35 +1,52 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Upgrade and fix few broken python packages
-Date: Thu, 29 Nov 2018 14:01:53 +0000
-Message-ID: <51230@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] pythonPackages.livereload: 2.5.1 -> 2.6.0
+Date: Thu, 29 Nov 2018 14:01:54 +0000
+Message-ID: <51230.patch.2eb330f29973@nixpkgs.nixlore.dev>
+In-Reply-To: <51230@nixpkgs.nixlore.dev>
+References: <51230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230/commits/2eb330f2997326f51835348247aeb84579f1eadb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade and fix few broken python packages. Enabled tests if disabled.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/livereload/default.nix            | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51230
-base-commit: 07ee10a99ac8e89cf97fed05b868a841176e0eec
+diff --git a/pkgs/development/python-modules/livereload/default.nix b/pkgs/development/python-modules/livereload/default.nix
+index 5c7c7e970c32..a3c084cc8c6f 100644
+--- a/pkgs/development/python-modules/livereload/default.nix
++++ b/pkgs/development/python-modules/livereload/default.nix
+@@ -10,19 +10,27 @@
+ 
+ buildPythonPackage rec {
+   pname = "livereload";
+-  version = "2.5.1";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "python-livereload";
+     rev = "v${version}";
+-    sha256 = "1irs59wqmffp8q4l9fh7givs05mamlgm5n7ga49gwxp5imwrdzba";
++    sha256 = "0p3yvvr1iv3fv3pwc2qfzl3mi3b5zv6dh7kmfm1k7krxvganj87n";
+   };
+ 
+   buildInputs = [ nose django ];
+ 
+   propagatedBuildInputs = [ tornado six ];
+ 
++  # Remove this patch when PR merged
++  # https://github.com/lepture/python-livereload/pull/173
++  postPatch = ''
++   substituteInPlace tests/test_watcher.py \
++     --replace 'watcher.watch(filepath, add_count)' \
++               'add_count.repr_str = "add_count test task"; watcher.watch(filepath, add_count)'
++  '';
++
+   checkInputs = [ pytest ];
+   checkPhase = "pytest tests";
+ 
