@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.1.3 -> 4.1.4
-Date: Thu, 29 Nov 2018 20:05:30 +0000
-Message-ID: <51242.c442974672@nixpkgs.nixlore.dev>
-In-Reply-To: <51242@nixpkgs.nixlore.dev>
-References: <51242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: 2.0.0 -> 2.1.1
+Date: Thu, 29 Nov 2018 20:07:35 +0000
+Message-ID: <51247.c442975328@nixpkgs.nixlore.dev>
+In-Reply-To: <51247@nixpkgs.nixlore.dev>
+References: <51247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51242#issuecomment-442974672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51247#issuecomment-442975328
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51242&attempt_id=a58527e6-6568-4471-9184-ac115f2b48fe)
+Failure on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51247&attempt_id=d3246e7b-053f-45b2-be3f-70ccbe9505f3)
 
-Attempted: qbittorrent
+Attempted: cockroachdb
 
 Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4
-shrinking /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4/bin/qbittorrent
-gzipping man pages under /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4/share/man/
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4/bin
-patching script interpreter paths in /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4
-checking for references to /build in /nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4...
-postPatchMkspecs
-/nix/store/gmw1il5scv5a0mqylsjajwi5psyz6qjq-qbittorrent-4.1.4
+github.com/cockroachdb/cockroach/vendor/github.com/spf13/cobra/doc
+github.com/cockroachdb/cockroach/pkg/ui/distoss
+github.com/cockroachdb/cockroach/pkg/sqlmigrations
+github.com/cockroachdb/cockroach/pkg/sql/pgwire
+github.com/cockroachdb/cockroach/pkg/server
+make[1]: *** [Makefile:760: cockroachoss] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-cockroach-2.1.1.drv-0/go/src/github.com/cockroachdb/cockroach/src/github.com/cockroachdb/cockroach'
+make: *** [Makefile:6: buildoss] Error 2
+builder for '/nix/store/imv91daf9zni4a53kl84snxjvff2sxln-cockroach-2.1.1.drv' failed with exit code 2
+error: build of '/nix/store/imv91daf9zni4a53kl84snxjvff2sxln-cockroach-2.1.1.drv' failed
 ```
