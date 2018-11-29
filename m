@@ -1,46 +1,54 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/26] xautolock: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:07 +0000
-Message-ID: <51205.patch.92c119fb31c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/26] x2x: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:08 +0000
+Message-ID: <51205.patch.be10bee0e48c@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/92c119fb31c5d30e43bf35272396ad4559dc548d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/be10bee0e48c4f3f365b947ee539d607d7b30dc7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/screensavers/xautolock/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/X11/x2x/default.nix | 16 ++++++----------
+ 1 file changed, 6 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/misc/screensavers/xautolock/default.nix b/pkgs/misc/screensavers/xautolock/default.nix
-index 0c1446f0672f..cce4b351c577 100644
---- a/pkgs/misc/screensavers/xautolock/default.nix
-+++ b/pkgs/misc/screensavers/xautolock/default.nix
-@@ -1,4 +1,5 @@
--{ stdenv, fetchurl, xlibsWrapper, imake, libXScrnSaver, scrnsaverproto }:
-+{ stdenv, fetchurl, xlibsWrapper
-+, imake, gccmakedep, libXScrnSaver, scrnsaverproto }:
+diff --git a/pkgs/tools/X11/x2x/default.nix b/pkgs/tools/X11/x2x/default.nix
+index 24cf4f6b2e16..0c3538a0db9c 100644
+--- a/pkgs/tools/X11/x2x/default.nix
++++ b/pkgs/tools/X11/x2x/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, imake, libX11, libXtst, libXext}:
++{ stdenv, fetchurl, imake, libX11, libXtst, libXext, gccmakedep }:
  
- stdenv.mkDerivation rec {
-   name = "xautolock-2.2";
-@@ -14,10 +15,13 @@ stdenv.mkDerivation rec {
-     })
-   ];
-   NIX_CFLAGS_COMPILE = "-DSYSV";
--  makeFlags="BINDIR=\${out}/bin MANPATH=\${out}/man";
--  preBuild = "xmkmf";
-+  makeFlags = [
-+    "BINDIR=$(out)/bin"
-+    "MANPATH=$(out)/share/man"
-+  ];
-   installTargets = "install install.man";
--  buildInputs = [xlibsWrapper imake libXScrnSaver scrnsaverproto];
+ stdenv.mkDerivation {
+   name = "x2x-1.27";
+@@ -8,20 +8,16 @@ stdenv.mkDerivation {
+     sha256 = "0dha0kn1lbc4as0wixsvk6bn4innv49z9a0sm5wlx4q1v0vzqzyj";
+   };
+ 
+-  buildInputs = [ imake libX11 libXtst libXext ];
 +  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ xlibsWrapper libXScrnSaver scrnsaverproto ];
++  buildInputs = [ libX11 libXtst libXext ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  configurePhase = ''
+-    xmkmf
+-    makeFlags="BINDIR=$out/bin x2x"
+-  '';
++  buildFlags = [ "x2x" ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/man/man1
+-    cp x2x $out/bin/
+-    cp x2x.1 $out/man/man1/
++    install -D x2x $out/bin/x2x
++    install -D x2x.1 $out/man/man1/x2x.1
+   '';
+ 
    meta = with stdenv.lib; {
-     description = "A program that launches a given program when your X session has been idle for a given time.";
-     homepage = http://www.ibiblio.org/pub/linux/X11/screensavers;
