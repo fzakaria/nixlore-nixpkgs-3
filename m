@@ -1,31 +1,34 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 0.82.1 -> 0.83.0
-Date: Thu, 29 Nov 2018 13:24:43 +0000
-Message-ID: <51224.c442832292@nixpkgs.nixlore.dev>
-In-Reply-To: <51224@nixpkgs.nixlore.dev>
-References: <51224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fedpkg: remove unneeded patch
+Date: Thu, 29 Nov 2018 13:25:51 +0000
+Message-ID: <51229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51224#issuecomment-442832292
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51229
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51224&attempt_id=a1babd8c-b0ff-49e3-bf40-623e7e34f8d4)
+###### Motivation for this change
+This patch is no longer used
 
-Attempted: home-assistant
+###### Things done
 
-Partial log (click to expand)
-```
-tests/components/test_init.py .................                          [ 88%]
-tests/components/test_introduction.py .                                  [ 88%]
-tests/components/test_logger.py ......                                   [ 90%]
-tests/components/test_script.py .....                                    [ 92%]
-tests/components/test_shell_command.py ........                          [ 94%]
-tests/components/test_system_log.py ................                     [100%]
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-========================= 304 passed in 27.55 seconds ==========================
-pytestcachePhase
-/nix/store/az3afhnaahinpgvrbwc23kf2x4kf0m2l-homeassistant-0.83.0
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51229
+base-commit: d5155f2964b8474f2ea05d76842f7ee465e5656c
