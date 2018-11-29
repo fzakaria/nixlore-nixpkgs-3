@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross compilation: xxx-config binaries
-Date: Thu, 29 Nov 2018 21:34:04 +0000
-Message-ID: <51176.c443001319@nixpkgs.nixlore.dev>
-In-Reply-To: <51176@nixpkgs.nixlore.dev>
-References: <51176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datrie: fix build
+Date: Thu, 29 Nov 2018 21:35:57 +0000
+Message-ID: <51250.r180026049@nixpkgs.nixlore.dev>
+In-Reply-To: <51250@nixpkgs.nixlore.dev>
+References: <51250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51176#issuecomment-443001319
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51250#pullrequestreview-180026049
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, dev output is always going to be for the build platform. Header files are for the build platform. It gets messy here of course though.
+Changes requested.
+
+Thank you for taking care of this :)
+
+Please add a link to https://github.com/pytries/datrie/issues/52 as a comment. It would be nicer to use the `update_c.sh` script recommended there instead of hardcoding the filenames.
