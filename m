@@ -1,42 +1,37 @@
-From: "Doug Beardsley" <mightybyte@gmail.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update developPackage documentation
-Date: Thu, 29 Nov 2018 19:09:27 +0000
-Message-ID: <51243.patch.7b54e50c0855@nixpkgs.nixlore.dev>
-In-Reply-To: <51243@nixpkgs.nixlore.dev>
-References: <51243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perceptualdiff: init at 2.1
+Date: Thu, 29 Nov 2018 19:09:33 +0000
+Message-ID: <51244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51243/commits/7b54e50c085501c995e38130eb6f5e3b7a8c2523
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3c82aa675bb32f666d67b320a0f2a624298c0d7)
----
- .../development/haskell-modules/make-package-set.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index fa48991e5242..7d2422115d6b 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -197,12 +197,12 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
-     #   , modifier : Defaulted
-     #   , returnShellEnv : Defaulted
-     #   } -> NixShellAwareDerivation
--    # Given a path to a haskell package directory whose cabal file is
--    # named the same as the directory name, an optional set of
--    # source overrides as appropriate for the 'packageSourceOverrides'
--    # function, an optional set of arbitrary overrides, and an optional
--    # haskell package modifier,  return a derivation appropriate
--    # for nix-build or nix-shell to build that package.
-+    # Given a path to a haskell package directory, an optional package name
-+    # which defaults to the base name of the path, an optional set of source
-+    # overrides as appropriate for the 'packageSourceOverrides' function, an
-+    # optional set of arbitrary overrides, and an optional haskell package
-+    # modifier, return a derivation appropriate for nix-build or nix-shell to
-+    # build that package.
-     developPackage =
-       { root
-       , name ? builtins.baseNameOf root
+Adds perceptualdiff at 1.2, even though that isn't the latest available version, it is the latest available on Ubuntu which is what we're using right now.
+
+Will update it after this version makes it into the cache.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51244
+base-commit: 76c7a8bac083522ea10ba43f699421ca64007708
