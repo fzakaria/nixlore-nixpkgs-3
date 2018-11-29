@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steem: init at 0.20.6
-Date: Thu, 29 Nov 2018 15:48:07 +0000
-Message-ID: <51197.rc237542024@nixpkgs.nixlore.dev>
-In-Reply-To: <51197.patch.344aa57a13ea@nixpkgs.nixlore.dev>
-References: <51197@nixpkgs.nixlore.dev> <51197.patch.344aa57a13ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] WIP lib: Better extensible attrsets
+Date: Thu, 29 Nov 2018 15:49:10 +0000
+Message-ID: <51213.c442883128@nixpkgs.nixlore.dev>
+In-Reply-To: <51213@nixpkgs.nixlore.dev>
+References: <51213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51197#discussion_r237542024
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51213#issuecomment-442883128
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/steem/default.nix b/pkgs/applications/altcoins/steem/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +
-> +    # These are for some sublib and can safely(?) be turned off
-> +    #"-DSNAPPY_ROOT_DIR=${snappy}" # Defining them like this doesn't work, for some reason
-> +    "-DWITH_SNAPPY=OFF"
-> +    "-DWITH_ZLIB=OFF"
-> +    "-DWITH_BZ2=OFF"
-> +  ];
-> +  NIX_CFLAGS_COMPILE = [ "-Wno-error=misleading-indentation" ];
+@edolstra don't miss the forest for the trees :)
 
-Reasoning for this?
+1. All the monoid stuff is just an implemention detail. It can be inlined away.
+
+2. If we make `zipAttrsWith` a built-in there should be little performance impact. (Typically the overlay atteset is vastly smaller, and the overriding vs new attrs vastly smaller than that.)
