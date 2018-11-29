@@ -1,27 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: cross-fixes
-Date: Thu, 29 Nov 2018 17:28:22 +0000
-Message-ID: <51180.rc237584790@nixpkgs.nixlore.dev>
-In-Reply-To: <51180.rc237349993@nixpkgs.nixlore.dev>
-References: <51180@nixpkgs.nixlore.dev> <51180.rc237349993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix perl DBI package, missing \t in Makefile
+Date: Thu, 29 Nov 2018 17:28:30 +0000
+Message-ID: <51239.merged.1543512510@nixpkgs.nixlore.dev>
+In-Reply-To: <51239@nixpkgs.nixlore.dev>
+References: <51239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#discussion_r237584790
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51239
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -85,19 +85,15 @@ self: super:
-> [...]
-> -    nativeBuildInputs = attrs.nativeBuildInputs ++ [ python ];
-> -  });
-> -
->    libX11 = super.libX11.overrideAttrs (attrs: {
->      outputs = [ "out" "dev" "man" ];
->      configureFlags = attrs.configureFlags or []
->        ++ malloc0ReturnsNullCrossFlag;
-> +    depsBuildBuild = [ buildPackages.stdenv.cc ];
-
-I'll investigate, it's fine for now.
+Merged into staging as 25487a3ad82b8b3e75a360996c20993c3aea9837.
