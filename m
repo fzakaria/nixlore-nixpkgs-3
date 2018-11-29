@@ -1,37 +1,42 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] seafile-shared: backport newer minor version to fix build failures
-Date: Thu, 29 Nov 2018 23:27:30 +0000
-Message-ID: <51257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] seafile-shared: 6.2.5 -> 6.2.7
+Date: Thu, 29 Nov 2018 23:27:31 +0000
+Message-ID: <51257.patch.2d3cf40a2dbe@nixpkgs.nixlore.dev>
+In-Reply-To: <51257@nixpkgs.nixlore.dev>
+References: <51257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51257/commits/2d3cf40a2dbed9c264e96965736c6d2aad938199
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+(cherry picked from commit 3dccf7dca753b4bb6908ac838dc4e248c3be7c1c)
 
-This fixes #51238, where seafile-shared fails to build. As seafile-client needs to be the same version as seafile-shared, that was backported as well
-
-###### Things done
-
-Only seafile-shared was built and tested so far, as seafile-client is still waiting for the build of Qt to finish on my system.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+reason: built-error of seafile-shared-6.2.4 (see #51238)
 ---
+ pkgs/misc/seafile-shared/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51257
-base-commit: c1acb5ce6d8472891d3748e86ac0ff0f17de4ed9
+diff --git a/pkgs/misc/seafile-shared/default.nix b/pkgs/misc/seafile-shared/default.nix
+index 6fba977e0085..2cff1edfc51e 100644
+--- a/pkgs/misc/seafile-shared/default.nix
++++ b/pkgs/misc/seafile-shared/default.nix
+@@ -1,14 +1,14 @@
+ {stdenv, fetchFromGitHub, which, autoreconfHook, pkgconfig, curl, vala, python, intltool, fuse, ccnet}:
+ 
+ stdenv.mkDerivation rec {
+-  version = "6.2.4";
++  version = "6.2.7";
+   name = "seafile-shared-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "haiwen";
+     repo = "seafile";
+     rev = "v${version}";
+-    sha256 = "0v6wvw8x3zfcapi0lk71mg89gy3gw2qmdiq6mhw6qbbrzvqprlmr";
++    sha256 = "0f8h7x6q830q4pw6f6bbykiyj3lkdlgvjzg2sdaqm4bhj2c4k1n0";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig which autoreconfHook vala intltool ];
