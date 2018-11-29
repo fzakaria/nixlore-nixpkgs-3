@@ -1,38 +1,47 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] balsa: switch from enchant to gtkspell3
-Date: Thu, 29 Nov 2018 22:35:25 +0000
-Message-ID: <51254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] balsa: use gtkspell3 instead of enchant
+Date: Thu, 29 Nov 2018 22:35:26 +0000
+Message-ID: <51254.patch.99512af9f533@nixpkgs.nixlore.dev>
+In-Reply-To: <51254@nixpkgs.nixlore.dev>
+References: <51254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51254/commits/99512af9f5337e09f1bd9d88bc7ffe16c6affc00
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-The build fails with enchant-1.6.1 (upgrade is in #50876) and enchant2. use gtkspell3 instead.
-
-cc maintainer @romildo
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The build fails with enchant-1.6.1 and enchant2. use gtkspell instead.
 ---
+ pkgs/applications/networking/mailreaders/balsa/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51254
-base-commit: 99a720d2bb5fce2a2310f588aaab56eb9b87b8e2
+diff --git a/pkgs/applications/networking/mailreaders/balsa/default.nix b/pkgs/applications/networking/mailreaders/balsa/default.nix
+index 571a48951477..8d9a685b444c 100644
+--- a/pkgs/applications/networking/mailreaders/balsa/default.nix
++++ b/pkgs/applications/networking/mailreaders/balsa/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, intltool, glib, gtk3, gmime, gnutls,
+-  webkitgtk, libesmtp, openssl, libnotify, enchant, gpgme,
++  webkitgtk, libesmtp, openssl, libnotify, gtkspell3, gpgme,
+   libcanberra-gtk3, libsecret, gtksourceview, gobjectIntrospection,
+   hicolor-icon-theme, wrapGAppsHook
+ }:
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+     webkitgtk
+     openssl
+     libnotify
+-    enchant
++    gtkspell3
+     gpgme
+     libcanberra-gtk3
+     gtksourceview
+@@ -45,6 +45,7 @@ stdenv.mkDerivation rec {
+     "--with-ssl"
+     "--with-unique"
+     "--without-gnome"
++    "--with-spell-checker=gtkspell"
+   ];
+ 
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
