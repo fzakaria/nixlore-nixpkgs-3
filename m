@@ -1,31 +1,46 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: 1.13.0 -> 1.15.0
-Date: Thu, 29 Nov 2018 18:18:49 +0000
-Message-ID: <51136.c442938442@nixpkgs.nixlore.dev>
-In-Reply-To: <51136@nixpkgs.nixlore.dev>
-References: <51136@nixpkgs.nixlore.dev>
+Subject: vdirsyncer fails checks with python 3.7
+Date: Thu, 29 Nov 2018 18:27:30 +0000
+Message-ID: <51241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51136#issuecomment-442938442
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51241
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51136&attempt_id=cbc2de47-cf88-4b39-82ba-8c30c5ccede3)
-
-Attempted: rustup
-
-Partial log (click to expand)
+## Issue description
 ```
-/nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin /build/source
-/build/source
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
-shrinking /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin/rustup
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin
-patching script interpreter paths in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
-checking for references to /build in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0...
-/nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
+sean@loefah ~/d/nixpkgs> nix build -f . vdirsyncer                                                                                                                                     master
+builder for '/nix/store/2jbjx8g3jh57c8a7hsbc8bmy23ivaqn5-vdirsyncer-0.17.0a3.drv' failed with exit code 2; last 10 log lines:
+  running install tests
+  echo > codecov.sh
+  py.test  tests/unit/
+  ImportError while loading conftest '/tmp/nix-build-vdirsyncer-0.17.0a3.drv-0/vdirsyncer-0.17.0a3/tests/conftest.py'.
+  tests/conftest.py:30: in <module>
+      settings.suppress_health_check = [HealthCheck.too_slow]
+  /nix/store/lpfwfnhd3h73c6mga4f2mrafsnxj1g7z-python3.7-hypothesis-3.79.3/lib/python3.7/site-packages/hypothesis/_settings.py:128: in __setattr__
+      'to decorate your test instead.' % (name, value)
+  E   AttributeError: Cannot assign hypothesis.settings.suppress_health_check=[HealthCheck.too_slow] - the settings class is immutable.  You can change the global default settings with settings.load_profile, or use @settings(...) to decorate your test instead.
+  make: *** [Makefile:70: unit-test] Error 4
+[0 built (1 failed)]
+error: build of '/nix/store/2jbjx8g3jh57c8a7hsbc8bmy23ivaqn5-vdirsyncer-0.17.0a3.drv' failed
 ```
+### Steps to reproduce
+
+Build `vdirsyncer` with 735fad9371e29858609e059e36bdb26fb39ce3ce.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.65-gentoo, Gentoo, noversion`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(root): `"nixpkgs-19.03pre153700.2255fce7807"`
+ - channels(sean): `"nixpkgs-19.03pre160749.3a393eecafb"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51241
