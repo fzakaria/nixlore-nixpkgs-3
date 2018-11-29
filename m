@@ -1,36 +1,54 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvm: fix cross-compilation
-Date: Thu, 29 Nov 2018 12:01:24 +0000
-Message-ID: <51226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvm_7: fix cross-compiling
+Date: Thu, 29 Nov 2018 12:01:25 +0000
+Message-ID: <51226.patch.2ca39fe86b4c@nixpkgs.nixlore.dev>
+In-Reply-To: <51226@nixpkgs.nixlore.dev>
+References: <51226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51226/commits/2ca39fe86b4c5581e4a3aa9d716df05db895d582
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We build for both the host and target platform because we need this for rust.
-I have not yet checked the build for all llvm versions.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/llvm/7/llvm.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51226
-base-commit: b4a2ed8e48b6208bc6a0923fd3590bc7d0b7dae8
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index 67bde813feed..06024856356f 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -23,6 +23,18 @@ let
+   # Used when creating a version-suffixed symlink of libLLVM.dylib
+   shortVersion = with stdenv.lib;
+     concatStringsSep "." (take 1 (splitString "." release_version));
++
++  llvmTarget = platform:
++    if platform.parsed.cpu.family == "x86" then
++      "X86"
++    else if platform.parsed.cpu.name == "aarch64" then
++      "AArch64"
++    else if platform.parsed.cpu.family == "arm" then
++      "ARM"
++    else if platform.parsed.cpu.family == "mips" then
++      "Mips"
++    else
++      throw "Unsupported system";
+ in stdenv.mkDerivation (rec {
+   name = "llvm-${version}";
+ 
+@@ -78,10 +90,9 @@ in stdenv.mkDerivation (rec {
+     "-DLLVM_BUILD_TESTS=ON"
+     "-DLLVM_ENABLE_FFI=ON"
+     "-DLLVM_ENABLE_RTTI=ON"
+-
+     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
+-    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
++    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
++    "-DLLVM_TARGETS_TO_BUILD=${llvmTarget stdenv.hostPlatform};${llvmTarget stdenv.targetPlatform}"
+ 
+     "-DLLVM_ENABLE_DUMP=ON"
+   ]
