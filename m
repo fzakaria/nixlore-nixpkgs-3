@@ -1,15 +1,35 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimage-run: fix missing libatk-bridge-2.0.so.0
-Date: Thu, 29 Nov 2018 14:43:59 +0000
-Message-ID: <51060.c442858406@nixpkgs.nixlore.dev>
-In-Reply-To: <51060@nixpkgs.nixlore.dev>
-References: <51060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lit: 0.6.0 -> 0.7.0
+Date: Thu, 29 Nov 2018 14:46:43 +0000
+Message-ID: <51231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51060#issuecomment-442858406
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51231
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm My opinion is that if in ~a week you don't have a definitive answer in there, this can be merged. Upstream is broken in various ways and we already repair it, if we have more libraries than required by the AppImage “spec”, the only thing we'll miss will be a somewhat bigger closure. I just ran `nix path-info -S $(nix-build --no-out-link . -A appimage-run`, it goes from 1596207888 ~= 1596M to 1597100768 ~= 1597M… no big deal.
+(LLVM6 -> LLVM7)
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51231
+base-commit: 014f1c9d7f81e0d8a7ab7e7ff6d34d00213db91b
