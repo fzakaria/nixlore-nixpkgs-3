@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptables: 1.6.2 -> 1.8.2
-Date: Thu, 29 Nov 2018 23:05:15 +0000
-Message-ID: <51252.c443027297@nixpkgs.nixlore.dev>
-In-Reply-To: <51252@nixpkgs.nixlore.dev>
-References: <51252@nixpkgs.nixlore.dev>
+Subject: Re: seafile-shared-6.2.4 fails to build: http-tx-mgr.c:1115:5: error: duplicate case value
+Date: Thu, 29 Nov 2018 23:08:32 +0000
+Message-ID: <51238.c443028077@nixpkgs.nixlore.dev>
+In-Reply-To: <51238@nixpkgs.nixlore.dev>
+References: <51238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51252#issuecomment-443027297
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51238#issuecomment-443028077
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51252&attempt_id=afd4a4f3-dce4-430c-a86f-27c3ee90161b)
+@schmittlauch What was the result of you backporting?
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: iptables
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Btw, `git bisect` suggests that this build failure was introduced by 5d07a3270e6998256d03c0171bf742b834d4af14.
