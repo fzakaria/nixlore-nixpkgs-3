@@ -1,27 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helix-cli: init at 2018.1.1705517
-Date: Thu, 29 Nov 2018 04:57:49 +0000
-Message-ID: <48091.rc237353245@nixpkgs.nixlore.dev>
-In-Reply-To: <48091.patch.56faea6e2739@nixpkgs.nixlore.dev>
-References: <48091@nixpkgs.nixlore.dev> <48091.patch.56faea6e2739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [WIP] Port switch-to-configuration script to Python
+Date: Thu, 29 Nov 2018 10:39:23 +0000
+Message-ID: <48378.c442787065@nixpkgs.nixlore.dev>
+In-Reply-To: <48378@nixpkgs.nixlore.dev>
+References: <48378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48091#discussion_r237353245
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48378#issuecomment-442787065
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/helix-cli/default.nix b/pkgs/applications/version-management/helix-cli/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +      $out/bin/p4
-> +    '';
-> +
-> +  libPath = stdenv.lib.makeLibraryPath
-> +    [ stdenv.cc.libc ];
-> +
-> +  meta = {
-> +    description = "Helix Command-Line Client (p4)";
-
-descriptions shouldn't include the name of the software.
+They were in bash before, but where rewritten in perl because they were too slow according to the git history.
