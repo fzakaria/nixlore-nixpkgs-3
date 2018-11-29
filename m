@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vimb: 3.1.0 -> 3.3.0
-Date: Thu, 29 Nov 2018 14:47:26 +0000
-Message-ID: <51232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vimb: 3.1.0 -> 3.3.0
+Date: Thu, 29 Nov 2018 14:47:27 +0000
+Message-ID: <51232.patch.25cf057dbee3@nixpkgs.nixlore.dev>
+In-Reply-To: <51232@nixpkgs.nixlore.dev>
+References: <51232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51232/commits/25cf057dbee3660e1bce2300dcb887d60ecf1a95
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,25 @@ Content-Transfer-Encoding: 8bit
 https://github.com/fanglingsu/vimb/releases/tag/3.2.0
 
 https://github.com/fanglingsu/vimb/releases/tag/3.3.0
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/vimb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51232
-base-commit: 3a0b75fc0091cc71001483ba1bed663761812842
+diff --git a/pkgs/applications/networking/browsers/vimb/default.nix b/pkgs/applications/networking/browsers/vimb/default.nix
+index 251315619cfd..71382f816a3f 100644
+--- a/pkgs/applications/networking/browsers/vimb/default.nix
++++ b/pkgs/applications/networking/browsers/vimb/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "vimb-${version}";
+-  version = "3.1.0";
++  version = "3.3.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/fanglingsu/vimb/archive/${version}.tar.gz";
+-    sha256 = "1gws028c2v1zh6r142hmjvi2m447lwqqh65m6z3dzcar2yw35z3f";
++    sha256 = "0v3daxs10nndxvcpvx8377aylfdismzkys5n5cs8m89c3fdy6vsw";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
