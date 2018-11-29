@@ -1,45 +1,18 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datrie: fix build
-Date: Thu, 29 Nov 2018 21:18:52 +0000
-Message-ID: <51250.patch.1cfe0b021a6d@nixpkgs.nixlore.dev>
-In-Reply-To: <51250@nixpkgs.nixlore.dev>
-References: <51250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 4.1.3 -> 4.1.4
+Date: Thu, 29 Nov 2018 21:20:57 +0000
+Message-ID: <51242.c442997367@nixpkgs.nixlore.dev>
+In-Reply-To: <51242@nixpkgs.nixlore.dev>
+References: <51242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51250/commits/1cfe0b021a6dfcf43ce404370a7a2c48a4d958b7
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51242#issuecomment-442997367
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datrie/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+"policy" is that it's advised to tweak and test locally before pushing a build to ofBorg's Darwin builder.
+Do you have a way to try and build it on macOS on your own?
 
-diff --git a/pkgs/development/python-modules/datrie/default.nix b/pkgs/development/python-modules/datrie/default.nix
-index f9ac491dc81d..eb654c650778 100644
---- a/pkgs/development/python-modules/datrie/default.nix
-+++ b/pkgs/development/python-modules/datrie/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, buildPythonPackage, fetchPypi
--, pytest, pytestrunner, hypothesis}:
-+, cython, pytest, pytestrunner, hypothesis }:
- 
- buildPythonPackage rec {
-   pname = "datrie";
-@@ -10,8 +10,15 @@ buildPythonPackage rec {
-     sha256 = "08r0if7dry2q7p34gf7ffyrlnf4bdvnprxgydlfxgfnvq8f3f4bs";
-   };
- 
-+  nativeBuildInputs = [ cython ];
-   buildInputs = [ pytest pytestrunner hypothesis ];
- 
-+  # recompile pxd and pyx for python37
-+  # https://github.com/pytries/datrie/issues/52
-+  preBuild = ''
-+    ./update_c.sh
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Super-fast, efficiently stored Trie for Python";
-     homepage = "https://github.com/kmike/datrie";
+There should be a way to make it work but it might need some tweaking and some (optionals) Darwin-specific build inputs. It would also require making some configure flags optionals on platform (`--enable-systemd`)
