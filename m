@@ -1,53 +1,33 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "locallycompact" <locallycompact@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Direct firmware load for dvb-usb-terratec-htc-stick-drxk.fw failed with error -2
-Date: Thu, 29 Nov 2018 08:37:28 +0000
-Message-ID: <51215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libpcap: 1.8.1 -> 1.9.0
+Date: Thu, 29 Nov 2018 08:48:07 +0000
+Message-ID: <51216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51215
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51216
+X-GitHub-Login: locallycompact
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-My DVB-C USB stick has worked thus far but it recently stopped working. I found the following error ("Direct firmware load for dvb-usb-terratec-htc-stick-drxk.fw failed with error -2"):
+###### Things done
 
-```
-$ sudo dmesg | grep dvb
-[  154.412133] em28xx 1-3:1.0: dvb set to isoc mode.
-[  154.981584] em28xx 1-3:1.0: Direct firmware load for dvb-usb-terratec-htc-stick-drxk.fw failed with error -2
-[  154.981586] drxk: Could not load firmware file dvb-usb-terratec-htc-stick-drxk.fw.
-[  154.981728] drxk: Copy dvb-usb-terratec-htc-stick-drxk.fw to your hotplug directory!
-[  155.323855] dvbdev: DVB: registering new adapter (1-3:1.0)
-[  155.325329] em28xx: Registered (Em28xx dvb Extension) extension
-[580017.798728] em28xx 1-3:1.0: dvb set to isoc mode.
-[580018.284562] em28xx 1-3:1.0: Direct firmware load for dvb-usb-terratec-htc-stick-drxk.fw failed with error -2
-[580018.284565] drxk: Could not load firmware file dvb-usb-terratec-htc-stick-drxk.fw.
-[580018.284569] drxk: Copy dvb-usb-terratec-htc-stick-drxk.fw to your hotplug directory!
-[580018.584300] dvbdev: DVB: registering new adapter (1-3:1.0)
-```
-
-I unplugged and plugged the stick back, that's why you can see the two similar sections.
-
-Any ideas how to fix this?
-
-EDIT: Rebooting didn't help.
-
-## Technical details
-
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.74, NixOS, 19.03pre154487.0a7e258012b (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre154487.0a7e258012b"`
- - channels(jluttine): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51215
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51216
+base-commit: 9b81c7e455c278a45db0f6c21d7e16bb0ff9bf37
