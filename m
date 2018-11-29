@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f2fs-tools: fix cross compilation
-Date: Thu, 29 Nov 2018 11:17:29 +0000
-Message-ID: <51204.c442797627@nixpkgs.nixlore.dev>
-In-Reply-To: <51204@nixpkgs.nixlore.dev>
-References: <51204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfsprogs: fix cross compilation
+Date: Thu, 29 Nov 2018 11:17:48 +0000
+Message-ID: <51170.c442797715@nixpkgs.nixlore.dev>
+In-Reply-To: <51170@nixpkgs.nixlore.dev>
+References: <51170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51204#issuecomment-442797627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51170#issuecomment-442797715
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51204&attempt_id=bc70bcab-d09a-409e-95ef-e9d567b8b29e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51170&attempt_id=f07340bd-743f-408b-bb71-a5473fa4a2a9)
 
-Attempted: f2fs-tools, pkgsCross.aarch64-multiplatform.f2fs-tools
+Attempted: pkgsCross.aarch64-multiplatform.xfsprogs, xfsprogs
 
 Partial log (click to expand)
 ```
-shrinking /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/lib/libf2fs_format.so.4.0.0
-shrinking /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/lib/libf2fs.so.5.0.0
-gzipping man pages under /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/share/man/
 strip is /nix/store/kjh00kmvpdvy82y17rxgj41c908my324-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/lib  /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/sbin
-patching script interpreter paths in /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0
-checking for references to /build/ in /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0...
-moving /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/sbin/* to /nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0/bin
-/nix/store/nl6s68ghv4mqlmz2aygccag7i9596il0-f2fs-tools-1.11.0
-/nix/store/40lf1cpjw54f3w54prqnagnxcpn2brl1-f2fs-tools-1.11.0
+stripping (with command strip and flags -S) in /nix/store/56wv4d0rk90g0zyfk9xk41hk9aif4bnl-xfsprogs-4.14.0/lib
+patching script interpreter paths in /nix/store/56wv4d0rk90g0zyfk9xk41hk9aif4bnl-xfsprogs-4.14.0
+checking for references to /build/ in /nix/store/56wv4d0rk90g0zyfk9xk41hk9aif4bnl-xfsprogs-4.14.0...
+shrinking RPATHs of ELF executables and libraries in /nix/store/zz6753yw0n7smwl2pn2bqqrb2k87v5f9-xfsprogs-4.14.0-doc
+strip is /nix/store/kjh00kmvpdvy82y17rxgj41c908my324-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/zz6753yw0n7smwl2pn2bqqrb2k87v5f9-xfsprogs-4.14.0-doc
+checking for references to /build/ in /nix/store/zz6753yw0n7smwl2pn2bqqrb2k87v5f9-xfsprogs-4.14.0-doc...
+/nix/store/jb8q3v4jg652rab4sv0gr6061cbwrdgv-xfsprogs-4.14.0-bin
+/nix/store/637r1vizwxrm66s9sjsi25fdlzq8jfpy-xfsprogs-4.14.0-bin
 ```
