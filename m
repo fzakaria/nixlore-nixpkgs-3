@@ -1,16 +1,36 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perceptualdiff: init at 2.1
-Date: Thu, 29 Nov 2018 21:14:07 +0000
-Message-ID: <51244.c442995365@nixpkgs.nixlore.dev>
-In-Reply-To: <51244@nixpkgs.nixlore.dev>
-References: <51244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.datrie: fix build
+Date: Thu, 29 Nov 2018 21:18:51 +0000
+Message-ID: <51250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244#issuecomment-442995365
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51250
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you need an old version from a binary cache for temp. usage you could use Cachix instead:
-https://cachix.org/
+###### Motivation for this change
+
+python3Packages.datrie is broken: https://hydra.nixos.org/build/84807067
+Need to fix it for snakemake to build for #50900
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51250
+base-commit: 76c7a8bac083522ea10ba43f699421ca64007708
