@@ -1,57 +1,75 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/26] tome4: use premake hook
-Date: Thu, 29 Nov 2018 02:19:58 +0000
-Message-ID: <51205.patch.801b375925fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/26] imake: add setup hook
+Date: Thu, 29 Nov 2018 02:19:59 +0000
+Message-ID: <51205.patch.613e262fc2f8@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/801b375925fb212eec52f74574ad4d19f74301ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/613e262fc2f84d068da40ee6c45f0915c00e2193
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/tome4/default.nix | 16 ++++------------
- 1 file changed, 4 insertions(+), 12 deletions(-)
+ .../x11/xorg/darwin-imake-setup-hook.sh       |  1 -
+ pkgs/servers/x11/xorg/imake-setup-hook.sh     | 19 +++++++++++++++++++
+ pkgs/servers/x11/xorg/overrides.nix           |  8 ++++----
+ 3 files changed, 23 insertions(+), 5 deletions(-)
+ delete mode 100644 pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh
+ create mode 100644 pkgs/servers/x11/xorg/imake-setup-hook.sh
 
-diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
-index 3f6726a17f18..ec529676463f 100644
---- a/pkgs/games/tome4/default.nix
-+++ b/pkgs/games/tome4/default.nix
-@@ -25,9 +25,10 @@ in stdenv.mkDerivation rec {
-     sha256 = "0mc5dgh2x9nbili7gy6srjhb23ckalf08wqq2amyjr5rq392jvd7";
-   };
+diff --git a/pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh b/pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh
+deleted file mode 100644
+index 6dbaf724092b..000000000000
+--- a/pkgs/servers/x11/xorg/darwin-imake-setup-hook.sh
++++ /dev/null
+@@ -1 +0,0 @@
+-export IMAKECPP="@tradcpp@/bin/tradcpp"
+diff --git a/pkgs/servers/x11/xorg/imake-setup-hook.sh b/pkgs/servers/x11/xorg/imake-setup-hook.sh
+new file mode 100644
+index 000000000000..10f54198f7fb
+--- /dev/null
++++ b/pkgs/servers/x11/xorg/imake-setup-hook.sh
+@@ -0,0 +1,19 @@
++export IMAKECPP="@tradcpp@/bin/tradcpp"
++
++imakeConfigurePhase() {
++    runHook preConfigure
++
++    echoCmd 'configuring with imake'
++
++    if [ -z "${imakefile:-}" -a ! -e Imakefile ]; then
++        echo "no Imakefile, doing nothing"
++    else
++        xmkmf -a
++    fi
++
++    runHook postConfigure
++}
++
++if [ -z "$dontUseImakeConfigure" -a -z "$configurePhase" ]; then
++    configurePhase=imakeConfigurePhase
++fi
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 8f4c251335a9..48e67ac74a80 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -63,12 +63,12 @@ self: super:
+     inherit (self) xorgcffiles;
+     x11BuildHook = ./imake.sh;
+     patches = [./imake.patch ./imake-cc-wrapper-uberhack.patch];
+-    setupHook = if stdenv.isDarwin then ./darwin-imake-setup-hook.sh else null;
+-    CFLAGS = [ "-DIMAKE_COMPILETIME_CPP=\\\"${if stdenv.isDarwin
++    setupHook = ./imake-setup-hook.sh;
++    CFLAGS = [ ''-DIMAKE_COMPILETIME_CPP='"${if stdenv.isDarwin
+       then "${tradcpp}/bin/cpp"
+-      else "gcc"}\\\""
++      else "gcc"}"' ''
+     ];
+-    tradcpp = if stdenv.isDarwin then tradcpp else null;
++    inherit tradcpp;
+   });
  
--  nativeBuildInputs = [ premake4 makeWrapper unzip ];
-+  nativeBuildInputs = [ makeWrapper unzip premake4 ];
- 
--  # tome4 vendors quite a few libraries so someone might want to look into avoiding that...
-+  # tome4 vendors quite a few libraries so someone might want to look
-+  # into avoiding that...
-   buildInputs = [
-     libGLU openal libpng libvorbis SDL2 SDL2_ttf SDL2_image
-   ];
-@@ -36,20 +37,11 @@ in stdenv.mkDerivation rec {
-   enableParallelBuilding = false;
- 
-   NIX_CFLAGS_COMPILE = [
-+    "-I${SDL2.dev}/include/SDL2"
-     "-I${SDL2_image}/include/SDL2"
-     "-I${SDL2_ttf}/include/SDL2"
-   ];
- 
--  postPatch = ''
--    substituteInPlace premake4.lua \
--      --replace "/opt/SDL-2.0/include/SDL2" "${SDL2.dev}/include/SDL2" \
--      --replace "/usr/include/GL" "/run/opengl-driver/include"
--  '';
--
--  preConfigure = ''
--    premake4 gmake
--  '';
--
-   makeFlags = [ "config=release" ];
- 
-   # The wrapper needs to cd into the correct directory as tome4's detection of
+   mkfontdir = super.mkfontdir.overrideAttrs (attrs: {
