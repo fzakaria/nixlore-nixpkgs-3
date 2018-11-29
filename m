@@ -1,50 +1,69 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfsprogs: fix cross compilation
-Date: Thu, 29 Nov 2018 22:23:20 +0000
-Message-ID: <51170.rc237682349@nixpkgs.nixlore.dev>
-In-Reply-To: <51170.rc237333695@nixpkgs.nixlore.dev>
-References: <51170@nixpkgs.nixlore.dev> <51170.rc237333695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iptables: 1.6.2 -> 1.8.2
+Date: Thu, 29 Nov 2018 22:23:40 +0000
+Message-ID: <51252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51170#discussion_r237682349
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51252
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/xfsprogs/default.nix b/pkgs/tools/filesystems/xfsprogs/default.nix
-> @@ -19,7 +20,8 @@ stdenv.mkDerivation rec {
-> 
->    outputs = [ "bin" "dev" "out" "doc" ];
-> 
-> -  nativeBuildInputs = [ autoconf automake libtool gettext ];
-> +  depsBuildBuild = [ buildPackages.stdenv.cc ];
-> +  nativeBuildInputs = [ autoconf automake libtool gettext libuuid ];
->    propagatedBuildInputs = [ utillinux ]; # Dev headers include <uuid/uuid.h>
+###### Motivation for this change
+Version bump
+\+ enabled BPF compiler by default since BPF is the future of Linux packet filtering.
+It adds the `nfbpf_compile` command which compiles a PCAP expression into a BPF bytecode that can then be used in a rule.
 
-Finally, not that the current level of confusion is enough, the one below does not work.
+Changelog 1.8.0:
+https://www.netfilter.org/projects/iptables/files/changes-iptables-1.8.0.txt
+
+Changelog 1.8.1:
+https://www.netfilter.org/projects/iptables/files/changes-iptables-1.8.1.txt
+
+Changelog 1.8.2:
+https://www.netfilter.org/projects/iptables/files/changes-iptables-1.8.2.txt
+
+/cc @fpletz as maintainer
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+```shell
+$ nix path-info -sS /nix/store/mdm7f4mka3dqdkvj1nz8gckzzad1hqqq-iptables-1.6.2
+/nix/store/mdm7f4mka3dqdkvj1nz8gckzzad1hqqq-iptables-1.6.2          2289496        27871656
+
+$ nix path-info -sS /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2
+/nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2          2475784        30194448
+
+$ /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/iptables --version
+iptables v1.8.2 (legacy)
+
+$ /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/iptables-nft --version
+iptables v1.8.2 (nf_tables)
+
+$ /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/nfbpf_compile 
+Usage:    /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/nfbpf_compile [link] '<program>'
+
+          link is a pcap linklayer type:
+          one of EN10MB, RAW, SLIP, ...
+
+Examples: /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/nfbpf_compile RAW 'tcp and greater 100'
+          /nix/store/5wnbybbm1nifhh4a931vb9lnrf40hz08-iptables-1.8.2/bin/nfbpf_compile EN10MB 'ip proto 47'
 ```
- 23   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 24   nativeBuildInputs = [ autoconf automake libtool gettext ] ; #libuuid ];                                                                                                                                                                  
- 25   propagatedBuildInputs = [ utillinux ]; # Dev headers include <uuid/uuid.h>                                                                                                                                                               
- 26   buildInputs = [ readline ];
- 27   # disallowedReferences = [ autoconf automake libtool gettext libuuid  utillinux ];                        
-```
-```
-  9984     [CC]     kmem.lo
-  9985     [CC]     list_sort.lo
-  9986     [CC]     logitem.lo
-  9987 In file included from ../include/xfs.h:37:0,
-  9988                  from crc32.c:37:
-  9989 ../include/xfs/linux.h:20:10: fatal error: uuid/uuid.h: No such file or directory
-  9990  #include <uuid/uuid.h>
-  9991           ^~~~~~~~~~~~~
-  9992 compilation terminated.
-  9993 make[2]: *** [Makefile:138: crc32selftest] Error 1
-  9994 make[2]: *** Waiting for unfinished jobs....
-  9995 make[1]: *** [include/buildrules:36: libxfs] Error 2
-  9996 make: *** [Makefile:76: default] Error 2
-  9997 builder for '/nix/store/nrpsnxzfwqichx3nw0wamng91caqqqd7-xfsprogs-4.14.0-armv7l-unknown-linux-gnueabihf.drv' failed with exit code 2
-  9998 error: build of '/nix/store/nrpsnxzfwqichx3nw0wamng91caqqqd7-xfsprogs-4.14.0-armv7l-unknown-linux-gnueabihf.drv' failed
-```
-This one doesn't fail at configuration stage but only in the build stage.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51252
+base-commit: 071eba26a486e1b86df157a0d5e5d460e740e13a
