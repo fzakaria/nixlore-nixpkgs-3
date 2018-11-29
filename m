@@ -1,31 +1,40 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbittorrent: 4.1.3 -> 4.1.4
-Date: Thu, 29 Nov 2018 20:09:15 +0000
-Message-ID: <51242.c442975842@nixpkgs.nixlore.dev>
-In-Reply-To: <51242@nixpkgs.nixlore.dev>
-References: <51242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Add ungoogled flag to enable ungoogled-chromium patches
+Date: Thu, 29 Nov 2018 20:14:39 +0000
+Message-ID: <51195.c442977524@nixpkgs.nixlore.dev>
+In-Reply-To: <51195@nixpkgs.nixlore.dev>
+References: <51195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51242#issuecomment-442975842
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51195#issuecomment-442977524
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51242&attempt_id=0ea5c5f0-5c2f-48e9-955f-92c3d1022341)
+IMO this requires too much maintenance in the long term. Chromium updates a lot and each option has to be rebuilt with new updates.
 
-Attempted: qbittorrent
+This also should not be too hard to do with an overlay:
 
-Partial log (click to expand)
 ```
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4
-shrinking /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4/bin/qbittorrent
-gzipping man pages under /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4/share/man/
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4/bin
-patching script interpreter paths in /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4
-checking for references to /build in /nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4...
-postPatchMkspecs
-/nix/store/glpv5ha425layypmcgas036h361q17fw-qbittorrent-4.1.4
+self: super: {
+  ungoogledChromium = super.chromium.overrideAttrs (old: {
+    patches = old.patches ++ [(fetchgit {
+                url    = "https://github.com/Eloston/ungoogled-chromium.git";
+                rev    = "70.0.3538.110-2";
+                sha256 = "1mj7b2wm87s5vv0d4s00570drvfz8yf2hdbgqhrh5hfdjbp7sfll";
+                postFetch = ''
+                  rm -r $out/patches/debian_buster \
+                        $out/patches/debian_stretch \
+                        $out/patches/opensuse \
+                        $out/patches/ubuntu
+                  # sort according to https://github.com/Eloston/ungoogled-chromium/blob/master/config_bundles/common/patch_order.list
+                  mv $out/patches/inox-patchset $out/patches/1inox-patchset
+                  mv $out/patches/iridium-browser $out/patches/2iridium-browser
+                  mv $out/patches/ungoogled-chromium $out/patches/3ungoogled-chromium
+                  mv $out/patches/bromite $out/patches/4bromite
+                '';
+              })];
+  });
+}
 ```
