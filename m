@@ -1,95 +1,84 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] tightvnc: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:16 +0000
-Message-ID: <51205.patch.38f1b4823234@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] treewide: add dontUseImakeConfigure where needed
+Date: Thu, 29 Nov 2018 02:20:17 +0000
+Message-ID: <51205.patch.c0a804c747c6@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/38f1b48232347d1a6e21a2c603c516b9a7128502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/c0a804c747c6909c036da76472393b2fbd6413b9
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/tightvnc/default.nix | 38 +++++++++++++--------------
- 1 file changed, 19 insertions(+), 19 deletions(-)
+We need to set dontUseImakeConfigure in a few places to prevent imake
+from overriding the default configure phase. This packages all have a
+configure script that needs to get run:
 
-diff --git a/pkgs/tools/admin/tightvnc/default.nix b/pkgs/tools/admin/tightvnc/default.nix
-index 4027b3d531c3..5a76b500d149 100644
---- a/pkgs/tools/admin/tightvnc/default.nix
-+++ b/pkgs/tools/admin/tightvnc/default.nix
-@@ -10,15 +10,14 @@ stdenv.mkDerivation {
-   };
+- Xaw3d
+- R
+- tkgate
+- ssvnc
+---
+ pkgs/applications/networking/remote/ssvnc/default.nix | 4 +++-
+ pkgs/applications/science/electronics/tkgate/1.x.nix  | 4 +++-
+ pkgs/applications/science/math/R/default.nix          | 2 ++
+ pkgs/development/libraries/Xaw3d/default.nix          | 1 +
+ 4 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/ssvnc/default.nix b/pkgs/applications/networking/remote/ssvnc/default.nix
+index f20bb740615c..99835627f879 100644
+--- a/pkgs/applications/networking/remote/ssvnc/default.nix
++++ b/pkgs/applications/networking/remote/ssvnc/default.nix
+@@ -12,7 +12,9 @@ stdenv.mkDerivation rec {
  
-   # for the builder script
--  inherit xauth fontDirectories perl;
--  gcc = stdenv.cc.cc;
-+  inherit fontDirectories;
+   buildInputs = [ imake zlib jdk libX11 libXt libXmu libXaw libXext libXpm openjpeg openssl ];
+ 
+-  configurePhase = "makeFlags=PREFIX=$out";
++  dontUseImakeConfigure = true;
++
++  makeFlags = "PREFIX=$(out)";
  
    hardeningDisable = [ "format" ];
  
-   buildInputs = [ xlibsWrapper zlib libjpeg imake gccmakedep libXmu libXaw
-                   libXpm libXp xauth openssh ];
+diff --git a/pkgs/applications/science/electronics/tkgate/1.x.nix b/pkgs/applications/science/electronics/tkgate/1.x.nix
+index aca1f9a35898..ab2b75917b92 100644
+--- a/pkgs/applications/science/electronics/tkgate/1.x.nix
++++ b/pkgs/applications/science/electronics/tkgate/1.x.nix
+@@ -12,7 +12,9 @@ stdenv.mkDerivation rec {
+     sha256 = "1pqywkidfpdbj18i03h97f4cimld4fb3mqfy8jjsxs12kihm18fs";
+   };
  
--  patchPhase = ''
-+  postPatch = ''
-     fontPath=
-     for i in $fontDirectories; do
-       for j in $(find $i -name fonts.dir); do
-@@ -27,37 +26,38 @@ stdenv.mkDerivation {
-     done
+-  buildInputs = [ tcl tk libX11 which yacc flex imake xproto gccmakedep ];
++  nativeBuildInputs = [ which yacc flex imake gccmakedep ];
++  buildInputs = [ tcl tk libX11 xproto ];
++  dontUseImakeConfigure = true;
  
-     sed -i "s@/usr/bin/ssh@${openssh}/bin/ssh@g" vncviewer/vncviewer.h
--  '';
+   patchPhase = ''
+     sed -i config.h \
+diff --git a/pkgs/applications/science/math/R/default.nix b/pkgs/applications/science/math/R/default.nix
+index 2fa8f3e5d7be..5cd6bbf4bdd9 100644
+--- a/pkgs/applications/science/math/R/default.nix
++++ b/pkgs/applications/science/math/R/default.nix
+@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0463bff5eea0f3d93fa071f79c18d0993878fd4f2e18ae6cf22c1639d11457ed";
+   };
  
--  buildPhase = ''
--    xmkmf
--    make World
-     sed -e 's@/usr/bin/perl@${perl}/bin/perl@' \
-         -e 's@unix/:7100@'$fontPath'@' \
-         -i vncserver
- 
--    cd Xvnc
--    sed -e 's@.* CppCmd .*@#define CppCmd		'$gcc'/bin/cpp@' -i config/cf/linux.cf
--    sed -e 's@.* CppCmd .*@#define CppCmd		'$gcc'/bin/cpp@' -i config/cf/Imake.tmpl
-+    sed -e 's@.* CppCmd .*@#define CppCmd		cpp@' -i Xvnc/config/cf/linux.cf
-+    sed -e 's@.* CppCmd .*@#define CppCmd		cpp@' -i Xvnc/config/cf/Imake.tmpl
-     sed -i \
-         -e 's@"uname","xauth","Xvnc","vncpasswd"@"uname","Xvnc","vncpasswd"@g' \
-         -e "s@\<xauth\>@${xauth}/bin/xauth@g" \
--        ../vncserver
--    ./configure
--    make
--    cd ..
-+        vncserver
-   '';
- 
--  installPhase = ''
-+  preInstall = ''
-     mkdir -p $out/bin
-     mkdir -p $out/share/man/man1
-+  '';
++  dontUseImakeConfigure = true;
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-     ./vncinstall $out/bin $out/share/man
- 
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-     # fix HTTP client:
--    t=$out/share/tightvnc
--    mkdir -p $t
--    sed -i "s@/usr/local/vnc/classes@$out/vnc/classes@g" $out/bin/vncserver
--    cp -r classes $t
-+    mkdir -p $out/share/tightvnc
-+    cp -r classes $out/share/tightvnc
-+    substituteInPlace $out/bin/vncserver \
-+      --replace /usr/local/vnc/classes $out/share/tightvnc/classes
-   '';
- 
-   meta = {
+   buildInputs = [
+     bzip2 gfortran libX11 libXmu libXt libXt libjpeg libpng libtiff ncurses
+     pango pcre perl readline texLive xz zlib less texinfo graphviz icu
+diff --git a/pkgs/development/libraries/Xaw3d/default.nix b/pkgs/development/libraries/Xaw3d/default.nix
+index 0a7f02f17e59..3e496b7e981f 100644
+--- a/pkgs/development/libraries/Xaw3d/default.nix
++++ b/pkgs/development/libraries/Xaw3d/default.nix
+@@ -8,6 +8,7 @@ stdenv.mkDerivation {
+     url = https://www.x.org/releases/individual/lib/libXaw3d-1.6.3.tar.bz2;
+     sha256 = "0i653s8g25cc0mimkwid9366bqkbyhdyjhckx7bw77j20hzrkfid";
+   };
++  dontUseImakeConfigure = true;
+   nativeBuildInputs = [ pkgconfig bison flex imake gccmakedep ];
+   buildInputs = [ libXpm libXp ];
+   propagatedBuildInputs = [ xlibsWrapper libXmu ];
