@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.math-classes: 1.0.7 -> 8.8.1
-Date: Thu, 29 Nov 2018 11:43:40 +0000
-Message-ID: <51222.c442804228@nixpkgs.nixlore.dev>
-In-Reply-To: <51222@nixpkgs.nixlore.dev>
-References: <51222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: 0.82.1 -> 0.83.0
+Date: Thu, 29 Nov 2018 11:47:16 +0000
+Message-ID: <51224.c442805137@nixpkgs.nixlore.dev>
+In-Reply-To: <51224@nixpkgs.nixlore.dev>
+References: <51224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51222#issuecomment-442804228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51224#issuecomment-442805137
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51222&attempt_id=27c85246-bc70-4df8-8c8f-2fd46c19f15a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51224&attempt_id=12984d9a-4d9a-45a1-b8fd-4de2cee4c5df)
 
-Attempted: coqPackages.math-classes
+Attempted: home-assistant
 
 Partial log (click to expand)
 ```
-make[2]: Entering directory '/build/source'
-make[2]: Leaving directory '/build/source'
-make[1]: Leaving directory '/build/source'
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/6fz4s6rds0sprmka8rh74xc2ifi1f4l6-coq8.8-math-classes-8.8.1
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/6fz4s6rds0sprmka8rh74xc2ifi1f4l6-coq8.8-math-classes-8.8.1/lib
-patching script interpreter paths in /nix/store/6fz4s6rds0sprmka8rh74xc2ifi1f4l6-coq8.8-math-classes-8.8.1
-checking for references to /build in /nix/store/6fz4s6rds0sprmka8rh74xc2ifi1f4l6-coq8.8-math-classes-8.8.1...
-cannot link '/nix/store/.links/04snsdfzi3c15ib3afs0823l7x9d0cvnsfhxq0cnxyv30llkiih5' to '/nix/store/6fz4s6rds0sprmka8rh74xc2ifi1f4l6-coq8.8-math-classes-8.8.1/lib/coq/8.8/user-contrib/MathClasses/theory/naturals.glob': No space left on device
+tests/components/test_init.py .................                          [ 88%]
+tests/components/test_introduction.py .                                  [ 88%]
+tests/components/test_logger.py ......                                   [ 90%]
+tests/components/test_script.py .....                                    [ 92%]
+tests/components/test_shell_command.py ........                          [ 94%]
+tests/components/test_system_log.py ................                     [100%]
+
+========================= 304 passed in 18.62 seconds ==========================
+pytestcachePhase
+/nix/store/lmjlcdki0j8b3kfqy4fd3y318hxnk3nk-homeassistant-0.83.0
 ```
