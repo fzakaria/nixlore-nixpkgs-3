@@ -1,18 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quaternion: 0.0.9.2 -> 0.0.9.3
-Date: Thu, 29 Nov 2018 04:46:26 +0000
-Message-ID: <49318.c442705035@nixpkgs.nixlore.dev>
-In-Reply-To: <49318@nixpkgs.nixlore.dev>
-References: <49318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] piexif: 1.0.13 -> 1.1.2 (and bunch of other packages)
+Date: Thu, 29 Nov 2018 07:19:38 +0000
+Message-ID: <49409.rc237374575@nixpkgs.nixlore.dev>
+In-Reply-To: <49409.rc236848773@nixpkgs.nixlore.dev>
+References: <49409@nixpkgs.nixlore.dev> <49409.rc236848773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49318#issuecomment-442705035
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409#discussion_r237374575
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg Can you test this again, now that it's been a bit?
+> diff --git a/pkgs/development/python-modules/cairosvg/1_x.nix b/pkgs/development/python-modules/cairosvg/1_x.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  checkInputs = [ nose fontconfig cssselect2 defusedxml pillow tinycss2 ];
+> +
+> +  # Almost all tests just fail. Not sure how to fix them.
+> +  doCheck = false;
+> +
+> +  checkPhase = ''
+> +    FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf nosetests .
 
-I can't reproduce this segfault. I've built it locally(on unstable) and installed it with `nix-env`. 
-I'm using (essentially) gnome3.
+I fixed this but now it's gone..
