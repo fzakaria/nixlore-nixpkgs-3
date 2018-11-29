@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: fix cross-compilation
-Date: Thu, 29 Nov 2018 18:49:20 +0000
-Message-ID: <51226.rc237613161@nixpkgs.nixlore.dev>
-In-Reply-To: <51226.rc237610326@nixpkgs.nixlore.dev>
-References: <51226@nixpkgs.nixlore.dev> <51226.rc237610326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
+Date: Thu, 29 Nov 2018 18:51:14 +0000
+Message-ID: <51179.rc237613832@nixpkgs.nixlore.dev>
+In-Reply-To: <51179.rc237584052@nixpkgs.nixlore.dev>
+References: <51179@nixpkgs.nixlore.dev> <51179.rc237584052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51226#discussion_r237613161
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179#discussion_r237613832
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-> @@ -18,6 +18,18 @@
+> diff --git a/pkgs/development/python-modules/boltons/default.nix b/pkgs/development/python-modules/boltons/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +    else if platform.parsed.cpu.name == "aarch64" then
-> +      "AArch64"
-> +    else if platform.parsed.cpu.family == "arm" then
-> +      "ARM"
-> +    else if platform.parsed.cpu.family == "mips" then
-> +      "Mips"
-> +    else
-> +      throw "Unsupported system";
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "1l845lh6gr5mpwcif8qcxksvira7ksr9cipcz5wpk7ll5s4x6z8v";
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/mahmoud/boltons;
+> +    description = "Functionality that should be in the standard library";
 
-If it does then yes we can remove any mention of target and share llvms. Just compiler-rt would be rebuilt.
+ Where's that coming from? I usually try to use (some subset of) the description from PyPI.
