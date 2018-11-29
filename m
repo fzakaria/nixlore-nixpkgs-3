@@ -1,34 +1,25 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] treewide: cross-fixes
-Date: Thu, 29 Nov 2018 04:30:19 +0000
-Message-ID: <51180.rc237349993@nixpkgs.nixlore.dev>
-In-Reply-To: <51180.patch.b7893a700daf@nixpkgs.nixlore.dev>
-References: <51180@nixpkgs.nixlore.dev> <51180.patch.b7893a700daf@nixpkgs.nixlore.dev>
+Date: Thu, 29 Nov 2018 04:32:20 +0000
+Message-ID: <51180.c442702966@nixpkgs.nixlore.dev>
+In-Reply-To: <51180@nixpkgs.nixlore.dev>
+References: <51180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#discussion_r237349993
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#issuecomment-442702966
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -85,19 +85,15 @@ self: super:
-> [...]
-> -    nativeBuildInputs = attrs.nativeBuildInputs ++ [ python ];
-> -  });
-> -
->    libX11 = super.libX11.overrideAttrs (attrs: {
->      outputs = [ "out" "dev" "man" ];
->      configureFlags = attrs.configureFlags or []
->        ++ malloc0ReturnsNullCrossFlag;
-> +    depsBuildBuild = [ buildPackages.stdenv.cc ];
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51180&attempt_id=e5c74ed8-d745-41d2-8c68-91e1d3f3070c)
 
-Not sure about this one @Ericson2314, this is one of the cases I mentioned a while ago where the build fails because there is no `aarch64-unknown-linux-gnu-cpp` and the build calls `cc -E` wrong. 
+Attempted: cups, luaPackages.luasocket, xorg.libX11, xorg.libXv
 
-This should probably be fixed by adding `aarch64-unknown-linux-gnu-cpp` and not by adding native `cpp`. This is also the case for `ar`.
+Partial log (click to expand)
 ```
-$ ls /nix/store/n4lf26a3mqpnfh1m5rccj4pgxamrkjql-aarch64-unknown-linux-gnu-stage-final-gcc-debug-wrapper-7.3.0/bin/
-aarch64-unknown-linux-gnu-as   aarch64-unknown-linux-gnu-cc   aarch64-unknown-linux-gnu-gcc  aarch64-unknown-linux-gnu-ld.bfd
-aarch64-unknown-linux-gnu-c++  aarch64-unknown-linux-gnu-g++  aarch64-unknown-linux-gnu-ld   aarch64-unknown-linux-gnu-ld.gold
+/nix/store/fwblchmz7s7cx0v038z5azfxnhf5zr8c-cups-2.2.6
+/nix/store/9kj58cn5lm2mcjzynmc15mrvc52p3vjc-lua5.2-socket-3.0-rc1
+/nix/store/h0fv5n55qw8ihw6wr851snqk9qipfr9k-libX11-1.6.7
+/nix/store/pd65mb184s4cib47ksz6y38drhr2mc6i-libXv-1.0.11
 ```
