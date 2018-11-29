@@ -1,35 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Free Potion" <42352817+freepotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boohu: 0.11 -> 0.11.1
-Date: Thu, 29 Nov 2018 20:24:08 +0000
-Message-ID: <51248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boohu: 0.11 -> 0.11.1
+Date: Thu, 29 Nov 2018 20:24:09 +0000
+Message-ID: <51248.patch.68a62a6ede8f@nixpkgs.nixlore.dev>
+In-Reply-To: <51248@nixpkgs.nixlore.dev>
+References: <51248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51248/commits/68a62a6ede8f51e16a7acfb913f9b53f68b84e37
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update boohu.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/boohu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51248
-base-commit: 43762227f89acb8d882475d206752987688e4a98
+diff --git a/pkgs/games/boohu/default.nix b/pkgs/games/boohu/default.nix
+index ccfdf8d905c2..2504e6935abd 100644
+--- a/pkgs/games/boohu/default.nix
++++ b/pkgs/games/boohu/default.nix
+@@ -3,13 +3,13 @@
+ buildGoPackage rec {
+ 
+   name = "boohu-${version}";
+-  version = "0.11.0";
++  version = "0.11.1";
+ 
+   goPackagePath = "git.tuxfamily.org/boohu/boohu.git";
+ 
+   src = fetchurl {
+     url = "https://download.tuxfamily.org/boohu/downloads/boohu-${version}.tar.gz";
+-    sha256 = "1qc3mz1mj6byyslmx1afprg1l7x8rcy7i004sy32g590jaahwqdr";
++    sha256 = "0m0ajxiyx8qwxj2zq33s5qpjr65cr33f7dpirg6b4w4y9gyhhv1g";
+   };
+ 
+   buildFlags = "--tags ansi";
