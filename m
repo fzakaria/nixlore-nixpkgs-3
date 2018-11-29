@@ -1,24 +1,31 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perceptualdiff: init at 2.1
-Date: Thu, 29 Nov 2018 19:47:26 +0000
-Message-ID: <51244.rc237633879@nixpkgs.nixlore.dev>
-In-Reply-To: <51244.patch.3f806a0ae7f0@nixpkgs.nixlore.dev>
-References: <51244@nixpkgs.nixlore.dev> <51244.patch.3f806a0ae7f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cockroachdb: 2.0.0 -> 2.1.1
+Date: Thu, 29 Nov 2018 19:57:47 +0000
+Message-ID: <51247.c442972119@nixpkgs.nixlore.dev>
+In-Reply-To: <51247@nixpkgs.nixlore.dev>
+References: <51247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244#discussion_r237633879
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51247#issuecomment-442972119
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub, cmake, freeimage }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "perceptualdiff";
-> +  name = "${pname}-${version}";
-> +  version = "1.2";
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51247&attempt_id=6ccfd86b-da25-4fe1-b43a-56bec9706ea1)
 
-v1.2 is from 2014 and the latest v2.1 from 2016 already. That's quite a version gap..
+The following builds were skipped because they don't evaluate on aarch64-linux: cockroachdb
+
+Partial log (click to expand)
+```
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
+```
