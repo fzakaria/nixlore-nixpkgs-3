@@ -1,47 +1,37 @@
 From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] lib: Use `makeExtensibleAttrset` in `makeScope`
-Date: Thu, 29 Nov 2018 06:14:22 +0000
-Message-ID: <51213.patch.14bfa6df9f44@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] stage.nix: turn all overlays into extensible attrsets and combine that way
+Date: Thu, 29 Nov 2018 06:14:23 +0000
+Message-ID: <51213.patch.48b20f339afe@nixpkgs.nixlore.dev>
 In-Reply-To: <51213@nixpkgs.nixlore.dev>
 References: <51213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51213/commits/14bfa6df9f4451fa70eaaa12db7fe456c78e69d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51213/commits/48b20f339afe35395831ede8702bf5a0299545aa
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/top-level/stage.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 4436c9a5776f..daf92fe88f08 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -192,15 +192,13 @@ rec {
-      provided by `newScope' and the set provides a `newScope' attribute
-      which can form the parent scope for later package sets. */
-   makeScope = newScope: f:
--    let self = f self // {
--          newScope = scope: newScope (self // scope);
--          callPackage = self.newScope {};
--          overrideScope = g: lib.warn
--            "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
--            (makeScope newScope (lib.overrides.extends (lib.flip g) f));
--          overrideScope' = g: makeScope newScope (lib.overrides.extends g f);
--          packages = f;
--        };
--    in self;
--
-+    lib.overrides.makeExtensibleAttrset (self: super: f self // {
-+      newScope = scope: newScope (self // scope);
-+      callPackage = self.newScope {};
-+      overrideScope = g: lib.warn
-+        "`overrideScope` (from `lib.makeScope`) is deprecated. Do `overrideScope' (self: super: { … })` instead of `overrideScope (super: self: { … })`. All other overrides have the parameters in that order, including other definitions of `overrideScope`. This was the only definition violating the pattern."
-+        (makeScope newScope (lib.overrides.extends (lib.flip g) f));
-+      overrideScope' = g: makeScope newScope (lib.overrides.extends g f);
-+      packages = f;
-+    });
- }
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 1d412a6582cd..62e0bdac3486 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -179,7 +179,7 @@ let
+   # The complete chain of package set builders, applied from top to bottom.
+   # stdenvOverlays must be last as it brings package forward from the
+   # previous bootstrapping phases which have already been overlayed.
+-  toFix = lib.foldl' (lib.flip lib.extends) (self: {}) ([
++  toFix = map lib.overrides.makeExtensibleAttrset ([
+     stdenvBootstappingAndPlatforms
+     platformCompat
+     stdenvAdapters
+@@ -194,4 +194,4 @@ let
+ 
+ in
+   # Return the complete set of packages.
+-  lib.fix toFix
++  lib.monoid.fold lib.monoid.extensibleAttrset toFix
