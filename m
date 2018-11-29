@@ -1,56 +1,49 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/26] xbrightness: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:09 +0000
-Message-ID: <51205.patch.39122285ba44@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/26] xvkbd: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:10 +0000
+Message-ID: <51205.patch.fd1a5aecabe5@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/39122285ba4441be27fc7b0bbbbbf647189df557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/fd1a5aecabe55f141eadd4ee5b5d8bfd3196f538
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xbrightness/default.nix | 22 ++++++----------------
- 1 file changed, 6 insertions(+), 16 deletions(-)
+ pkgs/tools/X11/xvkbd/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/X11/xbrightness/default.nix b/pkgs/tools/X11/xbrightness/default.nix
-index f4112765e675..2857ea6c7be4 100644
---- a/pkgs/tools/X11/xbrightness/default.nix
-+++ b/pkgs/tools/X11/xbrightness/default.nix
+diff --git a/pkgs/tools/X11/xvkbd/default.nix b/pkgs/tools/X11/xvkbd/default.nix
+index 06824f882a44..6ccc8a24caee 100644
+--- a/pkgs/tools/X11/xvkbd/default.nix
++++ b/pkgs/tools/X11/xvkbd/default.nix
 @@ -1,4 +1,5 @@
--{ stdenv, fetchurl, xorg }:
-+{ stdenv, fetchurl, imake, gccmakedep
-+, libX11, libXaw, libXext, libXmu, libXpm, libXxf86vm  }:
+-{ stdenv, fetchurl, imake, libXt, libXaw, libXtst, libXi, libXpm, xextproto, gccmakedep, Xaw3d }:
++{ stdenv, fetchurl, imake, libXt, libXaw, libXtst
++, libXi, libXpm, xextproto, gccmakedep, Xaw3d }:
  
- stdenv.mkDerivation {
- 
-@@ -8,22 +9,11 @@ stdenv.mkDerivation {
-     sha256 = "2564dbd393544657cdabe4cbf535d9cfb9abe8edddb1b8cdb1ed4d12f358626e";
+ stdenv.mkDerivation rec {
+   name = "xvkbd-${version}";
+@@ -8,12 +9,14 @@ stdenv.mkDerivation rec {
+     sha256 = "17csj6x5zm3g67izfwhagkal1rbqzpw09lqmmlyrjy3vzgfkf75q";
    };
  
--  buildInputs = [
--    xorg.imake
--    xorg.libX11
--    xorg.libXaw
--    xorg.libXext
--    xorg.libXmu
--    xorg.libXpm
--    xorg.libXxf86vm
--  ];
+-  buildInputs = [ imake libXt libXaw libXtst xextproto libXi Xaw3d libXpm gccmakedep ];
 +  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ libX11 libXaw libXext libXmu libXpm libXxf86vm ];
- 
--  configurePhase = "xmkmf";
--
--  installPhase = ''
--    make install BINDIR=$out/bin
--    make install.man MANPATH=$out/share/man
++  buildInputs = [ libXt libXaw libXtst xextproto libXi Xaw3d libXpm ];
+   installTargets = [ "install" "install.man" ];
+-  preBuild = ''
+-    makeFlagsArray=( BINDIR=$out/bin XAPPLOADDIR=$out/etc/X11/app-defaults MANPATH=$out/man )
 -  '';
-+  makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
-+  installTargets = "install install.man";
+-  configurePhase = '' xmkmf -a '';
++  makeFlags = [
++    "BINDIR=$(out)/bin"
++    "XAPPLOADDIR=$(out)/etc/X11/app-defaults"
++    "MANPATH=$(out)/man"
++  ];
  
-   meta = {
-     description = "X11 brigthness and gamma software control";
+   meta = with stdenv.lib; {
+     description = "Virtual keyboard for X window system";
