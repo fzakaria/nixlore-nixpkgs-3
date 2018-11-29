@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-google-auth: init at 0.0.29
-Date: Thu, 29 Nov 2018 15:06:41 +0000
-Message-ID: <50863.c442866755@nixpkgs.nixlore.dev>
-In-Reply-To: <50863@nixpkgs.nixlore.dev>
-References: <50863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perlPackages.Imager: init at 1.006
+Date: Thu, 29 Nov 2018 15:07:04 +0000
+Message-ID: <50620.c442866910@nixpkgs.nixlore.dev>
+In-Reply-To: <50620@nixpkgs.nixlore.dev>
+References: <50620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50863#issuecomment-442866755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50620#issuecomment-442866910
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50863&attempt_id=ca400000-7af6-4370-b77c-be0aa5adcca2)
+Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50620&attempt_id=73c3ad9a-dffa-475e-a68f-9770bf5e46db)
 
-Attempted: aws-google-auth
+Attempted: perlPackages.Imager
 
 Partial log (click to expand)
 ```
-test_get_password_when_tty (aws_google_auth.tests.test_util.TestUtilMethods) ... ok
-test_unicode_to_string_if_needed (aws_google_auth.tests.test_util.TestUtilMethods) ... ok
-test_unicode_to_string_if_needed_python_2 (aws_google_auth.tests.test_util.TestUtilMethods) ... ok
-test_unicode_to_string_if_needed_python_3 (aws_google_auth.tests.test_util.TestUtilMethods) ... ok
-
-----------------------------------------------------------------------
-Ran 96 tests in 1.254s
-
-OK
-/nix/store/63l2xb3m4mxspm4fs1r58697cq5md1gn-aws-google-auth-0.0.29
+Installing /nix/store/n775mg8v260j119lf2bprj42n1kbqff6-perl5.28.0-Imager-1.006/share/man/man3/Imager::Tutorial.3
+post-installation fixup
+Moving /nix/store/n775mg8v260j119lf2bprj42n1kbqff6-perl5.28.0-Imager-1.006/share/man/man3 to /nix/store/28kflg1fdr0smjmhlhy6bzwhjrp89xqk-perl5.28.0-Imager-1.006-devdoc/share/man/man3
+Removing empty /nix/store/n775mg8v260j119lf2bprj42n1kbqff6-perl5.28.0-Imager-1.006/share/man/ and (possibly) its parents
+strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
+stripping (with command strip and flags -S) in /nix/store/n775mg8v260j119lf2bprj42n1kbqff6-perl5.28.0-Imager-1.006/lib
+patching script interpreter paths in /nix/store/n775mg8v260j119lf2bprj42n1kbqff6-perl5.28.0-Imager-1.006
+gzipping man pages under /nix/store/28kflg1fdr0smjmhlhy6bzwhjrp89xqk-perl5.28.0-Imager-1.006-devdoc/share/man/
+strip is /nix/store/mvpvjar6m4jpjcz48715w2pax53djv6g-cctools-binutils-darwin/bin/strip
+patching script interpreter paths in /nix/store/28kflg1fdr0smjmhlhy6bzwhjrp89xqk-perl5.28.0-Imager-1.006-devdoc
 ```
