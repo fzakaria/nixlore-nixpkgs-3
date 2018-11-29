@@ -1,16 +1,16 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: use buildPackages.xsltProc in case of cross compilation
-Date: Thu, 29 Nov 2018 06:26:19 +0000
-Message-ID: <50804.c442720986@nixpkgs.nixlore.dev>
-In-Reply-To: <50804@nixpkgs.nixlore.dev>
-References: <50804@nixpkgs.nixlore.dev>
+Subject: Re: chmod cannot operate on dangling symlink
+Date: Thu, 29 Nov 2018 08:27:57 +0000
+Message-ID: <51025.c442747297@nixpkgs.nixlore.dev>
+In-Reply-To: <51025@nixpkgs.nixlore.dev>
+References: <51025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50804#issuecomment-442720986
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51025#issuecomment-442747297
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Already got into repo, no worries. I messd up w/ my own fork.
-See https://github.com/NixOS/nixpkgs/commit/36e2e9dd3383c42c60f20e026a51d127d7e299dc
+It may be relevant yes.
+coreutils 8.30 has been merged two months ago so if it was just a regression in cp/chmod it would have bite anyone on unstable sooner, I guess?
