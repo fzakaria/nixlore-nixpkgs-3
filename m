@@ -1,69 +1,31 @@
-From: "andrewchambers" <andrewchambers@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pkgconfig not configured inside FHS shell
-Date: Thu, 29 Nov 2018 05:00:51 +0000
-Message-ID: <51211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: cross-fixes
+Date: Thu, 29 Nov 2018 05:03:17 +0000
+Message-ID: <51180.c442707507@nixpkgs.nixlore.dev>
+In-Reply-To: <51180@nixpkgs.nixlore.dev>
+References: <51180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51211
-X-GitHub-Login: andrewchambers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#issuecomment-442707507
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51180&attempt_id=b780939c-c4c1-43d8-9bce-f07935b62eea)
 
-With the given pkgconfig, in a nix-shell, only the python libs are
-installed properly (with pkg-config).
+Attempted: cups, luaPackages.luasocket, ssmtp, xorg.libX11, xorg.libXv
 
-### Steps to reproduce
-
-With the following config:
+Partial log (click to expand)
 ```
-{ pkgs ? import <nixpkgs> {} }:
-
-(pkgs.buildFHSUserEnv {
-  name = "buildroot-fhs";
-  targetPkgs = pkgs: (with pkgs;
-    [
-      gnumake
-      which
-      file
-      gcc
-      rsync
-      flex
-      bison
-      ncurses
-      binutils
-      unzip
-      cpio
-      perlPackages.perl
-      perlPackages.XMLParser
-      patch
-      wget
-      python2
-      bzip2
-      lzma
-      bc
-      pkgconfig
-    ]);
-  runScript = "bash";
-}).env
+post-installation fixup
+moving /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/man to /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/share/man
+shrinking RPATHs of ELF executables and libraries in /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64
+shrinking /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/sbin/ssmtp
+gzipping man pages under /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/share/man/
+strip is /nix/store/yldzqb0x7gmycr1z0sa8h640lyr9gl84-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/libexec  /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/sbin
+patching script interpreter paths in /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64
+checking for references to /build/ in /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64...
+moving /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/sbin/* to /nix/store/7ggl1kh9mydsf3wl321cbvjckyyh4qzx-ssmtp-2.64/bin
 ```
-running nix-shell , then typing echo "$PKG_CONFIG_PATH" you expect to see the pkgconfig
-for all the installed libs, instead you only see ```/usr/lib/pkgconfig``` and the contents of this directory are only ```python-2.7.pc  python2.pc  python.pc``` , I would expect bzip2 and lzma present for example.
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.9.137, NixOS, 18.09pre-git (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.03, unstable"`
- - channels(ac): `""`
- - nixpkgs: `/nix/store/8926k8sf805f9qizl55cbqaj0s70ppms-nixpkgs`
-```
-Running my own snapshot of nixos 18.09 .
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51211
