@@ -1,15 +1,119 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] piexif: 1.0.13 -> 1.1.2 (and bunch of other packages)
-Date: Thu, 29 Nov 2018 07:20:25 +0000
-Message-ID: <49409.c442731716@nixpkgs.nixlore.dev>
-In-Reply-To: <49409@nixpkgs.nixlore.dev>
-References: <49409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable MLX5_CORE_EN when possible
+Date: Thu, 29 Nov 2018 10:34:25 +0000
+Message-ID: <49470.c442785553@nixpkgs.nixlore.dev>
+In-Reply-To: <49470@nixpkgs.nixlore.dev>
+References: <49470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49409#issuecomment-442731716
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49470#issuecomment-442785553
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Looks like all my review fixes are gone.
+The following packages failed to build:
+
+
+126 package(s) failed to build:
+displaylink
+linuxPackages-libre.amdgpu-pro
+linuxPackages-libre.fusionio-vsl
+linuxPackages-libre.nvidia_x11_legacy340 
+linuxPackages-libre.prl-tools
+linuxPackages.amdgpu-pro
+linuxPackages.fusionio-vsl
+linuxPackages.nvidia_x11_legacy340 
+linuxPackages_4_14.amdgpu-pro 
+linuxPackages_4_14.fusionio-vsl
+linuxPackages_4_14.nvidia_x11_legacy340 
+linuxPackages_4_18.amdgpu-pro
+linuxPackages_4_18.fusionio-vsl
+linuxPackages_4_18.ndiswrapper 
+linuxPackages_4_18.nvidia_x11_legacy304 
+linuxPackages_4_18.nvidia_x11_legacy340 
+linuxPackages_4_19.amdgpu-pro
+linuxPackages_4_19.ena 
+linuxPackages_4_19.fusionio-vsl
+linuxPackages_4_19.ndiswrapper
+linuxPackages_4_19.nvidia_x11_legacy304 
+linuxPackages_4_19.nvidia_x11_legacy340
+linuxPackages_4_19.rtl8812au
+linuxPackages_4_4.amdgpu-pro
+linuxPackages_4_4.fusionio-vsl 
+linuxPackages_4_9.fusionio-vsl
+linuxPackages_hardened.amdgpu-pro
+linuxPackages_hardened.fusionio-vsl
+linuxPackages_hardened.nvidia_x11_legacy340 
+linuxPackages_latest-libre.acpi_call 
+linuxPackages_latest-libre.amdgpu-pro
+linuxPackages_latest-libre.batman_adv
+linuxPackages_latest-libre.bbswitch 
+linuxPackages_latest-libre.bcc
+linuxPackages_latest-libre.broadcom_sta 
+linuxPackages_latest-libre.can-isotp
+linuxPackages_latest-libre.dpdk linuxPackages_latest-libre.ena 
+linuxPackages_latest-libre.facetimehd 
+linuxPackages_latest-libre.fusionio-vsl
+linuxPackages_latest-libre.ixgbevf
+linuxPackages_latest-libre.kernel 
+linuxPackages_latest-libre.mba6x_bl 
+linuxPackages_latest-libre.mwprocapture 
+linuxPackages_latest-libre.ndiswrapper 
+linuxPackages_latest-libre.nvidia_x11 
+linuxPackages_latest-libre.nvidia_x11_beta 
+linuxPackages_latest-libre.nvidia_x11_legacy304 
+linuxPackages_latest-libre.nvidia_x11_legacy340
+linuxPackages_latest-libre.nvidiabl
+linuxPackages_latest-libre.openafs
+linuxPackages_latest-libre.openafs_1_8
+linuxPackages_latest-libre.r8168
+linuxPackages_latest-libre.rtl8192eu 
+linuxPackages_latest-libre.rtl8812au
+linuxPackages_latest-libre.rtl8814au 
+linuxPackages_latest-libre.rtlwifi_new 
+linuxPackages_latest-libre.spl
+linuxPackages_latest-libre.sysdig 
+linuxPackages_latest-libre.systemtap
+linuxPackages_latest-libre.tp_smapi 
+linuxPackages_latest-libre.v4l2loopback 
+linuxPackages_latest-libre.v86d
+linuxPackages_latest-libre.vhba
+ linuxPackages_latest-libre.virtualbox
+linuxPackages_latest-libre.virtualboxGuestAdditions
+linuxPackages_latest-libre.wireguard 
+linuxPackages_latest.amdgpu-pro 
+linuxPackages_latest.ena 
+linuxPackages_latest.fusionio-vsl
+linuxPackages_latest.ndiswrapper
+linuxPackages_latest.nvidia_x11_legacy304 linuxPackages_latest.nvidia_x11_legacy340 
+linuxPackages_latest.rtl8812au 
+linuxPackages_latest_hardened.amdgpu-pro
+linuxPackages_latest_hardened.ena
+linuxPackages_latest_hardened.fusionio-vsl linuxPackages_latest_hardened.ndiswrapper linuxPackages_latest_hardened.nvidia_x11_legacy304 linuxPackages_latest_hardened.nvidia_x11_legacy340
+linuxPackages_latest_hardened.rtl8812au 
+linuxPackages_latest_xen_dom0.amdgpu-pro
+linuxPackages_latest_xen_dom0.ena
+linuxPackages_latest_xen_dom0.fusionio-vsl 
+linuxPackages_latest_xen_dom0.ndiswrapper linuxPackages_latest_xen_dom0.nvidia_x11_legacy304 linuxPackages_latest_xen_dom0.nvidia_x11_legacy340 linuxPackages_latest_xen_dom0.rtl8812au linuxPackages_latest_xen_dom0_hardened.amdgpu-pro
+linuxPackages_latest_xen_dom0_hardened.ena linuxPackages_latest_xen_dom0_hardened.fusionio-vsl linuxPackages_latest_xen_dom0_hardened.ndiswrapper linuxPackages_latest_xen_dom0_hardened.nvidia_x11_legacy304 linuxPackages_latest_xen_dom0_hardened.nvidia_x11_legacy340 linuxPackages_latest_xen_dom0_hardened.rtl8812au linuxPackages_testing_bcachefs.amdgpu-pro
+linuxPackages_testing_bcachefs.fusionio-vsl linuxPackages_testing_bcachefs.ndiswrapper linuxPackages_testing_bcachefs.nvidia_x11_legacy304 linuxPackages_testing_bcachefs.nvidia_x11_legacy340 
+linuxPackages_testing_hardened.amdgpu-pro
+ linuxPackages_testing_hardened.ena 
+linuxPackages_testing_hardened.fusionio-vsl linuxPackages_testing_hardened.ndiswrapper linuxPackages_testing_hardened.nvidia_x11 
+linuxPackages_testing_hardened.nvidia_x11_beta linuxPackages_testing_hardened.nvidia_x11_legacy304 linuxPackages_testing_hardened.nvidia_x11_legacy340 linuxPackages_testing_hardened.openafs 
+linuxPackages_testing_hardened.openafs_1_8 
+linuxPackages_testing_hardened.rtl8192eu 
+linuxPackages_testing_hardened.rtl8812au 
+linuxPackages_testing_hardened.rtl8814au
+linuxPackages_testing_hardened.virtualbox linuxPackages_testing_hardened.virtualboxGuestAdditions linuxPackages_xen_dom0.amdgpu-pro
+linuxPackages_xen_dom0.fusionio-vsl
+linuxPackages_xen_dom0.nvidia_x11_legacy340 
+linuxPackages_xen_dom0_hardened.amdgpu-pro linuxPackages_xen_dom0_hardened.fusionio-vsl linuxPackages_xen_dom0_hardened.nvidia_x11_legacy340
+linux_latest-libre
+python27Packages.TheanoWithCuda 
+python27Packages.cupy 
+python36Packages.TheanoWithCuda 
+python36Packages.cupy
+
+However many of those modules might have been broken before.
