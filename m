@@ -1,35 +1,48 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Doug Beardsley" <mightybyte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update developPackage
-Date: Thu, 29 Nov 2018 19:09:25 +0000
-Message-ID: <51243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add name parameter to developPackage
+Date: Thu, 29 Nov 2018 19:09:26 +0000
+Message-ID: <51243.patch.fca28547b53d@nixpkgs.nixlore.dev>
+In-Reply-To: <51243@nixpkgs.nixlore.dev>
+References: <51243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51243/commits/fca28547b53d9fbc46b30b6014c78d3e52bfb85f
 X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/48564.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit d36c55a530e31955ef9657dab745faf9f315eae8)
 ---
+ pkgs/development/haskell-modules/make-package-set.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51243
-base-commit: a0c7949780b88d991e1b52e3c160f4233b7b5018
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index fd74034a0744..fa48991e5242 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -191,6 +191,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+        });
+ 
+     # : { root : Path
++    #   , name : Defaulted String
+     #   , source-overrides : Defaulted (Either Path VersionNumber)
+     #   , overrides : Defaulted (HaskellPackageOverrideSet)
+     #   , modifier : Defaulted
+@@ -204,6 +205,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+     # for nix-build or nix-shell to build that package.
+     developPackage =
+       { root
++      , name ? builtins.baseNameOf root
+       , source-overrides ? {}
+       , overrides ? self: super: {}
+       , modifier ? drv: drv
+@@ -213,7 +215,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+            (pkgs.lib.composeExtensions
+               (self.packageSourceOverrides source-overrides)
+               overrides))
+-        .callCabal2nix (builtins.baseNameOf root) root {};
++        .callCabal2nix name root {};
+       in if returnShellEnv then (modifier drv).env else modifier drv;
+ 
+     ghcWithPackages = selectFrom: withPackages (selectFrom self);
