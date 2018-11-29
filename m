@@ -1,22 +1,25 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 2.0.0 -> 2.1.1
-Date: Thu, 29 Nov 2018 21:12:09 +0000
-Message-ID: <51247.c442994789@nixpkgs.nixlore.dev>
-In-Reply-To: <51247@nixpkgs.nixlore.dev>
-References: <51247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perceptualdiff: init at 2.1
+Date: Thu, 29 Nov 2018 21:12:13 +0000
+Message-ID: <51244.rc237660109@nixpkgs.nixlore.dev>
+In-Reply-To: <51244.rc237633879@nixpkgs.nixlore.dev>
+References: <51244@nixpkgs.nixlore.dev> <51244.rc237633879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51247#issuecomment-442994789
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244#discussion_r237660109
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51247&attempt_id=ecbe6425-1f65-4ecc-9056-5b20e43912dd)
+> diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchFromGitHub, cmake, freeimage }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "perceptualdiff";
+> +  name = "${pname}-${version}";
+> +  version = "1.2";
 
-Attempted: cockroachdb
-
-Partial log (click to expand)
-```
-/nix/store/1224r89lmcbjk85wfwam39zmais4ihil-cockroach-2.1.1-bin
-```
+But nixpkgs does not need to match Ubuntu.
+I'd vote to init the package at v2.1 directly and save another PR.
