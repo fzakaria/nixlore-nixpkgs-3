@@ -1,64 +1,31 @@
-From: "BrianHicks" <BrianHicks@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghcWithPackages does not properly install aeson
-Date: Thu, 29 Nov 2018 12:31:59 +0000
-Message-ID: <51227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.math-classes: 1.0.7 -> 8.8.1
+Date: Thu, 29 Nov 2018 12:36:51 +0000
+Message-ID: <51222.c442818458@nixpkgs.nixlore.dev>
+In-Reply-To: <51222@nixpkgs.nixlore.dev>
+References: <51222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51227
-X-GitHub-Login: BrianHicks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51222#issuecomment-442818458
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51222&attempt_id=4e9fe4d8-6798-4177-9272-e6d52485e1cf)
 
-I'm trying to add `aeson` to a derivation where we're using shake. The shake/haskell parts look like this:
+Attempted: coqPackages.math-classes
 
-```nix
-let
-  shakePkgs = pkgs.haskellPackages.ghcWithPackages (ps: with ps; [base directory extra shake text unix]);
-in
-  # ...
+Partial log (click to expand)
 ```
-
-When I add `aeson` to that list, it's downloaded but never added to the packages available to GHC. I've tried nixpkgs at:
-
-- 03dc6471c12a0ef505ad8136ce07d47b332f2def
-- 9deeaa225b5cf78cc7e17207c0cff0cb7dd7158d
-
-and both fail in the way listed below.
-
-### Steps to reproduce
-
+make[2]: Entering directory '/build/source'
+make[2]: Leaving directory '/build/source'
+make[1]: Leaving directory '/build/source'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/sxnqfbcm5slngrbnjr28kbh98bjb5hqp-coq8.8-math-classes-8.8.1
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/sxnqfbcm5slngrbnjr28kbh98bjb5hqp-coq8.8-math-classes-8.8.1/lib
+patching script interpreter paths in /nix/store/sxnqfbcm5slngrbnjr28kbh98bjb5hqp-coq8.8-math-classes-8.8.1
+checking for references to /build in /nix/store/sxnqfbcm5slngrbnjr28kbh98bjb5hqp-coq8.8-math-classes-8.8.1...
+/nix/store/sxnqfbcm5slngrbnjr28kbh98bjb5hqp-coq8.8-math-classes-8.8.1
 ```
-nix-shell -p "haskellPackages.ghcWithPackages (ps: [ps.aeson])" --run "ghc-pkg list aeson"
-```
-
-I expected something along the lines of:
-
-```
-/nix/store/23r8bnwv1bmzs4rcbjjjqyj9694hb2kr-ghc-8.4.3-with-packages/lib/ghc-8.4.3/package.conf.d
-    aeson-1.3.1.1
-```
-
-I get:
-
-```
-/nix/store/23r8bnwv1bmzs4rcbjjjqyj9694hb2kr-ghc-8.4.3-with-packages/lib/ghc-8.4.3/package.conf.d
-    (no packages)
-```
-
-(but it does work for other Haskell packages, like Shake)
-
-## Technical details
-
- - system: `"x86_64-darwin"`
- - host os: `Darwin 17.7.0, macOS 10.13.6`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.2`
- - channels(brianhicks): `"nixpkgs-19.03pre155614.ac7bf94f6df"`
- - nixpkgs: `/nix/store/wrvjfvi4jv86w27nvx687r8siqhsrrs3-vr4rqp3s8fb3ifax20z0anc2n54izs64-source`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51227
