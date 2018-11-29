@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimb: 3.1.0 -> 3.3.0
-Date: Thu, 29 Nov 2018 15:53:21 +0000
-Message-ID: <51232.rc237544412@nixpkgs.nixlore.dev>
-In-Reply-To: <51232.patch.d57d4148f66e@nixpkgs.nixlore.dev>
-References: <51232@nixpkgs.nixlore.dev> <51232.patch.d57d4148f66e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Upgrade and fix few broken python packages
+Date: Thu, 29 Nov 2018 15:54:05 +0000
+Message-ID: <51230.rc237544763@nixpkgs.nixlore.dev>
+In-Reply-To: <51230.rc237544309@nixpkgs.nixlore.dev>
+References: <51230@nixpkgs.nixlore.dev> <51230.rc237544309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51232#discussion_r237544412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230#discussion_r237544763
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vimb/default.nix b/pkgs/applications/networking/browsers/vimb/default.nix
-> @@ -4,11 +4,11 @@
+> diff --git a/pkgs/development/python-modules/quandl/default.nix b/pkgs/development/python-modules/quandl/default.nix
+> @@ -1,27 +1,20 @@
 > [...]
->    name = "vimb-${version}";
-> -  version = "3.1.0";
-> +  version = "3.3.0";
+>    pyOpenSSL ? null, ndg-httpsclient ? null, pyasn1 ? null
+>  }:
 >  
->    src = fetchurl {
->      url = "https://github.com/fanglingsu/vimb/archive/${version}.tar.gz";
-> -    sha256 = "1gws028c2v1zh6r142hmjvi2m447lwqqh65m6z3dzcar2yw35z3f";
-> +    sha256 = "0v3daxs10nndxvcpvx8377aylfdismzkys5n5cs8m89c3fdy6vsw";
+>  buildPythonPackage rec {
+> -  pname = "quandl";
+> -  version = "3.2.1";
+> -  sha256 = "0vc0pzs2px9yaqkqcmd2m1b2bq1iils8fs0xbl0989hjq791a4jr";
+> +  pname = "Quandl";
 
-Should be also `fetchFromGitHub`.
+Might be important for `fetchPypi` still.
