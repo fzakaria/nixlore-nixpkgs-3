@@ -1,33 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xfsprogs: fix cross compilation
-Date: Thu, 29 Nov 2018 12:12:45 +0000
-Message-ID: <51170.c442811918@nixpkgs.nixlore.dev>
+Date: Thu, 29 Nov 2018 12:13:52 +0000
+Message-ID: <51170.c442812205@nixpkgs.nixlore.dev>
 In-Reply-To: <51170@nixpkgs.nixlore.dev>
 References: <51170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51170#issuecomment-442811918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51170#issuecomment-442812205
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timed out, unknown build status on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51170&attempt_id=26a0894e-1f18-4662-a3aa-493b4ee8bde0)
+Timed out, unknown build status on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51170&attempt_id=829d00cd-1847-4e97-bec3-08106a56b459)
 
-Attempted: pkgsCross.aarch64-multiplatform.xfsprogs
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: xfsprogs
+Attempted: pkgsCross.aarch64-multiplatform.xfsprogs, xfsprogs
 
 Partial log (click to expand)
 ```
-cannot build derivation '/nix/store/kf4wgmddnp6g2pdj5viqaa99cm858jhy-python2.7-setuptools-40.4.3.drv': 4 dependencies couldn't be built
-cannot build derivation '/nix/store/4fwzbzf1knxnnhsmnpq7d49ydw6h1pfa-zlib-1.2.11-aarch64-unknown-linux-gnu.drv': 1 dependencies couldn't be built
-cannot build derivation '/nix/store/d6ng8jpl0ch6fw2cc81347q0pgf6byam-cracklib-2.9.6-aarch64-unknown-linux-gnu.drv': 3 dependencies couldn't be built
-cannot build derivation '/nix/store/2qh4r8774pjpqnbia6jjy43yn9hj5v9h-gnome-doc-utils-0.20.10.drv': 9 dependencies couldn't be built
-cannot build derivation '/nix/store/qd8lapz3akk28mfy5yb3v1rfdb47gm96-readline-6.3p08-aarch64-unknown-linux-gnu.drv': 2 dependencies couldn't be built
-cannot build derivation '/nix/store/vv1aifnnxs76f6drc6jwwwj7g124s36c-linux-pam-1.3.0-aarch64-unknown-linux-gnu.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/jb0dfrdzwzi5bhvsaylz2szwpv2mck4l-shadow-4.6-aarch64-unknown-linux-gnu.drv': 13 dependencies couldn't be built
-cannot build derivation '/nix/store/d98whwyanzdnfwgzm18s5xn2wsl9vim2-util-linux-2.33-aarch64-unknown-linux-gnu.drv': 5 dependencies couldn't be built
-cannot build derivation '/nix/store/86kkq6a220rl9dcjf94xry4d0jq3qif1-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv': 8 dependencies couldn't be built
-error: build of '/nix/store/86kkq6a220rl9dcjf94xry4d0jq3qif1-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv' failed
+cannot build derivation '/nix/store/ymgsxh7ln909jrpr9vbai7irsf3d3s73-ncurses-6.1-20181027-aarch64-unknown-linux-gnu.drv': 5 dependencies couldn't be built
+cannot build derivation '/nix/store/fa8yq4lb956fx9y4hb7vidiaacc61ja2-xfsprogs-4.14.0.drv': 9 dependencies couldn't be built
+cannot build derivation '/nix/store/dzj5g3lyqbwj899l86mavhaqyw253g3g-zlib-1.2.11-aarch64-unknown-linux-gnu.drv': 2 dependencies couldn't be built
+cannot build derivation '/nix/store/8098ib2zfdjb943dwb2wlcksy86f6kff-cracklib-2.9.6-aarch64-unknown-linux-gnu.drv': 4 dependencies couldn't be built
+cannot build derivation '/nix/store/h5yvnc79ya3x8dp34sq7csyid7ryial7-readline-6.3p08-aarch64-unknown-linux-gnu.drv': 3 dependencies couldn't be built
+cannot build derivation '/nix/store/nhx4y3vny2l9ib7sl374bx8sxc9cjffh-linux-pam-1.3.0-aarch64-unknown-linux-gnu.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/rqlxwdv5dyhlmr9r2p76q50hlqx603ps-shadow-4.6-aarch64-unknown-linux-gnu.drv': 14 dependencies couldn't be built
+cannot build derivation '/nix/store/hbwwvqiqraiarfb9bb37myxx476zhwy9-util-linux-2.33-aarch64-unknown-linux-gnu.drv': 6 dependencies couldn't be built
+cannot build derivation '/nix/store/m6hchpgqp5gixgaal0gnj8sscpz3shvi-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv': 10 dependencies couldn't be built
+error: build of '/nix/store/fa8yq4lb956fx9y4hb7vidiaacc61ja2-xfsprogs-4.14.0.drv', '/nix/store/m6hchpgqp5gixgaal0gnj8sscpz3shvi-xfsprogs-4.14.0-aarch64-unknown-linux-gnu.drv' failed
 ```
