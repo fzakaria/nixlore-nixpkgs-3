@@ -1,28 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
-Date: Thu, 29 Nov 2018 17:26:24 +0000
-Message-ID: <51179.rc237584052@nixpkgs.nixlore.dev>
-In-Reply-To: <51179.patch.2e664315a277@nixpkgs.nixlore.dev>
-References: <51179@nixpkgs.nixlore.dev> <51179.patch.2e664315a277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix perl DBI package, missing \t in Makefile
+Date: Thu, 29 Nov 2018 17:26:28 +0000
+Message-ID: <51239.c442921041@nixpkgs.nixlore.dev>
+In-Reply-To: <51239@nixpkgs.nixlore.dev>
+References: <51239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179#discussion_r237584052
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51239#issuecomment-442921041
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/boltons/default.nix b/pkgs/development/python-modules/boltons/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1l845lh6gr5mpwcif8qcxksvira7ksr9cipcz5wpk7ll5s4x6z8v";
-> +  };
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/mahmoud/boltons;
-> +    description = "Functionality that should be in the standard library";
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51239&attempt_id=f12e6167-da0f-49c6-bfd8-a82eb9fa397a)
 
-I prefer:
-"220+ constructs, recipes, and snippets extending (and relying on nothing but) the Python standard library"
+Attempted: perlPackages.DBDSQLite
+
+Partial log (click to expand)
+```
+strip is /nix/store/ihlxs987hb1sbdidhvqfimfjlsyk04p0-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/xxgfqicv307mxhygcd63pkw8fzr2c9q3-perl5.28.0-DBD-SQLite-1.58/lib
+patching script interpreter paths in /nix/store/xxgfqicv307mxhygcd63pkw8fzr2c9q3-perl5.28.0-DBD-SQLite-1.58
+checking for references to /build/ in /nix/store/xxgfqicv307mxhygcd63pkw8fzr2c9q3-perl5.28.0-DBD-SQLite-1.58...
+shrinking RPATHs of ELF executables and libraries in /nix/store/3ybd0hzlmc8pw1w26g8hajf504sz6gmc-perl5.28.0-DBD-SQLite-1.58-devdoc
+gzipping man pages under /nix/store/3ybd0hzlmc8pw1w26g8hajf504sz6gmc-perl5.28.0-DBD-SQLite-1.58-devdoc/share/man/
+strip is /nix/store/ihlxs987hb1sbdidhvqfimfjlsyk04p0-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/3ybd0hzlmc8pw1w26g8hajf504sz6gmc-perl5.28.0-DBD-SQLite-1.58-devdoc
+checking for references to /build/ in /nix/store/3ybd0hzlmc8pw1w26g8hajf504sz6gmc-perl5.28.0-DBD-SQLite-1.58-devdoc...
+/nix/store/xxgfqicv307mxhygcd63pkw8fzr2c9q3-perl5.28.0-DBD-SQLite-1.58
+```
