@@ -1,15 +1,17 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.postgresql-libpq fails to link on Darwin
-Date: Thu, 29 Nov 2018 00:34:24 +0000
-Message-ID: <50902.c442659934@nixpkgs.nixlore.dev>
-In-Reply-To: <50902@nixpkgs.nixlore.dev>
-References: <50902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] nixpkgs: Begin moving to buildSystem parameter, away from crossSystem
+Date: Thu, 29 Nov 2018 01:56:48 +0000
+Message-ID: <50875.c442676748@nixpkgs.nixlore.dev>
+In-Reply-To: <50875@nixpkgs.nixlore.dev>
+References: <50875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50902#issuecomment-442659934
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50875#issuecomment-442676748
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it correct to close an issue after the PR to fix it hits staging, or when it hits master?
+mmm agree the autoconf terminology is bad, but if we rename it here we should rename the existing `hostPlatform` too. I suppose that is more work and more controversy.
+
+More importantly `pkgs/top-level/default.nix` should only have the new interfaces. `pkgs/top-level/impure.nix` has existing compat stuff, and this should you there with it.
