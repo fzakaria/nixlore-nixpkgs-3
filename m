@@ -1,50 +1,57 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] otfcc: use premake setup hook
-Date: Thu, 29 Nov 2018 02:19:57 +0000
-Message-ID: <51205.patch.9d2c6ea47a14@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] tome4: use premake hook
+Date: Thu, 29 Nov 2018 02:19:58 +0000
+Message-ID: <51205.patch.801b375925fb@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/9d2c6ea47a146cb6e10c4d4ec08179cf18dc26fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/801b375925fb212eec52f74574ad4d19f74301ef
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/otfcc/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/games/tome4/default.nix | 16 ++++------------
+ 1 file changed, 4 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/tools/misc/otfcc/default.nix b/pkgs/tools/misc/otfcc/default.nix
-index acf46a58a6bf..96e5e6a1d94e 100644
---- a/pkgs/tools/misc/otfcc/default.nix
-+++ b/pkgs/tools/misc/otfcc/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, premake5, ninja }:
-+{ stdenv, fetchFromGitHub, premake5 }:
- 
- stdenv.mkDerivation rec {
-   name = "otfcc-${version}";
-@@ -11,15 +11,15 @@ stdenv.mkDerivation rec {
-     sha256 = "1rnjfqqyc6d9nhlh8if9k37wk94mcwz4wf3k239v6idg48nrk10b";
+diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
+index 3f6726a17f18..ec529676463f 100644
+--- a/pkgs/games/tome4/default.nix
++++ b/pkgs/games/tome4/default.nix
+@@ -25,9 +25,10 @@ in stdenv.mkDerivation rec {
+     sha256 = "0mc5dgh2x9nbili7gy6srjhb23ckalf08wqq2amyjr5rq392jvd7";
    };
  
--  nativeBuildInputs = [ premake5 ninja ];
-+  nativeBuildInputs = [ premake5 ];
+-  nativeBuildInputs = [ premake4 makeWrapper unzip ];
++  nativeBuildInputs = [ makeWrapper unzip premake4 ];
  
--  configurePhase = ''
--    premake5 ninja
-+  # Don’t guess where our makefiles will end up. Just use current
-+  # directory.
-+  patchPhase = ''
-+    substituteInPlace premake5.lua \
-+      --replace 'location "build/gmake"' 'location "."'
-   '';
+-  # tome4 vendors quite a few libraries so someone might want to look into avoiding that...
++  # tome4 vendors quite a few libraries so someone might want to look
++  # into avoiding that...
+   buildInputs = [
+     libGLU openal libpng libvorbis SDL2 SDL2_ttf SDL2_image
+   ];
+@@ -36,20 +37,11 @@ in stdenv.mkDerivation rec {
+   enableParallelBuilding = false;
  
--  ninjaFlags = let x = if stdenv.hostPlatform.isi686 then "x86" else "x64"; in
--    [ "-C" "build/ninja" "otfccdump_release_${x}" "otfccbuild_release_${x}" ];
+   NIX_CFLAGS_COMPILE = [
++    "-I${SDL2.dev}/include/SDL2"
+     "-I${SDL2_image}/include/SDL2"
+     "-I${SDL2_ttf}/include/SDL2"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace premake4.lua \
+-      --replace "/opt/SDL-2.0/include/SDL2" "${SDL2.dev}/include/SDL2" \
+-      --replace "/usr/include/GL" "/run/opengl-driver/include"
+-  '';
 -
-   installPhase = ''
-     mkdir -p $out/bin
-     cp bin/release-x*/otfcc* $out/bin/
+-  preConfigure = ''
+-    premake4 gmake
+-  '';
+-
+   makeFlags = [ "config=release" ];
+ 
+   # The wrapper needs to cd into the correct directory as tome4's detection of
