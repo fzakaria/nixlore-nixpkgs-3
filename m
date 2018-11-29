@@ -1,15 +1,29 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Carnix: 0.7.2 -> 0.8.10
-Date: Tue, 13 Nov 2018 19:06:51 +0000
-Message-ID: <40587.c438397209@nixpkgs.nixlore.dev>
-In-Reply-To: <40587@nixpkgs.nixlore.dev>
-References: <40587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Feature/gcc ng
+Date: Thu, 29 Nov 2018 00:15:28 +0000
+Message-ID: <40637.rc237311871@nixpkgs.nixlore.dev>
+In-Reply-To: <40637.patch.60e2923c4caf@nixpkgs.nixlore.dev>
+References: <40637@nixpkgs.nixlore.dev> <40637.patch.60e2923c4caf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40587#issuecomment-438397209
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40637#discussion_r237311871
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@P-E-Meunier it's not just you, i've seen similar oddities when using github before; search functionality, Mary Celeste code. Not often, but enough to question my sanity.
+> diff --git a/pkgs/development/compilers/gcc/7/default-ng-prebuilt.nix b/pkgs/development/compilers/gcc/7/default-ng-prebuilt.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +  };
+> +
+> +  buildInputs = [
+> +    gmp mpfr libmpc #libelf
+> +    binutils
+> +  ] ++ extraBuildInputs;
+> +
+> +  # bould out of tree. We don't use `pwd` in the `configureScript` so
+
+```suggestion
+  # build out of tree. We don't use `pwd` in the `configureScript` so
+```
