@@ -1,31 +1,24 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cockroachdb: 2.0.0 -> 2.1.1
-Date: Thu, 29 Nov 2018 20:39:32 +0000
-Message-ID: <51247.c442984961@nixpkgs.nixlore.dev>
-In-Reply-To: <51247@nixpkgs.nixlore.dev>
-References: <51247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perceptualdiff: init at 2.1
+Date: Thu, 29 Nov 2018 20:39:53 +0000
+Message-ID: <51244.rc237650300@nixpkgs.nixlore.dev>
+In-Reply-To: <51244.rc237633879@nixpkgs.nixlore.dev>
+References: <51244@nixpkgs.nixlore.dev> <51244.rc237633879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51247#issuecomment-442984961
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244#discussion_r237650300
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51247&attempt_id=2009eb69-942f-441e-8ef5-3852a8ef2230)
+> diff --git a/pkgs/tools/graphics/perceptualdiff/default.nix b/pkgs/tools/graphics/perceptualdiff/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchFromGitHub, cmake, freeimage }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "perceptualdiff";
+> +  name = "${pname}-${version}";
+> +  version = "1.2";
 
-The following builds were skipped because they don't evaluate on aarch64-linux: cockroachdb
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Yes, as explained in the description I plan to update it, but this matches what is currently used on Ubuntu, even disco:  https://packages.ubuntu.com/source/disco/perceptualdiff
