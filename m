@@ -1,27 +1,22 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Upgrade and fix few broken python packages
-Date: Thu, 29 Nov 2018 16:07:17 +0000
-Message-ID: <51230.rc237550620@nixpkgs.nixlore.dev>
-In-Reply-To: <51230.rc237548095@nixpkgs.nixlore.dev>
-References: <51230@nixpkgs.nixlore.dev> <51230.rc237548095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: Add ungoogled flag to enable ungoogled-chromium patches
+Date: Thu, 29 Nov 2018 16:07:42 +0000
+Message-ID: <51195.rc237550791@nixpkgs.nixlore.dev>
+In-Reply-To: <51195.rc237498745@nixpkgs.nixlore.dev>
+References: <51195@nixpkgs.nixlore.dev> <51195.rc237498745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230#discussion_r237550620
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51195#discussion_r237550791
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chalice/default.nix b/pkgs/development/python-modules/chalice/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  '';
-> +
-> +  checkPhase = ''
-> +    pytest tests
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Microframework";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -16120,6 +16120,8 @@ with pkgs;
+>  
+>    chromiumDev = lowPrio (chromium.override { channel = "dev"; });
+>  
+> +  chromiumUngoogled = lowPrio (chromium.override { ungoogled = true; });
 
-Fixed.
+OK I will bite the bullet and compile chromium + ungoogled.
