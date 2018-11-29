@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
-Date: Thu, 29 Nov 2018 20:24:29 +0000
-Message-ID: <51072.c442980435@nixpkgs.nixlore.dev>
-In-Reply-To: <51072@nixpkgs.nixlore.dev>
-References: <51072@nixpkgs.nixlore.dev>
+Subject: Re: cross compilation: xxx-config binaries
+Date: Thu, 29 Nov 2018 20:25:01 +0000
+Message-ID: <51176.c442980595@nixpkgs.nixlore.dev>
+In-Reply-To: <51176@nixpkgs.nixlore.dev>
+References: <51176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072#issuecomment-442980435
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51176#issuecomment-442980595
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51072&attempt_id=c7e4ef7b-f69d-4245-9c39-4f76cd861d8a)
+I think we can post-build patch as @Mic92 or patch the original on a case-by-case basis. The pcre-case where they correctly build using `CC_FOR_BUILD` or whatever is a good model we can point to upstream, but we should probably let them know they should just go straight to using package config too.
 
-Attempted: gitlab-runner
-
-Partial log (click to expand)
-```
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/pkg/pools
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/vbatts/tar-split/tar/asm
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/docker/api/types/reference
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/docker/distribution/registry/api/v2
-gitlab.com/gitlab-org/gitlab-runner/vendor/gitlab.com/ayufan/golang-cli-helpers
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/prometheus/client_model/go
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/matttproud/golang_protobuf_extensions/pbutil
-gitlab.com/gitlab-org/gitlab-runner/vendor/github.com/prometheus/common/expfmt
-builder for '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed with exit code 27
-error: build of '/nix/store/24mk5wv9w8w8z0s1mbsqc41wbi65pjp8-gitlab-runner-11.5.0.drv' failed
-```
+In any case, I think upstreaming and upstream dev awareness is a big part of this, as downstream solutions are much worse in this case. I've been trying to push against upstream with the related case of compilers and standard libraries being built together; progress slow but I believe feasible.
