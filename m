@@ -1,31 +1,31 @@
-From: "eburimu" <urusan80@gmail.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix perl DBI package, missing \t in Makefile
-Date: Thu, 29 Nov 2018 16:59:24 +0000
-Message-ID: <51239.patch.ce3de16e8d57@nixpkgs.nixlore.dev>
-In-Reply-To: <51239@nixpkgs.nixlore.dev>
-References: <51239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.13.0 -> 1.15.0
+Date: Thu, 29 Nov 2018 17:05:52 +0000
+Message-ID: <51136.c442913751@nixpkgs.nixlore.dev>
+In-Reply-To: <51136@nixpkgs.nixlore.dev>
+References: <51136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51239/commits/ce3de16e8d575223acd48296fa33ec105df1aae9
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51136#issuecomment-442913751
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51136&attempt_id=79005cdb-d013-4cad-ad1d-25da9b003b17)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 569494d39b67..4895873ecec5 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -4109,7 +4109,7 @@ let
-       \$(BASEEXT)\$(OBJ_EXT): \$(BASEEXT).xsi
- 
-       \$(BASEEXT).xsi: \$(DBI_DRIVER_XST) $autodir/Driver_xst.h
--        \$(PERL) -p -e "s/~DRIVER~/\$(BASEEXT)/g" \$(DBI_DRIVER_XST) > \$(BASEEXT).xsi
-+      ''\t\$(PERL) -p -e "s/~DRIVER~/\$(BASEEXT)/g" \$(DBI_DRIVER_XST) > \$(BASEEXT).xsi
- 
-       # ---
-       ';
+Attempted: rustup
+
+Partial log (click to expand)
+```
+/nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin /build/source
+/build/source
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
+shrinking /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin/rustup
+strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0/bin
+patching script interpreter paths in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
+checking for references to /build in /nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0...
+/nix/store/wwbplb94h9gqc0lwq08whalnps2yg3jj-rustup-1.15.0
+```
