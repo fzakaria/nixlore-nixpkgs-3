@@ -1,51 +1,52 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/26] xzoom: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:11 +0000
-Message-ID: <51205.patch.c90dba094d84@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/26] transfig: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:12 +0000
+Message-ID: <51205.patch.f0077dc7dad7@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/c90dba094d84e5a1fa613682ef5bc2fc13ae0de7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/f0077dc7dad7bec5f2823834a6337cb5db1a2299
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/xzoom/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/tools/graphics/transfig/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/X11/xzoom/default.nix b/pkgs/tools/X11/xzoom/default.nix
-index 05154e282636..d1867e3b077b 100644
---- a/pkgs/tools/X11/xzoom/default.nix
-+++ b/pkgs/tools/X11/xzoom/default.nix
-@@ -1,4 +1,5 @@
--{stdenv, fetchurl, libX11, imake, libXext, libXt}:
-+{ stdenv, fetchurl, libX11, libXext, libXt, imake, gccmakedep}:
-+
+diff --git a/pkgs/tools/graphics/transfig/default.nix b/pkgs/tools/graphics/transfig/default.nix
+index cb3f0edff0f8..ceee3b7674d9 100644
+--- a/pkgs/tools/graphics/transfig/default.nix
++++ b/pkgs/tools/graphics/transfig/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, zlib, libjpeg, libpng, imake}:
++{ stdenv, fetchurl, zlib, libjpeg, libpng, imake, gccmakedep }:
+ 
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}.${patchlevel}";
-   pname = "xzoom";
-@@ -16,12 +17,16 @@ stdenv.mkDerivation rec {
-        sha256 = "0zhc06whbvaz987bzzzi2bz6h9jp6rv812qs7b71drivvd820qbh";
-     })
-   ];
--  buildInputs = [libX11 imake libXext libXt];
+   name = "transfig-3.2.4";
+@@ -7,7 +7,8 @@ stdenv.mkDerivation rec {
+     sha256 = "0429snhp5acbz61pvblwlrwv8nxr6gf12p37f9xxwrkqv4ir7dd4";
+   };
  
--  configurePhase = ''
--    xmkmf
--    makeFlags="$makeFlags PREFIX=$out BINDIR=$out/bin MANPATH=$out/share/man"
--  '';
+-  buildInputs = [zlib libjpeg libpng imake];
 +  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ libX11 libXext libXt ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "BINDIR=$(out)/bin"
-+    "MANPATH=$(out)/share/man"
-+  ];
-+  installTargets = "install install.man";
++  buildInputs = [ zlib libjpeg libpng ];
  
-   meta = {
-     inherit version;
+   patches = [
+     ./patch-fig2dev-dev-Imakefile
+@@ -45,12 +46,7 @@ stdenv.mkDerivation rec {
+     runHook postPatch
+   '';
+ 
+-  preBuild = ''
+-    xmkmf
+-    make Makefiles
+-  '';
+-
+-  makeFlags = [ "CC=cc" ];
++  makeFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+ 
+   preInstall = ''
+     mkdir -p $out
