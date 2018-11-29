@@ -1,59 +1,50 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] xxkb: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:03 +0000
-Message-ID: <51205.patch.cf3940ef9582@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] xearth: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:04 +0000
+Message-ID: <51205.patch.8a4da418491f@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/cf3940ef9582d097cd7fd7c92dc80d4a86f928e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/8a4da418491fab6185ce3c7cf88f38cc1c2ba2e6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xxkb/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ .../science/astronomy/xearth/default.nix            | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/xxkb/default.nix b/pkgs/applications/misc/xxkb/default.nix
-index 90e2723a9067..56638d126c19 100644
---- a/pkgs/applications/misc/xxkb/default.nix
-+++ b/pkgs/applications/misc/xxkb/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, libX11, libXt, libXext, libXpm, imake
--, svgSupport ? true, librsvg, glib, gdk_pixbuf, pkgconfig
-+{ stdenv, fetchurl, libX11, libXt, libXext, libXpm, imake, gccmakedep
-+, svgSupport ? false, librsvg, glib, gdk_pixbuf, pkgconfig
- }:
- 
- assert svgSupport ->
-@@ -13,20 +13,21 @@ stdenv.mkDerivation rec {
-     sha256 = "0hl1i38z9xnbgfjkaz04vv1n8xbgfg88g5z8fyzyb2hxv2z37anf";
+diff --git a/pkgs/applications/science/astronomy/xearth/default.nix b/pkgs/applications/science/astronomy/xearth/default.nix
+index 5f276a1b3c70..fef4ca1907fd 100644
+--- a/pkgs/applications/science/astronomy/xearth/default.nix
++++ b/pkgs/applications/science/astronomy/xearth/default.nix
+@@ -1,21 +1,20 @@
+-{ stdenv, fetchurl, xorg }:
++{ stdenv, fetchurl, imake, gccmakedep, libXt, libXext }:
++
+ stdenv.mkDerivation rec {
+   name = "xearth-${version}";
+   version = "1.1";
+-  
++
+   src = fetchurl {
+     url = "http://xearth.org/${name}.tar.gz";
+     sha256 = "bcb1407cc35b3f6dd3606b2c6072273b6a912cbd9ed1ae22fb2d26694541309c";
    };
  
+-  buildInputs = with xorg; [  imake libXt libXext ];
+-
+-  dontAddPrefix = true;
+-  configureScript="xmkmf";
 +  nativeBuildInputs = [ imake gccmakedep ];
-   buildInputs = [
--    imake
-     libX11 libXt libXext libXpm
-   ] ++ stdenv.lib.optionals svgSupport [ librsvg glib gdk_pixbuf pkgconfig ];
++  buildInputs = [ libXt libXext ];
  
-   outputs = [ "out" "man" ];
- 
--  configurePhase = ''
--    xmkmf ${stdenv.lib.optionalString svgSupport "-DWITH_SVG_SUPPORT"}
--  '';
-+  imakeFlags = stdenv.lib.optionalString svgSupport "-DWITH_SVG_SUPPORT";
- 
--  preBuild = ''
--    makeFlagsArray=( BINDIR=$out/bin PIXMAPDIR=$out/share/xxkb XAPPLOADDIR=$out/etc/X11/app-defaults MANDIR=$man/share/man )
--  '';
-+  makeFlags = [
-+    "BINDIR=${placeholder "out"}/bin"
-+    "PIXMAPDIR=${placeholder "out"}/share/xxkb"
-+    "XAPPLOADDIR=${placeholder "out"}/etc/X11/app-defaults"
-+    "MANDIR=${placeholder "man"}/share/man"
-+  ];
- 
-   installTargets = "install install.man";
- 
+   installFlags=[ "DESTDIR=$(out)/" "BINDIR=bin" "MANDIR=man/man1"];
+   installTargets="install install.man";
+-  
++
+   meta = with stdenv.lib; {
+     description = "sets the X root window to an image of the Earth";
+     homepage = "http://xplanet.org";
