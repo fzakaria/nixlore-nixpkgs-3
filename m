@@ -1,28 +1,24 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Provide GHC builds with dwarf support enabled
-Date: Thu, 29 Nov 2018 02:02:50 +0000
-Message-ID: <51202@nixpkgs.nixlore.dev>
+Subject: provide cabal bash autocompletion
+Date: Thu, 29 Nov 2018 02:09:04 +0000
+Message-ID: <51203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51202
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51203
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Debugging Haskell programs is much easier when GHC's DWARF support is enabled.
+## Issue description
 
-According to @bgamari, this requires `./configure --enable-dwarf-unwind` when building GHC, and a `libdw` dependency.
+Cabal autocompletion doesn't work in bash even though there seems to be a completion script. Would be nice to have it
+https://github.com/haskell/cabal/tree/master/cabal-install/bash-completion
 
----
 
-For the beginning, this should be an optional setting for nixpkgs's GHCs.
+## Technical details
 
-But for later, it may make sense to discuss whether this should be the default.
-
-According to @bgamari, there are no drawbacks beyond larger libraries being installed. There are no  run-time overheads when `-g` isn't given for the final linked Haskell program.
-
-This means that download size of Haskell development libraries would increase, but the size of Haskell-built executables would not (neither would closure size as statish-built Haskell exes don't depend on GHC or Haskell libraries). Since developers are most likely very interested in the debugging facilities that DWARF support delivers, this is likely something we want to enable by default.
+current nixos-unstable
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51202
+GitHub: https://github.com/NixOS/nixpkgs/issues/51203
