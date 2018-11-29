@@ -1,49 +1,45 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pythonPackages.httpretty: 0.8.10 -> 0.9.6
-Date: Thu, 29 Nov 2018 14:01:59 +0000
-Message-ID: <51230.patch.5b7b139996b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] pythonPackages.factory_boy: 2.6.1 -> 2.11.1
+Date: Thu, 29 Nov 2018 14:02:00 +0000
+Message-ID: <51230.patch.d79b035c5d43@nixpkgs.nixlore.dev>
 In-Reply-To: <51230@nixpkgs.nixlore.dev>
 References: <51230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230/commits/5b7b139996b1f5a4f8374c13bfd9c93a93f702d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230/commits/d79b035c5d43c07312d3d4f748e69af37c1975eb
 X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/httpretty/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/factory_boy/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
-index 1dcb7c14d99b..56898b3bf874 100644
---- a/pkgs/development/python-modules/httpretty/default.nix
-+++ b/pkgs/development/python-modules/httpretty/default.nix
-@@ -9,23 +9,22 @@
- , coverage
- , certifi
- , urllib3
--, isPy3k
-+, rednose
-+, nose-randomly
+diff --git a/pkgs/development/python-modules/factory_boy/default.nix b/pkgs/development/python-modules/factory_boy/default.nix
+index 1a491f2c8f0d..5029870f9acb 100644
+--- a/pkgs/development/python-modules/factory_boy/default.nix
++++ b/pkgs/development/python-modules/factory_boy/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , fake_factory
++, faker
++, python
  }:
  
  buildPythonPackage rec {
-   pname = "httpretty";
-   version = "0.9.6";
--  doCheck = false;
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "01b52d45077e702eda491f4fe75328d3468fd886aed5dcc530003e7b2b5939dc";
+@@ -13,8 +15,13 @@ buildPythonPackage rec {
+     sha256 = "6f25cc4761ac109efd503f096e2ad99421b1159f01a29dbb917359dcd68e08ca";
    };
  
--  checkInputs = [ tornado requests httplib2 sure nose coverage certifi ];
-+  checkInputs = [ tornado requests httplib2 sure nose nose-randomly rednose coverage certifi ];
-   propagatedBuildInputs = [ urllib3 ];
++  checkInputs = [ faker ];
+   propagatedBuildInputs = [ fake_factory ];
  
--
++  checkPhase = ''
++    ${python.interpreter} -m unittest
++  '';
++
    meta = with stdenv.lib; {
-     homepage = "https://falcao.it/HTTPretty/";
-     description = "HTTP client request mocking tool";
+     description = "A Python package to create factories for complex objects";
+     homepage    = https://github.com/rbarrois/factory_boy;
