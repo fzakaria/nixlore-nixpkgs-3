@@ -1,54 +1,56 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/26] x2x: use imake setup hook
-Date: Thu, 29 Nov 2018 02:20:08 +0000
-Message-ID: <51205.patch.be10bee0e48c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/26] xbrightness: use imake setup hook
+Date: Thu, 29 Nov 2018 02:20:09 +0000
+Message-ID: <51205.patch.39122285ba44@nixpkgs.nixlore.dev>
 In-Reply-To: <51205@nixpkgs.nixlore.dev>
 References: <51205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/be10bee0e48c4f3f365b947ee539d607d7b30dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205/commits/39122285ba4441be27fc7b0bbbbbf647189df557
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/X11/x2x/default.nix | 16 ++++++----------
- 1 file changed, 6 insertions(+), 10 deletions(-)
+ pkgs/tools/X11/xbrightness/default.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/X11/x2x/default.nix b/pkgs/tools/X11/x2x/default.nix
-index 24cf4f6b2e16..0c3538a0db9c 100644
---- a/pkgs/tools/X11/x2x/default.nix
-+++ b/pkgs/tools/X11/x2x/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, imake, libX11, libXtst, libXext}:
-+{ stdenv, fetchurl, imake, libX11, libXtst, libXext, gccmakedep }:
+diff --git a/pkgs/tools/X11/xbrightness/default.nix b/pkgs/tools/X11/xbrightness/default.nix
+index f4112765e675..2857ea6c7be4 100644
+--- a/pkgs/tools/X11/xbrightness/default.nix
++++ b/pkgs/tools/X11/xbrightness/default.nix
+@@ -1,4 +1,5 @@
+-{ stdenv, fetchurl, xorg }:
++{ stdenv, fetchurl, imake, gccmakedep
++, libX11, libXaw, libXext, libXmu, libXpm, libXxf86vm  }:
  
  stdenv.mkDerivation {
-   name = "x2x-1.27";
-@@ -8,20 +8,16 @@ stdenv.mkDerivation {
-     sha256 = "0dha0kn1lbc4as0wixsvk6bn4innv49z9a0sm5wlx4q1v0vzqzyj";
+ 
+@@ -8,22 +9,11 @@ stdenv.mkDerivation {
+     sha256 = "2564dbd393544657cdabe4cbf535d9cfb9abe8edddb1b8cdb1ed4d12f358626e";
    };
  
--  buildInputs = [ imake libX11 libXtst libXext ];
+-  buildInputs = [
+-    xorg.imake
+-    xorg.libX11
+-    xorg.libXaw
+-    xorg.libXext
+-    xorg.libXmu
+-    xorg.libXpm
+-    xorg.libXxf86vm
+-  ];
 +  nativeBuildInputs = [ imake gccmakedep ];
-+  buildInputs = [ libX11 libXtst libXext ];
++  buildInputs = [ libX11 libXaw libXext libXmu libXpm libXxf86vm ];
  
-   hardeningDisable = [ "format" ];
- 
--  configurePhase = ''
--    xmkmf
--    makeFlags="BINDIR=$out/bin x2x"
+-  configurePhase = "xmkmf";
+-
+-  installPhase = ''
+-    make install BINDIR=$out/bin
+-    make install.man MANPATH=$out/share/man
 -  '';
-+  buildFlags = [ "x2x" ];
++  makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
++  installTargets = "install install.man";
  
-   installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/man/man1
--    cp x2x $out/bin/
--    cp x2x.1 $out/man/man1/
-+    install -D x2x $out/bin/x2x
-+    install -D x2x.1 $out/man/man1/x2x.1
-   '';
- 
-   meta = with stdenv.lib; {
+   meta = {
+     description = "X11 brigthness and gamma software control";
