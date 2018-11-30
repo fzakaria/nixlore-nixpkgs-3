@@ -1,25 +1,15 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build=host=x86 target=arm python
-Date: Fri, 30 Nov 2018 19:42:39 +0000
-Message-ID: <51295@nixpkgs.nixlore.dev>
+Subject: Re: gdb does not work on macOS Mojave
+Date: Fri, 30 Nov 2018 19:51:08 +0000
+Message-ID: <51293.c443319593@nixpkgs.nixlore.dev>
+In-Reply-To: <51293@nixpkgs.nixlore.dev>
+References: <51293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51295
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51293#issuecomment-443319593
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Hello,
-
-I am looking for a way to get build=host=x86 target=arm python. 
-Any ideas?
-
-Tried pkgsCross.armv7l-hf-multiplatform.buildPackages.targetPackages.python but this gives build=x86 host=target=arm which I believe is the same as pkgsCross.armv7l-hf-multiplatform.python.
-
-best.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51295
+It turns out that the patch cannot be applied to `gdb-8.1.1` (nor `gdb-8.2`), because it modifies files with the `binutils/` directory which is absent from the tarballs.
