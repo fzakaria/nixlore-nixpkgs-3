@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
-Date: Fri, 30 Nov 2018 04:11:55 +0000
-Message-ID: <51122.c443084919@nixpkgs.nixlore.dev>
-In-Reply-To: <51122@nixpkgs.nixlore.dev>
-References: <51122@nixpkgs.nixlore.dev>
+Subject: Re: macOS: ranlib timestamp resolution bugs break parallel builds?
+Date: Fri, 30 Nov 2018 04:16:03 +0000
+Message-ID: <51221.c443085487@nixpkgs.nixlore.dev>
+In-Reply-To: <51221@nixpkgs.nixlore.dev>
+References: <51221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-443084919
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51221#issuecomment-443085487
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jtojnar
+Actually thinking more about it we can probably just build cctools-port to target 10.13 (through $MACOSX_DEPLOYMENT_TARGET) -- since the one feature requiring 10.13 (utimensat) in that package is runtime-optional through weak linking, I think the builds will still work on older versions on MacOS. Will need to give it a shot.
