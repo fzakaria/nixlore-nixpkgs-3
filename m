@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgcli: 2.0.0 -> 2.0.1
-Date: Fri, 30 Nov 2018 08:25:08 +0000
-Message-ID: <51269.c443127988@nixpkgs.nixlore.dev>
-In-Reply-To: <51269@nixpkgs.nixlore.dev>
-References: <51269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perceptualdiff: init at 2.1
+Date: Fri, 30 Nov 2018 08:25:20 +0000
+Message-ID: <51244.c443128047@nixpkgs.nixlore.dev>
+In-Reply-To: <51244@nixpkgs.nixlore.dev>
+References: <51244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51269#issuecomment-443127988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51244#issuecomment-443128047
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failure on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51269&attempt_id=95d4b48d-e382-47b3-8e7a-5940a5963367)
+No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51244&attempt_id=320d2ed7-e936-4a99-8a1f-65548c3eed94)
 
-Attempted: pgcli
+The following builds were skipped because they don't evaluate on aarch64-linux: perceptualdiff
 
 Partial log (click to expand)
 ```
-adding 'pgcli-2.0.1.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-installing
-/build/pgcli-2.0.1/dist /build/pgcli-2.0.1
-Processing ./pgcli-2.0.1-py2-none-any.whl
-Collecting prompt-toolkit<2.1.0,>=2.0.6 (from pgcli==2.0.1)
-  Could not find a version that satisfies the requirement prompt-toolkit<2.1.0,>=2.0.6 (from pgcli==2.0.1) (from versions: )
-No matching distribution found for prompt-toolkit<2.1.0,>=2.0.6 (from pgcli==2.0.1)
-builder for '/nix/store/l4g7vl74zixpmfqvx7vknswzdlrpkvph-pgcli-2.0.1.drv' failed with exit code 1
-error: build of '/nix/store/l4g7vl74zixpmfqvx7vknswzdlrpkvph-pgcli-2.0.1.drv' failed
+
+a) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowUnsupportedSystem = true; }
+in configuration.nix to override this.
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowUnsupportedSystem = true; }
+to ~/.config/nixpkgs/config.nix.
+
+
 ```
