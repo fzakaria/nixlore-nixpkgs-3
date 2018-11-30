@@ -1,15 +1,19 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reptyr: enable on 32-bit ARM Linux and x86 FreeBSD
-Date: Fri, 30 Nov 2018 17:29:50 +0000
-Message-ID: <51259.merged.1543598990@nixpkgs.nixlore.dev>
-In-Reply-To: <51259@nixpkgs.nixlore.dev>
-References: <51259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balsa: switch from enchant to gtkspell3
+Date: Fri, 30 Nov 2018 17:34:37 +0000
+Message-ID: <51254.c443279495@nixpkgs.nixlore.dev>
+In-Reply-To: <51254@nixpkgs.nixlore.dev>
+References: <51254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51259
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51254#issuecomment-443279495
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99a720d2bb5fce2a2310f588aaab56eb9b87b8e2.
+For curiosity I have looked at what other distributions opted for spell checking in balsa:
+- *gspell*: arch, debian, funtoo, macports, opensuse
+- *gtkspell*: dports, fedora, freshports, guix, gentoo
+
+The [gspell FAQ](https://wiki.gnome.org/Projects/gspell/FAQ) compares gspell and gtkspell.
