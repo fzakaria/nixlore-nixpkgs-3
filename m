@@ -1,15 +1,15 @@
-From: "charles-dyfis-net" <charles-dyfis-net@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bees: init at 0.6.1; nixos/modules: services.bees init
-Date: Fri, 30 Nov 2018 02:29:40 +0000
-Message-ID: <48423.c443068699@nixpkgs.nixlore.dev>
-In-Reply-To: <48423@nixpkgs.nixlore.dev>
-References: <48423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
+Date: Fri, 30 Nov 2018 20:16:04 +0000
+Message-ID: <48337.c443326497@nixpkgs.nixlore.dev>
+In-Reply-To: <48337@nixpkgs.nixlore.dev>
+References: <48337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48423#issuecomment-443068699
-X-GitHub-Login: charles-dyfis-net
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#issuecomment-443326497
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Review changes squashed in; thanks!
+We should probably merge this.
