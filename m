@@ -1,36 +1,164 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "eburimu" <urusan80@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texinfo: fix cross compilation
-Date: Fri, 30 Nov 2018 06:50:26 +0000
-Message-ID: <51268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texinfo: fix cross compilation
+Date: Fri, 30 Nov 2018 06:50:27 +0000
+Message-ID: <51268.patch.53eb13147397@nixpkgs.nixlore.dev>
+In-Reply-To: <51268@nixpkgs.nixlore.dev>
+References: <51268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51268/commits/53eb1314739766282dffb82bd4e27f1ab51f55db
 X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Better try to avoid cross compiling texinfo, for all the other cases...
-Motivation for this change is [adminspotting](http://adminspotting.org/).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/tools/misc/texinfo/common.nix | 17 +++---
+ .../tools/misc/texinfo/texinfo-cross.patch    | 29 +++++++++
+ .../texinfo/texinfo-disable-manpages.patch    | 60 +++++++++++++++++++
+ 3 files changed, 99 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/texinfo/texinfo-cross.patch
+ create mode 100644 pkgs/development/tools/misc/texinfo/texinfo-disable-manpages.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51268
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 391179e2eb3f..248c85ee6a85 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -3,7 +3,7 @@
+ { stdenv, buildPackages, fetchurl, perl, xz
+ 
+ # we are a dependency of gcc, this simplifies bootstraping
+-, interactive ? false, ncurses, procps
++, interactive ? false, ncurses, procps, autoreconfHook, help2man
+ }:
+ 
+ with stdenv.lib;
+@@ -17,18 +17,21 @@ stdenv.mkDerivation rec {
+     inherit sha256;
+   };
+ 
+-  patches = optional (version == "6.5") ./perl.patch;
++  patches = (optional (version == "6.5") ./perl.patch) ++
++            (optionals ((version == "6.5") && (stdenv.hostPlatform != stdenv.buildPlatform))
++                       [ ./texinfo-cross.patch ./texinfo-disable-manpages.patch ]);
+ 
+   # We need a native compiler to build perl XS extensions
+   # when cross-compiling.
+   depsBuildBuild = [ buildPackages.stdenv.cc perl ];
++  nativeBuildInputs = (optionals (stdenv.hostPlatform != stdenv.buildPlatform)
++                                 [autoreconfHook ncurses help2man]);
+ 
+-  buildInputs = [ xz.bin ]
+-    ++ optionals stdenv.isSunOS [ libiconv gawk ]
+-    ++ optional interactive ncurses;
++  buildInputs = [ xz.bin ] ++ optionals stdenv.isSunOS [ libiconv gawk ]
++                           ++ optional interactive ncurses;
+ 
+-  configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ]
+-    ++ stdenv.lib.optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
++  configureFlags = [ "PERL=${buildPackages.perl}/bin/perl" ] ++
++                   (stdenv.lib.optional stdenv.isSunOS "AWK=${buildPackages.gawk}/bin/awk");
+ 
+   preInstall = ''
+     installFlags="TEXMF=$out/texmf-dist";
+diff --git a/pkgs/development/tools/misc/texinfo/texinfo-cross.patch b/pkgs/development/tools/misc/texinfo/texinfo-cross.patch
+new file mode 100644
+index 000000000000..794fa7c8a48c
+--- /dev/null
++++ b/pkgs/development/tools/misc/texinfo/texinfo-cross.patch
+@@ -0,0 +1,29 @@
++--- texinfo-6.5/configure.ac.orig	2018-11-30 07:00:11.027337595 +0300
+++++ texinfo-6.5/configure.ac	2018-11-30 07:28:03.764954462 +0300
++@@ -91,7 +91,8 @@
++ gl_INIT
++ 
++ # help2man to generate man pages.
++-AM_MISSING_PROG(HELP2MAN, help2man)
+++#AM_MISSING_PROG(HELP2MAN, help2man)
+++AC_PATH_PROG([HELP2MAN], [help2man])
++ 
++ AC_PROG_INSTALL
++ AC_PROG_MAKE_SET
++@@ -212,10 +213,12 @@
++   # env -i gives this build host configure a clean environment;
++   # consequently, we have to re-initialize $PATH.
++   env -i CC="$BUILD_CC" AR="$BUILD_AR" RANLIB="$BUILD_RANLIB" \
++-      PATH="$PATH" \
++-      tools_only=1 \
++-    ${confdir}/configure --build=${build} --host=${build} \
++-                         --disable-rpath --disable-nls
+++         PATH="$PATH" tools_only=1 \
+++         ${confdir}/configure PERL="$PERL" AWK="$AWK" \
+++                              CFLAGS="$NIX_BUILD_CFLAGS_COMPILE" \
+++                              LDFLAGS="$NIX_BUILD_LDFLAGS" \
+++                              --build=${build} --host=${build} \
+++                              --disable-rpath --disable-nls
++   cd .. || exit 1
++   AC_MSG_NOTICE([[Continuing with main configure (${host}).]])
++ fi
+diff --git a/pkgs/development/tools/misc/texinfo/texinfo-disable-manpages.patch b/pkgs/development/tools/misc/texinfo/texinfo-disable-manpages.patch
+new file mode 100644
+index 000000000000..9e90a475e5d0
+--- /dev/null
++++ b/pkgs/development/tools/misc/texinfo/texinfo-disable-manpages.patch
+@@ -0,0 +1,60 @@
++--- texinfo-6.5/man/Makefile.am	2015-11-10 00:50:56.000000000 +0200
+++++ texinfo-6.5/man/Makefile.am	2018-11-30 09:37:33.619678388 +0300
++@@ -22,13 +22,13 @@
++ endif
++ 
++ # These are hand-written.
++-man_MANS += info.5 texinfo.5
+++#man_MANS += info.5 texinfo.5
++ 
++ # This is generated by pod2man, but let's just run it by hand.
++-man_MANS += pod2texi.1
+++#man_MANS += pod2texi.1
++ 
++ # These are just .so's to the common program.
++-man_MANS += texi2any.1 texi2pdf.1 pdftexi2dvi.1
+++#man_MANS += texi2any.1 texi2pdf.1 pdftexi2dvi.1
++ 
++ EXTRA_DIST = $(man_MANS) ginfo.h2m
++ 
++@@ -53,12 +53,13 @@
++   exe_ext="$(EXEEXT)" \
++   && program=`expr '/$@' : '.*/\(.*\)\.1'` \
++   && case $$program in \
++-         makeinfo) dir=tp; $(mi_env) exe_ext="";; \
++-            info*) dir=info; test $$program != info || program=g$$program;; \
++-    *install-info) dir=install-info; program=g$$program;; \
++-        *texindex) dir=texindex; exe_ext="";; \
++-                *) dir=util;; esac \
+++		makeinfo) dir=tp; dir2=tp; $(mi_env) exe_ext="";; \
+++		info*) dir=info; dir2=info; test $$program != info || program=g$$program;; \
+++		*install-info) dir=install-info; dir2=install-info; program=g$$program;; \
+++		*texindex) dir=texindex; dir2=../texindex; exe_ext="";; \
+++		*) dir=util; dir2=util;; esac \
++   && dir="$(top_builddir)/$(native_tools)/$$dir" \
+++  && dir2="$(top_builddir)/$(native_tools)/$$dir2" \
++   && h2m="$(srcdir)/$$program.h2m"
++ 
++ # Update the man page for a binary program; set up the variables,
++@@ -67,8 +68,8 @@
++   && $(man_rule_0) \
++   && echo cd "$$dir" '&&' $(MAKE) $(AM_MAKEFLAGS) $$program$$exe_ext \
++   &&     (cd "$$dir"  &&  $(MAKE) $(AM_MAKEFLAGS) $$program$$exe_ext) \
++-  && echo $(HELP2MAN) --name=\""$$name"\" -I "$$h2m" "$$dir/$$program" -o '$@'\
++-  &&      $(HELP2MAN) --name="$$name"     -I "$$h2m" "$$dir/$$program" -o '$@'
+++  && echo $(HELP2MAN) --name=\""$$name"\" -I "$$h2m" "$$dir2/$$program" -o '$@'\
+++  &&      $(HELP2MAN) --name="$$name"     -I "$$h2m" "$$dir2/$$program" -o '$@'
++ 
++ 
++ # Using help2man depends on the package version number.
++@@ -76,7 +77,9 @@
++ 
++ # for Info, we have an additional help2man file since the standard
++ # SEE ALSO text from help2man does not fit.
++-info.1: $(top_srcdir)/info/info.c $(srcdir)/ginfo.h2m \
+++# $(srcdir)/ginfo.h2m
+++
+++info.1: $(top_srcdir)/info/info.c \
++                   $(common_mandeps)
++ 	@name="read Info documents" && $(man_rule_bin)
++ 
