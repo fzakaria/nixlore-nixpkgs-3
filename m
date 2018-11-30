@@ -1,27 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] accounts-sso updates
-Date: Fri, 30 Nov 2018 13:43:16 +0000
-Message-ID: <51263.rc237863786@nixpkgs.nixlore.dev>
-In-Reply-To: <51263.patch.31740434e7d8@nixpkgs.nixlore.dev>
-References: <51263@nixpkgs.nixlore.dev> <51263.patch.31740434e7d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: cross-fixes
+Date: Fri, 30 Nov 2018 13:43:19 +0000
+Message-ID: <51180.rc237863795@nixpkgs.nixlore.dev>
+In-Reply-To: <51180.rc237860210@nixpkgs.nixlore.dev>
+References: <51180@nixpkgs.nixlore.dev> <51180.rc237860210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#discussion_r237863786
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51180#discussion_r237863795
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
-> @@ -2,17 +2,17 @@
-> [...]
->  
-> -  name = "${pname}-2018-10-24";
-> +  name = "${pname}-${version}";
->  
->    outputs = [ "out" "dev" "devdoc" "py" ];
->  
->    src = fetchgit {
->      url = "https://gitlab.com/accounts-sso/${pname}";
+> diff --git a/pkgs/development/libraries/ilmbase/cross.patch b/pkgs/development/libraries/ilmbase/cross.patch
+> @@ -0,0 +1,35 @@
+> +From: Helmut Grohne <>
 
-You could use `fetchFromGitLab` here
+Yeah. I could make it a proper pull request though. They maybe don't read all issues.
