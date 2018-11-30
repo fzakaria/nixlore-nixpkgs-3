@@ -1,18 +1,27 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezord: 2.0.24 -> 2.0.25
-Date: Fri, 30 Nov 2018 18:36:15 +0000
-Message-ID: <51288.c443297595@nixpkgs.nixlore.dev>
-In-Reply-To: <51288@nixpkgs.nixlore.dev>
-References: <51288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] accounts-sso updates
+Date: Fri, 30 Nov 2018 18:37:00 +0000
+Message-ID: <51263.rc237959793@nixpkgs.nixlore.dev>
+In-Reply-To: <51263.rc237863786@nixpkgs.nixlore.dev>
+References: <51263@nixpkgs.nixlore.dev> <51263.rc237863786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51288#issuecomment-443297595
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#discussion_r237959793
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Changelog:
-> https://github.com/trezor/trezord-go/blob/master/CHANGELOG.md#2025---unreleased
+> diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
+> @@ -2,17 +2,17 @@
+> [...]
+>  
+> -  name = "${pname}-2018-10-24";
+> +  name = "${pname}-${version}";
+>  
+>    outputs = [ "out" "dev" "devdoc" "py" ];
+>  
+>    src = fetchgit {
+>      url = "https://gitlab.com/accounts-sso/${pname}";
 
-Sorry, the repo maintainer made a mistake, you can check the 2.0.25 is the latest available version for download here: http://wallet.trezor.io/
+Actually just realized the `rev` should be ` rev = "refs/tags/${version}";`
