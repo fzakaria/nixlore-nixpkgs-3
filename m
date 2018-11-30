@@ -1,33 +1,31 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] libsignon-glib: use double quotes for description
-Date: Fri, 30 Nov 2018 02:31:09 +0000
-Message-ID: <51263.patch.31740434e7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <51263@nixpkgs.nixlore.dev>
-References: <51263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: 1.19.5 -> 1.20
+Date: Fri, 30 Nov 2018 02:32:27 +0000
+Message-ID: <51262.c443069194@nixpkgs.nixlore.dev>
+In-Reply-To: <51262@nixpkgs.nixlore.dev>
+References: <51262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263/commits/31740434e7d8ab3831459bdce99b27cf01765635
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51262#issuecomment-443069194
+X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsignon-glib/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51262&attempt_id=9a42ec0c-aa49-44b3-81f5-03640048d53e)
 
-diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
-index 2e5162dda000..32e58dcac4bd 100644
---- a/pkgs/development/libraries/libsignon-glib/default.nix
-+++ b/pkgs/development/libraries/libsignon-glib/default.nix
-@@ -43,9 +43,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    description = ''
--      A library for managing single signon credentials which can be used from GLib applications
--    '';
-+    description = "A library for managing single signon credentials which can be used from GLib applications";
-     homepage = https://gitlab.com/accounts-sso/libsignon-glib;
-     license = licenses.lgpl21;
-     maintainers = with maintainers; [ worldofpeace ];
+Attempted: wget
+
+Partial log (click to expand)
+```
+make[1]: Leaving directory '/build/wget-1.20'
+post-installation fixup
+shrinking RPATHs of ELF executables and libraries in /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20
+shrinking /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20/bin/wget
+gzipping man pages under /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20/share/man/
+strip is /nix/store/0z21vv6i3bg0p5k7pf0cg5qzv2psnpr7-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20/bin
+patching script interpreter paths in /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20
+checking for references to /build/ in /nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20...
+/nix/store/z48855vvh7a05sc8zpj7qw1qaqwp27vj-wget-1.20
+```
