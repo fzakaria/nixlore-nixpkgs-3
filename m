@@ -1,10 +1,12 @@
 From: "fishyfriend" <fishyfriend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/urxvtd: remove socket activation
-Date: Fri, 30 Nov 2018 23:55:39 +0000
-Message-ID: <51299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/urxvtd: remove socket activation
+Date: Fri, 30 Nov 2018 23:55:40 +0000
+Message-ID: <51299.patch.31efd1f3a5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <51299@nixpkgs.nixlore.dev>
+References: <51299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51299/commits/31efd1f3a5faf5b9ce7138a4ce0ba663b335c210
 X-GitHub-Login: fishyfriend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,28 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 This fixes #23193. urxvtd is not presently compatible with socket activation.
 
-This change is a backport of https://github.com/NixOS/nixpkgs/pull/51043, which has already been tested on 18.09.
-
-###### Motivation for this change
-
-See https://github.com/NixOS/nixpkgs/pull/51043.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit b34b39cab4861125cfe4b719a1e6d8e8b472c25e)
 ---
+ nixos/modules/services/x11/urxvtd.nix | 30 +++++++++------------------
+ 1 file changed, 10 insertions(+), 20 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51299
-base-commit: de81882a82b34e045b8ba4f3898661ff9664a349
+diff --git a/nixos/modules/services/x11/urxvtd.nix b/nixos/modules/services/x11/urxvtd.nix
+index f2ce089ce19a..5531d7f153c2 100644
+--- a/nixos/modules/services/x11/urxvtd.nix
++++ b/nixos/modules/services/x11/urxvtd.nix
+@@ -18,27 +18,17 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-    systemd.user = {
+-      sockets.urxvtd = {
+-        description = "socket for urxvtd, the urxvt terminal daemon";
+-        wantedBy = [ "graphical-session.target" ];
+-        partOf = [ "graphical-session.target" ];
+-        socketConfig = {
+-          ListenStream = "%t/urxvtd-socket";
+-        };
++    systemd.user.services.urxvtd = {
++      description = "urxvt terminal daemon";
++      wantedBy = [ "graphical-session.target" ];
++      partOf = [ "graphical-session.target" ];
++      path = [ pkgs.xsel ];
++      serviceConfig = {
++        ExecStart = "${pkgs.rxvt_unicode-with-plugins}/bin/urxvtd -o";
++        Environment = "RXVT_SOCKET=%t/urxvtd-socket";
++        Restart = "on-failure";
++        RestartSec = "5s";
+       };
+-
+-      services.urxvtd = {
+-        description = "urxvt terminal daemon";
+-        path = [ pkgs.xsel ];
+-        serviceConfig = {
+-          ExecStart = "${pkgs.rxvt_unicode-with-plugins}/bin/urxvtd -o";
+-          Environment = "RXVT_SOCKET=%t/urxvtd-socket";
+-          Restart = "on-failure";
+-          RestartSec = "5s";
+-        };
+-      };
+-
+     };
+ 
+     environment.systemPackages = [ pkgs.rxvt_unicode-with-plugins ];
