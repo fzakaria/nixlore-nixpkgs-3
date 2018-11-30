@@ -1,39 +1,36 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "Jon Banafato" <jon@jonafato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] backport keybase from unstable
-Date: Fri, 30 Nov 2018 02:41:26 +0000
-Message-ID: <51264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] keybase-gui: 2.5.0 -> 2.7.0
+Date: Fri, 30 Nov 2018 02:41:27 +0000
+Message-ID: <51264.patch.48d064c956e8@nixpkgs.nixlore.dev>
+In-Reply-To: <51264@nixpkgs.nixlore.dev>
+References: <51264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264/commits/48d064c956e80e433bb96d000c94e9ce4cbae948
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I received an email from Keybase that the version 2.6.0 that's currently on 18.09 has reach EOL and will no longer be maintained soon.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/50999
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 68ad1f8774a217a9fe963a7f126a41689c259f75)
 ---
+ pkgs/tools/security/keybase/gui.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-cc @carlsverre @np @rvolosatovs @puffnfresh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51264
-base-commit: e1aacc81b73c591f9b812da2196d2e5ecae37284
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index c8bbe42c9d6a..8831f26a42d5 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -38,10 +38,10 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "keybase-gui-${version}";
+-  version = "2.5.0-20180807164805.0fda758997";
++  version = "2.7.0-20180926133747.0d62c866fc";
+   src = fetchurl {
+     url = "https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/keybase_${version}_amd64.deb";
+-    sha256 = "135sm3h5i2h9j06py827psjbhhiqy1mb133s92p7jp6q1mhr8j1x";
++    sha256 = "0a0ax3skfw398vcjl7822qp7160lbll1snwdqsa13dy8qrjl1byp";
+   };
+   phases = ["unpackPhase" "installPhase" "fixupPhase"];
+   unpackPhase = ''
