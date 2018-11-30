@@ -1,15 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-version: use version_ instead of version
-Date: Fri, 30 Nov 2018 17:26:16 +0000
-Message-ID: <50364.c443277003@nixpkgs.nixlore.dev>
-In-Reply-To: <50364@nixpkgs.nixlore.dev>
-References: <50364@nixpkgs.nixlore.dev>
+Subject: Re: can't open files from gvfs mount
+Date: Fri, 30 Nov 2018 18:40:32 +0000
+Message-ID: <50254.c443298809@nixpkgs.nixlore.dev>
+In-Reply-To: <50254@nixpkgs.nixlore.dev>
+References: <50254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50364#issuecomment-443277003
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50254#issuecomment-443298809
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A trace would still imply something is not OK.
+I noticed this as well
+#48665
