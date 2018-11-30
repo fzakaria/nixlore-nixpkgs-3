@@ -1,15 +1,19 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] accounts-sso updates
-Date: Fri, 30 Nov 2018 21:17:11 +0000
-Message-ID: <51263.merged.1543612631@nixpkgs.nixlore.dev>
-In-Reply-To: <51263@nixpkgs.nixlore.dev>
-References: <51263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgcli: 2.0.0 -> 2.0.1
+Date: Fri, 30 Nov 2018 21:21:02 +0000
+Message-ID: <51269.c443343133@nixpkgs.nixlore.dev>
+In-Reply-To: <51269@nixpkgs.nixlore.dev>
+References: <51269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51269#issuecomment-443343133
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57febcf7eb83d5420246dfd6c1891e2b7629300b.
+@aneeshusa Build fails with:
+```
+  Could not find a version that satisfies the requirement prompt-toolkit<2.1.0,>=2.0.6 (from pgcli==2.0.1) (from versions: )
+No matching distribution found for prompt-toolkit<2.1.0,>=2.0.6 (from pgcli==2.0.1)
+```
