@@ -1,37 +1,37 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/shadow: create setuid wrapper for chsh
-Date: Fri, 30 Nov 2018 08:28:03 +0000
-Message-ID: <51270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/shadow: create setuid wrapper for chsh
+Date: Fri, 30 Nov 2018 08:28:04 +0000
+Message-ID: <51270.patch.925b028f1779@nixpkgs.nixlore.dev>
+In-Reply-To: <51270@nixpkgs.nixlore.dev>
+References: <51270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51270/commits/925b028f1779027d65ef75ecc87563c45805d0c3
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This allows non-declarative users to change their login shells.
-#41966 will make this possible
+https://github.com/NixOS/nixpkgs/pull/41966 will make this possible
 for declarative users as well if the system config explicitly allows it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/shadow.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51270
-base-commit: e8462b799c17eac566964318c83820a8c28848a6
+diff --git a/nixos/modules/programs/shadow.nix b/nixos/modules/programs/shadow.nix
+index 8ec4169207db..824e451014e6 100644
+--- a/nixos/modules/programs/shadow.nix
++++ b/nixos/modules/programs/shadow.nix
+@@ -108,8 +108,9 @@ in
+       newgrp.source    = "${pkgs.shadow.out}/bin/newgrp";
+       newuidmap.source = "${pkgs.shadow.out}/bin/newuidmap";
+       newgidmap.source = "${pkgs.shadow.out}/bin/newgidmap";
+-    } // (if config.users.mutableUsers then {
++    } // lib.optionalAttrs config.users.mutableUsers {
++      chsh.source      = "${pkgs.shadow.out}/bin/chsh";
+       passwd.source    = "${pkgs.shadow.out}/bin/passwd";
+-    } else {});
++    };
+   };
+ }
