@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] geoclue2: 2.4.12 -> 2.5.1
-Date: Fri, 30 Nov 2018 21:34:28 +0000
-Message-ID: <48438.rc238009036@nixpkgs.nixlore.dev>
-In-Reply-To: <48438.patch.607aefd9721f@nixpkgs.nixlore.dev>
-References: <48438@nixpkgs.nixlore.dev> <48438.patch.607aefd9721f@nixpkgs.nixlore.dev>
+Date: Fri, 30 Nov 2018 21:36:18 +0000
+Message-ID: <48438.rc238009498@nixpkgs.nixlore.dev>
+In-Reply-To: <48438.rc238009036@nixpkgs.nixlore.dev>
+References: <48438@nixpkgs.nixlore.dev> <48438.rc238009036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48438#discussion_r238009036
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48438#discussion_r238009498
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    pkgconfig intltool wrapGAppsHook gobjectIntrospection
 > +    pkgconfig meson ninja wrapGAppsHook python3 gobjectIntrospection
 
-Maybe also add `vala`? 2.5.0 adds vapi support.
+Sure, will do :+1:
