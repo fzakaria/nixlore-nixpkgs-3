@@ -1,49 +1,39 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "fishyfriend" <fishyfriend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpd: doesn't build on master
-Date: Fri, 30 Nov 2018 23:36:18 +0000
-Message-ID: <51298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/urxvtd: remove socket activation
+Date: Fri, 30 Nov 2018 23:55:39 +0000
+Message-ID: <51299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51298
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51299
+X-GitHub-Login: fishyfriend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This fixes #23193. urxvtd is not presently compatible with socket activation.
 
-See the issue title.
+This change is a backport of https://github.com/NixOS/nixpkgs/pull/51043, which has already been tested on 18.09.
 
-### Steps to reproduce
+###### Motivation for this change
 
-```
-$ nix-build -A mpd
-...
-g++ -DHAVE_CONFIG_H -I.  -I./src  -DSYSTEM_CONFIG_FILE_LOCATION='"/nix/store/g25wm18a3paqdamc2lzrap58jkg3pxw8-mpd-0.20.21/etc/mpd.conf"' -I/nix/store/8a02ivkcs7i251k6vb3mpbwqrbqmpzpi-libvorbis-1.3.6-dev/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include  -I/nix/store/7p6hqa237db4j7g7birnfn07bgjxjiqs-flac-1.3.2-dev/include  -I/nix/store/ziaz37psh1w02shqwdsz95gb0j25xjif-audiofile-0.3.6/include -I/nix/store/i7idy3j1pgb111g9y2ydvhxr7dhsckzc-libmikmod-3.3.11.1/include -pthread -D_REENTRANT -I/nix/store/i6rygb551z440bwf9z6k4d48fr4lpzap-game-music-emu-0.6.1/include  -I/nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include    -I/nix/store/m3p3kpdcv61j55c9smh0im424m0lxq5r-mpg123-1.25.10/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include -I/nix/store/j08difclns8145j4jjmif8b7hmjjm5vk-libopus-1.3-dev/include/opus -I/nix/store/4bpx8556255m3z0b18a4l1zb66d6cl2f-ffmpeg-3.4.4-dev/include    -D_GNU_SOURCE -pthread -g -O2 -fvisibility=hidden -fno-threadsafe-statics -fmerge-all-constants -ffast-math -ftree-vectorize -Wall -Wextra -Wmissing-declarations -Wshadow -Wpointer-arith -Wcast-qual -Wwrite-strings -Wsign-compare -Wno-noexcept-type -c -o src/decoder/plugins/libdecoder_a-MikmodDecoderPlugin.o `test -f 'src/decoder/plugins/MikmodDecoderPlugin.cxx' || echo './'`src/decoder/plugins/MikmodDecoderPlugin.cxx                                                                                           
-g++ -DHAVE_CONFIG_H -I.  -I./src  -DSYSTEM_CONFIG_FILE_LOCATION='"/nix/store/g25wm18a3paqdamc2lzrap58jkg3pxw8-mpd-0.20.21/etc/mpd.conf"' -I/nix/store/8a02ivkcs7i251k6vb3mpbwqrbqmpzpi-libvorbis-1.3.6-dev/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include  -I/nix/store/7p6hqa237db4j7g7birnfn07bgjxjiqs-flac-1.3.2-dev/include  -I/nix/store/ziaz37psh1w02shqwdsz95gb0j25xjif-audiofile-0.3.6/include -I/nix/store/i7idy3j1pgb111g9y2ydvhxr7dhsckzc-libmikmod-3.3.11.1/include -pthread -D_REENTRANT -I/nix/store/i6rygb551z440bwf9z6k4d48fr4lpzap-game-music-emu-0.6.1/include  -I/nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include    -I/nix/store/m3p3kpdcv61j55c9smh0im424m0lxq5r-mpg123-1.25.10/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include -I/nix/store/j08difclns8145j4jjmif8b7hmjjm5vk-libopus-1.3-dev/include/opus -I/nix/store/4bpx8556255m3z0b18a4l1zb66d6cl2f-ffmpeg-3.4.4-dev/include    -D_GNU_SOURCE -pthread -g -O2 -fvisibility=hidden -fno-threadsafe-statics -fmerge-all-constants -ffast-math -ftree-vectorize -Wall -Wextra -Wmissing-declarations -Wshadow -Wpointer-arith -Wcast-qual -Wwrite-strings -Wsign-compare -Wno-noexcept-type -c -o src/decoder/plugins/libdecoder_a-FluidsynthDecoderPlugin.o `test -f 'src/decoder/plugins/FluidsynthDecoderPlugin.cxx' || echo './'`src/decoder/plugins/FluidsynthDecoderPlugin.cxx                                                                               
-src/decoder/plugins/FluidsynthDecoderPlugin.cxx: In function 'bool fluidsynth_init(const ConfigBlock&)':
-src/decoder/plugins/FluidsynthDecoderPlugin.cxx:84:47: error: invalid conversion from 'void (*)(int, char*, void*)' to 'fluid_log_function_t {aka void (*)(int, const char*, void*)}' [-fpermissive]             
-           fluidsynth_mpd_log_function, nullptr);
-                                               ^
-In file included from /nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include/fluidsynth.h:105:0,                                                                                                   
-                 from src/decoder/plugins/FluidsynthDecoderPlugin.cxx:29:
-/nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include/fluidsynth/log.h:76:22: note:   initializing argument 2 of 'void (* fluid_set_log_function(int, fluid_log_function_t, void*))(int, const char*, void*)'
- fluid_log_function_t fluid_set_log_function(int level, fluid_log_function_t fun, void *data);
-                      ^~~~~~~~~~~~~~~~~~~~~~
-g++ -DHAVE_CONFIG_H -I.  -I./src  -DSYSTEM_CONFIG_FILE_LOCATION='"/nix/store/g25wm18a3paqdamc2lzrap58jkg3pxw8-mpd-0.20.21/etc/mpd.conf"' -I/nix/store/8a02ivkcs7i251k6vb3mpbwqrbqmpzpi-libvorbis-1.3.6-dev/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include  -I/nix/store/7p6hqa237db4j7g7birnfn07bgjxjiqs-flac-1.3.2-dev/include  -I/nix/store/ziaz37psh1w02shqwdsz95gb0j25xjif-audiofile-0.3.6/include -I/nix/store/i7idy3j1pgb111g9y2ydvhxr7dhsckzc-libmikmod-3.3.11.1/include -pthread -D_REENTRANT -I/nix/store/i6rygb551z440bwf9z6k4d48fr4lpzap-game-music-emu-0.6.1/include  -I/nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include    -I/nix/store/m3p3kpdcv61j55c9smh0im424m0lxq5r-mpg123-1.25.10/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include -I/nix/store/j08difclns8145j4jjmif8b7hmjjm5vk-libopus-1.3-dev/include/opus -I/nix/store/4bpx8556255m3z0b18a4l1zb66d6cl2f-ffmpeg-3.4.4-dev/include    -D_GNU_SOURCE -pthread -g -O2 -fvisibility=hidden -fno-threadsafe-statics -fmerge-all-constants -ffast-math -ftree-vectorize -Wall -Wextra -Wmissing-declarations -Wshadow -Wpointer-arith -Wcast-qual -Wwrite-strings -Wsign-compare -Wno-noexcept-type -c -o src/decoder/plugins/libdecoder_a-FfmpegIo.o `test -f 'src/decoder/plugins/FfmpegIo.cxx' || echo './'`src/decoder/plugins/FfmpegIo.cxx
-g++ -DHAVE_CONFIG_H -I.  -I./src  -DSYSTEM_CONFIG_FILE_LOCATION='"/nix/store/g25wm18a3paqdamc2lzrap58jkg3pxw8-mpd-0.20.21/etc/mpd.conf"' -I/nix/store/8a02ivkcs7i251k6vb3mpbwqrbqmpzpi-libvorbis-1.3.6-dev/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include  -I/nix/store/7p6hqa237db4j7g7birnfn07bgjxjiqs-flac-1.3.2-dev/include  -I/nix/store/ziaz37psh1w02shqwdsz95gb0j25xjif-audiofile-0.3.6/include -I/nix/store/i7idy3j1pgb111g9y2ydvhxr7dhsckzc-libmikmod-3.3.11.1/include -pthread -D_REENTRANT -I/nix/store/i6rygb551z440bwf9z6k4d48fr4lpzap-game-music-emu-0.6.1/include  -I/nix/store/q15xhik25xsdlnq8v73nkl36cxqhf76v-fluidsynth-2.0.1/include    -I/nix/store/m3p3kpdcv61j55c9smh0im424m0lxq5r-mpg123-1.25.10/include -I/nix/store/342z6rg6m1ahk8rcnrhlm1yqnv2kr4cr-libogg-1.3.3-dev/include -I/nix/store/j08difclns8145j4jjmif8b7hmjjm5vk-libopus-1.3-dev/include/opus -I/nix/store/4bpx8556255m3z0b18a4l1zb66d6cl2f-ffmpeg-3.4.4-dev/include    -D_GNU_SOURCE -pthread -g -O2 -fvisibility=hidden -fno-threadsafe-statics -fmerge-all-constants -ffast-math -ftree-vectorize -Wall -Wextra -Wmissing-declarations -Wshadow -Wpointer-arith -Wcast-qual -Wwrite-strings -Wsign-compare -Wno-noexcept-type -c -o src/decoder/plugins/libdecoder_a-FfmpegMetaData.o `test -f 'src/decoder/plugins/FfmpegMetaData.cxx' || echo './'`src/decoder/plugins/FfmpegMetaData.cxx
-make[1]: *** [Makefile:9419: src/decoder/plugins/libdecoder_a-FluidsynthDecoderPlugin.o] Error 1
-make[1]: *** Waiting for unfinished jobs....
-make[1]: Leaving directory '/build/source'
-make: *** [Makefile:5337: all] Error 2
-builder for '/nix/store/axcacxfavqk7f5cghvv1lcggv3h9yxz1-mpd-0.20.21.drv' failed with exit code 2
-error: build of '/nix/store/axcacxfavqk7f5cghvv1lcggv3h9yxz1-mpd-0.20.21.drv' failed
-```
+See https://github.com/NixOS/nixpkgs/pull/51043.
 
+###### Things done
 
-## Technical details
-
-nixpkgs @ a296b6eda746c4e06986cb961a384f6fc99ed449
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51298
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51299
+base-commit: de81882a82b34e045b8ba4f3898661ff9664a349
