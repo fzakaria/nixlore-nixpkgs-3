@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluejeans-gui: init at 1.6.39
-Date: Thu, 29 Nov 2018 11:26:03 +0000
-Message-ID: <45934.c442799780@nixpkgs.nixlore.dev>
-In-Reply-To: <45934@nixpkgs.nixlore.dev>
-References: <45934@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_gnome3:_3.28_=E2=86=92_3.30?=
+Date: Fri, 30 Nov 2018 17:55:50 +0000
+Message-ID: <45950.c443285733@nixpkgs.nixlore.dev>
+In-Reply-To: <45950@nixpkgs.nixlore.dev>
+References: <45950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45934#issuecomment-442799780
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45950#issuecomment-443285733
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that the call sound works after reconnecting to it, however the test sound doesn't. Do you have a clue what the issue could be?
+staging-next just got merged, should we just merge to staging now to get onto the next merge-window?
