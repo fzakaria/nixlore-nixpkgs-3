@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Repackage rust nightly
-Date: Fri, 30 Nov 2018 01:34:01 +0000
-Message-ID: <51208.c443058481@nixpkgs.nixlore.dev>
-In-Reply-To: <51208@nixpkgs.nixlore.dev>
-References: <51208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix breaking changes to make-derivation
+Date: Fri, 30 Nov 2018 01:35:56 +0000
+Message-ID: <51183.merged.1543541756@nixpkgs.nixlore.dev>
+In-Reply-To: <51183@nixpkgs.nixlore.dev>
+References: <51183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51208#issuecomment-443058481
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51183
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais No.
-
-> I require to build rust nightly *from source*
+Merged into staging as e6834171b930f6db3796a16785d7cbb3173541b1.
