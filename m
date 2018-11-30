@@ -1,31 +1,15 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: add checkPhase
-Date: Wed, 28 Nov 2018 11:09:22 +0000
-Message-ID: <42374.c442409545@nixpkgs.nixlore.dev>
-In-Reply-To: <42374@nixpkgs.nixlore.dev>
-References: <42374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] udisks slimming
+Date: Fri, 30 Nov 2018 20:50:14 +0000
+Message-ID: <42324.closed.1543611014@nixpkgs.nixlore.dev>
+In-Reply-To: <42324@nixpkgs.nixlore.dev>
+References: <42324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42374#issuecomment-442409545
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42324
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.42374&attempt_id=37c887d2-82a4-46c2-b89d-9cb93a79055a)
-
-The following builds were skipped because they don't evaluate on x86_64-darwin: singularity
-
-Partial log (click to expand)
-```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
-```
+Closed without merging.
