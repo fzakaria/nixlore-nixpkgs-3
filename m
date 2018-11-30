@@ -1,34 +1,41 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] accounts-sso updates
-Date: Fri, 30 Nov 2018 02:31:00 +0000
-Message-ID: <51263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] libsignon-glib: unstable-2018-10-24 -> 2.1
+Date: Fri, 30 Nov 2018 02:31:01 +0000
+Message-ID: <51263.patch.8d3a7ff48d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <51263@nixpkgs.nixlore.dev>
+References: <51263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263/commits/8d3a7ff48d8a0d7707b5ce6b0e03376b0c0479bc
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to proper versions. There actually shouldn't be any real changes IIRC.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libsignon-glib/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51263
-base-commit: a296b6eda746c4e06986cb961a384f6fc99ed449
+diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
+index db2b468bb3a2..2e5162dda000 100644
+--- a/pkgs/development/libraries/libsignon-glib/default.nix
++++ b/pkgs/development/libraries/libsignon-glib/default.nix
+@@ -2,15 +2,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libsignon-glib";
+-  version = "unstable-2018-10-24";
++  version = "2.1";
+ 
+   outputs = [ "out" "dev" "devdoc" "py" ];
+ 
+   src = fetchgit {
+     url = "https://gitlab.com/accounts-sso/${pname}";
+-    rev = "3639a2e90447e4640a03a44972560afe8f61aa48";
++    rev = "refs/tags/${version}";
++    sha256 = "0gnx9gqsh0hcfm1lk7w60g64mkn1iicga5f5xcy1j9a9byacsfd0";
+     fetchSubmodules = true;
+-    sha256 = "1cq19zbsx4c57dc5gp3shp8lzcr1hw2ynylpn1nkvfyyrx80m60w";
+   };
+ 
+   nativeBuildInputs = [
