@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.drmaa: init at 0.7.9
-Date: Fri, 30 Nov 2018 22:20:33 +0000
-Message-ID: <50900.c443357160@nixpkgs.nixlore.dev>
-In-Reply-To: <50900@nixpkgs.nixlore.dev>
-References: <50900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv3: 3.4.3 -> 3.4.4
+Date: Fri, 30 Nov 2018 22:29:26 +0000
+Message-ID: <51021.c443359047@nixpkgs.nixlore.dev>
+In-Reply-To: <51021@nixpkgs.nixlore.dev>
+References: <51021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50900#issuecomment-443357160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51021#issuecomment-443359047
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50900&attempt_id=c1a84361-c098-48e8-a807-75c1e78cf84a)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51021&attempt_id=dce415e5-0716-412c-a123-669ca9b501cc)
 
-Attempted: libcondordrmaa
+Attempted: opencv3
 
 Partial log (click to expand)
 ```
-a - libDrmaa.o
-a - auxDrmaa.o
-a - drmaa_common.o
-a - iniparser.o
-installing
-post-installation fixup
-strip is /nix/store/fsirl1jzjb31850n0zd5navr9ahrf936-cctools-binutils-darwin/bin/strip
-stripping (with command strip and flags -S) in /nix/store/7694fh1fhiaaxiykqdvd0k10n5qr495l-libcondordrmaa-1.6.2/lib
-patching script interpreter paths in /nix/store/7694fh1fhiaaxiykqdvd0k10n5qr495l-libcondordrmaa-1.6.2
-/nix/store/7694fh1fhiaaxiykqdvd0k10n5qr495l-libcondordrmaa-1.6.2
+shrinking /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib/libopencv_sfm.so.3.4.4
+shrinking /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib/libopencv_stereo.so.3.4.4
+shrinking /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib/libopencv_hdf.so.3.4.4
+shrinking /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib/libopencv_img_hash.so.3.4.4
+shrinking /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib/libopencv_dnn.so.3.4.4
+strip is /nix/store/6s8dkfj3irwv52cap2hd9k7gaddklfs1-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/lib  /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/bin
+patching script interpreter paths in /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4
+/nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4/bin/setup_vars_opencv3.sh: interpreter directive changed from "/bin/bash" to "/nix/store/az8gqspcfqr3fdhkscz60qhjnxdh5ggs-bash-4.4-p23/bin/bash"
+checking for references to /build/ in /nix/store/fcvq2syn7ih6d8487mz8p8li02hschz7-opencv-3.4.4...
 ```
