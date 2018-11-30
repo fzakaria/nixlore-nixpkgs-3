@@ -1,44 +1,48 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.littler: fix build
-Date: Fri, 30 Nov 2018 14:56:57 +0000
-Message-ID: <51282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.littler: fix build
+Date: Fri, 30 Nov 2018 14:56:58 +0000
+Message-ID: <51282.patch.7ffd86dc348c@nixpkgs.nixlore.dev>
+In-Reply-To: <51282@nixpkgs.nixlore.dev>
+References: <51282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51282/commits/7ffd86dc348c234628aaea01f522f54e359b4fa4
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+littler gives a wrapped called `r` (or `lr` for non-case-preserving
+systems like Darwin) which works as shebang or pipe target.
 
-The littler build was completely broken. Fix littler by providing necessary deps and moving build artefacts into bin, man, doc.
+The build was completely broken before (missing deps).
 
-Usage:
-```
-nix-env -iA nixpkgs.rPackages.littler
-# or put rPackages.littler into environment.systemPacakges
-man r
-r
-```
-Provides an alias `lr` for non-case-preserving filesystems (think Darwin) as proposed by the package author.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after) -> N/A (build was broken before)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Symlink executables and manpage into standard locations so that this
+packages also works in `environment.systemPackages`.
 ---
+ pkgs/development/r-modules/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51282
-base-commit: 904e1852e128fcdb0e1558ea44844bffa875a1ff
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 428d6c60546e..27b38138f6dc 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -950,6 +950,18 @@ let
+       preConfigure = "patchShebangs configure";
+     });
+ 
++    littler = old.littler.overrideAttrs (attrs: with pkgs; {
++      buildInputs = [ pcre lzma zlib bzip2 icu which ] ++ attrs.buildInputs;
++      postInstall = ''
++        install -d $out/bin $out/share/man/man1
++        ln -s ../library/littler/bin/r $out/bin/r
++        ln -s ../library/littler/bin/r $out/bin/lr
++        ln -s ../../../library/littler/man-page/r.1 $out/share/man/man1
++        # these won't run without special provisions, so better remove them
++        rm -r $out/library/littler/script-tests
++      '';
++    });
++
+   };
+ in
+   self
