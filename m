@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Upgrade and fix few broken python packages
-Date: Fri, 30 Nov 2018 13:42:34 +0000
-Message-ID: <51230.c443206923@nixpkgs.nixlore.dev>
-In-Reply-To: <51230@nixpkgs.nixlore.dev>
-References: <51230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] accounts-sso updates
+Date: Fri, 30 Nov 2018 13:43:16 +0000
+Message-ID: <51263.rc237863786@nixpkgs.nixlore.dev>
+In-Reply-To: <51263.patch.31740434e7d8@nixpkgs.nixlore.dev>
+References: <51263@nixpkgs.nixlore.dev> <51263.patch.31740434e7d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51230#issuecomment-443206923
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#discussion_r237863786
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in `python-unstable`.
+> diff --git a/pkgs/development/libraries/libsignon-glib/default.nix b/pkgs/development/libraries/libsignon-glib/default.nix
+> @@ -2,17 +2,17 @@
+> [...]
+>  
+> -  name = "${pname}-2018-10-24";
+> +  name = "${pname}-${version}";
+>  
+>    outputs = [ "out" "dev" "devdoc" "py" ];
+>  
+>    src = fetchgit {
+>      url = "https://gitlab.com/accounts-sso/${pname}";
+
+You could use `fetchFromGitLab` here
