@@ -1,33 +1,33 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "luigy" <luigy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.3.0 -> 60.3.2
-Date: Fri, 30 Nov 2018 16:03:50 +0000
-Message-ID: <51280.c443250801@nixpkgs.nixlore.dev>
-In-Reply-To: <51280@nixpkgs.nixlore.dev>
-References: <51280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Bump android sdk backport in 18.09
+Date: Fri, 30 Nov 2018 16:05:27 +0000
+Message-ID: <51286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51280#issuecomment-443250801
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51286
+X-GitHub-Login: luigy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51280&attempt_id=eef54d46-24bf-49fc-a9ec-54673f51c9ac)
+###### Motivation for this change
 
-Attempted: thunderbird
+###### Things done
 
-The following builds were skipped because they don't evaluate on aarch64-linux: thunderbird-bin
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Partial log (click to expand)
-```
-shrinking /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2/lib/thunderbird/libldif60.so
-shrinking /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2/lib/thunderbird/libprldap60.so
-shrinking /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2/lib/thunderbird/pingsender
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2/lib  /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2/bin
-patching script interpreter paths in /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2
-checking for references to /build in /nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2...
-running install tests
- Thunderbird 60.3.2
-/nix/store/jnnzsrkvkqpag8nvnprq4jx955c8y0hw-thunderbird-60.3.2
-```
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51286
+base-commit: 43e3285cf523255f1f1486464a2260e8398267ec
