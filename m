@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add bisect_ppx and bisect_ppx-ocamlbuild
-Date: Fri, 30 Nov 2018 17:36:21 +0000
-Message-ID: <51276.c443280008@nixpkgs.nixlore.dev>
-In-Reply-To: <51276@nixpkgs.nixlore.dev>
-References: <51276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordic: fix sha256 hash
+Date: Fri, 30 Nov 2018 17:43:13 +0000
+Message-ID: <51290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51276#issuecomment-443280008
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51290
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution. These two files seem to have a lot in common. Can you try to factorize a bit the common parts? For instance, the `bisect_ppx-ocamlbuild` derivation could `inherit` a few attributes (`src`, `meta`, …) from the `bisect_ppx` derivation.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51290
+base-commit: 99a720d2bb5fce2a2310f588aaab56eb9b87b8e2
