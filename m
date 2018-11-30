@@ -1,15 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Thu, 29 Nov 2018 12:36:16 +0000
-Message-ID: <44086.c442818317@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: seperate weechat-unwrapped from wrapper
+Date: Fri, 30 Nov 2018 07:54:12 +0000
+Message-ID: <44102.c443121295@nixpkgs.nixlore.dev>
+In-Reply-To: <44102@nixpkgs.nixlore.dev>
+References: <44102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-442818317
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#issuecomment-443121295
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda, should I rebase to resolve the merge conflict and get grahamcofborg building again or do we finish the review first?
+I've taken the liberty of merging current master in here. If someone could do a sanity check on this and merge (or if you don't have commit access just let me know) that would be great :)
