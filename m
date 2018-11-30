@@ -1,31 +1,31 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] accounts-sso updates
-Date: Fri, 30 Nov 2018 02:58:05 +0000
-Message-ID: <51263.c443073885@nixpkgs.nixlore.dev>
+Date: Fri, 30 Nov 2018 03:06:23 +0000
+Message-ID: <51263.c443075325@nixpkgs.nixlore.dev>
 In-Reply-To: <51263@nixpkgs.nixlore.dev>
 References: <51263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#issuecomment-443073885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#issuecomment-443075325
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51263&attempt_id=c9bb1bf7-b3d6-409b-bee7-ae487061290e)
+Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51263&attempt_id=d887675a-c305-459f-b9ac-8d0f2d403e04)
 
-Attempted: gsignondPlugins.mail
+Attempted: gsignond, libsignon-glib
 
 Partial log (click to expand)
 ```
-glibPreFixupPhase
-glibPreFixupPhase
-post-installation fixup
-shrinking RPATHs of ELF executables and libraries in /nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0
-shrinking /nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0/lib/gsignond/gplugins/libmail.so
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0/lib
-patching script interpreter paths in /nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0
-checking for references to /build in /nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0...
-/nix/store/0sbj50x923pxa5h8kq1mvq7amhrdd5wp-gsignond-plugin-mail-0.3.0
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+stripping (with command strip and flags -S) in /nix/store/b6zjr1manjpsd1sff61vli6p9163462j-gsignond-1.2.0-dev/lib
+patching script interpreter paths in /nix/store/b6zjr1manjpsd1sff61vli6p9163462j-gsignond-1.2.0-dev
+checking for references to /build in /nix/store/b6zjr1manjpsd1sff61vli6p9163462j-gsignond-1.2.0-dev...
+shrinking RPATHs of ELF executables and libraries in /nix/store/fmsms3zm2vbxs6zjyr25rk3j05qf09y2-gsignond-1.2.0-devdoc
+strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
+patching script interpreter paths in /nix/store/fmsms3zm2vbxs6zjyr25rk3j05qf09y2-gsignond-1.2.0-devdoc
+checking for references to /build in /nix/store/fmsms3zm2vbxs6zjyr25rk3j05qf09y2-gsignond-1.2.0-devdoc...
+/nix/store/mgbbkqdzcaibm86cpyyfn0z3iqnl7d4r-gsignond-1.2.0
+/nix/store/2qmb6gn029zg85n1jllx0jlifswf0ga5-libsignon-glib-2.1
 ```
