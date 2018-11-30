@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [18.09] Gitlab 11.5.0
-Date: Fri, 30 Nov 2018 14:06:58 +0000
-Message-ID: <51072.merged.1543586818@nixpkgs.nixlore.dev>
-In-Reply-To: <51072@nixpkgs.nixlore.dev>
-References: <51072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balsa: switch from enchant to gtkspell3
+Date: Fri, 30 Nov 2018 14:09:10 +0000
+Message-ID: <51254.c443214066@nixpkgs.nixlore.dev>
+In-Reply-To: <51254@nixpkgs.nixlore.dev>
+References: <51254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51072
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51254#issuecomment-443214066
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 43e3285cf523255f1f1486464a2260e8398267ec.
+@GrahamcOfBorg eval
