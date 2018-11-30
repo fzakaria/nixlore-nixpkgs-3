@@ -1,31 +1,25 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] reptyr: enable on 32-bit ARM Linux and x86 FreeBSD
-Date: Fri, 30 Nov 2018 17:03:47 +0000
-Message-ID: <51259.c443270181@nixpkgs.nixlore.dev>
+Date: Fri, 30 Nov 2018 17:04:10 +0000
+Message-ID: <51259.c443270304@nixpkgs.nixlore.dev>
 In-Reply-To: <51259@nixpkgs.nixlore.dev>
 References: <51259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51259#issuecomment-443270181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51259#issuecomment-443270304
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51259&attempt_id=322b9fce-8508-4937-bc64-9aef64e9777f)
+Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51259&attempt_id=fae7c9b2-498a-4305-9078-aee73a94fedc)
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: reptyr
+Attempted: reptyr
 
 Partial log (click to expand)
 ```
-
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowUnsupportedSystem = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowUnsupportedSystem = true; }
-to ~/.config/nixpkgs/config.nix.
-
-
+these paths will be fetched (0.02 MiB download, 0.05 MiB unpacked):
+  /nix/store/la1lrgd8lq5jfxfmxy8fxfzcq1jwgbyj-reptyr-0.6.2
+copying path '/nix/store/la1lrgd8lq5jfxfmxy8fxfzcq1jwgbyj-reptyr-0.6.2' from 'https://cache.nixos.org'...
+/nix/store/la1lrgd8lq5jfxfmxy8fxfzcq1jwgbyj-reptyr-0.6.2
 ```
