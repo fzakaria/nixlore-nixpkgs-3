@@ -1,27 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Thu, 29 Nov 2018 23:35:08 +0000
-Message-ID: <50835.rc237699915@nixpkgs.nixlore.dev>
-In-Reply-To: <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
-References: <50835@nixpkgs.nixlore.dev> <50835.patch.79b94624686b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slither: init at 0.3.0
+Date: Fri, 30 Nov 2018 02:41:09 +0000
+Message-ID: <50957.rc237729956@nixpkgs.nixlore.dev>
+In-Reply-To: <50957.rc237594075@nixpkgs.nixlore.dev>
+References: <50957@nixpkgs.nixlore.dev> <50957.rc237594075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r237699915
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#discussion_r237729956
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.11.nix b/pkgs/development/compilers/go/1.11.nix
-> @@ -126,62 +137,93 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/slither/default.nix b/pkgs/development/python-modules/slither/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +  # Go will nevertheless build a for host system that we will copy over in
-> +  # the install phase.
-> +  GOHOSTOS = stdenv.buildPlatform.parsed.kernel.name;
-> +  GOHOSTARCH = goarch stdenv.buildPlatform;
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +  prettytable,
+> +  pythonOlder,
+> +}:
 > +
-> +  # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
-> +  # to be different from CC/CXX
-> +  CC_FOR_TARGET = if (stdenv.hostPlatform != stdenv.targetPlatform) then
+> +buildPythonPackage rec {
+> +  pname = "slither-analyzer";
 
-@Ericson2314 is that the correct way here?
+In that case I think the drv name should stay as it is, and the attribute name should also be `slither-analyzer`.
+Upstream should possibly change their name to that proper.
