@@ -1,10 +1,12 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roundcube: 1.3.7 -> 1.3.8
-Date: Fri, 30 Nov 2018 12:52:09 +0000
-Message-ID: <51277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcube: 1.3.7 -> 1.3.8
+Date: Fri, 30 Nov 2018 12:52:10 +0000
+Message-ID: <51277.patch.3b8d6ef2936f@nixpkgs.nixlore.dev>
+In-Reply-To: <51277@nixpkgs.nixlore.dev>
+References: <51277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51277/commits/3b8d6ef2936f43a55a04080ac5354772f238879a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +18,29 @@ branch including a security fix for a reported XSS vulnerability plus
 updates to ensure compatibility with PHP 7.3 and recent versions of
 Courier-IMAP, Dovecot and MySQL 8. See the complete changelog at
 https://github.com/roundcube/roundcubemail/releases/tag/1.3.8
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/roundcube/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51277
-base-commit: aa490a543e40f972165aa94be239369d0fb6a33d
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index 40afd7043e41..c0648f5183d9 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchzip }:
+ let
+-  version = "1.3.7";
++  version = "1.3.8";
+ in
+ fetchzip rec {
+   name= "roundcube-${version}";
+ 
+-  url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz"; 
+-  sha256 = "0xwqy0adynx7066a0cvz9vyg85waax1i4p70kcdkz7q5jnw4jzhf";
+- 
++  url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
++  sha256 = "1lhwr13bglm8rqgamnb480b07wpqhw9bskjj2xxb0x8kdjly29ks";
++
+   extraPostFetch = ''
+     ln -sf /etc/roundcube/config.inc.php $out/config/config.inc.php
+     rm -rf $out/installer
