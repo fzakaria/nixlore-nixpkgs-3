@@ -1,15 +1,23 @@
-From: "smalltalker55" <smalltalker55@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixops broken in master
-Date: Fri, 30 Nov 2018 09:52:46 +0000
-Message-ID: <50419.c443150909@nixpkgs.nixlore.dev>
-In-Reply-To: <50419@nixpkgs.nixlore.dev>
-References: <50419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromiumOzone: init new chromium derivative package for Wayland
+Date: Fri, 30 Nov 2018 11:21:22 +0000
+Message-ID: <50486.rc237828103@nixpkgs.nixlore.dev>
+In-Reply-To: <50486.patch.60c832151234@nixpkgs.nixlore.dev>
+References: <50486@nixpkgs.nixlore.dev> <50486.patch.60c832151234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50419#issuecomment-443150909
-X-GitHub-Login: smalltalker55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50486#discussion_r237828103
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I tested nixops-1.6.1pre2706_d5ad09c on my Mac, it hung when I tried to deploy/destroy a small deployment to VisualBox.   I decided to delete the vm from VisualBox and try again.   Then it gave me an error from VBoxManage: could not find a virtual machine.   Duh!   I thought it would just create it.   That is what the old version of nixops would do.
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -113,7 +117,7 @@ let
+>        ninja which python2Packages.python perl pkgconfig
+>        python2Packages.ply python2Packages.jinja2 nodejs
+>        gnutar
+> -    ];
+> +    ] ++ optional (versionAtLeast version "72") jdk;
+
+this can probably be dropped since `jdk.jre` is in `buildInputs` now...
