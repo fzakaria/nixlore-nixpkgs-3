@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fped: init at unstable-2017-05-11
-Date: Fri, 30 Nov 2018 18:44:12 +0000
-Message-ID: <51285.rc237961844@nixpkgs.nixlore.dev>
-In-Reply-To: <51285.patch.0e2d27f5af56@nixpkgs.nixlore.dev>
-References: <51285@nixpkgs.nixlore.dev> <51285.patch.0e2d27f5af56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezord: 2.0.24 -> 2.0.25
+Date: Fri, 30 Nov 2018 18:48:18 +0000
+Message-ID: <51288.c443301089@nixpkgs.nixlore.dev>
+In-Reply-To: <51288@nixpkgs.nixlore.dev>
+References: <51288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51285#discussion_r237961844
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51288#issuecomment-443301089
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/fped/default.nix b/pkgs/applications/science/electronics/fped/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    netpbm
-> +  ];
-> +
-> +  buildInputs = [
-> +    gtk2
-> +  ];
-> +
-> +  # Although the makefile has an install target, it's hardcoded to use /bin/bash
-
-You can use `makeFlags = [ "SHELL=${stdenv.interpreter}" ];
+But is the changelog accurate, still?
+It gives context as to what the update brings, if it contains some kind of security-related fix (not the case here) etc...
+I was looking for it to get more context and justify the backport (your other PR)
