@@ -1,36 +1,22 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] thunderbird: 60.3.0 -> 60.3.2
-Date: Fri, 30 Nov 2018 13:45:35 +0000
-Message-ID: <51280.patch.61c83b3975fd@nixpkgs.nixlore.dev>
-In-Reply-To: <51280@nixpkgs.nixlore.dev>
-References: <51280@nixpkgs.nixlore.dev>
+Subject: A range of changes committed to staging-18.09/release-18.09 is lost
+Date: Fri, 30 Nov 2018 13:54:40 +0000
+Message-ID: <51281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51280/commits/61c83b3975fd5fc05cf61407a80fa76217496ee1
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51281
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## A range of changes committed to `staging-18.09`/`release-18.09` is lost (from both branches) due to an incorrect attempt to "undo" a merge.
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index 155916c81bf0..0ee4137eb233 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -24,11 +24,11 @@ let
-   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
- in stdenv.mkDerivation rec {
-   name = "thunderbird-${version}";
--  version = "60.3.1";
-+  version = "60.3.2";
- 
-   src = fetchurl {
-     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
--    sha512 = "266m4kwxiwh1zi60z4gcs54k4w903aximafngmmqaa5nkxnsxh6sp62j1mazdh52g40pzdy9sqb8zkcjsm7dp937kpcl2lvw778lanm";
-+    sha512 = "27hdv1c0jgwk6lkkdfy1rx7r29s2girikbbrriwr9v1gvmf7j3vgdldk7wqijjcp185dbp714wh3n5kp1p9f3sa8mf7z6321xby0mf7";
-   };
- 
-   # from firefox, but without sound libraries
+Commit 3d63c05ddf6c4a19a04aed70a5d02adcfb3c7645 reverted the changes brought in by the previous merge commit 3b2944dbcbbab759804b8159186115940a801032.  Simulating "merge reversion" is [more complicated][1] than this.  As a result, I expect all the changes committed to `staging-18.09` from df6d40feb61 to 9110d40d20a to be lost from both `release-18.09` and `staging-18.09` (because later on `release-18.09` was merged into `staging-18.09`).
+
+I estimated the range of "lost commits" from df6d40feb61 to 9110d40d20a, including both, by navigating `git log`.  Probably it should be double-checked.
+
+[1]: https://github.com/git/git/blob/master/Documentation/howto/revert-a-faulty-merge.txt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51281
