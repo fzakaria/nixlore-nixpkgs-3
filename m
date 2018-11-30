@@ -1,20 +1,20 @@
 From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fwupd: 1.1.2 -> 1.2.1
-Date: Fri, 30 Nov 2018 20:56:04 +0000
-Message-ID: <48519.c443336795@nixpkgs.nixlore.dev>
+Date: Fri, 30 Nov 2018 20:56:12 +0000
+Message-ID: <48519.c443336845@nixpkgs.nixlore.dev>
 In-Reply-To: <48519@nixpkgs.nixlore.dev>
 References: <48519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-443336795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48519#issuecomment-443336845
 X-GitHub-Login: GrahamcOfBorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No attempt on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48519&attempt_id=900e70e4-5f2c-446d-9765-937057fef44d)
+No attempt on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.48519&attempt_id=6bb989ce-8dfa-4c14-8e88-206109f81783)
 
-The following builds were skipped because they don't evaluate on aarch64-linux: fwupd
+The following builds were skipped because they don't evaluate on x86_64-darwin: fwupd
 
 Partial log (click to expand)
 ```
