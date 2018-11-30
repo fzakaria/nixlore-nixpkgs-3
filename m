@@ -1,17 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS: ranlib timestamp resolution bugs break parallel builds?
-Date: Fri, 30 Nov 2018 04:03:23 +0000
-Message-ID: <51221.c443083810@nixpkgs.nixlore.dev>
-In-Reply-To: <51221@nixpkgs.nixlore.dev>
-References: <51221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datrie: fix build
+Date: Fri, 30 Nov 2018 04:06:44 +0000
+Message-ID: <51250.c443084205@nixpkgs.nixlore.dev>
+In-Reply-To: <51250@nixpkgs.nixlore.dev>
+References: <51250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51221#issuecomment-443083810
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51250#issuecomment-443084205
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've started working on this but right now our build environment targets builds at macOS 10.10, which means utimensat is not available at build time :( Not completely sure how that can be fixed unfortunately, I know close to nothing about macOS.
+@timokau Thank you!
 
-If we targeted at 10.13 instead we could build against utimensat and make it optional at runtime through weak linking (thus keeping compat with < 10.13), however we then run the risk of having other software try to also use 10.13 exclusive functions without being as diligent about weak linking.
+@GrahamcOfBorg build python2Packages.datrie python36Packages.datrie python37Packages.datrie
