@@ -1,31 +1,17 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] accounts-sso updates
-Date: Fri, 30 Nov 2018 02:50:10 +0000
-Message-ID: <51263.c443072505@nixpkgs.nixlore.dev>
-In-Reply-To: <51263@nixpkgs.nixlore.dev>
-References: <51263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reptyr: enable on 32-bit ARM Linux and x86 FreeBSD
+Date: Fri, 30 Nov 2018 02:53:51 +0000
+Message-ID: <51259.c443073102@nixpkgs.nixlore.dev>
+In-Reply-To: <51259@nixpkgs.nixlore.dev>
+References: <51259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51263#issuecomment-443072505
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51259#issuecomment-443073102
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51263&attempt_id=50a4671b-ca7b-46e4-ab68-cc0d2ebdbc95)
+I updated the platforms to support 32-bit ARM, and added freebsd as well because it is supposedly supported, although I don't have a machine to test it with.
 
-Attempted: gsignond, libsignon-glib
-
-Partial log (click to expand)
-```
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-stripping (with command strip and flags -S) in /nix/store/z4x9w2nbij1pvza942gh04lwxbdq51n4-gsignond-1.2.0-dev/lib
-patching script interpreter paths in /nix/store/z4x9w2nbij1pvza942gh04lwxbdq51n4-gsignond-1.2.0-dev
-checking for references to /build in /nix/store/z4x9w2nbij1pvza942gh04lwxbdq51n4-gsignond-1.2.0-dev...
-shrinking RPATHs of ELF executables and libraries in /nix/store/i8kslxpi23z1yzywrxq89gigglg91wvy-gsignond-1.2.0-devdoc
-strip is /nix/store/n4hb93w6j076xcjw5pm09rdmc09s075b-binutils-2.30/bin/strip
-patching script interpreter paths in /nix/store/i8kslxpi23z1yzywrxq89gigglg91wvy-gsignond-1.2.0-devdoc
-checking for references to /build in /nix/store/i8kslxpi23z1yzywrxq89gigglg91wvy-gsignond-1.2.0-devdoc...
-/nix/store/7c90j0fxj18mhrz8wszl4njc6zkifkx3-gsignond-1.2.0
-/nix/store/rs2j0grycyzg5bs6wl5ip948xjffrnff-libsignon-glib-2.1
-```
+I also updated the description to the current GitHub description, which reflects that fact that it is no longer only supported on Linux.
