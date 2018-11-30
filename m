@@ -1,15 +1,37 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seafile-shared: backport newer minor version to fix build failures
-Date: Fri, 30 Nov 2018 10:52:49 +0000
-Message-ID: <51257.merged.1543575169@nixpkgs.nixlore.dev>
-In-Reply-To: <51257@nixpkgs.nixlore.dev>
-References: <51257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/borgbackup: allow paths to be empty
+Date: Fri, 30 Nov 2018 11:03:27 +0000
+Message-ID: <51275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51275
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 7d166c6941882ba58d5d7781e7054bc4f1d1cd7f.
+###### Motivation for this change
+This is necessary in order to exclusively use `--pattern` or `--patterns-from`.
+Fixes #51267.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @ToxicFrog
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51275
+base-commit: aa490a543e40f972165aa94be239369d0fb6a33d
