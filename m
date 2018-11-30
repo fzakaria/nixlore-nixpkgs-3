@@ -1,33 +1,39 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] Add premake & imake setup hook
-Date: Fri, 30 Nov 2018 01:27:40 +0000
-Message-ID: <51205.c443057127@nixpkgs.nixlore.dev>
-In-Reply-To: <51205@nixpkgs.nixlore.dev>
-References: <51205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libapparmor: drop patch, fix build w/musl
+Date: Fri, 30 Nov 2018 01:31:59 +0000
+Message-ID: <51261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51205#issuecomment-443057127
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51261
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on x86_64-darwin [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.51205&attempt_id=f85fc751-1fa4-4694-beea-2c2e03dccee4)
+###### Motivation for this change
 
-Attempted: bootil, yojimbo, otfcc, oneko, xearth, transfig, tightvnc, tkgate, R
+Fixes build at least-- didn't confirm details.
 
-The following builds were skipped because they don't evaluate on x86_64-darwin: distrho, gmad, tome4, xcruiser, xmove, xxkb, larswm, xsnow, xautolock, x2x, xbrightness, xvkbd, xzoom, x11-ssh-askpass, vncrec, nas, ssvnc
+###### Things done
 
-Partial log (click to expand)
-```
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-/nix/store/7q2200nrwiyby3cnhvib0nmd984m0bwm-R-3.5.1/lib/R/lib/libR.dylib: fixing dylib
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+And I can build something with it-- although don't remember what!
+
+Just found a screen session with this branch and a build test :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51261
+base-commit: 1cd300e57b35b5e075a56ba9bea348f209620191
