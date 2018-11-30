@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix broken Gmane URLs
-Date: Fri, 30 Nov 2018 14:15:38 +0000
-Message-ID: <51260.c443215859@nixpkgs.nixlore.dev>
-In-Reply-To: <51260@nixpkgs.nixlore.dev>
-References: <51260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 60.3.0 -> 60.3.2
+Date: Fri, 30 Nov 2018 14:32:55 +0000
+Message-ID: <51280.c443220905@nixpkgs.nixlore.dev>
+In-Reply-To: <51280@nixpkgs.nixlore.dev>
+References: <51280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51260#issuecomment-443215859
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51280#issuecomment-443220905
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand. Why would this lead to hundreds of rebuilds when it is just refreshing some comments and one link in an old release note?
+@GrahamcOfBorg build thunderbird thunderbird-bin
