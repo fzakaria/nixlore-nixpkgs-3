@@ -1,31 +1,19 @@
-From: "GrahamcOfBorg" <GrahamcOfBorg@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add "emulator" function to systems
-Date: Fri, 30 Nov 2018 01:38:34 +0000
-Message-ID: <50212.c443059396@nixpkgs.nixlore.dev>
-In-Reply-To: <50212@nixpkgs.nixlore.dev>
-References: <50212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromiumOzone: init new chromium derivative package for Wayland
+Date: Fri, 30 Nov 2018 03:19:54 +0000
+Message-ID: <50486.c443077459@nixpkgs.nixlore.dev>
+In-Reply-To: <50486@nixpkgs.nixlore.dev>
+References: <50486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50212#issuecomment-443059396
-X-GitHub-Login: GrahamcOfBorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50486#issuecomment-443077459
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Success on aarch64-linux [(full log)](https://logs.nix.ci/?key=nixos/nixpkgs.50212&attempt_id=1ce9a66d-dcfa-4ada-bc4c-8f5b4dbcf0ad)
+So, I've got it building, and getting past the initial `minigbm` problems. However, I can't get it working due to issues with `libGLESv2.so.2`.
 
-Attempted: qemu, talloc
+I've tried having `libGL` in `buildInputs`, as well as, `libglvnd`, but they both result in the same error. I'm not sure if some additional source patches are needed to work properly with nixpkgs's usage of GL?
 
-Partial log (click to expand)
-```
-checking for references to /build in /nix/store/5x6l8rqnyiing1xw9jli9i1xlp37fmm6-qemu-3.0.0...
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-cannot find section .dynamic
-strip is /nix/store/qjrnv0qw44bw1hc23zhfh26xd1c25dfs-binutils-2.30/bin/strip
-/nix/store/5x6l8rqnyiing1xw9jli9i1xlp37fmm6-qemu-3.0.0
-/nix/store/frpy0161swf0aksaz1nsry4v10clxfks-talloc-2.1.14
-```
+`[6662:6662:1129/191754.584226:ERROR:egl_util.cc(59)] Failed to load GLES library: libGLESv2.so.2: cannot open shared object file: No such file or directory`
