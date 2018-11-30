@@ -1,69 +1,41 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] keybase: add cf-private on darwin
-Date: Fri, 30 Nov 2018 02:41:30 +0000
-Message-ID: <51264.patch.9027d1e128d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] keybase: 2.7.3 -> 2.10.1
+Date: Fri, 30 Nov 2018 02:41:31 +0000
+Message-ID: <51264.patch.3684c5716851@nixpkgs.nixlore.dev>
 In-Reply-To: <51264@nixpkgs.nixlore.dev>
 References: <51264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264/commits/9027d1e128d509154323f349d7d1c33eb341285b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264/commits/3684c57168516d6f2600ea8e1f61149833015fa7
 X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    Undefined symbols for architecture x86_64:
-      "_OBJC_CLASS_$_NSData", referenced from:
-          objc-class-ref in _x002.o
-      "_OBJC_CLASS_$_NSDictionary", referenced from:
-          objc-class-ref in _x002.o
-      "_OBJC_CLASS_$_NSURL", referenced from:
-          objc-class-ref in _x002.o
-    ld: symbol(s) not found for architecture x86_64
-
-(cherry picked from commit be9fc0d669641c7e3747c37b8419beb93fa5bc0e)
+(cherry picked from commit 3fdbd985d992c1dfc5f2e043bd2e6abdeeec5972)
 ---
- pkgs/tools/security/keybase/default.nix | 13 +++++++++----
- pkgs/top-level/all-packages.nix         |  1 +
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ pkgs/tools/security/keybase/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index 555244bc38cd..720c382ebd67 100644
+index 720c382ebd67..a13adad037d1 100644
 --- a/pkgs/tools/security/keybase/default.nix
 +++ b/pkgs/tools/security/keybase/default.nix
-@@ -1,6 +1,7 @@
--{ stdenv, lib, buildGoPackage, fetchFromGitHub
--, AVFoundation ? null, AudioToolbox ? null, ImageIO ? null, CoreMedia ? null
--, Foundation ? null, CoreGraphics ? null, MediaToolbox ? null }:
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub, cf-private
-+, AVFoundation, AudioToolbox, ImageIO, CoreMedia
-+, Foundation, CoreGraphics, MediaToolbox
-+}:
+@@ -5,7 +5,7 @@
  
  buildGoPackage rec {
    name = "keybase-${version}";
-@@ -18,7 +19,11 @@ buildGoPackage rec {
-     sha256 = "1sw6v3vf544vp8grw8p287cx078mr9v0v1wffcj6f9p9shlwj7ic";
+-  version = "2.7.3";
++  version = "2.10.1";
+ 
+   goPackagePath = "github.com/keybase/client";
+   subPackages = [ "go/keybase" ];
+@@ -16,7 +16,7 @@ buildGoPackage rec {
+     owner  = "keybase";
+     repo   = "client";
+     rev    = "v${version}";
+-    sha256 = "1sw6v3vf544vp8grw8p287cx078mr9v0v1wffcj6f9p9shlwj7ic";
++    sha256 = "1gfxnqzs8msxmykg1zrhrrl2slmb29gl7b8s4m2g44zxaj91gfi9";
    };
  
--  buildInputs = lib.optionals stdenv.isDarwin [ AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox ];
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    AVFoundation AudioToolbox ImageIO CoreMedia Foundation CoreGraphics MediaToolbox
-+    # Needed for OBJC_CLASS_$_NSData symbols.
-+    cf-private
-+  ];
-   buildFlags = [ "-tags production" ];
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20e3da58d2c6..9e6240e04284 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3459,6 +3459,7 @@ with pkgs;
-   kexectools = callPackage ../os-specific/linux/kexectools { };
- 
-   keybase = callPackage ../tools/security/keybase {
-+    inherit (darwin) cf-private;
-     # Reasoning for the inherited apple_sdk.frameworks:
-     # 1. specific compiler errors about: AVFoundation, AudioToolbox, MediaToolbox
-     # 2. the rest are added from here: https://github.com/keybase/client/blob/68bb8c893c5214040d86ea36f2f86fbb7fac8d39/go/chat/attachments/preview_darwin.go#L7
+   buildInputs = lib.optionals stdenv.isDarwin [
