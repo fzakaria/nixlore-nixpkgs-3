@@ -1,35 +1,56 @@
-From: "kampka" <kampka@users.noreply.github.com>
+From: "Christian Kampka" <christian@kampka.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gandi-cli: 0.19 -> 1.3
-Date: Fri, 30 Nov 2018 15:34:31 +0000
-Message-ID: <51284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gandi-cli: 0.19 -> 1.3
+Date: Fri, 30 Nov 2018 15:34:32 +0000
+Message-ID: <51284.patch.4ed2dd919b31@nixpkgs.nixlore.dev>
+In-Reply-To: <51284@nixpkgs.nixlore.dev>
+References: <51284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51284/commits/4ed2dd919b316a75d2b2c5bbfa5b45e332384945
 X-GitHub-Login: kampka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-gandi-cli 0.19 is hopelessly out of date.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/gandi-cli/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51284
-base-commit: 2eccd56c5a8a99585bd5d58086d16113b6c35e58
+diff --git a/pkgs/tools/networking/gandi-cli/default.nix b/pkgs/tools/networking/gandi-cli/default.nix
+index be488e788b41..99db0ab25075 100644
+--- a/pkgs/tools/networking/gandi-cli/default.nix
++++ b/pkgs/tools/networking/gandi-cli/default.nix
+@@ -1,17 +1,16 @@
+-{ stdenv, pythonPackages, fetchFromGitHub }:
++{ stdenv, python3Packages, fetchFromGitHub }:
+ 
+-with pythonPackages;
++with python3Packages;
+ 
+-buildPythonPackage rec {
+-  namePrefix = "";
+-  name = "gandi-cli-${version}";
+-  version = "0.19";
++buildPythonApplication rec {
++  pname = "gandi-cli";
++  version = "1.3";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0xbf97p75zl6sjxqcgmaa4p5rax2h6ixn8srwdr4rsx2zz9dpwgp";
+-    rev = version;
+-    repo = "gandi.cli";
+     owner = "Gandi";
++    repo = "gandi.cli";
++    rev = version;
++    sha256 = "07i1y88j5awsw7qadk7gnmax8mi7vgh1nflnc8j54z53fjyamlcs";
+   };
+ 
+   propagatedBuildInputs = [ click ipy pyyaml requests ];
+@@ -22,6 +21,6 @@ buildPythonPackage rec {
+     description = "Command-line interface to the public Gandi.net API";
+     homepage = http://cli.gandi.net/;
+     license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ckampka ];
+   };
+ }
+-
