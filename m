@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Go cross compilation
-Date: Fri, 30 Nov 2018 05:31:13 +0000
-Message-ID: <50835.rc237750641@nixpkgs.nixlore.dev>
+Date: Fri, 30 Nov 2018 05:33:57 +0000
+Message-ID: <50835.rc237750942@nixpkgs.nixlore.dev>
 In-Reply-To: <50835.rc237699915@nixpkgs.nixlore.dev>
 References: <50835@nixpkgs.nixlore.dev> <50835.rc237699915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r237750641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50835#discussion_r237750942
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # to be different from CC/CXX
 > +  CC_FOR_TARGET = if (stdenv.hostPlatform != stdenv.targetPlatform) then
 
-That comment was pending and I forgot to submit it.
+Putting my thing another way, you can do either way (manual var or depsBuildBuild) the same way for `!(build == host == target)`
