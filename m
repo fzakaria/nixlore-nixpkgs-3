@@ -1,725 +1,389 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Treewide: use HTTPS on NonGNU domains
-Date: Sat, 01 Dec 2018 19:02:39 +0000
-Message-ID: <51329.patch.a04a512f343c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Treewide: use HTTPS on SourceForge
+Date: Sat, 01 Dec 2018 19:02:40 +0000
+Message-ID: <51329.patch.0f868d8116e0@nixpkgs.nixlore.dev>
 In-Reply-To: <51329@nixpkgs.nixlore.dev>
 References: <51329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51329/commits/a04a512f343ccdb50068f61954f50ae9ad701460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51329/commits/0f868d8116e0d0922d2ab0a2df109e985472f0bf
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/lash/default.nix                  | 2 +-
- pkgs/applications/audio/lingot/default.nix                | 2 +-
- pkgs/applications/audio/normalize/default.nix             | 2 +-
- pkgs/applications/audio/sonata/default.nix                | 2 +-
- pkgs/applications/editors/emacs-modes/bbdb/3.nix          | 2 +-
- .../editors/emacs-modes/color-theme/default.nix           | 2 +-
- pkgs/applications/misc/gksu/default.nix                   | 2 +-
- pkgs/applications/misc/xlog/default.nix                   | 2 +-
- pkgs/applications/window-managers/ratpoison/default.nix   | 2 +-
- .../gnome-2/desktop/mail-notification/default.nix         | 2 +-
- pkgs/development/guile-modules/guile-lib/default.nix      | 2 +-
- pkgs/development/libraries/acl/default.nix                | 2 +-
- pkgs/development/libraries/attr/default.nix               | 2 +-
- pkgs/development/libraries/libchop/default.nix            | 4 ++--
- pkgs/development/libraries/libgksu/default.nix            | 2 +-
- pkgs/development/libraries/libnih/default.nix             | 2 +-
- pkgs/development/libraries/libunwind/default.nix          | 2 +-
- pkgs/development/libraries/png++/default.nix              | 2 +-
- pkgs/development/misc/avr/libc/default.nix                | 2 +-
- pkgs/development/tools/guile/g-wrap/default.nix           | 2 +-
- pkgs/development/tools/java/fastjar/default.nix           | 2 +-
- pkgs/development/tools/misc/avrdude/default.nix           | 2 +-
- pkgs/development/tools/misc/texi2html/default.nix         | 2 +-
- pkgs/development/tools/misc/uisp/default.nix              | 2 +-
- pkgs/development/tools/quilt/default.nix                  | 2 +-
- pkgs/games/crack-attack/default.nix                       | 2 +-
- pkgs/os-specific/linux/dmidecode/default.nix              | 2 +-
- pkgs/os-specific/linux/sysvinit/default.nix               | 2 +-
- pkgs/servers/quagga/default.nix                           | 2 +-
- pkgs/tools/X11/autocutsel/default.nix                     | 2 +-
- pkgs/tools/X11/xbindkeys/default.nix                      | 2 +-
- pkgs/tools/archivers/atool/default.nix                    | 2 +-
- pkgs/tools/backup/duplicity/default.nix                   | 4 ++--
- pkgs/tools/backup/duply/default.nix                       | 4 ++--
- pkgs/tools/backup/store-backup/default.nix                | 2 +-
- pkgs/tools/compression/lzip/default.nix                   | 2 +-
- pkgs/tools/filesystems/davfs2/default.nix                 | 2 +-
- pkgs/tools/graphics/fim/default.nix                       | 2 +-
- pkgs/tools/graphics/icoutils/default.nix                  | 2 +-
- pkgs/tools/inputmethods/m17n-db/default.nix               | 2 +-
- pkgs/tools/inputmethods/m17n-lib/default.nix              | 2 +-
- pkgs/tools/inputmethods/m17n-lib/otf.nix                  | 2 +-
- pkgs/tools/misc/fileschanged/default.nix                  | 2 +-
- pkgs/tools/misc/renameutils/default.nix                   | 2 +-
- pkgs/tools/networking/flvstreamer/default.nix             | 2 +-
- pkgs/tools/security/oath-toolkit/default.nix              | 2 +-
- pkgs/tools/text/numdiff/default.nix                       | 2 +-
- pkgs/tools/typesetting/lout/default.nix                   | 8 ++++----
- 48 files changed, 54 insertions(+), 54 deletions(-)
+ pkgs/applications/audio/faust/faust1.nix               | 2 +-
+ pkgs/applications/audio/faust/faust2.nix               | 2 +-
+ pkgs/applications/editors/textadept/default.nix        | 2 +-
+ pkgs/applications/misc/eaglemode/default.nix           | 2 +-
+ pkgs/applications/misc/gtk2fontsel/default.nix         | 2 +-
+ pkgs/applications/networking/esniper/default.nix       | 2 +-
+ pkgs/applications/science/math/maxima/default.nix      | 2 +-
+ pkgs/applications/science/misc/motu-client/default.nix | 4 ++--
+ pkgs/development/compilers/fpc/default.upstream        | 2 +-
+ pkgs/development/interpreters/lush/default.upstream    | 2 +-
+ pkgs/development/interpreters/regina/default.upstream  | 2 +-
+ pkgs/development/libraries/judy/default.nix            | 2 +-
+ pkgs/development/libraries/libe-book/default.upstream  | 2 +-
+ pkgs/development/libraries/libmwaw/default.upstream    | 2 +-
+ pkgs/development/libraries/libodfgen/default.upstream  | 2 +-
+ pkgs/development/libraries/librevenge/default.upstream | 2 +-
+ pkgs/development/libraries/tinyxml/2.6.2.nix           | 2 +-
+ pkgs/development/python-modules/mmpython/default.nix   | 2 +-
+ pkgs/games/gltron/default.nix                          | 2 +-
+ pkgs/games/quantumminigolf/default.upstream            | 2 +-
+ pkgs/games/soi/default.nix                             | 2 +-
+ pkgs/os-specific/linux/conspy/default.upstream         | 2 +-
+ pkgs/servers/dict/dictd-db.nix                         | 6 +++---
+ pkgs/servers/p910nd/default.nix                        | 2 +-
+ pkgs/tools/graphics/asymptote/default.upstream         | 2 +-
+ pkgs/tools/graphics/dmtx-utils/default.upstream        | 2 +-
+ pkgs/tools/graphics/scanbd/default.nix                 | 2 +-
+ pkgs/tools/text/poedit/default.nix                     | 2 +-
+ 28 files changed, 31 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/applications/audio/lash/default.nix b/pkgs/applications/audio/lash/default.nix
-index da61eee3b643..9d2950735976 100644
---- a/pkgs/applications/audio/lash/default.nix
-+++ b/pkgs/applications/audio/lash/default.nix
-@@ -30,7 +30,7 @@ stdenv.mkDerivation  rec {
-     longDescription = ''
-       Session management system for GNU/Linux audio applications.
-     '';
--    homepage = http://www.nongnu.org/lash;
-+    homepage = https://www.nongnu.org/lash;
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.goibhniu ];
-diff --git a/pkgs/applications/audio/lingot/default.nix b/pkgs/applications/audio/lingot/default.nix
-index 389db3d548d6..d2ec92e0654a 100644
---- a/pkgs/applications/audio/lingot/default.nix
-+++ b/pkgs/applications/audio/lingot/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "Not a Guitar-Only tuner";
--    homepage = http://www.nongnu.org/lingot/;
-+    homepage = https://www.nongnu.org/lingot/;
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = with stdenv.lib.platforms; linux;
-     maintainers = with stdenv.lib.maintainers; [viric];
-diff --git a/pkgs/applications/audio/normalize/default.nix b/pkgs/applications/audio/normalize/default.nix
-index a727160ff299..85c902d38396 100644
---- a/pkgs/applications/audio/normalize/default.nix
-+++ b/pkgs/applications/audio/normalize/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libmad ];
+diff --git a/pkgs/applications/audio/faust/faust1.nix b/pkgs/applications/audio/faust/faust1.nix
+index bf5bb7815856..6e47d921d345 100644
+--- a/pkgs/applications/audio/faust/faust1.nix
++++ b/pkgs/applications/audio/faust/faust1.nix
+@@ -18,7 +18,7 @@ let
  
    meta = with stdenv.lib; {
--    homepage = http://normalize.nongnu.org/;
-+    homepage = https://www.nongnu.org/normalize/;
-     description = "Audio file normalizer";
+     homepage = http://faust.grame.fr/;
+-    downloadPage = http://sourceforge.net/projects/faudiostream/files/;
++    downloadPage = https://sourceforge.net/projects/faudiostream/files/;
      license = licenses.gpl2;
-     platforms = platforms.unix;
-diff --git a/pkgs/applications/audio/sonata/default.nix b/pkgs/applications/audio/sonata/default.nix
-index 0affe5dc89d4..cc3b274d2c41 100644
---- a/pkgs/applications/audio/sonata/default.nix
-+++ b/pkgs/applications/audio/sonata/default.nix
-@@ -61,7 +61,7 @@ in buildPythonApplication rec {
-        - Commandline control
-        - Available in 24 languages
-     '';
--    homepage = http://www.nongnu.org/sonata/;
-+    homepage = https://www.nongnu.org/sonata/;
-     license = stdenv.lib.licenses.gpl3;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.rvl ];
-diff --git a/pkgs/applications/editors/emacs-modes/bbdb/3.nix b/pkgs/applications/editors/emacs-modes/bbdb/3.nix
-index 44116fbac0c1..15ffece1c048 100644
---- a/pkgs/applications/editors/emacs-modes/bbdb/3.nix
-+++ b/pkgs/applications/editors/emacs-modes/bbdb/3.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://savannah.nongnu.org/projects/bbdb/;
-+    homepage = https://savannah.nongnu.org/projects/bbdb/;
-     description = "The Insidious Big Brother Database (BBDB), a contact management utility for Emacs, version 3";
-     license = "GPL";
-   };
-diff --git a/pkgs/applications/editors/emacs-modes/color-theme/default.nix b/pkgs/applications/editors/emacs-modes/color-theme/default.nix
-index a3d76a307c74..407b9e58f0bf 100644
---- a/pkgs/applications/editors/emacs-modes/color-theme/default.nix
-+++ b/pkgs/applications/editors/emacs-modes/color-theme/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Emacs-lisp mode for skinning your Emacs";
--    homepage = http://www.nongnu.org/color-theme;
-+    homepage = https://www.nongnu.org/color-theme;
-     license = stdenv.lib.licenses.gpl2Plus;
- 
-     platforms = stdenv.lib.platforms.all;
-diff --git a/pkgs/applications/misc/gksu/default.nix b/pkgs/applications/misc/gksu/default.nix
-index 712c2081f102..4af776674e63 100644
---- a/pkgs/applications/misc/gksu/default.nix
-+++ b/pkgs/applications/misc/gksu/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-       programs that need to ask a user's password to run another program
-       as another user.
-     '';
--    homepage = http://www.nongnu.org/gksu/;
-+    homepage = https://www.nongnu.org/gksu/;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [ stdenv.lib.maintainers.romildo ];
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/applications/misc/xlog/default.nix b/pkgs/applications/misc/xlog/default.nix
-index 3ba7062b7bb1..4f7a7c3a75af 100644
---- a/pkgs/applications/misc/xlog/default.nix
-+++ b/pkgs/applications/misc/xlog/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-          location in latitude and longitude and distance and heading in kilometers or miles,
-          both for short and long path. 
-       '';
--    homepage = http://www.nongnu.org/xlog;
-+    homepage = https://www.nongnu.org/xlog;
-     maintainers = [ maintainers.mafo ];
-     license = licenses.gpl3;
-     platforms = platforms.unix;
-diff --git a/pkgs/applications/window-managers/ratpoison/default.nix b/pkgs/applications/window-managers/ratpoison/default.nix
-index fded0ee24a57..a69d3164a133 100644
---- a/pkgs/applications/window-managers/ratpoison/default.nix
-+++ b/pkgs/applications/window-managers/ratpoison/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.nongnu.org/ratpoison/;
-+    homepage = https://www.nongnu.org/ratpoison/;
-     description = "Simple mouse-free tiling window manager";
-     license = licenses.gpl2Plus;
- 
-diff --git a/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix b/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix
-index 1547c364b510..ac9a87299ab8 100644
---- a/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix
-+++ b/pkgs/desktops/gnome-2/desktop/mail-notification/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with stdenv.lib; {
-     description = "Tray status icon, which notifies us when new email arrives";
--    homepage = http://www.nongnu.org/mailnotify/;
-+    homepage = https://www.nongnu.org/mailnotify/;
-     license = with licenses; [ gpl3 ];
-     platforms = platforms.unix;
-     maintainers = [ maintainers.eleanor ];
-diff --git a/pkgs/development/guile-modules/guile-lib/default.nix b/pkgs/development/guile-modules/guile-lib/default.nix
-index 35eb4667bd6b..c3aa84007917 100644
---- a/pkgs/development/guile-modules/guile-lib/default.nix
-+++ b/pkgs/development/guile-modules/guile-lib/default.nix
-@@ -37,7 +37,7 @@ in stdenv.mkDerivation {
-       modules into a coherent library.  Think "a down-scaled, limited-scope CPAN
-       for Guile".
-     '';
--    homepage = "http://www.nongnu.org/guile-lib/";
-+    homepage = "https://www.nongnu.org/guile-lib/";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ vyp ];
-     platforms = platforms.gnu ++ platforms.linux;
-diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-index f9bb982a7842..f9559d94174d 100644
---- a/pkgs/development/libraries/acl/default.nix
-+++ b/pkgs/development/libraries/acl/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   installTargets = [ "install" "install-lib" "install-dev" ];
- 
-   meta = with stdenv.lib; {
--    homepage = "http://savannah.nongnu.org/projects/acl";
-+    homepage = "https://savannah.nongnu.org/projects/acl";
-     description = "Library and tools for manipulating access control lists";
      platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
-index 944f33b7a3f9..f859894cd47b 100644
---- a/pkgs/development/libraries/attr/default.nix
-+++ b/pkgs/development/libraries/attr/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-   '';
+     maintainers = with maintainers; [ magnetophon pmahoney ];
+diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
+index cfb37e5761a7..383d2deb10bb 100644
+--- a/pkgs/applications/audio/faust/faust2.nix
++++ b/pkgs/applications/audio/faust/faust2.nix
+@@ -27,7 +27,7 @@ let
  
    meta = with stdenv.lib; {
--    homepage = "http://savannah.nongnu.org/projects/attr/";
-+    homepage = "https://savannah.nongnu.org/projects/attr/";
-     description = "Library and tools for manipulating extended attributes";
+     homepage = http://faust.grame.fr/;
+-    downloadPage = http://sourceforge.net/projects/faudiostream/files/;
++    downloadPage = https://sourceforge.net/projects/faudiostream/files/;
+     license = licenses.gpl2;
      platforms = platforms.linux;
-     license = licenses.gpl2Plus;
-diff --git a/pkgs/development/libraries/libchop/default.nix b/pkgs/development/libraries/libchop/default.nix
-index f524c9402558..c802bd68ab08 100644
---- a/pkgs/development/libraries/libchop/default.nix
-+++ b/pkgs/development/libraries/libchop/default.nix
-@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./gets-undeclared.patch ./size_t.patch ];
+     maintainers = with maintainers; [ magnetophon pmahoney ];
+diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
+index 818183b9852b..f17f5a9a26a4 100644
+--- a/pkgs/applications/editors/textadept/default.nix
++++ b/pkgs/applications/editors/textadept/default.nix
+@@ -64,7 +64,7 @@ let
+   gtdialog_url   = "http://foicica.com/gtdialog/download/" + gtdialog_zip;
+   lspawn_url     = "http://foicica.com/lspawn/download/" + lspawn_zip;
  
-   nativeBuildInputs = [ pkgconfig gperf ];
--  
-+
-   buildInputs =
-     [ zlib bzip2 lzo
-       libgcrypt
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-          line.  It is written in C and has Guile (Scheme) bindings.
-       '';
- 
--    homepage = http://nongnu.org/libchop/;
-+    homepage = https://www.nongnu.org/libchop/;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ];
-     platforms = platforms.gnu ++ platforms.linux;
-diff --git a/pkgs/development/libraries/libgksu/default.nix b/pkgs/development/libraries/libgksu/default.nix
-index 0af0a1227f32..9bec00b9f52d 100644
---- a/pkgs/development/libraries/libgksu/default.nix
-+++ b/pkgs/development/libraries/libgksu/default.nix
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-       user.  It provides X authentication facilities for running
-       programs in an X session.
-     '';
--    homepage = http://www.nongnu.org/gksu/;
-+    homepage = https://www.nongnu.org/gksu/;
-     license = stdenv.lib.licenses.lgpl2;
-     maintainers = [ stdenv.lib.maintainers.romildo ];
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/development/libraries/libnih/default.nix b/pkgs/development/libraries/libnih/default.nix
-index 22eb8ed64dd8..a4b0b26a345b 100644
---- a/pkgs/development/libraries/libnih/default.nix
-+++ b/pkgs/development/libraries/libnih/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   name = "libnih-${version}";
- 
-   src = fetchurl {
--    url = "http://code.launchpad.net/libnih/1.0/${version}/+download/libnih-${version}.tar.gz";
-+    url = "https://code.launchpad.net/libnih/1.0/${version}/+download/libnih-${version}.tar.gz";
-     sha256 = "01glc6y7z1g726zwpvp2zm79pyb37ki729jkh45akh35fpgp4xc9";
-   };
- 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 6a32ccf5c1b1..2453484cb9c4 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   doCheck = false; # fails
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.nongnu.org/libunwind;
-+    homepage = https://www.nongnu.org/libunwind;
-     description = "A portable and efficient API to determine the call-chain of a program";
-     maintainers = with maintainers; [ orivej ];
-     platforms = platforms.linux;
-diff --git a/pkgs/development/libraries/png++/default.nix b/pkgs/development/libraries/png++/default.nix
-index ef4b3ea7e010..54a563c518fc 100644
---- a/pkgs/development/libraries/png++/default.nix
-+++ b/pkgs/development/libraries/png++/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = with stdenv.lib; {
--    homepage = http://www.nongnu.org/pngpp/;
-+    homepage = https://www.nongnu.org/pngpp/;
-     description = "C++ wrapper for libpng library";
-     license = licenses.bsd3;
-     platforms = platforms.unix;
-diff --git a/pkgs/development/misc/avr/libc/default.nix b/pkgs/development/misc/avr/libc/default.nix
-index ab9a696afb00..05790a81e658 100644
---- a/pkgs/development/misc/avr/libc/default.nix
-+++ b/pkgs/development/misc/avr/libc/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
- 
-   meta = with stdenv.lib; {
-     description = "a C runtime library for AVR microcontrollers";
--    homepage = http://savannah.nongnu.org/projects/avr-libc/;
-+    homepage = https://savannah.nongnu.org/projects/avr-libc/;
-     license = licenses.bsd3;
-     platforms = [ "avr-none" ];
-     maintainers = with maintainers; [ mguentner ];
-diff --git a/pkgs/development/tools/guile/g-wrap/default.nix b/pkgs/development/tools/guile/g-wrap/default.nix
-index 80c9ce3d432d..78f2e967123b 100644
---- a/pkgs/development/tools/guile/g-wrap/default.nix
-+++ b/pkgs/development/tools/guile/g-wrap/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-       inter-language calls.  It currently only supports generating Guile
-       wrappers for C functions.
-     '';
--    homepage = "http://www.nongnu.org/g-wrap/";
-+    homepage = "https://www.nongnu.org/g-wrap/";
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ vyp ];
-     platforms = platforms.linux;
-diff --git a/pkgs/development/tools/java/fastjar/default.nix b/pkgs/development/tools/java/fastjar/default.nix
-index f9e1d9a08424..8469b1b1272e 100644
---- a/pkgs/development/tools/java/fastjar/default.nix
-+++ b/pkgs/development/tools/java/fastjar/default.nix
-@@ -22,7 +22,7 @@ let version = "0.98"; in
-         the stock `jar' program running without a JIT.
-       '';
- 
--      homepage = http://savannah.nongnu.org/projects/fastjar/;
-+      homepage = https://savannah.nongnu.org/projects/fastjar/;
- 
-       license = stdenv.lib.licenses.gpl2Plus;
-       platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/development/tools/misc/avrdude/default.nix b/pkgs/development/tools/misc/avrdude/default.nix
-index 4475e58207e7..39f98ae00284 100644
---- a/pkgs/development/tools/misc/avrdude/default.nix
-+++ b/pkgs/development/tools/misc/avrdude/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-       download/upload/manipulate the ROM and EEPROM contents of AVR
-       microcontrollers using the in-system programming technique (ISP).
-     '';
--    homepage = http://www.nongnu.org/avrdude/;
-+    homepage = https://www.nongnu.org/avrdude/;
-     license = licenses.gpl2Plus;
-     platforms = with platforms; linux ++ darwin;
-     maintainers = [ maintainers.bjornfor ];
-diff --git a/pkgs/development/tools/misc/texi2html/default.nix b/pkgs/development/tools/misc/texi2html/default.nix
-index 28eb95fd08b0..b094f05e9516 100644
---- a/pkgs/development/tools/misc/texi2html/default.nix
-+++ b/pkgs/development/tools/misc/texi2html/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   meta = { 
-     description = "Perl script which converts Texinfo source files to HTML output";
--    homepage = http://www.nongnu.org/texi2html/;
-+    homepage = https://www.nongnu.org/texi2html/;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = [stdenv.lib.maintainers.marcweber];
-     platforms = stdenv.lib.platforms.unix;
-diff --git a/pkgs/development/tools/misc/uisp/default.nix b/pkgs/development/tools/misc/uisp/default.nix
-index 6e2498bde64e..1727f772006e 100644
---- a/pkgs/development/tools/misc/uisp/default.nix
-+++ b/pkgs/development/tools/misc/uisp/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Tool for AVR microcontrollers which can interface to many hardware in-system programmers";
-     license = stdenv.lib.licenses.gpl2;
--    homepage = http://savannah.nongnu.org/projects/uisp;
-+    homepage = https://savannah.nongnu.org/projects/uisp;
-     platforms = stdenv.lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/development/tools/quilt/default.nix b/pkgs/development/tools/quilt/default.nix
-index fe6aeb3fa6e1..7986fb2b1341 100644
---- a/pkgs/development/tools/quilt/default.nix
-+++ b/pkgs/development/tools/quilt/default.nix
+-  scintilla_url  = "http://prdownloads.sourceforge.net/scintilla/" + scintilla_tgz;
++  scintilla_url  = "mirror://sourceforge/scintilla/" + scintilla_tgz;
+   lua_url        = "http://www.lua.org/ftp/" + lua_tgz;
+   lpeg_url       = "http://www.inf.puc-rio.br/~roberto/lpeg/" + lpeg_tgz;
+   lfs_url        = "https://github.com/keplerproject/luafilesystem/archive/" + lfs_zip;
+diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
+index b08ce5baa5b6..0404ef8ce220 100644
+--- a/pkgs/applications/misc/eaglemode/default.nix
++++ b/pkgs/applications/misc/eaglemode/default.nix
 @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://savannah.nongnu.org/projects/quilt;
-+    homepage = https://savannah.nongnu.org/projects/quilt;
-     description = "Easily manage large numbers of patches";
- 
-     longDescription = ''
-diff --git a/pkgs/games/crack-attack/default.nix b/pkgs/games/crack-attack/default.nix
-index 838bdfc9e498..bb06bec411bb 100644
---- a/pkgs/games/crack-attack/default.nix
-+++ b/pkgs/games/crack-attack/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "A fast-paced puzzle game inspired by the classic Super NES title Tetris Attack!";
--    homepage = http://www.nongnu.org/crack-attack/;
-+    homepage = https://www.nongnu.org/crack-attack/;
-     license = stdenv.lib.licenses.gpl2;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = [ stdenv.lib.maintainers.piotr ];
-diff --git a/pkgs/os-specific/linux/dmidecode/default.nix b/pkgs/os-specific/linux/dmidecode/default.nix
-index 49163cc8b790..a4ec902f762d 100644
---- a/pkgs/os-specific/linux/dmidecode/default.nix
-+++ b/pkgs/os-specific/linux/dmidecode/default.nix
+   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
+   # I use 'yes y' to skip a build error linking with xineLib,
+   # because xine stopped exporting "_x_vo_new_port"
+-  #  http://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
++  #  https://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
+   buildPhase = ''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -lXxf86vm -lXext"
+     perl make.pl build
+diff --git a/pkgs/applications/misc/gtk2fontsel/default.nix b/pkgs/applications/misc/gtk2fontsel/default.nix
+index 347d76860ef1..cf409b4c185f 100644
+--- a/pkgs/applications/misc/gtk2fontsel/default.nix
++++ b/pkgs/applications/misc/gtk2fontsel/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+       Trivial, but useful nonetheless.
+     '';
+     homepage = http://gtk2fontsel.sourceforge.net/;
+-    downloadPage = http://sourceforge.net/projects/gtk2fontsel/;
++    downloadPage = https://sourceforge.net/projects/gtk2fontsel/;
+     license = licenses.gpl2;
+     maintainers = [ maintainers.prikhi ];
+     platforms = platforms.linux;
+diff --git a/pkgs/applications/networking/esniper/default.nix b/pkgs/applications/networking/esniper/default.nix
+index ca4d8f2f49fe..87e0584c931e 100644
+--- a/pkgs/applications/networking/esniper/default.nix
++++ b/pkgs/applications/networking/esniper/default.nix
 @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   makeFlags = "prefix=$(out)";
+   buildInputs = [ openssl curl ];
  
-   meta = with stdenv.lib; {
--    homepage = http://www.nongnu.org/dmidecode/;
-+    homepage = https://www.nongnu.org/dmidecode/;
-     description = "A tool that reads information about your system's hardware from the BIOS according to the SMBIOS/DMI standard";
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-diff --git a/pkgs/os-specific/linux/sysvinit/default.nix b/pkgs/os-specific/linux/sysvinit/default.nix
-index 2e8cf0125e55..7f84e1cc9b41 100644
---- a/pkgs/os-specific/linux/sysvinit/default.nix
-+++ b/pkgs/os-specific/linux/sysvinit/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation {
-     '';
+   # Add support for CURL_CA_BUNDLE variable.
+-  # Fix <http://sourceforge.net/p/esniper/bugs/648/>.
++  # Fix <https://sourceforge.net/p/esniper/bugs/648/>.
+   patches = [ ./find-ca-bundle.patch ];
  
-   meta = {
--    homepage = http://www.nongnu.org/sysvinit/;
-+    homepage = https://www.nongnu.org/sysvinit/;
-     description = "Utilities related to booting and shutdown";
-     platforms = stdenv.lib.platforms.linux;
-     license = stdenv.lib.licenses.gpl2Plus;
-diff --git a/pkgs/servers/quagga/default.nix b/pkgs/servers/quagga/default.nix
-index c6f150938ac6..1d8f0c36caec 100644
---- a/pkgs/servers/quagga/default.nix
-+++ b/pkgs/servers/quagga/default.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
-       It is more than a routed replacement, it can be used as a Route Server and
-       a Route Reflector.
-     '';
--    homepage = http://www.nongnu.org/quagga/;
-+    homepage = https://www.nongnu.org/quagga/;
-     license = licenses.gpl2;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ tavyc ];
-diff --git a/pkgs/tools/X11/autocutsel/default.nix b/pkgs/tools/X11/autocutsel/default.nix
-index ae7daa1db10e..c9bf7141804c 100644
---- a/pkgs/tools/X11/autocutsel/default.nix
-+++ b/pkgs/tools/X11/autocutsel/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
+index 892b9d9520e3..9f6e281849d6 100644
+--- a/pkgs/applications/science/math/maxima/default.nix
++++ b/pkgs/applications/science/math/maxima/default.nix
+@@ -77,7 +77,7 @@ stdenv.mkDerivation ({
  
-   meta = {
-     inherit version;
--    homepage = http://www.nongnu.org/autocutsel/;
-+    homepage = https://www.nongnu.org/autocutsel/;
-     description = "Tracks changes in the server's cutbuffer and CLIPBOARD selection";
-     license = stdenv.lib.licenses.gpl2Plus;
-     platforms = with stdenv.lib.platforms; all;
-diff --git a/pkgs/tools/X11/xbindkeys/default.nix b/pkgs/tools/X11/xbindkeys/default.nix
-index e633ba4f794a..4e4e49bd9468 100644
---- a/pkgs/tools/X11/xbindkeys/default.nix
-+++ b/pkgs/tools/X11/xbindkeys/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   buildInputs = [ libX11 guile ];
- 
-   meta = {
--    homepage = http://www.nongnu.org/xbindkeys/xbindkeys.html;
-+    homepage = https://www.nongnu.org/xbindkeys/xbindkeys.html;
-     description = "Launch shell commands with your keyboard or your mouse under X Window";
-     license = stdenv.lib.licenses.gpl2Plus;
-     maintainers = with stdenv.lib.maintainers; [viric];
-diff --git a/pkgs/tools/archivers/atool/default.nix b/pkgs/tools/archivers/atool/default.nix
-index c5a2a7ffee01..e305a1739f7c 100644
---- a/pkgs/tools/archivers/atool/default.nix
-+++ b/pkgs/tools/archivers/atool/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   configureScript = "${bash}/bin/bash configure";
- 
-   meta = {
--    homepage = http://www.nongnu.org/atool;
-+    homepage = https://www.nongnu.org/atool;
-     description = "Archive command line helper";
-     platforms = stdenv.lib.platforms.unix;
-     license = stdenv.lib.licenses.gpl3;
-diff --git a/pkgs/tools/backup/duplicity/default.nix b/pkgs/tools/backup/duplicity/default.nix
-index cbe02a0593e5..b5accb3b82b0 100644
---- a/pkgs/tools/backup/duplicity/default.nix
-+++ b/pkgs/tools/backup/duplicity/default.nix
-@@ -5,7 +5,7 @@ python2Packages.buildPythonApplication rec {
-   version = "0.7.18.2";
- 
-   src = fetchurl {
--    url = "http://code.launchpad.net/duplicity/${stdenv.lib.versions.majorMinor version}-series/${version}/+download/${name}.tar.gz";
-+    url = "https://code.launchpad.net/duplicity/${stdenv.lib.versions.majorMinor version}-series/${version}/+download/${name}.tar.gz";
-     sha256 = "0j37dgyji36hvb5dbzlmh5rj83jwhni02yq16g6rd3hj8f7qhdn2";
-   };
- 
-@@ -35,7 +35,7 @@ python2Packages.buildPythonApplication rec {
- 
-   meta = with stdenv.lib; {
-     description = "Encrypted bandwidth-efficient backup using the rsync algorithm";
--    homepage = http://www.nongnu.org/duplicity;
-+    homepage = https://www.nongnu.org/duplicity;
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ peti ];
-     platforms = platforms.unix;
-diff --git a/pkgs/tools/backup/duply/default.nix b/pkgs/tools/backup/duply/default.nix
-index f11a387e5fed..2ce6f7e92e7a 100644
---- a/pkgs/tools/backup/duply/default.nix
-+++ b/pkgs/tools/backup/duply/default.nix
-@@ -28,11 +28,11 @@ stdenv.mkDerivation rec {
-     description = "Shell front end for the duplicity backup tool";
-     longDescription = ''
-       Duply is a shell front end for the duplicity backup tool
--      http://duplicity.nongnu.org/. It greatly simplifies it's usage by
-+      https://www.nongnu.org/duplicity. It greatly simplifies its usage by
-       implementing backup job profiles, batch commands and more. Who says
-       secure backups on non-trusted spaces are no child's play?
-     '';
--    homepage = http://duply.net/;
-+    homepage = https://duply.net/;
-     license = licenses.gpl2;
-     maintainers = [ maintainers.bjornfor ];
-     platforms = stdenv.lib.platforms.unix;
-diff --git a/pkgs/tools/backup/store-backup/default.nix b/pkgs/tools/backup/store-backup/default.nix
-index 80ff97f097de..3dbf138ed57b 100644
---- a/pkgs/tools/backup/store-backup/default.nix
-+++ b/pkgs/tools/backup/store-backup/default.nix
-@@ -103,7 +103,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "A backup suite that stores files on other disks";
--    homepage = http://savannah.nongnu.org/projects/storebackup;
-+    homepage = https://savannah.nongnu.org/projects/storebackup;
-     license = stdenv.lib.licenses.gpl3Plus;
-     maintainers = [stdenv.lib.maintainers.marcweber];
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
-index 49677e988138..6b1d123a0668 100644
---- a/pkgs/tools/compression/lzip/default.nix
-+++ b/pkgs/tools/compression/lzip/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
- 
-   meta = {
--    homepage = http://www.nongnu.org/lzip/lzip.html;
-+    homepage = https://www.nongnu.org/lzip/lzip.html;
-     description = "A lossless data compressor based on the LZMA algorithm";
-     license = stdenv.lib.licenses.gpl3Plus;
-     platforms = stdenv.lib.platforms.all;
-diff --git a/pkgs/tools/filesystems/davfs2/default.nix b/pkgs/tools/filesystems/davfs2/default.nix
-index 37ee611f0547..2b6d0f6e669b 100644
---- a/pkgs/tools/filesystems/davfs2/default.nix
-+++ b/pkgs/tools/filesystems/davfs2/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   makeFlags = ["sbindir=$(out)/sbin" "ssbindir=$(out)/sbin"];
- 
-   meta = {
--    homepage = http://savannah.nongnu.org/projects/davfs2;
-+    homepage = https://savannah.nongnu.org/projects/davfs2;
-     description = "Mount WebDAV shares like a typical filesystem";
-     license = stdenv.lib.licenses.gpl3Plus;
- 
-diff --git a/pkgs/tools/graphics/fim/default.nix b/pkgs/tools/graphics/fim/default.nix
-index 066c181f53c2..7303f27fe111 100644
---- a/pkgs/tools/graphics/fim/default.nix
-+++ b/pkgs/tools/graphics/fim/default.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-       to be a highly customizable and scriptable for users who are comfortable
-       with software like the VIM text editor or the Mutt mail user agent.
-     '';
--    homepage = http://www.nongnu.org/fbi-improved/;
-+    homepage = https://www.nongnu.org/fbi-improved/;
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ primeos ];
-diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
-index 3ab2232e26c6..b16dbe219853 100644
---- a/pkgs/tools/graphics/icoutils/default.nix
-+++ b/pkgs/tools/graphics/icoutils/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = {
--    homepage = http://www.nongnu.org/icoutils/;
-+    homepage = https://www.nongnu.org/icoutils/;
-     description = "Set of programs to deal with Microsoft Windows(R) icon and cursor files";
-     license = stdenv.lib.licenses.gpl3Plus;
-     platforms = with stdenv.lib.platforms; linux ++ darwin;
-diff --git a/pkgs/tools/inputmethods/m17n-db/default.nix b/pkgs/tools/inputmethods/m17n-db/default.nix
-index dd8e96f8a6f8..ba78f1ba02f8 100644
---- a/pkgs/tools/inputmethods/m17n-db/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-db/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   ;
- 
-   meta = {
--    homepage = http://www.nongnu.org/m17n/;
-+    homepage = https://www.nongnu.org/m17n/;
-     description = "Multilingual text processing library (database)";
-     license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
-index 12b669c87777..a4c9006cb24b 100644
---- a/pkgs/tools/inputmethods/m17n-lib/default.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ m17n_db ];
- 
-   meta = {
--    homepage = http://www.nongnu.org/m17n/;
-+    homepage = https://www.nongnu.org/m17n/;
-     description = "Multilingual text processing library (runtime)";
-     license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/tools/inputmethods/m17n-lib/otf.nix b/pkgs/tools/inputmethods/m17n-lib/otf.nix
-index 95eea7641875..05231b385dbc 100644
---- a/pkgs/tools/inputmethods/m17n-lib/otf.nix
-+++ b/pkgs/tools/inputmethods/m17n-lib/otf.nix
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-   meta = {
--    homepage = http://www.nongnu.org/m17n/;
-+    homepage = https://www.nongnu.org/m17n/;
-     description = "Multilingual text processing library (libotf)";
-     license = stdenv.lib.licenses.lgpl21Plus;
-     platforms = stdenv.lib.platforms.linux;
-diff --git a/pkgs/tools/misc/fileschanged/default.nix b/pkgs/tools/misc/fileschanged/default.nix
-index f761c1ec4c53..6818bb708bb6 100644
---- a/pkgs/tools/misc/fileschanged/default.nix
-+++ b/pkgs/tools/misc/fileschanged/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   # Failures in the regression test suite won't abort the build process. We run
+   # the suite only so that potential errors show up in the build log. See also:
+-  # http://sourceforge.net/tracker/?func=detail&aid=3365831&group_id=4933&atid=104933.
++  # https://sourceforge.net/tracker/?func=detail&aid=3365831&group_id=4933&atid=104933.
    doCheck = true;
  
-   meta = {
--    homepage = http://www.nongnu.org/fileschanged/;
-+    homepage = https://www.nongnu.org/fileschanged/;
-     description = "A command-line utility that reports when files have been altered";
-     license = stdenv.lib.licenses.gpl3Plus;
+   enableParallelBuilding = true;
+diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
+index 0994bb1ca38d..d4367ef7e2d3 100644
+--- a/pkgs/applications/science/misc/motu-client/default.nix
++++ b/pkgs/applications/science/misc/motu-client/default.nix
+@@ -12,10 +12,10 @@ python27Packages.buildPythonApplication rec {
+     homepage = https://github.com/quiet-oceans/motuclient-setuptools;
+     description = "CLI to query oceanographic data to Motu servers";
+     longDescription = ''
+-      Access data from (motu)[http://sourceforge.net/projects/cls-motu/] servers.
++      Access data from (motu)[https://sourceforge.net/projects/cls-motu/] servers.
+       This is a refactored fork of the original release in order to simplify integration,
+       deployment and packaging. Upstream code can be found at
+-      http://sourceforge.net/projects/cls-motu/ .
++      https://sourceforge.net/projects/cls-motu/ .
+     '';
+     license = licenses.lgpl3Plus;
+     maintainers = [ maintainers.lsix ];
+diff --git a/pkgs/development/compilers/fpc/default.upstream b/pkgs/development/compilers/fpc/default.upstream
+index 7c11fb4761e1..9f16c1b645cd 100644
+--- a/pkgs/development/compilers/fpc/default.upstream
++++ b/pkgs/development/compilers/fpc/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/freepascal/files/Source/
++url https://sourceforge.net/projects/freepascal/files/Source/
+ SF_version_dir
+ version_link 'fpcbuild-[0-9.]+[.]tar[.]gz/download$'
+ SF_redirect
+diff --git a/pkgs/development/interpreters/lush/default.upstream b/pkgs/development/interpreters/lush/default.upstream
+index 4a94595f7723..8a8b08fcd68a 100644
+--- a/pkgs/development/interpreters/lush/default.upstream
++++ b/pkgs/development/interpreters/lush/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/lush/files/lush2/
++url https://sourceforge.net/projects/lush/files/lush2/
+ version_link '[.]tar[.]gz/download$'
+ SF_redirect
+ minimize_overwrite
+diff --git a/pkgs/development/interpreters/regina/default.upstream b/pkgs/development/interpreters/regina/default.upstream
+index 7b3c6905a1ca..481d9848f830 100644
+--- a/pkgs/development/interpreters/regina/default.upstream
++++ b/pkgs/development/interpreters/regina/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/regina-rexx/files/regina-rexx/
++url https://sourceforge.net/projects/regina-rexx/files/regina-rexx/
+ SF_version_dir
+ SF_version_tarball
+ SF_redirect
+diff --git a/pkgs/development/libraries/judy/default.nix b/pkgs/development/libraries/judy/default.nix
+index 1e687ff722b3..01ba605b506c 100644
+--- a/pkgs/development/libraries/judy/default.nix
++++ b/pkgs/development/libraries/judy/default.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   };
  
-diff --git a/pkgs/tools/misc/renameutils/default.nix b/pkgs/tools/misc/renameutils/default.nix
-index 8b6fec8d0212..b5e5d64dda68 100644
---- a/pkgs/tools/misc/renameutils/default.nix
-+++ b/pkgs/tools/misc/renameutils/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation {
-   nativeBuildInputs = [ readline ];
+   # gcc 4.8 optimisations break judy.
+-  # http://sourceforge.net/p/judy/mailman/message/31995144/
++  # https://sourceforge.net/p/judy/mailman/message/31995144/
+   preConfigure = stdenv.lib.optionalString stdenv.cc.isGNU ''
+     configureFlagsArray+=("CFLAGS=-fno-strict-aliasing -fno-aggressive-loop-optimizations")
+   '';
+diff --git a/pkgs/development/libraries/libe-book/default.upstream b/pkgs/development/libraries/libe-book/default.upstream
+index 30a6d3907877..a06a9af99bb4 100644
+--- a/pkgs/development/libraries/libe-book/default.upstream
++++ b/pkgs/development/libraries/libe-book/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/libebook/files/
++url https://sourceforge.net/projects/libebook/files/
+ SF_version_dir libe-book-
+ version_link '[.]tar.xz/download$'
+ SF_redirect
+diff --git a/pkgs/development/libraries/libmwaw/default.upstream b/pkgs/development/libraries/libmwaw/default.upstream
+index 0db6d23a52f1..bcfb53770e1e 100644
+--- a/pkgs/development/libraries/libmwaw/default.upstream
++++ b/pkgs/development/libraries/libmwaw/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/libmwaw/files/libmwaw/
++url https://sourceforge.net/projects/libmwaw/files/libmwaw/
+ SF_version_dir libmwaw-
+ version_link '[.]tar.xz/download$'
+ SF_redirect
+diff --git a/pkgs/development/libraries/libodfgen/default.upstream b/pkgs/development/libraries/libodfgen/default.upstream
+index 44f66561bd81..bd78e974e42f 100644
+--- a/pkgs/development/libraries/libodfgen/default.upstream
++++ b/pkgs/development/libraries/libodfgen/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/libwpd/files/libodfgen/
++url https://sourceforge.net/projects/libwpd/files/libodfgen/
+ SF_version_dir libodfgen-
+ version_link '[.]tar.xz/download$'
+ SF_redirect
+diff --git a/pkgs/development/libraries/librevenge/default.upstream b/pkgs/development/libraries/librevenge/default.upstream
+index 48b678a392a4..78e47f83433f 100644
+--- a/pkgs/development/libraries/librevenge/default.upstream
++++ b/pkgs/development/libraries/librevenge/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/libwpd/files/librevenge/
++url https://sourceforge.net/projects/libwpd/files/librevenge/
+ SF_version_dir librevenge-
+ version_link '[.]tar.xz/download$'
+ SF_redirect
+diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
+index 2ec9c57e2411..d61076e569bc 100644
+--- a/pkgs/development/libraries/tinyxml/2.6.2.nix
++++ b/pkgs/development/libraries/tinyxml/2.6.2.nix
+@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
+     # add pkgconfig file
+     ./2.6.2-add-pkgconfig.patch
  
-   meta = {
--    homepage = http://www.nongnu.org/renameutils/;
-+    homepage = https://www.nongnu.org/renameutils/;
-     description = "A set of programs to make renaming of files faster";
-     platforms = stdenv.lib.platforms.unix;
-     license = stdenv.lib.licenses.gpl2Plus;
-diff --git a/pkgs/tools/networking/flvstreamer/default.nix b/pkgs/tools/networking/flvstreamer/default.nix
-index 02d3bebcd301..b5e61bee4dfe 100644
---- a/pkgs/tools/networking/flvstreamer/default.nix
-+++ b/pkgs/tools/networking/flvstreamer/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+-    # http://sourceforge.net/tracker/index.php?func=detail&aid=3031828&group_id=13559&atid=313559
++    # https://sourceforge.net/tracker/index.php?func=detail&aid=3031828&group_id=13559&atid=313559
+     ./2.6.2-entity.patch
  
-     license = stdenv.lib.licenses.gpl2Plus;
+     # Use CC, CXX, and LD from environment
+diff --git a/pkgs/development/python-modules/mmpython/default.nix b/pkgs/development/python-modules/mmpython/default.nix
+index c35b2e35cfb8..0a41b6e3c87d 100644
+--- a/pkgs/development/python-modules/mmpython/default.nix
++++ b/pkgs/development/python-modules/mmpython/default.nix
+@@ -10,7 +10,7 @@ buildPythonPackage rec {
+   pname = "mmpython";
  
--    homepage = http://savannah.nongnu.org/projects/flvstreamer;
-+    homepage = https://savannah.nongnu.org/projects/flvstreamer;
+   src = fetchurl {
+-    url = http://sourceforge.net/projects/mmpython/files/latest/download;
++    url = https://sourceforge.net/projects/mmpython/files/latest/download;
+     sha256 = "1b7qfad3shgakj37gcj1b9h78j1hxlz6wp9k7h76pb4sq4bfyihy";
+     name = "${pname}-${version}.tar.gz";
+   };
+diff --git a/pkgs/games/gltron/default.nix b/pkgs/games/gltron/default.nix
+index 610fba5057d0..bd3ae0b2e123 100644
+--- a/pkgs/games/gltron/default.nix
++++ b/pkgs/games/gltron/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   patches = [ ./gentoo-prototypes.patch ];
  
-     maintainers = [ stdenv.lib.maintainers.thammers ];
-     platforms = with stdenv.lib.platforms; linux ++ darwin;
-diff --git a/pkgs/tools/security/oath-toolkit/default.nix b/pkgs/tools/security/oath-toolkit/default.nix
-index 9bd3f3726729..03233917e2a3 100644
---- a/pkgs/tools/security/oath-toolkit/default.nix
-+++ b/pkgs/tools/security/oath-toolkit/default.nix
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
+   postPatch = ''
+-     # Fix http://sourceforge.net/p/gltron/bugs/15
++     # Fix https://sourceforge.net/p/gltron/bugs/15
+      sed -i /__USE_MISC/d lua/src/lib/liolib.c
+   '';
  
-   meta = with stdenv.lib; {
-     description = "Components for building one-time password authentication systems";
--    homepage = http://www.nongnu.org/oath-toolkit/;
-+    homepage = https://www.nongnu.org/oath-toolkit/;
-     platforms = with platforms; linux ++ darwin;
+diff --git a/pkgs/games/quantumminigolf/default.upstream b/pkgs/games/quantumminigolf/default.upstream
+index 813c3643a3cc..a994bb1a6cbe 100644
+--- a/pkgs/games/quantumminigolf/default.upstream
++++ b/pkgs/games/quantumminigolf/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/quantumminigolf/files/quantumminigolf/
++url https://sourceforge.net/projects/quantumminigolf/files/quantumminigolf/
+ SF_version_dir
+ version_link '[.]tar[.][^.]+/download$'
+ SF_redirect
+diff --git a/pkgs/games/soi/default.nix b/pkgs/games/soi/default.nix
+index 8d102e98433b..7f9f49f363a8 100644
+--- a/pkgs/games/soi/default.nix
++++ b/pkgs/games/soi/default.nix
+@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ raskin ];
+     platforms = platforms.linux;
+     license = licenses.free;
+-    downloadPage = http://sourceforge.net/projects/soi/files/;
++    downloadPage = https://sourceforge.net/projects/soi/files/;
    };
  }
-diff --git a/pkgs/tools/text/numdiff/default.nix b/pkgs/tools/text/numdiff/default.nix
-index 4741fecb90c1..1320f824fdf3 100644
---- a/pkgs/tools/text/numdiff/default.nix
-+++ b/pkgs/tools/text/numdiff/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-       line by line and field by field, ignoring small numeric differences
-       or/and different numeric formats
+diff --git a/pkgs/os-specific/linux/conspy/default.upstream b/pkgs/os-specific/linux/conspy/default.upstream
+index 3eeacf34694e..3f9ff3e4a820 100644
+--- a/pkgs/os-specific/linux/conspy/default.upstream
++++ b/pkgs/os-specific/linux/conspy/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/conspy/files/
++url https://sourceforge.net/projects/conspy/files/
+ version_link 'conspy-[-0-9.]+/$'
+ version_link '[-0-9.]+[.]tar[.][a-z0-9]+/download$'
+ SF_redirect
+diff --git a/pkgs/servers/dict/dictd-db.nix b/pkgs/servers/dict/dictd-db.nix
+index 70cd362c5ea3..065218a5b95d 100644
+--- a/pkgs/servers/dict/dictd-db.nix
++++ b/pkgs/servers/dict/dictd-db.nix
+@@ -29,15 +29,15 @@ let
+    };
+ in rec {
+   deu2eng = makeDictdDBFreedict (fetchurl {
+-    url = http://prdownloads.sourceforge.net/freedict/deu-eng.tar.gz;
++    url = mirror://sourceforge/freedict/deu-eng.tar.gz;
+     sha256 = "0dqrhv04g4f5s84nbgisgcfwk5x0rpincif0yfhfh4sc1bsvzsrb";
+   }) "deu-eng" "de_DE";
+   eng2deu = makeDictdDBFreedict (fetchurl {
+-    url = http://prdownloads.sourceforge.net/freedict/eng-deu.tar.gz;
++    url = mirror://sourceforge/freedict/eng-deu.tar.gz;
+     sha256 = "01x12p72sa3071iff3jhzga8588440f07zr56r3x98bspvdlz73r";
+   }) "eng-deu" "en_EN";
+   nld2eng = makeDictdDBFreedict (fetchurl {
+-    url = http://prdownloads.sourceforge.net/freedict/nld-eng.tar.gz;
++    url = mirror://sourceforge/freedict/nld-eng.tar.gz;
+     sha256 = "1vhw81pphb64fzsjvpzsnnyr34ka2fxizfwilnxyjcmpn9360h07";
+   }) "nld-eng" "nl_NL";
+   eng2nld =  makeDictdDBFreedict (fetchurl {
+diff --git a/pkgs/servers/p910nd/default.nix b/pkgs/servers/p910nd/default.nix
+index bcf1255ff4a9..1f58c309aa5e 100644
+--- a/pkgs/servers/p910nd/default.nix
++++ b/pkgs/servers/p910nd/default.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+       this protocol and the syntax is lp=remotehost%9100 in /etc/printcap.
      '';
--    homepage = http://www.nongnu.org/numdiff/;
-+    homepage = https://www.nongnu.org/numdiff/;
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ndowens ];
-     platforms = platforms.gnu ++ platforms.linux;
-diff --git a/pkgs/tools/typesetting/lout/default.nix b/pkgs/tools/typesetting/lout/default.nix
-index 09aed52265ba..85c0bacf3155 100644
---- a/pkgs/tools/typesetting/lout/default.nix
-+++ b/pkgs/tools/typesetting/lout/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-       "mirror://savannah/lout/${name}.tar.gz"      # new!
-       "mirror://sourceforge/lout/${name}.tar.gz"   # to be phased out
-       # XXX: We could add the CTAN mirrors
--      # (see http://www.ctan.org/tex-archive/support/lout/).
-+      # (see https://www.ctan.org/tex-archive/support/lout/).
-     ];
-     sha256 = "1gb8vb1wl7ikn269dd1c7ihqhkyrwk19jwx5kd0rdvbk6g7g25ix";
+     homepage = http://p910nd.sourceforge.net/;
+-    downloadPage = http://sourceforge.net/projects/p910nd/;
++    downloadPage = https://sourceforge.net/projects/p910nd/;
+     license = licenses.gpl2;
+     platforms = platforms.linux;
    };
-@@ -40,9 +40,9 @@ stdenv.mkDerivation rec {
-       went back to the beginning.
+diff --git a/pkgs/tools/graphics/asymptote/default.upstream b/pkgs/tools/graphics/asymptote/default.upstream
+index 3739390fd1d3..e86d81ba4435 100644
+--- a/pkgs/tools/graphics/asymptote/default.upstream
++++ b/pkgs/tools/graphics/asymptote/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/asymptote/files/
++url https://sourceforge.net/projects/asymptote/files/
+ SF_version_dir
+ version_link 'src[.]tgz/download$'
+ SF_redirect
+diff --git a/pkgs/tools/graphics/dmtx-utils/default.upstream b/pkgs/tools/graphics/dmtx-utils/default.upstream
+index 8768681642e5..2bb7fe31bf7c 100644
+--- a/pkgs/tools/graphics/dmtx-utils/default.upstream
++++ b/pkgs/tools/graphics/dmtx-utils/default.upstream
+@@ -1,4 +1,4 @@
+-url http://sourceforge.net/projects/libdmtx/files/libdmtx/
++url https://sourceforge.net/projects/libdmtx/files/libdmtx/
+ SF_version_dir
+ version_link 'dmtx-utils-.*[.]tar[.][a-z0-9]+/download$'
+ SF_redirect
+diff --git a/pkgs/tools/graphics/scanbd/default.nix b/pkgs/tools/graphics/scanbd/default.nix
+index 402628f0fc8f..5dbbd20cd827 100644
+--- a/pkgs/tools/graphics/scanbd/default.nix
++++ b/pkgs/tools/graphics/scanbd/default.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
+       scanbuttond project. 
      '';
+     homepage = http://scanbd.sourceforge.net/;
+-    downloadPage = http://sourceforge.net/projects/scanbd/;
++    downloadPage = https://sourceforge.net/projects/scanbd/;
+     license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
+diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
+index 5ed59ff12c36..53d8cf8a8a24 100644
+--- a/pkgs/tools/text/poedit/default.nix
++++ b/pkgs/tools/text/poedit/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "poedit-1.5.7";
  
--    # Author's page: http://www.cs.usyd.edu.au/~jeff/
--    # Wiki: http://lout.wiki.sourceforge.net/
--    homepage = http://savannah.nongnu.org/projects/lout/;
-+    # Author's page: http://jeffreykingston.id.au/lout/
-+    # Wiki: https://sourceforge.net/p/lout/wiki/
-+    homepage = https://savannah.nongnu.org/projects/lout/;
- 
-     license = stdenv.lib.licenses.gpl3Plus;
+   src = fetchurl {
+-    url = "http://prdownloads.sourceforge.net/poedit/${name}.tar.gz";
++    url = "mirror://sourceforge/poedit/${name}.tar.gz";
+     sha256 = "0y0gbkb1jvp61qhh8sh7ar8849mwirizc42pk57zpxy84an5qlr4";
+   };
  
