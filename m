@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audit-tmpdir hook: use abspath matching on RPATH entries
-Date: Sat, 01 Dec 2018 20:39:42 +0000
-Message-ID: <51317.c443456765@nixpkgs.nixlore.dev>
-In-Reply-To: <51317@nixpkgs.nixlore.dev>
-References: <51317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gecode: 6.0.0 -> 6.1.0, deps, Gist support
+Date: Sat, 01 Dec 2018 20:55:54 +0000
+Message-ID: <51340.c443457835@nixpkgs.nixlore.dev>
+In-Reply-To: <51340@nixpkgs.nixlore.dev>
+References: <51340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51317#issuecomment-443456765
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51340#issuecomment-443457835
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Although it'd be interesting to match start-of-string (which is the correct thing to do), I think actually the package that I had problems with get solved by https://github.com/nixos/nixpkgs/commit/551aecfa833d00bb061ff8bf64e7906b93813aa6 (added just two weeks ago).
+Can you remove me from the maintainers of this package? Haven't used it in years.
