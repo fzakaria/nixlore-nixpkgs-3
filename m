@@ -1,23 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audit-tmpdir hook: use abspath matching on RPATH entries
-Date: Sat, 01 Dec 2018 19:10:50 +0000
-Message-ID: <51317.c443450360@nixpkgs.nixlore.dev>
-In-Reply-To: <51317@nixpkgs.nixlore.dev>
-References: <51317@nixpkgs.nixlore.dev>
+Subject: Package request: signal-cli
+Date: Sat, 01 Dec 2018 19:17:52 +0000
+Message-ID: <51330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51317#issuecomment-443450360
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51330
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Multiple patterns can be added with -e. But with the -F option the only way I found (yet) to lock to start of string is the --line-regex option. But that fails to allow trailing chars after the match, since it matches whole lines.
+https://github.com/AsamK/signal-cli
 
-```
-$ echo "/build:/build/:/build/bar:/buildbar:/foo/build" | tr : '\n' | grep -F --line-regex -e "/build" -e "/build/"
-/build
-/build/
-```
+signal-cli provides a command line interface and daemon for sending and receiving messages on [Signal](https://signal.org/).
 
-(Fails to match "/build/bar".)
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51330
