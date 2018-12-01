@@ -1,24 +1,29 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Split boost into multiple packages
-Date: Fri, 30 Nov 2018 17:38:32 +0000
-Message-ID: <45462.c443280660@nixpkgs.nixlore.dev>
-In-Reply-To: <45462@nixpkgs.nixlore.dev>
-References: <45462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
+Date: Sat, 01 Dec 2018 00:53:38 +0000
+Message-ID: <45306.c443383440@nixpkgs.nixlore.dev>
+In-Reply-To: <45306@nixpkgs.nixlore.dev>
+References: <45306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45462#issuecomment-443280660
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#issuecomment-443383440
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libboost_context` is currently being copied into the `nix` output which creates a collision if `boost` is also in the current environment.
+So I'm ok with this, though it's rather unfortunate that I wrote this without awareness of `lib.generators.toINI`.
+That would have made this much simpler.
+If any maintainer feels like making that change feel free to push it.
 
-My use case is building a mixture of nix and non-nix things that require both `nix` and `boost`.  I can think of a number of work-arounds, but I just wanted to point out this issue.
+@michaelpj 
+> Note that in recent versions they've dropped the agent requirement for "system" apps, so we can potentially drop that whole annoyance and just go back to modifying the config file.
 
+I think that means there's no usecase for `enableDemoAgent` or  `extraWhitelistedAgents`, and the hacks for redshift can be dropped and replaced with
 ```
-building '/nix/store/k2x7sv95g2a6kknvi45faq8fmasllbyc-env.drv'...
-collision between `/nix/store/0jwj95ckhizk9mx087y21kkdz2n1wfbj-boost-1.67_0-i586-unknown-linux-gnu/lib/libboost_context.so' and `/nix/store/9pwfxk37fsjpmbnbam0h866fzwnsvfpj-nix-2.1.3/lib/libboost_context.so'
-builder for '/nix/store/k2x7sv95g2a6kknvi45faq8fmasllbyc-env.drv' failed with exit code 25
-error: build of '/nix/store/k2x7sv95g2a6kknvi45faq8fmasllbyc-env.drv' failed
+services.geoclue2.appConfig."redshift" = {
+  isAllowed = true;
+  isSystem = true;
+};
 ```
+I think...
