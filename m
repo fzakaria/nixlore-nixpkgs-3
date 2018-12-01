@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: adding bin/scilab symlink
-Date: Sat, 01 Dec 2018 22:17:35 +0000
-Message-ID: <51346.c443462898@nixpkgs.nixlore.dev>
-In-Reply-To: <51346@nixpkgs.nixlore.dev>
-References: <51346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teyjus: fix build by using omake from ocaml 4.02 package set
+Date: Sat, 01 Dec 2018 22:18:05 +0000
+Message-ID: <51345.c443462922@nixpkgs.nixlore.dev>
+In-Reply-To: <51345@nixpkgs.nixlore.dev>
+References: <51345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51346#issuecomment-443462898
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51345#issuecomment-443462922
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typo: This should fix https://github.com/NixOS/nixpkgs/issues/51343, not #51342.
-
-@GrahamcOfBorg build scilab-bin
+@GrahamcOfBorg build teyjus
