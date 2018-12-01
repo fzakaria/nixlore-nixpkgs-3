@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audit-tmpdir hook: use abspath matching on RPATH entries
-Date: Sat, 01 Dec 2018 16:00:14 +0000
-Message-ID: <51317.c443436217@nixpkgs.nixlore.dev>
-In-Reply-To: <51317@nixpkgs.nixlore.dev>
-References: <51317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lm_sensors: 3.4.0 -> 3.5.0
+Date: Sat, 01 Dec 2018 16:02:50 +0000
+Message-ID: <51117.merged.1543680170@nixpkgs.nixlore.dev>
+In-Reply-To: <51117@nixpkgs.nixlore.dev>
+References: <51117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51317#issuecomment-443436217
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51117
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doh. Right.
-
-Hm, grep is invoked with -F to disable regex. Not sure how to do regexp like search while still treating the $TMPDIR pattern as literal.
+Merged into master as 60b743853ba8abe4ad775f4b042961241eaf5761.
