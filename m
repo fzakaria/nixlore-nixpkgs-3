@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sway-beta: Improve the wrapper
-Date: Sat, 01 Dec 2018 14:23:16 +0000
-Message-ID: <51316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sway-beta: Improve the wrapper
+Date: Sat, 01 Dec 2018 14:23:17 +0000
+Message-ID: <51316.patch.062602d81e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <51316@nixpkgs.nixlore.dev>
+References: <51316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51316/commits/062602d81e9b12320698ff32356cf03444cfae51
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,25 +26,33 @@ Fix #51303.
 
 [0]: https://dbus.freedesktop.org/doc/dbus-launch.1.html
 [1]: https://dbus.freedesktop.org/doc/dbus-run-session.1.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/sway-beta.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51316
-base-commit: d9b650f4cc5ba78835285963eeef8a7c23b593f8
+diff --git a/nixos/modules/programs/sway-beta.nix b/nixos/modules/programs/sway-beta.nix
+index 8447f94ca254..7fc5979a38aa 100644
+--- a/nixos/modules/programs/sway-beta.nix
++++ b/nixos/modules/programs/sway-beta.nix
+@@ -7,8 +7,19 @@ let
+   swayPackage = cfg.package;
+ 
+   swayWrapped = pkgs.writeShellScriptBin "sway" ''
+-    ${cfg.extraSessionCommands}
+-    exec ${pkgs.dbus.dbus-launch} --exit-with-session ${swayPackage}/bin/sway "$@"
++    set -o errexit
++
++    if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
++      export _SWAY_WRAPPER_ALREADY_EXECUTED=1
++      ${cfg.extraSessionCommands}
++    fi
++
++    if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
++      export DBUS_SESSION_BUS_ADDRESS
++      exec ${swayPackage}/bin/sway "$@"
++    else
++      exec ${pkgs.dbus}/bin/dbus-run-session ${swayPackage}/bin/sway "$@"
++    fi
+   '';
+   swayJoined = pkgs.symlinkJoin {
+     name = "sway-joined";
