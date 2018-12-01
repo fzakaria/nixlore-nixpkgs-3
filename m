@@ -1,37 +1,45 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: scilab-bin: Add 'scilab' executable to PATH, so as to make it integrate better into SageMath
-Date: Sat, 01 Dec 2018 21:14:26 +0000
-Message-ID: <51343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.matplotlib: enable tk backend by default
+Date: Sat, 01 Dec 2018 21:14:37 +0000
+Message-ID: <51344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51343
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51344
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The scilab-bin package works fairly well, but unfortunately it doesn't add a `scilab` executable to PATH, rather its executables in PATH are named `scilab-6` and `scilab-6.0.1`. This has an undesirable consequence, other than requiring users to type in extra characters when launching it from the command-line, which is that SageMath, installed via the `sage` package, cannot seem to call it when you try to use it within SageMath Notebook.
+###### Motivation for this change
 
-Here is a screenshot showing you what I mean:
+We currently do not build mathplotlib with any backend. This can be very
+confusing for users. They will try to use matplotlib and it will simply
+display nothing (see #51337). We should ship at least one backend. `tk`
+was chosen somewhat arbitrarily. The gtk backend is problematic (see
+https://github.com/NixOS/nixpkgs/issues/50959#issuecomment-441327767)
+so tkinter seems like a good choice.
 
-![screenshot_20181202_070514 annotated](https://user-images.githubusercontent.com/4717341/49332961-443cc180-f602-11e8-84d3-153104c090bf.png)
+Closure size before: 256190712
+After: 275376184 (7.5% increase)
 
-### Steps to reproduce
-Install SageMath on NixOS 18.09, with `nix-env -f '<nixos-unstable>' -iA sage` and Scilab with `nix-env -f '<nixos-unstable>' -iA scilab-bin`. Then, start SageMath with `sage` and start the notebook with `notebook()` at the `sage>` prompt. Then, after setting an admin password, create a new notebook, select from the dropdown menu labelled in the above screenshot "scilab (optional)". Then, in a new cell, type in whatever Scilab command you want (e.g. `3^3` will do) and click the "evaluate" button. If you get the error shown in the above screenshot, then you have observed this bug.
+CC @lovek323
 
-## Technical details
-```bash
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.84, NixOS, 18.09.1446.db561c90ef3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(fusion809): `""`
- - channels(root): `"nixos-18.09.1446.db561c90ef3, nixos-unstable-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51343
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51344
+base-commit: e42d10957d87a5837085cd3273f97e50b67e987d
