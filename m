@@ -1,31 +1,40 @@
-From: "Ben Darwin" <ben@ramanujan>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] remove omake_rc1 from all-packages.nix since it doesn't build
-Date: Sat, 01 Dec 2018 21:22:38 +0000
-Message-ID: <51345.patch.0331d632b418@nixpkgs.nixlore.dev>
-In-Reply-To: <51345@nixpkgs.nixlore.dev>
-References: <51345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] loop: init at unstable-2018-10-02
+Date: Sat, 01 Dec 2018 21:26:58 +0000
+Message-ID: <51327.rc238077083@nixpkgs.nixlore.dev>
+In-Reply-To: <51327.patch.dc9bb48a7367@nixpkgs.nixlore.dev>
+References: <51327@nixpkgs.nixlore.dev> <51327.patch.dc9bb48a7367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51345/commits/0331d632b418932865a0006616ac8883450d39cf
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51327#discussion_r238077083
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/tools/misc/loop/default.nix b/pkgs/tools/misc/loop/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, fetchFromGitHub, rustPlatform }:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  name = "loop-${version}";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dad30ec4b887..12e2b8854b92 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8785,8 +8785,6 @@ with pkgs;
- 
-   omake = callPackage ../development/tools/ocaml/omake { };
- 
--  inherit (ocamlPackages) omake_rc1;
--
-   omniorb = callPackage ../development/tools/omniorb { };
- 
-   opengrok = callPackage ../development/tools/misc/opengrok { };
+The commit sha is going to be parsed as the package name:
+```
+nix-repl> builtins.parseDrvName "loop-d6ef3c5a0ecd4f533908abee5e481419a1a6e"
+{ name = "loop-d6ef3c5a0ecd4f533908abee5e481419a1a6e"; version = ""; }
+```
+
+The nixpkgs convention is to use commit date instead (and append "unstable" to the name):
+```
+nix-repl> builtins.parseDrvName "loop-unstable-2018-10-02"
+{ name = "loop-unstable"; version = "2018-10-02"; }
+```
+
+See nixpkgs manual: https://nixos.org/nixpkgs/manual/#sec-package-naming
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23". 
+
+
+```suggestion
+  name = "loop-unstable-2018-10-02";
+```
