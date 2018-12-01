@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Semantically tag CVE patches
-Date: Fri, 30 Nov 2018 15:58:23 +0000
-Message-ID: <15660.closed.1543593503@nixpkgs.nixlore.dev>
-In-Reply-To: <15660@nixpkgs.nixlore.dev>
-References: <15660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP/RFC: stdenv: deprecate passing a string for configureFlags
+Date: Sat, 01 Dec 2018 21:05:25 +0000
+Message-ID: <15799.c443458491@nixpkgs.nixlore.dev>
+In-Reply-To: <15799@nixpkgs.nixlore.dev>
+References: <15799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15660
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15799#issuecomment-443458491
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #45886.
