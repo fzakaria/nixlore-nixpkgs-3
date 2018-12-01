@@ -1,389 +1,426 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] Treewide: use HTTPS on SourceForge
-Date: Sat, 01 Dec 2018 19:02:40 +0000
-Message-ID: <51329.patch.0f868d8116e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] Treewide: use HTTPS on GNU Savannah domains
+Date: Sat, 01 Dec 2018 19:02:41 +0000
+Message-ID: <51329.patch.93e511c31927@nixpkgs.nixlore.dev>
 In-Reply-To: <51329@nixpkgs.nixlore.dev>
 References: <51329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51329/commits/0f868d8116e0d0922d2ab0a2df109e985472f0bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51329/commits/93e511c31927013e95d485d2eae7ebf08c40d009
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+HTTP -> HTTPS for:
+- http://savannah.gnu.org/
+- http://git.savannah.gnu.org/
+- http://download.savannah.gnu.org/
+- http://svn.savannah.gnu.org/
 ---
- pkgs/applications/audio/faust/faust1.nix               | 2 +-
- pkgs/applications/audio/faust/faust2.nix               | 2 +-
- pkgs/applications/editors/textadept/default.nix        | 2 +-
- pkgs/applications/misc/eaglemode/default.nix           | 2 +-
- pkgs/applications/misc/gtk2fontsel/default.nix         | 2 +-
- pkgs/applications/networking/esniper/default.nix       | 2 +-
- pkgs/applications/science/math/maxima/default.nix      | 2 +-
- pkgs/applications/science/misc/motu-client/default.nix | 4 ++--
- pkgs/development/compilers/fpc/default.upstream        | 2 +-
- pkgs/development/interpreters/lush/default.upstream    | 2 +-
- pkgs/development/interpreters/regina/default.upstream  | 2 +-
- pkgs/development/libraries/judy/default.nix            | 2 +-
- pkgs/development/libraries/libe-book/default.upstream  | 2 +-
- pkgs/development/libraries/libmwaw/default.upstream    | 2 +-
- pkgs/development/libraries/libodfgen/default.upstream  | 2 +-
- pkgs/development/libraries/librevenge/default.upstream | 2 +-
- pkgs/development/libraries/tinyxml/2.6.2.nix           | 2 +-
- pkgs/development/python-modules/mmpython/default.nix   | 2 +-
- pkgs/games/gltron/default.nix                          | 2 +-
- pkgs/games/quantumminigolf/default.upstream            | 2 +-
- pkgs/games/soi/default.nix                             | 2 +-
- pkgs/os-specific/linux/conspy/default.upstream         | 2 +-
- pkgs/servers/dict/dictd-db.nix                         | 6 +++---
- pkgs/servers/p910nd/default.nix                        | 2 +-
- pkgs/tools/graphics/asymptote/default.upstream         | 2 +-
- pkgs/tools/graphics/dmtx-utils/default.upstream        | 2 +-
- pkgs/tools/graphics/scanbd/default.nix                 | 2 +-
- pkgs/tools/text/poedit/default.nix                     | 2 +-
+ pkgs/applications/audio/mi2ly/default.nix         | 2 +-
+ pkgs/applications/audio/mi2ly/default.upstream    | 2 +-
+ pkgs/applications/audio/mimms/default.nix         | 2 +-
+ pkgs/applications/editors/emacs-modes/bbdb/3.nix  | 2 +-
+ pkgs/applications/editors/leafpad/default.nix     | 2 +-
+ pkgs/applications/misc/devilspie2/default.nix     | 2 +-
+ pkgs/applications/misc/xlog/default.nix           | 2 +-
+ pkgs/development/compilers/gcl/2.6.13-pre.nix     | 2 +-
+ pkgs/development/interpreters/guile/1.8.nix       | 2 +-
+ pkgs/development/interpreters/guile/2.0.nix       | 2 +-
+ pkgs/development/libraries/gnu-config/default.nix | 6 +++---
+ pkgs/development/libraries/gnutls-kdh/generic.nix | 2 +-
+ pkgs/development/libraries/gsl/gsl-1_16.nix       | 2 +-
+ pkgs/development/libraries/readline/6.2.nix       | 2 +-
+ pkgs/development/libraries/readline/6.3.nix       | 2 +-
+ pkgs/development/libraries/readline/7.0.nix       | 2 +-
+ pkgs/development/misc/avr/libc/default.nix        | 2 +-
+ pkgs/development/tools/gnulib/default.nix         | 2 +-
+ pkgs/development/tools/java/fastjar/default.nix   | 2 +-
+ pkgs/development/tools/misc/cppi/default.nix      | 2 +-
+ pkgs/games/cuyo/default.nix                       | 2 +-
+ pkgs/games/liquidwar/5.nix                        | 2 +-
+ pkgs/tools/backup/store-backup/default.nix        | 2 +-
+ pkgs/tools/inputmethods/m17n-db/default.nix       | 2 +-
+ pkgs/tools/inputmethods/m17n-lib/default.nix      | 2 +-
+ pkgs/tools/inputmethods/m17n-lib/otf.nix          | 2 +-
+ pkgs/tools/text/gnupatch/default.nix              | 2 +-
+ pkgs/top-level/all-packages.nix                   | 4 ++--
  28 files changed, 31 insertions(+), 31 deletions(-)
 
-diff --git a/pkgs/applications/audio/faust/faust1.nix b/pkgs/applications/audio/faust/faust1.nix
-index bf5bb7815856..6e47d921d345 100644
---- a/pkgs/applications/audio/faust/faust1.nix
-+++ b/pkgs/applications/audio/faust/faust1.nix
-@@ -18,7 +18,7 @@ let
+diff --git a/pkgs/applications/audio/mi2ly/default.nix b/pkgs/applications/audio/mi2ly/default.nix
+index 4dfc7b13046e..58c1690a9bb0 100644
+--- a/pkgs/applications/audio/mi2ly/default.nix
++++ b/pkgs/applications/audio/mi2ly/default.nix
+@@ -6,7 +6,7 @@ let
+     version="0.12";
+     name="${baseName}-${version}";
+     hash="1b14zcwlvnxhjxr3ymyzg0mg4sbijkinzpxm641s859jxcgylmll";
+-    url="http://download.savannah.gnu.org/releases/mi2ly/mi2ly.0.12.tar.bz2";
++    url="https://download.savannah.gnu.org/releases/mi2ly/mi2ly.0.12.tar.bz2";
+     sha256="1b14zcwlvnxhjxr3ymyzg0mg4sbijkinzpxm641s859jxcgylmll";
+   };
+   buildInputs = [
+diff --git a/pkgs/applications/audio/mi2ly/default.upstream b/pkgs/applications/audio/mi2ly/default.upstream
+index 131f0e3a71d6..0b2607989aa2 100644
+--- a/pkgs/applications/audio/mi2ly/default.upstream
++++ b/pkgs/applications/audio/mi2ly/default.upstream
+@@ -1,3 +1,3 @@
+-url http://download.savannah.gnu.org/releases/mi2ly/
++url https://download.savannah.gnu.org/releases/mi2ly/
+ ensure_choice
+ version '.*/mi2ly[.]([0-9.]+)[.]tar.*' '\1'
+diff --git a/pkgs/applications/audio/mimms/default.nix b/pkgs/applications/audio/mimms/default.nix
+index b9b840682d74..2d301a8b6a96 100644
+--- a/pkgs/applications/audio/mimms/default.nix
++++ b/pkgs/applications/audio/mimms/default.nix
+@@ -5,7 +5,7 @@ pythonPackages.buildPythonApplication rec {
+   version = "3.2";
+ 
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/mimms/mimms-${version}.tar.bz2";
++    url = "https://download.savannah.gnu.org/releases/mimms/mimms-${version}.tar.bz2";
+     sha256 = "0zmcd670mpq85cs3nvdq3i805ba0d1alqahfy1m9cpf7kxrivfml";
+   };
+ 
+diff --git a/pkgs/applications/editors/emacs-modes/bbdb/3.nix b/pkgs/applications/editors/emacs-modes/bbdb/3.nix
+index 15ffece1c048..d20ab53bf7e1 100644
+--- a/pkgs/applications/editors/emacs-modes/bbdb/3.nix
++++ b/pkgs/applications/editors/emacs-modes/bbdb/3.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "bbdb-3.1.2";
+ 
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/bbdb/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/bbdb/${name}.tar.gz";
+     sha256 = "1gs16bbpiiy01w9pyg12868r57kx1v3hnw04gmqsmpc40l1hyy05";
+   };
+ 
+diff --git a/pkgs/applications/editors/leafpad/default.nix b/pkgs/applications/editors/leafpad/default.nix
+index dd3fb542da7c..c3b46cf61df8 100644
+--- a/pkgs/applications/editors/leafpad/default.nix
++++ b/pkgs/applications/editors/leafpad/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   version = "0.8.18.1";
+   name = "leafpad-${version}";
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/leafpad/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/leafpad/${name}.tar.gz";
+     sha256 = "0b0az2wvqgvam7w0ns1j8xp2llslm1rx6h7zcsy06a7j0yp257cm";
+   };
+ 
+diff --git a/pkgs/applications/misc/devilspie2/default.nix b/pkgs/applications/misc/devilspie2/default.nix
+index 1ea45c3574a5..4fb9ca5fa713 100644
+--- a/pkgs/applications/misc/devilspie2/default.nix
++++ b/pkgs/applications/misc/devilspie2/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "0.43";
+ 
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/devilspie2/devilspie2_${version}-src.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/devilspie2/devilspie2_${version}-src.tar.gz";
+     sha256 = "0a7qjl2qd4099kkkbwa1y2fk48s21jlr409lf9mij7mlc9yc3zzc";
+   };
+ 
+diff --git a/pkgs/applications/misc/xlog/default.nix b/pkgs/applications/misc/xlog/default.nix
+index 4f7a7c3a75af..c0b0ef63369f 100644
+--- a/pkgs/applications/misc/xlog/default.nix
++++ b/pkgs/applications/misc/xlog/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   version = "2.0.15";
+   
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/xlog/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/xlog/${name}.tar.gz";
+     sha256 = "0an883wqw3zwpw8nqinm9cb17hp2xw9vf603k4l2345p61jqdw2j";
+   };
+ 
+diff --git a/pkgs/development/compilers/gcl/2.6.13-pre.nix b/pkgs/development/compilers/gcl/2.6.13-pre.nix
+index 71a6eaa8db8d..1e8bdbd4e68f 100644
+--- a/pkgs/development/compilers/gcl/2.6.13-pre.nix
++++ b/pkgs/development/compilers/gcl/2.6.13-pre.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchgit {
+     sha256 = "0vpxb6z5g9fjavrgx8gz8fsjvskfz64f63qibh5s00fvvndlwi88";
+-    url = "http://git.savannah.gnu.org/r/gcl.git";
++    url = "https://git.savannah.gnu.org/r/gcl.git";
+     rev = "refs/tags/Version_2_6_13pre50";
+   };
+ 
+diff --git a/pkgs/development/interpreters/guile/1.8.nix b/pkgs/development/interpreters/guile/1.8.nix
+index 13a0d45dbe41..6a97c3973975 100644
+--- a/pkgs/development/interpreters/guile/1.8.nix
++++ b/pkgs/development/interpreters/guile/1.8.nix
+@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
+   # One test fails.
+   # ERROR: file: "libtest-asmobs", message: "file not found"
+   # This is fixed here:
+-  # <http://git.savannah.gnu.org/cgit/guile.git/commit/?h=branch_release-1-8&id=a0aa1e5b69d6ef0311aeea8e4b9a94eae18a1aaf>.
++  # <https://git.savannah.gnu.org/cgit/guile.git/commit/?h=branch_release-1-8&id=a0aa1e5b69d6ef0311aeea8e4b9a94eae18a1aaf>.
+   doCheck = false;
+   doInstallCheck = doCheck;
+ 
+diff --git a/pkgs/development/interpreters/guile/2.0.nix b/pkgs/development/interpreters/guile/2.0.nix
+index ea34fd61f3b7..921f4b03abc4 100644
+--- a/pkgs/development/interpreters/guile/2.0.nix
++++ b/pkgs/development/interpreters/guile/2.0.nix
+@@ -41,7 +41,7 @@
+   patches = [ ./disable-gc-sensitive-tests.patch ./eai_system.patch ./clang.patch
+     (fetchpatch {
+       # Fixes stability issues with 00-repl-server.test
+-      url = "http://git.savannah.gnu.org/cgit/guile.git/patch/?id=2fbde7f02adb8c6585e9baf6e293ee49cd23d4c4";
++      url = "https://git.savannah.gnu.org/cgit/guile.git/patch/?id=2fbde7f02adb8c6585e9baf6e293ee49cd23d4c4";
+       sha256 = "0p6c1lmw1iniq03z7x5m65kg3lq543kgvdb4nrxsaxjqf3zhl77v";
+     })
+     ./riscv.patch
+diff --git a/pkgs/development/libraries/gnu-config/default.nix b/pkgs/development/libraries/gnu-config/default.nix
+index a14d7486e96f..3f0fcafa4475 100644
+--- a/pkgs/development/libraries/gnu-config/default.nix
++++ b/pkgs/development/libraries/gnu-config/default.nix
+@@ -5,11 +5,11 @@ let
+ 
+   # Don't use fetchgit as this is needed during Aarch64 bootstrapping
+   configGuess = fetchurl {
+-    url = "http://git.savannah.gnu.org/cgit/config.git/plain/config.guess?id=${rev}";
++    url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.guess?id=${rev}";
+     sha256 = "1bb8z1wzjs81p9qrvji4bc2a8zyxjinz90k8xq7sxxdp6zrmq1sv";
+   };
+   configSub = fetchurl {
+-    url = "http://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
++    url = "https://git.savannah.gnu.org/cgit/config.git/plain/config.sub?id=${rev}";
+     sha256 = "00dn5i2cp4iqap5vr368r5ifrgcjfq5pr97i4dkkdbha1han5hsc";
+   };
+ in
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
    meta = with stdenv.lib; {
-     homepage = http://faust.grame.fr/;
--    downloadPage = http://sourceforge.net/projects/faudiostream/files/;
-+    downloadPage = https://sourceforge.net/projects/faudiostream/files/;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ magnetophon pmahoney ];
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index cfb37e5761a7..383d2deb10bb 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -27,7 +27,7 @@ let
+     description = "Attempt to guess a canonical system name";
+-    homepage = http://savannah.gnu.org/projects/config;
++    homepage = https://savannah.gnu.org/projects/config;
+     license = licenses.gpl3;
+     # In addition to GPLv3:
+     #   As a special exception to the GNU General Public License, if you
+diff --git a/pkgs/development/libraries/gnutls-kdh/generic.nix b/pkgs/development/libraries/gnutls-kdh/generic.nix
+index a81cd91fdc76..d1d3c8575b0f 100644
+--- a/pkgs/development/libraries/gnutls-kdh/generic.nix
++++ b/pkgs/development/libraries/gnutls-kdh/generic.nix
+@@ -47,7 +47,7 @@ stdenv.mkDerivation {
+     [ "--enable-guile" "--with-guile-site-dir=\${out}/share/guile/site" ];
  
-   meta = with stdenv.lib; {
-     homepage = http://faust.grame.fr/;
--    downloadPage = http://sourceforge.net/projects/faudiostream/files/;
-+    downloadPage = https://sourceforge.net/projects/faudiostream/files/;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ magnetophon pmahoney ];
-diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
-index 818183b9852b..f17f5a9a26a4 100644
---- a/pkgs/applications/editors/textadept/default.nix
-+++ b/pkgs/applications/editors/textadept/default.nix
-@@ -64,7 +64,7 @@ let
-   gtdialog_url   = "http://foicica.com/gtdialog/download/" + gtdialog_zip;
-   lspawn_url     = "http://foicica.com/lspawn/download/" + lspawn_zip;
- 
--  scintilla_url  = "http://prdownloads.sourceforge.net/scintilla/" + scintilla_tgz;
-+  scintilla_url  = "mirror://sourceforge/scintilla/" + scintilla_tgz;
-   lua_url        = "http://www.lua.org/ftp/" + lua_tgz;
-   lpeg_url       = "http://www.inf.puc-rio.br/~roberto/lpeg/" + lpeg_tgz;
-   lfs_url        = "https://github.com/keplerproject/luafilesystem/archive/" + lfs_zip;
-diff --git a/pkgs/applications/misc/eaglemode/default.nix b/pkgs/applications/misc/eaglemode/default.nix
-index b08ce5baa5b6..0404ef8ce220 100644
---- a/pkgs/applications/misc/eaglemode/default.nix
-+++ b/pkgs/applications/misc/eaglemode/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   # trick on NIX_LDFLAGS and dontPatchELF to make it find them.
-   # I use 'yes y' to skip a build error linking with xineLib,
-   # because xine stopped exporting "_x_vo_new_port"
--  #  http://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
-+  #  https://sourceforge.net/projects/eaglemode/forums/forum/808824/topic/5115261
-   buildPhase = ''
-     export NIX_LDFLAGS="$NIX_LDFLAGS -lXxf86vm -lXext"
-     perl make.pl build
-diff --git a/pkgs/applications/misc/gtk2fontsel/default.nix b/pkgs/applications/misc/gtk2fontsel/default.nix
-index 347d76860ef1..cf409b4c185f 100644
---- a/pkgs/applications/misc/gtk2fontsel/default.nix
-+++ b/pkgs/applications/misc/gtk2fontsel/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-       Trivial, but useful nonetheless.
+   # Build of the Guile bindings is not parallel-safe.  See
+-  # <http://git.savannah.gnu.org/cgit/gnutls.git/commit/?id=330995a920037b6030ec0282b51dde3f8b493cad>
++  # <https://github.com/arpa2/gnutls-kdh/commit/330995a920037b6030ec0282b51dde3f8b493cad>
+   # for the actual fix.  Also an apparent race in the generation of
+   # systemkey-args.h.
+   enableParallelBuilding = false;
+diff --git a/pkgs/development/libraries/gsl/gsl-1_16.nix b/pkgs/development/libraries/gsl/gsl-1_16.nix
+index ede2b51c5599..577b05abeff5 100644
+--- a/pkgs/development/libraries/gsl/gsl-1_16.nix
++++ b/pkgs/development/libraries/gsl/gsl-1_16.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+     ./disable-fma.patch # http://lists.gnu.org/archive/html/bug-gsl/2011-11/msg00019.html
+     (fetchpatch {
+       name = "bug-39055.patch";
+-      url = "http://git.savannah.gnu.org/cgit/gsl.git/patch/?id=9cc12d";
++      url = "https://git.savannah.gnu.org/cgit/gsl.git/patch/?id=9cc12d";
+       sha256 = "1bmrmihi28cly9g9pq54kkix2jy59y7cd7h5fw4v1c7h5rc2qvs8";
+     })
+   ];
+diff --git a/pkgs/development/libraries/readline/6.2.nix b/pkgs/development/libraries/readline/6.2.nix
+index e97b31896c1d..54aa42439d97 100644
+--- a/pkgs/development/libraries/readline/6.2.nix
++++ b/pkgs/development/libraries/readline/6.2.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (rec {
+       desire its capabilities.
      '';
-     homepage = http://gtk2fontsel.sourceforge.net/;
--    downloadPage = http://sourceforge.net/projects/gtk2fontsel/;
-+    downloadPage = https://sourceforge.net/projects/gtk2fontsel/;
-     license = licenses.gpl2;
-     maintainers = [ maintainers.prikhi ];
-     platforms = platforms.linux;
-diff --git a/pkgs/applications/networking/esniper/default.nix b/pkgs/applications/networking/esniper/default.nix
-index ca4d8f2f49fe..87e0584c931e 100644
---- a/pkgs/applications/networking/esniper/default.nix
-+++ b/pkgs/applications/networking/esniper/default.nix
+ 
+-    homepage = http://savannah.gnu.org/projects/readline/;
++    homepage = https://savannah.gnu.org/projects/readline/;
+ 
+     license = stdenv.lib.licenses.gpl3Plus;
+ 
+diff --git a/pkgs/development/libraries/readline/6.3.nix b/pkgs/development/libraries/readline/6.3.nix
+index cfa70f423db3..cbe6c083cb44 100644
+--- a/pkgs/development/libraries/readline/6.3.nix
++++ b/pkgs/development/libraries/readline/6.3.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+       desire its capabilities.
+     '';
+ 
+-    homepage = http://savannah.gnu.org/projects/readline/;
++    homepage = https://savannah.gnu.org/projects/readline/;
+ 
+     license = licenses.gpl3Plus;
+ 
+diff --git a/pkgs/development/libraries/readline/7.0.nix b/pkgs/development/libraries/readline/7.0.nix
+index 9c0c3d31b4b6..e96b4f1ebe27 100644
+--- a/pkgs/development/libraries/readline/7.0.nix
++++ b/pkgs/development/libraries/readline/7.0.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
+       desire its capabilities.
+     '';
+ 
+-    homepage = http://savannah.gnu.org/projects/readline/;
++    homepage = https://savannah.gnu.org/projects/readline/;
+ 
+     license = licenses.gpl3Plus;
+ 
+diff --git a/pkgs/development/misc/avr/libc/default.nix b/pkgs/development/misc/avr/libc/default.nix
+index 05790a81e658..4527a8700f6e 100644
+--- a/pkgs/development/misc/avr/libc/default.nix
++++ b/pkgs/development/misc/avr/libc/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation {
+   name = "avr-libc-${version}";
+ 
+   src = fetchurl {
+-    url = http://download.savannah.gnu.org/releases/avr-libc/avr-libc-2.0.0.tar.bz2;
++    url = https://download.savannah.gnu.org/releases/avr-libc/avr-libc-2.0.0.tar.bz2;
+     sha256 = "15svr2fx8j6prql2il2fc0ppwlv50rpmyckaxx38d3gxxv97zpdj";
+   };
+ 
+diff --git a/pkgs/development/tools/gnulib/default.nix b/pkgs/development/tools/gnulib/default.nix
+index f7aad74cf9b5..a545e715ea64 100644
+--- a/pkgs/development/tools/gnulib/default.nix
++++ b/pkgs/development/tools/gnulib/default.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation {
+   name = "gnulib-20180226";
+ 
+   src = fetchgit {
+-    url = "http://git.savannah.gnu.org/r/gnulib.git";
++    url = "https://git.savannah.gnu.org/r/gnulib.git";
+     rev = "0bec5d56c6938c2f28417bb5fd1c4b05ea2e7d28";
+     sha256 = "0sifr3bkmhyr5s6ljgfyr0fw6w49ajf11rlp1r797f3r3r6j9w4k";
+   };
+diff --git a/pkgs/development/tools/java/fastjar/default.nix b/pkgs/development/tools/java/fastjar/default.nix
+index 8469b1b1272e..403bfeabfd05 100644
+--- a/pkgs/development/tools/java/fastjar/default.nix
++++ b/pkgs/development/tools/java/fastjar/default.nix
+@@ -5,7 +5,7 @@ let version = "0.98"; in
+     name = "fastjar-${version}";
+ 
+     src = fetchurl {
+-      url = "http://download.savannah.gnu.org/releases/fastjar/fastjar-${version}.tar.gz";
++      url = "https://download.savannah.gnu.org/releases/fastjar/fastjar-${version}.tar.gz";
+       sha256 = "0iginbz2m15hcsa3x4y7v3mhk54gr1r7m3ghx0pg4n46vv2snmpi";
+     };
+ 
+diff --git a/pkgs/development/tools/misc/cppi/default.nix b/pkgs/development/tools/misc/cppi/default.nix
+index 148c08d9c866..e4d123dece1d 100644
+--- a/pkgs/development/tools/misc/cppi/default.nix
++++ b/pkgs/development/tools/misc/cppi/default.nix
 @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ openssl curl ];
- 
-   # Add support for CURL_CA_BUNDLE variable.
--  # Fix <http://sourceforge.net/p/esniper/bugs/648/>.
-+  # Fix <https://sourceforge.net/p/esniper/bugs/648/>.
-   patches = [ ./find-ca-bundle.patch ];
- 
-   postInstall = ''
-diff --git a/pkgs/applications/science/math/maxima/default.nix b/pkgs/applications/science/math/maxima/default.nix
-index 892b9d9520e3..9f6e281849d6 100644
---- a/pkgs/applications/science/math/maxima/default.nix
-+++ b/pkgs/applications/science/math/maxima/default.nix
-@@ -77,7 +77,7 @@ stdenv.mkDerivation ({
- 
-   # Failures in the regression test suite won't abort the build process. We run
-   # the suite only so that potential errors show up in the build log. See also:
--  # http://sourceforge.net/tracker/?func=detail&aid=3365831&group_id=4933&atid=104933.
-+  # https://sourceforge.net/tracker/?func=detail&aid=3365831&group_id=4933&atid=104933.
    doCheck = true;
  
-   enableParallelBuilding = true;
-diff --git a/pkgs/applications/science/misc/motu-client/default.nix b/pkgs/applications/science/misc/motu-client/default.nix
-index 0994bb1ca38d..d4367ef7e2d3 100644
---- a/pkgs/applications/science/misc/motu-client/default.nix
-+++ b/pkgs/applications/science/misc/motu-client/default.nix
-@@ -12,10 +12,10 @@ python27Packages.buildPythonApplication rec {
-     homepage = https://github.com/quiet-oceans/motuclient-setuptools;
-     description = "CLI to query oceanographic data to Motu servers";
-     longDescription = ''
--      Access data from (motu)[http://sourceforge.net/projects/cls-motu/] servers.
-+      Access data from (motu)[https://sourceforge.net/projects/cls-motu/] servers.
-       This is a refactored fork of the original release in order to simplify integration,
-       deployment and packaging. Upstream code can be found at
--      http://sourceforge.net/projects/cls-motu/ .
-+      https://sourceforge.net/projects/cls-motu/ .
-     '';
-     license = licenses.lgpl3Plus;
-     maintainers = [ maintainers.lsix ];
-diff --git a/pkgs/development/compilers/fpc/default.upstream b/pkgs/development/compilers/fpc/default.upstream
-index 7c11fb4761e1..9f16c1b645cd 100644
---- a/pkgs/development/compilers/fpc/default.upstream
-+++ b/pkgs/development/compilers/fpc/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/freepascal/files/Source/
-+url https://sourceforge.net/projects/freepascal/files/Source/
- SF_version_dir
- version_link 'fpcbuild-[0-9.]+[.]tar[.]gz/download$'
- SF_redirect
-diff --git a/pkgs/development/interpreters/lush/default.upstream b/pkgs/development/interpreters/lush/default.upstream
-index 4a94595f7723..8a8b08fcd68a 100644
---- a/pkgs/development/interpreters/lush/default.upstream
-+++ b/pkgs/development/interpreters/lush/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/lush/files/lush2/
-+url https://sourceforge.net/projects/lush/files/lush2/
- version_link '[.]tar[.]gz/download$'
- SF_redirect
- minimize_overwrite
-diff --git a/pkgs/development/interpreters/regina/default.upstream b/pkgs/development/interpreters/regina/default.upstream
-index 7b3c6905a1ca..481d9848f830 100644
---- a/pkgs/development/interpreters/regina/default.upstream
-+++ b/pkgs/development/interpreters/regina/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/regina-rexx/files/regina-rexx/
-+url https://sourceforge.net/projects/regina-rexx/files/regina-rexx/
- SF_version_dir
- SF_version_tarball
- SF_redirect
-diff --git a/pkgs/development/libraries/judy/default.nix b/pkgs/development/libraries/judy/default.nix
-index 1e687ff722b3..01ba605b506c 100644
---- a/pkgs/development/libraries/judy/default.nix
-+++ b/pkgs/development/libraries/judy/default.nix
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
+   meta = {
+-    homepage = http://savannah.gnu.org/projects/cppi/;
++    homepage = https://savannah.gnu.org/projects/cppi/;
+ 
+     description = "A C preprocessor directive indenter";
+ 
+diff --git a/pkgs/games/cuyo/default.nix b/pkgs/games/cuyo/default.nix
+index 69c7adfd284c..19d857a8e78c 100644
+--- a/pkgs/games/cuyo/default.nix
++++ b/pkgs/games/cuyo/default.nix
+@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
+   version = "2.1.0";
+   
+   src = fetchurl {
+-     url = http://download.savannah.gnu.org/releases/cuyo/cuyo-2.1.0.tar.gz;
++     url = https://download.savannah.gnu.org/releases/cuyo/cuyo-2.1.0.tar.gz;
+      sha256 = "17yqv924x7yvwix7yz9jdhgyar8lzdhqvmpvv0any8rdkajhj23c";
+      };
+ 
+diff --git a/pkgs/games/liquidwar/5.nix b/pkgs/games/liquidwar/5.nix
+index dfb2934cf775..d748c96da242 100644
+--- a/pkgs/games/liquidwar/5.nix
++++ b/pkgs/games/liquidwar/5.nix
+@@ -3,7 +3,7 @@ stdenv.mkDerivation rec {
+   version = "5.6.4";
+   name = "liquidwar5-${version}";
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/liquidwar/liquidwar-${version}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/liquidwar/liquidwar-${version}.tar.gz";
+     sha256 = "18wkbfzp07yckg05b5gjy67rw06z9lxp0hzg0zwj7rz8i12jxi9j";
    };
  
-   # gcc 4.8 optimisations break judy.
--  # http://sourceforge.net/p/judy/mailman/message/31995144/
-+  # https://sourceforge.net/p/judy/mailman/message/31995144/
-   preConfigure = stdenv.lib.optionalString stdenv.cc.isGNU ''
-     configureFlagsArray+=("CFLAGS=-fno-strict-aliasing -fno-aggressive-loop-optimizations")
-   '';
-diff --git a/pkgs/development/libraries/libe-book/default.upstream b/pkgs/development/libraries/libe-book/default.upstream
-index 30a6d3907877..a06a9af99bb4 100644
---- a/pkgs/development/libraries/libe-book/default.upstream
-+++ b/pkgs/development/libraries/libe-book/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/libebook/files/
-+url https://sourceforge.net/projects/libebook/files/
- SF_version_dir libe-book-
- version_link '[.]tar.xz/download$'
- SF_redirect
-diff --git a/pkgs/development/libraries/libmwaw/default.upstream b/pkgs/development/libraries/libmwaw/default.upstream
-index 0db6d23a52f1..bcfb53770e1e 100644
---- a/pkgs/development/libraries/libmwaw/default.upstream
-+++ b/pkgs/development/libraries/libmwaw/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/libmwaw/files/libmwaw/
-+url https://sourceforge.net/projects/libmwaw/files/libmwaw/
- SF_version_dir libmwaw-
- version_link '[.]tar.xz/download$'
- SF_redirect
-diff --git a/pkgs/development/libraries/libodfgen/default.upstream b/pkgs/development/libraries/libodfgen/default.upstream
-index 44f66561bd81..bd78e974e42f 100644
---- a/pkgs/development/libraries/libodfgen/default.upstream
-+++ b/pkgs/development/libraries/libodfgen/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/libwpd/files/libodfgen/
-+url https://sourceforge.net/projects/libwpd/files/libodfgen/
- SF_version_dir libodfgen-
- version_link '[.]tar.xz/download$'
- SF_redirect
-diff --git a/pkgs/development/libraries/librevenge/default.upstream b/pkgs/development/libraries/librevenge/default.upstream
-index 48b678a392a4..78e47f83433f 100644
---- a/pkgs/development/libraries/librevenge/default.upstream
-+++ b/pkgs/development/libraries/librevenge/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/libwpd/files/librevenge/
-+url https://sourceforge.net/projects/libwpd/files/librevenge/
- SF_version_dir librevenge-
- version_link '[.]tar.xz/download$'
- SF_redirect
-diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
-index 2ec9c57e2411..d61076e569bc 100644
---- a/pkgs/development/libraries/tinyxml/2.6.2.nix
-+++ b/pkgs/development/libraries/tinyxml/2.6.2.nix
-@@ -15,7 +15,7 @@ in stdenv.mkDerivation {
-     # add pkgconfig file
-     ./2.6.2-add-pkgconfig.patch
- 
--    # http://sourceforge.net/tracker/index.php?func=detail&aid=3031828&group_id=13559&atid=313559
-+    # https://sourceforge.net/tracker/index.php?func=detail&aid=3031828&group_id=13559&atid=313559
-     ./2.6.2-entity.patch
- 
-     # Use CC, CXX, and LD from environment
-diff --git a/pkgs/development/python-modules/mmpython/default.nix b/pkgs/development/python-modules/mmpython/default.nix
-index c35b2e35cfb8..0a41b6e3c87d 100644
---- a/pkgs/development/python-modules/mmpython/default.nix
-+++ b/pkgs/development/python-modules/mmpython/default.nix
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
-   pname = "mmpython";
+diff --git a/pkgs/tools/backup/store-backup/default.nix b/pkgs/tools/backup/store-backup/default.nix
+index 3dbf138ed57b..4f8c234b752f 100644
+--- a/pkgs/tools/backup/store-backup/default.nix
++++ b/pkgs/tools/backup/store-backup/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ perl makeWrapper ];
  
    src = fetchurl {
--    url = http://sourceforge.net/projects/mmpython/files/latest/download;
-+    url = https://sourceforge.net/projects/mmpython/files/latest/download;
-     sha256 = "1b7qfad3shgakj37gcj1b9h78j1hxlz6wp9k7h76pb4sq4bfyihy";
-     name = "${pname}-${version}.tar.gz";
+-    url = "http://download.savannah.gnu.org/releases/storebackup/storeBackup-${version}.tar.bz2";
++    url = "https://download.savannah.gnu.org/releases/storebackup/storeBackup-${version}.tar.bz2";
+     sha256 = "0y4gzssc93x6y93mjsxm5b5cdh68d7ffa43jf6np7s7c99xxxz78";
    };
-diff --git a/pkgs/games/gltron/default.nix b/pkgs/games/gltron/default.nix
-index 610fba5057d0..bd3ae0b2e123 100644
---- a/pkgs/games/gltron/default.nix
-+++ b/pkgs/games/gltron/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./gentoo-prototypes.patch ];
  
-   postPatch = ''
--     # Fix http://sourceforge.net/p/gltron/bugs/15
-+     # Fix https://sourceforge.net/p/gltron/bugs/15
-      sed -i /__USE_MISC/d lua/src/lib/liolib.c
-   '';
- 
-diff --git a/pkgs/games/quantumminigolf/default.upstream b/pkgs/games/quantumminigolf/default.upstream
-index 813c3643a3cc..a994bb1a6cbe 100644
---- a/pkgs/games/quantumminigolf/default.upstream
-+++ b/pkgs/games/quantumminigolf/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/quantumminigolf/files/quantumminigolf/
-+url https://sourceforge.net/projects/quantumminigolf/files/quantumminigolf/
- SF_version_dir
- version_link '[.]tar[.][^.]+/download$'
- SF_redirect
-diff --git a/pkgs/games/soi/default.nix b/pkgs/games/soi/default.nix
-index 8d102e98433b..7f9f49f363a8 100644
---- a/pkgs/games/soi/default.nix
-+++ b/pkgs/games/soi/default.nix
-@@ -23,6 +23,6 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ raskin ];
-     platforms = platforms.linux;
-     license = licenses.free;
--    downloadPage = http://sourceforge.net/projects/soi/files/;
-+    downloadPage = https://sourceforge.net/projects/soi/files/;
-   };
- }
-diff --git a/pkgs/os-specific/linux/conspy/default.upstream b/pkgs/os-specific/linux/conspy/default.upstream
-index 3eeacf34694e..3f9ff3e4a820 100644
---- a/pkgs/os-specific/linux/conspy/default.upstream
-+++ b/pkgs/os-specific/linux/conspy/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/conspy/files/
-+url https://sourceforge.net/projects/conspy/files/
- version_link 'conspy-[-0-9.]+/$'
- version_link '[-0-9.]+[.]tar[.][a-z0-9]+/download$'
- SF_redirect
-diff --git a/pkgs/servers/dict/dictd-db.nix b/pkgs/servers/dict/dictd-db.nix
-index 70cd362c5ea3..065218a5b95d 100644
---- a/pkgs/servers/dict/dictd-db.nix
-+++ b/pkgs/servers/dict/dictd-db.nix
-@@ -29,15 +29,15 @@ let
-    };
- in rec {
-   deu2eng = makeDictdDBFreedict (fetchurl {
--    url = http://prdownloads.sourceforge.net/freedict/deu-eng.tar.gz;
-+    url = mirror://sourceforge/freedict/deu-eng.tar.gz;
-     sha256 = "0dqrhv04g4f5s84nbgisgcfwk5x0rpincif0yfhfh4sc1bsvzsrb";
-   }) "deu-eng" "de_DE";
-   eng2deu = makeDictdDBFreedict (fetchurl {
--    url = http://prdownloads.sourceforge.net/freedict/eng-deu.tar.gz;
-+    url = mirror://sourceforge/freedict/eng-deu.tar.gz;
-     sha256 = "01x12p72sa3071iff3jhzga8588440f07zr56r3x98bspvdlz73r";
-   }) "eng-deu" "en_EN";
-   nld2eng = makeDictdDBFreedict (fetchurl {
--    url = http://prdownloads.sourceforge.net/freedict/nld-eng.tar.gz;
-+    url = mirror://sourceforge/freedict/nld-eng.tar.gz;
-     sha256 = "1vhw81pphb64fzsjvpzsnnyr34ka2fxizfwilnxyjcmpn9360h07";
-   }) "nld-eng" "nl_NL";
-   eng2nld =  makeDictdDBFreedict (fetchurl {
-diff --git a/pkgs/servers/p910nd/default.nix b/pkgs/servers/p910nd/default.nix
-index bcf1255ff4a9..1f58c309aa5e 100644
---- a/pkgs/servers/p910nd/default.nix
-+++ b/pkgs/servers/p910nd/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-       this protocol and the syntax is lp=remotehost%9100 in /etc/printcap.
-     '';
-     homepage = http://p910nd.sourceforge.net/;
--    downloadPage = http://sourceforge.net/projects/p910nd/;
-+    downloadPage = https://sourceforge.net/projects/p910nd/;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-   };
-diff --git a/pkgs/tools/graphics/asymptote/default.upstream b/pkgs/tools/graphics/asymptote/default.upstream
-index 3739390fd1d3..e86d81ba4435 100644
---- a/pkgs/tools/graphics/asymptote/default.upstream
-+++ b/pkgs/tools/graphics/asymptote/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/asymptote/files/
-+url https://sourceforge.net/projects/asymptote/files/
- SF_version_dir
- version_link 'src[.]tgz/download$'
- SF_redirect
-diff --git a/pkgs/tools/graphics/dmtx-utils/default.upstream b/pkgs/tools/graphics/dmtx-utils/default.upstream
-index 8768681642e5..2bb7fe31bf7c 100644
---- a/pkgs/tools/graphics/dmtx-utils/default.upstream
-+++ b/pkgs/tools/graphics/dmtx-utils/default.upstream
-@@ -1,4 +1,4 @@
--url http://sourceforge.net/projects/libdmtx/files/libdmtx/
-+url https://sourceforge.net/projects/libdmtx/files/libdmtx/
- SF_version_dir
- version_link 'dmtx-utils-.*[.]tar[.][a-z0-9]+/download$'
- SF_redirect
-diff --git a/pkgs/tools/graphics/scanbd/default.nix b/pkgs/tools/graphics/scanbd/default.nix
-index 402628f0fc8f..5dbbd20cd827 100644
---- a/pkgs/tools/graphics/scanbd/default.nix
-+++ b/pkgs/tools/graphics/scanbd/default.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation rec {
-       scanbuttond project. 
-     '';
-     homepage = http://scanbd.sourceforge.net/;
--    downloadPage = http://sourceforge.net/projects/scanbd/;
-+    downloadPage = https://sourceforge.net/projects/scanbd/;
-     license = licenses.gpl2Plus;
-     platforms = platforms.linux;
-   };
-diff --git a/pkgs/tools/text/poedit/default.nix b/pkgs/tools/text/poedit/default.nix
-index 5ed59ff12c36..53d8cf8a8a24 100644
---- a/pkgs/tools/text/poedit/default.nix
-+++ b/pkgs/tools/text/poedit/default.nix
+diff --git a/pkgs/tools/inputmethods/m17n-db/default.nix b/pkgs/tools/inputmethods/m17n-db/default.nix
+index ba78f1ba02f8..8732d1a816d1 100644
+--- a/pkgs/tools/inputmethods/m17n-db/default.nix
++++ b/pkgs/tools/inputmethods/m17n-db/default.nix
 @@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
-   name = "poedit-1.5.7";
+   name = "m17n-db-1.8.0";
  
    src = fetchurl {
--    url = "http://prdownloads.sourceforge.net/poedit/${name}.tar.gz";
-+    url = "mirror://sourceforge/poedit/${name}.tar.gz";
-     sha256 = "0y0gbkb1jvp61qhh8sh7ar8849mwirizc42pk57zpxy84an5qlr4";
+-    url = "http://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
+     sha256 = "0vfw7z9i2s9np6nmx1d4dlsywm044rkaqarn7akffmb6bf1j6zv5";
    };
  
+diff --git a/pkgs/tools/inputmethods/m17n-lib/default.nix b/pkgs/tools/inputmethods/m17n-lib/default.nix
+index a4c9006cb24b..baf57ed90498 100644
+--- a/pkgs/tools/inputmethods/m17n-lib/default.nix
++++ b/pkgs/tools/inputmethods/m17n-lib/default.nix
+@@ -3,7 +3,7 @@ stdenv.mkDerivation rec {
+   name = "m17n-lib-1.8.0";
+ 
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
+     sha256 = "0jp61y09xqj10mclpip48qlfhniw8gwy8b28cbzxy8hq8pkwmfkq";
+   };
+ 
+diff --git a/pkgs/tools/inputmethods/m17n-lib/otf.nix b/pkgs/tools/inputmethods/m17n-lib/otf.nix
+index 05231b385dbc..a69f46e9678c 100644
+--- a/pkgs/tools/inputmethods/m17n-lib/otf.nix
++++ b/pkgs/tools/inputmethods/m17n-lib/otf.nix
+@@ -4,7 +4,7 @@ stdenv.mkDerivation rec {
+   name = "libotf-0.9.16";
+ 
+   src = fetchurl {
+-    url = "http://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
++    url = "https://download.savannah.gnu.org/releases/m17n/${name}.tar.gz";
+     sha256 = "0sq6g3xaxw388akws6qrllp3kp2sxgk2dv4j79k6mm52rnihrnv8";
+   };
+ 
+diff --git a/pkgs/tools/text/gnupatch/default.nix b/pkgs/tools/text/gnupatch/default.nix
+index 238dba3a9f1e..edea95d7d691 100644
+--- a/pkgs/tools/text/gnupatch/default.nix
++++ b/pkgs/tools/text/gnupatch/default.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+          more original files, producing patched versions.
+       '';
+ 
+-    homepage = http://savannah.gnu.org/projects/patch;
++    homepage = https://savannah.gnu.org/projects/patch;
+ 
+     license = stdenv.lib.licenses.gpl3Plus;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e21ab50f0ddf..8c2ff2606220 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -294,8 +294,8 @@ with pkgs;
+     ... # For hash agility
+   }@args: fetchzip ({
+     inherit name;
+-    url = "http://git.savannah.gnu.org/cgit/${repo}.git/snapshot/${repo}-${rev}.tar.gz";
+-    meta.homepage = "http://git.savannah.gnu.org/cgit/${repo}.git/";
++    url = "https://git.savannah.gnu.org/cgit/${repo}.git/snapshot/${repo}-${rev}.tar.gz";
++    meta.homepage = "https://git.savannah.gnu.org/cgit/${repo}.git/";
+   } // removeAttrs args [ "repo" "rev" ]) // { inherit rev; };
+ 
+   # gitlab example
