@@ -1,19 +1,27 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio/minio-client: update
-Date: Sat, 01 Dec 2018 09:20:05 +0000
-Message-ID: <51300.c443412573@nixpkgs.nixlore.dev>
-In-Reply-To: <51300@nixpkgs.nixlore.dev>
-References: <51300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texinfo: fix cross compilation
+Date: Sat, 01 Dec 2018 09:39:06 +0000
+Message-ID: <51268.rc238058153@nixpkgs.nixlore.dev>
+In-Reply-To: <51268.rc238043083@nixpkgs.nixlore.dev>
+References: <51268@nixpkgs.nixlore.dev> <51268.rc238043083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51300#issuecomment-443412573
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51268#discussion_r238058153
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(This comment previously said not to merge)
+> diff --git a/pkgs/development/tools/misc/texinfo/texinfo-cross.patch b/pkgs/development/tools/misc/texinfo/texinfo-cross.patch
+> @@ -0,0 +1,29 @@
+> [...]
+> ++AC_PATH_PROG([HELP2MAN], [help2man])
+> + 
+> + AC_PROG_INSTALL
+> + AC_PROG_MAKE_SET
+> +@@ -212,10 +213,12 @@
+> +   # env -i gives this build host configure a clean environment;
+> +   # consequently, we have to re-initialize $PATH.
+> +   env -i CC="$BUILD_CC" AR="$BUILD_AR" RANLIB="$BUILD_RANLIB" \
 
-There is a bug with minio and `MINIO_BROWSER=off`, in which an infinite redirect to `http(s)://host/minio/minio/minio/minio/...` happens. minio/minio#6907
-
-We could wait until it is resolved, try to patch it, or just merge anyway.
+It runs configure second time with almost null environment to get tools.
