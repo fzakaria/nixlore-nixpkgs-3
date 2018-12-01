@@ -1,17 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: owncloud-client and nextcloud-client prompt for password despite that the keyring is unlocked
-Date: Sat, 24 Nov 2018 14:32:05 +0000
-Message-ID: <38266.c441372046@nixpkgs.nixlore.dev>
-In-Reply-To: <38266@nixpkgs.nixlore.dev>
-References: <38266@nixpkgs.nixlore.dev>
+Subject: Re: container with privateNetwork fails to start if name is too long
+Date: Sat, 01 Dec 2018 06:58:03 +0000
+Message-ID: <38509.c443405325@nixpkgs.nixlore.dev>
+In-Reply-To: <38509@nixpkgs.nixlore.dev>
+References: <38509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38266#issuecomment-441372046
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38509#issuecomment-443405325
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar thanks a lot for the reference. In fact I'm currently using the Nextcloud client with the GNOME keyring enabled ATM.
+(triage) @arianvp 
+> What I'm going to do is now change the NixOS module to limit names to 11 characters
 
-I'll read through the entire conversation later and report back (or file a patch if needed) :)
+Like @andir, I think this is the right way to go. Upstream appears [unwilling to change anything here](https://github.com/systemd/systemd/issues/10721#issuecomment-437816306), and we can actually prevent the user from even switching to a failing configuration by adding such an assertion, so the drawbacks are minimal.
