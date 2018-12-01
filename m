@@ -1,76 +1,65 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] nixos/chrony: add flag to skip initial boot time adjustment
-Date: Sat, 01 Dec 2018 19:47:55 +0000
-Message-ID: <51338.patch.b4b737a6284d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/tests: kill chrony hack in cockroachdb test
+Date: Sat, 01 Dec 2018 19:47:56 +0000
+Message-ID: <51338.patch.bf8e97ec9bc6@nixpkgs.nixlore.dev>
 In-Reply-To: <51338@nixpkgs.nixlore.dev>
 References: <51338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338/commits/b4b737a6284dec2104ddc757f6dfbdfd9c490bb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338/commits/bf8e97ec9bc613b37b9f4b94277d19bb1ece66d3
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In certain scenarios running Chrony, chronyc waitsync will never return
-or will erroneously timeout while performing the initial boot
-adjustment. In cases like this, and maybe some other strange, advanced
-scenarios, it may be useful to not wait on the initial boot time
-adjustment.
+Now that time-sync.target correctly triggers on the NTP daemon
+performing its first major adjustment after boot(rather than simply
+starting the daemon process), we can remove this hack in the test that
+required specific knowledge of Chrony as the NTP daemon, to be injected
+into CockroachDB's startup logic.
 
-The most apparent reason for this that I have encountered is that
-'chronyc waitsync' apparently does not understand 'local stratum'
-directives, which are used to run local NTP daemons that are
-disconnected from any servers/reference clocks (e.g. in an offline
-network). In this case, 'waitsync' apparently never returns even though
-the clock is synchronized vacuously. But even if this was handled
-'correctly' -- in these cases, there is no need to wait on initial
-synchronization anyway.
-
-The most useful application of this feature currently is for NixOS
-tests: this allows us to run NixOS tests that run NTP daemon nodes
-(disconnected from any network/physical clock), which other nodes can
-synchronize to.
-
-(It's unclear to me if 'waitsync' not immediately returning in these
-cases of offline 'local stratum' servers is a bug or intended behavior.)
+(Note that we still continue to use Chrony anyway, since it's the only
+NTP daemon that can synchronize against PTP clocks on Linux. However,
+the real result is that CockroachDB will work properly now for users,
+regardless of their chosen daemon.)
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- nixos/modules/services/networking/ntp/chrony.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ nixos/tests/cockroachdb.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index 911659ff7663..1039f362cc76 100644
---- a/nixos/modules/services/networking/ntp/chrony.nix
-+++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -82,6 +82,17 @@ in
-         '';
-       };
+diff --git a/nixos/tests/cockroachdb.nix b/nixos/tests/cockroachdb.nix
+index 496283fddc7b..8d6b09c1f84b 100644
+--- a/nixos/tests/cockroachdb.nix
++++ b/nixos/tests/cockroachdb.nix
+@@ -72,27 +72,15 @@ let
+         makestep 0.1 3
+       '';
  
-+      skipInitialAdjustment = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          If set to <literal>true</literal>, then the default NTP adjustment at
-+          boot will be skipped. This is useful in some advanced situations,
-+          such as using a 'local stratum' clock in offline networks, where
-+          <literal>chronyc waitsync</literal> may never return.
-+        '';
-+      };
-+
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
-@@ -157,7 +168,10 @@ in
-         after    = [ "chronyd.service" ];
+-      # Enable CockroachDB. In order to ensure that Chrony has performed its
+-      # first synchronization at boot-time (which may take ~10 seconds) before
+-      # starting CockroachDB, we block the ExecStartPre directive using the
+-      # 'waitsync' command. This ensures Cockroach doesn't have its system time
+-      # leap forward out of nowhere during startup/execution.
+-      #
+-      # Note that the default threshold for NTP-based skew in CockroachDB is
+-      # ~500ms by default, so making sure it's started *after* accurate time
+-      # synchronization is extremely important.
++      # Enable CockroachDB. Note that Cockroach will not start until
++      # time-sync.target is active, which will require Chrony to perform its
++      # first full synchronization.
+       services.cockroachdb.enable = true;
+       services.cockroachdb.insecure = true;
+       services.cockroachdb.openPorts = true;
+       services.cockroachdb.locality = locality;
+       services.cockroachdb.listen.address = myAddr;
+       services.cockroachdb.join = lib.mkIf (joinNode != null) joinNode;
+-
+-      # Hold startup until Chrony has performed its first measurement (which
+-      # will probably result in a full timeskip, thanks to makestep)
+-      systemd.services.cockroachdb.preStart = ''
+-        ${pkgs.chrony}/bin/chronyc waitsync
+-      '';
+     };
  
-         serviceConfig =
--          { ExecStart = "${pkgs.chrony}/bin/chronyc waitsync ${chronyWaitSyncFlags}";
-+          { ExecStart =
-+              if cfg.skipInitialAdjustment
-+                then "${pkgs.coreutils}/bin/true"
-+                else "${pkgs.chrony}/bin/chronyc waitsync ${chronyWaitSyncFlags}";
- 
-             Type = "oneshot";
-             RemainAfterExit = "yes";
+ in import ./make-test.nix ({ pkgs, ...} : {
