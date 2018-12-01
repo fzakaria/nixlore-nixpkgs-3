@@ -1,39 +1,59 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell slow for qt5.qtbase
-Date: Sat, 01 Dec 2018 22:03:31 +0000
-Message-ID: <51347@nixpkgs.nixlore.dev>
+Subject: Older minecraft versions don't start
+Date: Sat, 01 Dec 2018 22:04:19 +0000
+Message-ID: <51348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51347
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51348
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-When running `nix-shell -p qt5.qtbase`, it takes around 5-6 seconds on my machine. This is kind of annoying when going into / out of the nix-shell regularly.
-When I switch to using `nix-shell -p qt5.full`, it only takes 1-2 seconds, which is acceptable.
 
-What is the reason for qtbase being so much slower than full? I encountered this by accident when I switched my `shell.nix` to use the smaller qtbase package, because then I don't have such a big closure (and especially don't have to compile so many qt modules).
+The game don't start and i get this messages in console:
+```
+OpenJDK 64-Bit Server VM warning: Using incremental CMS is deprecated and will likely be removed in a future release
+OpenJDK 64-Bit Server VM warning: You have loaded library /home/davidak/.minecraft/versions/1.11.2/1.11.2-natives-48756259345294/liblwjgl.so which might have disabled stack guard. The VM will try to fix the stack guard now.
+It's highly recommended that you fix the library with 'execstack -c <libfile>', or link it with '-z noexecstack'.
+Exception in thread "main" java.lang.UnsatisfiedLinkError: /home/davidak/.minecraft/versions/1.11.2/1.11.2-natives-48756259345294/liblwjgl64.so: libXxf86vm.so.1: cannot open shared object file: No such file or directory
+	at java.lang.ClassLoader$NativeLibrary.load(Native Method)
+	at java.lang.ClassLoader.loadLibrary0(ClassLoader.java:1941)
+	at java.lang.ClassLoader.loadLibrary(ClassLoader.java:1857)
+	at java.lang.Runtime.loadLibrary0(Runtime.java:870)
+	at java.lang.System.loadLibrary(System.java:1122)
+	at org.lwjgl.Sys$1.run(Sys.java:72)
+	at java.security.AccessController.doPrivileged(Native Method)
+	at org.lwjgl.Sys.doLoadLibrary(Sys.java:66)
+	at org.lwjgl.Sys.loadLibrary(Sys.java:87)
+	at org.lwjgl.Sys.<clinit>(Sys.java:117)
+	at bes.I(SourceFile:2777)
+	at net.minecraft.client.main.Main.main(SourceFile:39)
+```
+See full terminal output: https://gist.github.com/davidak/a5c8bba4162b1bc680fff2522e165a57
 
+The Launcher is version 1.6.89-j but my friend on windows has 2.x, so we might be able to fix this with an update.
+
+@Infinisil
 
 ### Steps to reproduce
-Measure time for `nix-shell -p qt5.qtbase` and compare it to `nix-shell -p qt5.full`.
 
+1. install minecraft
+2. start older version of game <1.13.x
+
+I tested 1.10.2,  1.11.2,  1.12.2,  1.6.4 and 1.7.10.
 
 ## Technical details
 
-```
-nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 4.18.17, NixOS, 18.09.1228.a4c4cbb613c (Jellyfish)`
+ - host os: `Linux 4.14.84, NixOS, 18.09.1446.db561c90ef3 (Jellyfish)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1228.a4c4cbb613c, nixos-unstable-19.03pre159472.80738ed9dc0"`
- - channels(nion): `""`
+ - channels(davidak): `""`
+ - channels(root): `"nixos-18.09.1446.db561c90ef3, nixos-hardware, nixos-unstable-19.03pre159472.80738ed9dc0"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51347
+GitHub: https://github.com/NixOS/nixpkgs/issues/51348
