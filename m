@@ -1,33 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] gdb: switch to python3
-Date: Sat, 01 Dec 2018 14:14:39 +0000
-Message-ID: <51315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] gdb: switch to python3 by default
+Date: Sat, 01 Dec 2018 14:14:40 +0000
+Message-ID: <51315.patch.5afbdde38c7c@nixpkgs.nixlore.dev>
+In-Reply-To: <51315@nixpkgs.nixlore.dev>
+References: <51315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315/commits/5afbdde38c7cf981128fc304f634bcc161018a45
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/gdb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51315
-base-commit: 84162175a3ff1b9649b65b5201c063a51cd40368
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 103f11311484..864ee05cf838 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -6,7 +6,7 @@
+ # Run time
+ , ncurses, readline, gmp, mpfr, expat, zlib, dejagnu
+ 
+-, pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python ? null
++, pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
+ , guile ? null
+ 
+ }:
+@@ -16,7 +16,7 @@ let
+   version = "8.2";
+ in
+ 
+-assert pythonSupport -> python != null;
++assert pythonSupport -> python3 != null;
+ 
+ stdenv.mkDerivation rec {
+   name =
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig texinfo perl setupDebugInfoDirs ];
+ 
+   buildInputs = [ ncurses readline gmp mpfr expat zlib guile ]
+-    ++ stdenv.lib.optional pythonSupport python
++    ++ stdenv.lib.optional pythonSupport python3
+     ++ stdenv.lib.optional doCheck dejagnu;
+ 
+   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
