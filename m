@@ -1,12 +1,12 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
-Date: Sat, 01 Dec 2018 02:05:10 +0000
-Message-ID: <51306.c443390417@nixpkgs.nixlore.dev>
+Date: Sat, 01 Dec 2018 02:14:21 +0000
+Message-ID: <51306.c443391063@nixpkgs.nixlore.dev>
 In-Reply-To: <51306@nixpkgs.nixlore.dev>
 References: <51306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#issuecomment-443390417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#issuecomment-443391063
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
