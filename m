@@ -1,36 +1,26 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc-8.4: fix build targeting arm
-Date: Sat, 01 Dec 2018 04:12:33 +0000
-Message-ID: <51307.patch.7fa0befcc7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <51307@nixpkgs.nixlore.dev>
-References: <51307@nixpkgs.nixlore.dev>
+Subject: Re: sway-beta module: prevents cli args from getting to sway
+Date: Sat, 01 Dec 2018 06:38:40 +0000
+Message-ID: <51303.c443404383@nixpkgs.nixlore.dev>
+In-Reply-To: <51303@nixpkgs.nixlore.dev>
+References: <51303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51307/commits/7fa0befcc7d495ae3dc193559c1418c0b1efa09f
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51303#issuecomment-443404383
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://ghc.haskell.org/trac/ghc/ticket/15780
----
- pkgs/development/compilers/ghc/8.4.4.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/compilers/ghc/8.4.4.nix b/pkgs/development/compilers/ghc/8.4.4.nix
-index 32a9095e1238..901582b7a924 100644
---- a/pkgs/development/compilers/ghc/8.4.4.nix
-+++ b/pkgs/development/compilers/ghc/8.4.4.nix
-@@ -109,7 +109,11 @@ stdenv.mkDerivation (rec {
-       name = "D4388.diff";
-       sha256 = "0w6sdcvnqjlnlzpvnzw20b80v150ijjyjvs9548ildc1928j0w7s";
-     })
--    ++ stdenv.lib.optional stdenv.isDarwin ./backport-dylib-command-size-limit.patch;
-+    ++ stdenv.lib.optional stdenv.isDarwin ./backport-dylib-command-size-limit.patch
-+    ++ stdenv.lib.optional (targetPlatform.isAarch32 || targetPlatform.isAarch64) (fetchpatch {
-+      url = "https://git.haskell.org/ghc.git/patch/d8495549ba9d194815c2d0eaee6797fc7c00756a";
-+      sha256 = "1czx12qcl088vjn7mqxvyja4b2ia2n09c28br8c777fd0xk069pm";
-+    });
- 
-   postPatch = "patchShebangs .";
- 
+No special thinking, I just don't know how to write it using `makeWrapper`. How to write `ifs` with it?
+@bbigras change is wrong, because we don't need to run it via `dbus-launch` each time, only on the start, in the same manner there is no need to set environment every time. The proper way should be:
+```nix
+  swayWrapped = pkgs.writeShellScriptBin "sway" ''
+    if [[ "$#" -ge 1 ]]; then
+      exec sway"$@"
+    else
+      ${cfg.extraSessionCommands}
+      exec ${pkgs.dbus.dbus-launch} --exit-with-session sway
+    fi
+  '';
+```
