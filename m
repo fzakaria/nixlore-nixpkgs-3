@@ -1,130 +1,62 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "johnalotoski" <johnalotoski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dwm-status: add module
-Date: Sat, 01 Dec 2018 16:38:04 +0000
-Message-ID: <51319.patch.003b42f33241@nixpkgs.nixlore.dev>
-In-Reply-To: <51319@nixpkgs.nixlore.dev>
-References: <51319@nixpkgs.nixlore.dev>
+Subject: Teamviewer 13 doesn't accept connections on NixOS on 18.09 with KDE Plasma/sddm while logged in
+Date: Sat, 01 Dec 2018 16:42:15 +0000
+Message-ID: <51320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51319/commits/003b42f33241229dc9094d713f4e88bff9d72d14
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51320
+X-GitHub-Login: johnalotoski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml |  7 +++
- nixos/modules/module-list.nix              |  1 +
- nixos/modules/services/misc/dwm-status.nix | 73 ++++++++++++++++++++++
- 3 files changed, 81 insertions(+)
- create mode 100644 nixos/modules/services/misc/dwm-status.nix
+## Issue description
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index 51a894269d9b..726ac5b3abac 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -42,6 +42,13 @@
-    The following new services were added since the last release:
-   </para>
- 
-+  <itemizedlist>
-+   <listitem>
-+    <para>
-+     <literal>./programs/dwm-status.nix</literal>
-+    </para>
-+   </listitem>
-+  </itemizedlist>
-  </section>
- 
-  <section xmlns="http://docbook.org/ns/docbook"
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4f841ecfe0da..6663744bef87 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -393,6 +393,7 @@
-   ./services/misc/couchpotato.nix
-   ./services/misc/devmon.nix
-   ./services/misc/dictd.nix
-+  ./services/misc/dwm-status.nix
-   ./services/misc/dysnomia.nix
-   ./services/misc/disnix.nix
-   ./services/misc/docker-registry.nix
-diff --git a/nixos/modules/services/misc/dwm-status.nix b/nixos/modules/services/misc/dwm-status.nix
-new file mode 100644
-index 000000000000..b98a42e6a6d2
---- /dev/null
-+++ b/nixos/modules/services/misc/dwm-status.nix
-@@ -0,0 +1,73 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.dwm-status;
-+
-+  order = concatMapStringsSep "," (feature: ''"${feature}"'') cfg.order;
-+
-+  configFile = pkgs.writeText "dwm-status.toml" ''
-+    order = [${order}]
-+
-+    ${cfg.extraConfig}
-+  '';
-+in
-+
-+{
-+
-+  ###### interface
-+
-+  options = {
-+
-+    services.dwm-status = {
-+
-+      enable = mkEnableOption "dwm-status user service";
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.dwm-status;
-+        defaultText = "pkgs.dwm-status";
-+        example = "pkgs.dwm-status.override { enableAlsaUtils = false; }";
-+        description = ''
-+          Which dwm-status package to use.
-+        '';
-+      };
-+
-+      order = mkOption {
-+        type = types.listOf (types.enum [ "audio" "backlight" "battery" "cpu_load" "network" "time" ]);
-+        description = ''
-+          List of enabled features in order.
-+        '';
-+      };
-+
-+      extraConfig = mkOption {
-+        type = types.lines;
-+        default = "";
-+        description = ''
-+          Extra config in TOML format.
-+        '';
-+      };
-+
-+    };
-+
-+  };
-+
-+
-+  ###### implementation
-+
-+  config = mkIf cfg.enable {
-+
-+    services.upower.enable = elem "battery" cfg.order;
-+
-+    systemd.user.services.dwm-status = {
-+      description = "Highly performant and configurable DWM status service";
-+      wantedBy = [ "graphical-session.target" ];
-+      partOf = [ "graphical-session.target" ];
-+
-+      serviceConfig.ExecStart = "${cfg.package}/bin/dwm-status ${configFile}";
-+    };
-+
-+  };
-+
-+}
+After upgrading from 18.03 to 18.09 on NixOS, Teamviewer no longer functions properly when trying to make an incoming connection to NixOS with Teamviewer 13.1.3026 installed.
+
+### Steps to reproduce
+
+Upgraded to NixOS 18.09 from 18.03, installed Teamviewer on NixOS 18.09 via having the following in the /etc/nixos/configuration.nix file (this config was the same for both 18.03 and 18.09):
+
+```
+  services.teamviewer.enable = true;
+  services.xserver.desktopManager.plasma5.enable = true;
+  services.xserver.displayManager.sddm.enable = true;
+  services.xserver.enable = true;
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.79, NixOS, 18.09.1228.a4c4cbb613c (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1228.a4c4cbb613c"`
+ - channels(user): `"nixosuser-18.09.1228.a4c4cbb613c, nixpkgs-19.03pre158005.32340793aaf"`
+ - nixpkgs: `/home/user/.nix-defexpr/channels/nixpkgs`
+
+## Other Notes
+
+- Connections from NixOS to other Teamviewer computers works as expected.  Only incoming connections to NixOS are a problem.
+
+- When connecting from another computer to NixOS 18.09 with Teamviewer with the user being logged in already on the NixOS box, the connection doesn't error out, but just shows an on-going "Connecting message" or spinning activity icon without ever showing anything else or completing the connection.  During the "Connecting message" or spinning activity icon from the box trying to make the inbound connection to the NixOS system, the logfiles of Teamview 13 on NixOS don't show anything of particular interest.  For example, this is all I observed during an inbound connection attempt:
+
+```
+2018/12/01 10:32:46.903  4835 139905296475904 GX0   Connection incoming, sessionID = -818000232
+2018/12/01 10:32:58.269  4835 139903579100928 GX0   XClipboard: RequestClipboard as TARGETS (320)
+2018/12/01 10:32:58.272  4835 139903579100928 GX0   XClipboard: RequestClipboard as text/html (547)
+2018/12/01 10:32:58.272  4835 139903579100928 GX0   XClipboard: RequestClipboard as UTF8_STRING (385)
+2018/12/01 10:32:58.273  4835 139903579100928 GX0   XClipboard: Got clipboard as 'text/html', size (n=134, c=134)
+2018/12/01 10:32:58.274  4835 139903579100928 GX0   XClipboard: Got clipboard as 'UTF8_STRING', size (n=25, c=50)
+```
+
+-  When connecting from another computer to NixOS 18.09 with Teamviewer with no users being logged in already on the NixOS box (just the sddm login prompt screen showing), the connection does complete and the login screen can be observed remotely, but nothing can be typed into the login box to login remotely.
+
+- Using either Teamviewer 13 or 14 on the system trying to remote connect inbound to the NixOS box with Teamviewer 13 makes no difference in the outcome.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51320
