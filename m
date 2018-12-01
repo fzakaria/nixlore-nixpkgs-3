@@ -1,49 +1,88 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] gdb: switch to python3 by default
-Date: Sat, 01 Dec 2018 14:14:40 +0000
-Message-ID: <51315.patch.5afbdde38c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3.pkgs.python-engineio: init at 3.0.0
+Date: Sat, 01 Dec 2018 14:14:41 +0000
+Message-ID: <51315.patch.5e591a0087da@nixpkgs.nixlore.dev>
 In-Reply-To: <51315@nixpkgs.nixlore.dev>
 References: <51315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315/commits/5afbdde38c7cf981128fc304f634bcc161018a45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315/commits/5e591a0087daaeb55076b2f9c1c00fe3db07c737
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gdb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-engineio/default.nix               | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-engineio/default.nix
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 103f11311484..864ee05cf838 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -6,7 +6,7 @@
- # Run time
- , ncurses, readline, gmp, mpfr, expat, zlib, dejagnu
+diff --git a/pkgs/development/python-modules/python-engineio/default.nix b/pkgs/development/python-modules/python-engineio/default.nix
+new file mode 100644
+index 000000000000..1ea6dd89f2a4
+--- /dev/null
++++ b/pkgs/development/python-modules/python-engineio/default.nix
+@@ -0,0 +1,49 @@
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchFromGitHub
++, six
++, eventlet
++, mock
++, iana-etc
++, libredirect
++, aiohttp
++, tornado
++}:
++
++buildPythonPackage rec {
++  pname = "python-engineio";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "miguelgrinberg";
++    repo = "python-engineio";
++    rev = "v${version}";
++    sha256 = "1v510fhn0li808ar2cmwh5nijacy5x60q9x4gm0b34j6mkmc59ph";
++  };
++
++  propagatedBuildInputs = [
++    six
++  ];
++
++  checkInputs = [
++    eventlet
++    mock
++    aiohttp
++    tornado
++  ];
++
++  # make /etc/protocols accessible to fix socket.getprotobyname('tcp') in sandbox
++  preCheck = stdenv.lib.optionalString stdenv.isLinux ''
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols \
++      LD_PRELOAD=${libredirect}/lib/libredirect.so
++  '';
++  postCheck = "unset NIX_REDIRECTS LD_PRELOAD";
++
++  meta = with stdenv.lib; {
++    description = "Engine.IO server";
++    homepage = http://github.com/miguelgrinberg/python-engineio/;
++    license = licenses.mit;
++    maintainers = [ maintainers.mic92 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5d34c61d4b8c..37c8557517b0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -633,6 +633,8 @@ in {
  
--, pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python ? null
-+, pythonSupport ? stdenv.hostPlatform == stdenv.buildPlatform && !stdenv.hostPlatform.isCygwin, python3 ? null
- , guile ? null
+   python-binance = callPackage ../development/python-modules/python-binance { };
  
- }:
-@@ -16,7 +16,7 @@ let
-   version = "8.2";
- in
++  python-engineio = callPackage ../development/python-modules/python-engineio { };
++
+   python-hosts = callPackage ../development/python-modules/python-hosts { };
  
--assert pythonSupport -> python != null;
-+assert pythonSupport -> python3 != null;
- 
- stdenv.mkDerivation rec {
-   name =
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig texinfo perl setupDebugInfoDirs ];
- 
-   buildInputs = [ ncurses readline gmp mpfr expat zlib guile ]
--    ++ stdenv.lib.optional pythonSupport python
-+    ++ stdenv.lib.optional pythonSupport python3
-     ++ stdenv.lib.optional doCheck dejagnu;
- 
-   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
+   python-lz4 = callPackage ../development/python-modules/python-lz4 { };
