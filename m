@@ -1,17 +1,24 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] trezord: 2.0.24 -> 2.0.25
-Date: Sat, 01 Dec 2018 17:11:38 +0000
-Message-ID: <51289.c443441324@nixpkgs.nixlore.dev>
-In-Reply-To: <51289@nixpkgs.nixlore.dev>
-References: <51289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add bisect_ppx and bisect_ppx-ocamlbuild
+Date: Sat, 01 Dec 2018 17:18:13 +0000
+Message-ID: <51276.rc238070163@nixpkgs.nixlore.dev>
+In-Reply-To: <51276.patch.6ca50c3deb65@nixpkgs.nixlore.dev>
+References: <51276@nixpkgs.nixlore.dev> <51276.patch.6ca50c3deb65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51289#issuecomment-443441324
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51276#discussion_r238070163
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @1000101 Thanks for keeping us up to date +1
+> diff --git a/pkgs/development/ocaml-modules/bisect_ppx-ocamlbuild/default.nix b/pkgs/development/ocaml-modules/bisect_ppx-ocamlbuild/default.nix
+> @@ -0,0 +1,7 @@
+> +{ buildDunePackage, bisect_ppx, ocamlbuild }:
+> +
+> +buildDunePackage rec {
+> +  inherit (bisect_ppx) version src meta;
+> +  pname = "bisect_ppx-ocamlbuild";
+> +  buildInputs = [ ocamlbuild ];
 
-More than happy to help!
+This input should be propagated.
