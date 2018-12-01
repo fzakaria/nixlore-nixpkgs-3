@@ -1,73 +1,72 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3.pkgs.pygdbmi: init at 0.9.0.0
-Date: Sat, 01 Dec 2018 14:14:43 +0000
-Message-ID: <51315.patch.3ad4a31c17c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3.pkgs.flask-socketio: init at 3.1.0
+Date: Sat, 01 Dec 2018 14:14:44 +0000
+Message-ID: <51315.patch.13b5fa18bbf6@nixpkgs.nixlore.dev>
 In-Reply-To: <51315@nixpkgs.nixlore.dev>
 References: <51315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315/commits/3ad4a31c17c4aadb218b5fe859c4965fe285e6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315/commits/13b5fa18bbf6f54c12e5d6bd6349e2b1bca28c9a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pygdbmi/default.nix        | 34 +++++++++++++++++++
+ .../python-modules/flask-socketio/default.nix | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygdbmi/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-socketio/default.nix
 
-diff --git a/pkgs/development/python-modules/pygdbmi/default.nix b/pkgs/development/python-modules/pygdbmi/default.nix
+diff --git a/pkgs/development/python-modules/flask-socketio/default.nix b/pkgs/development/python-modules/flask-socketio/default.nix
 new file mode 100644
-index 000000000000..fc19ab26573a
+index 000000000000..d722ce03417a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pygdbmi/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/flask-socketio/default.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, gdb
++, fetchPypi
++, flask
++, python-socketio
++, coverage
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pygdbmi";
-+  version = "0.9.0.0";
++  pname = "Flask-SocketIO";
++  version = "3.1.0";
 +
-+  src = fetchFromGitHub {
-+    #inherit pname version;
-+    #inherit pname version;
-+    owner = "cs01";
-+    repo = "pygdbmi";
-+    rev = version;
-+    sha256 = "12xq9iajgqz23dska5x63hrx75icr5bwwswnmba0y69y39s0jpsj";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "a7188b35f7874903f554b3a1a3a4465213e765c4f17182fa5cb3d9f6915da4c1";
 +  };
 +
-+  checkInputs = [ gdb ];
++  propagatedBuildInputs = [
++    flask
++    python-socketio
++  ];
 +
-+  postPatch = ''
-+    # tries to execute flake8,
-+    # which is likely to break on flake8 updates
-+    echo "def main(): return 0" > tests/static_tests.py
-+  '';
++  checkInputs = [ coverage ];
++  # tests only on github, but lates release there is not tagged
++  doCheck = false;
 +
 +  meta = with lib; {
-+    description = "Parse gdb machine interface output with Python";
-+    homepage = https://github.com/cs01/pygdbmi;
++    description = "Socket.IO integration for Flask applications";
++    homepage = http://github.com/miguelgrinberg/Flask-SocketIO/;
 +    license = licenses.mit;
 +    maintainers = [ maintainers.mic92 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6f1680414ba0..40c2edc8b0fd 100644
+index 40c2edc8b0fd..a93bae80a822 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -554,6 +554,8 @@ in {
+@@ -2369,6 +2369,8 @@ in {
  
-   pygame_sdl2 = callPackage ../development/python-modules/pygame_sdl2 { };
+   flask-silk = callPackage ../development/python-modules/flask-silk { };
  
-+  pygdbmi = callPackage ../development/python-modules/pygdbmi { };
++  flask-socketio = callPackage ../development/python-modules/flask-socketio { };
 +
-   pygmo = callPackage ../development/python-modules/pygmo { };
+   flask_sqlalchemy = callPackage ../development/python-modules/flask-sqlalchemy { };
  
-   pygobject2 = callPackage ../development/python-modules/pygobject { };
+   flask_testing = callPackage ../development/python-modules/flask-testing { };
