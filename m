@@ -1,35 +1,42 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usbutils: patch hashbang of lsusb.py
-Date: Sat, 01 Dec 2018 10:54:58 +0000
-Message-ID: <51312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usbutils: usbutilsFull with Python3 for lsusb.py
+Date: Sat, 01 Dec 2018 10:54:59 +0000
+Message-ID: <51312.patch.4893aeae7a52@nixpkgs.nixlore.dev>
+In-Reply-To: <51312@nixpkgs.nixlore.dev>
+References: <51312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51312/commits/4893aeae7a52b1236b9231a72dc520797e420935
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The `lsusb.py` script in the `usbutils` package is written in the Python3 programming language and requires `python3` being available in the `PATH`. If one does not have `python3` installed, the script could not be executed.
-This PR changes the hashbang/shebang of this script to point to the `python3` interpreter.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/usbutils/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51312
-base-commit: dcb68e3e1aa0fac0dfbf67ac662c409ca1b37834
+diff --git a/pkgs/os-specific/linux/usbutils/default.nix b/pkgs/os-specific/linux/usbutils/default.nix
+index d58c5a7e67c2..85ef8a1a6ccb 100644
+--- a/pkgs/os-specific/linux/usbutils/default.nix
++++ b/pkgs/os-specific/linux/usbutils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, substituteAll, autoreconfHook, pkgconfig, libusb1, hwdata }:
++{ stdenv, fetchurl, substituteAll, autoreconfHook, pkgconfig, libusb1, hwdata , python3 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "usbutils-010";
+@@ -16,7 +16,12 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+-  buildInputs = [ libusb1 ];
++  buildInputs = [ libusb1 python3 ];
++
++  outputs = [ "out" "man" "python" ];
++  postInstall = ''
++    moveToOutput "bin/lsusb.py" "$python"
++  '';
+ 
+   meta = with stdenv.lib; {
+     homepage = http://www.linux-usb.org/;
