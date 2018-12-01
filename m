@@ -1,28 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ghcWithPackages does not properly install aeson
-Date: Sat, 01 Dec 2018 22:25:49 +0000
-Message-ID: <51227.c443463422@nixpkgs.nixlore.dev>
-In-Reply-To: <51227@nixpkgs.nixlore.dev>
-References: <51227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fedpkg: remove unneeded patch
+Date: Sat, 01 Dec 2018 22:28:01 +0000
+Message-ID: <51229.c443463597@nixpkgs.nixlore.dev>
+In-Reply-To: <51229@nixpkgs.nixlore.dev>
+References: <51229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51227#issuecomment-443463422
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51229#issuecomment-443463597
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-shell -p "haskellPackages.ghcWithPackages (ps: [ps.aeson])" --run "ghc-pkg list aeson"
-/nix/store/dcckbvdwrakkydrnrhdaz2hj4a5r3mpk-ghc-8.4.3-with-packages/lib/ghc-8.4.3/package.conf.d
-    aeson-1.3.1.1
-```
+I've updated fedpkg with `buildPythonApplication`, and checked the binaries are working 
 
-on 
-
-```
-$ nixos-version 
-18.09.1420.5d4a1a3897e (Jellyfish)
-```
-
-try passing `--pure` to nix-shell, maybe your environment is interfering.
+Also, I did try to update it, but  that it's going to take a bit of time: https://github.com/nixos/nixpkgs/commit/3c1823c9838, because they don't quite follow the standard python packaging. I think that can go in another PR.
