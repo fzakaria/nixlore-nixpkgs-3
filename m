@@ -1,30 +1,35 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] loop: init at unstable-2018-10-02
-Date: Sat, 01 Dec 2018 21:20:11 +0000
-Message-ID: <51327.rc238076923@nixpkgs.nixlore.dev>
-In-Reply-To: <51327.patch.dc9bb48a7367@nixpkgs.nixlore.dev>
-References: <51327@nixpkgs.nixlore.dev> <51327.patch.dc9bb48a7367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] teyjus: fix build by using omake from ocaml 4.02 package set
+Date: Sat, 01 Dec 2018 21:22:36 +0000
+Message-ID: <51345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51327#discussion_r238076923
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51345
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/loop/default.nix b/pkgs/tools/misc/loop/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  cargoSha256 = "1ccf8dkswwdbwf9diy0l4vc4i2g05ynhi3w1jg3b2ldrvj0j9m9s";
-> +
-> +  cargoPatches = [ ./fix_cargo_toml.patch ./fix_cargo_lock.patch ]; # Cargo.lock and Cargo.toml are not aligned
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "UNIX's missing `loop` command";
-> +    homepage = "https://github.com/Miserlou/Loop";
+###### Motivation for this change
 
-Nix supports URI type, so the preferred way to write this is:
-```suggestion
-    homepage = https://github.com/Miserlou/Loop;
-```
+Package wouldn't evaluate since omake 0.9.x isn't available for Ocaml 4.06.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [NA] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51345
+base-commit: d5155f2964b8474f2ea05d76842f7ee465e5656c
