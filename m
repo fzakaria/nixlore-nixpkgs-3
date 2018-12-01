@@ -1,58 +1,47 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] liberationsansnarrow{,_binary}: 1.07.3 -> 1.07.6
-Date: Sat, 01 Dec 2018 19:25:33 +0000
-Message-ID: <51331.patch.9bffc6774ebb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] liberation fonts: update homepage to new location (github)
+Date: Sat, 01 Dec 2018 19:25:34 +0000
+Message-ID: <51331.patch.0a26db562c7f@nixpkgs.nixlore.dev>
 In-Reply-To: <51331@nixpkgs.nixlore.dev>
 References: <51331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51331/commits/9bffc6774ebb1385314388684ba15a043555cfed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51331/commits/0a26db562c7f0243a310295d597a07d77068bc40
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/liberationsansnarrow/binary.nix  | 6 +++---
- pkgs/data/fonts/liberationsansnarrow/default.nix | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/data/fonts/liberationsansnarrow/default.nix    | 5 ++---
+ pkgs/data/fonts/redhat-liberation-fonts/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/data/fonts/liberationsansnarrow/binary.nix b/pkgs/data/fonts/liberationsansnarrow/binary.nix
-index c7afc91af84f..f95c08891c85 100644
---- a/pkgs/data/fonts/liberationsansnarrow/binary.nix
-+++ b/pkgs/data/fonts/liberationsansnarrow/binary.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, liberationsansnarrow }:
- 
- stdenv.mkDerivation rec {
--  version = "1.07.3";
-+  version = "1.07.6";
-   name = "liberationsansnarrow-${version}";
-   src = fetchurl {
--    url = "https://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
--    sha256 = "0qkr7n97jmj4q85jr20nsf6n5b48j118l9hr88vijn22ikad4wsp";
-+    url = https://github.com/liberationfonts/liberation-sans-narrow/files/2579431/liberation-narrow-fonts-ttf-1.07.6.tar.gz;
-+    sha256 = "18wya6l20zfjhd96xrikjfz4p58bbhdc7vr8zk4hddgpbydxhyc8";
-   };
- 
-   phases = [ "unpackPhase" "installPhase" ];
 diff --git a/pkgs/data/fonts/liberationsansnarrow/default.nix b/pkgs/data/fonts/liberationsansnarrow/default.nix
-index 0027d44d9db5..4d027ffef50e 100644
+index 4d027ffef50e..b10777898a23 100644
 --- a/pkgs/data/fonts/liberationsansnarrow/default.nix
 +++ b/pkgs/data/fonts/liberationsansnarrow/default.nix
-@@ -2,12 +2,12 @@
+@@ -32,8 +32,7 @@ stdenv.mkDerivation rec {
+     '';
  
- stdenv.mkDerivation rec {
-   pname = "liberationsansnarrow";
--  version = "1.07.3";
-+  version = "1.07.6";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
--    url = "https://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
--    sha256 = "0qkr7n97jmj4q85jr20nsf6n5b48j118l9hr88vijn22ikad4wsp";
-+    url = https://github.com/liberationfonts/liberation-sans-narrow/files/2579430/liberation-narrow-fonts-1.07.6.tar.gz;
-+    sha256 = "1j2ilz2kb4kpl1wky3m7ak6axnlfn44anj9dhpbr1madh2682i2j";
+     license = licenses.gpl2;
+-    homepage = https://fedorahosted.org/liberation-fonts/;
+-    maintainers = [ maintainers.leenaars
+-    ];
++    homepage = https://github.com/liberationfonts;
++    maintainers = [ maintainers.leenaars ];
    };
+ }
+diff --git a/pkgs/data/fonts/redhat-liberation-fonts/default.nix b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+index 29b22cf16534..28e9d7570b37 100644
+--- a/pkgs/data/fonts/redhat-liberation-fonts/default.nix
++++ b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+@@ -40,7 +40,7 @@ let
+         '';
  
-   buildInputs = [ fontforge pythonPackages.fonttools python ];
+         license = licenses.ofl;
+-        homepage = https://pagure.io/liberation-fonts/;
++        homepage = https://github.com/liberationfonts;
+         maintainers = [
+           maintainers.raskin
+         ];
