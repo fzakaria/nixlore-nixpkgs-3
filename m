@@ -1,48 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minizincide: https, touchup, don't volunteer others to maintain haha :P
-Date: Sat, 01 Dec 2018 19:50:26 +0000
-Message-ID: <51339.patch.3d5ee8648846@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minizincide: minor touchups per reviewer suggestion
+Date: Sat, 01 Dec 2018 19:50:27 +0000
+Message-ID: <51339.patch.5adde64416b6@nixpkgs.nixlore.dev>
 In-Reply-To: <51339@nixpkgs.nixlore.dev>
 References: <51339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51339/commits/3d5ee8648846b3f36038d1197a2882fd9cca8538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51339/commits/5adde64416b6f4fce41e1152efe9902a28ace26b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(sourceRoot needed a "source/" prefix, FWIW)
 ---
- pkgs/development/tools/minizinc/ide.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/minizinc/ide.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-index 1bfb0726d6a2..9e4edc236df9 100644
+index 9e4edc236df9..ab2af43979a6 100644
 --- a/pkgs/development/tools/minizinc/ide.nix
 +++ b/pkgs/development/tools/minizinc/ide.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "MiniZinc";
-     repo = "MiniZincIDE";
--    rev = version; # XXX chance it//revisit: "3d66971a0cad6edbe797f4dd940229d38e5bfe3d"; # tags on the repo are disappearing: See https://github.com/MiniZinc/libminizinc/issues/257
-+    rev = version;
+@@ -15,7 +15,7 @@ stdenv.mkDerivation {
      sha256 = "1hanq7c6li59awlwghgvpd8w93a7zb6iw7p4062nphnbd1dmg92f";
    };
  
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-   '';
+-  postUnpack = ''export sourceRoot="$sourceRoot/MiniZincIDE"'';
++  sourceRoot = "source/MiniZincIDE";
+ 
+   enableParallelBuilding = true;
+ 
+@@ -25,7 +25,7 @@ stdenv.mkDerivation {
  
    meta = with stdenv.lib; {
--    homepage = http://www.minizinc.org/;
-+    homepage = https://www.minizinc.org/;
-     description = "IDE for MiniZinc, a medium-level constraint modelling language.";
+     homepage = https://www.minizinc.org/;
+-    description = "IDE for MiniZinc, a medium-level constraint modelling language.";
++    description = "IDE for MiniZinc, a medium-level constraint modelling language";
  
      longDescription = ''
-@@ -37,6 +37,6 @@ stdenv.mkDerivation {
- 
-     license = licenses.mpl20;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.sheenobu ];
-+    maintainers = [ maintainers.dtzWill ];
-   };
- }
+       MiniZinc is a medium-level constraint modelling
