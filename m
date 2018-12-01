@@ -1,37 +1,40 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "Tobias Happ" <tobias.happ@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanagerapplet: fix missing icons
-Date: Sat, 01 Dec 2018 17:55:56 +0000
-Message-ID: <51323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanagerapplet: fix missing icons
+Date: Sat, 01 Dec 2018 17:55:57 +0000
+Message-ID: <51323.patch.b890f794b764@nixpkgs.nixlore.dev>
+In-Reply-To: <51323@nixpkgs.nixlore.dev>
+References: <51323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51323/commits/b890f794b764397bab7d0b6dda404f96fa5f3756
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix missing icons through adding `hicolor-icon-theme` in `buildInputs`.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/32730.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/applet.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51323
-base-commit: d97f3cb647cbaa080eb421f731b6aca20e1e89de
+diff --git a/pkgs/tools/networking/network-manager/applet.nix b/pkgs/tools/networking/network-manager/applet.nix
+index bead4556cb7a..67d114f170e4 100644
+--- a/pkgs/tools/networking/network-manager/applet.nix
++++ b/pkgs/tools/networking/network-manager/applet.nix
+@@ -2,7 +2,7 @@
+ , libnotify, libsecret, polkit, isocodes, modemmanager, libxml2, docbook_xsl, docbook_xml_dtd_43
+ , mobile-broadband-provider-info, glib-networking, gsettings-desktop-schemas
+ , libgudev, jansson, wrapGAppsHook, gobjectIntrospection, python3
+-, libappindicator-gtk3, withGnome ? false }:
++, libappindicator-gtk3, hicolor-icon-theme, withGnome ? false }:
+ 
+ let
+   pname = "network-manager-applet";
+@@ -28,7 +28,7 @@ in stdenv.mkDerivation rec {
+     gnome3.gtk networkmanager libnotify libsecret gsettings-desktop-schemas
+     polkit isocodes mobile-broadband-provider-info libgudev
+     modemmanager jansson glib-networking
+-    libappindicator-gtk3
++    libappindicator-gtk3 hicolor-icon-theme
+   ] ++ stdenv.lib.optionals withGnome [ gnome3.gcr ]; # advanced certificate chooser
+ 
+   nativeBuildInputs = [ meson ninja intltool pkgconfig wrapGAppsHook gobjectIntrospection python3 gtk-doc docbook_xsl docbook_xml_dtd_43 libxml2 ];
