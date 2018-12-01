@@ -1,25 +1,27 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] Mobile updates
-Date: Sat, 01 Dec 2018 15:35:25 +0000
-Message-ID: <50596.c443434584@nixpkgs.nixlore.dev>
-In-Reply-To: <50596@nixpkgs.nixlore.dev>
-References: <50596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 410.78 -> 415.25
+Date: Sat, 01 Dec 2018 16:46:47 +0000
+Message-ID: <50861.rc238069219@nixpkgs.nixlore.dev>
+In-Reply-To: <50861.patch.eb9d410e2249@nixpkgs.nixlore.dev>
+References: <50861@nixpkgs.nixlore.dev> <50861.patch.eb9d410e2249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-443434584
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50861#discussion_r238069219
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just rebased again to include the android NDK pkgs separation.
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -19,10 +19,17 @@ rec {
+> [...]
+> -    settingsSha256 = "1677g7rcjbcs5fja1s4p0syhhz46g9x2qqzyn3wwwrjsj7rwaz77";
+> -    persistencedSha256 = "01kvd3zp056i4n8vazj7gx1xw0h4yjdlpazmspnsmwg24ijb82x4";
+> +    version = "415.18";
+> +    sha256_64bit = "0l463rhxybwpmq86bd5sg8nxakl0awvdk1nf1lbm1d88a80m4paq";
+> +    settingsSha256 = "1zk1g8hl6ifqpygqvc1qrid8zhcl5rq553d47sqkd0ry6f7agzz4";
+> +    persistencedSha256 = "0zb6sd1vjbz0ynvp0qz13zqj1j1sq9j0si09c41nzj9n7z3rq2dz";
+> +
+> +    patches = lib.optional (kernel.meta.branch == "4.20") [
 
-@Ericson2314 I have managed to partially fix the cross compilation, but I need some help from you. The example package that you provided me now seems to properly evaluate. However, when I run the build, but the configure script still fails to properly detect the compiler. Inspecting `config.log` shows me that it can't find `-lgcc`, which makes sense since the newest Android NDK is clang-based.
-
-I have created a separate WIP branch (https://github.com/svanderburg/nixpkgs/tree/mobile-updates-wip) that contains my changes so far: https://github.com/svanderburg/nixpkgs/commit/63f235c81ef1259c2cd9b1d7d8b9b44e5aac2b76
-
-I think quite a few things in the Android 18b NDK have changed compared to the latest previous version 17c. For example, symlinking to the cross compilation executables no longer seems to work because they are shell script that themselves are wrappers using relative paths.
-
-Moreover, since the newest Android SDK distribution only supports NDK 18b so far, and the older NDK versions are no longer supported, we can probably also remove the code that is specific to these older version, e.g. 17c, 10e, 8e.
-
-Can you have look at it?
+Should these patches be merged?
