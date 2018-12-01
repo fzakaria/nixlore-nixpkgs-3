@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aminal: 0.7.4 -> 0.7.6
-Date: Sat, 01 Dec 2018 23:34:51 +0000
-Message-ID: <51334.c443467643@nixpkgs.nixlore.dev>
-In-Reply-To: <51334@nixpkgs.nixlore.dev>
-References: <51334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: init 100500363
+Date: Sat, 01 Dec 2018 23:37:10 +0000
+Message-ID: <51308.rc238080015@nixpkgs.nixlore.dev>
+In-Reply-To: <51308.patch.ed65077d3b9c@nixpkgs.nixlore.dev>
+References: <51308@nixpkgs.nixlore.dev> <51308.patch.ed65077d3b9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51334#issuecomment-443467643
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51308#discussion_r238080015
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.7.8 is out.
+> diff --git a/nixos/modules/services/audio/roon-server.nix b/nixos/modules/services/audio/roon-server.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +    systemd.services.roon-server = {
+> +      after = [ "network.target" ];
+> +      description = "Roon Server";
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      serviceConfig = {
+> +        Environment = "\"ROON_DATAROOT=${cfg.dataDir}\"";
+
+Use `systemd.services.roon-server.environment.ROON_DATAROOT = cfg.dataDir;` instead
