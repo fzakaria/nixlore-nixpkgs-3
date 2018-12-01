@@ -1,81 +1,76 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixos/chrony: add flags to control initial boot time adjustment
-Date: Sat, 01 Dec 2018 19:47:54 +0000
-Message-ID: <51338.patch.e8f1f65aaf37@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/chrony: add flag to skip initial boot time adjustment
+Date: Sat, 01 Dec 2018 19:47:55 +0000
+Message-ID: <51338.patch.b4b737a6284d@nixpkgs.nixlore.dev>
 In-Reply-To: <51338@nixpkgs.nixlore.dev>
 References: <51338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338/commits/e8f1f65aaf37ae5ee503e9d7608f2073a63b9645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51338/commits/b4b737a6284dec2104ddc757f6dfbdfd9c490bb5
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, 'chronyc waitsync' waits forever which is clearly
-unacceptable. Even then, it also takes a bit *too long* to do initial
-adjustment checking; in particular it has a surprisingly long (~10s)
-testing interval, which can delay things significantly.
+In certain scenarios running Chrony, chronyc waitsync will never return
+or will erroneously timeout while performing the initial boot
+adjustment. In cases like this, and maybe some other strange, advanced
+scenarios, it may be useful to not wait on the initial boot time
+adjustment.
 
-By default, check 12 times with a 5 second interval before giving up --
-yielding a 60 second initial boot-time adjustment timeout.
+The most apparent reason for this that I have encountered is that
+'chronyc waitsync' apparently does not understand 'local stratum'
+directives, which are used to run local NTP daemons that are
+disconnected from any servers/reference clocks (e.g. in an offline
+network). In this case, 'waitsync' apparently never returns even though
+the clock is synchronized vacuously. But even if this was handled
+'correctly' -- in these cases, there is no need to wait on initial
+synchronization anyway.
+
+The most useful application of this feature currently is for NixOS
+tests: this allows us to run NixOS tests that run NTP daemon nodes
+(disconnected from any network/physical clock), which other nodes can
+synchronize to.
+
+(It's unclear to me if 'waitsync' not immediately returning in these
+cases of offline 'local stratum' servers is a bug or intended behavior.)
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../services/networking/ntp/chrony.nix        | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ nixos/modules/services/networking/ntp/chrony.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/ntp/chrony.nix b/nixos/modules/services/networking/ntp/chrony.nix
-index c41308f0cbc1..911659ff7663 100644
+index 911659ff7663..1039f362cc76 100644
 --- a/nixos/modules/services/networking/ntp/chrony.nix
 +++ b/nixos/modules/services/networking/ntp/chrony.nix
-@@ -25,6 +25,13 @@ let
-   '';
- 
-   chronyFlags = "-n -m -u chrony -f ${configFile} ${toString cfg.extraFlags}";
-+
-+  chronyWaitSyncFlags = concatStringsSep " "
-+    [ (toString cfg.bootAdjustmentOptions.maxTries)
-+      (toString cfg.bootAdjustmentOptions.maxCorrection)
-+      (toString cfg.bootAdjustmentOptions.maxSkew)
-+      (toString cfg.bootAdjustmentOptions.interval)
-+    ];
- in
- {
-   options = {
-@@ -56,6 +63,25 @@ in
+@@ -82,6 +82,17 @@ in
          '';
        };
  
-+      bootAdjustmentOptions = mkOption {
-+        default = {
-+          maxTries = 12;
-+          maxCorrection = 0;
-+          maxSkew = 0;
-+          interval = 5;
-+        };
++      skipInitialAdjustment = mkOption {
++        type = types.bool;
++        default = false;
 +        description = ''
-+          Parameters for initial boot-time synchronization. By default, once
-+          Chrony starts at boot, it will attempt to do rapid adjustments of the
-+          system time in order to get the clock within a measured threshold.
-+          Once this has been achieved, the systemd service
-+          <literal>time-sync.target</literal> will be activated. These
-+          parameters control the timeout for waiting on initial NTP
-+          synchronization. By default, Chrony will wait for 1 minute while
-+          attempting to adjust the initial time at boot.
++          If set to <literal>true</literal>, then the default NTP adjustment at
++          boot will be skipped. This is useful in some advanced situations,
++          such as using a 'local stratum' clock in offline networks, where
++          <literal>chronyc waitsync</literal> may never return.
 +        '';
 +      };
 +
        extraConfig = mkOption {
          type = types.lines;
          default = "";
-@@ -131,7 +157,8 @@ in
+@@ -157,7 +168,10 @@ in
          after    = [ "chronyd.service" ];
  
          serviceConfig =
--          { ExecStart = "${pkgs.chrony}/bin/chronyc waitsync";
-+          { ExecStart = "${pkgs.chrony}/bin/chronyc waitsync ${chronyWaitSyncFlags}";
-+
+-          { ExecStart = "${pkgs.chrony}/bin/chronyc waitsync ${chronyWaitSyncFlags}";
++          { ExecStart =
++              if cfg.skipInitialAdjustment
++                then "${pkgs.coreutils}/bin/true"
++                else "${pkgs.chrony}/bin/chronyc waitsync ${chronyWaitSyncFlags}";
+ 
              Type = "oneshot";
              RemainAfterExit = "yes";
- 
