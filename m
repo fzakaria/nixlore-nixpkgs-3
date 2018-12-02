@@ -1,15 +1,15 @@
-From: "costrouc" <costrouc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adding xnd packages: libndtypes, ndtypes, libxnd, xnd, libgumath, gumath
-Date: Sun, 02 Dec 2018 22:44:33 +0000
-Message-ID: <51151.c443549521@nixpkgs.nixlore.dev>
-In-Reply-To: <51151@nixpkgs.nixlore.dev>
-References: <51151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport mumble fix
+Date: Sun, 02 Dec 2018 22:44:52 +0000
+Message-ID: <51361.merged.1543790692@nixpkgs.nixlore.dev>
+In-Reply-To: <51361@nixpkgs.nixlore.dev>
+References: <51361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51151#issuecomment-443549521
-X-GitHub-Login: costrouc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51361
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am one of the developers behind xnd and it is a fast moving project right now so I wanted to include the latest "stable" release. But everything works in this relase.
+Merged into release-18.09 as 6c6aef86be076b73a65652ec6f4f421c6ca45fea.
