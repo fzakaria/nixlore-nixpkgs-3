@@ -1,15 +1,16 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mumble doesn't display anything
-Date: Sun, 02 Dec 2018 20:44:16 +0000
-Message-ID: <51196.c443540380@nixpkgs.nixlore.dev>
-In-Reply-To: <51196@nixpkgs.nixlore.dev>
-References: <51196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: Alias self to res, deprecating self
+Date: Sun, 02 Dec 2018 20:57:27 +0000
+Message-ID: <51401.c443541340@nixpkgs.nixlore.dev>
+In-Reply-To: <51401@nixpkgs.nixlore.dev>
+References: <51401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51196#issuecomment-443540380
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51401#issuecomment-443541340
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm very confused, it's spontaneously started working (including the current version).
+So we have `with` self, as it's usually named. That's like some class-based object oriented languages.
+I don't think we should do that here, but that's a separate issue.
