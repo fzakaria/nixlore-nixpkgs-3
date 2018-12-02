@@ -1,31 +1,33 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dpt-rp1-py: add unstable infix to version
-Date: Sun, 02 Dec 2018 13:54:30 +0000
-Message-ID: <51391.patch.d21e281c9541@nixpkgs.nixlore.dev>
-In-Reply-To: <51391@nixpkgs.nixlore.dev>
-References: <51391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.sybil: fix build
+Date: Sun, 02 Dec 2018 14:15:32 +0000
+Message-ID: <51392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51391/commits/d21e281c954146171f1ede51cd38121a8fdc16ca
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51392
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/dpt-rp1-py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/dpt-rp1-py/default.nix b/pkgs/tools/misc/dpt-rp1-py/default.nix
-index 8e5b15e5ee5b..88359adc3185 100644
---- a/pkgs/tools/misc/dpt-rp1-py/default.nix
-+++ b/pkgs/tools/misc/dpt-rp1-py/default.nix
-@@ -1,7 +1,7 @@
- { lib, python3Packages, fetchFromGitHub }:
- python3Packages.buildPythonApplication rec {
-   pname = "dpt-rp1-py";
--  version = "2018-10-16";
-+  version = "unstable-2018-10-16";
- 
-   src = fetchFromGitHub {
-     owner = "janten";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51392
+base-commit: 7035598251f7e1393b2b1cd6aa01c32aa1fa6343
