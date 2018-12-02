@@ -1,37 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nss: 3.40 -> 3.40.1
-Date: Sun, 02 Dec 2018 06:02:37 +0000
-Message-ID: <51365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nss: generate url from version (doesn't change derivation hash)
+Date: Sun, 02 Dec 2018 06:02:38 +0000
+Message-ID: <51365.patch.011c890a62fe@nixpkgs.nixlore.dev>
+In-Reply-To: <51365@nixpkgs.nixlore.dev>
+References: <51365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51365/commits/011c890a62fe4db4d4bb239ce232442bfc541715
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/NSS_3.40.1_release_notes#New_in_NSS_3.40.1
-
-> No new functionality is introduced in this release. This is a patch release to fix CVE-2018-12404
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Makes future upgrades easier...
 ---
+ pkgs/development/libraries/nss/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51365
-base-commit: 84162175a3ff1b9649b65b5201c063a51cd40368
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index e559b9a076ac..4e6911058de3 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -5,13 +5,15 @@ let
+     url = http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz;
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
++  version = "3.40";
++  underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ 
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.40";
++  inherit version;
+ 
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_3_40_RTM/src/${name}.tar.gz";
++    url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${name}.tar.gz";
+     sha256 = "1p9jidi3nysirf3lhkrqkjjrf2cw3y2wz2jgjvsjn1ysidxhhqh5";
+   };
+ 
