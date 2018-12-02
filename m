@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] afl-qemu: update to qemu 2.10.0, as specified by afl 2.52b
-Date: Sun, 02 Dec 2018 23:43:32 +0000
-Message-ID: <51398.rc238120968@nixpkgs.nixlore.dev>
-In-Reply-To: <51398.rc238105291@nixpkgs.nixlore.dev>
-References: <51398@nixpkgs.nixlore.dev> <51398.rc238105291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "pythonPackages.cypari2: 1.3.1 -> 2.0.1 (#49446)
+Date: Sun, 02 Dec 2018 23:44:34 +0000
+Message-ID: <51414.merged.1543794274@nixpkgs.nixlore.dev>
+In-Reply-To: <51414@nixpkgs.nixlore.dev>
+References: <51414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51398#discussion_r238120968
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51414
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/afl/qemu.nix b/pkgs/tools/security/afl/qemu.nix
-> @@ -37,14 +37,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -      ./qemu-patches/syscall.patch
-> -      ./qemu-patches/qemu-2.3.0-glibc-2.26.patch
-> -    ];
-> +  patches = [
-> +    # patches extracted from afl source
-> +    ./qemu-patches/elfload.patch
-> +    ./qemu-patches/cpu-exec.patch
-> +    ./qemu-patches/syscall.patch
-
-Can you use `fetchpatch` for the unmodified ones?
+Merged into master as 5f2b8de75c70498052fd1f7f96e4bb35ebeec10f.
