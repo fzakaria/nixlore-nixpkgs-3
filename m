@@ -1,15 +1,38 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrfsProgs fails to build on master
-Date: Sun, 02 Dec 2018 22:54:51 +0000
-Message-ID: <51413.c443550274@nixpkgs.nixlore.dev>
-In-Reply-To: <51413@nixpkgs.nixlore.dev>
-References: <51413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "pythonPackages.cypari2: 1.3.1 -> 2.0.1 (#49446)
+Date: Sun, 02 Dec 2018 23:01:55 +0000
+Message-ID: <51414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51413#issuecomment-443550274
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51414
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly caused by the fix for #50925 (cc @matthewbauer)
+###### Motivation for this change
+
+This reverts commit 9512841e89e298e40815eea7779973c7905f7a1f.
+
+The update is causing segfaults. See
+https://trac.sagemath.org/ticket/26442.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51414
+base-commit: 51fbb395cc690c476885ae2904ea6bfd6a4be7c4
