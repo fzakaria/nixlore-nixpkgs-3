@@ -1,15 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Rust build-support: fixing a compilation error in some crates
-Date: Sun, 02 Dec 2018 10:19:52 +0000
-Message-ID: <50452.c443496515@nixpkgs.nixlore.dev>
-In-Reply-To: <50452@nixpkgs.nixlore.dev>
-References: <50452@nixpkgs.nixlore.dev>
+Subject: Re: Scripted network doesn't bring bridges up
+Date: Sun, 02 Dec 2018 13:49:15 +0000
+Message-ID: <50208.c443508997@nixpkgs.nixlore.dev>
+In-Reply-To: <50208@nixpkgs.nixlore.dev>
+References: <50208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50452#issuecomment-443496515
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50208#issuecomment-443508997
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem! Since I've used this commit to deploy stuff in production, I sort of messed up my branches locally to make this feasible, and merging would spare me a morning of rebasing, so yes please!
+Duplicate of https://github.com/NixOS/nixpkgs/issues/42828
