@@ -1,41 +1,45 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <aeroboy94@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: Add assertion for container name length
-Date: Sun, 02 Dec 2018 14:27:05 +0000
-Message-ID: <51393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: Add assertion for container name length
+Date: Sun, 02 Dec 2018 14:27:06 +0000
+Message-ID: <51393.patch.bf102825efa1@nixpkgs.nixlore.dev>
+In-Reply-To: <51393@nixpkgs.nixlore.dev>
+References: <51393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51393/commits/bf102825efa1deb8de1afca4ed7541c098f6b068
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-
-Fixes #38509
-
-###### Motivation for this change
 
 When privateNetwork is enabled, currently the container's interface name
 is derived from the container name. However, there's a hard limit
 on the size of interface names. To avoid conflicts and other issues,
 we set a limit on the container name when privateNetwork is enabled.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #38509
 ---
+ nixos/modules/virtualisation/containers.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51393
-base-commit: 7035598251f7e1393b2b1cd6aa01c32aa1fa6343
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 2fcc0f254256..fba69f7b42ba 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -457,6 +457,16 @@ in
+                       { boot.isContainer = true;
+                         networking.hostName = mkDefault name;
+                         networking.useDHCP = false;
++                        assertions = [
++                          {
++                            assertion =  config.privateNetwork -> stringLength name < 12;
++                            message = ''
++                              Container name `${name}` is too long: When `privateNetwork` is enabled, container names can
++                              not be longer than 11 characters, because the container's interface name is derived from it.
++                              This might be fixed in the future. See https://github.com/NixOS/nixpkgs/issues/38509
++                            '';
++                          }
++                        ];
+                       };
+                     in [ extraConfig ] ++ (map (x: x.value) defs);
+                   prefix = [ "containers" name ];
