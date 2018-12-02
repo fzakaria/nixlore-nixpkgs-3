@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Backport #50281
-Date: Sun, 02 Dec 2018 16:51:04 +0000
-Message-ID: <51354.merged.1543769464@nixpkgs.nixlore.dev>
-In-Reply-To: <51354@nixpkgs.nixlore.dev>
-References: <51354@nixpkgs.nixlore.dev>
+Subject: Re: gdb does not work on macOS Mojave
+Date: Sun, 02 Dec 2018 16:54:28 +0000
+Message-ID: <51293.c443522384@nixpkgs.nixlore.dev>
+In-Reply-To: <51293@nixpkgs.nixlore.dev>
+References: <51293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51354
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51293#issuecomment-443522384
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 4c22ad7bf7c37a4dfa883cbd7a2282a2fbc8f0a5.
+The easiest way to fix this is probably to update the Nix package to the latest gdb weekly release. What do you think @matthewbauer ?
