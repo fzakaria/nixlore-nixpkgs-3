@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vdirsyncer fails checks with python 3.7
+Subject: Re: [PATCH 0/1] vdirsyncer: fix build
 Date: Sun, 02 Dec 2018 08:15:51 +0000
-Message-ID: <51241.closed.1543738551@nixpkgs.nixlore.dev>
-In-Reply-To: <51241@nixpkgs.nixlore.dev>
-References: <51241@nixpkgs.nixlore.dev>
+Message-ID: <51349.merged.1543738551@nixpkgs.nixlore.dev>
+In-Reply-To: <51349@nixpkgs.nixlore.dev>
+References: <51349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51349
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3f4cbd47af04b6156a53671930d418b615b1711d.
