@@ -1,29 +1,16 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/luksroot: Check whether the device already exists
-Date: Sun, 02 Dec 2018 16:01:27 +0000
-Message-ID: <50281.c443518418@nixpkgs.nixlore.dev>
-In-Reply-To: <50281@nixpkgs.nixlore.dev>
-References: <50281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] elfutils: 0.174 -> 0.175, clean a bit, fix and enable tests and hardening
+Date: Sun, 02 Dec 2018 16:51:17 +0000
+Message-ID: <50456.c443522208@nixpkgs.nixlore.dev>
+In-Reply-To: <50456@nixpkgs.nixlore.dev>
+References: <50456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50281#issuecomment-443518418
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50456#issuecomment-443522208
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the order from my initrd:
-
-```
-wait_target …
-
-do_open_passphrase() {
-  # My code is here
-}
-
-open_normally() {
-  do_open_passphrase
-}
-
-open_normally
-```
+The patch to support PaX flags should be fetched from:
+https://bugs.gentoo.org/attachment.cgi?id=74902&action=diff&collapsed=&headers=1&format=raw
