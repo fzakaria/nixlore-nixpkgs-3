@@ -1,33 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.sybil: fix build
-Date: Sun, 02 Dec 2018 14:15:32 +0000
-Message-ID: <51392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.sybil: fix build
+Date: Sun, 02 Dec 2018 14:15:33 +0000
+Message-ID: <51392.patch.f2bfdd8663f2@nixpkgs.nixlore.dev>
+In-Reply-To: <51392@nixpkgs.nixlore.dev>
+References: <51392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51392/commits/f2bfdd8663f2e673f75da7ecc560020fe56d67b5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sybil/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51392
-base-commit: 7035598251f7e1393b2b1cd6aa01c32aa1fa6343
+diff --git a/pkgs/development/python-modules/sybil/default.nix b/pkgs/development/python-modules/sybil/default.nix
+index c78016d7296e..8b1677a7b843 100644
+--- a/pkgs/development/python-modules/sybil/default.nix
++++ b/pkgs/development/python-modules/sybil/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, buildPythonApplication, fetchPypi
++{ stdenv, buildPythonApplication, fetchPypi, fetchpatch
+ , pytest, nose }:
+ 
+ buildPythonApplication rec {
+@@ -10,6 +10,13 @@ buildPythonApplication rec {
+     sha256 = "41d2f1dba8fd1d8ead5e9b1220b590fab8b0d1ca01d43da08555b1fb08d4d8e8";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      url = https://github.com/cjw296/sybil/commit/6461d8156cfb68bd073ec613a5a516916e97e549.patch;
++      sha256 = "0aqny0i7l6g6d7vr025b90zz8wzszqdbmi05mp67dxw5xqjqvxj2";
++    })
++  ];
++
+   checkInputs = [ pytest nose ];
+ 
+   checkPhase = ''
