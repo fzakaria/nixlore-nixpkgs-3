@@ -1,20 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fedpkg: remove unneeded patch
-Date: Sun, 02 Dec 2018 00:17:22 +0000
-Message-ID: <51229.r180543009@nixpkgs.nixlore.dev>
-In-Reply-To: <51229@nixpkgs.nixlore.dev>
-References: <51229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdirsyncer: fix build
+Date: Sun, 02 Dec 2018 00:22:04 +0000
+Message-ID: <51349.rc238080783@nixpkgs.nixlore.dev>
+In-Reply-To: <51349.rc238080143@nixpkgs.nixlore.dev>
+References: <51349@nixpkgs.nixlore.dev> <51349.rc238080143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51229#pullrequestreview-180543009
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51349#discussion_r238080783
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/vdirsyncer/default.nix b/pkgs/tools/misc/vdirsyncer/default.nix
+> @@ -35,6 +35,13 @@ in pythonPackages.buildPythonApplication rec {
+>  
+>    checkInputs = with pythonPackages; [ hypothesis pytest pytest-localserver pytest-subtesthack ] ++ [ glibcLocales ];
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = https://github.com/pimutils/vdirsyncer/pull/779.patch;
 
-Builds and executes locally. Also I can clone a repo anonymously.
-Though I had to specify the path to a modified config with the new urls.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+fixed 👍
