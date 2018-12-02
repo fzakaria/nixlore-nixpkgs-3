@@ -1,45 +1,33 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document how to "determined the impact on package closure size"
-Date: Sun, 02 Dec 2018 06:07:37 +0000
-Message-ID: <51368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] v4l_utils: 1.16.0 -> 1.16.2
+Date: Sun, 02 Dec 2018 06:10:26 +0000
+Message-ID: <51369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51368
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51369
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The PR template says: "(by running nix path-info -S before and after)"
+###### Things done
 
-I think that's not very clear. I have created a one-liner that directly outputs the result as text.
-
-Should i create a bash script that expects the old and new path as parameter and outputs the result that you can put directly in your PR?
-
-We can also explain it in more detail on https://nixos.org/nixpkgs/manual/#chap-submitting-changes
-
-### Steps to reproduce
-
-I have mumble installed from 18.09 channel (it's broken) and create a PR to fix it.
-```
-$ BEFORE=$(nix path-info -S /run/current-system/sw/bin/mumble | cut -d' ' -f3); AFTER=$(nix path-info -S /nix/store/ynq5fwv8n9m5vb2qy5zfl1dn164dhiw8-mumble-1.2.19 | cut -d' ' -f3); PERCENT=$(nix run nixpkgs.bc -c bc <<< "scale=2;$AFTER * 100 / $BEFORE - 100"); DIFF=$(nix run nixpkgs.bc -c bc <<< "scale=2;($AFTER - $BEFORE) / 1000000"); echo "Closure size change $PERCENT% ($DIFF MB)."
-Closure size change 0% (0 MB).
-```
-Other output examples:
-
-- `Closure size change 2.56% (9.09 MB)`
-- `Closure size change -2.48% (-8.99 MB)`
-
-The second path is from my fix.
-```
-[davidak@X230:~]$ nix path-info -S /run/current-system/sw/bin/mumble | cut -d' ' -f3
-363869624
-
-[davidak@X230:~]$ nix path-info -S /nix/store/ynq5fwv8n9m5vb2qy5zfl1dn164dhiw8-mumble-1.2.19 | cut -d' ' -f3
-363869672
-```
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51368
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51369
+base-commit: d23acab3a365eb0f620c0849a3ffb8b6c72f8a4d
