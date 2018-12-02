@@ -1,42 +1,39 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtorrentRasterbar: 1.1.10 -> 1.1.11
-Date: Sun, 02 Dec 2018 03:25:57 +0000
-Message-ID: <51358.patch.47f577124749@nixpkgs.nixlore.dev>
-In-Reply-To: <51358@nixpkgs.nixlore.dev>
-References: <51358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antibody: 4.0.0 -> 4.0.2
+Date: Sun, 02 Dec 2018 03:30:33 +0000
+Message-ID: <51359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51358/commits/47f57712474944065d6bc562680400f159b58b1b
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51359
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libtorrent-rasterbar/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Usual updates.
 
-diff --git a/pkgs/development/libraries/libtorrent-rasterbar/default.nix b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-index 6b5182fa992f..cd8192e34fb9 100644
---- a/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-+++ b/pkgs/development/libraries/libtorrent-rasterbar/default.nix
-@@ -3,7 +3,7 @@
- }:
- 
- let
--  version = "1.1.10";
-+  version = "1.1.11";
-   formattedVersion = lib.replaceChars ["."] ["_"] version;
- 
-   # Make sure we override python, so the correct version is chosen
-@@ -16,8 +16,8 @@ in stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "arvidn";
-     repo = "libtorrent";
--    rev = "libtorrent-${formattedVersion}";
--    sha256 = "0qj1rz52jk95m43cr7l3fi9jmf4pwxncp5mq4hi2vzacfnf79yms";
-+    rev = "libtorrent_${formattedVersion}";
-+    sha256 = "0nwdsv6d2gkdsh7l5a46g6cqx27xwh3msify5paf02l1qzjy4s5l";
-   };
- 
-   enableParallelBuilding = true;
+https://github.com/getantibody/antibody/releases/tag/v4.0.1
+https://github.com/getantibody/antibody/releases/tag/v4.0.2
+
+Mostly switched to using go modules.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51359
+base-commit: d23acab3a365eb0f620c0849a3ffb8b6c72f8a4d
