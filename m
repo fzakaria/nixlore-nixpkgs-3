@@ -1,15 +1,25 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] backport keybase from unstable
-Date: Sun, 02 Dec 2018 20:01:44 +0000
-Message-ID: <51264.merged.1543780904@nixpkgs.nixlore.dev>
-In-Reply-To: <51264@nixpkgs.nixlore.dev>
-References: <51264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnumake: disable subsecond mtime on darwin
+Date: Sun, 02 Dec 2018 20:21:17 +0000
+Message-ID: <51408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51408
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 205bbc33650f44353b6565bebc9bf54744481cba.
+gnumake can support subsecond mtimes if it is available. But Darwin
+doesn’t support setting subsecond mtimes until 10.13! So we can just
+disable this check to avoid the issue where most of our built tools
+use seconds but make uses nanoseconds. Might fix some parallel issues
+along the way.
+
+Fixes #51221
+
+/cc @endgame @delroth @thoughtpolice
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51408
+base-commit: 4112aec98c04efbc0773ad04dfac84683121c9ec
