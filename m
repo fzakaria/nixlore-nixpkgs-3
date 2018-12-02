@@ -1,33 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aminal: 0.7.6 -> 0.7.8
-Date: Sun, 02 Dec 2018 05:56:57 +0000
-Message-ID: <51364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aminal: 0.7.6 -> 0.7.8
+Date: Sun, 02 Dec 2018 05:56:58 +0000
+Message-ID: <51364.patch.458abdc9c47f@nixpkgs.nixlore.dev>
+In-Reply-To: <51364@nixpkgs.nixlore.dev>
+References: <51364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51364/commits/458abdc9c47f2723727c2a6f994bbf9344c20ef2
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/aminal/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51364
-base-commit: d23acab3a365eb0f620c0849a3ffb8b6c72f8a4d
+diff --git a/pkgs/applications/misc/aminal/default.nix b/pkgs/applications/misc/aminal/default.nix
+index 93453cad8aca..77f758394e5f 100644
+--- a/pkgs/applications/misc/aminal/default.nix
++++ b/pkgs/applications/misc/aminal/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildGoPackage rec {
+   name = "aminal-${version}";
+-  version = "0.7.6";
++  version = "0.7.8";
+ 
+   goPackagePath = "github.com/liamg/aminal";
+ 
+@@ -36,7 +36,7 @@ buildGoPackage rec {
+     owner = "liamg";
+     repo = "aminal";
+     rev = "v${version}";
+-    sha256 = "0fg8k4xzs5nxjggqpn25mia4z8dlpzfk0qzfk503cyx0kfmynxf7";
++    sha256 = "02gamvvs56w4zwqdvalbsgb2gbh0398gl7qk36pgyqkcgj3bcwv8";
+   };
+ 
+   preBuild = ''
