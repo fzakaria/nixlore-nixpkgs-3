@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfsprogs: 4.14.0 -> 4.19.0
-Date: Sun, 02 Dec 2018 12:11:30 +0000
-Message-ID: <51356.c443502869@nixpkgs.nixlore.dev>
-In-Reply-To: <51356@nixpkgs.nixlore.dev>
-References: <51356@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager.service not found
+Date: Sun, 02 Dec 2018 12:14:16 +0000
+Message-ID: <51375.c443503032@nixpkgs.nixlore.dev>
+In-Reply-To: <51375@nixpkgs.nixlore.dev>
+References: <51375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51356#issuecomment-443502869
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51375#issuecomment-443503032
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfsprogs
+Should we make a patch to change `NetworkManager.service` to `network-manager.service` in
+https://github.com/NetworkManager/NetworkManager/blob/master/data/NetworkManager-wait-online.service.in#L4 when installing networkmanager ?
