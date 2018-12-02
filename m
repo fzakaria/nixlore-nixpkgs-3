@@ -1,31 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nm-applet: add nm-applet program
-Date: Sun, 02 Dec 2018 11:25:23 +0000
-Message-ID: <51379.rc238094501@nixpkgs.nixlore.dev>
-In-Reply-To: <51379.patch.b3662053b3b0@nixpkgs.nixlore.dev>
-References: <51379@nixpkgs.nixlore.dev> <51379.patch.b3662053b3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobject-introspection: rename package
+Date: Sun, 02 Dec 2018 11:44:59 +0000
+Message-ID: <51380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51379#discussion_r238094501
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51380
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nm-applet.nix b/nixos/modules/programs/nm-applet.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  ###### interface
-> +
-> +  options = {
-> +
-> +    programs.nm-applet = {
-> +
-> +      enable = mkOption {
+###### Motivation for this change
+camelCase package name was a huge inconsistency in GNOME package set. This has been on my mind for a long time.
 
-nitpick:
+###### Things done
 
-```
-enable = mkEnableOption "nm-applet":
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51380
+base-commit: 330ab9bc2b586d2523a1f9924218c67f8aafa492
