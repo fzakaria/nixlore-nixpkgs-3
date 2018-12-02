@@ -1,17 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [18.09] minecraft: Fix versions <1.13
-Date: Sun, 02 Dec 2018 07:05:03 +0000
-Message-ID: <51374.r180549967@nixpkgs.nixlore.dev>
+Date: Sun, 02 Dec 2018 07:20:48 +0000
+Message-ID: <51374.merged.1543735248@nixpkgs.nixlore.dev>
 In-Reply-To: <51374@nixpkgs.nixlore.dev>
 References: <51374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51374#pullrequestreview-180549967
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51374
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Merged into release-18.09 as b3e718378d16cf377b2c19ecc4ab74df8be8f4a1.
