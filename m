@@ -1,39 +1,33 @@
-From: "Henry" <cryptix@riseup.net>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.5.3 -> 1.6.0
-Date: Sun, 02 Dec 2018 13:25:55 +0000
-Message-ID: <51386.patch.595c1e0a36ed@nixpkgs.nixlore.dev>
-In-Reply-To: <51386@nixpkgs.nixlore.dev>
-References: <51386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunar-archive-plugin: 0.3.1 -> 0.4
+Date: Sun, 02 Dec 2018 13:26:21 +0000
+Message-ID: <51387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51386/commits/595c1e0a36ed6569676cdabc76c8784e76996ce9
-X-GitHub-Login: cryptix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51387
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.6.0
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 8ee43dc16c1d..3af24ffe7596 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.5.3";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "1f8cbsd3kn4v2a6c57rwh9slgvss7gnxs96yhcy2ddwyycf6i04d";
-+    sha256 = "01nqf8pnpa0n72brqh499z15rys6f0ck7l2cnpbiqgg3kir8b21p";
-     # Required to generate the same checksum on MacOS due to unicode encoding differences
-     # More information: https://github.com/NixOS/nixpkgs/pull/48128
-     extraPostFetch = ''
+Updates `thunar-archive-plugin` to latest release.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51387
+base-commit: d06e79c10d0b98976c5eb39ece46f46e8543800f
