@@ -1,25 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnumake: disable subsecond mtime on darwin
-Date: Sun, 02 Dec 2018 22:50:16 +0000
-Message-ID: <51408.rc238118615@nixpkgs.nixlore.dev>
-In-Reply-To: <51408.patch.26de2d17809f@nixpkgs.nixlore.dev>
-References: <51408@nixpkgs.nixlore.dev> <51408.patch.26de2d17809f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb: change location configuration file to /etc/my.cnf
+Date: Sun, 02 Dec 2018 22:52:25 +0000
+Message-ID: <51314.rc238118715@nixpkgs.nixlore.dev>
+In-Reply-To: <51314.patch.953be3e28345@nixpkgs.nixlore.dev>
+References: <51314@nixpkgs.nixlore.dev> <51314.patch.953be3e28345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51408#discussion_r238118615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51314#discussion_r238118715
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gnumake/4.2/default.nix b/pkgs/development/tools/build-managers/gnumake/4.2/default.nix
-> @@ -27,7 +27,8 @@ stdenv.mkDerivation {
->    nativeBuildInputs = stdenv.lib.optionals guileSupport [ pkgconfig ];
->    buildInputs = stdenv.lib.optionals guileSupport [ guile ];
->  
-> -  configureFlags = stdenv.lib.optional guileSupport "--with-guile";
-> +  configureFlags = stdenv.lib.optional guileSupport "--with-guile"
-> +    ++ stdenv.lib.optional stdenv.isDarwin "ac_cv_struct_st_mtim_nsec=no";
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -263,7 +263,7 @@ in
+>              if ! test -e ${cfg.dataDir}/mysql; then
+>                  mkdir -m 0700 -p ${cfg.dataDir}
+>                  chown -R ${cfg.user} ${cfg.dataDir}
+> -                ${mysql}/bin/mysql_install_db ${installOptions}
+> +                ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
+>                  touch /tmp/mysql_init
 
-Should this maybe carry a comment, when it should safe to re-enable this feature again?
-i.e. a while after `10.13`?
+I wonder why it has this touch command in `/tmp`. It is not used anywhere.
