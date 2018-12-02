@@ -1,45 +1,30 @@
-From: "tcosmo" <tcosmo@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't rebuild switch, type error at nixos/lib/modules.nix:255:62
-Date: Sun, 02 Dec 2018 18:15:35 +0000
-Message-ID: <51400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minizincide: init at 2.2.3
+Date: Sun, 02 Dec 2018 18:20:31 +0000
+Message-ID: <51339.rc238108622@nixpkgs.nixlore.dev>
+In-Reply-To: <51339.patch.5adde64416b6@nixpkgs.nixlore.dev>
+References: <51339@nixpkgs.nixlore.dev> <51339.patch.5adde64416b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51400
-X-GitHub-Login: tcosmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51339#discussion_r238108622
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "MiniZinc";
+> +    repo = "MiniZincIDE";
+> +    rev = version;
+> +    sha256 = "1hanq7c6li59awlwghgvpd8w93a7zb6iw7p4062nphnbd1dmg92f";
+> +  };
+> +
+> +  postUnpack = ''export sourceRoot="$sourceRoot/MiniZincIDE"'';
 
-Hello, 
-
-Since today `sudo nixos-rebuild switch` fails on my computer with the following error:
-
-`error: value is a boolean while a set was expected, at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/modules.nix:255:62`
-
-This file at this line contains:
-
-`    // { _definedNames = map (m: { inherit (m) file; names = attrNames m.config; }) configs; };`
-
-Would you have any idea of what is going wrong?
-
-Thank you!
-
-### Steps to reproduce
-
-I changed nothing in my configuration simply did `sudo nixos-rebuild switch`.
-My configuration.nix can be found here: https://pastebin.com/HH3u7FHE
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.81, NixOS, 19.03pre159472.80738ed9dc0 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51400
+You should be able to replace this with:
+```nix
+sourceRoot = "./MiniZincIDE";
+```
