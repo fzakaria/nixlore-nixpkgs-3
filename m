@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [18.09] thunderbird(-bin) 60.3.2
-Date: Sun, 02 Dec 2018 17:33:00 +0000
-Message-ID: <51390.merged.1543771980@nixpkgs.nixlore.dev>
-In-Reply-To: <51390@nixpkgs.nixlore.dev>
-References: <51390@nixpkgs.nixlore.dev>
+Subject: Re: Mumble doesn't display anything
+Date: Sun, 02 Dec 2018 17:40:20 +0000
+Message-ID: <51196.c443525726@nixpkgs.nixlore.dev>
+In-Reply-To: <51196@nixpkgs.nixlore.dev>
+References: <51196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51390
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51196#issuecomment-443525726
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 416eb4bc1c2834f2ea2f2ec3d9ef686b240c05d1.
+So strace might reveal where it blocks.
