@@ -1,43 +1,37 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] konsole: fix arrow keys
-Date: Sun, 02 Dec 2018 22:53:23 +0000
-Message-ID: <51412.patch.4ec643b12585@nixpkgs.nixlore.dev>
-In-Reply-To: <51412@nixpkgs.nixlore.dev>
-References: <51412@nixpkgs.nixlore.dev>
+Subject: btrfsProgs fails to build on master
+Date: Sun, 02 Dec 2018 22:53:35 +0000
+Message-ID: <51413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51412/commits/4ec643b1258537f729af1d9c4f7ef97b69dc2ec7
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51413
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(partially?) fixes #29951
----
- pkgs/applications/kde/konsole.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/applications/kde/konsole.nix b/pkgs/applications/kde/konsole.nix
-index 2847e312d00a..004fc1c37ae2 100644
---- a/pkgs/applications/kde/konsole.nix
-+++ b/pkgs/applications/kde/konsole.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib,
-+  mkDerivation, lib, makeWrapper,
-   extra-cmake-modules, kdoctools,
-   kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kguiaddons,
-   ki18n, kiconthemes, kinit, kdelibs4support, kio, knotifications,
-@@ -18,6 +18,12 @@ mkDerivation {
-     kbookmarks kcompletion kconfig kconfigwidgets kcoreaddons kdelibs4support
-     kguiaddons ki18n kiconthemes kinit kio knotifications knotifyconfig kparts kpty
-     kservice ktextwidgets kwidgetsaddons kwindowsystem kxmlgui qtscript knewstuff
-+    makeWrapper
-   ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/konsole --prefix XDG_DATA_DIRS ":" $out/share
-+  '';
-+
-   propagatedUserEnvPkgs = [ (lib.getBin kinit) ];
- }
+```
+checking for a Python interpreter with version >= 3.4... none
+configure: error: no suitable Python interpreter found
+```
+
+Full build logs: https://gist.github.com/delroth/c051107ca2523e8fe4a2e5dca0b480f2
+
+### Steps to reproduce
+
+nix-shell -I nixpkgs=/path/to/nixpkgs -p btrfsProgs
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.80-1-lts, Arch Linux, noversion`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(delroth): `"nixpkgs-19.03pre159844.7a9acea944d"`
+ - nixpkgs: `/home/delroth/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51413
