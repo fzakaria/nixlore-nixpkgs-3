@@ -1,18 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update sweethome3d to 6.0
-Date: Sun, 02 Dec 2018 23:23:06 +0000
-Message-ID: <51415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-lock-plus: fix recipe
+Date: Sun, 02 Dec 2018 23:37:11 +0000
+Message-ID: <51402.merged.1543793831@nixpkgs.nixlore.dev>
+In-Reply-To: <51402@nixpkgs.nixlore.dev>
+References: <51402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51415
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51402
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SweetHome3D released version [6.0 in October](http://sweethome3d.com/blog/2018/10/11/sweet_home_3d_6_0.html). Please consider upgrading the NixOS package as well. Thanks!
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/sweethome3d/default.nix
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51415
+Merged into master as 4a8c8a2adfffac9e3847a6df588c77a215eb094e.
