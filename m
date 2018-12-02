@@ -1,17 +1,15 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] backport keybase from unstable
-Date: Sun, 02 Dec 2018 18:37:10 +0000
-Message-ID: <51264.c443531275@nixpkgs.nixlore.dev>
-In-Reply-To: <51264@nixpkgs.nixlore.dev>
-References: <51264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: Alias self to res, deprecating self
+Date: Sun, 02 Dec 2018 18:39:10 +0000
+Message-ID: <51401.c443531415@nixpkgs.nixlore.dev>
+In-Reply-To: <51401@nixpkgs.nixlore.dev>
+References: <51401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51264#issuecomment-443531275
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51401#issuecomment-443531415
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c0bw3b you're right, I missed that one.
-
-@GrahamcOfBorg build keybase keybase-gui kbfs
+Since we use rec here i think we could just get rid of res.
