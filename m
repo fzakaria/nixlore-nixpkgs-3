@@ -1,16 +1,31 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network-manager: rename systemd service back to match upstream
-Date: Sun, 02 Dec 2018 13:13:29 +0000
-Message-ID: <51383.c443506607@nixpkgs.nixlore.dev>
-In-Reply-To: <51383@nixpkgs.nixlore.dev>
-References: <51383@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frama-c: Chlorine -> Argon
+Date: Sun, 02 Dec 2018 13:20:44 +0000
+Message-ID: <51384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51383#issuecomment-443506607
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51384
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just rebuilt and tested `NetworkManager-wait-online.service`. All working fine :+1: 
-@Mic92
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51384
+base-commit: 3eaa0ee5896969a824ef3a3ba160cadb62d1889d
