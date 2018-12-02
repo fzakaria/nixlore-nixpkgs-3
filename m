@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS root pool import in initrd slow - 2 min 25 secs
-Date: Thu, 29 Nov 2018 18:20:48 +0000
-Message-ID: <43797.c442939144@nixpkgs.nixlore.dev>
-In-Reply-To: <43797@nixpkgs.nixlore.dev>
-References: <43797@nixpkgs.nixlore.dev>
+Subject: Re: Document usage of profiles
+Date: Sun, 02 Dec 2018 01:21:25 +0000
+Message-ID: <43674.c443472516@nixpkgs.nixlore.dev>
+In-Reply-To: <43674@nixpkgs.nixlore.dev>
+References: <43674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43797#issuecomment-442939144
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43674#issuecomment-443472516
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completely unrelated. FWIW, however: Tor should not be using /dev/random in the first place. That is arguably a bug in Tor.
+Resolved by #49821?
