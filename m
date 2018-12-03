@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 3.1.1 -> 3.1.2
-Date: Mon, 03 Dec 2018 22:36:20 +0000
-Message-ID: <51483.c443897163@nixpkgs.nixlore.dev>
-In-Reply-To: <51483@nixpkgs.nixlore.dev>
-References: <51483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libffi: swap src URL from FTP to HTTPS
+Date: Mon, 03 Dec 2018 22:36:54 +0000
+Message-ID: <51478.merged.1543876614@nixpkgs.nixlore.dev>
+In-Reply-To: <51478@nixpkgs.nixlore.dev>
+References: <51478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51483#issuecomment-443897163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51478
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build radare2
+Merged into master as e24ac2e06ffaa60d0785bdcd5f2e999b97012231.
