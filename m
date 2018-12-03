@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python: pyramid: 1.10 -> 1.10.1
-Date: Mon, 03 Dec 2018 11:21:37 +0000
-Message-ID: <51444.patch.e7513eec6c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python: pysrim: 0.5.9 -> 0.5.10
+Date: Mon, 03 Dec 2018 11:21:38 +0000
+Message-ID: <51444.patch.0930a6ceeeed@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/e7513eec6c8bc6f42338e1fe0024afbab0a2855d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/0930a6ceeeed326e8aafd6c3c10539caa3642500
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyramid/default.nix | 4 ++--
+ pkgs/development/python-modules/pysrim/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyramid/default.nix b/pkgs/development/python-modules/pyramid/default.nix
-index 8826ae02ba92..3f8af5b82ebf 100644
---- a/pkgs/development/python-modules/pyramid/default.nix
-+++ b/pkgs/development/python-modules/pyramid/default.nix
-@@ -21,11 +21,11 @@
+diff --git a/pkgs/development/python-modules/pysrim/default.nix b/pkgs/development/python-modules/pysrim/default.nix
+index dc6c09f7b703..8fb734550516 100644
+--- a/pkgs/development/python-modules/pysrim/default.nix
++++ b/pkgs/development/python-modules/pysrim/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "pyramid";
--  version = "1.10";
-+  version = "1.10.1";
+   pname = "pysrim";
+-  version = "0.5.9";
++  version = "0.5.10";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "3f91bcb8ee8ad3168eaf836d701b7b8c59481cec9ca085ab0251d1b953ffc46a";
-+    sha256 = "37c3e1c9eae72817e0365e2a38143543aee8b75240701fa5cb3a1be86c01a1c0";
+-    sha256 = "071c5be48e58fa019f7848588f88ce0a09bfe6493c9ff5987829d162c0f4a497";
++    sha256 = "ada088f73f7e1a3bf085206e81e0f83ed89c1d0b23a789ecd0ba0a250724aee8";
    };
  
-   checkInputs = [ docutils virtualenv webtest zope_component ];
+   buildInputs = [ pytestrunner ];
