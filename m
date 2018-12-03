@@ -1,18 +1,23 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru: init at 18.10.7
-Date: Mon, 03 Dec 2018 13:42:18 +0000
-Message-ID: <51153.c443713746@nixpkgs.nixlore.dev>
-In-Reply-To: <51153@nixpkgs.nixlore.dev>
-References: <51153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpng: 1.6.35 -> 1.6.36, license v2
+Date: Mon, 03 Dec 2018 13:47:37 +0000
+Message-ID: <51447.rc238273523@nixpkgs.nixlore.dev>
+In-Reply-To: <51447.patch.6f986c8bdc92@nixpkgs.nixlore.dev>
+References: <51447@nixpkgs.nixlore.dev> <51447.patch.6f986c8bdc92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51153#issuecomment-443713746
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51447#discussion_r238273523
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider adding that patch also:
-https://github.com/ubuntu/yaru/commit/1015ec340e01143843f78dde1b7ab9c67781de50
+> diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
+> @@ -25,14 +25,14 @@ in stdenv.mkDerivation rec {
+>  
+>    propagatedBuildInputs = [ zlib ];
+>  
+> -  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
+> +  doCheck = true;
 
-It fixes an issue with Gnome 3.30 (https://github.com/ubuntu/yaru/issues/914)
+This will be still skipped for cross-builds, right?
