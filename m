@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnist: init at 2018-11-16
-Date: Mon, 03 Dec 2018 10:29:02 +0000
-Message-ID: <50448.merged.1543832942@nixpkgs.nixlore.dev>
-In-Reply-To: <50448@nixpkgs.nixlore.dev>
-References: <50448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Rust build-support: fixing a compilation error in some crates
+Date: Mon, 03 Dec 2018 15:53:26 +0000
+Message-ID: <50452.merged.1543852406@nixpkgs.nixlore.dev>
+In-Reply-To: <50452@nixpkgs.nixlore.dev>
+References: <50452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50448
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50452
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cde69ad9a162e414c064a0d17c63f88f991d00c.
+Merged into master as fc459de60e9503d7271d46e7e03a211d874a88f5.
