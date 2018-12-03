@@ -1,28 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libgpiod: init at 2018-10-07
-Date: Mon, 03 Dec 2018 13:56:33 +0000
-Message-ID: <51287.rc238276529@nixpkgs.nixlore.dev>
-In-Reply-To: <51287.patch.b9090bead664@nixpkgs.nixlore.dev>
-References: <51287@nixpkgs.nixlore.dev> <51287.patch.b9090bead664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dmrconfig: 2018-11-07 -> 1.0
+Date: Mon, 03 Dec 2018 13:56:47 +0000
+Message-ID: <51452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51287#discussion_r238276529
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51452
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgpiod/default.nix b/pkgs/development/libraries/libgpiod/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchgit, autoreconfHook, autoconf-archive, pkgconfig, kmod, enable-tools ? true }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "libgpiod-${version}";
-> +  version = "2018-10-07";
+###### Motivation for this change
+Upstream have made a new release that builds, so switched to release versions instead of random commits.
 
-Version should be:
-```suggestion
-  version = "unstable-2018-10-07";
-```
-Per the package naming guidelines:
-> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51452
+base-commit: e42d10957d87a5837085cd3273f97e50b67e987d
