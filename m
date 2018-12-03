@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python: zope.testing: 4.6.1 -> 4.7
-Date: Mon, 03 Dec 2018 11:20:51 +0000
-Message-ID: <51444.patch.ae7132991f0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python: zope.testrunner: 4.8.1 -> 4.9
+Date: Mon, 03 Dec 2018 11:20:52 +0000
+Message-ID: <51444.patch.30f91ee2bdb1@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/ae7132991f0b18806961d40ba6bf2608530d0318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/30f91ee2bdb133e0282bd6c46db884c4a6f77b8c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_testing/default.nix | 4 ++--
+ pkgs/development/python-modules/zope_testrunner/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_testing/default.nix b/pkgs/development/python-modules/zope_testing/default.nix
-index 4e28113a8a1a..037c5d87f9af 100644
---- a/pkgs/development/python-modules/zope_testing/default.nix
-+++ b/pkgs/development/python-modules/zope_testing/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/zope_testrunner/default.nix b/pkgs/development/python-modules/zope_testrunner/default.nix
+index a4988332b226..79309eb37eaa 100644
+--- a/pkgs/development/python-modules/zope_testrunner/default.nix
++++ b/pkgs/development/python-modules/zope_testrunner/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "zope.testing";
--  version = "4.6.1";
-+  version = "4.7";
+   pname = "zope.testrunner";
+-  version = "4.8.1";
++  version = "4.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1vvxhjmzl7vw2i1akfj1xbggwn36270ym7f2ic9xwbaswfw1ap56";
-+    sha256 = "d66be8d1de37e8536ca58a1d9f4d89a68c9cc75cc0e788a175c8a20ae26003ea";
+-    sha256 = "039z9q5i1r6fqzlm224nmaxn896k4a9sb1237dv406ncdldd7jaz";
++    sha256 = "f3856a79ab0e4ff74addc3e6c152b388dddee548345b440767b6361f635bd9b7";
    };
  
-   doCheck = !isPyPy;
+   patches = [ ./test-selection.patch ];
