@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-review: 0.6.1 -> 1.0.1
-Date: Mon, 03 Dec 2018 12:09:23 +0000
-Message-ID: <51434.merged.1543838963@nixpkgs.nixlore.dev>
-In-Reply-To: <51434@nixpkgs.nixlore.dev>
-References: <51434@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 54: epiphany-3.28.2.1: 2 advisories
+Date: Mon, 03 Dec 2018 12:11:09 +0000
+Message-ID: <51442.c443688980@nixpkgs.nixlore.dev>
+In-Reply-To: <51442@nixpkgs.nixlore.dev>
+References: <51442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51434
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51442#issuecomment-443688980
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d864c705110b05f1b116ad9f8f4b4a37f6730a.
+Both release and unstable have 3.28.3.1, but the channels haven't updated yet.
