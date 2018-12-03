@@ -1,23 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpng: 1.6.35 -> 1.6.36, license v2
-Date: Mon, 03 Dec 2018 13:47:37 +0000
-Message-ID: <51447.rc238273523@nixpkgs.nixlore.dev>
-In-Reply-To: <51447.patch.6f986c8bdc92@nixpkgs.nixlore.dev>
-References: <51447@nixpkgs.nixlore.dev> <51447.patch.6f986c8bdc92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.testfixtures: 6.2.0 -> 6.3.0
+Date: Mon, 03 Dec 2018 13:51:14 +0000
+Message-ID: <51430.rc238274721@nixpkgs.nixlore.dev>
+In-Reply-To: <51430.rc238215482@nixpkgs.nixlore.dev>
+References: <51430@nixpkgs.nixlore.dev> <51430.rc238215482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51447#discussion_r238273523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51430#discussion_r238274721
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-> @@ -25,14 +25,14 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
+> @@ -1,23 +1,32 @@
+> [...]
+> -    sha256 = "7e4df89a8bf8b8905464160f08aff131a36f0b33654fe4f9e4387afe546eae25";
+> +    sha256 = "1x16xkw483nb1ngv74s7lgaj514pb1ldklal7kb7iwqbxcgnrh2k";
+>    };
 >  
->    propagatedBuildInputs = [ zlib ];
->  
-> -  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-> +  doCheck = true;
+> -  checkInputs = [ mock manuel pytest sybil zope_component ];
+> +  checkInputs = [ pytest mock sybil zope_component ];
+> +
+> +  patches = [
 
-This will be still skipped for cross-builds, right?
+i.e.: fix tests for python3.7 & can removed for the next release.
