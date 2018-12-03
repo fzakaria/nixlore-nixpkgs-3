@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python: xlrd: 0.9.4 -> 1.1.0
-Date: Mon, 03 Dec 2018 11:20:22 +0000
-Message-ID: <51444.patch.e5b56dd0c725@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python: xlsx2csv: 0.7.2 -> 0.7.4
+Date: Mon, 03 Dec 2018 11:20:23 +0000
+Message-ID: <51444.patch.4c1c0db17425@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/e5b56dd0c7251f7676a618547bdc349ceac66468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/4c1c0db174252eecc7a753dcbb1b66f8ad1b673a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xlrd/default.nix | 4 ++--
+ pkgs/development/python-modules/xlsx2csv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xlrd/default.nix b/pkgs/development/python-modules/xlrd/default.nix
-index 4e94078b9bf6..3379433b04d6 100644
---- a/pkgs/development/python-modules/xlrd/default.nix
-+++ b/pkgs/development/python-modules/xlrd/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/xlsx2csv/default.nix b/pkgs/development/python-modules/xlsx2csv/default.nix
+index d38506f185f4..8f57bd127fd6 100644
+--- a/pkgs/development/python-modules/xlsx2csv/default.nix
++++ b/pkgs/development/python-modules/xlsx2csv/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "xlrd";
--  version = "0.9.4";
-+  version = "1.1.0";
+   pname = "xlsx2csv";
+-  version = "0.7.2";
++  version = "0.7.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "8e8d3359f39541a6ff937f4030db54864836a06e42988c452db5b6b86d29ea72";
-+    sha256 = "8a21885513e6d915fe33a8ee5fdfa675433b61405ba13e2a69e62ee36828d7e2";
+-    sha256 = "7c6c8fa6c2774224d03a6a96049e116822484dccfa3634893397212ebcd23866";
++    sha256 = "6ce45a87b61af6d3c24fed4221642de9115dc9cb9ea65887b0926fd0fab0a597";
    };
  
-   buildInputs = [ nose ];
+   meta = with stdenv.lib; {
