@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtools: 4.0.21 -> 4.0.22
-Date: Mon, 03 Dec 2018 06:54:24 +0000
-Message-ID: <51432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtools: 4.0.21 -> 4.0.22
+Date: Mon, 03 Dec 2018 06:54:25 +0000
+Message-ID: <51432.patch.41194fc19c79@nixpkgs.nixlore.dev>
+In-Reply-To: <51432@nixpkgs.nixlore.dev>
+References: <51432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51432/commits/41194fc19c798630d3e9fc3c7702f972beb81eb6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://lists.gnu.org/archive/html/info-gnu/2018-12/msg00000.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/mtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51432
-base-commit: 1f739a8810b13535373eaf2f6462cf37906bae94
+diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+index de9d1a16fdbc..956b0039489d 100644
+--- a/pkgs/tools/filesystems/mtools/default.nix
++++ b/pkgs/tools/filesystems/mtools/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "mtools-4.0.21";
++  name = "mtools-4.0.22";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/mtools/${name}.tar.bz2";
+-    sha256 = "1kybydx74qgbwpnjvjn49msf8zipchl43d4cq8zzwcyvfkdzw7h2";
++    sha256 = "08shiy9am4x65yg8l5mplj8jrvsimzbaf2id8cmfc02b00i0yb35";
+   };
+ 
+   patches = stdenv.lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
