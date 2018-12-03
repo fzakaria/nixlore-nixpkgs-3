@@ -1,10 +1,12 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <bhipple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fetchurl: fix and add extra KDE mirrors
-Date: Mon, 03 Dec 2018 22:25:20 +0000
-Message-ID: <51480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fetchurl: fix and add extra KDE mirrors
+Date: Mon, 03 Dec 2018 22:25:21 +0000
+Message-ID: <51480.patch.2b32e3c3a62e@nixpkgs.nixlore.dev>
+In-Reply-To: <51480@nixpkgs.nixlore.dev>
+References: <51480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51480/commits/2b32e3c3a62e76bf8349f287833121c6e34760c9
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,22 @@ Content-Transfer-Encoding: 8bit
 - Add new mirrors from Berkeley and MIT, which are on the list of officially supported mirrors
 
 https://download.kde.org/extra/download-mirrors.html
-
-###### Motivation for this change
-I had some issues downloading KDE source tarballs with the existing mirrors; at least 1 of them is broken, and fixed here.  The newly added ones work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchurl/mirrors.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51480
-base-commit: aad3176fc3764be2b48a4bbf7feb31f10ad0eec6
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index 852c797a3861..33d3f1f32c7a 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -73,7 +73,9 @@ rec {
+   # Mirrors of ftp://ftp.kde.org/pub/kde/.
+   kde = [
+     "http://download.kde.org/download.php?url="
+-    http://ftp.gwdg.de/pub/x11/kde/
++    https://ftp.gwdg.de/pub/linux/kde/
++    https://mirrors.ocf.berkeley.edu/kde/
++    http://mirrors.mit.edu/kde/
+     ftp://ftp.heanet.ie/mirrors/ftp.kde.org/
+     ftp://ftp.kde.org/pub/kde/
+     ftp://ftp.funet.fi/pub/mirrors/ftp.kde.org/pub/kde/
