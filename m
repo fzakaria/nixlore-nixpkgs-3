@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.btrfs-progs fails to build
-Date: Mon, 03 Dec 2018 07:58:05 +0000
-Message-ID: <50925.c443620321@nixpkgs.nixlore.dev>
-In-Reply-To: <50925@nixpkgs.nixlore.dev>
-References: <50925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [staging-18.09] backport nss, libpng & sqlite updates
+Date: Mon, 03 Dec 2018 10:37:48 +0000
+Message-ID: <50963.merged.1543833468@nixpkgs.nixlore.dev>
+In-Reply-To: <50963@nixpkgs.nixlore.dev>
+References: <50963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50925#issuecomment-443620321
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50963
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-820927c was reverted in 713f5e2
+Merged into staging-18.09 as aa3f523dd578dc9b8c819b2156bdce0ffc7f9e73.
