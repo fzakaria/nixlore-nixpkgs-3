@@ -1,65 +1,74 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "fx-chun" <fx-chun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gimp: fix on darwin
-Date: Mon, 03 Dec 2018 20:26:48 +0000
-Message-ID: <51470.patch.d805ac213f28@nixpkgs.nixlore.dev>
-In-Reply-To: <51470@nixpkgs.nixlore.dev>
-References: <51470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] polar-bookshelf: 1.0.13 -> 1.1.0
+Date: Mon, 03 Dec 2018 20:34:51 +0000
+Message-ID: <51471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51470/commits/d805ac213f28ac40051955e84db4433df5404cd8
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51471
+X-GitHub-Login: fx-chun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0aee5a3e3494924840bc55d0855395a9bc41ef4)
----
- pkgs/applications/graphics/gimp/default.nix | 8 +++++---
- pkgs/top-level/all-packages.nix             | 1 +
- 2 files changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+```
+# 1.0.14
 
-diff --git a/pkgs/applications/graphics/gimp/default.nix b/pkgs/applications/graphics/gimp/default.nix
-index 15033b8b2b09..81a2caf4eef3 100644
---- a/pkgs/applications/graphics/gimp/default.nix
-+++ b/pkgs/applications/graphics/gimp/default.nix
-@@ -3,7 +3,7 @@
- , libmng, librsvg, libwmf, zlib, libzip, ghostscript, aalib, shared-mime-info
- , python2Packages, libexif, gettext, xorg, glib-networking, libmypaint, gexiv2
- , harfbuzz, mypaint-brushes, libwebp, libheif, libgudev, openexr
--, AppKit, Cocoa, gtk-mac-integration }:
-+, AppKit, Cocoa, gtk-mac-integration-gtk2, cf-private }:
- 
- let
-   inherit (python2Packages) pygtk wrapPython python;
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-     freetype fontconfig lcms libpng libjpeg poppler poppler_data libtiff openexr
-     libmng librsvg libwmf zlib libzip ghostscript aalib shared-mime-info libwebp libheif
-     python pygtk libexif xorg.libXpm glib-networking libmypaint mypaint-brushes
--  ] ++ stdenv.lib.optionals stdenv.isDarwin [ AppKit Cocoa gtk-mac-integration ]
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ AppKit Cocoa gtk-mac-integration-gtk2 cf-private ]
-     ++ stdenv.lib.optionals stdenv.isLinux [ libgudev ];
- 
-   pythonPath = [ pygtk ];
-@@ -60,7 +60,9 @@ in stdenv.mkDerivation rec {
-     "--with-icc-directory=/var/run/current-system/sw/share/color/icc"
-   ];
- 
--  doCheck = true;
-+  # on Darwin,
-+  # test-eevl.c:64:36: error: initializer element is not a compile-time constant
-+  doCheck = !stdenv.isDarwin;
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 557590350177..2aa399734509 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16645,6 +16645,7 @@ with pkgs;
-     lcms = lcms2;
-     inherit (gnome3) gexiv2;
-     inherit (darwin.apple_sdk.frameworks) AppKit Cocoa;
-+    inherit (darwin) cf-private;
-   };
- 
-   gimp-with-plugins = callPackage ../applications/graphics/gimp/wrapper.nix {
+- Upgrade to latest semver and firebase-tools 
+
+- Fixed bug where the lightbox was kept enabled after we deleted an annotation
+
+- We can now capture a new class of documents that use a vertical height on 
+  their CSS selectors. 
+
+- We can now capture XML documents which used XSL stylesheets.
+
+- Major refactor of the disk datastore for the pending cloud sync functionality
+  we're working on.
+
+# 1.1.0
+
+Polar 1.1 is fresh out the door and a lot of amazing features and bug fixes are enabled in this release.
+
+The biggest feature by far is our support for the 'Save to Polar' chrome extension that allows you to send the URL of your active tab to Polar for content capture.
+
+This makes it a lot easier to work with Polar as you can just click a button in Chrome and have it sent to Polar.
+
+We plan on adding support for Safari, and Firefox in the future but we're taking things one step at a time.
+
+Other features in 1.1 include:
+- Disabling amp for now until we have a better solution on how to show the user that an AMP page is displayed and how to disable / enable it. Otherwise its confusing and often the amp page is WORSE not better.
+- Fixed bugs with the browser size not changing during capture browser changing and also fixed some issues with it not properly accepting the browser change in some situations.
+- Fixed bug in HTML zoom where the page would be truncated improperly.
+- Blocked amp ads during the capture but they aren't blocked during the preview at the moment.
+- "Fixed" nasty anti-aliasing bug in electron by blocking amp ads. They were annoying anyway but for some reason they were breaking chrome rendering - probably due to some web component nonsense.
+- Implemented a new strategy with the vertical height algorithm in the capture system to revert it back to auto instead of a fixed max-height. Works a lot better now.
+- Date/times no longer include ' ago' to be a bit more concise.
+- Added small FAQ entry to enable Anki sync.
+- Fixed a bug where we could select text and not properly work with elements.
+- Renderer analytics didn't understand that a callback without an error wasn't a failure.
+- Upgraded a number of important react packages: react react-dom react-moment react-select @types/react-table @types/react-select @types/react @types/prop-types @types/node-fetch
+- removed inversify package (were not using it)
+- latest fontawesome
+- latest node-fetch
+- fixed issue with electron-builder where it was forcing us to upgrade to the latest version for each release.
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51471
+base-commit: e42d10957d87a5837085cd3273f97e50b67e987d
