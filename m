@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python: psycopg2: 2.7.5 -> 2.7.6
-Date: Mon, 03 Dec 2018 11:21:34 +0000
-Message-ID: <51444.patch.2fc1cc8e4079@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python: pylint: 1.9.2 -> 1.9.3
+Date: Mon, 03 Dec 2018 11:21:35 +0000
+Message-ID: <51444.patch.d6198515b402@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/2fc1cc8e407916e83645b4f154a7e414f52170b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/d6198515b40230f8d008aadb8a4bbb1c65a2ca46
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/psycopg2/default.nix | 4 ++--
+ pkgs/development/python-modules/pylint/1.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/psycopg2/default.nix b/pkgs/development/python-modules/psycopg2/default.nix
-index 9d15ea694c73..8f42378b1798 100644
---- a/pkgs/development/python-modules/psycopg2/default.nix
-+++ b/pkgs/development/python-modules/psycopg2/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/pylint/1.9.nix b/pkgs/development/python-modules/pylint/1.9.nix
+index ad3140cf1572..778775ae786f 100644
+--- a/pkgs/development/python-modules/pylint/1.9.nix
++++ b/pkgs/development/python-modules/pylint/1.9.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "psycopg2";
--  version = "2.7.5";
-+  version = "2.7.6";
- 
-   disabled = isPyPy;
+   pname = "pylint";
+-  version = "1.9.2";
++  version = "1.9.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "17klx964gw8z0znl0raz3by8vdc7cq5gxj4pdcrfcina84nrdkzc";
-+    sha256 = "4a658550b0bcb259e97f77f2dc93ed6b108fe2eda963a9e6fc8b48040d542ec2";
+-    sha256 = "1cxr1j037hsm4spmvl64v2j2rdq72pc2z0gnn3iggd4np6y21wpz";
++    sha256 = "09bc539f85706f2cca720a7ddf28f5c6cf8185708d6cb5bbf7a90a32c3b3b0aa";
    };
  
-   buildInputs = lib.optional stdenv.isDarwin openssl;
+   checkInputs = [ pytest pytestrunner pyenchant ];
