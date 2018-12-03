@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python: xlsx2csv: 0.7.2 -> 0.7.4
-Date: Mon, 03 Dec 2018 11:20:23 +0000
-Message-ID: <51444.patch.4c1c0db17425@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python: xml2rfc: 2.10.3 -> 2.12.3
+Date: Mon, 03 Dec 2018 11:20:24 +0000
+Message-ID: <51444.patch.930b425c630e@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/4c1c0db174252eecc7a753dcbb1b66f8ad1b673a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/930b425c630ed83a6d6faa4bad0fbae63c9b12df
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xlsx2csv/default.nix | 4 ++--
+ pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xlsx2csv/default.nix b/pkgs/development/python-modules/xlsx2csv/default.nix
-index d38506f185f4..8f57bd127fd6 100644
---- a/pkgs/development/python-modules/xlsx2csv/default.nix
-+++ b/pkgs/development/python-modules/xlsx2csv/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index 1338de7e67cd..ae8867b3ddd6 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "xlsx2csv";
--  version = "0.7.2";
-+  version = "0.7.4";
+   pname = "xml2rfc";
+-  version = "2.10.3";
++  version = "2.12.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7c6c8fa6c2774224d03a6a96049e116822484dccfa3634893397212ebcd23866";
-+    sha256 = "6ce45a87b61af6d3c24fed4221642de9115dc9cb9ea65887b0926fd0fab0a597";
+-    sha256 = "ace45039e9d71713b4bb09ea199644797a7d884fbdd940e4c02559b4bccb01a1";
++    sha256 = "64609a2194d18c03e2348f1ea2fb97208b3455dfb76a16900143813aa61b6d3c";
    };
  
-   meta = with stdenv.lib; {
+   propagatedBuildInputs = [ intervaltree pyflakes requests lxml ];
