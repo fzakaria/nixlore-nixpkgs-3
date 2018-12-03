@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python: vidstab: 0.1.5 -> 1.0.0
-Date: Mon, 03 Dec 2018 11:20:03 +0000
-Message-ID: <51444.patch.d5f51c9bb57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python: virtualenv: 16.0.0 -> 16.1.0
+Date: Mon, 03 Dec 2018 11:20:04 +0000
+Message-ID: <51444.patch.53e4029d44f8@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/d5f51c9bb57c4329c549d43b06bad06c14c82532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/53e4029d44f8762799028f52629d3ce516f63db9
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vidstab/default.nix | 4 ++--
+ pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vidstab/default.nix b/pkgs/development/python-modules/vidstab/default.nix
-index 8697d5dc4427..34e8a1bd1c36 100644
---- a/pkgs/development/python-modules/vidstab/default.nix
-+++ b/pkgs/development/python-modules/vidstab/default.nix
-@@ -10,12 +10,12 @@
- }:
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index 75557cf895a5..5a39407ed2f8 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
--  version = "0.1.5";
-+  version = "1.0.0";
-   pname = "vidstab";
+   pname = "virtualenv";
+-  version = "16.0.0";
++  version = "16.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "b775652cc4f41812de04bc443ad522c1bdaef456a00c74857e9ebc5d2066e362";
-+    sha256 = "fa7aa196ae40074cc2887f26472d1526d670715ab2dbbc032ca1fb1c68688392";
+-    sha256 = "ca07b4c0b54e14a91af9f34d0919790b016923d157afda5efdde55c96718f752";
++    sha256 = "f899fafcd92e1150f40c8215328be38ff24b519cd95357fa6e78e006c7638208";
    };
  
-   checkInputs = [ pytest ];
+   # Doubt this is needed - FRidh 2017-07-07
