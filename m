@@ -1,32 +1,46 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] pythonPackages.pysocks: fix fetching
-Date: Mon, 03 Dec 2018 11:20:56 +0000
-Message-ID: <51444.patch.ad1d37f2111b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python.pkgs.simplejson: disable tests with python 3
+Date: Mon, 03 Dec 2018 11:20:57 +0000
+Message-ID: <51444.patch.bc3346cbabb8@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/ad1d37f2111b50540384c8590d854a312a3731f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/bc3346cbabb8fffd65f8b46c84225fcb97e9166a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pysocks/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/simplejson/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pysocks/default.nix b/pkgs/development/python-modules/pysocks/default.nix
-index f6705f8a1c61..0f4b2b688cd9 100644
---- a/pkgs/development/python-modules/pysocks/default.nix
-+++ b/pkgs/development/python-modules/pysocks/default.nix
-@@ -8,7 +8,8 @@ buildPythonPackage rec {
-   version = "1.6.8";
+diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
+index 2099b00ba962..4adf7083a0b6 100644
+--- a/pkgs/development/python-modules/simplejson/default.nix
++++ b/pkgs/development/python-modules/simplejson/default.nix
+@@ -2,6 +2,8 @@
+ , buildPythonPackage
+ , fetchPypi
+ , stdenv
++, isPy3k
++, pytest
+ }:
  
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "PySocks";
-+    inherit version;
-     sha256 = "3fe52c55890a248676fd69dc9e3c4e811718b777834bcaab7a8125cf9deac672";
+ buildPythonPackage rec {
+@@ -14,6 +16,14 @@ buildPythonPackage rec {
+     sha256 = "b1f329139ba647a9548aa05fb95d046b4a677643070dc2afc05fa2e975d09ca5";
    };
  
++  # Package does not need pytest, but its a bit easier debugging.
++  checkInputs = [ pytest ];
++  # Ignore warnings because test does not expect them in stderr
++  # See https://github.com/simplejson/simplejson/issues/241
++  checkPhase = ''
++    PYTHONWARNINGS="ignore" pytest simplejson/tests
++  '';
++
+   meta = {
+     description = "A simple, fast, extensible JSON encoder/decoder for Python";
+     longDescription = ''
