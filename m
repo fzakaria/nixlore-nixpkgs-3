@@ -1,34 +1,46 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: 1.1 -> 1.2
-Date: Mon, 03 Dec 2018 20:41:26 +0000
-Message-ID: <51472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renderdoc: 1.1 -> 1.2
+Date: Mon, 03 Dec 2018 20:41:27 +0000
+Message-ID: <51472.patch.51c9a3929942@nixpkgs.nixlore.dev>
+In-Reply-To: <51472@nixpkgs.nixlore.dev>
+References: <51472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51472/commits/51c9a39299427b265dbd42236abe7aa5962707a8
 X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Routine update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/renderdoc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51472
-base-commit: e42d10957d87a5837085cd3273f97e50b67e987d
+diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
+index 99e250e9e4d7..3990d0989062 100644
+--- a/pkgs/applications/graphics/renderdoc/default.nix
++++ b/pkgs/applications/graphics/renderdoc/default.nix
+@@ -7,19 +7,19 @@ let
+   custom_swig = fetchFromGitHub {
+     owner = "baldurk";
+     repo = "swig";
+-    rev = "renderdoc-modified-5";
+-    sha256 = "0ihrxbx56p5wn589fbbsns93fp91sypqdzfxdy7l7v9sf69a41mw";
++    rev = "renderdoc-modified-6";
++    sha256 = "00ykqlzx1k9iwqjlc54kfch7cnzsj53hxn7ql70dj3rxqzrnadc0";
+   };
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.1";
++  version = "1.2";
+   name = "renderdoc-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "baldurk";
+     repo = "renderdoc";
+     rev = "v${version}";
+-    sha256 = "0kb9m1dm0mnglqyh1srvl0f1bgjghxzbqarn0xfqw49wphqwhmcd";
++    sha256 = "0s1q5d58x18yz3nf94pv5i1qd2hc0a4gdj4qkpcn8s6ms2x05pz4";
+   };
+ 
+   buildInputs = [
