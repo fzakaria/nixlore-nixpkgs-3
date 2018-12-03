@@ -1,27 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.testfixtures: 6.2.0 -> 6.3.0
-Date: Mon, 03 Dec 2018 13:59:16 +0000
-Message-ID: <51430.rc238277487@nixpkgs.nixlore.dev>
-In-Reply-To: <51430.rc238208498@nixpkgs.nixlore.dev>
-References: <51430@nixpkgs.nixlore.dev> <51430.rc238208498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fped: init at unstable-2017-05-11
+Date: Mon, 03 Dec 2018 13:59:17 +0000
+Message-ID: <51285.rc238277498@nixpkgs.nixlore.dev>
+In-Reply-To: <51285.patch.0e2d27f5af56@nixpkgs.nixlore.dev>
+References: <51285@nixpkgs.nixlore.dev> <51285.patch.0e2d27f5af56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51430#discussion_r238277487
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51285#discussion_r238277498
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/testfixtures/default.nix b/pkgs/development/python-modules/testfixtures/default.nix
-> @@ -1,23 +1,32 @@
+> diff --git a/pkgs/applications/science/electronics/fped/default.nix b/pkgs/applications/science/electronics/fped/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> -    pytest --ignore=testfixtures/tests/test_django testfixtures/tests
-> +    pytest -W ignore::DeprecationWarning --ignore=testfixtures/tests/test_django testfixtures/tests
->    '';
->  
->    meta = with stdenv.lib; {
-> -    homepage = "https://github.com/Simplistix/testfixtures";
-> +    homepage = https://github.com/Simplistix/testfixtures;
-> +    description = "TestFixtures is a collection of helpers and mock objects that are useful when writing unit tests or doc tests";
+> +
+> +  src = fetchgit {
+> +    url = "git://projects.qi-hardware.com/fped.git";
+> +    rev = "fa98e58157b6f68396d302c32421e882ac87f45b";
+> +    sha256 = "0xv364a00zwxhd9kg1z9sch5y0cxnrhk546asspyb9bh58sdzfy7";
+> +  };
+> +
+> +  LEX="flex";
 
-Fixed
+Perhaps a comment declaring its necessity?
