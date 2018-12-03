@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python: nodeenv: 1.3.2 -> 1.3.3
-Date: Mon, 03 Dec 2018 11:21:29 +0000
-Message-ID: <51444.patch.c61f9da147d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python: numpy: 1.15.3 -> 1.15.4
+Date: Mon, 03 Dec 2018 11:21:30 +0000
+Message-ID: <51444.patch.a44c57ffd746@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/c61f9da147d583eee9df0f9c853f78cd629b3cef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/a44c57ffd746db1d957a93e1967c42e93f95c302
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nodeenv/default.nix | 4 ++--
+ pkgs/development/python-modules/numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nodeenv/default.nix b/pkgs/development/python-modules/nodeenv/default.nix
-index ce4a2772d501..042ee1e3e616 100644
---- a/pkgs/development/python-modules/nodeenv/default.nix
-+++ b/pkgs/development/python-modules/nodeenv/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "nodeenv";
--  version = "1.3.2";
-+  version = "1.3.3";
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index 5710c9cc7a4e..8a3879f19822 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -16,12 +16,12 @@ let
+   };
+ in buildPythonPackage rec {
+   pname = "numpy";
+-  version = "1.15.3";
++  version = "1.15.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0vs9nyf9w3655j1vv3abxj4vbig61c0hjmhpfb91gblv32shl15a";
-+    sha256 = "ad8259494cf1c9034539f6cced78a1da4840a4b157e23640bc4a0c0546b0cb7a";
+     extension = "zip";
+-    sha256 = "1c0c80e74759fa4942298044274f2c11b08c86230b25b8b819e55e644f5ff2b6";
++    sha256 = "3d734559db35aa3697dadcea492a423118c5c55d176da2f3be9c98d4803fc2a7";
    };
  
-   # Tests not included in PyPI tarball
+   disabled = isPyPy;
