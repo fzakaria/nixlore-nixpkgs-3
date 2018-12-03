@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmrconfig: 2018-11-07 -> 1.0
-Date: Mon, 03 Dec 2018 13:58:19 +0000
-Message-ID: <51452.c443718661@nixpkgs.nixlore.dev>
-In-Reply-To: <51452@nixpkgs.nixlore.dev>
-References: <51452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audit-tmpdir hook: use abspath matching on RPATH entries
+Date: Mon, 03 Dec 2018 13:58:41 +0000
+Message-ID: <51317.c443718777@nixpkgs.nixlore.dev>
+In-Reply-To: <51317@nixpkgs.nixlore.dev>
+References: <51317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51452#issuecomment-443718661
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51317#issuecomment-443718777
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build dmrconfig
+@Ericson2314: Thanks!
