@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlcplus: fix udev rules path
-Date: Mon, 03 Dec 2018 17:05:47 +0000
-Message-ID: <51437.merged.1543856747@nixpkgs.nixlore.dev>
-In-Reply-To: <51437@nixpkgs.nixlore.dev>
-References: <51437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunar-archive-plugin: 0.3.1 -> 0.4
+Date: Mon, 03 Dec 2018 17:13:37 +0000
+Message-ID: <51387.c443789858@nixpkgs.nixlore.dev>
+In-Reply-To: <51387@nixpkgs.nixlore.dev>
+References: <51387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51437
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51387#issuecomment-443789858
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c029635cd27ed861f3a126758f6c09720be08ac.
+> As it is GTK3 port (https://github.com/xfce-mirror/thunar-archive-plugin/blob/master/NEWS#L1-L3) it might have to belong to xfce4-13.
+
+Yeah that sounds right. All the versions required are at the gtk3 port.
