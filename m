@@ -1,27 +1,17 @@
 From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pmount: add pmount programs module
-Date: Mon, 03 Dec 2018 17:44:59 +0000
-Message-ID: <51406.rc238369534@nixpkgs.nixlore.dev>
-In-Reply-To: <51406.rc238118321@nixpkgs.nixlore.dev>
-References: <51406@nixpkgs.nixlore.dev> <51406.rc238118321@nixpkgs.nixlore.dev>
+Date: Mon, 03 Dec 2018 17:45:07 +0000
+Message-ID: <51406.c443801045@nixpkgs.nixlore.dev>
+In-Reply-To: <51406@nixpkgs.nixlore.dev>
+References: <51406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51406#discussion_r238369534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51406#issuecomment-443801045
 X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/pmount.nix b/nixos/modules/programs/pmount.nix
-> @@ -0,0 +1,16 @@
-> [...]
-> +  config = lib.mkIf config.programs.pmount.enable {
-> +
-> +    security.wrappers = {
-> +      pmount.source = "${pkgs.pmount.out}/bin/pmount";
-> +      pumount.source = "${pkgs.pmount.out}/bin/pumount";
-> +    };
-> +
-> +    system.activationScripts.pmount = "mkdir -p /media";
+Closing this issue because the module assumes to much of what the user wants, isn't documented enough. If anyone wants to contribute an modified version of this module, feel free to do so, but I am going to use `udiskctl` which seems to be the better choice (no need of setuid).
 
-Yes, it's probably too restrictive and needs more flexibilty..
+Thank you both for your input though!
