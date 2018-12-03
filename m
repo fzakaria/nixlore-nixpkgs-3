@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nativeBuildInputs gives non native dependencies when used with overrides in all-packages.nix
-Date: Sun, 02 Dec 2018 01:59:43 +0000
-Message-ID: <49526.c443474177@nixpkgs.nixlore.dev>
-In-Reply-To: <49526@nixpkgs.nixlore.dev>
-References: <49526@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Mon, 03 Dec 2018 09:55:13 +0000
+Message-ID: <49384.c443651620@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49526#issuecomment-443474177
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-443651620
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, that's a nice idea! I had written off splicing as unreadably shitty, but I guess there are things to do to make it better until the day we get rid of it entirely.
+The last 8 builds on **nixos:release-18.09:tested** failed again with "error: timed out waiting for the VM to connect".
+
+Mostly installer tasks and "nixos.tests.gnome3.x86_64-linux".
+
+Latest: https://hydra.nixos.org/build/85309024#tabs-constituents
+
+Last successful nixos-unstable update was 15 days ago.
+
+Could it have the same reason?
