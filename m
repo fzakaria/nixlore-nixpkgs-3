@@ -1,46 +1,45 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] python.pkgs.simplejson: disable tests with python 3
-Date: Mon, 03 Dec 2018 11:20:57 +0000
-Message-ID: <51444.patch.bc3346cbabb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] python.pkgs.click: rebase fix-paths.patch
+Date: Mon, 03 Dec 2018 11:20:58 +0000
+Message-ID: <51444.patch.fb66841e9a47@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/bc3346cbabb8fffd65f8b46c84225fcb97e9166a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/fb66841e9a471c9c18bc7fcd8c07f887b8e64e62
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/simplejson/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../python-modules/click/fix-paths.patch      | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/simplejson/default.nix b/pkgs/development/python-modules/simplejson/default.nix
-index 2099b00ba962..4adf7083a0b6 100644
---- a/pkgs/development/python-modules/simplejson/default.nix
-+++ b/pkgs/development/python-modules/simplejson/default.nix
-@@ -2,6 +2,8 @@
- , buildPythonPackage
- , fetchPypi
- , stdenv
-+, isPy3k
-+, pytest
- }:
- 
- buildPythonPackage rec {
-@@ -14,6 +16,14 @@ buildPythonPackage rec {
-     sha256 = "b1f329139ba647a9548aa05fb95d046b4a677643070dc2afc05fa2e975d09ca5";
-   };
- 
-+  # Package does not need pytest, but its a bit easier debugging.
-+  checkInputs = [ pytest ];
-+  # Ignore warnings because test does not expect them in stderr
-+  # See https://github.com/simplejson/simplejson/issues/241
-+  checkPhase = ''
-+    PYTHONWARNINGS="ignore" pytest simplejson/tests
-+  '';
-+
-   meta = {
-     description = "A simple, fast, extensible JSON encoder/decoder for Python";
-     longDescription = ''
+diff --git a/pkgs/development/python-modules/click/fix-paths.patch b/pkgs/development/python-modules/click/fix-paths.patch
+index 04719871b76c..b44a08e591e8 100644
+--- a/pkgs/development/python-modules/click/fix-paths.patch
++++ b/pkgs/development/python-modules/click/fix-paths.patch
+@@ -1,11 +1,13 @@
+---- a/click/_unicodefun.py	2018-06-11 15:08:59.369358278 +0200
+-+++ b/click/_unicodefun.py	2018-06-11 15:09:09.342325998 +0200
+-@@ -60,7 +60,7 @@
+-     extra = ''
++diff --git a/click/_unicodefun.py b/click/_unicodefun.py
++index 620edff..85a3c98 100644
++--- a/click/_unicodefun.py
+++++ b/click/_unicodefun.py
++@@ -63,7 +63,7 @@ def _verify_python3_env():
+      if os.name == 'posix':
+          import subprocess
+--        rv = subprocess.Popen(['locale', '-a'], stdout=subprocess.PIPE,
+-+        rv = subprocess.Popen(['@locale@', '-a'], stdout=subprocess.PIPE,
+-                               stderr=subprocess.PIPE).communicate()[0]
+-         good_locales = set()
+-         has_c_utf8 = False
++         try:
++-            rv = subprocess.Popen(['locale', '-a'], stdout=subprocess.PIPE,
+++            rv = subprocess.Popen(['@locale@', '-a'], stdout=subprocess.PIPE,
++                                   stderr=subprocess.PIPE).communicate()[0]
++         except OSError:
++             rv = b''
