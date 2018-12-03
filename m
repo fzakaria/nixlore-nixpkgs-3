@@ -1,38 +1,33 @@
-From: "Johan Thomsen" <jth@dbc.dk>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.12.2 -> 1.12.3
-Date: Mon, 03 Dec 2018 22:29:55 +0000
-Message-ID: <51482.patch.114b583d06e4@nixpkgs.nixlore.dev>
-In-Reply-To: <51482@nixpkgs.nixlore.dev>
-References: <51482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 3.1.1 -> 3.1.2
+Date: Mon, 03 Dec 2018 22:30:04 +0000
+Message-ID: <51483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51482/commits/114b583d06e4f29c6f9fc95fd73af61ad24d55ab
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index c3ed2d16df18..bf42fb7da16e 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -15,13 +15,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "kubernetes-${version}";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "14w77yw8pd2y5d764byh31vv9203y38zlvcr1a9wylrs00kgzwfw";
-+    sha256 = "0y227qzv7hsibf0sil5ylfdvkfsd43qlsyprc1dwgbj8igjl6q2d";
-   };
- 
-   buildInputs = [ removeReferencesTo makeWrapper which go_1_10 rsync go-bindata ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51483
+base-commit: aad3176fc3764be2b48a4bbf7feb31f10ad0eec6
