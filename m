@@ -1,15 +1,15 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] konsole: fix arrow keys
-Date: Mon, 03 Dec 2018 14:41:10 +0000
-Message-ID: <51412.c443732823@nixpkgs.nixlore.dev>
-In-Reply-To: <51412@nixpkgs.nixlore.dev>
-References: <51412@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 54: epiphany-3.28.2.1: 2 advisories
+Date: Mon, 03 Dec 2018 14:46:03 +0000
+Message-ID: <51442.closed.1543848363@nixpkgs.nixlore.dev>
+In-Reply-To: <51442@nixpkgs.nixlore.dev>
+References: <51442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51412#issuecomment-443732823
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51442
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this the right fix? If Konsole does indeed look in `XDG_DATA_DIRS` then it's just a matter of making sure all the relevant stuff gets linked into the profile, since that already goes in `XDG_DATA_DIRS`. But that's somewhat tricky, since currently we can only decide to link in subdirs of `share` in a module.
+Closed.
