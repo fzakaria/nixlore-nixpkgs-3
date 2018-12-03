@@ -1,125 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare: remove
-Date: Mon, 03 Dec 2018 22:28:24 +0000
-Message-ID: <51481.patch.adad6220935c@nixpkgs.nixlore.dev>
-In-Reply-To: <51481@nixpkgs.nixlore.dev>
-References: <51481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.12.2 -> 1.12.3
+Date: Mon, 03 Dec 2018 22:29:54 +0000
+Message-ID: <51482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51481/commits/adad6220935c7aa053f57f825d365e4ff647f3b7
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51482
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This project has been deprecated in 2016.
-Radare2 should been used intead: https://github.com/radare/radare
----
- .../tools/analysis/radare/default.nix         | 38 -------------------
- .../tools/analysis/radare/ired.nix            | 22 -----------
- pkgs/top-level/all-packages.nix               | 11 ------
- 3 files changed, 71 deletions(-)
- delete mode 100644 pkgs/development/tools/analysis/radare/default.nix
- delete mode 100644 pkgs/development/tools/analysis/radare/ired.nix
+###### Motivation for this change
+This release contains various bugfixes and changes for the 1.12.X major of Kubernetes. Most importantly though, a fix for **CVE-2018-1002105**.
 
-diff --git a/pkgs/development/tools/analysis/radare/default.nix b/pkgs/development/tools/analysis/radare/default.nix
-deleted file mode 100644
-index b9b9b8abfb92..000000000000
---- a/pkgs/development/tools/analysis/radare/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{stdenv, fetchurl, pkgconfig, libusb, readline, lua, perl,
--gtk2 ? null, vte ? null, gtkdialog ? null,
--python ? null,
--ruby ? null,
--useX11, rubyBindings, pythonBindings, luaBindings}:
--
--assert useX11 -> (gtk2 != null && vte != null && gtkdialog != null);
--assert rubyBindings -> ruby != null;
--assert pythonBindings -> python != null;
--
--let
--  inherit (stdenv.lib) optional;
--in
--stdenv.mkDerivation rec {
--  name = "radare-1.5.2";
--
--  src = fetchurl {
--    url = "https://radare.org/get/${name}.tar.gz";
--    sha256 = "1qdrmcnzfvfvqb27c7pknwm8jl2hqa6c4l66wzyddwlb8yjm46hd";
--  };
--
--  hardeningDisable = [ "format" ];
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ readline libusb perl]
--    ++ optional useX11 [gtkdialog vte gtk2]
--    ++ optional rubyBindings [ruby]
--    ++ optional pythonBindings [python]
--    ++ optional luaBindings [lua];
--
--  meta = {
--    description = "Free advanced command line hexadecimal editor";
--    homepage = http://radare.org/;
--    license = stdenv.lib.licenses.gpl2Plus;
--    maintainers = with stdenv.lib.maintainers; [viric];
--    platforms = with stdenv.lib.platforms; linux;
--  };
--}
-diff --git a/pkgs/development/tools/analysis/radare/ired.nix b/pkgs/development/tools/analysis/radare/ired.nix
-deleted file mode 100644
-index aec13296bdaa..000000000000
---- a/pkgs/development/tools/analysis/radare/ired.nix
-+++ /dev/null
-@@ -1,22 +0,0 @@
--{stdenv, fetchurl}:
--
--stdenv.mkDerivation rec {
--  name = "ired-0.4";
--
--  src = fetchurl {
--    url = "https://radare.org/get/${name}.tar.gz";
--    sha256 = "0wya1ylc6adqg4qw5fi8aspc5d1yr27x9r2vpy133qxzia9qv3mm";
--  };
--  
--  installPhase = ''
--    make install PREFIX=$out
--  '';
--
--  meta = {
--    description = "Interactive Raw Editor";
--    homepage = http://radare.org/;
--    license = stdenv.lib.licenses.gpl2Plus;
--    maintainers = with stdenv.lib.maintainers; [viric];
--    platforms = with stdenv.lib.platforms; all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ba9ac670cd5..823a175a0d1e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8644,8 +8644,6 @@ with pkgs;
- 
-   iozone = callPackage ../development/tools/misc/iozone { };
- 
--  ired = callPackage ../development/tools/analysis/radare/ired.nix { };
--
-   itstool = callPackage ../development/tools/misc/itstool { };
- 
-   jam = callPackage ../development/tools/build-managers/jam { };
-@@ -8861,15 +8859,6 @@ with pkgs;
- 
-   r10k = callPackage ../tools/system/r10k { };
- 
--  radare = callPackage ../development/tools/analysis/radare {
--    inherit (gnome2) vte;
--    lua = lua5;
--    useX11 = config.radare.useX11 or false;
--    pythonBindings = config.radare.pythonBindings or false;
--    rubyBindings = config.radare.rubyBindings or false;
--    luaBindings = config.radare.luaBindings or false;
--  };
--
-   inherit (callPackages ../development/tools/analysis/radare2 {
-     inherit (gnome2) vte;
-     lua = lua5;
+See also: https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.12.md#changelog-since-v1122
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51482
+base-commit: aad3176fc3764be2b48a4bbf7feb31f10ad0eec6
