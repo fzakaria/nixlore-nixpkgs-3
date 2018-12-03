@@ -1,15 +1,23 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pmount: add pmount programs module
-Date: Mon, 03 Dec 2018 17:45:07 +0000
-Message-ID: <51406.closed.1543859107@nixpkgs.nixlore.dev>
-In-Reply-To: <51406@nixpkgs.nixlore.dev>
-References: <51406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add disable core optimizations
+Date: Mon, 03 Dec 2018 17:45:37 +0000
+Message-ID: <51464.rc238369737@nixpkgs.nixlore.dev>
+In-Reply-To: <51464.rc238367173@nixpkgs.nixlore.dev>
+References: <51464@nixpkgs.nixlore.dev> <51464.rc238367173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51406
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51464#discussion_r238369737
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+> @@ -259,6 +259,9 @@ rec {
+>     */
+>    buildStrictly = pkg: buildFromSdist (failOnAllWarnings pkg);
+>  
+> +  /* Disable core optimizations, significantly speeds up build time */
+> +  disableCoreOpts = pkg: appendConfigureFlags pkg ["--ghc-options=-O0"];
+
+I wasn't aware it existed, what is the difference?
