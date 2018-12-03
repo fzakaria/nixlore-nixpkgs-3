@@ -1,24 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb: change location configuration file to /etc/my.cnf
-Date: Mon, 03 Dec 2018 05:00:52 +0000
-Message-ID: <51314.rc238145105@nixpkgs.nixlore.dev>
-In-Reply-To: <51314.rc238118715@nixpkgs.nixlore.dev>
-References: <51314@nixpkgs.nixlore.dev> <51314.rc238118715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glib-networking: build .so on macOS
+Date: Mon, 03 Dec 2018 05:29:28 +0000
+Message-ID: <51429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51314#discussion_r238145105
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51429
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
-> @@ -263,7 +263,7 @@ in
->              if ! test -e ${cfg.dataDir}/mysql; then
->                  mkdir -m 0700 -p ${cfg.dataDir}
->                  chown -R ${cfg.user} ${cfg.dataDir}
-> -                ${mysql}/bin/mysql_install_db ${installOptions}
-> +                ${mysql}/bin/mysql_install_db --defaults-file=/etc/my.cnf ${installOptions}
->                  touch /tmp/mysql_init
+GIO needs modules to be named .so. This patch does that for us. Should
+be included in the next release.
 
-/tmp/mysql_init used in post-start mysql script. Need to preinstall sql databases.
+Fixes #41071
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51429
+base-commit: 3008c2a6204c602842a777b3bda5e44f38b0f44d
