@@ -1,47 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python.pkgs.cached-property: 1.4.2 -> 1.5.1
-Date: Mon, 03 Dec 2018 11:21:05 +0000
-Message-ID: <51444.patch.b2d56e7defba@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python.pkgs.pyflakes: disable tests
+Date: Mon, 03 Dec 2018 11:21:06 +0000
+Message-ID: <51444.patch.1b26d06e43f0@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/b2d56e7defbad4d000ec6e3702f2885c844628eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/1b26d06e43f0a7e4873f545ae429a59e72d84ee0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/cached-property/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyflakes/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/cached-property/default.nix b/pkgs/development/python-modules/cached-property/default.nix
-index 924ce07c8e78..3a3e6d1e6dd9 100644
---- a/pkgs/development/python-modules/cached-property/default.nix
-+++ b/pkgs/development/python-modules/cached-property/default.nix
-@@ -7,20 +7,21 @@
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index d833d9a0f683..3f799c1962a8 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -11,7 +11,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "cached-property";
--  version = "1.4.2";
-+  version = "1.5.1";
+   buildInputs = [ unittest2 ];
  
-   # conftest.py is missing in PyPI tarball
-   src = fetchFromGitHub {
-     owner = "pydanny";
-     repo = pname;
-     rev = version;
--    sha256 = "0gjmgfilhljkx2b60cjikwh55jg2jwxhwi8hgkrzdnzk465ywhrw";
-+    sha256 = "0xh0pwmiikx0il9nnfyf034ydmlw6992s0d209agd9j5d3s2k5q6";
-   };
+-  doCheck = !isPyPy;
++  # https://github.com/PyCQA/pyflakes/issues/386
++  doCheck = false;
  
-   checkInputs = [ pytest freezegun ];
- 
-+  # https://github.com/pydanny/cached-property/issues/131
-   checkPhase = ''
--    py.test
-+    py.test -k "not test_threads_ttl_expiry"
-   '';
- 
-   meta = {
+   meta = with stdenv.lib; {
+     homepage = https://launchpad.net/pyflakes;
