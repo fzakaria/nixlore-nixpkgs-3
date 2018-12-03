@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: update
-Date: Mon, 03 Dec 2018 16:30:05 +0000
-Message-ID: <51446.merged.1543854605@nixpkgs.nixlore.dev>
-In-Reply-To: <51446@nixpkgs.nixlore.dev>
-References: <51446@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 54: strongswan-5.6.3: 1 advisory
+Date: Mon, 03 Dec 2018 16:30:26 +0000
+Message-ID: <51461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51446
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51461
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20f3c94a77bf4258a3fc9732719144558475ec73.
+[search](https://search.nix.gsc.io/?q=strongswan&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=strongswan+in%3Apath&type=Code)
+
+* [x] [CVE-2018-17540](https://nvd.nist.gov/vuln/detail/CVE-2018-17540) (nixos-18.09)
+
+Scanned versions: nixos-18.09: db561c90ef3. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51461
