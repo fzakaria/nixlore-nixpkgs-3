@@ -1,36 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python: dask: 0.20.0 -> 0.20.1
-Date: Mon, 03 Dec 2018 11:21:12 +0000
-Message-ID: <51444.patch.57a1aaab1c12@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python: DataModelDict: 0.9.4 -> 0.9.5
+Date: Mon, 03 Dec 2018 11:21:13 +0000
+Message-ID: <51444.patch.15b15f120328@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/57a1aaab1c12f77fa3bfd33b23098a1c8f5aa890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/15b15f120328ae5d2f01dd10b79d8fc761c0d7aa
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++--
+ pkgs/development/python-modules/datamodeldict/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index a300a4783662..3d9dd501081e 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/datamodeldict/default.nix b/pkgs/development/python-modules/datamodeldict/default.nix
+index 9aac803ccae1..cd7d6eb8cccd 100644
+--- a/pkgs/development/python-modules/datamodeldict/default.nix
++++ b/pkgs/development/python-modules/datamodeldict/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "dask";
--  version = "0.20.0";
-+  version = "0.20.1";
+-  version = "0.9.4";
++  version = "0.9.5";
+   pname = "DataModelDict";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "fe48f364ec06b5a32f23358bd17e089e42abebdd341768a13c683d539e12107a";
-+    sha256 = "1587202f46ffba3861a18f99195139789b5d810de42bfb940baf75eff0cf769d";
+-    sha256 = "97d8e999e000cf69c48e57b1a72eb45a27d83576a38c6cd8550c230b018be7af";
++    sha256 = "afa15c137c09e7d937e31c8956fd8092be0251c9869a6b7c1d0f81c0901bc47d";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ xmltodict ];
