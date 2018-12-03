@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python: moto: 1.3.6 -> 1.3.7
-Date: Mon, 03 Dec 2018 11:21:26 +0000
-Message-ID: <51444.patch.ce658eb0a928@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python: msgpack-numpy: 0.4.4.1 -> 0.4.4.2
+Date: Mon, 03 Dec 2018 11:21:27 +0000
+Message-ID: <51444.patch.641fc5fd951b@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/ce658eb0a9282d88ab42642b0b43066bc3550263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/641fc5fd951bc957dfb26f161ba2e1f126b88fd3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/moto/default.nix | 4 ++--
+ pkgs/development/python-modules/msgpack-numpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 4a32c5e3e373..d0d6d66c8ca9 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/development/python-modules/msgpack-numpy/default.nix b/pkgs/development/python-modules/msgpack-numpy/default.nix
+index 06063fd8b998..17ae66a0fdd3 100644
+--- a/pkgs/development/python-modules/msgpack-numpy/default.nix
++++ b/pkgs/development/python-modules/msgpack-numpy/default.nix
+@@ -9,11 +9,11 @@
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "1.3.6";
-+  version = "1.3.7";
+   pname = "msgpack-numpy";
+-  version = "0.4.4.1";
++  version = "0.4.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "58fe0a0d55cbd9a001c02c146c15790cfcebf010c6648cb9990e6c3204709cbb";
-+    sha256 = "129de2e04cb250d9f8b2c722ec152ed1b5426ef179b4ebb03e9ec36e6eb3fcc5";
+-    sha256 = "ac15d3a7b9e29d3e10a2683dc00ea495891b9b4cbb502ab0b0d2e516bd0b2eab";
++    sha256 = "a1638108538aaba55bebaef9d847dfb3064bb1c829e68301716a6a956fa6a0d6";
    };
  
-   postPatch = ''
+   buildInputs = [
