@@ -1,37 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python: DataModelDict: 0.9.4 -> 0.9.5
-Date: Mon, 03 Dec 2018 11:21:13 +0000
-Message-ID: <51444.patch.15b15f120328@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python: dependency-injector: 3.14.0 -> 3.14.2
+Date: Mon, 03 Dec 2018 11:21:14 +0000
+Message-ID: <51444.patch.6a93b5bcf520@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/15b15f120328ae5d2f01dd10b79d8fc761c0d7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/6a93b5bcf520d3c13a2cb7bb4c343d983f4eb029
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/datamodeldict/default.nix | 4 ++--
+ .../python-modules/dependency-injector/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datamodeldict/default.nix b/pkgs/development/python-modules/datamodeldict/default.nix
-index 9aac803ccae1..cd7d6eb8cccd 100644
---- a/pkgs/development/python-modules/datamodeldict/default.nix
-+++ b/pkgs/development/python-modules/datamodeldict/default.nix
-@@ -5,12 +5,12 @@
- }:
+diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
+index 7714d08fd959..b31194bf17cf 100644
+--- a/pkgs/development/python-modules/dependency-injector/default.nix
++++ b/pkgs/development/python-modules/dependency-injector/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
--  version = "0.9.4";
-+  version = "0.9.5";
-   pname = "DataModelDict";
+   pname = "dependency-injector";
+-  version = "3.14.0";
++  version = "3.14.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "97d8e999e000cf69c48e57b1a72eb45a27d83576a38c6cd8550c230b018be7af";
-+    sha256 = "afa15c137c09e7d937e31c8956fd8092be0251c9869a6b7c1d0f81c0901bc47d";
+-    sha256 = "14b2e48c272b546c1a2e76943df0e8e28b5a791cdec5388bc526132b10b09d42";
++    sha256 = "f478a26e9bf3111ce98bbfb8502af274643947f87a7e12a6481a35eaa693062b";
    };
  
-   propagatedBuildInputs = [ xmltodict ];
+   propagatedBuildInputs = [ six ];
