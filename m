@@ -1,70 +1,121 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libnids: init at 1.24
-Date: Mon, 03 Dec 2018 00:12:07 +0000
-Message-ID: <51418.patch.6c22b5a1d786@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dsniff: init at 2.4b1
+Date: Mon, 03 Dec 2018 00:12:08 +0000
+Message-ID: <51418.patch.0a91d7013406@nixpkgs.nixlore.dev>
 In-Reply-To: <51418@nixpkgs.nixlore.dev>
 References: <51418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51418/commits/6c22b5a1d786c4c2fdf009b87c83bb078237098b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51418/commits/0a91d701340645d345594b8dd4223a756a722d3c
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/libnids/default.nix | 31 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/networking/libnids/default.nix
+ pkgs/tools/networking/dsniff/default.nix | 82 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/tools/networking/dsniff/default.nix
 
-diff --git a/pkgs/tools/networking/libnids/default.nix b/pkgs/tools/networking/libnids/default.nix
+diff --git a/pkgs/tools/networking/dsniff/default.nix b/pkgs/tools/networking/dsniff/default.nix
 new file mode 100644
-index 000000000000..ef753127c67e
+index 000000000000..41acb533a3de
 --- /dev/null
-+++ b/pkgs/tools/networking/libnids/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchzip, libpcap, glib, pkgconfig, libnet }:
-+stdenv.mkDerivation {
-+  pname = "libnids";
-+  version = "1.24";
-+  src = fetchzip {
-+    url = "mirror://sourceforge/libnids/libnids-1.24.tar.gz";
-+    sha256 = "1cblklfdfxcmy0an6xyyzx4l877xdawhjd28daqfsvrh81mb07k1";
-+  };
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libpcap glib libnet ];
-+
++++ b/pkgs/tools/networking/dsniff/default.nix
+@@ -0,0 +1,82 @@
++{ stdenv, fetchFromGitLab, autoreconfHook, libpcap, db, glib, libnet, libnids, symlinkJoin, openssl_1_1 }:
++let
 +  /*
-+  Quoting the documentation of glib: g_thread_init has been deprecated since
-+  version 2.32 and should not be used in newly-written code.  This function is
-+  no longer necessary. The GLib threading system is automatically initialized
-+  at the start of your program.
-+
-+  this is necessary for dsniff to compile; otherwise g_thread_init is a missing
-+  symbol when linking (?!?)
++  dsniff's build system unconditionnaly wants static libraries and does not
++  support multi output derivations. We do some overriding to give it
++  satisfaction.
 +  */
-+  NIX_CFLAGS_COMPILE="-Dg_thread_init= ";
++  staticdb = symlinkJoin {
++    inherit (db) name;
++    paths = with db.overrideAttrs(old: { dontDisableStatic = true; }); [ out dev ];
++    postBuild = ''
++      rm $out/lib/*.so*
++    '';
++  };
++  pcap = symlinkJoin {
++    inherit (libpcap) name;
++    paths = [ libpcap ];
++    postBuild = ''
++      cp -rs $out/include/pcap $out/include/net
++      # prevent references to libpcap
++      rm $out/lib/*.so*
++    '';
++  };
++  net = symlinkJoin {
++    inherit (libnet) name;
++    paths = [ (libnet.overrideAttrs(old: { dontDisableStatic = true; })) ];
++    postBuild = ''
++      # prevent dynamic linking, now that we have a static library
++      rm $out/lib/*.so*
++    '';
++  };
++  nids = libnids.overrideAttrs(old: {
++    dontDisableStatic = true;
++  });
++  ssl = symlinkJoin {
++    inherit (openssl_1_1) name;
++    paths = with openssl_1_1.override { static = true; }; [ out dev ];
++  };
++in stdenv.mkDerivation {
++  pname = "dsniff";
++  version = "2.4b1";
++  # upstream is so old that nearly every distribution packages the beta version.
++  # Also, upstream only serves the latest version, so we use debian's sources.
++  # this way we can benefit the numerous debian patches to be able to build
++  # dsniff with recent libraries.
++  src = fetchFromGitLab {
++    domain = "salsa.debian.org";
++    owner = "pkg-security-team";
++    repo = "dsniff";
++    rev = "debian%2F2.4b1%2Bdebian-29"; # %2B = urlquote("+"), %2F = urlquote("/")
++    sha256 = "10zz9krf65jsqvlcr72ycp5cd27xwr18jkc38zqp2i4j6x0caj2g";
++    name = "dsniff.tar.gz";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ glib pcap ];
++  NIX_CFLAGS_LINK = "-lglib-2.0";
++  postPatch = ''
++    for patch in debian/patches/*.patch; do
++      patch < $patch
++    done;
++  '';
++  configureFlags = [
++    "--with-db=${staticdb}"
++    "--with-libpcap=${pcap}"
++    "--with-libnet=${net}"
++    "--with-libnids=${nids}"
++    "--with-openssl=${ssl}"
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "An E-component of Network Intrusion Detection System which emulates the IP stack of Linux 2.0.x";
-+    homepage = http://libnids.sourceforge.net/;
-+    license = licenses.gpl2;
++    description = "collection of tools for network auditing and penetration testing";
++    longDescription = ''
++      dsniff, filesnarf, mailsnarf, msgsnarf, urlsnarf, and webspy passively monitor a network for interesting data (passwords, e-mail, files, etc.). arpspoof, dnsspoof, and macof facilitate the interception of network traffic normally unavailable to an attacker (e.g, due to layer-2 switching). sshmitm and webmitm implement active monkey-in-the-middle attacks against redirected SSH and HTTPS sessions by exploiting weak bindings in ad-hoc PKI.
++    '';
++    homepage = https://www.monkey.org/~dugsong/dsniff/;
++    license = licenses.bsd3;
 +    maintainers = [ maintainers.symphorien ];
-+    # probably also bsd and solaris
++    # bsd and solaris should work as well
 +    platforms = platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cc18e0a06111..6c58fa68abcb 100644
+index 6c58fa68abcb..ecab87c027e9 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3959,6 +3959,8 @@ with pkgs;
+@@ -22975,6 +22975,8 @@ with pkgs;
+     inherit (darwin) libresolv;
+   };
  
-   libpointmatcher = callPackage ../development/libraries/libpointmatcher { };
- 
-+  libnids = callPackage ../tools/networking/libnids { };
++  dsniff = callPackage ../tools/networking/dsniff {};
 +
-   libtorrent = callPackage ../tools/networking/p2p/libtorrent { };
+   wal-g = callPackage ../tools/backup/wal-g {};
  
-   libmpack = callPackage ../development/libraries/libmpack { };
+   tlwg = callPackage ../data/fonts/tlwg { };
