@@ -1,38 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs.updateScript, thunderbird.updateScript: fix evaluation
-Date: Mon, 03 Dec 2018 01:03:38 +0000
-Message-ID: <51421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs.updateScript: fix evaluation
+Date: Mon, 03 Dec 2018 01:03:39 +0000
+Message-ID: <51421.patch.1e589ad15323@nixpkgs.nixlore.dev>
+In-Reply-To: <51421@nixpkgs.nixlore.dev>
+References: <51421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51421/commits/1e589ad15323136ecf0d1d5c30b5a093082417ed
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-They no longer evaluate after #50977; it makes [the tarball job](https://hydra.nixos.org/build/85290051/log) unhappy.
-
-/cc @jtojnar
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-- [x] `$ nix-build nixos/release-small.nix -A nixpkgs.tarball`
+ pkgs/development/web/nodejs/nodejs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51421
-base-commit: 6de18342d9517c15811f06c2f8800458da0a5cec
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index ea764ef22e6e..a9c08e1c5b73 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -101,7 +101,7 @@ in
+     '';
+ 
+     passthru.updateScript = import ./update.nix {
+-      inherit writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix;
++      inherit stdenv writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix;
+       inherit (stdenv) lib;
+       majorVersion = with stdenv.lib; elemAt (splitString "." version) 0;
+     };
