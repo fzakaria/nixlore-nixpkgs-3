@@ -1,16 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ansible py3
-Date: Mon, 03 Dec 2018 21:52:00 +0000
-Message-ID: <49764.c443884042@nixpkgs.nixlore.dev>
-In-Reply-To: <49764@nixpkgs.nixlore.dev>
-References: <49764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Mon, 03 Dec 2018 23:20:27 +0000
+Message-ID: <49741.c443908488@nixpkgs.nixlore.dev>
+In-Reply-To: <49741@nixpkgs.nixlore.dev>
+References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49764#issuecomment-443884042
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741#issuecomment-443908488
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ansible` and `ansible-lint` are applications, first and foremost.
-They should stay visible in `all-packages.nix`
+When I have other minor python library updates that depend on updates here, should I just push them to the branch here as well?
