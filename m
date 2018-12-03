@@ -1,17 +1,27 @@
-From: "winks" <winks@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLASSPATH warning in leiningen
-Date: Mon, 03 Dec 2018 22:49:00 +0000
-Message-ID: <51448.c443900548@nixpkgs.nixlore.dev>
-In-Reply-To: <51448@nixpkgs.nixlore.dev>
-References: <51448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: fix and add extra KDE mirrors
+Date: Mon, 03 Dec 2018 22:58:28 +0000
+Message-ID: <51480.rc238471646@nixpkgs.nixlore.dev>
+In-Reply-To: <51480.patch.20528fd1462f@nixpkgs.nixlore.dev>
+References: <51480@nixpkgs.nixlore.dev> <51480.patch.20528fd1462f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51448#issuecomment-443900548
-X-GitHub-Login: winks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51480#discussion_r238471646
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I guess what you're saying that it would be expected behaviour for regular nix-shell users, while being unexpected for leiningen users.
+> diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+> @@ -70,13 +70,14 @@ rec {
+> [...]
+>  
+> -  # Mirrors of ftp://ftp.kde.org/pub/kde/.
+> +  # Mirrors from https://download.kde.org/extra/download-mirrors.html
+>    kde = [
+> -    "http://download.kde.org/download.php?url="
+> -    http://ftp.gwdg.de/pub/x11/kde/
+> -    ftp://ftp.heanet.ie/mirrors/ftp.kde.org/
+> -    ftp://ftp.kde.org/pub/kde/
 
-So maybe it would be best to patch out the warning in nix then?
+This one's redundant, since we already have the HTTPS kde.org
