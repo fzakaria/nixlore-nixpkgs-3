@@ -1,20 +1,34 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 54: udisks-2.8.0: 1 advisory
-Date: Mon, 03 Dec 2018 16:31:29 +0000
-Message-ID: <51462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Kafka: 2.0.0 -> 2.0.1, Add 2.1
+Date: Mon, 03 Dec 2018 16:45:52 +0000
+Message-ID: <51463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51462
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51463
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=udisks&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=udisks+in%3Apath&type=Code)
+###### Motivation for this change
+Updates
 
-* [x] [CVE-2018-17336](https://nvd.nist.gov/vuln/detail/CVE-2018-17336) (nixos-18.09)
+###### Things done
 
-Scanned versions: nixos-18.09: db561c90ef3. May contain false positives.
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51462
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51463
+base-commit: 20f3c94a77bf4258a3fc9732719144558475ec73
