@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsay: fix cross
-Date: Mon, 03 Dec 2018 23:42:08 +0000
-Message-ID: <51488.merged.1543880528@nixpkgs.nixlore.dev>
-In-Reply-To: <51488@nixpkgs.nixlore.dev>
-References: <51488@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 54: udisks-2.8.0: 1 advisory
+Date: Mon, 03 Dec 2018 23:42:20 +0000
+Message-ID: <51462.c443913449@nixpkgs.nixlore.dev>
+In-Reply-To: <51462@nixpkgs.nixlore.dev>
+References: <51462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51488
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51462#issuecomment-443913449
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41af4a520caccf6eb69512043b7049bbbcc16440.
+@ckauhaus fixed in 18.09 with the backport of v2.8.1
+Do I close this issue?
