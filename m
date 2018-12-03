@@ -1,15 +1,15 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cockroachdb: supply defaultText for the package option
-Date: Mon, 03 Dec 2018 02:50:58 +0000
-Message-ID: <51409.merged.1543805458@nixpkgs.nixlore.dev>
+Date: Mon, 03 Dec 2018 02:52:15 +0000
+Message-ID: <51409.c443573292@nixpkgs.nixlore.dev>
 In-Reply-To: <51409@nixpkgs.nixlore.dev>
 References: <51409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51409#issuecomment-443573292
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ca3414e05c4a04f6a2810f0c9c1babdb8977f67.
+Thanks for the catch. Sorry about that @pbogdan
