@@ -1,21 +1,31 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services: Switch to Type=exec wherever possible with systemd 240
-Date: Mon, 03 Dec 2018 09:27:37 +0000
-Message-ID: <51332.c443643644@nixpkgs.nixlore.dev>
-In-Reply-To: <51332@nixpkgs.nixlore.dev>
-References: <51332@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.corn: init at 8.8.1
+Date: Mon, 03 Dec 2018 09:52:44 +0000
+Message-ID: <51436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51332#issuecomment-443643644
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51436
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why doesn't it seem useful? In this talk Lennart explains well what kind of edge cases are handled well in `exec` but not in `simple` https://media.ccc.de/v/ASG2018-230-systemd_in_2018#t=491
+###### Things done
 
-Bugs like: "the binary is absent, but the service is still reported successfully started" are caught with exec but not with simple. And those kind of bugs are bugs we ran in before. (For example, someone makes a typo in a binary name, but all the NixOS tests pass anyway because the service successfully started)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-A service being generated from nix and the service's type seem like two totally orthogonal things to me. We have services of many types in Nix. From simple, oneshot, and forking.
+---
 
-Simple has buggy semantics but because people now might depend on the buggy semantics, systemd will introduce a new type `exec` which fixes these issues while keeping the old `simple` type as well for backwards compatibility. Exec will become the default in some later release. Switching now already seems like a good investment.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51436
+base-commit: 60ede4d711834290503a69c7e6dad4356a06680d
