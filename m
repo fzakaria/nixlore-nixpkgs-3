@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python: zope.copy: 4.1.0 -> 4.2
-Date: Mon, 03 Dec 2018 11:20:37 +0000
-Message-ID: <51444.patch.a0005750d75d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python: zope.deprecation: 4.1.2 -> 4.3.0
+Date: Mon, 03 Dec 2018 11:20:38 +0000
+Message-ID: <51444.patch.da3ab1202360@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/a0005750d75d5af6192e00ce650bdad0c13fb1cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/da3ab12023604b045d7ccd4c96c0224f3b9668b4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zope_copy/default.nix | 4 ++--
+ pkgs/development/python-modules/zope_deprecation/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zope_copy/default.nix b/pkgs/development/python-modules/zope_copy/default.nix
-index 6bd7ae33fb9b..4d6e740278e8 100644
---- a/pkgs/development/python-modules/zope_copy/default.nix
-+++ b/pkgs/development/python-modules/zope_copy/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/zope_deprecation/default.nix b/pkgs/development/python-modules/zope_deprecation/default.nix
+index ddc486918fb2..da0d442b9c62 100644
+--- a/pkgs/development/python-modules/zope_deprecation/default.nix
++++ b/pkgs/development/python-modules/zope_deprecation/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "zope.copy";
--  version = "4.1.0";
-+  version = "4.2";
+   pname = "zope.deprecation";
+-  version = "4.1.2";
++  version = "4.3.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "702dbb52e2427a1cc2e2b4b3f5a40c64dcbf9ebed85888ae8fa67172263a6994";
-+    sha256 = "47bb9d09ff06c600b446f220f47a742396598ac4828d738d3d85e6490629a71a";
+-    sha256 = "fed622b51ffc600c13cc5a5b6916b8514c115f34f7ea2730409f30c061eb0b78";
++    sha256 = "7d52e134bbaaa0d72e1e2bc90f0587f1adc116c4bdf15912afaf2f1e8856b224";
    };
  
-   propagatedBuildInputs = [ zope_interface ];
+   buildInputs = [ zope_testing ];
