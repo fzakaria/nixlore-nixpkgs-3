@@ -1,80 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python.pkgs.pyqt5: 5.10.1 -> 5.11.3
-Date: Mon, 03 Dec 2018 11:20:54 +0000
-Message-ID: <51444.patch.d1540531f46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] pythonPackages.click: fix fetching
+Date: Mon, 03 Dec 2018 11:20:55 +0000
+Message-ID: <51444.patch.6fe217ad7322@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/d1540531f46eab6db7b4d90f3fc2f9ec122dcd66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/6fe217ad73225743858dbf7525b3963ce2a24043
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 29 +++-----------------
- 1 file changed, 4 insertions(+), 25 deletions(-)
+ pkgs/development/python-modules/click/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 6a3e3e66e2c9..0e033a9e45d0 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -6,9 +6,9 @@
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 5733f43dbd4d..561c47069cb8 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -5,7 +5,8 @@ buildPythonPackage rec {
+   version = "7.0";
  
- let
-   pname = "PyQt";
--  version = "5.10.1";
-+  version = "5.11.3";
- 
--  inherit (pythonPackages) buildPythonPackage python dbus-python sip;
-+  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python sip enum34;
- 
- in buildPythonPackage {
-   pname = pname;
-@@ -25,7 +25,7 @@ in buildPythonPackage {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/pyqt/PyQt5/PyQt-${version}/PyQt5_gpl-${version}.tar.gz";
--    sha256 = "1vz9c4v0k8azk2b08swwybrshzw32x8djjpq13mf9v15x1qyjclr";
-+    sha256 = "0wqh4srqkcc03rvkwrcshaa028psrq58xkys6npnyhqxc0apvdf9";
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "Click";
++    inherit version;
+     sha256 = "5b94b49521f6456670fdb30cd82a4eca9412788a93fa6dd6df72c94d5a8ff2d7";
    };
  
-   outputs = [ "out" "dev" ];
-@@ -36,7 +36,7 @@ in buildPythonPackage {
- 
-   propagatedBuildInputs = [
-     sip qtbase qtsvg qtwebkit qtwebengine
--  ] ++ lib.optional withWebSockets qtwebsockets ++ lib.optional withConnectivity qtconnectivity;
-+  ] ++ lib.optional (!isPy3k) enum34 ++ lib.optional withWebSockets qtwebsockets ++ lib.optional withConnectivity qtconnectivity;
- 
-   configurePhase = ''
-     runHook preConfigure
-@@ -64,27 +64,6 @@ in buildPythonPackage {
-     runHook postConfigure
-   '';
- 
--  patches = [
--    # This patch from Arch Linux fixes Cura segfaulting on startup
--    # https://github.com/Ultimaker/Cura/issues/3438
--    # It can probably removed on 5.10.3
--    (fetchpatch {
--      name = "pyqt5-cura-crash.patch";
--      url = https://git.archlinux.org/svntogit/packages.git/plain/repos/extra-x86_64/pyqt5-cura-crash.patch?id=6cfe64a3d1827e0ed9cc62f1683a53b582315f4f;
--      sha256 = "02a0mw1z8p9hhqhl4bgjrmf1xq82xjmpivn5bg6r4yv6pidsh7ck";
--    })
--    (fetchpatch {
--      name = "pyqt-qt5.11.patch";
--      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/pyqt-qt5.11.patch?h=packages/pyqt5&id=d01240b801203d3865b2f61fa19090cc20e55a97";
--      sha256 = "0qa7w1agjg9da99lvnqwwxnm3pp7qd683h7zggq4c269y2km812h";
--    })
--    (fetchpatch {
--      name = "pyqt-support-new-qt.patch";
--      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/pyqt-support-new-qt.patch?h=packages/pyqt5&id=d01240b801203d3865b2f61fa19090cc20e55a97";
--      sha256 = "1nkl96f4bki37zw6iwvd4vq8z8gg45q5m1cbkbaw72395i0m7p5j";
--    })
--  ];
--
-   postInstall = ''
-     for i in $out/bin/*; do
-       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
