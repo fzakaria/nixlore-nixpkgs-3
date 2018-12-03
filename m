@@ -1,22 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: enable tk backend by default
-Date: Mon, 03 Dec 2018 08:26:19 +0000
-Message-ID: <51344.rc238175372@nixpkgs.nixlore.dev>
-In-Reply-To: <51344.rc238119379@nixpkgs.nixlore.dev>
-References: <51344@nixpkgs.nixlore.dev> <51344.rc238119379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.math-classes: 1.0.7 -> 8.8.1
+Date: Mon, 03 Dec 2018 08:29:47 +0000
+Message-ID: <51222.merged.1543825787@nixpkgs.nixlore.dev>
+In-Reply-To: <51222@nixpkgs.nixlore.dev>
+References: <51222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51344#discussion_r238175372
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51222
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -4,6 +4,7 @@
->  , enableGhostscript ? true, ghostscript ? null, gtk3
->  , enableGtk2 ? false, pygtk ? null, gobjectIntrospection
->  , enableGtk3 ? false, cairo
-> +# default backend, enabled in all-packages.nix except on darwin
-
-Thanks!
+Merged into master as e59970e3c409c7ee539e1c09b0d066339017c3ba.
