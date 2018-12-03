@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python: dependency-injector: 3.14.0 -> 3.14.2
-Date: Mon, 03 Dec 2018 11:21:14 +0000
-Message-ID: <51444.patch.6a93b5bcf520@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python: django-reversion: 3.0.1 -> 3.0.2
+Date: Mon, 03 Dec 2018 11:21:15 +0000
+Message-ID: <51444.patch.b87d0ca81820@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/6a93b5bcf520d3c13a2cb7bb4c343d983f4eb029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/b87d0ca8182000d774d895059328c6246ee7d650
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dependency-injector/default.nix            | 4 ++--
+ pkgs/development/python-modules/django_reversion/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dependency-injector/default.nix b/pkgs/development/python-modules/dependency-injector/default.nix
-index 7714d08fd959..b31194bf17cf 100644
---- a/pkgs/development/python-modules/dependency-injector/default.nix
-+++ b/pkgs/development/python-modules/dependency-injector/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/django_reversion/default.nix b/pkgs/development/python-modules/django_reversion/default.nix
+index 0f6c942b3acb..18fbbe2da311 100644
+--- a/pkgs/development/python-modules/django_reversion/default.nix
++++ b/pkgs/development/python-modules/django_reversion/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "dependency-injector";
--  version = "3.14.0";
-+  version = "3.14.2";
+   pname = "django-reversion";
+-  version = "3.0.1";
++  version = "3.0.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "14b2e48c272b546c1a2e76943df0e8e28b5a791cdec5388bc526132b10b09d42";
-+    sha256 = "f478a26e9bf3111ce98bbfb8502af274643947f87a7e12a6481a35eaa693062b";
+-    sha256 = "98cb09c2227b14a0f88faaf4f747a716a5b1f183768959fe6035cbc12c3adbfe";
++    sha256 = "9b8a245917e1bae131d3210c9ca7efbc066e60f32efa436e391c9803c3f4b61b";
    };
  
-   propagatedBuildInputs = [ six ];
+   propagatedBuildInputs = [ django ];
