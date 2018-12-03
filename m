@@ -1,13 +1,13 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add disable core optimizations
-Date: Mon, 03 Dec 2018 17:45:37 +0000
-Message-ID: <51464.rc238369737@nixpkgs.nixlore.dev>
+Date: Mon, 03 Dec 2018 17:47:12 +0000
+Message-ID: <51464.rc238370263@nixpkgs.nixlore.dev>
 In-Reply-To: <51464.rc238367173@nixpkgs.nixlore.dev>
 References: <51464@nixpkgs.nixlore.dev> <51464.rc238367173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51464#discussion_r238369737
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51464#discussion_r238370263
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  /* Disable core optimizations, significantly speeds up build time */
 > +  disableCoreOpts = pkg: appendConfigureFlags pkg ["--ghc-options=-O0"];
 
-I wasn't aware it existed, what is the difference?
+One flag works for `ghc` only, the other one one works for all compilers that Cabal supports.
