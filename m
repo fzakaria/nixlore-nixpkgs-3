@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "stoeffel" <stoeffel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
-Date: Sun, 02 Dec 2018 04:07:11 +0000
-Message-ID: <45306.c443479659@nixpkgs.nixlore.dev>
-In-Reply-To: <45306@nixpkgs.nixlore.dev>
-References: <45306@nixpkgs.nixlore.dev>
+Subject: Re: nodePackages.elm-test: No such file or directory
+Date: Mon, 03 Dec 2018 21:42:54 +0000
+Message-ID: <45280.c443881323@nixpkgs.nixlore.dev>
+In-Reply-To: <45280@nixpkgs.nixlore.dev>
+References: <45280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#issuecomment-443479659
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45280#issuecomment-443881323
+X-GitHub-Login: stoeffel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've dropped `extraWhitelistedAgents` because people should just upstream that config to geoclue IIRC.
-
-I feel like the removal of `enableDemoAgent` should be in a different pr, coinciding with the redshift change once this is in.
-
-@jtojnar Is this ok, or do you still have reservations about it?
+happy to get rid of rainbow-0.30.0.2. Would totally appreciate a PR ❤️
