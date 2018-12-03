@@ -1,26 +1,16 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python37 has a runtime dependency on openssl-dev
-Date: Mon, 03 Dec 2018 18:16:01 +0000
-Message-ID: <51465@nixpkgs.nixlore.dev>
+Subject: nixos-unstable channel has not updated for 2+ weeks
+Date: Mon, 03 Dec 2018 18:17:50 +0000
+Message-ID: <51466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51465
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51466
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ nix-store -qR $(nix-build -A python3) | grep dev
-/nix/store/45ji26zar3sf62b0ahvly0y8a1szad8r-openssl-1.0.2p-dev
-```
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
+The nixos-unstable channel has not updated since 2018-11-17 (80738ed9dc0ce48d7796baed5364eef8072c794d). https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents suggests that only a few tests are failing, but clearly those tests will need some attention to succeed again?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51465
+GitHub: https://github.com/NixOS/nixpkgs/issues/51466
