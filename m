@@ -1,34 +1,61 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpeginfo: init at 1.6.1
-Date: Mon, 03 Dec 2018 06:43:10 +0000
-Message-ID: <51431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpeginfo: init at 1.6.1
+Date: Mon, 03 Dec 2018 06:43:11 +0000
+Message-ID: <51431.patch.f07562b15fe4@nixpkgs.nixlore.dev>
+In-Reply-To: <51431@nixpkgs.nixlore.dev>
+References: <51431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51431/commits/f07562b15fe4bad0314b8dc353371819b8f7f576
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 jpeginfo prints information and tests integrity of JPEG/JFIF files.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../graphics/jpeginfo/default.nix             | 21 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/applications/graphics/jpeginfo/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51431
-base-commit: 8a601e2369ef0779c83e31827fb7f8cda39124ae
+diff --git a/pkgs/applications/graphics/jpeginfo/default.nix b/pkgs/applications/graphics/jpeginfo/default.nix
+new file mode 100644
+index 000000000000..f438bf6f7ed8
+--- /dev/null
++++ b/pkgs/applications/graphics/jpeginfo/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, libjpeg }:
++
++stdenv.mkDerivation rec {
++  name = "jpeginfo-${version}";
++  version = "1.6.1";
++
++  src = fetchurl {
++    url = "https://www.kokkonen.net/tjko/src/${name}.tar.gz";
++    sha256 = "0lvn3pnylyj56158d3ix9w1gas1s29klribw9bz1xym03p7k37k2";
++  };
++
++  buildInputs = [ libjpeg ];
++
++  meta = with stdenv.lib; {
++    description = "Prints information and tests integrity of JPEG/JFIF files";
++    homepage = "https://www.kokkonen.net/tjko/projects.html";
++    license = licenses.gpl2Plus;
++    maintainers = [ maintainers.bjornfor ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b4309f2ce48c..65e7192d52bf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3558,6 +3558,8 @@ with pkgs;
+ 
+   jp2a = callPackage ../applications/misc/jp2a { };
+ 
++  jpeginfo = callPackage ../applications/graphics/jpeginfo { };
++
+   jpegoptim = callPackage ../applications/graphics/jpegoptim { };
+ 
+   jpegrescan = callPackage ../applications/graphics/jpegrescan { };
