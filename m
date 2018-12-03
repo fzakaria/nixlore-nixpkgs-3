@@ -1,38 +1,37 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "Alexander V. Nikolaev" <avn@avnik.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hunspell: unbreak mythes build, due transient dependencies
-Date: Mon, 03 Dec 2018 14:23:02 +0000
-Message-ID: <51454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mythes: fix link error on missed `tinfo` library (ncurses)
+Date: Mon, 03 Dec 2018 14:23:03 +0000
+Message-ID: <51454.patch.b057ac71eaff@nixpkgs.nixlore.dev>
+In-Reply-To: <51454@nixpkgs.nixlore.dev>
+References: <51454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51454/commits/b057ac71eaffb98784cf9cfbf76e6dac83644e64
 X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Linking of this was broken
-`/nix/store/6s8dkfj3irwv52cap2hd9k7gaddklfs1-binutils-2.30/bin/ld: cannot find -ltinfo`
-
-(and as mythes is transient dependency of libreoffice, LO was broken as well)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mythes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51454
-base-commit: 958d8e625ef6a4474e76519590419c96c812bcd1
+diff --git a/pkgs/development/libraries/mythes/default.nix b/pkgs/development/libraries/mythes/default.nix
+index 28888e551ef6..01bf863bbbb1 100644
+--- a/pkgs/development/libraries/mythes/default.nix
++++ b/pkgs/development/libraries/mythes/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, hunspell, pkgconfig, perl }:
++{ stdenv, fetchurl, hunspell, ncurses, pkgconfig, perl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mythes-1.2.4";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [ hunspell ];
+-  nativeBuildInputs = [ pkgconfig perl ];
++  nativeBuildInputs = [ ncurses pkgconfig perl ];
+ 
+   meta = {
+     homepage = http://hunspell.sourceforge.net/;
