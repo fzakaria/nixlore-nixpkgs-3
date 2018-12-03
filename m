@@ -1,36 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python: pymongo: 2.9.1 -> 2.9.5
-Date: Mon, 03 Dec 2018 11:21:36 +0000
-Message-ID: <51444.patch.3e563523a8dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python: pyramid: 1.10 -> 1.10.1
+Date: Mon, 03 Dec 2018 11:21:37 +0000
+Message-ID: <51444.patch.e7513eec6c8b@nixpkgs.nixlore.dev>
 In-Reply-To: <51444@nixpkgs.nixlore.dev>
 References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/3e563523a8dd3955a875a9c7237fcda94c08fe1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444/commits/e7513eec6c8bc6f42338e1fe0024afbab0a2855d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pymongo/2_9_1.nix | 4 ++--
+ pkgs/development/python-modules/pyramid/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymongo/2_9_1.nix b/pkgs/development/python-modules/pymongo/2_9_1.nix
-index 181d99a93f6f..8e0b0858754d 100644
---- a/pkgs/development/python-modules/pymongo/2_9_1.nix
-+++ b/pkgs/development/python-modules/pymongo/2_9_1.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/pyramid/default.nix b/pkgs/development/python-modules/pyramid/default.nix
+index 8826ae02ba92..3f8af5b82ebf 100644
+--- a/pkgs/development/python-modules/pyramid/default.nix
++++ b/pkgs/development/python-modules/pyramid/default.nix
+@@ -21,11 +21,11 @@
  
  buildPythonPackage rec {
-   pname = "pymongo";
--  version = "2.9.1";
-+  version = "2.9.5";
+   pname = "pyramid";
+-  version = "1.10";
++  version = "1.10.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1nrr1fxyrlxd69bgxl7bvaj2j4z7v3zaciij5sbhxg0vqiz6ny50";
-+    sha256 = "912516ac6a355d7624374a38337b8587afe3eb535c0a5456b3bd12df637a6e70";
+-    sha256 = "3f91bcb8ee8ad3168eaf836d701b7b8c59481cec9ca085ab0251d1b953ffc46a";
++    sha256 = "37c3e1c9eae72817e0365e2a38143543aee8b75240701fa5cb3a1be86c01a1c0";
    };
  
-   # Tests call a running mongodb instance
+   checkInputs = [ docutils virtualenv webtest zope_component ];
