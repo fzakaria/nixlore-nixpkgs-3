@@ -1,18 +1,20 @@
-From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunar-archive-plugin: 0.3.1 -> 0.4
-Date: Mon, 03 Dec 2018 16:19:26 +0000
-Message-ID: <51387.c443769521@nixpkgs.nixlore.dev>
-In-Reply-To: <51387@nixpkgs.nixlore.dev>
-References: <51387@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 54: net-snmp-5.7.3: 1 advisory
+Date: Mon, 03 Dec 2018 16:19:54 +0000
+Message-ID: <51459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51387#issuecomment-443769521
-X-GitHub-Login: M-Gregoire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51459
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @worldofpeace !
-I'm not sure on how I can fix this problem though. As far as I understand, thunarx is an interface for thunar but I'm not sure how I should be installed.
+[search](https://search.nix.gsc.io/?q=net-snmp&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=net-snmp+in%3Apath&type=Code)
 
-I've made a PR to update (#51438) Thunar but I'm unsure this will fix the problem.
+* [x] [CVE-2018-18066](https://nvd.nist.gov/vuln/detail/CVE-2018-18066) (nixos-unstable, nixos-18.09)
+
+Scanned versions: nixos-unstable: 3a393eecafb; nixos-18.09: db561c90ef3. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51459
