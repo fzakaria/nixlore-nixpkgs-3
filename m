@@ -1,13 +1,13 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add disable core optimizations
-Date: Mon, 03 Dec 2018 17:55:18 +0000
-Message-ID: <51464.rc238372968@nixpkgs.nixlore.dev>
+Date: Mon, 03 Dec 2018 18:02:51 +0000
+Message-ID: <51464.rc238375379@nixpkgs.nixlore.dev>
 In-Reply-To: <51464.rc238367173@nixpkgs.nixlore.dev>
 References: <51464@nixpkgs.nixlore.dev> <51464.rc238367173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51464#discussion_r238372968
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51464#discussion_r238375379
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  /* Disable core optimizations, significantly speeds up build time */
 > +  disableCoreOpts = pkg: appendConfigureFlags pkg ["--ghc-options=-O0"];
 
-Yes, please.
+@peti it is finished, is it ok if we squash merge from the GitHub UI?
