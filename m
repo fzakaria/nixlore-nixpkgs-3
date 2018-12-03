@@ -1,15 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "winks" <winks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mythes: doesn't build on master
-Date: Mon, 03 Dec 2018 22:47:30 +0000
-Message-ID: <51297.c443900128@nixpkgs.nixlore.dev>
-In-Reply-To: <51297@nixpkgs.nixlore.dev>
-References: <51297@nixpkgs.nixlore.dev>
+Subject: Re: CLASSPATH warning in leiningen
+Date: Mon, 03 Dec 2018 22:49:00 +0000
+Message-ID: <51448.c443900548@nixpkgs.nixlore.dev>
+In-Reply-To: <51448@nixpkgs.nixlore.dev>
+References: <51448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51297#issuecomment-443900128
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51448#issuecomment-443900548
+X-GitHub-Login: winks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But if `mythes` or anything else tries to link to `libncursesw` or `libtinfo` they still need `ncurses` in their build inputs anyway.
+So I guess what you're saying that it would be expected behaviour for regular nix-shell users, while being unexpected for leiningen users.
+
+So maybe it would be best to patch out the warning in nix then?
