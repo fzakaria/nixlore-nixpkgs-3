@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pyre: 0.0.17 -> 0.0.18
-Date: Mon, 03 Dec 2018 08:02:17 +0000
-Message-ID: <51424.rc238170380@nixpkgs.nixlore.dev>
+Date: Mon, 03 Dec 2018 08:05:25 +0000
+Message-ID: <51424.rc238170978@nixpkgs.nixlore.dev>
 In-Reply-To: <51424.rc238168703@nixpkgs.nixlore.dev>
 References: <51424@nixpkgs.nixlore.dev> <51424.rc238168703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51424#discussion_r238170380
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51424#discussion_r238170978
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  pyre-version = "0.0.17";  # also change typeshed revision below with $pyre-src/.typeshed-version
 > +  pyre-version = "0.0.18";  # also change typeshed revision below with $pyre-src/.typeshed-version
 
-It is still the same: https://github.com/facebook/pyre-check/blob/v0.0.18/.typeshed-version
+Thanks!
