@@ -1,37 +1,75 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <neil_mayhew@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mythes: Remove spurious dependency on ncurses
-Date: Tue, 04 Dec 2018 00:50:50 +0000
-Message-ID: <51489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mythes: Remove spurious dependency on ncurses
+Date: Tue, 04 Dec 2018 00:50:51 +0000
+Message-ID: <51489.patch.cd7f8ec54b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <51489@nixpkgs.nixlore.dev>
+References: <51489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51489/commits/cd7f8ec54b7b8fd0ec00bf07261b4d85228023b7
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A dependency on `ncurses` was added to fix a build failure, but `ncurses` is needed only for a test program which should be in `check_PROGRAMS` instead of `noinst_PROGRAMS`. This change adds a patch for this. I'll submit the patch upstream so it doesn't become a maintenance burden.
-
-The bug is reported as #51297.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ ...om-noinst_PROGRAMS-to-check_PROGRAMS.patch | 26 +++++++++++++++++++
+ pkgs/development/libraries/mythes/default.nix |  8 +++---
+ 2 files changed, 31 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/development/libraries/mythes/Move-example-from-noinst_PROGRAMS-to-check_PROGRAMS.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51489
-base-commit: 19532f2ba24358eb5e6fbbb8efa18f803b33a6a0
+diff --git a/pkgs/development/libraries/mythes/Move-example-from-noinst_PROGRAMS-to-check_PROGRAMS.patch b/pkgs/development/libraries/mythes/Move-example-from-noinst_PROGRAMS-to-check_PROGRAMS.patch
+new file mode 100644
+index 000000000000..d7f56245e680
+--- /dev/null
++++ b/pkgs/development/libraries/mythes/Move-example-from-noinst_PROGRAMS-to-check_PROGRAMS.patch
+@@ -0,0 +1,26 @@
++From 1f5af8770809f15f0f4a5d2cc59af1198cde2fdc Mon Sep 17 00:00:00 2001
++From: Neil Mayhew <neil@neil.mayhew.name>
++Date: Mon, 3 Dec 2018 16:41:57 -0700
++Subject: [PATCH] Move example from noinst_PROGRAMS to check_PROGRAMS
++Content-Type: text/plain; charset=utf-8
++
++---
++ Makefile.am | 3 ++-
++ 1 file changed, 2 insertions(+), 1 deletion(-)
++
++diff --git a/Makefile.am b/Makefile.am
++index c623df9..aba53b4 100644
++--- a/Makefile.am
+++++ b/Makefile.am
++@@ -1,6 +1,7 @@
+++AUTOMAKE_OPTIONS = foreign
++ ACLOCAL_AMFLAGS = -I m4
++ 
++-noinst_PROGRAMS = example
+++check_PROGRAMS = example
++ 
++ dist_bin_SCRIPTS = th_gen_idx.pl
++ 
++-- 
++2.19.1
++
+diff --git a/pkgs/development/libraries/mythes/default.nix b/pkgs/development/libraries/mythes/default.nix
+index 01bf863bbbb1..6fbb30c40cfa 100644
+--- a/pkgs/development/libraries/mythes/default.nix
++++ b/pkgs/development/libraries/mythes/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, hunspell, ncurses, pkgconfig, perl }:
++{ stdenv, fetchurl, autoreconfHook, hunspell, pkgconfig, perl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "mythes-1.2.4";
+@@ -8,8 +8,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0prh19wy1c74kmzkkavm9qslk99gz8h8wmjvwzjc6lf8v2az708y";
+   };
+ 
+-  buildInputs = [ hunspell ];
+-  nativeBuildInputs = [ ncurses pkgconfig perl ];
++  buildInputs = [ autoreconfHook hunspell ];
++  nativeBuildInputs = [ pkgconfig perl ];
++
++  patches = [ ./Move-example-from-noinst_PROGRAMS-to-check_PROGRAMS.patch ];
+ 
+   meta = {
+     homepage = http://hunspell.sourceforge.net/;
