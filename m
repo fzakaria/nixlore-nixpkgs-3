@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitlab: 11.5.0 -> 11.5.1
-Date: Tue, 04 Dec 2018 22:02:17 +0000
-Message-ID: <51526.rc238856825@nixpkgs.nixlore.dev>
-In-Reply-To: <51526.patch.c2b54dcee585@nixpkgs.nixlore.dev>
-References: <51526@nixpkgs.nixlore.dev> <51526.patch.c2b54dcee585@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 22:14:25 +0000
+Message-ID: <51526.rc238860423@nixpkgs.nixlore.dev>
+In-Reply-To: <51526.rc238856825@nixpkgs.nixlore.dev>
+References: <51526@nixpkgs.nixlore.dev> <51526.rc238856825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51526#discussion_r238856825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51526#discussion_r238860423
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,5 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -+	return newFromFile(path.Join(dir, "shell-config.yml"))
 > ++	return newFromFile("/run/gitlab/shell-config.yml")
 
-why was that necessary? To increase readability?
-We do set dir to `/run/gitlab` inside above function and pass it as `dir` into here.
+reply from @globin via another channel: there were multiple callers of NewFromDir, und by patching it here we catch all.
