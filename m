@@ -1,41 +1,44 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] govers: 20150109 -> 20160623
-Date: Tue, 04 Dec 2018 20:56:58 +0000
-Message-ID: <51524.patch.b5360ce722fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gox: 0.4.0 -> 20181025
+Date: Tue, 04 Dec 2018 20:56:59 +0000
+Message-ID: <51524.patch.3064dd19063b@nixpkgs.nixlore.dev>
 In-Reply-To: <51524@nixpkgs.nixlore.dev>
 References: <51524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51524/commits/b5360ce722fe2b4d2a2613406a58867a78776518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51524/commits/3064dd19063b1dbc41b779660296509042f4823f
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We need the latest gox to support the latest go releases better.
+Unfortunately the author doesn't seem interesting in making new releases
+(1y already since the last release).
 ---
- pkgs/development/tools/govers/default.nix | 6 +++---
+ pkgs/development/tools/gox/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/govers/default.nix b/pkgs/development/tools/govers/default.nix
-index 440b5e2eb0b7..152b619966c9 100644
---- a/pkgs/development/tools/govers/default.nix
-+++ b/pkgs/development/tools/govers/default.nix
+diff --git a/pkgs/development/tools/gox/default.nix b/pkgs/development/tools/gox/default.nix
+index 69b20dd3a179..b28bf24892c2 100644
+--- a/pkgs/development/tools/gox/default.nix
++++ b/pkgs/development/tools/gox/default.nix
 @@ -2,15 +2,15 @@
  
  buildGoPackage rec {
-   name = "govers-${version}";
--  version = "20150109-${stdenv.lib.strings.substring 0 7 rev}";
--  rev = "3b5f175f65d601d06f48d78fcbdb0add633565b9";
-+  version = "20160623-${stdenv.lib.strings.substring 0 7 rev}";
-+  rev = "77fd787551fc5e7ae30696e009e334d52d2d3a43";
+   name = "gox-${version}";
+-  version = "0.4.0";
++  version = "20181025";
  
-   goPackagePath = "github.com/rogpeppe/govers";
+   goPackagePath = "github.com/mitchellh/gox";
  
-   src = fetchgit {
-     inherit rev;
-     url = "https://github.com/rogpeppe/govers";
--    sha256 = "0din5a7nff6hpc4wg0yad2nwbgy4q1qaazxl8ni49lkkr4hyp8pc";
-+    sha256 = "12w83vyi8mgn48fwdm2js693qcydimxapg8rk0yf01w0ab03r5wn";
+   src = fetchFromGitHub {
+     owner = "mitchellh";
+     repo = "gox";
+-    rev = "v${version}";
+-    sha256 = "1q4fdkw904mrmh1q5z8pfd3r0gcn5dm776kldqawddy93iiwnp8r";
++    rev = "9cc487598128d0963ff9dcc51176e722788ec645";
++    sha256 = "18indkdwq2m1wy95d71lgbf46jxxrfc5km1fys5laapz993h77v6";
    };
  
-   dontRenameImports = true;
+   goDeps = ./deps.nix;
