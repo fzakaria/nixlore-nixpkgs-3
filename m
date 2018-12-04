@@ -1,38 +1,40 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nix-{zsh,bash}-completions version bump
-Date: Tue, 04 Dec 2018 07:44:07 +0000
-Message-ID: <51497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nix-zsh-completions: 0.4.1 -> 0.4.2
+Date: Tue, 04 Dec 2018 07:44:08 +0000
+Message-ID: <51497.patch.5bc027021157@nixpkgs.nixlore.dev>
+In-Reply-To: <51497@nixpkgs.nixlore.dev>
+References: <51497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51497/commits/5bc0270211570cf46936e4c95900bdd0a19119a5
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds `nixos-option` completion thanks to @Ma27. Also adds full completion to `nix-prefetch-url` so it's now easy to do `nix-prefetch-url -A nam<tab>`, in addition to a few bug fixes.
-
-bash changelog: https://github.com/hedning/nix-bash-completions/releases/tag/v0.6.7
-zsh changelog: https://github.com/spwhitt/nix-zsh-completions/releases/tag/0.4.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/nix-zsh-completions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51497
-base-commit: ec95e55eed4a24f86baf007ccd6f4e1322082c0b
+diff --git a/pkgs/shells/zsh/nix-zsh-completions/default.nix b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+index 861a6d05df69..122a44dcd17c 100644
+--- a/pkgs/shells/zsh/nix-zsh-completions/default.nix
++++ b/pkgs/shells/zsh/nix-zsh-completions/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchFromGitHub }:
+ 
+ let
+-  version = "0.4.1";
++  version = "0.4.2";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     owner = "spwhitt";
+     repo = "nix-zsh-completions";
+     rev = "${version}";
+-    sha256 = "1p2y1sg6jghixv2j3fwxnkyl3idj44gcm71bbn25mnqfhm0z25hr";
++    sha256 = "1pfyn8kd9fc9fyy77imzg6xj00nzddkjagwjs2594db8ynp6cfil";
+   };
+ 
+   installPhase = ''
