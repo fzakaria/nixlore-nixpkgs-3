@@ -1,34 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] doc: reminder to upgrade linux-libre with linux
-Date: Tue, 04 Dec 2018 12:10:19 +0000
-Message-ID: <51504.patch.d9eb8c760ea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_latest-libre: document finding latest rev
+Date: Tue, 04 Dec 2018 12:10:20 +0000
+Message-ID: <51504.patch.fa749ac8589e@nixpkgs.nixlore.dev>
 In-Reply-To: <51504@nixpkgs.nixlore.dev>
 References: <51504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51504/commits/d9eb8c760ea776a5d175e02f92abbca02f7aea9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51504/commits/fa749ac8589eb95732f989ad5debf1a6e0ec4ebc
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/51403#issuecomment-444061264
+https://github.com/NixOS/nixpkgs/pull/51403#issuecomment-444064006
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4354acf0ca8..40bfffe8b4de 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14602,7 +14602,9 @@ in
-   linuxPackages_4_9 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_9);
-   linuxPackages_4_14 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_14);
-   linuxPackages_4_19 = recurseIntoAttrs (linuxPackagesFor pkgs.linux_4_19);
--  # Don't forget to update linuxPackages_latest!
-+  # When adding to this list:
-+  # - Update linuxPackages_latest to the latest version
-+  # - Update the rev in ../os-specific/linux/kernel/linux-libre.nix to the latest one.
- 
-   # Intentionally lacks recurseIntoAttrs, as -rc kernels will quite likely break out-of-tree modules and cause failed Hydra builds.
-   linuxPackages_testing = linuxPackagesFor pkgs.linux_testing;
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index c240bdc364d7..104dc457d6c5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,6 +1,9 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/tags/";
++    
++    # Update this if linux_latest-libre fails to build.
++    # $ curl https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/tags/ | grep -Eo 'Revision [0-9]+'
+     rev = "15715";
+     sha256 = "1mz1xv860ddxz7dfp4l6q25hlsh532aapvylq703jskgbzsfinxh";
+   }
