@@ -1,15 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic-polar: init at 1.3.0
-Date: Tue, 04 Dec 2018 07:30:35 +0000
-Message-ID: <51494.c443999375@nixpkgs.nixlore.dev>
-In-Reply-To: <51494@nixpkgs.nixlore.dev>
-References: <51494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
+Date: Tue, 04 Dec 2018 07:38:13 +0000
+Message-ID: <51306.rc238553019@nixpkgs.nixlore.dev>
+In-Reply-To: <51306.patch.45f6d9411469@nixpkgs.nixlore.dev>
+References: <51306@nixpkgs.nixlore.dev> <51306.patch.45f6d9411469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51494#issuecomment-443999375
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238553019
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one would be better located under `pkgs/data/themes` please :)
+> diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +          fi
+> +        '';
+> +
+> +        serviceConfig =
+> +          { ExecStart = startupCommand;
+> +            Type = "notify";
+> +            User = cfg.user;
+> +            PermissionsStartOnly = true;
+
+Using `StateDirectory` above should make this superfluous (at least when using `/var/lib/...`).
