@@ -1,12 +1,12 @@
 From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Tue, 04 Dec 2018 15:46:06 +0000
-Message-ID: <51510.rc238718148@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 15:49:03 +0000
+Message-ID: <51510.rc238719483@nixpkgs.nixlore.dev>
 In-Reply-To: <51510.rc238711129@nixpkgs.nixlore.dev>
 References: <51510@nixpkgs.nixlore.dev> <51510.rc238711129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238718148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238719483
 X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +if [[ "${NIX_ENFORCE_PURITY:-}" = 1 ]]; then
 > +    extraAfter=(-D__DATE__=\"???-??-????\"
 
-It appears that there has been a patch to gcc (since 2016) to allow using `SOURCE_DATE_EPOCH` https://wiki.debian.org/ReproducibleBuilds/TimestampsFromCPPMacros.
+Some packages (e.g. pycrypto) do already have `SOURCE_DATE_EPOCH` defined, though it would be preferable to do this globally.
