@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gdb: switch to python3
-Date: Tue, 04 Dec 2018 23:27:40 +0000
-Message-ID: <51315.c444299161@nixpkgs.nixlore.dev>
-In-Reply-To: <51315@nixpkgs.nixlore.dev>
-References: <51315@nixpkgs.nixlore.dev>
+Subject: Re: scilab-bin plot() function fails with Java Exception
+Date: Tue, 04 Dec 2018 23:40:07 +0000
+Message-ID: <51173.c444301905@nixpkgs.nixlore.dev>
+In-Reply-To: <51173@nixpkgs.nixlore.dev>
+References: <51173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51315#issuecomment-444299161
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51173#issuecomment-444301905
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was surprised to discover that the scripts that I use are already compatible with python3: this used to be a problem in the past. I would have added python2 variants of the affected packages if this were not the case, because python2 seems more suitable for scripting gdb with its string literals being byte strings.
+/cc @khumba @7c6f434c who updated `scilab` before
