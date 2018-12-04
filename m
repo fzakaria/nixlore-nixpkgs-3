@@ -1,44 +1,38 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gox: 0.4.0 -> 20181025
-Date: Tue, 04 Dec 2018 20:56:59 +0000
-Message-ID: <51524.patch.3064dd19063b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vault: 0.11.5 -> 1.0.0
+Date: Tue, 04 Dec 2018 20:57:00 +0000
+Message-ID: <51524.patch.c8091a8995f7@nixpkgs.nixlore.dev>
 In-Reply-To: <51524@nixpkgs.nixlore.dev>
 References: <51524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51524/commits/3064dd19063b1dbc41b779660296509042f4823f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51524/commits/c8091a8995f7817037bc8844929a890e09c4b435
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need the latest gox to support the latest go releases better.
-Unfortunately the author doesn't seem interesting in making new releases
-(1y already since the last release).
 ---
- pkgs/development/tools/gox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/vault/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/gox/default.nix b/pkgs/development/tools/gox/default.nix
-index 69b20dd3a179..b28bf24892c2 100644
---- a/pkgs/development/tools/gox/default.nix
-+++ b/pkgs/development/tools/gox/default.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/tools/security/vault/default.nix b/pkgs/tools/security/vault/default.nix
+index 84c35bd36a65..ac79fc8d464c 100644
+--- a/pkgs/tools/security/vault/default.nix
++++ b/pkgs/tools/security/vault/default.nix
+@@ -2,13 +2,13 @@
  
- buildGoPackage rec {
-   name = "gox-${version}";
--  version = "0.4.0";
-+  version = "20181025";
- 
-   goPackagePath = "github.com/mitchellh/gox";
+ stdenv.mkDerivation rec {
+   name = "vault-${version}";
+-  version = "0.11.5";
++  version = "1.0.0";
  
    src = fetchFromGitHub {
-     owner = "mitchellh";
-     repo = "gox";
--    rev = "v${version}";
--    sha256 = "1q4fdkw904mrmh1q5z8pfd3r0gcn5dm776kldqawddy93iiwnp8r";
-+    rev = "9cc487598128d0963ff9dcc51176e722788ec645";
-+    sha256 = "18indkdwq2m1wy95d71lgbf46jxxrfc5km1fys5laapz993h77v6";
+     owner = "hashicorp";
+     repo = "vault";
+     rev = "v${version}";
+-    sha256 = "1skf9l3a4gwag9gp2vwmniajk8rb05g93s15q5xfwqb6sg6zplfw";
++    sha256 = "0wqqf9mif6icfl888w2izvml7vqs4hkd5hrq4dhzcyig5w1bp0if";
    };
  
-   goDeps = ./deps.nix;
+   nativeBuildInputs = [ go gox removeReferencesTo ];
