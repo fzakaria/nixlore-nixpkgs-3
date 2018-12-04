@@ -1,63 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs: Remove nix-repl references
-Date: Tue, 04 Dec 2018 02:45:57 +0000
-Message-ID: <51493.patch.f1dd6faaaa16@nixpkgs.nixlore.dev>
-In-Reply-To: <51493@nixpkgs.nixlore.dev>
-References: <51493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordic-polar: init at 1.3.0
+Date: Tue, 04 Dec 2018 02:51:25 +0000
+Message-ID: <51494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51493/commits/f1dd6faaaa163160697376484f29f8d25da8effb
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51494
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-repl has been deprecated
----
- doc/languages-frameworks/texlive.xml          | 12 ++++++------
- nixos/doc/manual/configuration/modularity.xml |  8 +++-----
- 2 files changed, 9 insertions(+), 11 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/languages-frameworks/texlive.xml b/doc/languages-frameworks/texlive.xml
-index e42d0a811111..5792a16963a9 100644
---- a/doc/languages-frameworks/texlive.xml
-+++ b/doc/languages-frameworks/texlive.xml
-@@ -49,12 +49,12 @@ texlive.combine {
-    </listitem>
-    <listitem>
-     <para>
--     You can list packages e.g. by <command>nix-repl</command>.
--<programlisting>
--$ nix-repl
--nix-repl> :l &lt;nixpkgs>
--nix-repl> texlive.collection-&lt;TAB>
--      </programlisting>
-+     You can list packages e.g. by <command>nix repl</command>.
-+<programlisting><![CDATA[
-+$ nix repl
-+nix-repl> :l <nixpkgs>
-+nix-repl> texlive.collection-<TAB>
-+]]></programlisting>
-     </para>
-    </listitem>
-    <listitem>
-diff --git a/nixos/doc/manual/configuration/modularity.xml b/nixos/doc/manual/configuration/modularity.xml
-index cda36eba25c1..5ff5bc22c85e 100644
---- a/nixos/doc/manual/configuration/modularity.xml
-+++ b/nixos/doc/manual/configuration/modularity.xml
-@@ -113,12 +113,10 @@ $ nixos-option <xref linkend="opt-boot.kernelModules"/>
- [ "tun" "ipv6" "loop" <replaceable>...</replaceable> ]
- </screen>
-   Interactive exploration of the configuration is possible using
--  <command
--xlink:href="https://github.com/edolstra/nix-repl">nix-repl</command>,
--  a read-eval-print loop for Nix expressions. It’s not installed by default;
--  run <literal>nix-env -i nix-repl</literal> to get it. A typical use:
-+  <command>nix repl</command>, a read-eval-print loop for Nix expressions.
-+  A typical use:
- <screen>
--$ nix-repl '&lt;nixpkgs/nixos>'
-+$ nix repl '&lt;nixpkgs/nixos>'
- 
- nix-repl> config.<xref linkend="opt-networking.hostName"/>
- "mandark"
+Add [nordic-polar](https://github.com/EliverLara/Nordic-Polar), a Gtk3.20+ theme created using the awesome [Nord](https://github.com/arcticicestudio/nord) color palette.
+
+![nordic](https://user-images.githubusercontent.com/1217934/49415706-41eb7c00-f756-11e8-9160-d491b38b9c13.png)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51494
+base-commit: bf90c317ec4b26dc669b783799c9842e3392087c
