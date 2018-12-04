@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: don't create veths if not configured
-Date: Mon, 03 Dec 2018 23:44:51 +0000
-Message-ID: <49392.merged.1543880691@nixpkgs.nixlore.dev>
-In-Reply-To: <49392@nixpkgs.nixlore.dev>
-References: <49392@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable hasn't updated for 2 weeks
+Date: Tue, 04 Dec 2018 10:19:31 +0000
+Message-ID: <49384.c444048152@nixpkgs.nixlore.dev>
+In-Reply-To: <49384@nixpkgs.nixlore.dev>
+References: <49384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-444048152
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 958d8e625ef6a4474e76519590419c96c812bcd1.
+@vcunat an overload may not only be caused by improper make -j/-l flags but also by test routines. Numerical computing packages such as `arpack`, `openblas`, `scalapack`, etc. run multi-threaded tests, which use all cores in the system by default. 
+The only safe, long-term solution to the overload problem is to constrain builds with cgroups?
