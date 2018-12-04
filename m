@@ -1,16 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable hasn't updated for 2 weeks
-Date: Tue, 04 Dec 2018 10:19:31 +0000
-Message-ID: <49384.c444048152@nixpkgs.nixlore.dev>
-In-Reply-To: <49384@nixpkgs.nixlore.dev>
-References: <49384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] steam: refactor steam-runtime
+Date: Tue, 04 Dec 2018 23:31:45 +0000
+Message-ID: <49420.c444300061@nixpkgs.nixlore.dev>
+In-Reply-To: <49420@nixpkgs.nixlore.dev>
+References: <49420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49384#issuecomment-444048152
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49420#issuecomment-444300061
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat an overload may not only be caused by improper make -j/-l flags but also by test routines. Numerical computing packages such as `arpack`, `openblas`, `scalapack`, etc. run multi-threaded tests, which use all cores in the system by default. 
-The only safe, long-term solution to the overload problem is to constrain builds with cgroups?
+@hrdinka @abbradar are you ok to merge this as maintainers?
+Seems ready to me.
