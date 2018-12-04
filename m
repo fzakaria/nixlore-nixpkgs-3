@@ -1,32 +1,33 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-packages.nix: Fix reference to self warning
-Date: Tue, 04 Dec 2018 20:58:46 +0000
-Message-ID: <51525.patch.6fcf12e12f60@nixpkgs.nixlore.dev>
-In-Reply-To: <51525@nixpkgs.nixlore.dev>
-References: <51525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: 11.5.0 -> 11.5.1
+Date: Tue, 04 Dec 2018 21:06:01 +0000
+Message-ID: <51526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51525/commits/6fcf12e12f6017cb526f50a7f38602802f73cd82
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51526
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reference was added to master while the deprecation PR #51401 was open.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c5852e2217f..f25a002c1cfa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17362,7 +17362,7 @@ in
-   jackline = callPackage ../applications/networking/instant-messengers/jackline { };
- 
-   slack = callPackage ../applications/networking/instant-messengers/slack { };
--  slack-dark = self.slack.override { darkMode = true; };
-+  slack-dark = pkgs.slack.override { darkMode = true; };
- 
-   slack-cli = callPackage ../tools/networking/slack-cli { };
- 
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @flokli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51526
+base-commit: c64e5ccc2f2ed3cb19157e7749cda647f7449162
