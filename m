@@ -1,27 +1,17 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdeconnect: init module
-Date: Tue, 04 Dec 2018 17:53:28 +0000
-Message-ID: <51474.rc238771286@nixpkgs.nixlore.dev>
-In-Reply-To: <51474.rc238614633@nixpkgs.nixlore.dev>
-References: <51474@nixpkgs.nixlore.dev> <51474.rc238614633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pywbem: 0.10.0 -> 0.12.6
+Date: Tue, 04 Dec 2018 17:57:37 +0000
+Message-ID: <51253.c444195631@nixpkgs.nixlore.dev>
+In-Reply-To: <51253@nixpkgs.nixlore.dev>
+References: <51253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51474#discussion_r238771286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51253#issuecomment-444195631
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/kdeconnect.nix b/nixos/modules/programs/kdeconnect.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +        type = types.bool;
-> +        description = "Enable KDE Connect and configure the firewall for it.";
-> +      };
-> +    };
-> +  };
-> +
-> +  config = mkIf config.programs.kdeconnect.enable {
-> +    environment.systemPackages = [ pkgs.kdeconnect ];
+> A hack could be to put the unwrapped version somewhere into the python path or just skip the test.
 
-I'm seeing a xdg autostart and the dbus service `org.kde.kdeconnect.service`.
+Yeah lets just skip the test.
