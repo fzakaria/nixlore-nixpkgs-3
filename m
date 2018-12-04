@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Kafka: 2.0.0 -> 2.0.1, Add 2.1
-Date: Tue, 04 Dec 2018 17:31:30 +0000
-Message-ID: <51463.rc238763291@nixpkgs.nixlore.dev>
-In-Reply-To: <51463.patch.0217b411e952@nixpkgs.nixlore.dev>
-References: <51463@nixpkgs.nixlore.dev> <51463.patch.0217b411e952@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 17:32:08 +0000
+Message-ID: <51463.rc238763500@nixpkgs.nixlore.dev>
+In-Reply-To: <51463.rc238763291@nixpkgs.nixlore.dev>
+References: <51463@nixpkgs.nixlore.dev> <51463.rc238763291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51463#discussion_r238763291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51463#discussion_r238763500
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  kafka_2_0  = makeKafkaTest "kafka_2_0"  apacheKafka_2_0;
 > +  kafka_2_1  = makeKafkaTest "kafka_2_1"  apacheKafka_2_1;
 
-It seems Kafka versions older then 0.10 should be removed: https://kafka.apache.org/downloads
+And some version also could use an upgrade.
