@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qlcplus: fix udev rules path
-Date: Tue, 04 Dec 2018 14:46:14 +0000
-Message-ID: <51437.c444124779@nixpkgs.nixlore.dev>
-In-Reply-To: <51437@nixpkgs.nixlore.dev>
-References: <51437@nixpkgs.nixlore.dev>
+Subject: Re: pylint tests are being run (and fail) as part of the package installation
+Date: Tue, 04 Dec 2018 15:09:26 +0000
+Message-ID: <51394.c444133585@nixpkgs.nixlore.dev>
+In-Reply-To: <51394@nixpkgs.nixlore.dev>
+References: <51394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51437#issuecomment-444124779
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51394#issuecomment-444133585
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/qlcplus-udev-rules/1572/4
+This will need to be backported to 18.09 as the latest version released by Hydra is broken too
