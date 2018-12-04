@@ -1,27 +1,36 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rig: init at 1.11
-Date: Tue, 04 Dec 2018 22:25:46 +0000
-Message-ID: <51428.rc238863714@nixpkgs.nixlore.dev>
-In-Reply-To: <51428.rc238667738@nixpkgs.nixlore.dev>
-References: <51428@nixpkgs.nixlore.dev> <51428.rc238667738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensans-ttf: change source to salsa, rename to open-sans
+Date: Tue, 04 Dec 2018 22:30:39 +0000
+Message-ID: <51529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51428#discussion_r238863714
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rig/default.nix b/pkgs/tools/misc/rig/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    longDescription = ''
-> +      RIG (Random Identity Generator) is a free replacement for a shareware
-> +      program out there called 'fake'. It generates random, yet real-looking,
-> +      personal data. It is useful if you need to feed a name to a Web site,
-> +      BBS, or real person, and are too lazy to think of one yourself. Also,
-> +      if the Web site/BBS/person you are giving the information to tries to
-> +      cross-check the city, state, zip, or area code, it will check out.
-> +      Note: diff modified from Debian: Norbert Veber <nveber@debian.org>
+###### Motivation for this change
+We really shouldn't be fetching this from a web archive.
 
-Just use comments
+~This also includes the condensed variant.~
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51529
+base-commit: 8fbbee18d3a4c52ef6796e6a45be14fd81c3bbc5
