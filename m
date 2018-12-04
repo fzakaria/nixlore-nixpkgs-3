@@ -1,40 +1,34 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.python-fontconfig: regenerate sources using cython
-Date: Tue, 04 Dec 2018 16:06:41 +0000
-Message-ID: <51513.patch.445f79af1cde@nixpkgs.nixlore.dev>
-In-Reply-To: <51513@nixpkgs.nixlore.dev>
-References: <51513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ntfs-3g: enable extras
+Date: Tue, 04 Dec 2018 16:07:01 +0000
+Message-ID: <51514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51513/commits/445f79af1cde9af86aaea092006e5aff2c69d998
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51514
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-fontconfig/default.nix           | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Adds a few extra utilities, most of which are useful.
 
-diff --git a/pkgs/development/python-modules/python-fontconfig/default.nix b/pkgs/development/python-modules/python-fontconfig/default.nix
-index 872fffb7576a..dbfde18a8741 100644
---- a/pkgs/development/python-modules/python-fontconfig/default.nix
-+++ b/pkgs/development/python-modules/python-fontconfig/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, fontconfig, python, freefont_ttf, makeFontsConf }:
-+{ lib, buildPythonPackage, fetchPypi, fontconfig, python, cython, freefont_ttf, makeFontsConf }:
- 
- let
-   fontsConf = makeFontsConf {
-@@ -14,6 +14,11 @@ in buildPythonPackage rec {
-   };
- 
-   buildInputs = [ fontconfig ];
-+  nativeBuildInputs = [ cython ];
-+
-+  preBuild = ''
-+    ${python.interpreter} setup.py build_ext -i
-+  '';
- 
-   checkPhase = ''
-     export FONTCONFIG_FILE=${fontsConf};
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51514
+base-commit: 33b9aa4f35fdc0220987c7f87c1204b5b76f21ad
