@@ -1,33 +1,72 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "sean-bennett112" <sean-bennett112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Matomo archive processing service
-Date: Tue, 04 Dec 2018 11:27:07 +0000
-Message-ID: <47747.rc238623737@nixpkgs.nixlore.dev>
-In-Reply-To: <47747.rc236881916@nixpkgs.nixlore.dev>
-References: <47747@nixpkgs.nixlore.dev> <47747.rc236881916@nixpkgs.nixlore.dev>
+Subject: Re: Credstash not runnable as an application
+Date: Tue, 04 Dec 2018 18:52:27 +0000
+Message-ID: <47751.c444214144@nixpkgs.nixlore.dev>
+In-Reply-To: <47751@nixpkgs.nixlore.dev>
+References: <47751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47747#discussion_r238623737
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47751#issuecomment-444214144
+X-GitHub-Login: sean-bennett112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/matomo.nix b/nixos/modules/services/web-apps/matomo.nix
-> @@ -169,8 +187,37 @@ in {
-> [...]
-> +        ExecStart = "${cfg.package}/bin/matomo-console core:archive --url=https://${user}.${fqdn}";
-> +      };
-> +    };
-> +
-> +    systemd.timers."matomo-archive-processing" = mkIf cfg.periodicArchiveProcessing {
-> +      description = "Automatically archive Matomo reports every hour";
-> +
-> +      wantedBy = [ "timers.target" ];
+@ivanbrennan
 
-Not for the basic connection of timer and service, if there is a service of the same name as the timer, it will activate it automatically.
+It looks like I'm able to solve this with the following changes:
 
-> For each timer file, a matching unit file must exist, describing the unit to activate when the timer elapses. By default, a service by the same name as the timer (except for the suffix) is activated.
-> 
-> man systemd.timer
+- set `dontWrapPythonPrograms = true;`
+- replace `buildPythonPackage` with `buildPythonApplication`
 
-I can only guess that a `partOf` is used when a manual activation of the service should count as an activation in the timer's schedule or something like that. But as the service is fine with being startet at arbitrary intervals, that's fine in this case. Is there any other reason for `partOf` with timers? :thinking:
+Here's a minimal nix shell with that working, can you say whether it works for you?
+
+`shell.nix` snippet:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+with pkgs;
+
+let
+  my_credstash = callPackage ./credstash.nix {
+    inherit python3;
+  };
+in
+stdenv.mkDerivation {
+  name = "credstash-test";
+  buildInputs = my_credstash;
+}
+```
+`credstash.nix`:
+```
+{ stdenv, python3 }:
+
+with python3.pkgs;
+
+buildPythonApplication rec {
+  pname = "credstash";
+  version = "1.15.0";
+
+  src = fetchPypi {
+    inherit pname version;
+    sha256 = "814560f99ae2409e2c6d906d878f9dadada5d1d0a950aafb6b2c0d535291bdfb";
+  };
+
+  nativeBuildInputs = [ nose ];
+
+  propagatedBuildInputs = [ cryptography boto3 pyyaml docutils ];
+
+  # No tests in archive
+  doCheck = false;
+
+  # Wrapping credstash causes errors
+  dontWrapPythonPrograms = true;
+
+  meta = with stdenv.lib; {
+    description = "A utility for managing secrets in the cloud using AWS KMS and DynamoDB";
+    homepage = https://github.com/LuminalOSS/credstash;
+    license = licenses.asl20;
+  };
+}
+```
+One question about this is how to upstream. I don't know enough about the Python nix machinery to know whether switching `buildPythonPackage` with `buildPythonApplication` will break things, since `credstash` is both a python module as well as a CLI application.
