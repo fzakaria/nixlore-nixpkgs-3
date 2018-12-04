@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Tue, 04 Dec 2018 15:31:41 +0000
-Message-ID: <51510.rc238711129@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 15:33:15 +0000
+Message-ID: <51510.rc238711891@nixpkgs.nixlore.dev>
 In-Reply-To: <51510.patch.ae42b889a4d5@nixpkgs.nixlore.dev>
 References: <51510@nixpkgs.nixlore.dev> <51510.patch.ae42b889a4d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238711129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238711891
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,16 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
 > @@ -137,6 +137,15 @@ source @out@/nix-support/add-hardening.sh
->  extraAfter=($NIX_@infixSalt@_CFLAGS_COMPILE)
+> [...]
 >  extraBefore=(${hardeningCFlags[@]+"${hardeningCFlags[@]}"})
 >  
 > +# When enforcing purity, pretend gcc can't find the current date and
 > +# time
 > +if [[ "${NIX_ENFORCE_PURITY:-}" = 1 ]]; then
 > +    extraAfter=(-D__DATE__=\"???-??-????\"
+> +        -D__TIME__=\"??:??:??\"
+> +        -Wno-builtin-macro-redefined
 
-Did you mean?
-
-```suggestion
-    extraAfter=(-D__DATE__=\"??-??-????\"
-```
+mhm. Can this hit us somewhere else?
