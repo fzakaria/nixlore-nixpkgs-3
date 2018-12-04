@@ -1,19 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
-Date: Tue, 04 Dec 2018 12:01:58 +0000
-Message-ID: <51179.c444076422@nixpkgs.nixlore.dev>
-In-Reply-To: <51179@nixpkgs.nixlore.dev>
-References: <51179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 04 Dec 2018 12:05:15 +0000
+Message-ID: <51444.c444077235@nixpkgs.nixlore.dev>
+In-Reply-To: <51444@nixpkgs.nixlore.dev>
+References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179#issuecomment-444076422
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-444077235
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that wise? Packages that rely on the PyPI version won't be able to use it as a dependency…
-
-This happens for relatively many packages. During the `setup.py install` phase the `version` field in `setup.py` of all packages in `$PYTHONPATH` will be parsed and checked if they're compatible.
-
-Or am I misunderstanding your concern?
+[valgrind is failing again](https://hydra.nixos.org/build/85398314/nixlog/1), so looks like #51107 didn't do it's job. I'm guessing the change never reaches `Makefile.in` as the tarball ships with it readymade.
