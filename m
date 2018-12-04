@@ -1,25 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Tue, 04 Dec 2018 16:11:27 +0000
-Message-ID: <51510.rc238729436@nixpkgs.nixlore.dev>
-In-Reply-To: <51510.rc238711129@nixpkgs.nixlore.dev>
-References: <51510@nixpkgs.nixlore.dev> <51510.rc238711129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.python-fontconfig: regenerate sources using cython
+Date: Tue, 04 Dec 2018 16:12:36 +0000
+Message-ID: <51513.c444157409@nixpkgs.nixlore.dev>
+In-Reply-To: <51513@nixpkgs.nixlore.dev>
+References: <51513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238729436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51513#issuecomment-444157409
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -137,6 +137,15 @@ source @out@/nix-support/add-hardening.sh
->  extraAfter=($NIX_@infixSalt@_CFLAGS_COMPILE)
->  extraBefore=(${hardeningCFlags[@]+"${hardeningCFlags[@]}"})
->  
-> +# When enforcing purity, pretend gcc can't find the current date and
-> +# time
-> +if [[ "${NIX_ENFORCE_PURITY:-}" = 1 ]]; then
-> +    extraAfter=(-D__DATE__=\"???-??-????\"
-
-If a packages ignores environment variables, we are likely detecting this because cc wrapper will also not find libraries and headers.
+@GrahamcOfBorg build pythonPackages.fontconfig
