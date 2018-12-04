@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python.pkgs.pygraphviz: add graphviz path
-Date: Tue, 04 Dec 2018 10:52:09 +0000
-Message-ID: <51501.merged.1543920729@nixpkgs.nixlore.dev>
-In-Reply-To: <51501@nixpkgs.nixlore.dev>
-References: <51501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] python.pkgs.pygraphviz: add graphviz path
+Date: Tue, 04 Dec 2018 10:53:01 +0000
+Message-ID: <51502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51501
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51502
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49a9bd626d4000e20a5e86d09bd72f2bd3e734ba.
+###### Motivation for this change
+
+Backport of #51501, since it fixes a bug.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51502
+base-commit: 27b3ca8e4631f04eb9540c99de914bb024b92d16
