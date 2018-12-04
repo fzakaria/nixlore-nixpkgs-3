@@ -1,35 +1,43 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
-Date: Tue, 04 Dec 2018 18:19:08 +0000
-Message-ID: <51306.rc238780091@nixpkgs.nixlore.dev>
-In-Reply-To: <51306.rc238550103@nixpkgs.nixlore.dev>
-References: <51306@nixpkgs.nixlore.dev> <51306.rc238550103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gmp: don't use uname to detect system features
+Date: Tue, 04 Dec 2018 18:22:46 +0000
+Message-ID: <51515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238780091
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51515
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +      enable = mkEnableOption "CockroachDB Server";
-> +
-> +      listen = addressOption "intra-cluster communication" 26257;
-> +
-> +      http = addressOption "http-based Admin UI" 8080;
-> +
-> +      locality = mkOption {
-> +        type = types.nullOr types.str;
+###### Motivation for this change
 
-> and it's very unclear to me what happens when you merge things from two different modules and how the ordering works out.
+On 32-bit ARM, gmp is explicitly configured with an alternative way to autodetect the build platform to work around a bug in the default system detection. This has the side effect of making it impossible to build correctly for armv6l on an armv7l machine.
 
-This is controlled via [mkBefore/mkAfter/mkOrder](https://nixos.org/nixos/manual/#sec-modularity) based on a priority value, so if you want to append a locality you'd just do `locality = mkAfter "foobar"`.
+###### Things done
 
-But okay, if you want to prevent that from being possible (except via overrides), then it makes sense to leave it at `str`.
+This PR replaces the `configfsf.guess` script with `stdenv.buildPlatform.config`. This makes the build more pure and also makes the derivation a little cleaner because we can use `configureFlags` instead of the `preConfigure` script.
 
-> Besides, individual generic modules cannot possibly know the datacenter/system the database is deployed on
+I split the change into two commits, the first which avoids a mass rebuild on architectures other than 32-bit ARM, and second which cleans up the derivation with a mass rebuild (removing the `preConfigure` attribute).
 
-Maybe generic modules might not know, but let's say you have a module that defines these values by discovery of other nodes, eg. [this](https://github.com/headcounter/deployment/blob/c74d9b63a4aa7c0c91b6f0aca1c72b6db3e91b1b/hydra.nix#L84-L93) comes into my mind, where the build slaves for Hydra are discovered using the nodes attribute.
+I would like to get the first commit into master, and the second into staging, but I'm not sure what the procedure is for that.
+
+cc @peti @vrthra
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51515
+base-commit: aca57f1aed4068ee374d51b211844972dcb0192f
