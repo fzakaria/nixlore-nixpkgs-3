@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "chasevasic" <chasevasic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crack-attack: enable sound support in the crack-attack game.
-Date: Sun, 25 Nov 2018 16:33:46 +0000
-Message-ID: <22905.closed.1543163626@nixpkgs.nixlore.dev>
-In-Reply-To: <22905@nixpkgs.nixlore.dev>
-References: <22905@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
+Date: Tue, 04 Dec 2018 11:47:40 +0000
+Message-ID: <22760.c444072845@nixpkgs.nixlore.dev>
+In-Reply-To: <22760@nixpkgs.nixlore.dev>
+References: <22760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22905
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-444072845
+X-GitHub-Login: chasevasic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue is affecting me as wel on 18.09 with an nvidia card. I don't think it's actually related to the specific video drivers. I tried the VBoxTestOGL and got a success too. It's kind of a nightmare trying to hunt down what's happening with strace.
