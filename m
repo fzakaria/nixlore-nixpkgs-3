@@ -1,15 +1,15 @@
-From: "stoeffel" <stoeffel@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages.elm-test: No such file or directory
-Date: Tue, 04 Dec 2018 01:09:13 +0000
-Message-ID: <45280.c443931188@nixpkgs.nixlore.dev>
-In-Reply-To: <45280@nixpkgs.nixlore.dev>
-References: <45280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: make configurable, can whitelist applications
+Date: Tue, 04 Dec 2018 19:52:54 +0000
+Message-ID: <45306.c444234762@nixpkgs.nixlore.dev>
+In-Reply-To: <45306@nixpkgs.nixlore.dev>
+References: <45306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45280#issuecomment-443931188
-X-GitHub-Login: stoeffel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45306#issuecomment-444234762
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdevlamynck I would just remove it completely. It's not really necessary. I might get to it next week, but happy to help you if you have questions. I'm @stoeffel on http://elmlang.slack.com.
+I had a brief look at what they actually did to implement "system apps don't need authorization" and I'm not sure that it corresponds to the `system` config option at all. I'll investigate separately.
