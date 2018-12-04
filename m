@@ -1,27 +1,38 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
-Date: Tue, 04 Dec 2018 07:38:13 +0000
-Message-ID: <51306.rc238553019@nixpkgs.nixlore.dev>
-In-Reply-To: <51306.patch.45f6d9411469@nixpkgs.nixlore.dev>
-References: <51306@nixpkgs.nixlore.dev> <51306.patch.45f6d9411469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nix-{zsh,bash}-completions version bump
+Date: Tue, 04 Dec 2018 07:44:07 +0000
+Message-ID: <51497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238553019
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51497
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +          fi
-> +        '';
-> +
-> +        serviceConfig =
-> +          { ExecStart = startupCommand;
-> +            Type = "notify";
-> +            User = cfg.user;
-> +            PermissionsStartOnly = true;
+###### Motivation for this change
 
-Using `StateDirectory` above should make this superfluous (at least when using `/var/lib/...`).
+Adds `nixos-option` completion thanks to @Ma27. Also adds full completion to `nix-prefetch-url` so it's now easy to do `nix-prefetch-url -A nam<tab>`, in addition to a few bug fixes.
+
+bash changelog: https://github.com/hedning/nix-bash-completions/releases/tag/v0.6.7
+zsh changelog: https://github.com/spwhitt/nix-zsh-completions/releases/tag/0.4.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51497
+base-commit: ec95e55eed4a24f86baf007ccd6f4e1322082c0b
