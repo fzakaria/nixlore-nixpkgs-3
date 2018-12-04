@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cargo segfaults on master
-Date: Tue, 04 Dec 2018 16:56:07 +0000
-Message-ID: <51416.closed.1543942567@nixpkgs.nixlore.dev>
-In-Reply-To: <51416@nixpkgs.nixlore.dev>
-References: <51416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.12.2 -> 1.12.3
+Date: Tue, 04 Dec 2018 17:02:30 +0000
+Message-ID: <51482.c444176038@nixpkgs.nixlore.dev>
+In-Reply-To: <51482@nixpkgs.nixlore.dev>
+References: <51482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51416
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51482#issuecomment-444176038
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+looks like it worked. ofborg changed recently and now posts build statuses as checks: https://github.com/NixOS/nixpkgs/pull/51482/checks
