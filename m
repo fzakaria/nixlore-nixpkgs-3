@@ -1,33 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] materia-theme: 20181115 -> 20181125
-Date: Tue, 04 Dec 2018 02:32:34 +0000
-Message-ID: <51492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] materia-theme: 20181115 -> 20181125
+Date: Tue, 04 Dec 2018 02:32:35 +0000
+Message-ID: <51492.patch.eff0cf020fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <51492@nixpkgs.nixlore.dev>
+References: <51492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51492/commits/eff0cf020fa5fe93b7ee8ac968537cbbd34d85a5
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20181125](https://github.com/nana-4/materia-theme/releases/tag/v20181125)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/51492
-base-commit: bf90c317ec4b26dc669b783799c9842e3392087c
+ pkgs/misc/themes/materia-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/themes/materia-theme/default.nix b/pkgs/misc/themes/materia-theme/default.nix
+index e96e3ce895f3..f081078d3afd 100644
+--- a/pkgs/misc/themes/materia-theme/default.nix
++++ b/pkgs/misc/themes/materia-theme/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "materia-theme-${version}";
+-  version = "20181115";
++  version = "20181125";
+ 
+   src = fetchFromGitHub {
+     owner = "nana-4";
+     repo = "materia-theme";
+     rev = "v${version}";
+-    sha256 = "1vfwzvzbs4336vjg6y4asm21p64xc5f7cfsld5l159174ikcz5fp";
++    sha256 = "17gsgll2m534lwvpffqisdmhhmn0da419wnpq39wv5cjnmk0q3by";
+   };
+ 
+   nativeBuildInputs = [ gnome3.glib libxml2 bc ];
