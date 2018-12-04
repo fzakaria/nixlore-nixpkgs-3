@@ -1,15 +1,37 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Tue, 04 Dec 2018 12:05:15 +0000
-Message-ID: <51444.c444077235@nixpkgs.nixlore.dev>
-In-Reply-To: <51444@nixpkgs.nixlore.dev>
-References: <51444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: reminder to upgrade linux-libre with linux
+Date: Tue, 04 Dec 2018 12:10:18 +0000
+Message-ID: <51504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-444077235
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51504
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[valgrind is failing again](https://hydra.nixos.org/build/85398314/nixlog/1), so looks like #51107 didn't do it's job. I'm guessing the change never reaches `Makefile.in` as the tarball ships with it readymade.
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/51403#issuecomment-444061264
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51504
+base-commit: bf90c317ec4b26dc669b783799c9842e3392087c
