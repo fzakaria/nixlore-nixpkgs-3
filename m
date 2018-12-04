@@ -1,39 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-packages.nix: Fix reference to self warning
-Date: Tue, 04 Dec 2018 20:58:45 +0000
-Message-ID: <51525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-packages.nix: Fix reference to self warning
+Date: Tue, 04 Dec 2018 20:58:46 +0000
+Message-ID: <51525.patch.6fcf12e12f60@nixpkgs.nixlore.dev>
+In-Reply-To: <51525@nixpkgs.nixlore.dev>
+References: <51525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51525/commits/6fcf12e12f6017cb526f50a7f38602802f73cd82
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This reference was added to master while the deprecation PR #51401 was open.
-
-###### Motivation for this change
-
-Breaks the tarball derivation which disallows [warnings](https://github.com/NixOS/nixpkgs/pull/51401#issuecomment-444185862) here.
-
-cc @NeQuissimus who wrote the offending line before it was offending.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51525
-base-commit: c64e5ccc2f2ed3cb19157e7749cda647f7449162
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c5852e2217f..f25a002c1cfa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17362,7 +17362,7 @@ in
+   jackline = callPackage ../applications/networking/instant-messengers/jackline { };
+ 
+   slack = callPackage ../applications/networking/instant-messengers/slack { };
+-  slack-dark = self.slack.override { darkMode = true; };
++  slack-dark = pkgs.slack.override { darkMode = true; };
+ 
+   slack-cli = callPackage ../tools/networking/slack-cli { };
+ 
