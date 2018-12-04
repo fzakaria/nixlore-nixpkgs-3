@@ -1,23 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kafka: 2.0.0 -> 2.0.1, Add 2.1
-Date: Tue, 04 Dec 2018 17:32:08 +0000
-Message-ID: <51463.rc238763500@nixpkgs.nixlore.dev>
-In-Reply-To: <51463.rc238763291@nixpkgs.nixlore.dev>
-References: <51463@nixpkgs.nixlore.dev> <51463.rc238763291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
+Date: Tue, 04 Dec 2018 17:45:19 +0000
+Message-ID: <51306.rc238768317@nixpkgs.nixlore.dev>
+In-Reply-To: <51306.rc238550103@nixpkgs.nixlore.dev>
+References: <51306@nixpkgs.nixlore.dev> <51306.rc238550103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51463#discussion_r238763500
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238768317
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
-> @@ -70,4 +70,6 @@ in with pkgs; {
->    kafka_0_11 = makeKafkaTest "kafka_0_11" apacheKafka_0_11;
->    kafka_1_0  = makeKafkaTest "kafka_1_0"  apacheKafka_1_0;
->    kafka_1_1  = makeKafkaTest "kafka_1_1"  apacheKafka_1_1;
-> +  kafka_2_0  = makeKafkaTest "kafka_2_0"  apacheKafka_2_0;
-> +  kafka_2_1  = makeKafkaTest "kafka_2_1"  apacheKafka_2_1;
+> diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +      enable = mkEnableOption "CockroachDB Server";
+> +
+> +      listen = addressOption "intra-cluster communication" 26257;
+> +
+> +      http = addressOption "http-based Admin UI" 8080;
+> +
+> +      locality = mkOption {
+> +        type = types.nullOr types.str;
 
-And some version also could use an upgrade.
+These strings need to be topographically ordered (from "least specific" qualifier to "most specific" in terms of where they are located regionally), and it's *very* unclear to me what happens when you merge things from two different modules and how the ordering works out.
+
+Besides, individual generic modules cannot possibly know the datacenter/system the database is deployed on, making locality information impossible to derive reliably, outside of your own deploy-specific logic. Anything implicitly setting the `locality` option except for the actual top-level `configuration.nix` declaration itself in a single place is doing something wrong, AFAICS.
+
+Perhaps option merging isn't the correct way to assert this, though
