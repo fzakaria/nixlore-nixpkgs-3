@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make __DATE__/__TIME__ deterministic when NIX_ENFORCE_PURITY=1
-Date: Tue, 04 Dec 2018 16:10:05 +0000
-Message-ID: <51510.rc238728856@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 16:11:27 +0000
+Message-ID: <51510.rc238729436@nixpkgs.nixlore.dev>
 In-Reply-To: <51510.rc238711129@nixpkgs.nixlore.dev>
 References: <51510@nixpkgs.nixlore.dev> <51510.rc238711129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238728856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51510#discussion_r238729436
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +if [[ "${NIX_ENFORCE_PURITY:-}" = 1 ]]; then
 > +    extraAfter=(-D__DATE__=\"???-??-????\"
 
-But why we need these macros then, when the environment variable is already exported?
+If a packages ignores environment variables, we are likely detecting this because cc wrapper will also not find libraries and headers.
