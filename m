@@ -1,15 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: upgrade from 6.1 -> 6.1-20181027
-Date: Tue, 04 Dec 2018 09:12:08 +0000
-Message-ID: <51181.c444026129@nixpkgs.nixlore.dev>
-In-Reply-To: <51181@nixpkgs.nixlore.dev>
-References: <51181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.3 -> 0.3.4
+Date: Tue, 04 Dec 2018 09:24:23 +0000
+Message-ID: <51467.c444029844@nixpkgs.nixlore.dev>
+In-Reply-To: <51467@nixpkgs.nixlore.dev>
+References: <51467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51181#issuecomment-444026129
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51467#issuecomment-444029844
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guaraqe give the amount of packages that will need to be rebuilt, can you rebase and target this PR at the `staging-18.09` branch?
+Quick test of some sensitive packages:
+@GrahamcOfBorg build arpack julia scalapack
