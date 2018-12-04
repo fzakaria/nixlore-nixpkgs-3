@@ -1,20 +1,35 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "kylewlacy" <kylewlacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Noto Fonts need to be updated
-Date: Tue, 04 Dec 2018 08:30:58 +0000
-Message-ID: <51498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex-media-player: 2.14.1 -> 2.23.0
+Date: Tue, 04 Dec 2018 08:31:57 +0000
+Message-ID: <51499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51498
-X-GitHub-Login: colemickens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51499
+X-GitHub-Login: kylewlacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-There's a bug apparently fixed in newer versions of Noto that I'd like to benefit from: https://github.com/googlei18n/noto-fonts/issues/1021
+Updates Plex Media Player to version 2.23.0.920-5bc1a2e5
 
-However, it looks like Google might not be doing releases on GitHub any longer for Noto. I think the nix expression for it needs to be reworked and updated.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51498
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51499
+base-commit: af4e0db35768a88010280ccc33044c40d4a9e8ef
