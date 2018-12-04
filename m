@@ -1,15 +1,15 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: 2.1.6-beta1 -> 2.1.6-beta2, fix python 3.7
-Date: Tue, 04 Dec 2018 14:26:26 +0000
-Message-ID: <51272.merged.1543933586@nixpkgs.nixlore.dev>
-In-Reply-To: <51272@nixpkgs.nixlore.dev>
-References: <51272@nixpkgs.nixlore.dev>
+Subject: Re: anki has test failures
+Date: Tue, 04 Dec 2018 14:27:55 +0000
+Message-ID: <51503.c444118291@nixpkgs.nixlore.dev>
+In-Reply-To: <51503@nixpkgs.nixlore.dev>
+References: <51503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51503#issuecomment-444118291
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33b9aa4f35fdc0220987c7f87c1204b5b76f21ad.
+Fixed by https://github.com/NixOS/nixpkgs/pull/51272
