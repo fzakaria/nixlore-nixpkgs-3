@@ -1,35 +1,39 @@
-From: "dingxiangfei2009" <dingxiangfei2009@users.noreply.github.com>
+From: "Ding Xiang Fei" <dingxiangfei2009@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Use Interactive bash for GCE
-Date: Tue, 04 Dec 2018 04:40:30 +0000
-Message-ID: <51495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] use interactive bash for gce
+Date: Tue, 04 Dec 2018 04:40:31 +0000
+Message-ID: <51495.patch.f4414da64a18@nixpkgs.nixlore.dev>
+In-Reply-To: <51495@nixpkgs.nixlore.dev>
+References: <51495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51495/commits/f4414da64a18836138f0e6dad0d0227de6a2cefe
 X-GitHub-Login: dingxiangfei2009
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix #40428. This allows accounts created by GCE to use an interactive Bash instead.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/google-compute-engine/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51495
-base-commit: 2a2255409265c070d8a3d9a00172452a468aa1ff
+diff --git a/pkgs/tools/virtualization/google-compute-engine/default.nix b/pkgs/tools/virtualization/google-compute-engine/default.nix
+index 919c14d86ecf..73a8f5184778 100644
+--- a/pkgs/tools/virtualization/google-compute-engine/default.nix
++++ b/pkgs/tools/virtualization/google-compute-engine/default.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , buildPythonApplication
+ , bash
++, bashInteractive
+ , systemd
+ , utillinux
+ , boto
+@@ -25,7 +26,7 @@ buildPythonApplication rec {
+     for file in $(find google_compute_engine -type f); do
+       substituteInPlace "$file" \
+         --replace /bin/systemctl "${systemd}/bin/systemctl" \
+-        --replace /bin/bash "${bash}/bin/bash" \
++        --replace /bin/bash "${bashInteractive}/bin/bash" \
+         --replace /sbin/hwclock "${utillinux}/bin/hwclock"
+ 
+       # SELinux tool ???  /sbin/restorecon
