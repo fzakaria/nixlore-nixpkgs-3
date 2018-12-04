@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bind: binaries missing in nix run vs nix-env
-Date: Tue, 04 Dec 2018 21:15:33 +0000
-Message-ID: <51522.c444260992@nixpkgs.nixlore.dev>
-In-Reply-To: <51522@nixpkgs.nixlore.dev>
-References: <51522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: Fix reference to self warning
+Date: Tue, 04 Dec 2018 21:24:09 +0000
+Message-ID: <51525.c444263680@nixpkgs.nixlore.dev>
+In-Reply-To: <51525@nixpkgs.nixlore.dev>
+References: <51525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51522#issuecomment-444260992
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51525#issuecomment-444263680
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @fpletz
+@grahamcofborg build slack-dark
