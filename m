@@ -1,20 +1,35 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mythes: Remove spurious dependency on ncurses
-Date: Tue, 04 Dec 2018 08:45:23 +0000
-Message-ID: <51489.c444018225@nixpkgs.nixlore.dev>
-In-Reply-To: <51489@nixpkgs.nixlore.dev>
-References: <51489@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noto-fonts: update 2017-10-24 -> 2018-11-30
+Date: Tue, 04 Dec 2018 08:56:23 +0000
+Message-ID: <51500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51489#issuecomment-444018225
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51500
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For context: #51454 was merged because we needed a timely solution to not let LibreOffice break on master and @avnik raised awareness about this and his PR on IRC.
+###### Motivation for this change
 
-Now, the build-time dep on `ncurses` is avoidable yes, but not "spurious" since the `example` bin built _by default_ along with the lib needs `libtinfo`.
-Note that we could define a `checkPhase` to run this bin and test the lib that was built. That's what [Arch package](https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/libmythes) does for example (pun not intended).
+Update the Noto fonts, particularly to avoid an old ligature issue. Fixes: #51498.
 
-Or we could move it entirely as you propose. But I don't see much benefit in having to store one more patch inside the tree (we try to fetch patches from external sources as much as possible) and having to autoreconf.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51500
+base-commit: bf90c317ec4b26dc669b783799c9842e3392087c
