@@ -1,20 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Transient R test failure on hydra 18.09
-Date: Tue, 04 Dec 2018 19:10:41 +0000
-Message-ID: <51516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] konsole: fix arrow keys
+Date: Tue, 04 Dec 2018 19:16:02 +0000
+Message-ID: <51412.c444222356@nixpkgs.nixlore.dev>
+In-Reply-To: <51412@nixpkgs.nixlore.dev>
+References: <51412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51516
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51412#issuecomment-444222356
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The hydra job for R is currently [failing](https://hydra.nixos.org/build/85109380#tabs-summary) on 18.09. I cannot reproduce the failure locally.
-
-CC @peti
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51516
+OOI, you say you couldn't make Yakuake work, but have you tried wrapping it so it has access to *Konsole*'s data files? I think it uses a lot of the same code under the hood.
