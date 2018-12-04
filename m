@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-python.python: 2018.10.1 -> 2018.11.0
-Date: Tue, 04 Dec 2018 20:23:02 +0000
-Message-ID: <51419.merged.1543954982@nixpkgs.nixlore.dev>
-In-Reply-To: <51419@nixpkgs.nixlore.dev>
-References: <51419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add AppStream module
+Date: Tue, 04 Dec 2018 20:26:49 +0000
+Message-ID: <51520.c444245666@nixpkgs.nixlore.dev>
+In-Reply-To: <51520@nixpkgs.nixlore.dev>
+References: <51520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51419
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51520#issuecomment-444245666
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c64e5ccc2f2ed3cb19157e7749cda647f7449162.
+Ah, I see. I'd assumed that since it was in a redistributable directory there was some conception of a package providing a collection but it seems not.
+
+I've removed the collection paths.
