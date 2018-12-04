@@ -1,13 +1,13 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rig: init at 1.11
-Date: Tue, 04 Dec 2018 13:48:35 +0000
-Message-ID: <51428.rc238667738@nixpkgs.nixlore.dev>
-In-Reply-To: <51428.patch.232f76ad2db9@nixpkgs.nixlore.dev>
-References: <51428@nixpkgs.nixlore.dev> <51428.patch.232f76ad2db9@nixpkgs.nixlore.dev>
+Date: Tue, 04 Dec 2018 13:53:00 +0000
+Message-ID: <51428.rc238669401@nixpkgs.nixlore.dev>
+In-Reply-To: <51428.rc238667738@nixpkgs.nixlore.dev>
+References: <51428@nixpkgs.nixlore.dev> <51428.rc238667738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51428#discussion_r238667738
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51428#discussion_r238669401
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      cross-check the city, state, zip, or area code, it will check out.
 > +      Note: diff modified from Debian: Norbert Veber <nveber@debian.org>
 
-This note belongs closer to `patches`. Could you also include the reference to the original patch?
+Where is best? Just use comments? Or is there a more appropriate structured place to put miscellaneous notes?
