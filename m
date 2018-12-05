@@ -1,32 +1,26 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfs-3g: enable extras
-Date: Wed, 05 Dec 2018 14:02:41 +0000
-Message-ID: <51514.c444495370@nixpkgs.nixlore.dev>
-In-Reply-To: <51514@nixpkgs.nixlore.dev>
-References: <51514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 05 Dec 2018 14:15:33 +0000
+Message-ID: <51444.c444499394@nixpkgs.nixlore.dev>
+In-Reply-To: <51444@nixpkgs.nixlore.dev>
+References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51514#issuecomment-444495370
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-444499394
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Better use httpS for fetching the source archive as:
-```shell
-> http -h http://tuxera.com/opensource/ntfs-3g_ntfsprogs-2017.3.23.tgz
-HTTP/1.1 301 Moved Permanently
-[...]
-Location: https://www.tuxera.com/opensource/ntfs-3g_ntfsprogs-2017.3.23.tgz
+qemu is broken due to [spice](https://hydra.nixos.org/build/85419784) (link to the first broken build):
 ```
-
-Regarding closure size:
-```ini
-# Default derivation without extras
-$ nix path-info -sS /nix/store/x6gc02cw99gkgha421c21dv139ac8w5l-ntfs3g-2017.3.23
-/nix/store/x6gc02cw99gkgha421c21dv139ac8w5l-ntfs3g-2017.3.23        1320432        67947640
-
-# New derivation with extras
-$ nix path-info -sS /nix/store/334ih80dd0ijj4a8vcg09l2hhb5fkgx2-ntfs3g-2017.3.23
-/nix/store/334ih80dd0ijj4a8vcg09l2hhb5fkgx2-ntfs3g-2017.3.23        1689952        68317160
+/nix/store/8rnh2n15w4wlz14wlg41b7mh8xjwjmsm-binutils-2.30/bin/ld: cannot find -lgssapi_krb5
+/nix/store/8rnh2n15w4wlz14wlg41b7mh8xjwjmsm-binutils-2.30/bin/ld: cannot find -lkrb5
+/nix/store/8rnh2n15w4wlz14wlg41b7mh8xjwjmsm-binutils-2.30/bin/ld: cannot find -lk5crypto
+/nix/store/8rnh2n15w4wlz14wlg41b7mh8xjwjmsm-binutils-2.30/bin/ld: cannot find -lcom_err
 ```
+Adding `libkrb5` fixes the build, but `spice` shouldn't really need to depend on `libkrb5` directly. It won't add to the closure size though I guess.
+
+Grepping for `-lkrb5` on the requisites returns a bunch of hits on `cyrus_sasl` .la files ([Looks similar to the hunspell/mythes issue](https://github.com/NixOS/nixpkgs/issues/51297)). `cyres_sasl-2.1.26` on master only have two .la files with -lkrb5 compared to `2.1.27`. I'm guessing that's the cause.
+
+Edit: should be fixed now (by pruning .la files with `pruneLibtoolsFiles`).
