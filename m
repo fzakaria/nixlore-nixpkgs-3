@@ -1,37 +1,33 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus/exporters: fix DynamicUser regression
-Date: Wed, 05 Dec 2018 03:29:57 +0000
-Message-ID: <51545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus/exporters/tor: make CPython happy by defining $HOME
+Date: Wed, 05 Dec 2018 03:29:58 +0000
+Message-ID: <51545.patch.e9043b4af0a0@nixpkgs.nixlore.dev>
+In-Reply-To: <51545@nixpkgs.nixlore.dev>
+References: <51545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51545/commits/e9043b4af0a03f00566b30ff3727227e2edf87e1
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fbb7e0c82f297815950e9153c21e561a704bfcd5 inverted logic related to DynamicUser. Instead of setting User/Group when DynamicUser is disabled, it is only set when DynamicUser is enabled. This causes DynamicUser exporters to run as nobody/nobody, and other exporters to run as root.
-
-prometheus/exporters/tor happens to not work with DynamicUser as is because of a CPython bug, so a prerequisite commit works around the issue by defining a dummy $HOME.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/monitoring/prometheus/exporters/tor.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51545
-base-commit: caaaaa7fbb58da7c4871ce03f79f15086ee9c4de
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/tor.nix b/nixos/modules/services/monitoring/prometheus/exporters/tor.nix
+index 0e2a13c44ab7..e0ae83802425 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/tor.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/tor.nix
+@@ -36,5 +36,10 @@ in
+           ${concatStringsSep " \\\n  " cfg.extraFlags}
+       '';
+     };
++
++    # CPython requires a process to either have $HOME defined or run as a UID
++    # defined in /etc/passwd. The latter is false with DynamicUser, so define a
++    # dummy $HOME. https://bugs.python.org/issue10496
++    environment = { HOME = "/var/empty"; };
+   };
+ }
