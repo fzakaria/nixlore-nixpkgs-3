@@ -1,21 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp: fix on Darwin (18.09)
-Date: Wed, 05 Dec 2018 04:18:13 +0000
-Message-ID: <51470.c444353319@nixpkgs.nixlore.dev>
-In-Reply-To: <51470@nixpkgs.nixlore.dev>
-References: <51470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.svgwrite: 1.1.6 -> 1.2.1
+Date: Wed, 05 Dec 2018 04:20:02 +0000
+Message-ID: <51542.c444353567@nixpkgs.nixlore.dev>
+In-Reply-To: <51542@nixpkgs.nixlore.dev>
+References: <51542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51470#issuecomment-444353319
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51542#issuecomment-444353567
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to fail on Darwin
-```
-dyld: Library not loaded: @rpath/libgexiv2.2.dylib
-  Referenced from: /nix/store/wjbnazzry07hzfnz1iyhvb8cqmksfwg7-gegl-0.4.8-dev/bin/gegl
-  Reason: image not found
-```
- * https://github.com/NixOS/nixpkgs/pull/51470/checks?check_run_id=37235033
+I've included c564ca8 and e728f2d, because nix-review showed that those packages were affected; please tell me if I need to create separate PRs for them.
