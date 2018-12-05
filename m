@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kafka: 2.0.0 -> 2.0.1, Add 2.1
-Date: Wed, 05 Dec 2018 00:06:09 +0000
-Message-ID: <51463.merged.1543968369@nixpkgs.nixlore.dev>
-In-Reply-To: <51463@nixpkgs.nixlore.dev>
-References: <51463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] afl-qemu: update to qemu 2.10.0, as specified by afl 2.52b
+Date: Wed, 05 Dec 2018 00:14:37 +0000
+Message-ID: <51398.rc238889610@nixpkgs.nixlore.dev>
+In-Reply-To: <51398.rc238105291@nixpkgs.nixlore.dev>
+References: <51398@nixpkgs.nixlore.dev> <51398.rc238105291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51463
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51398#discussion_r238889610
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f42b369474333091cf9a48955d08e5d4aa8233.
+> diff --git a/pkgs/tools/security/afl/qemu.nix b/pkgs/tools/security/afl/qemu.nix
+> @@ -37,14 +37,15 @@ stdenv.mkDerivation rec {
+> [...]
+> -      ./qemu-patches/syscall.patch
+> -      ./qemu-patches/qemu-2.3.0-glibc-2.26.patch
+> -    ];
+> +  patches = [
+> +    # patches extracted from afl source
+> +    ./qemu-patches/elfload.patch
+> +    ./qemu-patches/cpu-exec.patch
+> +    ./qemu-patches/syscall.patch
+
+Ahok I'll try that
