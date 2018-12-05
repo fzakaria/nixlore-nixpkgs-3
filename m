@@ -1,15 +1,15 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 44 (release-18.03)
-Date: Tue, 27 Nov 2018 09:08:33 +0000
-Message-ID: <42883.closed.1543309713@nixpkgs.nixlore.dev>
-In-Reply-To: <42883@nixpkgs.nixlore.dev>
-References: <42883@nixpkgs.nixlore.dev>
+Subject: Re: vault: add ui
+Date: Wed, 05 Dec 2018 00:26:21 +0000
+Message-ID: <42614.c444311254@nixpkgs.nixlore.dev>
+In-Reply-To: <42614@nixpkgs.nixlore.dev>
+References: <42614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42883
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42614#issuecomment-444311254
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+related PR: https://github.com/NixOS/nixpkgs/pull/49082
