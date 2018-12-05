@@ -1,52 +1,39 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2018e -> 2018g
-Date: Wed, 05 Dec 2018 21:34:40 +0000
-Message-ID: <51591.patch.b57b9b7a4963@nixpkgs.nixlore.dev>
-In-Reply-To: <51591@nixpkgs.nixlore.dev>
-References: <51591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yed: 3.18.1.1 -> 3.18.2
+Date: Wed, 05 Dec 2018 22:05:30 +0000
+Message-ID: <51592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51591/commits/b57b9b7a4963a9e73cf02c984f2777606c960c10
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51592
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notable changes:
-  - Morocco switched to permanent +01 on 2018-10-27
-  - Volgograd moved from +03 to +04 on 2018-10-28
-  - Fiji ends DST 2019-01-13, not 2019-01-20
-  - Most of Chile changes DST dates, effective 2019-04-06
+###### Motivation for this change
 
-tzdata: fetch over https
-(cherry picked from commit 7c251741548c23ca7f8765a267faefecb0f2ce13)
+Bump yEd, current derivation won't fetch anymore, they removed the src archive.
+
+Change `requireFile` to `fetchzip` because that's what [Arch Linux](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=yed) does and EULA doesn't seem to prohibit automated downloads.
+
+cc @orivej
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/data/misc/tzdata/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 0f790f78f195..59079b28efc2 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "tzdata-${version}";
--  version = "2018e";
-+  version = "2018g";
- 
-   srcs =
-     [ (fetchurl {
--        url = "http://www.iana.org/time-zones/repository/releases/tzdata${version}.tar.gz";
--        sha256 = "0bk97fv2i5ns42prpmlaadsswdjwv0ifi7whj2s4q6l44rcqwa3b";
-+        url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
-+        sha256 = "05kayi3w9pvhj6ljx1hvwd0r8mxfzn436fjmwhx53xkj919xxpq2";
-       })
-       (fetchurl {
--        url = "http://www.iana.org/time-zones/repository/releases/tzcode${version}.tar.gz";
--        sha256 = "1kpb02631s58i068mwq63xlamcv1ffj4p6y4wpb9kdl01vr0qd6a";
-+        url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
-+        sha256 = "09y44fzcdq3c06saa8iqqa0a59cyw6ni3p31ps0j1w3hcpxz8lxa";
-       })
-     ];
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51592
+base-commit: 9a75598d98ec780e19a17821f370ffe89ddd15cf
