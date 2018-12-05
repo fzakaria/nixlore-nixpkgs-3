@@ -1,22 +1,30 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Eduvpn client: init at 1.0.1
-Date: Wed, 05 Dec 2018 17:12:18 +0000
-Message-ID: <36122.rc239157037@nixpkgs.nixlore.dev>
-In-Reply-To: <36122.rc172017937@nixpkgs.nixlore.dev>
-References: <36122@nixpkgs.nixlore.dev> <36122.rc172017937@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 17:18:21 +0000
+Message-ID: <36122.rc239159243@nixpkgs.nixlore.dev>
+In-Reply-To: <36122.patch.eb4f3d106457@nixpkgs.nixlore.dev>
+References: <36122@nixpkgs.nixlore.dev> <36122.patch.eb4f3d106457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r239157037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/36122#discussion_r239159243
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -21199,6 +21199,8 @@ EOF
->      };
->    };
->  
-> +  eduvpn-client = callPackage ../applications/networking/python-eduvpn-client { };
+> diff --git a/pkgs/tools/networking/python-eduvpn-client/default.nix b/pkgs/tools/networking/python-eduvpn-client/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    # Non-Python Dependencies
+> +    gdk_pixbuf gobjectIntrospection gtk3 libnotify networkmanager_openvpn
+> +    # Python Dependencies
+> +    configparser dateutil dbus-python future pygobject3 pynacl requests
+> +    requests_oauthlib six repoze_lru pillow qrcode pytestrunner
+> +    ];
+> +
+> +  # Checks need X environment
 
-@leenaars You would need to address this before the PR can be merged. Everything that belongs to `python-packages.nix` resides in `development/python-modules`, so you would need to move the expression to `developments/python-modules/eduvpn-client` as suggested above. Other option is to move eduvpn-client back to `all-packages.nix` and keep it at `tools/networking/`, that should be ok only if we assume that nobody is going to use the API from this package.
+Providing a headless X11 environment shouldn't be a problem. For me it seems to require networkmanager first:
+```
+dbus.exceptions.DBusException: org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.NetworkManager was not provided by any .service files
+```
