@@ -1,55 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.flake8-future-import test fails
-Date: Wed, 05 Dec 2018 23:30:11 +0000
-Message-ID: <51593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] waf: 2.0.10 -> 2.0.13
+Date: Wed, 05 Dec 2018 23:38:34 +0000
+Message-ID: <51594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51593
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51594
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```nix-build -A python3Packages.flake8-future-import $(pwd)``` on latest unstable:
-```
-======================================================================
-FAIL: test_annotations (test_flake8_future_import.TestFeatures)
-Verify the feature versions.
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "/build/source/test_flake8_future_import.py", line 310, in test
-    self.assertIn(feat_name, flake8_future_import.FEATURES)
-AssertionError: 'annotations' not found in {'division': Feature(index=0, name='division', optional=(2, 2, 0), mandatory=(3, 0, 0)), 'absolute_import': Feature(index=1, name='absolute_import', optional=(2,
-5, 0), mandatory=(3, 0, 0)), 'with_statement': Feature(index=2, name='with_statement', optional=(2, 5, 0), mandatory=(2, 6, 0)), 'print_function': Feature(index=3, name='print_function', optional=(2, 6, 0), mandatory=(3, 0, 0)), 'unicode_literals': Feature(index=4, name='unicode_literals', optional=(2, 6, 0), mandatory=(3, 0, 0)), 'generator_stop': Feature(index=5, name='generator_stop', optional=(3, 5, 0), mandatory=(3, 7, 0)), 'nested_scopes': Feature(index=6, name='nested_scopes', optional=(2, 1, 0), mandatory=(2, 2, 0)), 'generators': Feature(index=7, name='generators', optional=(2, 2, 0), mandatory=(2,
-3, 0))}
+###### Motivation for this change
+Upgrading to latest version
 
-----------------------------------------------------------------------
-Ran 15 tests in 0.013s
+###### Things done
 
-FAILED (failures=1, skipped=1)
-Test failed: <unittest.runner.TextTestResult run=15 errors=0 failures=1>
-File "badsyntax_future3" not found.
-File "badsyntax_future4" not found.
-File "badsyntax_future5" not found.
-File "badsyntax_future6" not found.
-File "badsyntax_future7" not found.
-File "badsyntax_future8" not found.
-File "badsyntax_future9" not found.
-File "badsyntax_future10" not found.
-error: Test failed: <unittest.runner.TextTestResult run=15 errors=0 failures=1>
-builder for '/nix/store/0bl7sjyimdsawpnnkvahinr0hmylpzsn-python3.7-flake8-future-import-0.4.5.drv' failed with exit code 1
-error: build of '/nix/store/0bl7sjyimdsawpnnkvahinr0hmylpzsn-python3.7-flake8-future-import-0.4.5.drv' failed
-```
-Cc: @dotlambda
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.2, NixOS, 19.03.git.89b1f3dc9f9M (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51593
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51594
+base-commit: 6ba8d37de9a193999fb0707f968f27c5e582618f
