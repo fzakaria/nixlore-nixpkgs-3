@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Wed, 05 Dec 2018 11:27:24 +0000
-Message-ID: <51551.c444453169@nixpkgs.nixlore.dev>
-In-Reply-To: <51551@nixpkgs.nixlore.dev>
-References: <51551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altcoins.aeon: 0.12.6.0 -> 0.12.8.0
+Date: Wed, 05 Dec 2018 11:27:49 +0000
+Message-ID: <51550.r181709314@nixpkgs.nixlore.dev>
+In-Reply-To: <51550@nixpkgs.nixlore.dev>
+References: <51550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#issuecomment-444453169
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51550#pullrequestreview-181709314
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs a changelog since our acme certificates are not readable by default
-by the nginx user.
+Approved.
 
-```
-$ sudo ls -la /var/lib/acme/thalheim.io/
-total 31
-drwx------  2 root root    6 Sep 29 22:18 .
-```
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
