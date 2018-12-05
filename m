@@ -1,35 +1,74 @@
-From: "ragnard" <ragnard@users.noreply.github.com>
+From: =?utf-8?q?Ragnar_Dahl=C3=A9n?= <r.dahlen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] soapyrtlsdr: init at 0.2.5
-Date: Wed, 05 Dec 2018 18:05:44 +0000
-Message-ID: <51580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] soapyrtlsdr: init at 0.2.5
+Date: Wed, 05 Dec 2018 18:05:45 +0000
+Message-ID: <51580.patch.963b113a3531@nixpkgs.nixlore.dev>
+In-Reply-To: <51580@nixpkgs.nixlore.dev>
+References: <51580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51580/commits/963b113a3531f892e68de0064620039d48c90b35
 X-GitHub-Login: ragnard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the Soapy RTL-SDR module which provides support for RTL-SDR dongles within the SoapySDR API and software that supports SoapySDR.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/misc/soapyrtlsdr/default.nix | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/applications/misc/soapyrtlsdr/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51580
-base-commit: 703827f36cc65b137eed4d759b31827d29733072
+diff --git a/pkgs/applications/misc/soapyrtlsdr/default.nix b/pkgs/applications/misc/soapyrtlsdr/default.nix
+new file mode 100644
+index 000000000000..c62cb88e4954
+--- /dev/null
++++ b/pkgs/applications/misc/soapyrtlsdr/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig
++, rtl-sdr, soapysdr
++} :
++
++let
++  version = "0.2.5";
++
++in stdenv.mkDerivation {
++  name = "soapyrtlsdr-${version}";
++
++  src = fetchFromGitHub {
++    owner = "pothosware";
++    repo = "SoapyRTLSDR";
++    rev = "soapy-rtlsdr-${version}";
++    sha256 = "1wyghfqq3vcbjn5w06h5ik62m6555inrlkyrsnk2r78865xilkv3";
++  };
++
++  nativeBuildInputs = [ cmake pkgconfig ];
++  buildInputs = [ rtl-sdr soapysdr ];
++
++  cmakeFlags = [ "-DSoapySDR_DIR=${soapysdr}/share/cmake/SoapySDR/" ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/pothosware/SoapyRTLSDR;
++    description = "SoapySDR plugin for RTL-SDR devices";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ragge ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c4354acf0ca8..ea789d0c1b48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12388,10 +12388,13 @@ in
+       soapybladerf
+       soapyhackrf
+       soapyremote
++      soapyrtlsdr
+       soapyuhd
+     ];
+   };
+ 
++  soapyrtlsdr = callPackage ../applications/misc/soapyrtlsdr { };
++
+   soapyuhd = callPackage ../applications/misc/soapyuhd { };
+ 
+   socket_wrapper = callPackage ../development/libraries/socket_wrapper { };
