@@ -1,16 +1,15 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensans-ttf: change source to salsa, rename to open-sans
-Date: Wed, 05 Dec 2018 22:48:40 +0000
-Message-ID: <51529.c444681492@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 22:53:57 +0000
+Message-ID: <51529.merged.1544050437@nixpkgs.nixlore.dev>
 In-Reply-To: <51529@nixpkgs.nixlore.dev>
 References: <51529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529#issuecomment-444681492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just double checking the fetching:
-@GrahamcOfBorg build open-sans
+Merged into master as 75fe53799d262b88d7135ef20d6915eb715bb9db.
