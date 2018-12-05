@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Wed, 05 Dec 2018 16:55:39 +0000
-Message-ID: <51551.c444559385@nixpkgs.nixlore.dev>
-In-Reply-To: <51551@nixpkgs.nixlore.dev>
-References: <51551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensans-ttf: change source to salsa, rename to open-sans
+Date: Wed, 05 Dec 2018 16:58:43 +0000
+Message-ID: <51529.rc239151918@nixpkgs.nixlore.dev>
+In-Reply-To: <51529.patch.f5e664f805b1@nixpkgs.nixlore.dev>
+References: <51529@nixpkgs.nixlore.dev> <51529.patch.f5e664f805b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#issuecomment-444559385
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529#discussion_r239151918
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think served files should be mostly ok because they have to be already readable by `nginx:nginx`. There might be some users that have configuration included via nginx `include` directive that are not user-readable.
+> diff --git a/pkgs/data/fonts/open-sans/default.nix b/pkgs/data/fonts/open-sans/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Open Sans fonts";
+> +    longDescription = ''
+> +      Open Sans is a humanist sans serif typeface designed by Steve Matteson,
+> +      Type Director of Ascender Corp.
+> +    '';
+> +    homepage = https://en.wikipedia.org/wiki/Open_Sans;
+
+Why not `https://www.opensans.com/` ?
