@@ -1,15 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] imake: only use tradcpp on Darwin
-Date: Wed, 05 Dec 2018 18:47:44 +0000
-Message-ID: <51578.c444597757@nixpkgs.nixlore.dev>
-In-Reply-To: <51578@nixpkgs.nixlore.dev>
-References: <51578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tradcpp: improved aarch64 support
+Date: Wed, 05 Dec 2018 18:49:10 +0000
+Message-ID: <51585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51578#issuecomment-444597757
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51585
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I think this looks okay... The main reason for using tradcpp everywhere is so that we have some consistency between Darwin & Linux - if it breaks on one it will be more likely to break on the other. But, if this fixes something, it looks like a good idea.
+###### Motivation for this change
+
+Fixes #51578
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-review pr 51585`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51585
+base-commit: 703827f36cc65b137eed4d759b31827d29733072
