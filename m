@@ -1,28 +1,19 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Atom: Failed to spawn command
-Date: Mon, 03 Dec 2018 04:50:09 +0000
-Message-ID: <40715.c443588317@nixpkgs.nixlore.dev>
-In-Reply-To: <40715@nixpkgs.nixlore.dev>
-References: <40715@nixpkgs.nixlore.dev>
+Subject: Re: boot.initrd.network.enable: udhcpc does only three retries, logic finicky
+Date: Wed, 05 Dec 2018 23:39:24 +0000
+Message-ID: <41012.c444693403@nixpkgs.nixlore.dev>
+In-Reply-To: <41012@nixpkgs.nixlore.dev>
+References: <41012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40715#issuecomment-443588317
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-444693403
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can still reproduce this problem.
+I think in the absence of comments to the contrary, infinite retries make a lot of sense as a default.
 
-cc maintainer @Synthetica9 @ysndr
+The main reason I can imagine to actively not want them is if there's some security reason to not have the device remain on the network if it doesn't receive manual attention right away. I'd suggest that there are much better ways to implement any security property along those lines.
 
-Atom 1.30.0
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.84, NixOS, 18.09.1446.db561c90ef3 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(davidak): `""`
- - channels(root): `"nixos-18.09.1446.db561c90ef3, nixos-hardware, nixos-unstable-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+With regard to debugging a failing boot, other than the security concern, I don't see how infinite retries make it harder. They seem to make it easier.
