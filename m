@@ -1,33 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: 1.14.1 -> 1.14.2
-Date: Wed, 05 Dec 2018 13:43:59 +0000
-Message-ID: <51567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: 1.14.1 -> 1.14.2
+Date: Wed, 05 Dec 2018 13:44:00 +0000
+Message-ID: <51567.patch.72b8b3fc373b@nixpkgs.nixlore.dev>
+In-Reply-To: <51567@nixpkgs.nixlore.dev>
+References: <51567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51567/commits/72b8b3fc373b50013978c663ce7e6a562758eb80
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51567
-base-commit: d362815113fc22d8361c927bcd27050f1e5f2487
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index e69d9e61eb98..f4cb22a38f61 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix (args // {
+-  version = "1.14.1";
+-  sha256 = "19542jxcjf4dvrqvgb5vr36mhbzcjrxc3v0xh451rm60610rf2dz";
++  version = "1.14.2";
++  sha256 = "15wppq12qmq8acjs35xfj61czhf9cdc0drnl5mm8hcg3aihryb80";
+ })
