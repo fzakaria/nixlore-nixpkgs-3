@@ -1,34 +1,35 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "pcrama" <pcrama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra-ura: init at 407
-Date: Wed, 05 Dec 2018 05:46:20 +0000
-Message-ID: <51530.c444366703@nixpkgs.nixlore.dev>
-In-Reply-To: <51530@nixpkgs.nixlore.dev>
-References: <51530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add cl-jpeg, cl-pdf & cl-typesetting, no extra external deps
+Date: Wed, 05 Dec 2018 06:13:36 +0000
+Message-ID: <51554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51530#issuecomment-444366703
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51554
+X-GitHub-Login: pcrama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It turns out that the `openra` Nix package also gets this error on Arch, and it seems to be due to hard-coded OpenGL paths. I tried installing [nixGL](https://github.com/guibou/nixGL) to fix this. Running `nixGLNvidia openra-ura` crashes on startup with the error:
+###### Motivation for this change
 
-```bash
-Platform is Linux
-Engine version is unplugged-cd82382
-Using SDL 2 with OpenGL renderer
-X Error of failed request:  BadValue (integer parameter out of range for operation)
-  Major opcode of failed request:  151 (GLX)
-  Minor opcode of failed request:  3 (X_GLXCreateContext)
-  Value in failed request:  0x0
-  Serial number of failed request:  92
-  Current serial number in output stream:  93
-```
+I have a Common Lisp app that needed cl-jpeg, cl-pdf and cl-typesetting.
 
-(and yes `openra` gets a similar error when started with nixGLNvidia`). My graphics card for future reference is NVIDIA GeForce 1050Ti. My host is using the proprietary driver, version 415.18, with kernel 4.19.6. Nix is installing version 390.25. `lspci -k | grep nvidia` (which I ran to verify the module in use) returned:
+###### Things done
 
-```bash
-        Kernel driver in use: nvidia
-        Kernel modules: nouveau, nvidia_drm, nvidia
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] other Linux distributions: Ubuntu 18.04 LTS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51554
+base-commit: 3ebdd65ad7b2a4d810f271b20b7e69e0fb0e7151
