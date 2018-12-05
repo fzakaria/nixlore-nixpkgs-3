@@ -1,13 +1,13 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Wed, 05 Dec 2018 16:42:10 +0000
-Message-ID: <51551.rc239145009@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 16:47:42 +0000
+Message-ID: <51551.rc239147431@nixpkgs.nixlore.dev>
 In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
 References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239145009
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239147431
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,19 @@ Content-Transfer-Encoding: 8bit
 > +        # make sure the nginx user/group can write to them.
 > +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
 
-There is already a chown in the default cfg.preStart -- and yes, it's a bit ugly that it needs to be done before *and* after, but I couldn't convince the nginx binary to not create the log files as root:root when in test mode. I toyed with running the nginx config test unprivileged, but unfortunately this then failed because the config test fails to bind 80/443.
+I use this method:
+
+```
+  services.logrotate = {
+    config = ''
+      ${cfgNginxSpool}/logs/access.log
+      ${cfgNginxSpool}/logs/error.log
+      {
+        create 0640 ${cfg.user} ${cfg.group}
+        postrotate
+          [ ! -f /run/nginx.pid ] || kill -USR1 `cat /run/nginx.pid`
+        endscript
+      }
+    '';
+  };
+```
