@@ -1,27 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Graphical applications do not use Ubuntu's gtk theme correctly
-Date: Fri, 26 Oct 2018 10:54:10 +0000
-Message-ID: <24006.c433369711@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 00:33:21 +0000
+Message-ID: <24006.c444312586@nixpkgs.nixlore.dev>
 In-Reply-To: <24006@nixpkgs.nixlore.dev>
 References: <24006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-433369711
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24006#issuecomment-444312586
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another log with a couple of new messages:
-```
-Gtk-Message: 10:21:46.538: Failed to load module "overlay-scrollbar"
-Gtk-Message: 10:21:46.546: Failed to load module "atk-bridge"
-Gtk-Message: 10:21:46.546: Failed to load module "unity-gtk-module"
+I have this too; here's an example what `gajim` looks like from 18.09 on Ubuntu 16.04:
 
-(quartus:14678): Gtk-WARNING **: 10:21:46.555: Unable to locate theme engine in module_path: "murrine",
+![screenshot from 2018-12-05 01-32-16](https://user-images.githubusercontent.com/399535/49482008-b5ac8800-f82d-11e8-814b-90ce8303ecaf.png)
 
-<repeated many times>
-
-(quartus:14678): Gtk-WARNING **: 10:21:46.558: Unable to locate theme engine in module_path: "murrine",
-Gtk-Message: 10:21:46.558: Failed to load module "canberra-gtk-module"
-```
+`meld` looks even worse and is absolutely unusable, because you can't see where the buttons are.
