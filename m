@@ -1,15 +1,16 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: run autoconf to pick up Makefile.am patch
-Date: Wed, 05 Dec 2018 10:07:40 +0000
-Message-ID: <51505.merged.1544004460@nixpkgs.nixlore.dev>
-In-Reply-To: <51505@nixpkgs.nixlore.dev>
-References: <51505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.5.3 -> 1.6.0
+Date: Wed, 05 Dec 2018 10:09:20 +0000
+Message-ID: <51386.c444430888@nixpkgs.nixlore.dev>
+In-Reply-To: <51386@nixpkgs.nixlore.dev>
+References: <51386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51505
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51386#issuecomment-444430888
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 13ee78018cc0ebb8ff0ae25b6d86c9c273fd55b9.
+Let's see aarch64 does not run into trouble with thread limits on the second try:
+@GrahamcOfBorg build gitea
