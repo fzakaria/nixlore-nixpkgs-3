@@ -1,15 +1,21 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cURL 7.62 in nixpkgs 18.09 broke sssd build
-Date: Wed, 05 Dec 2018 15:52:02 +0000
-Message-ID: <51106.c444534772@nixpkgs.nixlore.dev>
-In-Reply-To: <51106@nixpkgs.nixlore.dev>
-References: <51106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockertools buildImage: support new-style image specs
+Date: Wed, 05 Dec 2018 16:01:55 +0000
+Message-ID: <51528.c444538635@nixpkgs.nixlore.dev>
+In-Reply-To: <51528@nixpkgs.nixlore.dev>
+References: <51528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51106#issuecomment-444534772
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51528#issuecomment-444538635
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some digging. Apparently, the derivation for the patch is built, but the resulting `duplicate-case-value.diff` in the store is empty. I see that [`fetchpatch` should error out on empty patch files](https://github.com/NixOS/nixpkgs/blob/e814fba3168703eed6e2b67200299ea40beca418/pkgs/build-support/fetchpatch/default.nix#L13), which makes this even more surprising.
+I wonder what sort of fundamental tooling we'd need for these scripts. Maybe we have a few functions here, hiding behind ugly bash:
+
+ - given a directory + a bit of metadat, produce a layer
+ - take a list of layers to produce an image
+ - iterate over an image's layers
+
+I took a look at umoci (https://umo.ci) and it seems interesting, though can't produce an individual layer. I'm afraid our unique approach to packages makes us require unique tooling ... I also looked at buildah https://github.com/containers/buildah but it seems to require capabilities which aren't available in a build sandbox.
