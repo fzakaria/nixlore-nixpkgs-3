@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] weechat: seperate weechat-unwrapped from wrapper
-Date: Wed, 05 Dec 2018 10:51:28 +0000
-Message-ID: <44102.rc239016990@nixpkgs.nixlore.dev>
-In-Reply-To: <44102.patch.8887e1f697d9@nixpkgs.nixlore.dev>
-References: <44102@nixpkgs.nixlore.dev> <44102.patch.8887e1f697d9@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 11:14:53 +0000
+Message-ID: <44102.rc239024636@nixpkgs.nixlore.dev>
+In-Reply-To: <44102.rc239016990@nixpkgs.nixlore.dev>
+References: <44102@nixpkgs.nixlore.dev> <44102.rc239016990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#discussion_r239016990
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44102#discussion_r239024636
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  weechat-xmpp = callPackage ../applications/networking/instant-messengers/weechat-xmpp {};
 
-This isn’t supposed to be in the diff, right?
+Indeed, good catch! I didn't realise these had moved into weechatScripts. Thanks!
