@@ -1,43 +1,96 @@
-From: "tadfisher" <tadfisher@users.noreply.github.com>
+From: "Tad Fisher" <tadfisher@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autoPatchelfHook: Use alternative interpreters in multilib envs
-Date: Wed, 05 Dec 2018 20:59:27 +0000
-Message-ID: <51588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autoPatchelfHook: Use alternative interpreters in multilib envs
+Date: Wed, 05 Dec 2018 20:59:28 +0000
+Message-ID: <51588.patch.d020c6290bfb@nixpkgs.nixlore.dev>
+In-Reply-To: <51588@nixpkgs.nixlore.dev>
+References: <51588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51588/commits/d020c6290bfb27906d6f1902f0c64b17d469e9b5
 X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`autoPatchelfHook` correctly restricts the architecture of libraries patched into RPATH, but it does not check that the correct dynamic linker is used for INTERP; instead, it always applies the host's native dynamic linker. This can result in 32-bit binaries using `ld-linux-x86-64.so.2` on x86-64 systems, for example.
-
-~~This change passes in both the native and 32-bit linkers for the host platform (note that these can be the same depending on the platform). `autoPatchelfFile` then applies the 32-bit linker for ELF32 files, and the native linker otherwise.~~
-
-This change searches for interpreters in `$NIX_CC/nix-support` that support the architecture of the patched binary. When building in a multilib stdenv, only a matching interpreter will be patched, otherwise the build fails (with an appropriate error message).
-
-Mixed 32- and 64-bit binaries can now be patched automatically by `autoPatchelfHook` with no manual fixup needed. I tested existing packages (which are not mixed) using `nox-review` on an x86-64 machine, and also by building `nixpkgs.pkgsi686Linux.<pkg>` for the smattering of packages using this hook that build on i686 natively.
-
-cc @aszlig
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/auto-patchelf.sh              | 46 +++++++++++++++++--
+ 1 file changed, 43 insertions(+), 3 deletions(-)
+ mode change 100644 => 100755 pkgs/build-support/setup-hooks/auto-patchelf.sh
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51588
-base-commit: 3861b9c19e755fcf02ac66579bb3d8da44033660
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+old mode 100644
+new mode 100755
+index 5bedd1a9f9ca..59e6388d061a
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -96,12 +96,51 @@ findDependency() {
+     return 1
+ }
+ 
++# As with dependencies, we also cache interpreters per-architecture to avoid
++# extra searches.
++declare -gA interpCache
++declare -gi interpCacheInitialised=0
++declare -g foundInterpreter
++
++# Search through the interpreters declared by $NIX_CC for one matching a given
++# machine architecture. For multilib stdenvs, $NIX_CC contains mutiple
++# 'nix-support/dynamic-linker*' entries, each pointing to an interpreter for a
++# supported architecture.
++findInterpreter() {
++    local arch="$1" ld interp interpArch
++
++    if [ $interpCacheInitialised -eq 0 ]; then
++        for ld in "$NIX_CC/nix-support/dynamic-linker"*; do
++            interp="$(< "$ld")" || continue
++            interpArch="$(getSoArch "$interp")"
++            interpCache["$interpArch"]="$interp"
++        done
++        interpCacheInitialised=1
++    fi
++
++    foundInterpreter="${interpCache["$arch"]}"
++    [ ! -z "$foundInterpreter" ]
++}
++
+ autoPatchelfFile() {
+     local dep rpath="" toPatch="$1"
++    local arch="$(getSoArch "$toPatch")"
++
++    local -i interpNotFound=0
+ 
+-    local interpreter="$(< "$NIX_CC/nix-support/dynamic-linker")"
+     if isExecutable "$toPatch"; then
+-        patchelf --set-interpreter "$interpreter" "$toPatch"
++        # In case the executable is for a non-native architecture, search
++        # for a suitable interpreter to patch.
++        echo "searching for interpreter of $toPatch" >&2
++        echo -n "  $arch -> "
++        if findInterpreter "$arch"; then
++            echo "found: $foundInterpreter"
++            patchelf --set-interpreter "$foundInterpreter" "$toPatch"
++        else
++            echo "not found (in ${!interpCache[@]})" >&2
++            interpNotFound=1
++        fi
++
+         if [ -n "$runtimeDependencies" ]; then
+             for dep in $runtimeDependencies; do
+                 rpath="$rpath${rpath:+:}$dep/lib"
+@@ -127,7 +166,7 @@ autoPatchelfFile() {
+ 
+     for dep in $missing; do
+         echo -n "  $dep -> " >&2
+-        if findDependency "$dep" "$(getSoArch "$toPatch")"; then
++        if findDependency "$dep" "$arch"; then
+             rpath="$rpath${rpath:+:}${foundDependency%/*}"
+             echo "found: $foundDependency" >&2
+         else
+@@ -140,6 +179,7 @@ autoPatchelfFile() {
+     # the stdenv setup script is run with set -e. The actual error is emitted
+     # earlier in the previous loop.
+     [ $depNotFound -eq 0 ]
++    [ $interpNotFound -eq 0 ]
+ 
+     if [ -n "$rpath" ]; then
+         echo "setting RPATH to: $rpath" >&2
