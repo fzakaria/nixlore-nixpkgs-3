@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Adding pkgsStatic: a fully static overlay
-Date: Wed, 05 Dec 2018 21:44:26 +0000
-Message-ID: <48803.rc239249180@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 23:23:38 +0000
+Message-ID: <48803.rc239276892@nixpkgs.nixlore.dev>
 In-Reply-To: <48803.rc239016814@nixpkgs.nixlore.dev>
 References: <48803@nixpkgs.nixlore.dev> <48803.rc239016814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#discussion_r239249180
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48803#discussion_r239276892
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +, # List of overlays to apply to target packages only.
 > +  crossOverlays ? []
 
-@matthewbauer so that's the `host` or `run` `CC`, right? So why not `hostOverlays` or `runOverlays`? I'd say "cross" is a property of the entire package set: was it cross-compiled? yes or no, boolean. When describing which architecture some variable applies to, it should be `build` or `host`/`run`, because that is precise.
+@ericson2314 I seem to have lost the original conversation - but I think there is a way to disable the Clang dependency in cctools. You just have to define DISABLE_CLANG_AS here:
 
-Now I might be entirely wrong about this, but this, `crossOverlays`, seems very similar to the way in which I accidentally wrote `pkgs.extend` to be [a bit broken](https://github.com/NixOS/nixpkgs/commit/889a5c35127e4e6b2c722611dcaa9c802337446b#commitcomment-31560635).
+https://github.com/tpoechtrager/cctools-port/blob/f53c6186393915ba9bff287f18769f9e14ec02e6/cctools/as/driver.c#L285
 
-I'm trying to do something at the edge of my understanding of Nixpkgs internals here on a limited time budget. My initial goal was to achieve greater consistency, mainly between the Nixpkgs function and NixOS, so that it will be as simple as possible to understand the interface and work with it. I hope that a new-ish perspective is useful; if not, I should focus on other things.
+The builtin assembler should work fine then.
