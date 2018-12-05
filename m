@@ -1,31 +1,31 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra-ura: init at 407
-Date: Wed, 05 Dec 2018 01:37:31 +0000
-Message-ID: <51530.c444325513@nixpkgs.nixlore.dev>
-In-Reply-To: <51530@nixpkgs.nixlore.dev>
-References: <51530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] foundationdb60: 6.0.15 -> 6.0.17
+Date: Wed, 05 Dec 2018 01:42:27 +0000
+Message-ID: <51538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51530#issuecomment-444325513
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51538
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, while this builds fine, this does not run properly on openSUSE Tumbleweed, it crashes on start up with the error:
-```bash
-exception inside UnhandledException handler: The type initializer for 'System.Console' threw an exception.
+###### Things done
 
-[ERROR] FATAL UNHANDLED EXCEPTION: System.TypeInitializationException: The type initializer for 'System.Console' threw an exception. ---> System.TypeInitializationException: The type initializer for 'System.ConsoleDriver' threw an exception. ---> System.Exception: Magic number is wrong: 542
-  at System.TermInfoReader.ReadHeader (System.Byte[] buffer, System.Int32& position) [0x0008d] in /build/mono-5.8.0.108/mcs/class/corlib/System/TermInfoReader.cs:134 
-  at System.TermInfoReader..ctor (System.String term, System.String filename) [0x0005f] in /build/mono-5.8.0.108/mcs/class/corlib/System/TermInfoReader.cs:97 
-  at System.TermInfoDriver..ctor (System.String term) [0x00055] in /build/mono-5.8.0.108/mcs/class/corlib/System/TermInfoDriver.cs:164 
-  at System.ConsoleDriver.CreateTermInfoDriver (System.String term) [0x00000] in /build/mono-5.8.0.108/mcs/class/corlib/System/ConsoleDriver.cs:73 
-  at System.ConsoleDriver..cctor () [0x0004d] in /build/mono-5.8.0.108/mcs/class/corlib/System/ConsoleDriver.cs:57 
-   --- End of inner exception stack trace ---
-  at System.Console.SetupStreams (System.Text.Encoding inputEncoding, System.Text.Encoding outputEncoding) [0x00000] in /build/mono-5.8.0.108/mcs/class/corlib/System/Console.cs:136 
-  at System.Console..cctor () [0x0008e] in /build/mono-5.8.0.108/mcs/class/corlib/System/Console.cs:130 
-   --- End of inner exception stack trace ---
-  at OpenRA.ExceptionHandler.HandleFatalError (System.Exception ex) [0x0019c] in <3aae6d275d964adeb94a473301fdd340>:0 
-  at OpenRA.Program.<Main>m__0 (System.Object _, System.UnhandledExceptionEventArgs e) [0x00006] in <3aae6d275d964adeb94a473301fdd340>:0 
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51538
+base-commit: 0834e98ece646a6468201d3069006fe9f2d931eb
