@@ -1,10 +1,12 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cockroachdb: simplify dataDir management, tweaks
-Date: Wed, 05 Dec 2018 01:19:59 +0000
-Message-ID: <51535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cockroachdb: simplify dataDir management, tweaks
+Date: Wed, 05 Dec 2018 01:20:00 +0000
+Message-ID: <51535.patch.cd6b33ba853d@nixpkgs.nixlore.dev>
+In-Reply-To: <51535@nixpkgs.nixlore.dev>
+References: <51535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51535/commits/cd6b33ba853dc4b7c87405d4f06b033204fa348b
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,25 +41,122 @@ actually wants that later on before doing it -- it's a backwards
 compatible change, anyway.
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/databases/cockroachdb.nix        | 51 +++++++++----------
+ 1 file changed, 23 insertions(+), 28 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51535
-base-commit: 0834e98ece646a6468201d3069006fe9f2d931eb
+diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+index 8de1e78633d5..e977751b21ef 100644
+--- a/nixos/modules/services/databases/cockroachdb.nix
++++ b/nixos/modules/services/databases/cockroachdb.nix
+@@ -13,7 +13,7 @@ let
+     [ # Basic startup
+       "${crdb}/bin/cockroach start"
+       "--logtostderr"
+-      "--store=${cfg.dataDir}"
++      "--store=/var/lib/cockroachdb"
+       (ifNotNull cfg.locality "--locality='${cfg.locality}'")
+ 
+       # WebUI settings
+@@ -41,7 +41,7 @@ let
+       };
+ 
+       port = mkOption {
+-        type = types.int;
++        type = types.port;
+         default = defaultPort;
+         description = "Port to bind to for ${descr}";
+       };
+@@ -70,10 +70,12 @@ in
+           like datacenter.  The tiers and order must be the same on all nodes.
+           Including more tiers is better than including fewer. For example:
+ 
++          <literal>
+               country=us,region=us-west,datacenter=us-west-1b,rack=12
+               country=ca,region=ca-east,datacenter=ca-east-2,rack=4
+ 
+               planet=earth,province=manitoba,colo=secondary,power=3
++          </literal>
+         '';
+       };
+ 
+@@ -83,12 +85,6 @@ in
+         description = "The addresses for connecting the node to a cluster.";
+       };
+ 
+-      dataDir = mkOption {
+-        type = types.path;
+-        default = "/var/lib/cockroachdb";
+-        description = "Location where CockroachDB stores its table files";
+-      };
+-
+       insecure = mkOption {
+         type = types.bool;
+         default = false;
+@@ -126,9 +122,12 @@ in
+           The total size for caches.
+ 
+           This can be a percentage, expressed with a fraction sign or as a
+-          decimal-point number, or any bytes-based unit. For example, "25%",
+-          "0.25" both represent 25% of the available system memory. The values
+-          "1000000000" and "1GB" both represent 1 gigabyte of memory.
++          decimal-point number, or any bytes-based unit. For example,
++          <literal>"25%"</literal>, <literal>"0.25"</literal> both represent
++          25% of the available system memory. The values
++          <literal>"1000000000"</literal> and <literal>"1GB"</literal> both
++          represent 1 gigabyte of memory.
++
+         '';
+       };
+ 
+@@ -140,9 +139,11 @@ in
+           data for SQL queries.
+ 
+           This can be a percentage, expressed with a fraction sign or as a
+-          decimal-point number, or any bytes-based unit. For example, "25%",
+-          "0.25" both represent 25% of the available system memory. The values
+-          "1000000000" and "1GB" both represent 1 gigabyte of memory.
++          decimal-point number, or any bytes-based unit. For example,
++          <literal>"25%"</literal>, <literal>"0.25"</literal> both represent
++          25% of the available system memory. The values
++          <literal>"1000000000"</literal> and <literal>"1GB"</literal> both
++          represent 1 gigabyte of memory.
+         '';
+       };
+ 
+@@ -193,27 +194,21 @@ in
+         requires = [ "time-sync.target" ];
+         wantedBy = [ "multi-user.target" ];
+ 
+-        unitConfig.RequiresMountsFor = "${cfg.dataDir}";
+-
+-        preStart = ''
+-          if ! test -e ${cfg.dataDir}; then
+-            mkdir -m 0700 -p ${cfg.dataDir}
+-            chown -R ${cfg.user} ${cfg.dataDir}
+-          fi
+-        '';
++        unitConfig.RequiresMountsFor = "/var/lib/cockroachdb";
+ 
+         serviceConfig =
+           { ExecStart = startupCommand;
+             Type = "notify";
+             User = cfg.user;
+-            PermissionsStartOnly = true;
++            StateDirectory = "cockroachdb";
++            StateDirectoryMode = "0700";
+ 
+             Restart = "always";
+-            TimeoutStopSec="60";
+-            RestartSec="10";
+-            StandardOutput="syslog";
+-            StandardError="syslog";
+-            SyslogIdentifier="cockroach";
++
++            # A conservative-ish timeout is alright here, because for Type=notify
++            # cockroach will send systemd pings during startup to keep it alive
++            TimeoutStopSec = 60;
++            RestartSec = 10;
+           };
+       };
+   };
