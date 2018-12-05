@@ -1,27 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] afl-qemu: update to qemu 2.10.0, as specified by afl 2.52b
-Date: Wed, 05 Dec 2018 00:14:37 +0000
-Message-ID: <51398.rc238889610@nixpkgs.nixlore.dev>
-In-Reply-To: <51398.rc238105291@nixpkgs.nixlore.dev>
-References: <51398@nixpkgs.nixlore.dev> <51398.rc238105291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rig: init at 1.11
+Date: Wed, 05 Dec 2018 00:23:06 +0000
+Message-ID: <51428.rc238891170@nixpkgs.nixlore.dev>
+In-Reply-To: <51428.rc238667738@nixpkgs.nixlore.dev>
+References: <51428@nixpkgs.nixlore.dev> <51428.rc238667738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51398#discussion_r238889610
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51428#discussion_r238891170
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/afl/qemu.nix b/pkgs/tools/security/afl/qemu.nix
-> @@ -37,14 +37,15 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/misc/rig/default.nix b/pkgs/tools/misc/rig/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> -      ./qemu-patches/syscall.patch
-> -      ./qemu-patches/qemu-2.3.0-glibc-2.26.patch
-> -    ];
-> +  patches = [
-> +    # patches extracted from afl source
-> +    ./qemu-patches/elfload.patch
-> +    ./qemu-patches/cpu-exec.patch
-> +    ./qemu-patches/syscall.patch
+> +    longDescription = ''
+> +      RIG (Random Identity Generator) is a free replacement for a shareware
+> +      program out there called 'fake'. It generates random, yet real-looking,
+> +      personal data. It is useful if you need to feed a name to a Web site,
+> +      BBS, or real person, and are too lazy to think of one yourself. Also,
+> +      if the Web site/BBS/person you are giving the information to tries to
+> +      cross-check the city, state, zip, or area code, it will check out.
+> +      Note: diff modified from Debian: Norbert Veber <nveber@debian.org>
 
-Ahok I'll try that
+updated
