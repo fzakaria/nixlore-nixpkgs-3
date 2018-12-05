@@ -1,15 +1,15 @@
-From: "sgraf812" <sgraf812@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cURL 7.62 in nixpkgs 18.09 broke sssd build
-Date: Wed, 05 Dec 2018 13:45:51 +0000
-Message-ID: <51106.c444490038@nixpkgs.nixlore.dev>
-In-Reply-To: <51106@nixpkgs.nixlore.dev>
-References: <51106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all-packages.nix: Fix reference to self warning
+Date: Wed, 05 Dec 2018 13:47:41 +0000
+Message-ID: <51525.c444490591@nixpkgs.nixlore.dev>
+In-Reply-To: <51525@nixpkgs.nixlore.dev>
+References: <51525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51106#issuecomment-444490038
-X-GitHub-Login: sgraf812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51525#issuecomment-444490591
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I'm at a loss as to why my home-manager config doesn't seem to pick up the patch... I `nix-channel --update`d multiple times since the last week. Argh. Well, thank you.
+Oh, my bad!
