@@ -1,30 +1,36 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leela-zero: init at 0.16
-Date: Wed, 05 Dec 2018 14:08:23 +0000
-Message-ID: <51562.rc239078120@nixpkgs.nixlore.dev>
-In-Reply-To: <51562.patch.b47d83f793c3@nixpkgs.nixlore.dev>
-References: <51562@nixpkgs.nixlore.dev> <51562.patch.b47d83f793c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] parity: 2.1.6 -> 2.1.9; parity-beta: 2.2.1 -> 2.2.4
+Date: Wed, 05 Dec 2018 14:12:52 +0000
+Message-ID: <51568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51562#discussion_r239078120
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51568
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/leela-zero/default.nix b/pkgs/games/leela-zero/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  name = "leela-zero-${version}";
-> +  version = "0.16";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "gcp";
-> +    repo = "leela-zero";
-> +    rev = "4fd6e694ead45b7cbb14ea76c5bdfcbfa662304b";
+###### Motivation for this change
 
-Pinning to tag is more readable:
-```suggestion
-    rev = "v${version}";
-```
+* https://github.com/paritytech/parity-ethereum/releases/tag/v2.2.4
+* https://github.com/paritytech/parity-ethereum/releases/tag/v2.1.9
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51568
+base-commit: 420d02225438193a6fc32f48f6dc946541026079
