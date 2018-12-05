@@ -1,34 +1,34 @@
-From: "Matthijs Steen" <emailmatthijs@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix infinite recursion caused by the unnecessary inspection of options + fix is parent of mount point check
-Date: Wed, 05 Dec 2018 02:33:11 +0000
-Message-ID: <51541.patch.2c56cbafd3e2@nixpkgs.nixlore.dev>
-In-Reply-To: <51541@nixpkgs.nixlore.dev>
-References: <51541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.svgwrite: 1.1.6 -> 1.2.1
+Date: Wed, 05 Dec 2018 02:42:45 +0000
+Message-ID: <51542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51541/commits/2c56cbafd3e2882a50809557936decae684fa15f
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51542
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/utils.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/51512
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 1ef915d40612..b68e55a40b90 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -7,9 +7,8 @@ rec {
-                      || elem fs.mountPoint [ "/" "/nix" "/nix/store" "/var" "/var/log" "/var/lib" "/etc" ];
- 
-   # Check whenever `b` depends on `a` as a fileSystem
--  # FIXME: it's incorrect to simply use hasPrefix here: "/dev/a" is not a parent of "/dev/ab"
--  fsBefore = a: b: ((any (x: elem x [ "bind" "move" ]) b.options) && (a.mountPoint == b.device))
--                || (hasPrefix a.mountPoint b.mountPoint);
-+  fsBefore = a: b: a.mountPoint == b.device
-+                || hasPrefix "${a.mountPoint}${optionalString (!(hasSuffix "/" a.mountPoint)) "/"}" b.mountPoint;
- 
-   # Escape a path according to the systemd rules, e.g. /dev/xyzzy
-   # becomes dev-xyzzy.  FIXME: slow.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51542
+base-commit: 572b514582f9f034d21f456c2ddc695173ffe8ec
