@@ -1,32 +1,56 @@
-From: "Austin Seipp" <aseipp@pobox.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] foundationdb: x86_64-linux only
-Date: Wed, 05 Dec 2018 01:42:29 +0000
-Message-ID: <51538.patch.cf66b704251f@nixpkgs.nixlore.dev>
-In-Reply-To: <51538@nixpkgs.nixlore.dev>
-References: <51538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
+Date: Wed, 05 Dec 2018 01:43:19 +0000
+Message-ID: <51306.rc238905449@nixpkgs.nixlore.dev>
+In-Reply-To: <51306.rc238550103@nixpkgs.nixlore.dev>
+References: <51306@nixpkgs.nixlore.dev> <51306.rc238550103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51538/commits/cf66b704251f6bf3bd7068f4777652d37400519b
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238905449
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Austin Seipp <aseipp@pobox.com>
----
- pkgs/servers/foundationdb/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
+> @@ -0,0 +1,221 @@
+> [...]
+> +      enable = mkEnableOption "CockroachDB Server";
+> +
+> +      listen = addressOption "intra-cluster communication" 26257;
+> +
+> +      http = addressOption "http-based Admin UI" 8080;
+> +
+> +      locality = mkOption {
+> +        type = types.nullOr types.str;
 
-diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
-index 173d2beb7697..7e4babbb979b 100644
---- a/pkgs/servers/foundationdb/default.nix
-+++ b/pkgs/servers/foundationdb/default.nix
-@@ -167,7 +167,7 @@ let
-           description = "Open source, distributed, transactional key-value store";
-           homepage    = https://www.foundationdb.org;
-           license     = licenses.asl20;
--          platforms   = platforms.linux;
-+          platforms   = [ "x86_64-linux" ];
-           maintainers = with maintainers; [ thoughtpolice ];
-        };
-     };
+Okay, agreed, my example wasn't a particular good one, so maybe it would make sense to wait until the first user comes along and has a use-case for this.
+
+If you want to make the attribute set non-mergeable, you can just use the `mergeOneOption` merge function, like this:
+```nix
+{ lib, ... }:
+
+let
+  inherit (lib) types;
+in {
+  imports = [
+    { foo.bar = "xxx"; }
+    { foo.xxx = "yyy"; }
+  ];
+
+  options.foo = lib.mkOption {
+    type = (types.attrsOf types.str) // {
+      merge = lib.mergeOneOption;
+    };
+    default = {};
+    description = "foo";
+  };
+}
+```
+Output of evaluation:
+```sh-session
+$ nix-instantiate --eval '<nixpkgs/nixos>' --arg configuration /path/to/above/file.nix -A config.foo
+error: The unique option `foo' is defined multiple times, in `/home/aszlig/mergey.nix' and `/home/aszlig/mergey.nix'.
+(use '--show-trace' to show detailed location information)
+$
+```
