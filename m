@@ -1,27 +1,26 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cockroachdb: create new service
-Date: Wed, 05 Dec 2018 01:48:18 +0000
-Message-ID: <51306.rc238906160@nixpkgs.nixlore.dev>
-In-Reply-To: <51306.rc238550103@nixpkgs.nixlore.dev>
-References: <51306@nixpkgs.nixlore.dev> <51306.rc238550103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cockroachdb: simplify dataDir management, tweaks
+Date: Wed, 05 Dec 2018 01:49:51 +0000
+Message-ID: <51535.rc238906398@nixpkgs.nixlore.dev>
+In-Reply-To: <51535.patch.cd6b33ba853d@nixpkgs.nixlore.dev>
+References: <51535@nixpkgs.nixlore.dev> <51535.patch.cd6b33ba853d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51306#discussion_r238906160
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51535#discussion_r238906398
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/databases/cockroachdb.nix b/nixos/modules/services/databases/cockroachdb.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +      enable = mkEnableOption "CockroachDB Server";
-> +
-> +      listen = addressOption "intra-cluster communication" 26257;
-> +
-> +      http = addressOption "http-based Admin UI" 8080;
-> +
-> +      locality = mkOption {
-> +        type = types.nullOr types.str;
+> @@ -140,9 +139,11 @@ in
+>            data for SQL queries.
+> 
+>            This can be a percentage, expressed with a fraction sign or as a
+> -          decimal-point number, or any bytes-based unit. For example, "25%",
+> -          "0.25" both represent 25% of the available system memory. The values
+> -          "1000000000" and "1GB" both represent 1 gigabyte of memory.
+> +          decimal-point number, or any bytes-based unit. For example,
+> +          <literal>"25%"</literal>, <literal>"0.25"</literal> both represent
 
-Damn, just missed this comment! I just simplified things a bit in 2a2255409265c070d8a3d9a00172452a468aa1ff based on your other comments. I'll submit a follow up with this attribute change, too, since a typed version is much nicer.
+Hm, maybe remove the double quotes as well, as `<literal/>` are already formatted in a different way in the manual.
