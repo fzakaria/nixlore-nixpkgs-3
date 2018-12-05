@@ -1,27 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rig: init at 1.11
-Date: Wed, 05 Dec 2018 00:23:06 +0000
-Message-ID: <51428.rc238891170@nixpkgs.nixlore.dev>
-In-Reply-To: <51428.rc238667738@nixpkgs.nixlore.dev>
-References: <51428@nixpkgs.nixlore.dev> <51428.rc238667738@nixpkgs.nixlore.dev>
+Subject: Re: spidermonkey_52 doesn't cross compile
+Date: Wed, 05 Dec 2018 00:23:52 +0000
+Message-ID: <51134.c444310787@nixpkgs.nixlore.dev>
+In-Reply-To: <51134@nixpkgs.nixlore.dev>
+References: <51134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51428#discussion_r238891170
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51134#issuecomment-444310787
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/rig/default.nix b/pkgs/tools/misc/rig/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    longDescription = ''
-> +      RIG (Random Identity Generator) is a free replacement for a shareware
-> +      program out there called 'fake'. It generates random, yet real-looking,
-> +      personal data. It is useful if you need to feed a name to a Web site,
-> +      BBS, or real person, and are too lazy to think of one yourself. Also,
-> +      if the Web site/BBS/person you are giving the information to tries to
-> +      cross-check the city, state, zip, or area code, it will check out.
-> +      Note: diff modified from Debian: Norbert Veber <nveber@debian.org>
-
-updated
+We upgraded to 60 in gnome-3.30 so it's in staging-next now. As an aside, there's a bunch of spidermonkey versions being used for different derivations, we should probably try to upgrade those.
