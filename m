@@ -1,68 +1,114 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] security.pam.services.<name?>.: add googleOsLogin(AccountVerification|Authentication)
-Date: Wed, 05 Dec 2018 13:29:45 +0000
-Message-ID: <51566.patch.be5ad774bff3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] config.security.googleOsLogin: add module
+Date: Wed, 05 Dec 2018 13:29:46 +0000
+Message-ID: <51566.patch.c6de45c0d798@nixpkgs.nixlore.dev>
 In-Reply-To: <51566@nixpkgs.nixlore.dev>
 References: <51566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566/commits/be5ad774bff3e8fe21010d606776672ae7b6ee55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566/commits/c6de45c0d798d5302d9050317eac1dbadd3a41b2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The OS Login package enables the following components:
+AuthorizedKeysCommand to query valid SSH keys from the user's OS Login
+profile during ssh authentication phase.
+NSS Module to provide user and group information
+PAM Module for the sshd service, providing authorization and
+authentication support, allowing the system to use data stored in
+Google Cloud IAM permissions to control both, the ability to log into
+an instance, and to perform operations as root (sudo).
 ---
- nixos/modules/security/pam.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/security/google_oslogin.nix | 68 +++++++++++++++++++++++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 nixos/modules/security/google_oslogin.nix
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index 812a71c68a30..b1a0eff98c20 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -77,6 +77,30 @@ let
-         '';
-       };
- 
-+      googleOsLoginAccountVerification = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          If set, will use the Google OS Login PAM modules
-+          (<literal>pam_oslogin_login</literal>,
-+          <literal>pam_oslogin_admin</literal>) to verify possible OS Login
-+          users and set sudoers configuration accordingly.
-+          This only makes sense to enable for the <literal>sshd</literal> PAM
-+          service.
-+        '';
-+      };
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8fda7ee0b0a9..e342c08f1bed 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -154,6 +154,7 @@
+   ./security/chromium-suid-sandbox.nix
+   ./security/dhparams.nix
+   ./security/duosec.nix
++  ./security/google_oslogin.nix
+   ./security/hidepid.nix
+   ./security/lock-kernel-modules.nix
+   ./security/misc.nix
+diff --git a/nixos/modules/security/google_oslogin.nix b/nixos/modules/security/google_oslogin.nix
+new file mode 100644
+index 000000000000..246419b681af
+--- /dev/null
++++ b/nixos/modules/security/google_oslogin.nix
+@@ -0,0 +1,68 @@
++{ config, lib, pkgs, ... }:
 +
-+      googleOsLoginAuthentication = mkOption {
-+        default = false;
-+        type = types.bool;
-+        description = ''
-+          If set, will use the <literal>pam_oslogin_login</literal>'s user
-+          authentication methods to authenticate users using 2FA.
-+          This only makes sense to enable for the <literal>sshd</literal> PAM
-+          service.
-+        '';
-+      };
++with lib;
 +
-       fprintAuth = mkOption {
-         default = config.services.fprintd.enable;
-         type = types.bool;
-@@ -278,8 +302,14 @@ let
-               "account [default=bad success=ok user_unknown=ignore] ${pkgs.sssd}/lib/security/pam_sss.so"}
-           ${optionalString config.krb5.enable
-               "account sufficient ${pam_krb5}/lib/security/pam_krb5.so"}
-+          ${optionalString cfg.googleOsLoginAccountVerification ''
-+            account [success=ok ignore=ignore default=die] ${pkgs.google-compute-engine-oslogin}/lib/pam_oslogin_login.so
-+            account [success=ok default=ignore] ${pkgs.google-compute-engine-oslogin}/lib/pam_oslogin_admin.so
-+          ''}
- 
-           # Authentication management.
-+          ${optionalString cfg.googleOsLoginAuthentication
-+              "auth [success=done perm_denied=bad default=ignore] ${pkgs.google-compute-engine-oslogin}/lib/pam_oslogin_login.so"}
-           ${optionalString cfg.rootOK
-               "auth sufficient pam_rootok.so"}
-           ${optionalString cfg.requireWheel
++let
++
++  cfg = config.security.googleOsLogin;
++  package = pkgs.google-compute-engine-oslogin;
++
++in
++
++{
++
++  options = {
++
++    security.googleOsLogin.enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable Google OS Login
++
++        The OS Login package enables the following components:
++        AuthorizedKeysCommand to query valid SSH keys from the user's OS Login
++        profile during ssh authentication phase.
++        NSS Module to provide user and group information
++        PAM Module for the sshd service, providing authorization and
++        authentication support, allowing the system to use data stored in
++        Google Cloud IAM permissions to control both, the ability to log into
++        an instance, and to perform operations as root (sudo).
++      '';
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++    security.pam.services.sshd = {
++      makeHomeDir = true;
++      googleOsLoginAccountVerification = true;
++      # disabled for now: googleOsLoginAuthentication = true;
++    };
++
++    security.sudo.extraConfig = ''
++      #includedir /run/google-sudoers.d
++    '';
++    systemd.tmpfiles.rules = [
++      "d /run/google-sudoers.d 750 root root -"
++      "d /var/google-users.d 750 root root -"
++    ];
++
++    # enable the nss module, so user lookups etc. work
++    system.nssModules = [ package ];
++
++    # Ugly: sshd refuses to start if a store path is given because /nix/store is group-writable.
++    # So indirect by a symlink.
++    environment.etc."ssh/authorized_keys_command_google_oslogin" = {
++      mode = "0755";
++      text = ''
++        #!/bin/sh
++        exec ${package}/bin/google_authorized_keys "$@"
++      '';
++    };
++    services.openssh.extraConfig = ''
++      AuthorizedKeysCommand /etc/ssh/authorized_keys_command_google_oslogin %u
++      AuthorizedKeysCommandUser nobody
++    '';
++  };
++
++}
