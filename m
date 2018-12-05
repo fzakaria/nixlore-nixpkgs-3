@@ -1,27 +1,16 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opensans-ttf: change source to salsa, rename to open-sans
-Date: Wed, 05 Dec 2018 21:01:11 +0000
-Message-ID: <51529.rc239235581@nixpkgs.nixlore.dev>
-In-Reply-To: <51529.rc239151918@nixpkgs.nixlore.dev>
-References: <51529@nixpkgs.nixlore.dev> <51529.rc239151918@nixpkgs.nixlore.dev>
+Date: Wed, 05 Dec 2018 21:02:43 +0000
+Message-ID: <51529.c444646614@nixpkgs.nixlore.dev>
+In-Reply-To: <51529@nixpkgs.nixlore.dev>
+References: <51529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529#discussion_r239235581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51529#issuecomment-444646614
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/open-sans/default.nix b/pkgs/data/fonts/open-sans/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Open Sans fonts";
-> +    longDescription = ''
-> +      Open Sans is a humanist sans serif typeface designed by Steve Matteson,
-> +      Type Director of Ascender Corp.
-> +    '';
-> +    homepage = https://en.wikipedia.org/wiki/Open_Sans;
-
-Yes I'd vote for `open-sans` too.
+Tested locally too. A quick diff between some TTF from Debian and the current archives' content from https://www.opensans.com/ shows it's the same files.
+But I'd rather fetch from the Salsa tag. More stable over time I guess.
