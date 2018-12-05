@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add cl-jpeg, cl-pdf & cl-typesetting, no extra external deps
-Date: Wed, 05 Dec 2018 07:55:06 +0000
-Message-ID: <51554.merged.1543996506@nixpkgs.nixlore.dev>
-In-Reply-To: <51554@nixpkgs.nixlore.dev>
-References: <51554@nixpkgs.nixlore.dev>
+Subject: Re: appimage-run: will not run OpenRA mods, due to it failing to detect Mono, even when installed
+Date: Wed, 05 Dec 2018 08:15:24 +0000
+Message-ID: <51555.c444397000@nixpkgs.nixlore.dev>
+In-Reply-To: <51555@nixpkgs.nixlore.dev>
+References: <51555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51554
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51555#issuecomment-444397000
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d78065299e6be2802804c06d43e16fb2b21e908.
+Should probably cc @tilpner, as he seems like the lead dev of appimage-run.
