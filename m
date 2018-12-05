@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.5.3 -> 1.6.0
-Date: Wed, 05 Dec 2018 09:55:46 +0000
-Message-ID: <51386.c444426503@nixpkgs.nixlore.dev>
-In-Reply-To: <51386@nixpkgs.nixlore.dev>
-References: <51386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use Interactive bash for GCE
+Date: Wed, 05 Dec 2018 09:58:44 +0000
+Message-ID: <51495.merged.1544003924@nixpkgs.nixlore.dev>
+In-Reply-To: <51495@nixpkgs.nixlore.dev>
+References: <51495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51386#issuecomment-444426503
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51495
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitea
+Merged into master as caaaaa7fbb58da7c4871ce03f79f15086ee9c4de.
