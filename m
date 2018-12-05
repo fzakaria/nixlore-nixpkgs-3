@@ -1,31 +1,34 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foundationdb60: 6.0.15 -> 6.0.17
-Date: Wed, 05 Dec 2018 01:42:27 +0000
-Message-ID: <51538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foundationdb60: 6.0.15 -> 6.0.17
+Date: Wed, 05 Dec 2018 01:42:28 +0000
+Message-ID: <51538.patch.25351e691655@nixpkgs.nixlore.dev>
+In-Reply-To: <51538@nixpkgs.nixlore.dev>
+References: <51538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51538/commits/25351e69165563a2e7423ceace7ba49618a0c2a4
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
+ pkgs/servers/foundationdb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51538
-base-commit: 0834e98ece646a6468201d3069006fe9f2d931eb
+diff --git a/pkgs/servers/foundationdb/default.nix b/pkgs/servers/foundationdb/default.nix
+index 8af94d4f2d92..173d2beb7697 100644
+--- a/pkgs/servers/foundationdb/default.nix
++++ b/pkgs/servers/foundationdb/default.nix
+@@ -187,8 +187,8 @@ in with builtins; {
+   };
+ 
+   foundationdb60 = makeFdb rec {
+-    version = "6.0.15";
++    version = "6.0.17";
+     branch  = "release-6.0";
+-    sha256  = "1z8104nj1qn738bs1zjiq1mdn8dnj4vksb3fh503mf3ygl54mjbw";
++    sha256  = "00m6dkv2nm51zhiq049fiivnz8hpc8w21y024lykhn16kyjdnfhs";
+   };
+ }
