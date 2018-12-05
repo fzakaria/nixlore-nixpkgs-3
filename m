@@ -1,39 +1,34 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "averelld" <averelld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus/exporters: fix regression in DynamicUser behavior
-Date: Wed, 05 Dec 2018 10:33:31 +0000
-Message-ID: <51560.patch.25a09caafdfe@nixpkgs.nixlore.dev>
-In-Reply-To: <51560@nixpkgs.nixlore.dev>
-References: <51560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomcat: update minor versions
+Date: Wed, 05 Dec 2018 10:34:18 +0000
+Message-ID: <51561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51560/commits/25a09caafdfe16f4fcccea72aa252273ee7df9c8
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51561
+X-GitHub-Login: averelld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of setting User/Group only when DynamicUser is disabled, the
-previous version of the code set it only when it was enabled. This
-caused services with DynamicUser enabled to actually run as nobody, and
-services without DynamicUser enabled to run as root.
+###### Motivation for this change
+I only tested the 8.5x update myself.
 
-Regression from fbb7e0c82f297815950e9153c21e561a704bfcd5.
+###### Things done
 
-(cherry picked from commit 10041e7a89fab1908d306e4b7ad91dde43342536)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/monitoring/prometheus/exporters.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-index ae8caac436da..059a256e43a8 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
-@@ -126,7 +126,7 @@ let
-         serviceConfig.Restart = mkDefault "always";
-         serviceConfig.PrivateTmp = mkDefault true;
-         serviceConfig.WorkingDirectory = mkDefault /tmp;
--      } serviceOpts ] ++ optional (serviceOpts.serviceConfig.DynamicUser or false) {
-+      } serviceOpts ] ++ optional (!(serviceOpts.serviceConfig.DynamicUser or false)) {
-         serviceConfig.User = conf.user;
-         serviceConfig.Group = conf.group;
-       });
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51561
+base-commit: 3873f43fc39d6662ffedc3e0413a8741558e5952
