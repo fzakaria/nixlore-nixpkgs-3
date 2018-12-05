@@ -1,15 +1,15 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termtosvg: 0.3.0 -> 0.6.0
-Date: Wed, 05 Dec 2018 11:30:17 +0000
-Message-ID: <51544.c444453824@nixpkgs.nixlore.dev>
-In-Reply-To: <51544@nixpkgs.nixlore.dev>
-References: <51544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.svgwrite: 1.1.6 -> 1.2.1
+Date: Wed, 05 Dec 2018 11:32:44 +0000
+Message-ID: <51542.c444454441@nixpkgs.nixlore.dev>
+In-Reply-To: <51542@nixpkgs.nixlore.dev>
+References: <51542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51544#issuecomment-444453824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51542#issuecomment-444454441
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build termtosvg
+@GrahamcOfBorg build python3Packages.cairosvg python3Packages.qasm2image python3Packages.svgwrite
