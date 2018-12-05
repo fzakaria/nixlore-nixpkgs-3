@@ -1,34 +1,56 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.svgwrite: 1.1.6 -> 1.2.1
-Date: Wed, 05 Dec 2018 02:42:45 +0000
-Message-ID: <51542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.svgwrite: 1.1.6 -> 1.2.1
+Date: Wed, 05 Dec 2018 02:42:46 +0000
+Message-ID: <51542.patch.e8bfc317fdbb@nixpkgs.nixlore.dev>
+In-Reply-To: <51542@nixpkgs.nixlore.dev>
+References: <51542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51542/commits/e8bfc317fdbb2e45d4ad66f7361d0a7dc8d132cb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/51512
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/python-modules/svgwrite/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51542
-base-commit: 572b514582f9f034d21f456c2ddc695173ffe8ec
+diff --git a/pkgs/development/python-modules/svgwrite/default.nix b/pkgs/development/python-modules/svgwrite/default.nix
+index 79e03acd3599..1772e8794ffd 100644
+--- a/pkgs/development/python-modules/svgwrite/default.nix
++++ b/pkgs/development/python-modules/svgwrite/default.nix
+@@ -3,23 +3,30 @@
+ , fetchPypi
+ , setuptools
+ , pyparsing
++, pytest
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "svgwrite";
+-  version = "1.1.6";
++  version = "1.2.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1f018813072aa4d7e95e58f133acb3f68fa7de0a0d89ec9402cc38406a0ec5b8";
++    extension = "zip";
++    sha256 = "72ef66c9fe367989823cb237ab7f012ac809dd3ba76c1b5ebd9aa61580e2e75e";
+   };
+ 
+   buildInputs = [ setuptools ];
+   propagatedBuildInputs = [ pyparsing ];
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    pytest
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A Python library to create SVG drawings";
+-    homepage = https://bitbucket.org/mozman/svgwrite;
++    homepage = https://github.com/mozman/svgwrite;
+     license = licenses.mit;
+   };
+ 
