@@ -1,34 +1,49 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "kledis" <kledis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grafana: use new default for connMaxLifetime
-Date: Wed, 05 Dec 2018 18:36:43 +0000
-Message-ID: <51583.patch.60eff0eecb30@nixpkgs.nixlore.dev>
-In-Reply-To: <51583@nixpkgs.nixlore.dev>
-References: <51583@nixpkgs.nixlore.dev>
+Subject: Fail2ban is not adding iptables rules
+Date: Wed, 05 Dec 2018 18:38:09 +0000
+Message-ID: <51584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51583/commits/60eff0eecb308e4a38c4db76e20f0f49fd7f2715
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51584
+X-GitHub-Login: kledis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/grafana.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination         
+ACCEPT     all  --  anywhere             anywhere             state RELATED,ESTABLISHED
+ACCEPT     tcp  --  216.125.0.0/16       anywhere             tcp dpt:ssh
+ACCEPT     tcp  --  168.61.144.36        anywhere             tcp dpt:ssh
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpts:http:https
+ACCEPT     all  --  216.125.0.0/16       anywhere            
+ACCEPT     tcp  --  anywhere             anywhere             tcp dpt:domain
+ACCEPT     udp  --  anywhere             anywhere             udp dpt:domain
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index c0c16a429d89..5fb3e3771221 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -169,8 +169,9 @@ in {
-           Sets the maximum amount of time (in seconds) a connection may be reused.
-           For MySQL this setting should be shorter than the `wait_timeout' variable.
-         '';
--        default = 14400;
--        type = types.int;
-+        default = "unlimited";
-+        example = 14400;
-+        type = types.either types.int (types.enum [ "unlimited" ]);
-       };
-     };
- 
+Chain FORWARD (policy ACCEPT)
+target     prot opt source               destination         
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+
+
+
+● fail2ban.service - Fail2ban Service
+   Loaded: loaded (/usr/lib/systemd/system/fail2ban.service; enabled; vendor preset: disabled)
+   Active: active (running) since Wed 2018-12-05 18:31:32 UTC; 5min ago
+  Process: 29002 ExecStop=/usr/bin/fail2ban-client stop (code=exited, status=0/SUCCESS)
+  Process: 29007 ExecStart=/usr/bin/fail2ban-client -x start (code=exited, status=0/SUCCESS)
+ Main PID: 29011 (fail2ban-server)
+   CGroup: /system.slice/fail2ban.service
+           └─29011 /bin/python /usr/bin/fail2ban-server --async -b -s /var/run/fail2ban...
+
+Dec 05 18:31:29 albania systemd[1]: Starting Fail2ban Service...
+Dec 05 18:31:32 albania fail2ban-client[29007]: Server ready
+Dec 05 18:31:32 albania systemd[1]: Started Fail2ban Service.
+
+Status
+|- Number of jail:	1
+`- Jail list:	sshd
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51584
