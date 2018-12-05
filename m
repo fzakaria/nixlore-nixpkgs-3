@@ -1,27 +1,37 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leela-zero: init at 0.16
-Date: Wed, 05 Dec 2018 12:43:07 +0000
-Message-ID: <51562.rc239049293@nixpkgs.nixlore.dev>
-In-Reply-To: <51562.rc239035526@nixpkgs.nixlore.dev>
-References: <51562@nixpkgs.nixlore.dev> <51562.rc239035526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.138.3 -> 2.150.1 (security!)
+Date: Wed, 05 Dec 2018 12:55:27 +0000
+Message-ID: <51565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51562#discussion_r239049293
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51565
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/leela-zero/default.nix b/pkgs/games/leela-zero/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "12v6ngyd51qw0v8cwpwxwrk6hczha5abr9zcwipy8sgfmvv11blm";
-> +  };
-> +
-> +  buildInputs = [ boost eigen opencl-headers ocl-icd zlib openblas ];
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  sourceRoot = "source/src";
+###### Motivation for this change
 
-Ah, very cool.
+Fixes several security issues.
+
+See https://jenkins.io/blog/2018/12/05/security-updates/.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51565
+base-commit: d362815113fc22d8361c927bcd27050f1e5f2487
