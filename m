@@ -1,15 +1,25 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-router: init at 0.2.3
-Date: Wed, 05 Dec 2018 22:25:46 +0000
-Message-ID: <51445.c444675240@nixpkgs.nixlore.dev>
-In-Reply-To: <51445@nixpkgs.nixlore.dev>
-References: <51445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: do not run anything as root
+Date: Wed, 05 Dec 2018 22:27:55 +0000
+Message-ID: <51551.rc239262307@nixpkgs.nixlore.dev>
+In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
+References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51445#issuecomment-444675240
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239262307
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow.. I failed that squash.. Sorry. Let me fix it.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -639,8 +638,18 @@ in
+>          ''
+>          ${cfg.preStart}
+>          ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
+> +
+> +        # The nginx configuration test might have created log files as root,
+> +        # make sure the nginx user/group can write to them.
+> +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+
+I like this, hadn't thought of using a wrapper to add cap_net_bind_service! Done.
