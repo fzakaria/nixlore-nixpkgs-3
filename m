@@ -1,15 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spidermonkey_52 doesn't cross compile
-Date: Wed, 05 Dec 2018 00:23:52 +0000
-Message-ID: <51134.c444310787@nixpkgs.nixlore.dev>
-In-Reply-To: <51134@nixpkgs.nixlore.dev>
-References: <51134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: Add assertion for container name length
+Date: Wed, 05 Dec 2018 00:25:17 +0000
+Message-ID: <51393.merged.1543969517@nixpkgs.nixlore.dev>
+In-Reply-To: <51393@nixpkgs.nixlore.dev>
+References: <51393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51134#issuecomment-444310787
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51393
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We upgraded to 60 in gnome-3.30 so it's in staging-next now. As an aside, there's a bunch of spidermonkey versions being used for different derivations, we should probably try to upgrade those.
+Merged into master as 0834e98ece646a6468201d3069006fe9f2d931eb.
