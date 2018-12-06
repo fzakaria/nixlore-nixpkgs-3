@@ -1,25 +1,21 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Thu, 06 Dec 2018 13:03:36 +0000
-Message-ID: <51551.rc239443865@nixpkgs.nixlore.dev>
-In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
-References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] assaultcube: fix version schema
+Date: Thu, 06 Dec 2018 13:17:57 +0000
+Message-ID: <51423.c444867498@nixpkgs.nixlore.dev>
+In-Reply-To: <51423@nixpkgs.nixlore.dev>
+References: <51423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239443865
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51423#issuecomment-444867498
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -639,8 +638,18 @@ in
->          ''
->          ${cfg.preStart}
->          ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
-> +
-> +        # The nginx configuration test might have created log files as root,
-> +        # make sure the nginx user/group can write to them.
-> +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+>From looking at the changes I can discern that version now matches nixpkgs guidelines.
 
-@delroth i have no deprecation in PR.
+It's just that. It don't fixes any technical issue.
+
+>Though that has unintended issues for nix-env users apparently.
+
+What do you mean? Something with comparing the versions? Even when it would be a breaking change, i think it would be OK in master.
