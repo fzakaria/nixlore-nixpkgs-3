@@ -1,37 +1,39 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pagmo2, pythonPackages.pygmo refactor fix broken packages
-Date: Thu, 06 Dec 2018 04:22:18 +0000
-Message-ID: <51399.rc239324289@nixpkgs.nixlore.dev>
-In-Reply-To: <51399.patch.4e3a564f6f5e@nixpkgs.nixlore.dev>
-References: <51399@nixpkgs.nixlore.dev> <51399.patch.4e3a564f6f5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.gateone: needs tornado_4
+Date: Thu, 06 Dec 2018 04:50:28 +0000
+Message-ID: <51435.c444747549@nixpkgs.nixlore.dev>
+In-Reply-To: <51435@nixpkgs.nixlore.dev>
+References: <51435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51399#discussion_r239324289
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51435#issuecomment-444747549
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
-> @@ -15,21 +15,15 @@
-> [...]
->  
->    buildInputs = [ cmake eigen nlopt ipopt boost pagmo2 ];
->    propagatedBuildInputs = [ numpy cloudpickle ipyparallel numba ];
->  
->    preBuild = ''
-> -    cp -v -r $src/* .
-> -    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
-> +    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt.so -DPAGMO_WITH_IPOPT=yes
+@worldofpeace : Non-NixOS worked fine when just running the package. Ran into issues with the service on NixOS:
 
-I'm seeing
+1) The pidDir is not created.
+2) After that was resolved, the service error-ed with the following:
 ```
-CMake Warning:
-  Manually-specified variables were not used by the project:
-
-    PAGMO_BUILD_TESTS
-    PAGMO_WITH_EIGEN3
-    PAGMO_WITH_IPOPT
-    PAGMO_WITH_NLOPT
+systemd[1]: Starting GateOne web-based terminal...
+systemd[1]: Started GateOne web-based terminal.
+gateone[15438]: Traceback (most recent call last):
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/bin/.gateone-wrapped", line 8, in <module>
+gateone[15438]:     from gateone.core.server import main
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/lib/python2.7/site-packages/gateone/core/server.py", line 402, in <module>
+gateone[15438]:     from gateone.auth.authorization import require, authenticated, policies
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/lib/python2.7/site-packages/gateone/auth/authorization.py", line 38, in <module>
+gateone[15438]:     @memoize
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/lib/python2.7/site-packages/gateone/core/utils.py", line 290, in __init__
+gateone[15438]:     MEMO = AutoExpireDict(timeout=timeout, interval="30s")
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/lib/python2.7/site-packages/gateone/core/utils.py", line 161, in __init__
+gateone[15438]:     self.interval = kwargs.pop('interval')
+gateone[15438]:   File "/nix/store/mi80nhj95lpxzh92wr7imzvwwfkcch5q-python2.7-gateone-1.2-0d57c3/lib/python2.7/site-packages/gateone/core/utils.py", line 211, in interval
+gateone[15438]:     self._timeout_checker, value, io_loop=self.io_loop)
+gateone[15438]: TypeError: __init__() got an unexpected keyword argument 'io_loop'
+gateone[15438]: Exception AttributeError: "'AutoExpireDict' object has no attribute '_key_watcher'" in <bound method AutoExpireDict.__del__ of {}> ignored
+systemd[1]: gateone.service: Main process exited, code=exited, status=1/FAILURE
+systemd[1]: gateone.service: Failed with result 'exit-code'.
 ```
-So I think we can drop those for the pygmo build.
