@@ -1,27 +1,17 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
-Date: Thu, 06 Dec 2018 12:49:03 +0000
-Message-ID: <50618.rc239439925@nixpkgs.nixlore.dev>
-In-Reply-To: <50618.patch.f15118a883d5@nixpkgs.nixlore.dev>
-References: <50618@nixpkgs.nixlore.dev> <50618.patch.f15118a883d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.MailSender: init at 0.903
+Date: Thu, 06 Dec 2018 13:58:47 +0000
+Message-ID: <50933.c444879260@nixpkgs.nixlore.dev>
+In-Reply-To: <50933@nixpkgs.nixlore.dev>
+References: <50933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r239439925
-X-GitHub-Login: jonasnick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50933#issuecomment-444879260
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
-> @@ -0,0 +1,194 @@
-> [...]
-> +      (attrValues cfg.rpc.users)
-> +    }
-> +
-> +    # Extra config options (from bitcoind nixos service)
-> +    ${cfg.extraConfig}
-> +  '';
-> +  cmdlineOptions = escapeShellArgs [
-> +    "-conf=${configFile}"
+@c0bw3b I agree that patching upstream is better. However, in my efforts to improve nixpkgs I'd like to minimize 'yak shaving'. I ran into this as part of upgrading `net-snmp` per request #48099 and found the the `checkbandwidth` output didn't work. I'd like to commit this so I can work on #48099 and leave upstream or another user to fix the deprecation. I'm not a user of `checkbandwidth` or even `net-snmp`, I'm just trying to contribute back and learn about Nix.
 
-Would it be useful to add a configFile option instead of having to use the configFile created in this module? In my case I'd like to be able to start bitcoind with a writeable config.
+Upstream bug: https://sourceforge.net/p/net-snmp/bugs/2905/
