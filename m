@@ -1,26 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Thu, 06 Dec 2018 10:58:09 +0000
-Message-ID: <51551.rc239409662@nixpkgs.nixlore.dev>
-In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
-References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.0.0 -> 1.1.0
+Date: Thu, 06 Dec 2018 11:25:40 +0000
+Message-ID: <51440.c444840067@nixpkgs.nixlore.dev>
+In-Reply-To: <51440@nixpkgs.nixlore.dev>
+References: <51440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239409662
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51440#issuecomment-444840067
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -639,8 +638,18 @@ in
->          ''
->          ${cfg.preStart}
->          ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
-> +
-> +        # The nginx configuration test might have created log files as root,
-> +        # make sure the nginx user/group can write to them.
-> +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
-
-My prestart scripts normal worked, not ugly. 
-nginx -t running from root incorrectly sets permissions log
+@grahamcofborg build bloop
