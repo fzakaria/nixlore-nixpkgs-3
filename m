@@ -1,43 +1,74 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] podman: init at 1.0.0
-Date: Thu, 06 Dec 2018 17:03:20 +0000
-Message-ID: <51627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] conmon: init at unstable-2018-11-28
+Date: Thu, 06 Dec 2018 17:03:21 +0000
+Message-ID: <51627.patch.933b8388dab5@nixpkgs.nixlore.dev>
+In-Reply-To: <51627@nixpkgs.nixlore.dev>
+References: <51627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627/commits/933b8388dab5cbb7dce8e222a2531403c9bae59d
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+conmon is a required dependency for `podman`
+
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-podman is a binary build from libpod : libpod is a library used to
-create container pods. podman aims to be *almost* compatible with the
-docker cli but doesn't require a docker daemon.
-
-If it uses a recent `runc` (aka 1.0.0-rc6), it support user namespaces containers (aka `podman run busybox` as a normal user would work :wink:)
-
-See https://podman.io
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../virtualization/podman/conmon.nix          | 33 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/podman/conmon.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51627
-base-commit: 437e478a50594ccf3508ed0688770ed9b888b78f
+diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
+new file mode 100644
+index 000000000000..0d29bf33a562
+--- /dev/null
++++ b/pkgs/applications/virtualization/podman/conmon.nix
+@@ -0,0 +1,33 @@
++{ stdenv, lib, fetchFromGitHub, pkgconfig, glib }:
++
++with lib;
++
++stdenv.mkDerivation rec {
++  name = "conmon-${version}";
++  version = "unstable-2018-11-28";
++  rev = "8fba206232c249a8fc4e2fac1469fb2fddbf5cf7";
++
++  src = fetchFromGitHub {
++    owner = "containers";
++    repo = "conmon";
++    sha256 = "07ar0dk9i072b14f6il51yqahxp5c4fkf5jzar8rxcpvymkdy8zq";
++    inherit rev;
++  };
++
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [
++    glib
++  ];
++
++  installPhase = ''
++    install -D -m 755 bin/conmon $out/bin/conmon
++  '';
++
++  meta = {
++    homepage = https://github.com/containers/conmon;
++    description = "An OCI container runtime monitor";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ vdemeester ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0562410f9142..5845034781a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4966,6 +4966,7 @@ in
+ 
+   podiff = callPackage ../tools/text/podiff { };
+ 
++  conmon = callPackage ../applications/virtualization/podman/conmon.nix { };
+   pod2mdoc = callPackage ../tools/misc/pod2mdoc { };
+ 
+   poedit = callPackage ../tools/text/poedit { };
