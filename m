@@ -1,27 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passExtensions.pass-genphrase: init at 0.1
-Date: Thu, 06 Dec 2018 19:30:05 +0000
-Message-ID: <51631.rc239583848@nixpkgs.nixlore.dev>
-In-Reply-To: <51631.rc239580718@nixpkgs.nixlore.dev>
-References: <51631@nixpkgs.nixlore.dev> <51631.rc239580718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tradcpp: improved aarch64 support
+Date: Thu, 06 Dec 2018 19:37:25 +0000
+Message-ID: <51585.rc239586309@nixpkgs.nixlore.dev>
+In-Reply-To: <51585.patch.93ba7aa8c560@nixpkgs.nixlore.dev>
+References: <51585@nixpkgs.nixlore.dev> <51585.patch.93ba7aa8c560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51631#discussion_r239583848
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51585#discussion_r239586309
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/extensions/genphrase.nix b/pkgs/tools/security/pass/extensions/genphrase.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/tools/tradcpp/aarch64.patch b/pkgs/development/tools/tradcpp/aarch64.patch
+> @@ -0,0 +1,12 @@
 > [...]
-> +    repo = "pass-genphrase";
-> +    rev = "${version}";
-> +    sha256 = "0vcg3b79n1r949qfn8ns85bq2mfsmbf4jw2dlzif8425n8ppfsgd";
-> +  };
-> +
-> +  patchPhase = ''
-> +    sed -i -e "s|/usr/lib|$out/lib|" genphrase.bash
-> +    sed -i -e 's|$0|${pass}/bin/pass|' genphrase.bash
+> +--- a/config.h
+> ++++ b/config.h
+> +@@ -124,6 +124,8 @@
+> + #define CONFIG_CPU "__ppc64__"
+> + #elif defined(__ARM__)
+> + #define CONFIG_CPU "__ARM__"
+> ++#elif defined(__aarch64__)
+> ++#define CONFIG_CPU "__aarch64__"
 
-These two comments mean you can omit `patchPhase` completely.
+I am sure netbsd would also accept this as a patch upstream.
