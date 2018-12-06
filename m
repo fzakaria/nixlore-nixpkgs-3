@@ -1,35 +1,36 @@
-From: "greydot" <greydot@users.noreply.github.com>
+From: "bchallenor" <bchallenor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vivaldi: hash changed
-Date: Thu, 06 Dec 2018 20:20:14 +0000
-Message-ID: <51635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.138.3 -> 2.150.1
+Date: Thu, 06 Dec 2018 20:35:45 +0000
+Message-ID: <51636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51635
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51636
+X-GitHub-Login: bchallenor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-This probably isn't a strictly NixOS issue, but nevertheless should be mentioned.
-The hash for vivaldi-stable_2.1.1337.51-1 has changed. The old one in nixpkgs is 08x6abyz65vx4ycj8ys8sib9z1adb8ybmnrqjck69b30kbz78rj2, while nix-env reports 00rxp6rardxjg17g2b28y2rj8szqlainp4ga6c58z981zkxvdlls.
+###### Motivation for this change
+Multiple security vulnerabilities in Jenkins 2.153 and earlier, and LTS 2.138.3 and earlier.
 
+https://jenkins.io/security/advisory/2018-12-05/
 
-### Steps to reproduce
-1. Switch to unstable channels.
-2. nix-env -i vivaldi
+###### Things done
 
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.85, NixOS, 19.03pre161545.7c73f53d836 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(void): `"nixpkgs-19.03pre160749.3a393eecafb"`
- - channels(root): `"nixos-19.03pre161545.7c73f53d836, nixpkgs-19.03pre160749.3a393eecafb"`
- - nixpkgs: `/home/void/.nix-defexpr/channels/nixpkgs`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51635
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51636
+base-commit: 3861b9c19e755fcf02ac66579bb3d8da44033660
