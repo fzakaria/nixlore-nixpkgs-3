@@ -1,38 +1,35 @@
-From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python: pylint: 2.1.1 -> 2.2.2
-Date: Thu, 06 Dec 2018 20:14:32 +0000
-Message-ID: <51634.patch.6b5963ea2266@nixpkgs.nixlore.dev>
-In-Reply-To: <51634@nixpkgs.nixlore.dev>
-References: <51634@nixpkgs.nixlore.dev>
+Subject: vivaldi: hash changed
+Date: Thu, 06 Dec 2018 20:20:14 +0000
+Message-ID: <51635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51634/commits/6b5963ea2266e2c37c43ed9c7bdc8ad4ebfb0540
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51635
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+This probably isn't a strictly NixOS issue, but nevertheless should be mentioned.
+The hash for vivaldi-stable_2.1.1337.51-1 has changed. The old one in nixpkgs is 08x6abyz65vx4ycj8ys8sib9z1adb8ybmnrqjck69b30kbz78rj2, while nix-env reports 00rxp6rardxjg17g2b28y2rj8szqlainp4ga6c58z981zkxvdlls.
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 4f4eb3cfc731..d5eec0f73bd1 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -3,13 +3,13 @@
- 
- buildPythonPackage rec {
-   pname = "pylint";
--  version = "2.1.1";
-+  version = "2.2.2";
- 
-   disabled = pythonOlder "3.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "31142f764d2a7cd41df5196f9933b12b7ee55e73ef12204b648ad7e556c119fb";
-+    sha256 = "14klyan9lqanyi8qhrbn65k7bgv9p7i7ply662r2lr27wydf57b8";
-   };
- 
-   checkInputs = [ pytest pytestrunner pyenchant ];
+
+### Steps to reproduce
+1. Switch to unstable channels.
+2. nix-env -i vivaldi
+
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.85, NixOS, 19.03pre161545.7c73f53d836 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(void): `"nixpkgs-19.03pre160749.3a393eecafb"`
+ - channels(root): `"nixos-19.03pre161545.7c73f53d836, nixpkgs-19.03pre160749.3a393eecafb"`
+ - nixpkgs: `/home/void/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51635
