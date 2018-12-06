@@ -1,15 +1,37 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity: 2.1.6 -> 2.1.9; parity-beta: 2.2.1 -> 2.2.4
-Date: Thu, 06 Dec 2018 16:31:26 +0000
-Message-ID: <51568.c444935666@nixpkgs.nixlore.dev>
-In-Reply-To: <51568@nixpkgs.nixlore.dev>
-References: <51568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skaffold: 0.18.0 -> 0.19.0
+Date: Thu, 06 Dec 2018 16:46:27 +0000
+Message-ID: <51625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51568#issuecomment-444935666
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51625
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do the vendor patches need any changes since `daemonize` is now from crates.io?
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+
+###### Motivation for this change
+
+Bump to latest release :angel:
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51625
+base-commit: a74c463a4582c3a7687cf1311eca80b2c67a3071
