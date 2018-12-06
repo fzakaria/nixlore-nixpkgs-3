@@ -1,23 +1,29 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] GCE OSLogin module: init
-Date: Thu, 06 Dec 2018 15:48:39 +0000
-Message-ID: <51566.rc239503923@nixpkgs.nixlore.dev>
-In-Reply-To: <51566.patch.be5ad774bff3@nixpkgs.nixlore.dev>
-References: <51566@nixpkgs.nixlore.dev> <51566.patch.be5ad774bff3@nixpkgs.nixlore.dev>
+Date: Thu, 06 Dec 2018 15:51:16 +0000
+Message-ID: <51566.rc239505086@nixpkgs.nixlore.dev>
+In-Reply-To: <51566.patch.3539f3875a8f@nixpkgs.nixlore.dev>
+References: <51566@nixpkgs.nixlore.dev> <51566.patch.3539f3875a8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566#discussion_r239503923
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566#discussion_r239505086
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -279,6 +289,11 @@ let
->            ${optionalString config.krb5.enable
->                "account sufficient ${pam_krb5}/lib/security/pam_krb5.so"}
->  
-> +          ${optionalString cfg.googleOsLoginAuth ''
-> +            account optional ${pkgs.google-compute-engine-oslogin}/lib/pam_oslogin_admin.so
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -245,6 +245,66 @@
+> [...]
+> +   <para>
+> +     The <literal>nscd</literal> now disables all caching of
+> +     <literal>passwd</literal> and <literal>group</literal> databases by
+> +     default. This was interferring with the correct functioning of the
+> +     <literal>libnss_systemd.so</literal> module which is used by
+> +     <literal>systemd</literal> to manage uids and usernames in the presence
+> +     of <literal>DynamicUser=</literal> in systemd services.
+> +     The was already the default behaviour in presence of
 
-Rules borrowed from [google_oslogin_control](https://github.com/GoogleCloudPlatform/compute-image-packages/blob/master/google_compute_engine_oslogin/bin/google_oslogin_control) - somebody deeper into pam should definitely take a look on that.
+```suggestion
+     This was already the default behaviour in presence of
+```
