@@ -1,15 +1,15 @@
-From: "guaraqe" <guaraqe@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 51: binutils-2.30
-Date: Wed, 05 Dec 2018 14:34:03 +0000
-Message-ID: <49784.c444505625@nixpkgs.nixlore.dev>
-In-Reply-To: <49784@nixpkgs.nixlore.dev>
-References: <49784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Python package set major updates
+Date: Thu, 06 Dec 2018 08:02:44 +0000
+Message-ID: <49741.c444782443@nixpkgs.nixlore.dev>
+In-Reply-To: <49741@nixpkgs.nixlore.dev>
+References: <49741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49784#issuecomment-444505625
-X-GitHub-Login: guaraqe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49741#issuecomment-444782443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related: https://github.com/NixOS/nixpkgs/pull/49324
+@GrahamcOfBorg eval
