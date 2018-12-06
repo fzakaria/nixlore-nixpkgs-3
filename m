@@ -1,31 +1,15 @@
-From: "eburimu" <urusan80@gmail.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] extlinux-conf: fix cross compilation
-Date: Thu, 06 Dec 2018 00:43:47 +0000
-Message-ID: <51600.patch.f17dd04f12a6@nixpkgs.nixlore.dev>
-In-Reply-To: <51600@nixpkgs.nixlore.dev>
-References: <51600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.flake8-future-import: fix build on Python 3.7
+Date: Thu, 06 Dec 2018 00:56:40 +0000
+Message-ID: <51599.c444708391@nixpkgs.nixlore.dev>
+In-Reply-To: <51599@nixpkgs.nixlore.dev>
+References: <51599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51600/commits/f17dd04f12a6eccdf613968efca38cfd0edfd2c0
-X-GitHub-Login: eburimu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51599#issuecomment-444708391
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../generic-extlinux-compatible/extlinux-conf-builder.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
-index 576a07c1d272..9ac6b6b12242 100644
---- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
-+++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
-@@ -3,6 +3,6 @@
- pkgs.substituteAll {
-   src = ./extlinux-conf-builder.sh;
-   isExecutable = true;
--  path = [pkgs.coreutils pkgs.gnused pkgs.gnugrep];
--  inherit (pkgs) bash;
-+  path = [pkgs.buildPackages.coreutils pkgs.buildPackages.gnused pkgs.buildPackages.gnugrep];
-+  inherit (pkgs.buildPackages) bash;
- }
+@GrahamcOfBorg build pythonPackages.flake8-future-import python3Packages.flake8-future-import
