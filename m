@@ -1,36 +1,33 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Brenton Horne" <brentonhorne77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atom, atom-beta: Fixing Exec= line in app launcher
-Date: Thu, 06 Dec 2018 04:58:33 +0000
-Message-ID: <51605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atom, atom-beta: Fixing Exec= line in app launcher
+Date: Thu, 06 Dec 2018 04:58:34 +0000
+Message-ID: <51605.patch.d354f7cbe638@nixpkgs.nixlore.dev>
+In-Reply-To: <51605@nixpkgs.nixlore.dev>
+References: <51605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51605/commits/d354f7cbe638715fd3258934ba611b6fa236f2ba
 X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this commit the application launchers of Atom and Atom Beta executed `/usr/bin/${pname}` instead of what they are meant to, `$out/bin/${pname}`. This is because upstream changed the `Exec=` line from `Exec=/usr/share/${pname}/${pname}` to `Exec=/usr/bin/${pname}` and the `substituteInPlace` line that was meant to adjust this line for Nix was not appropriately updated.
-
-###### Motivation for this change
-Application launchers for atom and atom-beta execute `/usr/bin/${pname}` which doesn't exist, so they fail to launch the application.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Prior to this commit the application launchers of Atom and Atom Beta executed `/usr/bin/${pname}` instead of what it is meant to `$out/bin/${pname}`. This is because upstream changed the `Exec=` line from `Exec=/usr/share/${pname}/${pname}` to `Exec=/usr/bin/${pname}` and the `substituteInPlace` line that was in the default.nix file was not appropriately adjusted.
 ---
+ pkgs/applications/editors/atom/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51605
-base-commit: ae49c73644c05f1eaf8fbd5e88d0971e3dd6a8c5
+diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
+index 834c6bedf3c0..73a9f26a1221 100644
+--- a/pkgs/applications/editors/atom/default.nix
++++ b/pkgs/applications/editors/atom/default.nix
+@@ -44,8 +44,7 @@ let
+     buildCommand = ''
+       mkdir -p $out/usr/
+       ar p $src data.tar.xz | tar -C $out -xJ ./usr
+-      substituteInPlace $out/usr/share/applications/${pname}.desktop \
+-        --replace /usr/share/${pname} $out/bin
++      sed -i -e "s|Exec=.*$|Exec=$out/bin/${pname}|" $out/usr/share/applications/${pname}.desktop
+       mv $out/usr/* $out/
+       rm -r $out/share/lintian
+       rm -r $out/usr/
