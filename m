@@ -1,21 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assaultcube: fix version schema
-Date: Thu, 06 Dec 2018 13:17:57 +0000
-Message-ID: <51423.c444867498@nixpkgs.nixlore.dev>
-In-Reply-To: <51423@nixpkgs.nixlore.dev>
-References: <51423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube-router: init at 0.2.3
+Date: Thu, 06 Dec 2018 14:24:00 +0000
+Message-ID: <51445.c444887130@nixpkgs.nixlore.dev>
+In-Reply-To: <51445@nixpkgs.nixlore.dev>
+References: <51445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51423#issuecomment-444867498
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51445#issuecomment-444887130
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->From looking at the changes I can discern that version now matches nixpkgs guidelines.
-
-It's just that. It don't fixes any technical issue.
-
->Though that has unintended issues for nix-env users apparently.
-
-What do you mean? Something with comparing the versions? Even when it would be a breaking change, i think it would be OK in master.
+@GrahamcOfBorg build kube-router
