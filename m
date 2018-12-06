@@ -1,40 +1,48 @@
-From: "Moritz Ulrich" <moritz@tarn-vedra.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: Regenerate and fix azure-cli
-Date: Thu, 06 Dec 2018 10:14:10 +0000
-Message-ID: <51613.patch.6d21e8d36115@nixpkgs.nixlore.dev>
-In-Reply-To: <51613@nixpkgs.nixlore.dev>
-References: <51613@nixpkgs.nixlore.dev>
+Subject: quassel-webserver: fails to build
+Date: Thu, 06 Dec 2018 10:44:17 +0000
+Message-ID: <51614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51613/commits/6d21e8d361157697dfe870f90eddceacecc3e576
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51614
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regenerates the `nixpkgs` NodeJS set (and updates all dependencies
-internally).
+## Issue description
 
-Also, the `azure-cli` package doesn't build with NodeJS 10, so now
-NodeJS 8 is used for `azure-cli`.
 
-Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
+happens on ae49c73644c05f1eaf8fbd5e88d0971e3dd6a8c5
+
+```
+$ nix log /nix/store/n6xg2icz97gq27ikysmfmp6wfxyr7wvy-node-quassel-webserver-2.2.8.drv 
+```
+
+-> error log: https://gist.github.com/d2618cdad8994f6cbb531ec8f2b33782
+
+
+### Steps to reproduce
+
+```
+$ nix-shell -p nodePackages.quassel-webserver
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.5, NixOS, 19.03.git.ac4a5f6 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"18.03-18.03.133375.e64482df77b, nixos-18.03-18.03.133375.e64482df77b, nur, unstable-18.03.133375.e64482df77b"`
+ - channels(joerg): `"home-manager"`
+ - nixpkgs: `/home/joerg/git/nixpkgs`
+
+cc maintainer @uwap
+
 ---
- .../node-packages/node-packages-v10.json      |    1 -
- .../node-packages/node-packages-v10.nix       | 3041 +++--------------
- .../node-packages/node-packages-v6.nix        |   16 +-
- .../node-packages/node-packages-v8.json       |    1 +
- .../node-packages/node-packages-v8.nix        | 1936 ++++++++++-
- pkgs/top-level/all-packages.nix               |    2 +-
- 6 files changed, 2499 insertions(+), 2498 deletions(-)
-
-[nixlore: this patch is 266909 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
-diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
-diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
-diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/6d21e8d361157697dfe870f90eddceacecc3e576.patch
+GitHub: https://github.com/NixOS/nixpkgs/issues/51614
