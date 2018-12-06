@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findlib: make scripts using `#use "topfind"` work
-Date: Wed, 05 Dec 2018 11:51:14 +0000
-Message-ID: <45799.c444459086@nixpkgs.nixlore.dev>
-In-Reply-To: <45799@nixpkgs.nixlore.dev>
-References: <45799@nixpkgs.nixlore.dev>
+Subject: Re: crashplan is broken
+Date: Thu, 06 Dec 2018 11:11:19 +0000
+Message-ID: <45735.c444836474@nixpkgs.nixlore.dev>
+In-Reply-To: <45735@nixpkgs.nixlore.dev>
+References: <45735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45799#issuecomment-444459086
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45735#issuecomment-444836474
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
+Can you have a look at the download:
 
-https://discourse.nixos.org/t/ocaml-utop-on-nixos-not-detecting-libraries/1587/5
+```
+trying https://web-eam-msp.crashplanpro.com/client/installers/CrashPlanSmb_6.7.0_1512021600670_4503_Linux.tgz
+    % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                   Dload  Upload   Total   Spent    Left  Speed
+    0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  curl: (22) The requested URL returned error: 404 Not Found
+  error: cannot download CrashPlanSmb_6.7.0_1512021600670_4503_Linux.tgz from any mirror
+cannot build derivation '/nix/store/lnsaiyhw828k9raifspcasrrncv6wpa0-CrashPlanSmb_6.7.0_1512021600670_4503.drv': 1 dependencies couldn't be built
+```
+
+It probably just needs an upgrade.
