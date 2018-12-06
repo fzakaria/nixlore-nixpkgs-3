@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: boot.initrd.network.enable: udhcpc does only three retries, logic finicky
-Date: Thu, 06 Dec 2018 17:25:00 +0000
-Message-ID: <41012.c444956358@nixpkgs.nixlore.dev>
+Date: Thu, 06 Dec 2018 18:29:17 +0000
+Message-ID: <41012.c444978314@nixpkgs.nixlore.dev>
 In-Reply-To: <41012@nixpkgs.nixlore.dev>
 References: <41012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-444956358
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41012#issuecomment-444978314
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IreneKnapp great, I forgot about this. Would you be willing to create a PR?
+Sure, I'll try to get you something tonight.
