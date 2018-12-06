@@ -1,36 +1,47 @@
-From: "eburimu" <eburimu@users.noreply.github.com>
+From: "eburimu" <urusan80@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fontconfig: fix cross make-fonts-cache & make-fonts-config
-Date: Thu, 06 Dec 2018 01:00:00 +0000
-Message-ID: <51601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fontconfig: fix cross make-fonts-cache & make-fonts-config
+Date: Thu, 06 Dec 2018 01:00:01 +0000
+Message-ID: <51601.patch.508cbf4d25ae@nixpkgs.nixlore.dev>
+In-Reply-To: <51601@nixpkgs.nixlore.dev>
+References: <51601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51601/commits/508cbf4d25aeead1442a4c3ef1ee1336cc703645
 X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fxs binary dependencies during cross compilation.
-Fixes: #51563
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/fontconfig/make-fonts-cache.nix | 4 ++--
+ pkgs/development/libraries/fontconfig/make-fonts-conf.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51601
-base-commit: 6ba8d37de9a193999fb0707f968f27c5e582618f
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+index 1c88235b9257..dcef4a4b205f 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
++++ b/pkgs/development/libraries/fontconfig/make-fonts-cache.nix
+@@ -1,8 +1,8 @@
+-{ runCommand, lib, fontconfig, fontDirectories }:
++{ runCommand, lib, fontconfig, fontDirectories, buildPackages }:
+ 
+ runCommand "fc-cache"
+   rec {
+-    buildInputs = [ fontconfig.bin ];
++    nativeBuildInputs = [ buildPackages.fontconfig.bin ];
+     preferLocalBuild = true;
+     passAsFile = [ "fontDirs" ];
+     fontDirs = ''
+diff --git a/pkgs/development/libraries/fontconfig/make-fonts-conf.nix b/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
+index 3cd4a894b37f..4d353f5d7e26 100644
+--- a/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
++++ b/pkgs/development/libraries/fontconfig/make-fonts-conf.nix
+@@ -2,7 +2,7 @@
+ 
+ runCommand "fonts.conf"
+   {
+-    buildInputs = [ libxslt fontconfig ];
++    nativeBuildInputs = [ libxslt fontconfig ];
+     # Add a default font for non-nixos systems, <1MB and in nixos defaults.
+     fontDirectories = fontDirectories ++ [ dejavu_fonts.minimal ];
+   }
