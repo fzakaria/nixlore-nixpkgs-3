@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scilab-bin plot() function fails with Java Exception
-Date: Thu, 06 Dec 2018 08:37:19 +0000
-Message-ID: <51173.c444791591@nixpkgs.nixlore.dev>
-In-Reply-To: <51173@nixpkgs.nixlore.dev>
-References: <51173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: do not run anything as root
+Date: Thu, 06 Dec 2018 10:15:58 +0000
+Message-ID: <51551.rc239396256@nixpkgs.nixlore.dev>
+In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
+References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51173#issuecomment-444791591
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239396256
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wanted to look at some purely-computational parts to discuss some Scilab code with a colleague, no idea about plotting.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -639,8 +638,18 @@ in
+>          ''
+>          ${cfg.preStart}
+>          ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
+> +
+> +        # The nginx configuration test might have created log files as root,
+> +        # make sure the nginx user/group can write to them.
+> +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+
+I don't understand why the setuid binary is required here?
