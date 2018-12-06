@@ -1,33 +1,51 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: make libXcursor available at runtime for non-GTK builds
-Date: Thu, 06 Dec 2018 05:49:03 +0000
-Message-ID: <51609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: make libXcursor available at runtime for toolkit=lucid
+Date: Thu, 06 Dec 2018 05:49:04 +0000
+Message-ID: <51609.patch.13245ec73b42@nixpkgs.nixlore.dev>
+In-Reply-To: <51609@nixpkgs.nixlore.dev>
+References: <51609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51609/commits/13245ec73b428544f098d90b7980f9099bd4e2e2
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-libX11 dynamically loads libXcursor at runtime, but only if the loader knows how to find it.  This fixes mouse cursor sizes & themes for X11 emacs builds that do not use GTK.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+libX11 dynamically loads libXcursor at runtime, but only if the loader
+knows how to find it.  This fixes mouse cursor sizes & themes for X11
+emacs builds that do not use GTK.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/51609
-base-commit: ae49c73644c05f1eaf8fbd5e88d0971e3dd6a8c5
+ pkgs/applications/editors/emacs/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 948d8cb98672..2ba35a43ad54 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -2,6 +2,7 @@
+ , pkgconfig, gettext, libXft, dbus, libpng, libjpeg, libungif
+ , libtiff, librsvg, gconf, libxml2, imagemagick, gnutls, libselinux
+ , alsaLib, cairo, acl, gpm, cf-private, AppKit, GSS, ImageIO, m17n_lib, libotf
++, xorg, makeWrapper
+ , systemd ? null
+ , withX ? !stdenv.isDarwin
+ , withNS ? stdenv.isDarwin
+@@ -50,7 +51,7 @@ stdenv.mkDerivation rec {
+ 
+   CFLAGS = "-DMAC_OS_X_VERSION_MAX_ALLOWED=101200";
+ 
+-  nativeBuildInputs = [ pkgconfig ]
++  nativeBuildInputs = [ pkgconfig makeWrapper ]
+     ++ lib.optionals srcRepo [ autoconf automake texinfo ]
+     ++ lib.optional (withX && (withGTK3 || withXwidgets)) wrapGAppsHook;
+ 
+@@ -115,6 +116,8 @@ stdenv.mkDerivation rec {
+   '' + lib.optionalString withNS ''
+     mkdir -p $out/Applications
+     mv nextstep/Emacs.app $out/Applications
++  '' + lib.optionalString (withX && toolkit == "lucid") ''
++    wrapProgram $out/bin/emacs --prefix LD_LIBRARY_PATH : ${xorg.libXcursor}/lib
+   '';
+ 
+   meta = with stdenv.lib; {
