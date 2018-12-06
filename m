@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] GCE OSLogin module: init
-Date: Thu, 06 Dec 2018 15:57:10 +0000
-Message-ID: <51566.rc239507711@nixpkgs.nixlore.dev>
+Date: Thu, 06 Dec 2018 16:07:04 +0000
+Message-ID: <51566.rc239511666@nixpkgs.nixlore.dev>
 In-Reply-To: <51566.rc239503923@nixpkgs.nixlore.dev>
 References: <51566@nixpkgs.nixlore.dev> <51566.rc239503923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566#discussion_r239507711
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566#discussion_r239511666
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +          ${optionalString cfg.googleOsLoginAuth ''
 > +            account optional ${pkgs.google-compute-engine-oslogin}/lib/pam_oslogin_admin.so
 
-Is it possible to set this from the googleOSLogin module directly instead. Ideally the PAM module would provide the interface to allow googleOSLogin to set the right settings from the outside.
+Order is important here I think.
+
+Getting that right is not very easy to do with the current module system. There is a TODO since https://github.com/NixOS/nixpkgs/commit/39bffdb34c1e1f344ba350041c10d0b07deeecb0 (from 2009) to provide such hooks. I see that outside the scope of this PR.
