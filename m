@@ -1,29 +1,29 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Thu, 06 Dec 2018 10:31:03 +0000
-Message-ID: <51551.rc239401109@nixpkgs.nixlore.dev>
-In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
-References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pagmo2, pythonPackages.pygmo refactor fix broken packages
+Date: Thu, 06 Dec 2018 10:32:10 +0000
+Message-ID: <51399.rc239401446@nixpkgs.nixlore.dev>
+In-Reply-To: <51399.rc239324289@nixpkgs.nixlore.dev>
+References: <51399@nixpkgs.nixlore.dev> <51399.rc239324289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239401109
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51399#discussion_r239401446
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -639,8 +638,18 @@ in
->          ''
->          ${cfg.preStart}
->          ${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir} -t
-> +
-> +        # The nginx configuration test might have created log files as root,
-> +        # make sure the nginx user/group can write to them.
-> +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
+> diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+> @@ -15,21 +15,15 @@
+> [...]
+>  
+>    buildInputs = [ cmake eigen nlopt ipopt boost pagmo2 ];
+>    propagatedBuildInputs = [ numpy cloudpickle ipyparallel numba ];
+>  
+>    preBuild = ''
+> -    cp -v -r $src/* .
+> -    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
+> +    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt.so -DPAGMO_WITH_IPOPT=yes
 
-There is no setuid binary:
-
-    -r-x--x--- 1 nginx  nginx      17704 Dec  6 01:18 nginx
-
-That binary is however able to listen on <1024 ports through capabilities. I think this could just be mode 500 though. Let me change that.
+Actually python could become an build output of `pagmo2`. 
+There is a function called `toPythonModule`.
+Do you know if that works? @dotlambda for outputs of derivation?
