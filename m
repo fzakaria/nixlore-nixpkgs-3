@@ -1,17 +1,24 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-router: init at 0.2.3
-Date: Thu, 06 Dec 2018 16:07:10 +0000
-Message-ID: <51445.c444925648@nixpkgs.nixlore.dev>
-In-Reply-To: <51445@nixpkgs.nixlore.dev>
-References: <51445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.littler: fix build
+Date: Thu, 06 Dec 2018 16:13:41 +0000
+Message-ID: <51282.c444928223@nixpkgs.nixlore.dev>
+In-Reply-To: <51282@nixpkgs.nixlore.dev>
+References: <51282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51445#issuecomment-444925648
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51282#issuecomment-444928223
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great thanks! You mean test kube-router itself? We've used kube-router in production for half a year now on our NixOS kubernetes cluster. Just been too busy to upstream the package. :) I believe @colemickens can tell a similar story.
+@peti Second attempt.
 
-As a separate PR some day, we might upstream our kube-router module for which we have a corresponding NixOS test as well.
+Things changed:
+- `which` is now a build-time not run-time dependency
+- removed multiple outputs
+- de-duplicated $out: bin and man now symlink into their R library locations
+- clean up: removed script-tests since they aren't useful here
+- left docs, examples and html in place since most other R packages do the same.
+
+Now acceptable?
