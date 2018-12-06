@@ -1,15 +1,37 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] parity: 2.1.6 -> 2.1.9; parity-beta: 2.2.1 -> 2.2.4
-Date: Thu, 06 Dec 2018 11:22:51 +0000
-Message-ID: <51568.c444839333@nixpkgs.nixlore.dev>
-In-Reply-To: <51568@nixpkgs.nixlore.dev>
-References: <51568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyflame: also install flame-chart-json
+Date: Thu, 06 Dec 2018 11:29:12 +0000
+Message-ID: <51619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51568#issuecomment-444839333
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51619
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build parity-beta
+This is useful to use chrome's flamechart viewer.
+
+###### Motivation for this change
+
+###### Things done
+
+cc @symphorien
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51619
+base-commit: b8c76cbd9928156daf07210acfded713df6f566a
