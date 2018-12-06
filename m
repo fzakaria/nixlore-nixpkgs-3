@@ -1,36 +1,42 @@
-From: "GlennS" <GlennS@users.noreply.github.com>
+From: "bhpdt" <bhpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: uwsgi service does not include systemd_logger
-Date: Thu, 06 Dec 2018 00:28:14 +0000
-Message-ID: <51596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] heaptrack: wrap GUI for QT plugins
+Date: Thu, 06 Dec 2018 00:35:24 +0000
+Message-ID: <51597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51596
-X-GitHub-Login: GlennS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597
+X-GitHub-Login: bhpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The `heaptrack_gui` program requires QT plugins. This works if it's included in
+a full install, since QT will search the users' `$PATH` for plugins; however it
+immediately crashes if run in a pure environment.
 
-This is probably just a tidying and/or clearing up my confusion issue.
+This wraps the program to find the given `qtbase` plugins directory without
+requiring an impure installation.
 
-I notice that the _uwsgi_ package includes an option `withSystemd`, which includes the `"systemd_logger"` plugin. It's not clear if this part is working — it doens't look like `basePlugins` is actually used anywhere. https://github.com/NixOS/nixpkgs/blob/18.09/pkgs/servers/uwsgi/default.nix#L63
+Related: https://github.com/NixOS/nixpkgs/issues/9680
 
-The _uwsgi_ service ignores this option (defaults to `false`), despite it being a systemd service. https://github.com/NixOS/nixpkgs/blob/18.09/nixos/modules/services/web-servers/uwsgi.nix
+###### Motivation for this change
 
-`systemd_logger` isn't included as an option in the normal plugins list.
+###### Things done
 
-It **does** look like logging for the uwsgi service is sort-of working. `journalctl -u uwsgi` works. Perhaps journald is just picking these up from stdout/stderr? The actual code for _systemd_logger_ makes it look like it doesn't do anything extra. https://github.com/unbit/uwsgi/blob/3149df02ed443131c54ea6afb29fcbb0ed4d1139/plugins/systemd_logger/systemd_logger.c#L13
-
-Using NixPkgs 18.09
-
-### Steps to reproduce
-
-N/A
-
-## Technical details
-
-N/A
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51596
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51597
+base-commit: 8942a3e00c678102e1412170e44b49aa885cd955
