@@ -1,23 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extlinux-conf: fix cross compilation
-Date: Thu, 06 Dec 2018 01:06:22 +0000
-Message-ID: <51600.c444710273@nixpkgs.nixlore.dev>
-In-Reply-To: <51600@nixpkgs.nixlore.dev>
-References: <51600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: 14.0.3 -> 14.0.4
+Date: Thu, 06 Dec 2018 01:24:48 +0000
+Message-ID: <51577.r182050021@nixpkgs.nixlore.dev>
+In-Reply-To: <51577@nixpkgs.nixlore.dev>
+References: <51577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51600#issuecomment-444710273
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51577#pullrequestreview-182050021
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you instead override pkgs here:
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/f17dd04f12a6eccdf613968efca38cfd0edfd2c0/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix#L11
+Skimmed through the changelog and tested this on my playground nextcloud instance :+1:
 
-So that 
-
-```
-builder = import ./extlinux-conf-builder.nix { pkgs = pkgs.buildPackages; };
-```
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
