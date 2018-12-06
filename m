@@ -1,35 +1,38 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pylint: 2.1.1 -> 2.2.2
-Date: Thu, 06 Dec 2018 20:14:30 +0000
-Message-ID: <51634@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python: astroid: 2.0.4 -> 2.1.0
+Date: Thu, 06 Dec 2018 20:14:31 +0000
+Message-ID: <51634.patch.ce728ce4960c@nixpkgs.nixlore.dev>
+In-Reply-To: <51634@nixpkgs.nixlore.dev>
+References: <51634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51634/commits/ce728ce4960cef3d9d5586206c2130d6542f8b70
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-pylint was failing some tests in `master` and thought to update it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/astroid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51634
-base-commit: 3861b9c19e755fcf02ac66579bb3d8da44033660
+diff --git a/pkgs/development/python-modules/astroid/default.nix b/pkgs/development/python-modules/astroid/default.nix
+index d773c08e189a..4cef66a5c2e9 100644
+--- a/pkgs/development/python-modules/astroid/default.nix
++++ b/pkgs/development/python-modules/astroid/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "astroid";
+-  version = "2.0.4";
++  version = "2.1.0";
+ 
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "c7013d119ec95eb626f7a2011f0b63d0c9a095df9ad06d8507b37084eada1a8d";
++    sha256 = "08hz675knh4294bancdapql392fmbjyimhbyrmfkz1ka7l035c1m";
+   };
+ 
+   # From astroid/__pkginfo__.py
