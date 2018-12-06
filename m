@@ -1,15 +1,28 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.5.0 -> 0.5.1
-Date: Thu, 06 Dec 2018 10:57:24 +0000
-Message-ID: <51615.c444832742@nixpkgs.nixlore.dev>
-In-Reply-To: <51615@nixpkgs.nixlore.dev>
-References: <51615@nixpkgs.nixlore.dev>
+Subject: meguca: fails to build
+Date: Thu, 06 Dec 2018 10:59:02 +0000
+Message-ID: <51616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51615#issuecomment-444832742
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51616
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build solc
+## Issue description
+
+build log: https://gist.github.com/Mic92/160e50a5c922d31696a4295253f6775d
+
+
+### Steps to reproduce
+
+happens on revision ae49c73644c05f1eaf8fbd5e88d0971e3dd6a8c5
+```
+$ nix-shell -p meguca
+```
+
+cc @chiiruno
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51616
