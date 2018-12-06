@@ -1,27 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qr-filetransfer: init at unstable-2018-10-22
-Date: Thu, 06 Dec 2018 04:28:30 +0000
-Message-ID: <51576.rc239324969@nixpkgs.nixlore.dev>
-In-Reply-To: <51576.patch.670036d3a72b@nixpkgs.nixlore.dev>
-References: <51576@nixpkgs.nixlore.dev> <51576.patch.670036d3a72b@nixpkgs.nixlore.dev>
+Subject: Re: chromium 71 backport to stable
+Date: Thu, 06 Dec 2018 04:31:59 +0000
+Message-ID: <51602.c444744993@nixpkgs.nixlore.dev>
+In-Reply-To: <51602@nixpkgs.nixlore.dev>
+References: <51602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51576#discussion_r239324969
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51602#issuecomment-444744993
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/qr-filetransfer/default.nix b/pkgs/tools/networking/qr-filetransfer/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/claudiodangelis/qr-filetransfer;
-> +    description = ''
-> +      Transfer files over wifi from your computer to your mobile
-> +      device by scanning a QR code without leaving the terminal
-> +    '';
-> +    longDescription = ''
-> +    qr-filetransfer binds a web server to the address of your Wi-Fi network
+> how much churn would adding clang 7 be in comparison of doing GCC patches?
 
-This should be indented.
+As you yourself probably remember, GCC patches are doable, if somewhat of a hassle, and how many more chromium releases could there be anyway, before next nixos stable? If we were to go that route, I'll be switching master back to gcc as well for now (sorry, @volth).
+
+OTOH, nixos is supposed to be good at stuff like doing a custom clang 7. What I don't know, though, is the impact on hydra and whether we can afford it.
