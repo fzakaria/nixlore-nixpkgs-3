@@ -1,43 +1,56 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "eburimu" <eburimu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.flake8-future-import: fix build on Python 3.7
-Date: Thu, 06 Dec 2018 00:42:14 +0000
-Message-ID: <51599.patch.8af15af15cab@nixpkgs.nixlore.dev>
-In-Reply-To: <51599@nixpkgs.nixlore.dev>
-References: <51599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] extlinux-conf: fix cross compilation
+Date: Thu, 06 Dec 2018 00:43:46 +0000
+Message-ID: <51600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51599/commits/8af15af15cab4bc6bdda1d272e008a818616c1e2
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51600
+X-GitHub-Login: eburimu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/flake8-future-import/default.nix    | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
-index eaed804245fa..c9cf3fe4ca84 100644
---- a/pkgs/development/python-modules/flake8-future-import/default.nix
-+++ b/pkgs/development/python-modules/flake8-future-import/default.nix
-@@ -1,4 +1,4 @@
--{ lib, fetchFromGitHub, buildPythonPackage, flake8, six }:
-+{ lib, fetchFromGitHub, buildPythonPackage, fetchpatch, flake8, six }:
- 
- buildPythonPackage rec {
-   pname = "flake8-future-import";
-@@ -12,6 +12,14 @@ buildPythonPackage rec {
-     sha256 = "00fpxa6g8cabybnciwnpsbg60zhgydc966jgwyyggw1pcg0frdqr";
-   };
- 
-+  patches = [
-+    # Add Python 3.7 support. Remove with the next release
-+    (fetchpatch {
-+      url = https://github.com/xZise/flake8-future-import/commit/cace194a44d3b95c9c1ed96640bae49183acca04.patch;
-+      sha256 = "17pkqnh035j5s5c53afs8bk49bq7lnmdwqp5k7izx7sw80z73p9r";
-+    })
-+  ];
-+
-   propagatedBuildInputs = [ flake8 six ];
- 
-   meta = {
+Fxs:
+```
+ 9049 Device                                                                                                                                                                                   Boot  Start     End Sectors  Size Id Type
+ 9050 /nix/store/5aj337b2ww0ccijwipfygwkffhpl1ll0-nixos-sd-image-19.03.git.7a135ae-armv7l-linux.img-armv7l-unknown-linux-gnueabihf/sd-image/nixos-sd-image-19.03.git.7a135ae-armv7l-linux.img1 *     16384  262143  245760  120M  b W95 FAT32
+ 9051 /nix/store/5aj337b2ww0ccijwipfygwkffhpl1ll0-nixos-sd-image-19.03.git.7a135ae-armv7l-linux.img-armv7l-unknown-linux-gnueabihf/sd-image/nixos-sd-image-19.03.git.7a135ae-armv7l-linux.img2      262144 7146431 6884288  3.3G 83 Linux
+ 9052 
+ 9053 The partition table has been altered.
+ 9054 Syncing disks.
+ 9055 6859712+0 records in
+ 9056 6859712+0 records out
+ 9057 3512172544 bytes (3.5 GB, 3.3 GiB) copied, 98.8709 s, 35.5 MB/s
+ 9058 mkfs.fat 4.1 (2017-01-24)
+ 9059 /nix/store/mcnr9b07b2dc4wp1v3d5h0dncbiapx13-extlinux-conf-builder.sh-armv7l-unknown-linux-gnueabihf: line 38: /nix/store/bf2mqh9w16cszj6p0s7xb1fa19j49hj6-coreutils-8.30-armv7l-unknown-linux-gnueabihf/bin/mkdir: cannot execute binary\
+       file: Exec format error
+ 9060 /nix/store/mcnr9b07b2dc4wp1v3d5h0dncbiapx13-extlinux-conf-builder.sh-armv7l-unknown-linux-gnueabihf: line 39: /nix/store/bf2mqh9w16cszj6p0s7xb1fa19j49hj6-coreutils-8.30-armv7l-unknown-linux-gnueabihf/bin/mkdir: cannot execute binary\
+       file: Exec format error
+ 9061 /nix/store/mcnr9b07b2dc4wp1v3d5h0dncbiapx13-extlinux-conf-builder.sh-armv7l-unknown-linux-gnueabihf: line 107: ./boot/extlinux/extlinux.conf.tmp.296: No such file or directory
+ 9062 /nix/store/mcnr9b07b2dc4wp1v3d5h0dncbiapx13-extlinux-conf-builder.sh-armv7l-unknown-linux-gnueabihf: line 117: ./boot/extlinux/extlinux.conf.tmp.296: No such file or directory
+ 9063 /nix/store/mcnr9b07b2dc4wp1v3d5h0dncbiapx13-extlinux-conf-builder.sh-armv7l-unknown-linux-gnueabihf: line 132: /nix/store/bf2mqh9w16cszj6p0s7xb1fa19j49hj6-coreutils-8.30-armv7l-unknown-linux-gnueabihf/bin/mv: cannot execute binary f\
+      ile: Exec format error
+ 9064 Copying bootcode.bin
+
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51600
+base-commit: 6ba8d37de9a193999fb0707f968f27c5e582618f
