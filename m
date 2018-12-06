@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nginx: do not run anything as root
-Date: Thu, 06 Dec 2018 10:49:04 +0000
-Message-ID: <51551.rc239406906@nixpkgs.nixlore.dev>
+Date: Thu, 06 Dec 2018 10:58:09 +0000
+Message-ID: <51551.rc239409662@nixpkgs.nixlore.dev>
 In-Reply-To: <51551.rc238995549@nixpkgs.nixlore.dev>
 References: <51551@nixpkgs.nixlore.dev> <51551.rc238995549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239406906
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51551#discussion_r239409662
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,5 @@ Content-Transfer-Encoding: 8bit
 > +        # make sure the nginx user/group can write to them.
 > +        chown -R ${cfg.user}:${cfg.group} ${cfg.stateDir}
 
-It was a mistake to expose `preStart` as an option in https://github.com/NixOS/nixpkgs/pull/48875 in the first place. Now we have to do ugly workarounds.
+My prestart scripts normal worked, not ugly. 
+nginx -t running from root incorrectly sets permissions log
