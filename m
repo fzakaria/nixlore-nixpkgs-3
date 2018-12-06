@@ -1,35 +1,37 @@
-From: "spencerjanssen" <spencerjanssen@users.noreply.github.com>
+From: "Spencer Janssen" <spencerjanssen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] btrfs-progs: 4.19 -> 4.19.1
-Date: Thu, 06 Dec 2018 21:20:51 +0000
-Message-ID: <51638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrfs-progs: 4.19 -> 4.19.1
+Date: Thu, 06 Dec 2018 21:20:52 +0000
+Message-ID: <51638.patch.67aa6cd87772@nixpkgs.nixlore.dev>
+In-Reply-To: <51638@nixpkgs.nixlore.dev>
+References: <51638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51638/commits/67aa6cd8777206bede8d9ded039f540773d8ece4
 X-GitHub-Login: spencerjanssen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Snapper fails to build with btrfs-progs 4.19.  See openSUSE/snapper#459 and https://www.mail-archive.com/linux-btrfs@vger.kernel.org/msg82954.html
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)).  Ran nixos/tests/snapper.nix
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes build of snapper
 ---
+ pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51638
-base-commit: cc8deff2d45715cb52bfcba5823097ec8a456568
+diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+index 252f25ad8fa8..8f3d41e8f4e9 100644
+--- a/pkgs/tools/filesystems/btrfs-progs/default.nix
++++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "btrfs-progs-${version}";
+-  version = "4.19";
++  version = "4.19.1";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
+-    sha256 = "0jd3bsg3117ysr82n03w33sqw1g9z1ciixcxrwgp90yghvjzp4fm";
++    sha256 = "1f7gpk9206ph081fr0af8k57i58zjb03xwd8k69177a7rzsjmn04";
+   };
+ 
+   nativeBuildInputs = [
