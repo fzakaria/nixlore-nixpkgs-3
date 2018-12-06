@@ -1,47 +1,43 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nix@autogeree.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: add armv7a-linux system
-Date: Thu, 06 Dec 2018 17:07:33 +0000
-Message-ID: <51628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: add armv7a-linux system
+Date: Thu, 06 Dec 2018 17:07:34 +0000
+Message-ID: <51628.patch.3168e858336e@nixpkgs.nixlore.dev>
+In-Reply-To: <51628@nixpkgs.nixlore.dev>
+References: <51628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51628/commits/3168e858336e2ad76ac1faab6f3ff96ae92f8766
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-When building `nix` for ARM like this:
-```
-nix build nixpkgs.pkgsCross.armv7l-hf-multiplatform.nix
-```
-And installing it on a Cubieboard2, using https://github.com/NixOS/nixpkgs/pull/51626 .
-One gets an `"armv7a-linux"` system, not an `"armv7l-linux"`.
-```
-% nix-instantiate --eval -E "(import <nixpkgs> {}).system"
-"armv7a-linux"
-```
-I don't know the difference, nor the meaning of this "a" (maybe "android"?),
-which maybe comes from `armv7l-hf-multiplatform.gcc.arch = "armv7-a"` in  `lib/systems/platforms.nix`.
-This patch treats `"armv7a-linux"` like `"armv7l-linux"` in order to let nixpkgs find `libc` in nixpkgs:
-```
-% nix-instantiate --eval -E "(import <nixpkgs> {}).stdenv.cc.libc.name"
-"glibc-2.27"
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/default.nix       | 1 +
+ pkgs/stdenv/linux/default.nix | 1 +
+ 2 files changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51628
-base-commit: a74c463a4582c3a7687cf1311eca80b2c67a3071
+diff --git a/pkgs/stdenv/default.nix b/pkgs/stdenv/default.nix
+index 210e0439c0b8..b70391cbd3ed 100644
+--- a/pkgs/stdenv/default.nix
++++ b/pkgs/stdenv/default.nix
+@@ -43,6 +43,7 @@ in
+     "x86_64-linux" = stagesLinux;
+     "armv5tel-linux" = stagesLinux;
+     "armv6l-linux" = stagesLinux;
++    "armv7a-linux" = stagesLinux;
+     "armv7l-linux" = stagesLinux;
+     "aarch64-linux" = stagesLinux;
+     "mipsel-linux" = stagesLinux;
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index b29a96314d2c..d3c5a6a6b87a 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -13,6 +13,7 @@
+       "x86_64-linux" = import ./bootstrap-files/x86_64.nix;
+       "armv5tel-linux" = import ./bootstrap-files/armv5tel.nix;
+       "armv6l-linux" = import ./bootstrap-files/armv6l.nix;
++      "armv7a-linux" = import ./bootstrap-files/armv7l.nix;
+       "armv7l-linux" = import ./bootstrap-files/armv7l.nix;
+       "aarch64-linux" = import ./bootstrap-files/aarch64.nix;
+       "mipsel-linux" = import ./bootstrap-files/loongson2f.nix;
