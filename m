@@ -1,15 +1,16 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Compass is missing ruby dependency
-Date: Thu, 06 Dec 2018 16:14:21 +0000
-Message-ID: <38688.c444928489@nixpkgs.nixlore.dev>
-In-Reply-To: <38688@nixpkgs.nixlore.dev>
-References: <38688@nixpkgs.nixlore.dev>
+Subject: Re: Google cloud image for 18.03 is not public.
+Date: Thu, 06 Dec 2018 20:29:50 +0000
+Message-ID: <38623.c445018846@nixpkgs.nixlore.dev>
+In-Reply-To: <38623@nixpkgs.nixlore.dev>
+References: <38623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38688#issuecomment-444928489
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/38623#issuecomment-445018846
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I can't get compass to run because of #15676, it seems to pull in ruby just fine for me as well.
+https://github.com/NixOS/nixpkgs/issues/50259 (25 days ago) mentions an image from May 29 currently being present, after these comments, but still quite old, and for 18.03, 18.09 is still missing.
+Closing this issue in favour of https://github.com/NixOS/nixpkgs/issues/50259 .
