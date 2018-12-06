@@ -1,35 +1,33 @@
-From: "Tyler Mauthe" <me@tylermauthe.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: 1.13.9.5456 -> 1.14.0.5470
-Date: Thu, 06 Dec 2018 05:31:41 +0000
-Message-ID: <51608.patch.b269c6c4d8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <51608@nixpkgs.nixlore.dev>
-References: <51608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: make libXcursor available at runtime for non-GTK builds
+Date: Thu, 06 Dec 2018 05:49:03 +0000
+Message-ID: <51609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51608/commits/b269c6c4d8e2361510c48bfc7ebdfa0267e5cd62
-X-GitHub-Login: terraboops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51609
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/plex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/plex/default.nix b/pkgs/servers/plex/default.nix
-index 4e783f3a507e..9561af537e30 100644
---- a/pkgs/servers/plex/default.nix
-+++ b/pkgs/servers/plex/default.nix
-@@ -6,9 +6,9 @@
- let
-   plexPass = throw "Plex pass has been removed at upstream's request; please unset nixpkgs.config.plex.pass";
-   plexpkg = if enablePlexPass then plexPass else {
--    version = "1.13.9.5456";
--    vsnHash = "ecd600442";
--    sha256 = "6d1125d4e6eaa94a84f8c600230b867c2d0764644adbc959a96433b8fc210b61";
-+    version = "1.14.0.5470";
-+    vsnHash = "9d51fdfaa";
-+    sha256 = "cf547d286c731e98b19b70954f2777653fe77c30c329faab260c460374984010";
-   };
- 
- in stdenv.mkDerivation rec {
+libX11 dynamically loads libXcursor at runtime, but only if the loader knows how to find it.  This fixes mouse cursor sizes & themes for X11 emacs builds that do not use GTK.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51609
+base-commit: ae49c73644c05f1eaf8fbd5e88d0971e3dd6a8c5
