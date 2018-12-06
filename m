@@ -1,33 +1,40 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "Moritz Ulrich" <moritz@tarn-vedra.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages: Regenerate
-Date: Thu, 06 Dec 2018 10:14:09 +0000
-Message-ID: <51613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages: Regenerate and fix azure-cli
+Date: Thu, 06 Dec 2018 10:14:10 +0000
+Message-ID: <51613.patch.6d21e8d36115@nixpkgs.nixlore.dev>
+In-Reply-To: <51613@nixpkgs.nixlore.dev>
+References: <51613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51613/commits/6d21e8d361157697dfe870f90eddceacecc3e576
 X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Regenerates the `nixpkgs` NodeJS set (and updates all dependencies
+internally).
 
-###### Things done
+Also, the `azure-cli` package doesn't build with NodeJS 10, so now
+NodeJS 8 is used for `azure-cli`.
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Maximilian Bosch <maximilian@mbosch.me>
 ---
+ .../node-packages/node-packages-v10.json      |    1 -
+ .../node-packages/node-packages-v10.nix       | 3041 +++--------------
+ .../node-packages/node-packages-v6.nix        |   16 +-
+ .../node-packages/node-packages-v8.json       |    1 +
+ .../node-packages/node-packages-v8.nix        | 1936 ++++++++++-
+ pkgs/top-level/all-packages.nix               |    2 +-
+ 6 files changed, 2499 insertions(+), 2498 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51613
-base-commit: 92465e9f94bf68216401275e0a21e05e9eaa5865
+[nixlore: this patch is 266909 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v10.json b/pkgs/development/node-packages/node-packages-v10.json
+diff --git a/pkgs/development/node-packages/node-packages-v10.nix b/pkgs/development/node-packages/node-packages-v10.nix
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+diff --git a/pkgs/development/node-packages/node-packages-v8.json b/pkgs/development/node-packages/node-packages-v8.json
+diff --git a/pkgs/development/node-packages/node-packages-v8.nix b/pkgs/development/node-packages/node-packages-v8.nix
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6d21e8d361157697dfe870f90eddceacecc3e576.patch
