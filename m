@@ -1,108 +1,92 @@
 From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] podman: init at 0.11.1.1
-Date: Thu, 06 Dec 2018 17:03:22 +0000
-Message-ID: <51627.patch.b5eda4cccc2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] podman: add patch from containers/libpod#1977
+Date: Thu, 06 Dec 2018 17:03:23 +0000
+Message-ID: <51627.patch.a97b42511f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <51627@nixpkgs.nixlore.dev>
 References: <51627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627/commits/b5eda4cccc2dccdb0b38e04d9bfdd9f2f80b0929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627/commits/a97b42511f8a7eb0f85fa18d49f1ec8531fbd859
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-podman is a binary build from libpod : libpod is a library used to
-create container pods. podman aims to be *almost* compatible with the
-docker cli but doesn't require a docker daemon.
+Removes the `-i` from the `go build` commands. Once the PR is merged
+and released, this patch won't be required anymore.
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 ---
- .../virtualization/podman/conmon.nix          |  2 +-
- .../virtualization/podman/default.nix         | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 3 files changed, 52 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/virtualization/podman/default.nix
+ ...i-in-go-build-with-go-1.10-and-above.patch | 49 +++++++++++++++++++
+ .../virtualization/podman/default.nix         |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/applications/virtualization/podman/0001-No-need-to-use-i-in-go-build-with-go-1.10-and-above.patch
 
-diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
-index 0d29bf33a562..42907bc84ba8 100644
---- a/pkgs/applications/virtualization/podman/conmon.nix
-+++ b/pkgs/applications/virtualization/podman/conmon.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/virtualization/podman/0001-No-need-to-use-i-in-go-build-with-go-1.10-and-above.patch b/pkgs/applications/virtualization/podman/0001-No-need-to-use-i-in-go-build-with-go-1.10-and-above.patch
+new file mode 100644
+index 000000000000..e2305bd80a54
+--- /dev/null
++++ b/pkgs/applications/virtualization/podman/0001-No-need-to-use-i-in-go-build-with-go-1.10-and-above.patch
+@@ -0,0 +1,49 @@
++From 0b0096382c8346d463ce019714fcc46256bc4af3 Mon Sep 17 00:00:00 2001
++From: Vincent Demeester <vdemeest@redhat.com>
++Date: Tue, 11 Dec 2018 15:26:01 +0100
++Subject: [PATCH] No need to use `-i` in go build (with go 1.10 and above)
++MIME-Version: 1.0
++Content-Type: text/plain; charset=UTF-8
++Content-Transfer-Encoding: 8bit
++
++> The go build command now maintains a cache of recently built
++  packages, separate from the installed packages in $GOROOT/pkg or
++  $GOPATH/pkg. The effect of the cache should be to speed builds that
++  do not explicitly install packages or when switching between
++  different copies of source code (for example, when changing back and
++  forth between different branches in a version control system). The
++  old advice to add the -i flag for speed, as in go build -i or go
++  test -i, is no longer necessary: builds run just as fast without -i.
++
++This should also fix podman builds for NixOS, snap-installed go, …
++
++Signed-off-by: Vincent Demeester <vdemeest@redhat.com>
++---
++ Makefile | 4 ++--
++ 1 file changed, 2 insertions(+), 2 deletions(-)
++
++diff --git a/Makefile b/Makefile
++index f99aaaec..55f34bcc 100644
++--- a/Makefile
+++++ b/Makefile
++@@ -108,7 +108,7 @@ test/goecho/goecho: .gopathok $(wildcard test/goecho/*.go)
++ 	$(GO) build -ldflags '$(LDFLAGS)' -o $@ $(PROJECT)/test/goecho
++ 
++ podman: .gopathok $(PODMAN_VARLINK_DEPENDENCIES)
++-	$(GO) build -i -ldflags '$(LDFLAGS_PODMAN)' -tags "$(BUILDTAGS)" -o bin/$@ $(PROJECT)/cmd/podman
+++	$(GO) build -ldflags '$(LDFLAGS_PODMAN)' -tags "$(BUILDTAGS)" -o bin/$@ $(PROJECT)/cmd/podman
++ 
++ local-cross: $(CROSS_BUILD_TARGETS)
++ 
++@@ -116,7 +116,7 @@ bin/podman.cross.%: .gopathok
++ 	TARGET="$*"; \
++ 	GOOS="$${TARGET%%.*}" \
++ 	GOARCH="$${TARGET##*.}" \
++-	$(GO) build -i -ldflags '$(LDFLAGS_PODMAN)' -tags '$(BUILDTAGS_CROSS)' -o "$@" $(PROJECT)/cmd/podman
+++	$(GO) build -ldflags '$(LDFLAGS_PODMAN)' -tags '$(BUILDTAGS_CROSS)' -o "$@" $(PROJECT)/cmd/podman
++ 
++ python:
++ ifdef HAS_PYTHON3
++-- 
++2.19.1
++
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index b4c160bc8961..a96dcb330a7c 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation rec {
+     go btrfs-progs libseccomp gpgme lvm2
    ];
  
-   installPhase = ''
--    install -D -m 755 bin/conmon $out/bin/conmon
-+    install -D -m 555 bin/conmon $out/bin/conmon
-   '';
- 
-   meta = {
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-new file mode 100644
-index 000000000000..b4c160bc8961
---- /dev/null
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, fetchFromGitHub, removeReferencesTo, pkgconfig
-+, go, gpgme, lvm2, btrfs-progs, libseccomp
-+}:
++  patches = [ ./0001-No-need-to-use-i-in-go-build-with-go-1.10-and-above.patch ];
 +
-+with lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "podman-${version}";
-+  version = "0.11.1.1";
-+  src = fetchFromGitHub {
-+    owner = "containers";
-+    repo = "libpod";
-+    rev = "v${version}";
-+    sha256 = "18r7jasaf18cbraf5v2fl96hs47d3ivjq82pivw9knbwafsscg64";
-+  };
-+  
-+  # Optimizations break compilation of libseccomp c bindings
-+  hardeningDisable = [ "fortify" ];
-+  nativeBuildInputs = [ pkgconfig removeReferencesTo ];
-+  
-+  buildInputs = [
-+    go btrfs-progs libseccomp gpgme lvm2
-+  ];
-+
-+  buildPhase = ''
-+    patchShebangs .
-+    mkdir -p .gopath/src/github.com/containers
-+    ln -sf $PWD .gopath/src/github.com/containers/libpod
-+    ln -sf $PWD/vendor/github.com/varlink .gopath/src/github.com/varlink
-+    export GOPATH="$PWD/.gopath:$GOPATH"
-+    make binaries
-+  '';
-+  
-+  installPhase = ''
-+    install -Dm555 bin/podman $out/bin/podman
-+  '';
-+  
-+  preFixup = ''
-+    find $out -type f -exec remove-references-to -t ${go} -t ${stdenv.cc.cc} -t ${stdenv.glibc.dev} '{}' +
-+  '';
-+
-+  meta = {
-+    homepage = https://podman.io/;
-+    description = "A program for managing pods, containers and container images";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ vdemeester ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5845034781a9..13dfa2d3c540 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4966,7 +4966,9 @@ in
- 
-   podiff = callPackage ../tools/text/podiff { };
- 
-+  podman = callPackage ../applications/virtualization/podman { };
-   conmon = callPackage ../applications/virtualization/podman/conmon.nix { };
-+
-   pod2mdoc = callPackage ../tools/misc/pod2mdoc { };
- 
-   poedit = callPackage ../tools/text/poedit { };
+   buildPhase = ''
+     patchShebangs .
+     mkdir -p .gopath/src/github.com/containers
