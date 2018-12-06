@@ -1,39 +1,56 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.python-lz4: 2.1.0 -> 2.1.2
-Date: Thu, 06 Dec 2018 02:27:53 +0000
-Message-ID: <51603.patch.be94ca4ada66@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mozlz4a: replace lz4 alias with proper name
+Date: Thu, 06 Dec 2018 02:27:54 +0000
+Message-ID: <51603.patch.c217d67be3f0@nixpkgs.nixlore.dev>
 In-Reply-To: <51603@nixpkgs.nixlore.dev>
 References: <51603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51603/commits/be94ca4ada66eef0850e3484b0c02db3607a7632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51603/commits/c217d67be3f0919bf471143d8b7c37a2ede970bc
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+lz4 used to package the same package as python-lz4, then lz4 was
+removed and became an alias to python-lz4
 ---
- pkgs/development/python-modules/python-lz4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/mozlz4a/default.nix | 5 +++--
+ pkgs/top-level/all-packages.nix            | 4 +---
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lz4/default.nix b/pkgs/development/python-modules/python-lz4/default.nix
-index df95ce50a80c..544d8f6254d6 100644
---- a/pkgs/development/python-modules/python-lz4/default.nix
-+++ b/pkgs/development/python-modules/python-lz4/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/tools/compression/mozlz4a/default.nix b/pkgs/tools/compression/mozlz4a/default.nix
+index abd094836664..ce2aa9520d67 100644
+--- a/pkgs/tools/compression/mozlz4a/default.nix
++++ b/pkgs/tools/compression/mozlz4a/default.nix
+@@ -1,4 +1,5 @@
+-{stdenv, fetchurl, python3, pylz4}:
++{ stdenv, fetchurl, python3 }:
++
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "mozlz4a";
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+     chmod a+x "$out/bin/mozlz4a"
+   '';
  
- buildPythonPackage rec {
-   pname = "python-lz4";
--  version = "2.1.0";
-+  version = "2.1.2";
+-  buildInputs = [ pylz4 python3 ];
++  buildInputs = [ python3 python3.pkgs.python-lz4 ];
  
-   # get full repository inorder to run tests
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1vjfplj37jcw1mf8l810dv76dx0raia3ylgyfy7sfsb3g17brjq6";
-+    sha256 = "1kzzdfkrq9nnlh0wssa6ccncvv0sk4wmhivhgyndjxz6d6przl5d";
-   };
+   meta = {
+     inherit version;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3650e3bcb852..962f2ed34556 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1693,9 +1693,7 @@ in
  
-   buildInputs = [ setuptools_scm pkgconfig pytestrunner ];
+   mongodb-tools = callPackage ../tools/misc/mongodb-tools { };
+ 
+-  mozlz4a = callPackage ../tools/compression/mozlz4a {
+-    pylz4 = python3Packages.lz4;
+-  };
++  mozlz4a = callPackage ../tools/compression/mozlz4a { };
+ 
+   msr-tools = callPackage ../os-specific/linux/msr-tools { };
+ 
