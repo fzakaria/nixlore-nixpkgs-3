@@ -1,39 +1,41 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundix: 2.4.0 -> 2.4.1
-Date: Fri, 07 Dec 2018 13:18:49 +0000
-Message-ID: <51660.patch.08e2ce206635@nixpkgs.nixlore.dev>
-In-Reply-To: <51660@nixpkgs.nixlore.dev>
-References: <51660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test: set machines fqdn in /etc/hosts
+Date: Fri, 07 Dec 2018 13:33:20 +0000
+Message-ID: <51661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51660/commits/08e2ce2066354824cc93b3eb861bcd2e8d914c4f
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51661
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #51656
----
- pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index d0782513c759..45be83f6ebee 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -6,13 +6,13 @@ buildRubyGem rec {
- 
-   name = "${gemName}-${version}";
-   gemName = "bundix";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "manveru";
-     repo = "bundix";
-     rev = version;
--    sha256 = "1lq8nday6031mj7ivnk2wd47v2smz6frnb8xh2yhyhpld045v1rz";
-+    sha256 = "175qmv7dj7v50v71b78dzn5pb4a35ml6p15asks9q1rrlkz0n4gn";
-   };
- 
-   buildInputs = [ ruby bundler ];
+The contents in `/etc/hosts` should follow the format `<ip> <fqdn> [<alias>, ...]`
+
+IMO, if a domain is configured for the machine, `machine.domain` should be resolvable and not just `machine`.
+
+It also help in test cases with multiple VMs where applications are using fqdn name to talk to each other.
+
+I don't think this change will have some impact on existing tests but to be sure it would require to run them all. (not sure how to do that either) WDYT ?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51661
+base-commit: cb2a447c510848c925977c0ecc440eef7443c12f
