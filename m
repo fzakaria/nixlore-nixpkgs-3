@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] podman: init at 1.0.0
-Date: Fri, 07 Dec 2018 17:45:32 +0000
-Message-ID: <51627.rc239890259@nixpkgs.nixlore.dev>
-In-Reply-To: <51627.patch.b5eda4cccc2d@nixpkgs.nixlore.dev>
-References: <51627@nixpkgs.nixlore.dev> <51627.patch.b5eda4cccc2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: Regenerate
+Date: Fri, 07 Dec 2018 17:48:26 +0000
+Message-ID: <51613.c445311048@nixpkgs.nixlore.dev>
+In-Reply-To: <51613@nixpkgs.nixlore.dev>
+References: <51613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#discussion_r239890259
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51613#issuecomment-445311048
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/podman/conmon.nix b/pkgs/applications/virtualization/podman/conmon.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkgconfig ];
-> +  buildInputs = [
-> +    glib
-> +  ];
-> +
-> +  installPhase = ''
-> +    install -D -m 755 bin/conmon $out/bin/conmon
-
-We are writing to the store so we can set `-m555` from the beginning.
+Latest commit moves `azure-cli` to `node--packages-v8.json` and regenerates the package set.
