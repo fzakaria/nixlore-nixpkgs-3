@@ -1,34 +1,38 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vaapi-intel: added missing library libXfixes for x11
-Date: Fri, 07 Dec 2018 18:58:20 +0000
-Message-ID: <51676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vaapi-intel: added missing library libXfixes for x11
+Date: Fri, 07 Dec 2018 18:58:21 +0000
+Message-ID: <51676.patch.7e57b76fdbd5@nixpkgs.nixlore.dev>
+In-Reply-To: <51676@nixpkgs.nixlore.dev>
+References: <51676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51676/commits/7e57b76fdbd578654b13dcc4e7bee370315d13b6
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since vaapi-intel 2.0 libXfixes is also needed to get windowing system x11.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/vaapi-intel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51676
-base-commit: 716a38d015a85f5b79d7358ef4bbfe429d5014b5
+diff --git a/pkgs/development/libraries/vaapi-intel/default.nix b/pkgs/development/libraries/vaapi-intel/default.nix
+index 70ee61aecd3b..7b88f5493d4b 100644
+--- a/pkgs/development/libraries/vaapi-intel/default.nix
++++ b/pkgs/development/libraries/vaapi-intel/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, gnum4, pkgconfig, python2
+-, intel-gpu-tools, libdrm, libva, libX11, libGL, wayland, libXext
++, intel-gpu-tools, libdrm, libva, libX11, libGL, wayland, libXext, libXfixes
+ , enableHybridCodec ? false, vaapi-intel-hybrid
+ }:
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook gnum4 pkgconfig python2 ];
+ 
+-  buildInputs = [ intel-gpu-tools libdrm libva libX11 libXext libGL wayland ]
++  buildInputs = [ intel-gpu-tools libdrm libva libX11 libXext libXfixes libGL wayland ]
+     ++ stdenv.lib.optional enableHybridCodec vaapi-intel-hybrid;
+ 
+   enableParallelBuilding = true;
