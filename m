@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockertools buildImage: support new-style image specs
-Date: Fri, 07 Dec 2018 06:21:36 +0000
-Message-ID: <51528.r182562700@nixpkgs.nixlore.dev>
-In-Reply-To: <51528@nixpkgs.nixlore.dev>
-References: <51528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skhd: 0.2.2 -> 0.3.0
+Date: Fri, 07 Dec 2018 08:03:45 +0000
+Message-ID: <51549.c445153759@nixpkgs.nixlore.dev>
+In-Reply-To: <51549@nixpkgs.nixlore.dev>
+References: <51549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51528#pullrequestreview-182562700
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51549#issuecomment-445153759
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+Many thanks @yurrriq
