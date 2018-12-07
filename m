@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cyrus-sasl: Remove private libs from .la files (fixes spice build)
-Date: Fri, 07 Dec 2018 10:25:41 +0000
-Message-ID: <51651.rc239759446@nixpkgs.nixlore.dev>
-In-Reply-To: <51651.patch.ab984d24b0b8@nixpkgs.nixlore.dev>
-References: <51651@nixpkgs.nixlore.dev> <51651.patch.ab984d24b0b8@nixpkgs.nixlore.dev>
+Date: Fri, 07 Dec 2018 10:25:56 +0000
+Message-ID: <51651.rc239759525@nixpkgs.nixlore.dev>
+In-Reply-To: <51651.rc239759446@nixpkgs.nixlore.dev>
+References: <51651@nixpkgs.nixlore.dev> <51651.rc239759446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651#discussion_r239759446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651#discussion_r239759525
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        substituteInPlace $f --replace "${openssl.dev}/lib" "${openssl.out}/lib"
 > +      sed -i $f -e 's,-lresolv\|-lgssapi_krb5\|-lkrb5\|-lk5crypto\|-lcom_err,,g'
 
-Why do you remove libresolv?
+And what is `libcom_err`?
