@@ -1,69 +1,43 @@
-From: "Philipp Middendorf" <middendorf@plapadoo.de>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pro-office-calculator: init at 1.0.6
-Date: Fri, 07 Dec 2018 19:04:57 +0000
-Message-ID: <51677.patch.cd075e50452a@nixpkgs.nixlore.dev>
-In-Reply-To: <51677@nixpkgs.nixlore.dev>
-References: <51677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bash: set title in PS1
+Date: Fri, 07 Dec 2018 19:48:24 +0000
+Message-ID: <51678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51677/commits/cd075e50452a9214a3e7527c958ea0d81ca6bf64
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51678
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/pro-office-calculator/default.nix | 30 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/games/pro-office-calculator/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/games/pro-office-calculator/default.nix b/pkgs/games/pro-office-calculator/default.nix
-new file mode 100644
-index 000000000000..f7eebea75630
---- /dev/null
-+++ b/pkgs/games/pro-office-calculator/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, fetchFromGitHub, tinyxml-2, cmake, qtbase, qtmultimedia, fetchpatch }:
-+stdenv.mkDerivation rec {
-+  version = "1.0.6";
-+  name = "pro-office-calculator-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner  = "RobJinman";
-+    repo   = "pro_office_calc";
-+    rev    = "v${version}";
-+    sha256 = "1irgch6cbc2f8il1zh8qf98m43h41hma80dxzz9c7xvbvl99lybd";
-+  };
-+
-+  buildInputs = [ qtbase qtmultimedia tinyxml-2 ];
-+
-+  # This fixes a bug resulting in "illegal instruction"
-+  patches = [(fetchpatch {
-+    url = https://github.com/RobJinman/pro_office_calc/commit/806180d69d4af6b3183873f471c57bfdaf529560.patch;
-+    sha256 = "1rcdjy233yf3kv4v18c82jyg08dykj2qspvg08n5b3bir870sbxz";
-+  })];
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Just an ordinary calculator. Nothing to see here...";
-+    homepage = http://proofficecalculator.com/;
-+    maintainers = [ maintainers.pmiddend ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ebb6f6f7b48..a4ddfce10e65 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4446,6 +4446,8 @@ in
- 
-   pnmixer = callPackage ../tools/audio/pnmixer { };
- 
-+  pro-office-calculator = libsForQt5.callPackage ../games/pro-office-calculator { };
-+
-   pulsemixer = callPackage ../tools/audio/pulsemixer { };
- 
-   pwsafe = callPackage ../applications/misc/pwsafe { };
+Before:
+
+![before](https://user-images.githubusercontent.com/1643293/49669214-bf263200-fa71-11e8-8871-84d8bfb8bb10.png)
+
+After:
+
+![after](https://user-images.githubusercontent.com/1643293/49669222-c6e5d680-fa71-11e8-8af8-4a0a326b8137.png)
+
+This is the default behavior on Debian. It helps to differentiate between different NixOS systems (when some windows run SSH) and between different local paths, while also properly integrating with Vim's `set title`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51678
+base-commit: 716a38d015a85f5b79d7358ef4bbfe429d5014b5
