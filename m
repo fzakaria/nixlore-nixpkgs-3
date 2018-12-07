@@ -1,91 +1,43 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot depend on pytorch + CUDA in sandboxed build
-Date: Fri, 07 Dec 2018 18:04:23 +0000
-Message-ID: <51671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-validation-layers: 1.1.82.0 -> 1.1.85.0
+Date: Fri, 07 Dec 2018 18:24:42 +0000
+Message-ID: <51672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51671
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This requires knock-on upgrades for glslang and spirv-tools.
 
-Sandboxed builds cannot depend on pytorch + CUDA, or their build fails with:
+I have also made the validation layers easier to use:
+- library files identified by layer definitions now use absolute paths
+- a VK_LAYER_PATH environment variable is set
 
-```
-    from torch._C import *
-ImportError: /nix/store/qbphwmip0jymg66csbm322i63xx10azd-python3.7-pytorch-0.4.1/lib/python3.7/site-packages/torch/_C.cpython-37m-x86_64-linux-gnu.so: undefined symbol: nvrtcGetProgramLogSize
+Previously, one would have to modify LD_LIBRARY_PATH or install the
+derivation in a known location for vulkan-loader to find relevant
+files. These changes make using validation layers in a nix-shell work automatically.
 
-```
+###### Motivation for this change
 
-### Steps to reproduce
+###### Things done
 
-`default.nix`:
-
-```
-let
-  overlay = self: super: {
-    python3 = super.python3.override {
-      packageOverrides = self: super: {
-        hello = super.callPackage ./hello.nix {};
-      };
-    };
-  };
-
-  pkgs = import ~/Documents/code/nixpkgs {
-    overlays = [ overlay ];
-    config = { allowUnfree = true; cudaSupport = true; };
-  };
-
-in pkgs.python3.pkgs.hello
-```
-
-`setup.py`:
-
-```
-from setuptools import setup
-
-setup(
-    name="hello",
-    install_requires=["torch"],
-)
-```
-
-`hello.nix`:
-```
-{ buildPythonPackage, pytest, pytorch, cudatoolkit, tree }:
-
-buildPythonPackage {
-  name = "hello";
-  src = ./.;
-
-  buildInputs = [ tree ];
-  propagatedBuildInputs = [ pytorch cudatoolkit ];
-  checkInputs = [ pytest ];
-  doCheck = true;
-  checkPhase = ''
-    python3 -c "import torch"
-  '';
-}
-```
-
-In this folder, running `nix-shell --command 'python3 -c "import torch"'` is OK, but `nix build` gives the error described above.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.2, NixOS, 19.03pre159472.80738ed9dc0 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(kai): `""`
- - channels(root): `"nixos-19.03pre159472.80738ed9dc0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51671
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51672
+base-commit: 1f739a8810b13535373eaf2f6462cf37906bae94
