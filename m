@@ -1,34 +1,36 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoom-us: 2.5.146186.1130 -> 2.6.146750.1204
-Date: Fri, 07 Dec 2018 14:16:40 +0000
-Message-ID: <51662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoom-us: 2.5.146186.1130 -> 2.6.146750.1204
+Date: Fri, 07 Dec 2018 14:16:41 +0000
+Message-ID: <51662.patch.8b3949d989f1@nixpkgs.nixlore.dev>
+In-Reply-To: <51662@nixpkgs.nixlore.dev>
+References: <51662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51662/commits/8b3949d989f195df77c856bd0acf8a3ea1eb2f3e
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51662
-base-commit: cb2a447c510848c925977c0ecc440eef7443c12f
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index 069d37a4c7f1..f8232f053eb1 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -13,11 +13,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
+ let
+   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
+ 
+-  version = "2.5.146186.1130";
++  version = "2.6.146750.1204";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
+-      sha256 = "1644xs7xg8a27xg7bgb7856hvlvfh2lin749alds782i52p9rsjr";
++      sha256 = "18cpl1ggyw6nf9r85jqn0cq9j7qrhxfy6nah2qqs5bqj84dqhsrg";
+     };
+   };
+ 
