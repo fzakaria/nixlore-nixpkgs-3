@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaapi-intel: added missing library libXfixes for x11
-Date: Fri, 07 Dec 2018 21:41:30 +0000
-Message-ID: <51676.c445374360@nixpkgs.nixlore.dev>
-In-Reply-To: <51676@nixpkgs.nixlore.dev>
-References: <51676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] polkit: add patch for CVE-2018-19788
+Date: Fri, 07 Dec 2018 21:42:30 +0000
+Message-ID: <51675.c445374610@nixpkgs.nixlore.dev>
+In-Reply-To: <51675@nixpkgs.nixlore.dev>
+References: <51675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51676#issuecomment-445374360
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51675#issuecomment-445374610
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build vaapiIntel
+(backport of #51673)
