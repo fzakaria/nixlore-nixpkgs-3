@@ -1,13 +1,13 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llpp: 2018-03-02 -> 30
-Date: Fri, 07 Dec 2018 00:48:31 +0000
-Message-ID: <51313.rc239666241@nixpkgs.nixlore.dev>
-In-Reply-To: <51313.patch.3f1e222a8b5e@nixpkgs.nixlore.dev>
-References: <51313@nixpkgs.nixlore.dev> <51313.patch.3f1e222a8b5e@nixpkgs.nixlore.dev>
+Date: Fri, 07 Dec 2018 01:01:24 +0000
+Message-ID: <51313.rc239668151@nixpkgs.nixlore.dev>
+In-Reply-To: <51313.rc239666241@nixpkgs.nixlore.dev>
+References: <51313@nixpkgs.nixlore.dev> <51313.rc239666241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51313#discussion_r239666241
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51313#discussion_r239668151
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sed -i -e 's+-L\$srcdir/mupdf/build/native ++' build.sh
 > +    sed -i -e 's+test -d "$mudir" || die muPDF not found, consult $(dirname $0)/BUILDING++' build.bash
 
-Use sed's `d` command instead of `s`?
+Updated 👍
