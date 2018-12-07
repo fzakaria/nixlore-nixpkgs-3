@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scrcpy: 1.3 -> 1.5
-Date: Fri, 07 Dec 2018 02:28:45 +0000
-Message-ID: <51427.c445101375@nixpkgs.nixlore.dev>
-In-Reply-To: <51427@nixpkgs.nixlore.dev>
-References: <51427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.javalib: 2.3.5 -> 3.0; ocamlPackages.sawja: 1.5.3 -> 1.5.6
+Date: Fri, 07 Dec 2018 03:28:55 +0000
+Message-ID: <51265.merged.1544153335@nixpkgs.nixlore.dev>
+In-Reply-To: <51265@nixpkgs.nixlore.dev>
+References: <51265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51427#issuecomment-445101375
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51265
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek Thanks for this :sparkles:
+Merged into master as b684e3d24b9ad824dfe77112f6abe3aa640a884e.
