@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPython*: add updateScript to passthru
-Date: Fri, 07 Dec 2018 14:48:55 +0000
-Message-ID: <50983.merged.1544194135@nixpkgs.nixlore.dev>
-In-Reply-To: <50983@nixpkgs.nixlore.dev>
-References: <50983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtl8821a: init at 5.1.5
+Date: Fri, 07 Dec 2018 18:01:54 +0000
+Message-ID: <51018.c445314928@nixpkgs.nixlore.dev>
+In-Reply-To: <51018@nixpkgs.nixlore.dev>
+References: <51018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50983
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51018#issuecomment-445314928
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74d0b82f29cbc82e2a35e5a684a947f067851f70.
+> I guess there's an argument to be made to add a make flag `CONFIG_RTL8812A=n`, so the resulting module is named "8821a" instead of "8812a" and so doesn't conflict with the better suited driver for this chipset.
+
+What would the argument _against_ this be?
