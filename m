@@ -1,19 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: correct hash
-Date: Fri, 07 Dec 2018 09:51:09 +0000
-Message-ID: <51646.c445179750@nixpkgs.nixlore.dev>
-In-Reply-To: <51646@nixpkgs.nixlore.dev>
-References: <51646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] podman: init at 1.0.0
+Date: Fri, 07 Dec 2018 10:03:04 +0000
+Message-ID: <51627.c445183129@nixpkgs.nixlore.dev>
+In-Reply-To: <51627@nixpkgs.nixlore.dev>
+References: <51627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51646#issuecomment-445179750
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#issuecomment-445183129
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's chromium based so all chromium security issues effect Vivaldi. So backporting is needed.
-
-> Do they even consider 1.15.x a "stable branch", that's receiving any updates?
-
-If you look at the url, on master, we're at the `stable` release.
+@nlewo make sense :+1: updated :wink:
