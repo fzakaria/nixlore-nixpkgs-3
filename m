@@ -1,27 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] unit: init at v1.6
-Date: Fri, 07 Dec 2018 21:13:35 +0000
-Message-ID: <51612.rc239947866@nixpkgs.nixlore.dev>
-In-Reply-To: <51612.rc239947114@nixpkgs.nixlore.dev>
-References: <51612@nixpkgs.nixlore.dev> <51612.rc239947114@nixpkgs.nixlore.dev>
+Subject: Re: Kernel tries to recompile when building system from nix-shell
+Date: Fri, 07 Dec 2018 21:15:25 +0000
+Message-ID: <51681.c445367642@nixpkgs.nixlore.dev>
+In-Reply-To: <51681@nixpkgs.nixlore.dev>
+References: <51681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51612#discussion_r239947866
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51681#issuecomment-445367642
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    sha256 = "0lws5xpzkcmv0gc7vi8pgnymin02dq4gw0zb41jfzq0vbljxxl14";
-> +  };
-> +
-> +  buildInputs = [
-> +    which
-> +    python
-> +    php71
-> +    php72
-
-Each version has its own module. It is possible to easily switch versions
+I'ts not just nixos-rebuild, it's also `nix-build`, `nix build`, `nix-instantiate`, and probably more
