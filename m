@@ -1,23 +1,22 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: init at 1.6.0
-Date: Fri, 07 Dec 2018 10:30:40 +0000
-Message-ID: <51637.rc239760985@nixpkgs.nixlore.dev>
-In-Reply-To: <51637.patch.c710cc398bc5@nixpkgs.nixlore.dev>
-References: <51637@nixpkgs.nixlore.dev> <51637.patch.c710cc398bc5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cyrus-sasl: Remove private libs from .la files (fixes spice build)
+Date: Fri, 07 Dec 2018 10:31:25 +0000
+Message-ID: <51651.rc239761211@nixpkgs.nixlore.dev>
+In-Reply-To: <51651.rc239759446@nixpkgs.nixlore.dev>
+References: <51651@nixpkgs.nixlore.dev> <51651.rc239759446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51637#discussion_r239760985
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651#discussion_r239761211
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden-cli/default.nix b/pkgs/tools/security/bitwarden-cli/default.nix
-> @@ -0,0 +1,38 @@
-> +{ stdenv, fetchFromGitHub, nodejs }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "bitwarden-cli-${version}";
-> +  version = "v1.6.0";
+> diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+> @@ -44,6 +39,7 @@ stdenv.mkDerivation rec {
+>    postInstall = ''
+>      for f in $out/lib/*.la $out/lib/sasl2/*.la; do
+>        substituteInPlace $f --replace "${openssl.dev}/lib" "${openssl.out}/lib"
+> +      sed -i $f -e 's,-lresolv\|-lgssapi_krb5\|-lkrb5\|-lk5crypto\|-lcom_err,,g'
 
-Please move the "v" to the rev, keeping the version "1.6.0" :)
+They're all added to the .la files, without the necessary -L flags.
