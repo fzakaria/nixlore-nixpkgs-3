@@ -1,22 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: Regenerate
-Date: Fri, 07 Dec 2018 16:26:24 +0000
-Message-ID: <51613.c445286050@nixpkgs.nixlore.dev>
-In-Reply-To: <51613@nixpkgs.nixlore.dev>
-References: <51613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] octoprint: 1.3.8 -> 1.3.9
+Date: Fri, 07 Dec 2018 16:28:00 +0000
+Message-ID: <51610.rc239867126@nixpkgs.nixlore.dev>
+In-Reply-To: <51610.rc239862672@nixpkgs.nixlore.dev>
+References: <51610@nixpkgs.nixlore.dev> <51610.rc239862672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51613#issuecomment-445286050
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51610#discussion_r239867126
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I can see the builds for `azure-cli` were successful some weeks ago: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.azure-cli.x86_64-linux/all
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -1,91 +1,62 @@
+> [...]
+> -          sha256 = "71376192671f0ad1690b2a7427d39a29b1df994c8469a9b46b03ed7e28c0172c";
+> +          inherit version sha256;
+>          };
+>        });
+>      };
+> +
+> +  py = python2.override {
+> +    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([
 
-It seems as shortly after the succeeding build most of the node packages have been moved to NodeJS 10 by default (25d6dc99bba6), so I guess it's worth a try building this against Node 8 again (which is IMHO out of scope here though).
-
-I'd propose to do the following:
-
-* marking `quassel-webserver`, `meguca` and `azure-cli` as broken and merge this (the rest seems fine).
-* file a new patch (I could do this as well unless one of you wants to take over) where I try to get `azure-cli` building with NodeJS 8 for now. The package itself is deprecated and should be replaced with [a python-based azure-cli](https://github.com/azure/azure-cli) in the long term (IIRC some folks wanted to work on this), until then I'd prefer to have at least the old version support as it doesn't seem dead yet (at least as long as we don't have security-related concerns)
+In case `mkOverride` can't be used, you can put a function overriding abitrary attributes in the list, e.g.
+```nix
+(self: super: {
+  pkg = super.pkg.overridePythonAttrs (oldAttrs: {
+    src = fetchFromGitHub { ... };
+  });
+})
