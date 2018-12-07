@@ -1,15 +1,18 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma 5.14.4 and plasma-desktop 5.14.4.1
-Date: Fri, 07 Dec 2018 09:03:10 +0000
-Message-ID: <51604.c445167238@nixpkgs.nixlore.dev>
-In-Reply-To: <51604@nixpkgs.nixlore.dev>
-References: <51604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: correct hash
+Date: Fri, 07 Dec 2018 09:03:25 +0000
+Message-ID: <51646.c445167297@nixpkgs.nixlore.dev>
+In-Reply-To: <51646@nixpkgs.nixlore.dev>
+References: <51646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51604#issuecomment-445167238
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51646#issuecomment-445167297
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The maintainer script already pulled the correct version :)
+> @worldofpeace thanks! just to make sure, the current version and hash on 18.09 is fine and not broken?
+
+Should be fine since Vivaldi in 18.09 is at `1.15.1147.42-1` and master is at `2.1.1337.51-1`. 
+Though I think we should be backporting any browser updates for security.
