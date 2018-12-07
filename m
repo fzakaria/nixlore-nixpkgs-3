@@ -1,19 +1,41 @@
 From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: disable parallel building
-Date: Fri, 07 Dec 2018 07:21:51 +0000
-Message-ID: <51644.r182573059@nixpkgs.nixlore.dev>
-In-Reply-To: <51644@nixpkgs.nixlore.dev>
-References: <51644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cyrus-sasl: Remove private libs from .la files (fixes spice build)
+Date: Fri, 07 Dec 2018 07:28:35 +0000
+Message-ID: <51651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51644#pullrequestreview-182573059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-So we hit this close to a 100% on `aarch_64` which are mostly build with at least `-j8`, but much less on `x86_64`, which is mostly built with `-j4`, but it does happen: [here's a x86_64 failure from staging-next with -j8](https://hydra.nixos.org/build/85396721). That suggests we could limit jobs to 4, but I can't find any simple way to do that. So I'd say it's best to just disable.
+Version 2.1.27 added the private libs to a bunch of .la files, which in turn
+broke spice's build, https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-444499394
 
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+A cleaner approach would be to just remove the .la files, but I'm unsure if
+that will break anything else.
+
+cc #51444
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51651
+base-commit: a657863353958806d3267ecd051a17ac2cbabb73
