@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] unit: init at v1.6
-Date: Fri, 07 Dec 2018 21:10:01 +0000
-Message-ID: <51612.rc239947114@nixpkgs.nixlore.dev>
-In-Reply-To: <51612.patch.ef5161984c7b@nixpkgs.nixlore.dev>
-References: <51612@nixpkgs.nixlore.dev> <51612.patch.ef5161984c7b@nixpkgs.nixlore.dev>
+Date: Fri, 07 Dec 2018 21:13:35 +0000
+Message-ID: <51612.rc239947866@nixpkgs.nixlore.dev>
+In-Reply-To: <51612.rc239947114@nixpkgs.nixlore.dev>
+References: <51612@nixpkgs.nixlore.dev> <51612.rc239947114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51612#discussion_r239947114
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51612#discussion_r239947866
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    php71
 > +    php72
 
-Does it actually need 7.1 and 7.2?
+Each version has its own module. It is possible to easily switch versions
