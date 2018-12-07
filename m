@@ -1,31 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: 3.8.3 -> 3.9.0
-Date: Fri, 07 Dec 2018 14:20:10 +0000
-Message-ID: <51487.c445246451@nixpkgs.nixlore.dev>
-In-Reply-To: <51487@nixpkgs.nixlore.dev>
-References: <51487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.3 -> 0.3.4
+Date: Fri, 07 Dec 2018 14:21:26 +0000
+Message-ID: <51467.merged.1544192486@nixpkgs.nixlore.dev>
+In-Reply-To: <51467@nixpkgs.nixlore.dev>
+References: <51467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51487#issuecomment-445246451
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51467
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the old version was failing to update cloudflare without `JSONAny`. So I added build input as suggested in the linked issue, but then I got an error regarding usage of an old API. After upgrade, I tried to remove `JSONAny` and it worked without any issues. Here is the exact packageOverride I have in my configuration:
-```
-      nixpkgs.config.packageOverrides = super: let self = super.pkgs; in {
-        ddclient = super.ddclient.overrideAttrs (
-          oldAttrs: rec {
-            name = "ddclient-${version}";
-            version = "3.9.0";
-            src = super.fetchurl {
-              url = "mirror://sourceforge/ddclient/${name}.tar.gz";
-              sha256 = "0fwyhab8yga2yi1kdfkbqxa83wxhwpagmj1w1mwkg2iffh1fjjlw";
-            };
-            patches = [];
-            buildInputs = oldAttrs.buildInputs ++ (with super.perlPackages; [ DataValidateIP ]);
-          }
-        );
-      };
-```
+Merged into staging as 4deb04a97ab1cca77f24057d2f6ee9273091316c.
