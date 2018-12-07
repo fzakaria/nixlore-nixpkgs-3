@@ -1,15 +1,23 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 1.1.0 -> 1.1.1
-Date: Fri, 07 Dec 2018 12:59:04 +0000
-Message-ID: <51653.merged.1544187544@nixpkgs.nixlore.dev>
-In-Reply-To: <51653@nixpkgs.nixlore.dev>
-References: <51653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Eliminate layer creation copypasta
+Date: Fri, 07 Dec 2018 13:00:27 +0000
+Message-ID: <51587.rc239799201@nixpkgs.nixlore.dev>
+In-Reply-To: <51587.rc239734582@nixpkgs.nixlore.dev>
+References: <51587@nixpkgs.nixlore.dev> <51587.rc239734582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51653
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51587#discussion_r239799201
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc87b4855f54b7f942dfe45cdc1a11ee706be0ff.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -673,6 +646,9 @@ rec {
+>          if [[ -n "$fromImage" ]]; then
+>            echo "Unpacking base image..."
+>            tar -C image -xpf "$fromImage"
+> +
+> +          cat ./image/manifest.json  | jq -r '.[0].Layers | .[]' > layer-list
+
+I know that cat is useless, but I find it much more readable.
