@@ -1,15 +1,23 @@
 From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlimages: 5.0.0 -> 5.0.1
-Date: Fri, 07 Dec 2018 10:29:35 +0000
-Message-ID: <51648.c445190206@nixpkgs.nixlore.dev>
-In-Reply-To: <51648@nixpkgs.nixlore.dev>
-References: <51648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: init at 1.6.0
+Date: Fri, 07 Dec 2018 10:30:40 +0000
+Message-ID: <51637.rc239760985@nixpkgs.nixlore.dev>
+In-Reply-To: <51637.patch.c710cc398bc5@nixpkgs.nixlore.dev>
+References: <51637@nixpkgs.nixlore.dev> <51637.patch.c710cc398bc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51648#issuecomment-445190206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51637#discussion_r239760985
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamcofborg build ocamlPackages.camlimages
+> diff --git a/pkgs/tools/security/bitwarden-cli/default.nix b/pkgs/tools/security/bitwarden-cli/default.nix
+> @@ -0,0 +1,38 @@
+> +{ stdenv, fetchFromGitHub, nodejs }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "bitwarden-cli-${version}";
+> +  version = "v1.6.0";
+
+Please move the "v" to the rev, keeping the version "1.6.0" :)
