@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: 0.3.3 -> 0.3.4
-Date: Fri, 07 Dec 2018 14:21:26 +0000
-Message-ID: <51467.merged.1544192486@nixpkgs.nixlore.dev>
-In-Reply-To: <51467@nixpkgs.nixlore.dev>
-References: <51467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cht-sh: init at unstable-2018-11-02
+Date: Fri, 07 Dec 2018 14:40:35 +0000
+Message-ID: <51236.c445252393@nixpkgs.nixlore.dev>
+In-Reply-To: <51236@nixpkgs.nixlore.dev>
+References: <51236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51467
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51236#issuecomment-445252393
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4deb04a97ab1cca77f24057d2f6ee9273091316c.
+I think it's because it re-executes itself: https://github.com/chubin/cheat.sh/blob/9595805ac68b3c096f7c51fa024dcb97a7dfac44/share/cht.sh.txt#L444
