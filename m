@@ -1,23 +1,21 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Eliminate layer creation copypasta
-Date: Fri, 07 Dec 2018 14:02:17 +0000
-Message-ID: <51587.rc239816899@nixpkgs.nixlore.dev>
-In-Reply-To: <51587.rc239734582@nixpkgs.nixlore.dev>
-References: <51587@nixpkgs.nixlore.dev> <51587.rc239734582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tectonic: 0.1.9 -> 0.1.11
+Date: Fri, 07 Dec 2018 14:15:27 +0000
+Message-ID: <51640.c445245074@nixpkgs.nixlore.dev>
+In-Reply-To: <51640@nixpkgs.nixlore.dev>
+References: <51640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51587#discussion_r239816899
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51640#issuecomment-445245074
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -673,6 +646,9 @@ rec {
->          if [[ -n "$fromImage" ]]; then
->            echo "Unpacking base image..."
->            tar -C image -xpf "$fromImage"
-> +
-> +          cat ./image/manifest.json  | jq -r '.[0].Layers | .[]' > layer-list
+> I notice this hasn't been updated since 0.1.8 on 18.09.
 
-There is also `jq -r '.[0].Layers | .[]'  ./image/manifest.json > layer-list` :)
+Yeah, a backport would be appreciated. I can make a PR for one, if wanted.
+
+> Shall I backport both?
+
+What do you mean by "both"? `0.1.9` as well as `0.1.11`? I doubt that's needed, let's just backport the latest version. Or did you mean something else?
