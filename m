@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] octoprint: 1.3.8 -> 1.3.9
-Date: Fri, 07 Dec 2018 16:14:30 +0000
-Message-ID: <51610.rc239862461@nixpkgs.nixlore.dev>
-In-Reply-To: <51610.patch.f9fc51c5533a@nixpkgs.nixlore.dev>
-References: <51610@nixpkgs.nixlore.dev> <51610.patch.f9fc51c5533a@nixpkgs.nixlore.dev>
+Date: Fri, 07 Dec 2018 16:15:04 +0000
+Message-ID: <51610.rc239862672@nixpkgs.nixlore.dev>
+In-Reply-To: <51610.patch.547cd5bfd4fe@nixpkgs.nixlore.dev>
+References: <51610@nixpkgs.nixlore.dev> <51610.patch.547cd5bfd4fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51610#discussion_r239862461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51610#discussion_r239862672
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-> @@ -42,6 +44,28 @@ let
+> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+> @@ -1,91 +1,62 @@
 > [...]
-> +      };
+> -          sha256 = "71376192671f0ad1690b2a7427d39a29b1df994c8469a9b46b03ed7e28c0172c";
+> +          inherit version sha256;
+>          };
+>        });
+>      };
 > +
-> +      propagatedBuildInputs = with python2Packages; [ paho-mqtt ];
-> +
-> +      meta = with stdenv.lib; {
-> +        homepage = https://github.com/OctoPrint/OctoPrint-MQTT;
-> +        description = "Publish printer status MQTT";
-> +        platforms = platforms.all;
+> +  py = python2.override {
+> +    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([
 
-is already set
+I can understand the desire to reduce code duplication, however, this won't always work because we're not always using `fetchPypi`.
