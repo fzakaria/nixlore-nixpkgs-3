@@ -1,15 +1,19 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pylint: 2.1.1 -> 2.2.2
-Date: Fri, 07 Dec 2018 09:35:18 +0000
-Message-ID: <51634.c445175476@nixpkgs.nixlore.dev>
-In-Reply-To: <51634@nixpkgs.nixlore.dev>
-References: <51634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: correct hash
+Date: Fri, 07 Dec 2018 09:37:34 +0000
+Message-ID: <51646.c445176095@nixpkgs.nixlore.dev>
+In-Reply-To: <51646@nixpkgs.nixlore.dev>
+References: <51646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51634#issuecomment-445175476
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51646#issuecomment-445176095
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli I am sorry, I did not run nox-review. Unless anyone else makes a PR, I promise to deal with that later today.
+Does Vivaldi provide some sort of changelog, so we know there's no current open security our current 1.15.x version?
+
+Do they even consider 1.15.x a "stable branch", that's receiving any updates?
+
+If they don't, we should bump 18.09 too 2.1.x, too…
