@@ -1,33 +1,71 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] intelmetool: init at 4.8.1
-Date: Fri, 07 Dec 2018 20:03:45 +0000
-Message-ID: <51679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] intelmetool: init at 4.8.1
+Date: Fri, 07 Dec 2018 20:03:46 +0000
+Message-ID: <51679.patch.bc4c3e5cb915@nixpkgs.nixlore.dev>
+In-Reply-To: <51679@nixpkgs.nixlore.dev>
+References: <51679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51679/commits/bc4c3e5cb91597f41db8155c0fc549aefcb98e6b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/intelmetool/default.nix | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/intelmetool/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51679
-base-commit: 47f008676fe3b77b9c8edda54db621a0dc16dd8e
+diff --git a/pkgs/tools/misc/intelmetool/default.nix b/pkgs/tools/misc/intelmetool/default.nix
+new file mode 100644
+index 000000000000..66378e457a26
+--- /dev/null
++++ b/pkgs/tools/misc/intelmetool/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchgit, zlib, pciutils }:
++
++stdenv.mkDerivation rec {
++  name = "intelmetool-${version}";
++  version = "4.8.1";
++
++  src = fetchgit {
++    url = "https://review.coreboot.org/coreboot.git";
++    rev = version;
++    sha256 = "1gjisy9b7vgzjvy1fwaqhq3589yd59kkylv7apjmg5r2b3dv4zvr";
++    fetchSubmodules = false;
++  };
++
++  buildInputs = [ zlib pciutils ];
++
++  buildPhase = ''
++    make -C util/intelmetool
++    '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp util/intelmetool/intelmetool $out/bin
++    '';
++
++  meta = with stdenv.lib; {
++    description = "Dump interesting things about Management Engine";
++    homepage = https://www.coreboot.org/Nvramtool;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.gnidorah ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8cdbff37956f..2fa5bc562dbb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10256,6 +10256,8 @@ in
+ 
+   ilmbase = callPackage ../development/libraries/ilmbase { };
+ 
++  intelmetool = callPackage ../tools/misc/intelmetool { };
++
+   imlib = callPackage ../development/libraries/imlib {
+     libpng = libpng12;
+   };
