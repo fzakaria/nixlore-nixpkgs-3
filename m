@@ -1,15 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] podman: init at 1.0.0
-Date: Thu, 06 Dec 2018 23:45:10 +0000
-Message-ID: <51627.c445071515@nixpkgs.nixlore.dev>
-In-Reply-To: <51627@nixpkgs.nixlore.dev>
-References: <51627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: add armv7a-linux system
+Date: Fri, 07 Dec 2018 00:00:13 +0000
+Message-ID: <51628.c445074545@nixpkgs.nixlore.dev>
+In-Reply-To: <51628@nixpkgs.nixlore.dev>
+References: <51628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#issuecomment-445071515
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51628#issuecomment-445074545
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome!  I was thinking the other day about packaging this myself; glad to see others are interested in it too.
+We've flip-flopped between `armv7a` and `arv7l`. My guess is this has more to do with that than any intrinsic isuee / it's a statelessness bug.
