@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yed: 3.18.1.1 -> 3.18.2
-Date: Fri, 07 Dec 2018 11:08:37 +0000
-Message-ID: <51592.merged.1544180917@nixpkgs.nixlore.dev>
-In-Reply-To: <51592@nixpkgs.nixlore.dev>
-References: <51592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cyrus-sasl: Remove private libs from .la files (fixes spice build)
+Date: Fri, 07 Dec 2018 11:15:24 +0000
+Message-ID: <51651.rc239773677@nixpkgs.nixlore.dev>
+In-Reply-To: <51651.rc239759446@nixpkgs.nixlore.dev>
+References: <51651@nixpkgs.nixlore.dev> <51651.rc239759446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51592
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651#discussion_r239773677
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc7eef5358201df74a9a090bac865fa4cf0a76bc.
+> diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+> @@ -44,6 +39,7 @@ stdenv.mkDerivation rec {
+>    postInstall = ''
+>      for f in $out/lib/*.la $out/lib/sasl2/*.la; do
+>        substituteInPlace $f --replace "${openssl.dev}/lib" "${openssl.out}/lib"
+> +      sed -i $f -e 's,-lresolv\|-lgssapi_krb5\|-lkrb5\|-lk5crypto\|-lcom_err,,g'
+
+I'm fine with either alternative, though I'm not using this derivation myself, so  cc @eburimu who did the upgrade to 2.1.27. 
+
+I guess downgrading is also an option, the release is very fresh while the previous release is many years old.
