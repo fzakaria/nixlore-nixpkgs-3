@@ -1,27 +1,22 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: init at 0.2.17
-Date: Fri, 07 Dec 2018 10:24:24 +0000
-Message-ID: <51569.rc239759108@nixpkgs.nixlore.dev>
-In-Reply-To: <51569.rc239415290@nixpkgs.nixlore.dev>
-References: <51569@nixpkgs.nixlore.dev> <51569.rc239415290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cyrus-sasl: Remove private libs from .la files (fixes spice build)
+Date: Fri, 07 Dec 2018 10:25:41 +0000
+Message-ID: <51651.rc239759446@nixpkgs.nixlore.dev>
+In-Reply-To: <51651.patch.ab984d24b0b8@nixpkgs.nixlore.dev>
+References: <51651@nixpkgs.nixlore.dev> <51651.patch.ab984d24b0b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51569#discussion_r239759108
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51651#discussion_r239759446
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/polkadot/default.nix b/pkgs/applications/altcoins/polkadot/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +
-> +  cargoSha256 = "0wwkaxqj2v5zach5xcqfzf6prc0gxy2v47janglp44xbxbx9xk08";
-> +
-> +  patches = [ ./patches/vendored-sources-0.2.patch ];
-> +
-> +  buildInputs = [ pkgconfig openssl openssl.dev ];
-> +
-> +  # No testing
+> diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+> @@ -44,6 +39,7 @@ stdenv.mkDerivation rec {
+>    postInstall = ''
+>      for f in $out/lib/*.la $out/lib/sasl2/*.la; do
+>        substituteInPlace $f --replace "${openssl.dev}/lib" "${openssl.out}/lib"
+> +      sed -i $f -e 's,-lresolv\|-lgssapi_krb5\|-lkrb5\|-lk5crypto\|-lcom_err,,g'
 
-Thanks, can you change the comment to explain this? :)
+Why do you remove libresolv?
