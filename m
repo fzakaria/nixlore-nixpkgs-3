@@ -1,15 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] podman: init at 1.0.0
-Date: Fri, 07 Dec 2018 10:03:04 +0000
-Message-ID: <51627.c445183129@nixpkgs.nixlore.dev>
-In-Reply-To: <51627@nixpkgs.nixlore.dev>
-References: <51627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crashplan: mark as broken
+Date: Fri, 07 Dec 2018 10:14:38 +0000
+Message-ID: <51618.merged.1544177678@nixpkgs.nixlore.dev>
+In-Reply-To: <51618@nixpkgs.nixlore.dev>
+References: <51618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#issuecomment-445183129
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51618
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo make sense :+1: updated :wink:
+Merged into master as fc8c73de1c0ca8d31936e0744b76549fe5083752.
