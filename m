@@ -1,15 +1,15 @@
-From: "adamtulinius" <adamtulinius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Weird DNS resolutions with NixOS + NetworkManager
-Date: Thu, 06 Dec 2018 22:41:31 +0000
-Message-ID: <50290.c445056685@nixpkgs.nixlore.dev>
+Date: Fri, 07 Dec 2018 09:50:53 +0000
+Message-ID: <50290.c445179683@nixpkgs.nixlore.dev>
 In-Reply-To: <50290@nixpkgs.nixlore.dev>
 References: <50290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50290#issuecomment-445056685
-X-GitHub-Login: adamtulinius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50290#issuecomment-445179683
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experienced the same for some time, but it disappeared maybe 1-2 weeks ago, possible due to bumping my laptop to latest 18.09. We've had edns-related issues before with our DNS-servers at work, so thanks for that hint.
+Related: the DNS community is now pushing harder for EDNS compliance: https://dnsflagday.net/  (it was standardized some 19 years ago)  though that's more relevant to authoritative servers whereas OSs/browsers are directly interacting with resolvers.  It is relevant to all those "middle-boxes" blindly blocking packets that contain EDNS.
