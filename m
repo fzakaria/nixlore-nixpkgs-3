@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.camlimages: 5.0.0 -> 5.0.1
-Date: Fri, 07 Dec 2018 11:21:09 +0000
-Message-ID: <51648.merged.1544181669@nixpkgs.nixlore.dev>
-In-Reply-To: <51648@nixpkgs.nixlore.dev>
-References: <51648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: fix cross make-fonts-cache & make-fonts-config
+Date: Fri, 07 Dec 2018 11:55:13 +0000
+Message-ID: <51601.merged.1544183713@nixpkgs.nixlore.dev>
+In-Reply-To: <51601@nixpkgs.nixlore.dev>
+References: <51601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51648
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51601
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1b7493cfedba7e715070faa64b77c39d0cf4bff.
+Merged into staging as 12f4e081cba2bdbd03748b264e3f4df99135875f.
