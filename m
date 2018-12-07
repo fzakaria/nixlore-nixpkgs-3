@@ -1,63 +1,19 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] me_cleaner: init at 1.2
-Date: Fri, 07 Dec 2018 07:06:47 +0000
-Message-ID: <51650.patch.fd8f75424263@nixpkgs.nixlore.dev>
-In-Reply-To: <51650@nixpkgs.nixlore.dev>
-References: <51650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: disable parallel building
+Date: Fri, 07 Dec 2018 07:21:51 +0000
+Message-ID: <51644.r182573059@nixpkgs.nixlore.dev>
+In-Reply-To: <51644@nixpkgs.nixlore.dev>
+References: <51644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51650/commits/fd8f754242638b42320c284cf81bc88986125f0d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51644#pullrequestreview-182573059
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/me_cleaner/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/me_cleaner/default.nix
+Approved.
 
-diff --git a/pkgs/tools/misc/me_cleaner/default.nix b/pkgs/tools/misc/me_cleaner/default.nix
-new file mode 100644
-index 000000000000..d224ad1dcc5d
---- /dev/null
-+++ b/pkgs/tools/misc/me_cleaner/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub }:
-+
-+buildPythonPackage rec {
-+  pname = "me_cleaner";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "corna";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1bdj2clm13ir441vn7sv860xsc5gh71ja5lc2wn0gggnff0adxj4";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    inherit (src.meta) homepage;
-+    description = "Tool for partial deblobbing of Intel ME/TXE firmware images";
-+    longDescription = ''
-+      me_cleaner is a Python script able to modify an Intel ME firmware image
-+      with the final purpose of reducing its ability to interact with the system.
-+    '';
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ gnidorah ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ebb6f6f7b48..f6ce61df1f46 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7773,6 +7773,8 @@ in
- 
-   maude = callPackage ../development/interpreters/maude { };
- 
-+  me_cleaner = pythonPackages.callPackage ../tools/misc/me_cleaner { };
-+
-   mesos = callPackage ../applications/networking/cluster/mesos {
-     sasl = cyrus_sasl;
-     inherit (pythonPackages) python boto setuptools wrapPython;
+So we hit this close to a 100% on `aarch_64` which are mostly build with at least `-j8`, but much less on `x86_64`, which is mostly built with `-j4`, but it does happen: [here's a x86_64 failure from staging-next with -j8](https://hydra.nixos.org/build/85396721). That suggests we could limit jobs to 4, but I can't find any simple way to do that. So I'd say it's best to just disable.
+
+Reviewed-by: hedning <hedning@users.noreply.github.com>
