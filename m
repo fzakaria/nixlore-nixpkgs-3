@@ -1,36 +1,42 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] msmtp: 1.8.0 -> 1.8.1
-Date: Sat, 08 Dec 2018 02:35:53 +0000
-Message-ID: <51693.patch.8f3a24f06e73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] msmtp: drop openssl per upstream recommendation
+Date: Sat, 08 Dec 2018 02:35:54 +0000
+Message-ID: <51693.patch.b7e29a0c3021@nixpkgs.nixlore.dev>
 In-Reply-To: <51693@nixpkgs.nixlore.dev>
 References: <51693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51693/commits/8f3a24f06e7318b2b83193094c61e4510592f129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51693/commits/b7e29a0c3021a0a3d97514950d9fcb3575f428de
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+... and reviewer request :)
+
+See:
+https://github.com/NixOS/nixpkgs/pull/51693#pullrequestreview-182938553
 ---
  pkgs/applications/networking/msmtp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
-index 123ca6947c5e..cfb9d30aabf5 100644
+index cfb9d30aabf5..a9c828a3fb13 100644
 --- a/pkgs/applications/networking/msmtp/default.nix
 +++ b/pkgs/applications/networking/msmtp/default.nix
-@@ -10,11 +10,11 @@ let
- in stdenv.mkDerivation rec {
-   pname = "msmtp";
-   name = "${pname}-${version}";
--  version = "1.8.0";
-+  version = "1.8.1";
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchurl, autoreconfHook, pkgconfig
+-, openssl, netcat-gnu, gnutls, gsasl, libidn2, Security
++, netcat-gnu, gnutls, gsasl, libidn2, Security
+ , withKeyring ? true, libsecret ? null
+ , systemd ? null }:
  
-   src = fetchurl {
-     url = "https://marlam.de/msmtp/releases/${name}.tar.xz";
--    sha256 = "1k9wwlapkxk9ql3xq05y6vwn6ziqk9b1v8lyhj1866qd02zhqwxx";
-+    sha256 = "1nm4vizrnrrnknc4mc8nr7grz9q76m1vraa0hsl5rfm34gnsg8ph";
-   };
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation rec {
+     ./paths.patch
+   ];
  
-   patches = [
+-  buildInputs = [ openssl gnutls gsasl libidn2 ]
++  buildInputs = [ gnutls gsasl libidn2 ]
+     ++ stdenv.lib.optional stdenv.isDarwin Security
+     ++ stdenv.lib.optional withKeyring libsecret;
+ 
