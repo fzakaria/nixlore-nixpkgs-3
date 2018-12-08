@@ -1,36 +1,32 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] displaylink: changed systemd start to not block
-Date: Sat, 08 Dec 2018 23:21:21 +0000
-Message-ID: <51760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] displaylink: changed systemd start to not block
+Date: Sat, 08 Dec 2018 23:21:22 +0000
+Message-ID: <51760.patch.c72bb28b9cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <51760@nixpkgs.nixlore.dev>
+References: <51760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51760/commits/c72bb28b9cb5138d39647f8fa12394443fea682d
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously during boot, displaylink would hang during boot for the 2 minutes timeout.
-This fixes issue #51684
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously during boot, displaylink would hang during boot for the 2
+minutes timeout.
 ---
+ pkgs/os-specific/linux/displaylink/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51760
-base-commit: c19083961d4bb271d9aa63d61f855683137bba4b
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index af8c790e325f..4bb6a57f65e1 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -44,6 +44,7 @@ in stdenv.mkDerivation rec {
+       main systemd "$out/lib/udev/rules.d/99-displaylink.rules" "$out/lib/udev/displaylink.sh"
+     )
+     sed -i '2iPATH=${systemd}/bin:$PATH' $out/lib/udev/displaylink.sh
++    sed -i 's,systemctl start,systemctl start --no-block,g' $out/lib/udev/displaylink.sh
+ 
+     install -Dt $out/lib/displaylink *.spkg
+     install -Dm755 ${bins}/DisplayLinkManager $out/bin/DisplayLinkManager
