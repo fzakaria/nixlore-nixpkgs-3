@@ -1,40 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] i2c-toools: touchups, NFCI. (reviewer suggestions, thanks!)
-Date: Sat, 08 Dec 2018 02:59:48 +0000
-Message-ID: <51700.patch.d60806b90bef@nixpkgs.nixlore.dev>
-In-Reply-To: <51700@nixpkgs.nixlore.dev>
-References: <51700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] efivar: 36 -> 37
+Date: Sat, 08 Dec 2018 03:00:40 +0000
+Message-ID: <51701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51700/commits/d60806b90bef359a8e654147e7f8c0d39ccd5476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51701
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/i2c-tools/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/i2c-tools/default.nix b/pkgs/os-specific/linux/i2c-tools/default.nix
-index b3fd34f665ed..5b061183356c 100644
---- a/pkgs/os-specific/linux/i2c-tools/default.nix
-+++ b/pkgs/os-specific/linux/i2c-tools/default.nix
-@@ -11,13 +11,14 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ perl ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace eeprom/decode-edid --replace "/usr/sbin/parse-edid" "${read-edid}/bin/parse-edid"
-     substituteInPlace stub/i2c-stub-from-dump --replace "/sbin/" ""
-   '';
- 
--  installPhase = ''
--    make install PREFIX=$out
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  postInstall = ''
-     rm -rf $out/include # Installs include/linux/i2c-dev.h that conflics with kernel headers
-   '';
- 
+https://github.com/rhboot/efivar/releases/tag/37
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51701
+base-commit: 593a9148a9087d085edb1f930efcf0a4183bcda6
