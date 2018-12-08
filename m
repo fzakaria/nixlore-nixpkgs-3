@@ -1,33 +1,55 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] php72: 7.2.12 -> 7.2.13
-Date: Sat, 08 Dec 2018 15:36:28 +0000
-Message-ID: <51738.patch.f80e7df14319@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] php: add custom options
+Date: Sat, 08 Dec 2018 15:36:29 +0000
+Message-ID: <51738.patch.b5137de3792f@nixpkgs.nixlore.dev>
 In-Reply-To: <51738@nixpkgs.nixlore.dev>
 References: <51738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/f80e7df14319207d6fa2554a27ad8bdf7f68079a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/b5137de3792f20457e98e9866316178a4189f00a
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/php/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/interpreters/php/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
-index cc616102594d..d28f70d8ae23 100644
+index d28f70d8ae23..b773963b981f 100644
 --- a/pkgs/development/interpreters/php/default.nix
 +++ b/pkgs/development/interpreters/php/default.nix
-@@ -240,8 +240,8 @@ in {
-   };
+@@ -55,6 +55,10 @@ let
+   , tidySupport ? (config.php.tidy or false)
+   , argon2Support ? (config.php.argon2 or true) && (versionAtLeast version "7.2")
+   , libzipSupport ? (config.php.libzip or true) && (versionAtLeast version "7.3")
++  , phpdbgSupport ? config.php.phpdbg or true
++  , cgiSupport ? config.php.cgi or true
++  , cliSupport ? config.php.cli or true
++  , pharSupport ? config.php.phar or true
+   }:
  
-   php72 = generic {
--    version = "7.2.12";
--    sha256 = "1dpnbsv4bdlc5v40ddddi971f456jp1qrn89w5di1dj70g1c895p";
-+    version = "7.2.13";
-+    sha256 = "0bg9nfc250p24hxn4bdjz7ngcw75h8rpf4qjxqzcs6s9fvxlcjjv";
+     let
+@@ -168,7 +172,12 @@ let
+       ++ optional sodiumSupport "--with-sodium=${libsodium.dev}"
+       ++ optional tidySupport "--with-tidy=${html-tidy}"
+       ++ optional argon2Support "--with-password-argon2=${libargon2}"
+-      ++ optional libzipSupport "--with-libzip=${libzip.dev}";
++      ++ optional libzipSupport "--with-libzip=${libzip.dev}"
++      ++ optional phpdbgSupport "--enable-phpdbg"
++      ++ optional (!phpdbgSupport) "--disable-phpdbg"
++      ++ optional (!cgiSupport) "--disable-cgi"
++      ++ optional (!cliSupport) "--disable-cli"
++      ++ optional (!pharSupport) "--disable-phar";
  
-     # https://bugs.php.net/bug.php?id=76826
-     extraPatches = optional stdenv.isDarwin ./php72-darwin-isfinite.patch;
+       hardeningDisable = [ "bindnow" ];
+ 
+@@ -193,6 +202,7 @@ let
+       '';
+ 
+       postInstall = ''
++        test -d $out/etc || mkdir $out/etc
+         cp php.ini-production $out/etc/php.ini
+       '';
+ 
