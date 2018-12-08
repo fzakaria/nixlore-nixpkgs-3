@@ -1,35 +1,33 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: 1.12.10 -> 1.12.12
-Date: Sat, 08 Dec 2018 02:53:46 +0000
-Message-ID: <51697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: 1.12.10 -> 1.12.12
+Date: Sat, 08 Dec 2018 02:53:47 +0000
+Message-ID: <51697.patch.4046248c74f4@nixpkgs.nixlore.dev>
+In-Reply-To: <51697@nixpkgs.nixlore.dev>
+References: <51697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51697/commits/4046248c74f45051902edba1c3bf9e6b2d105a39
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://cgit.freedesktop.org/dbus/dbus/tree/NEWS?h=dbus-1.12
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/dbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51697
-base-commit: 593a9148a9087d085edb1f930efcf0a4183bcda6
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 3ca2bdd9abef..6d85fe1233cf 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -6,8 +6,8 @@ assert x11Support -> libX11 != null
+                   && libSM != null;
+ 
+ let
+-  version = "1.12.10";
+-  sha256 = "1xywijmgfad4m3cxp0b4l6kvypwc53ckmhwwzbrc6n32jwj3ssab";
++  version = "1.12.12";
++  sha256 = "1y7mxhkw2shd9mi9s62k81lz8npjkrafapr4fyfms7hs04kg4ilm";
+ 
+ self = stdenv.mkDerivation {
+     name = "dbus-${version}";
