@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechatScripts.weechat-autosort: init at unstable-2018-01-11
-Date: Sat, 08 Dec 2018 16:45:18 +0000
-Message-ID: <51729.merged.1544287518@nixpkgs.nixlore.dev>
-In-Reply-To: <51729@nixpkgs.nixlore.dev>
-References: <51729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] unit: init at v1.6
+Date: Sat, 08 Dec 2018 16:49:05 +0000
+Message-ID: <51612.merged.1544287745@nixpkgs.nixlore.dev>
+In-Reply-To: <51612@nixpkgs.nixlore.dev>
+References: <51612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51729
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51612
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05882c0a74220543a9ded9aa99c5fc9a11b22418.
+Merged into master as 37293152c74a68ae19a1805d3ee195169afd48c9.
