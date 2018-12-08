@@ -1,39 +1,53 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] certbot, acme: 0.24.0 -> 0.29.1
-Date: Sat, 08 Dec 2018 02:31:53 +0000
-Message-ID: <51690.patch.4be1d9a44490@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] acme: add new deps on requests-toolbelt, pytest; fix
+Date: Sat, 08 Dec 2018 02:31:54 +0000
+Message-ID: <51690.patch.ea9853d79064@nixpkgs.nixlore.dev>
 In-Reply-To: <51690@nixpkgs.nixlore.dev>
 References: <51690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51690/commits/4be1d9a44490953790ab6ef93691bdf76037e04a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51690/commits/ea9853d790644f8bdf432dceb1f5cd2f58b62989
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(same source)
 ---
- pkgs/tools/admin/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/acme/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
-index 353abe9c8bca..fbf8d5c48576 100644
---- a/pkgs/tools/admin/certbot/default.nix
-+++ b/pkgs/tools/admin/certbot/default.nix
-@@ -4,13 +4,13 @@
+diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
+index 503c6f796591..b65f60745f25 100644
+--- a/pkgs/development/python-modules/acme/default.nix
++++ b/pkgs/development/python-modules/acme/default.nix
+@@ -1,6 +1,7 @@
+ { buildPythonPackage
+ , certbot
+ , nose
++, pytest
+ , cryptography
+ , pyasn1
+ , pyopenssl
+@@ -8,6 +9,7 @@
+ , josepy
+ , pytz
+ , requests
++, requests-toolbelt
+ , six
+ , werkzeug
+ , mock
+@@ -20,11 +22,11 @@ buildPythonPackage rec {
+   pname = "acme";
  
- pythonPackages.buildPythonApplication rec {
-   name = "certbot-${version}";
--  version = "0.24.0";
-+  version = "0.29.1";
+   propagatedBuildInputs = [
+-    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
+-    ndg-httpsclient josepy
++    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests requests-toolbelt six
++    werkzeug mock ndg-httpsclient josepy
+   ];
  
-   src = fetchFromGitHub {
-     owner = "certbot";
-     repo = "certbot";
-     rev = "v${version}";
--    sha256 = "0gsq4si0bqwzd7ywf87y7bbprqg1m72qdj11h64qmwb5zl4vh444";
-+    sha256 = "13gnqkvmh6mmlqsf18pw0wv6rp8fy0nbqhpw0sv3shkv7iqsmh2k";
-   };
+-  checkInputs = [ nose ];
++  checkInputs = [ nose pytest ];
  
-   propagatedBuildInputs = with pythonPackages; [
+   postUnpack = "sourceRoot=\${sourceRoot}/acme";
+ 
