@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update: quicktemplate, nodePackages: meguca, meguca, hydron
-Date: Sat, 08 Dec 2018 16:25:09 +0000
-Message-ID: <51629.c445471010@nixpkgs.nixlore.dev>
-In-Reply-To: <51629@nixpkgs.nixlore.dev>
-References: <51629@nixpkgs.nixlore.dev>
+Subject: Re: meguca: fails to build
+Date: Sat, 08 Dec 2018 16:25:47 +0000
+Message-ID: <51616.c445471056@nixpkgs.nixlore.dev>
+In-Reply-To: <51616@nixpkgs.nixlore.dev>
+References: <51616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51629#issuecomment-445471010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51616#issuecomment-445471056
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@Ma27 I merged the meguca one.
