@@ -1,67 +1,104 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Tom Bereknyei" <tom@rebelliondefense.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] Apply suggestions from code review
-Date: Sat, 08 Dec 2018 09:27:33 +0000
-Message-ID: <51721.patch.956bb4fa6b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] Clean up extension implementation.
+Date: Sat, 08 Dec 2018 09:27:34 +0000
+Message-ID: <51721.patch.bd1903d422b5@nixpkgs.nixlore.dev>
 In-Reply-To: <51721@nixpkgs.nixlore.dev>
 References: <51721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721/commits/956bb4fa6b5ade213862542d57c6188caf89419c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51721/commits/bd1903d422b53527aef992998f69fbcec3a4424e
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
 ---
- pkgs/tools/text/gawk/gawk-with-extensions.nix | 4 ++--
- pkgs/tools/text/gawk/gawkextlib.nix           | 7 ++++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+ pkgs/tools/text/gawk/gawkextlib.nix | 19 +++++++------------
+ pkgs/tools/text/gawk/setup-hook.sh  |  1 +
+ pkgs/top-level/all-packages.nix     |  7 ++++---
+ 3 files changed, 12 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/tools/text/gawk/setup-hook.sh
 
-diff --git a/pkgs/tools/text/gawk/gawk-with-extensions.nix b/pkgs/tools/text/gawk/gawk-with-extensions.nix
-index fd00e01413ee..86e6128aa96d 100644
---- a/pkgs/tools/text/gawk/gawk-with-extensions.nix
-+++ b/pkgs/tools/text/gawk/gawk-with-extensions.nix
-@@ -1,4 +1,4 @@
--{ runCommand, gawk, extensions ? [ ], makeWrapper }:
-+{ runCommand, gawk, extensions ? [], makeWrapper }:
- 
- runCommand "gawk-with-extensions" {
-   buildInputs = [ makeWrapper gawk ] ++ extensions;
-@@ -7,6 +7,6 @@ runCommand "gawk-with-extensions" {
-   for i in ${gawk}/bin/*; do
-     name="$(basename "$i")"
-     makeWrapper $i $out/bin/$name \
--      --suffix AWKLIBPATH : "${gawk}/lib/gawk:''${AWKLIBPATH:-}"
-+      --prefix AWKLIBPATH : "${gawk}/lib/gawk:''${AWKLIBPATH:-}"
-   done
- ''
 diff --git a/pkgs/tools/text/gawk/gawkextlib.nix b/pkgs/tools/text/gawk/gawkextlib.nix
-index 66ecfafd6220..33133e2840e0 100644
+index 33133e2840e0..bad399479b1e 100644
 --- a/pkgs/tools/text/gawk/gawkextlib.nix
 +++ b/pkgs/tools/text/gawk/gawkextlib.nix
-@@ -6,12 +6,13 @@
- let
-   buildGawkextlibExtension = extension: extraDeps:
-     stdenv.mkDerivation rec {
--      name = "gawkextlib-${extension}-2019-11-21";
-+      pname = "gawkextlib-${extension}";
-+      version = "unstable-2019-11-21";
- 
-       src = fetchgit {
-         url = "git://git.code.sf.net/p/gawkextlib/code";
-         rev = "f70f10da2804e4fd0a0bac57736e9c1cf21e345d";
--        sha256 = "sha256-M3bBjOp8OrrOosEDScEgJUEFJPYApaC/do3QYRP6DmU=";
-+        sha256 = "0r8fz89n3l4dfszs1980yqj0ah95430lj0y1lb7blfkwxa6c2xik";
-       };
- 
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, writeText, pkgconfig, autoreconfHook, autoconf, automake
++{ stdenv, recurseIntoAttrs, fetchgit, writeText, pkgconfig, autoreconfHook, autoconf, automake
+ , libtool, texinfo, gettext, gawk, rapidjson, gd, shapelib, libharu, lmdb, gmp
+ , glibcLocales, mpfr, more, postgresql, hiredis, expat, tre, makeWrapper
+ }:
+@@ -18,12 +18,8 @@ let
        nativeBuildInputs =
-@@ -64,7 +65,7 @@ let
-       };
-     };
-   gawkextlib = (buildGawkextlibExtension "lib" []).overrideAttrs (old: {
--    configureFlags = null;
-+    configureFlags = [];
-     buildInputs = [ gawk ];
-     postInstall = ''
+         [ autoconf automake libtool autoreconfHook pkgconfig texinfo gettext ];
+ 
+-      buildInputs = [
+-        gawk
+-        gawkextlib
+-        #rapidjson gd shapelib libharu
+-        #lmdb gmp mpfr postgresql hiredis expat tre
+-      ] ++ extraDeps;
++      buildInputs = [ gawk gawkextlib ] ++ extraDeps;
++
+       configureFlags = [
+         "--with-gawkextlib=${gawkextlib}/lib/"
+         "LDFLAGS=-L${gawkextlib}/lib"
+@@ -33,6 +29,7 @@ let
+         cd ${extension}
+       '';
+       installPhase = ''
++        runHook preInstall
+         mkdir -p $out/lib
+         cp ./.libs/* $out/lib
+         runHook postInstall
+@@ -42,9 +39,7 @@ let
+       preCheck = ''
+         AWKLIBPATH=${gawk}/lib/gawk
+       '';
+-      setupHook = writeText "setupHook.sh" ''
+-        export AWKLIBPATH="''${AWKLIBPATH-}''${AWKLIBPATH:+:}"@out@/lib
+-      '';
++      setupHook = ./setup-hook.sh;
+ 
+       doCheck = stdenv.isLinux;
+ 
+@@ -71,10 +66,10 @@ let
        cp ../lib/gawkextlib.h $out/lib/.
+     '';
+   });
+-in {
++in recurseIntoAttrs {
+ 
+   # callPackage injects extra items into the root attrSet
+-  full = {
++  extensions = {
+     inherit gawkextlib;
+ 
+     abort       = buildGawkextlibExtension "abort"       [              ];
+diff --git a/pkgs/tools/text/gawk/setup-hook.sh b/pkgs/tools/text/gawk/setup-hook.sh
+new file mode 100644
+index 000000000000..b2e6ba813473
+--- /dev/null
++++ b/pkgs/tools/text/gawk/setup-hook.sh
+@@ -0,0 +1 @@
++export AWKLIBPATH="${AWKLIBPATH-}${AWKLIBPATH:+:}"@out@/lib
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a43c33855b2..6d714d263b6d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3394,10 +3394,11 @@ in
+   };
+ 
+   gawk-with-extensions = callPackage ../tools/text/gawk/gawk-with-extensions.nix {
+-    inherit gawk;
+-    extensions = builtins.attrValues gawkextlib-extensions.full;
++    extensions = let
++      gawkextlib = callPackage ../tools/text/gawk/gawkextlib.nix {};
++      in
++        builtins.attrValues gawkextlib.extensions;
+   };
+-  gawkextlib-extensions = callPackage ../tools/text/gawk/gawkextlib.nix {};
+ 
+   gawkInteractive = appendToName "interactive"
+     (gawk.override { interactive = true; });
