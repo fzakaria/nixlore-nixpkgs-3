@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lighttpd: 1.4.51 -> 1.4.52
-Date: Sat, 08 Dec 2018 03:31:12 +0000
-Message-ID: <51716@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lighttpd: 1.4.51 -> 1.4.52
+Date: Sat, 08 Dec 2018 03:31:13 +0000
+Message-ID: <51716.patch.05f6ec295f63@nixpkgs.nixlore.dev>
+In-Reply-To: <51716@nixpkgs.nixlore.dev>
+References: <51716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51716/commits/05f6ec295f63d64763be882aa59c1e8fab187172
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.lighttpd.net/2018/11/28/1.4.52/
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/lighttpd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51716
-base-commit: 2da30b1384147915922091fa17ce18fc9d0d6a8d
+diff --git a/pkgs/servers/http/lighttpd/default.nix b/pkgs/servers/http/lighttpd/default.nix
+index 9503fd14907c..cdebbf739e6a 100644
+--- a/pkgs/servers/http/lighttpd/default.nix
++++ b/pkgs/servers/http/lighttpd/default.nix
+@@ -13,11 +13,11 @@ assert enableWebDAV -> sqlite != null;
+ assert enableWebDAV -> libuuid != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "lighttpd-1.4.51";
++  name = "lighttpd-1.4.52";
+ 
+   src = fetchurl {
+     url = "https://download.lighttpd.net/lighttpd/releases-1.4.x/${name}.tar.xz";
+-    sha256 = "10lw9vvivpvf4aw7ajayb2yyq4lp4dq3gq9llszjbw6icnrgvy9a";
++    sha256 = "0r57zp7050qxlwg41xqnqnhw3lrl34cg5zvfbqrwddrhqn8hkg17";
+   };
+ 
+   postPatch = ''
