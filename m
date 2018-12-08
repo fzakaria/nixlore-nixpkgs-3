@@ -1,35 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mercurial: 4.8 -> 4.8.1
-Date: Sat, 08 Dec 2018 02:55:24 +0000
-Message-ID: <51698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mercurial: 4.8 -> 4.8.1
+Date: Sat, 08 Dec 2018 02:55:25 +0000
+Message-ID: <51698.patch.348b0eb5588a@nixpkgs.nixlore.dev>
+In-Reply-To: <51698@nixpkgs.nixlore.dev>
+References: <51698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51698/commits/348b0eb5588a40f3814165423483128033b2fbd8
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.mercurial-scm.org/wiki/WhatsNew#Mercurial_4.8.1_.282018-12-04.29
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/mercurial/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51698
-base-commit: 2da30b1384147915922091fa17ce18fc9d0d6a8d
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 35d374866c8a..d59b7241230e 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -4,7 +4,7 @@
+ 
+ let
+   # if you bump version, update pkgs.tortoisehg too or ping maintainer
+-  version = "4.8";
++  version = "4.8.1";
+   name = "mercurial-${version}";
+   inherit (python2Packages) docutils hg-git dulwich python;
+ in python2Packages.buildPythonApplication {
+@@ -13,7 +13,7 @@ in python2Packages.buildPythonApplication {
+ 
+   src = fetchurl {
+     url = "https://mercurial-scm.org/release/${name}.tar.gz";
+-    sha256 = "00rzjbf2blxkc0qwd9mdzx5fnzgpp4jxzijq6wgsjgmqscx40sy5";
++    sha256 = "08gsn0s5802bs8ks77xqg7c8dwpbsh8df47kvb1gn14ivrf5z928";
+   };
+ 
+   inherit python; # pass it so that the same version can be used in hg2git
