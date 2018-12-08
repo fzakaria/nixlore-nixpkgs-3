@@ -1,30 +1,15 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "ottidmes" <ottidmes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: allow overriding lib
-Date: Sat, 08 Dec 2018 20:55:20 +0000
-Message-ID: <51109.c445489213@nixpkgs.nixlore.dev>
+Date: Sat, 08 Dec 2018 21:52:59 +0000
+Message-ID: <51109.c445492684@nixpkgs.nixlore.dev>
 In-Reply-To: <51109@nixpkgs.nixlore.dev>
 References: <51109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445489213
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445492684
+X-GitHub-Login: ottidmes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One downside I'm seeing with overriding `nixpkgs/lib` is that it's not possible to extend `<nixpkgs/lib>` easily anymore. The earlier approach, i.e. using `<nixos-lib>`, allowed to extend `<nixpkgs/lib>` like this:
-```nix
-import <nixpkgs/lib> // {
-  mystuff = "...";
-}
-```
-Now this causes an infinite recursion, and the only solution I'm seeing is to reimplement `<nixpkgs/lib/default.nix>` it the custom lib.
-
-_EDIT_
-Without https://github.com/NixOS/nixpkgs/pull/51109/commits/d1451739cad00c89641992ab4514892dfa091a14, the above can be accomplished with following code, which would be good enough for me:
-```nix
-import <nixpkgs/nixos/../lib> // {
-  mystuff = "...";
-}
-```
-I'm going to drop https://github.com/NixOS/nixpkgs/pull/51109/commits/d1451739cad00c89641992ab4514892dfa091a14 from this PR unless there's a reason to keep the redirection in `<nixpkgs/lib/default.nix>`.
+The idea behind the redirection was that there are still many places in nixpkgs that references nixpkgs/lib directly via path imports (search nixpkgs with this regex: `\./lib[^0-9a-zA-Z/\.\-|"]`), and outside nixpkgs there might be people having such references too, but its also fair to say that in those cases you probably do not want to use the custom lib anyway. Its just if you want the custom lib be the default everywhere, redirection is the only sure way I could think of.
