@@ -1,38 +1,31 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/18] phpPackages.apcu: 5.1.11 -> 5.1.15
-Date: Sat, 08 Dec 2018 15:36:33 +0000
-Message-ID: <51738.patch.c120d940717e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/18] phpPackages.apcu_bc: fix build with php73
+Date: Sat, 08 Dec 2018 15:36:34 +0000
+Message-ID: <51738.patch.23190fb3a920@nixpkgs.nixlore.dev>
 In-Reply-To: <51738@nixpkgs.nixlore.dev>
 References: <51738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/c120d940717eb70ff561ac0b1ad9fcd65aea64cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/23190fb3a920acc01ce439c7737deb5c71feeabd
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/php-packages.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/top-level/php-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 273592428e03..a6357a50a73c 100644
+index a6357a50a73c..004c773f26c5 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -7,10 +7,12 @@ let
-       inherit (pkgs) stdenv autoreconfHook fetchurl;
-     };
+@@ -23,7 +23,7 @@ let
+   apcu_bc = buildPecl {
+     name = "apcu_bc-1.0.4";
+     sha256 = "1raww7alwayg9nk0akly1mdrjypxlwg8safnmaczl773cwpw5cbw";
+-    buildInputs = [ apcu pkgs.pcre ];
++    buildInputs = [ apcu (if isPhp73 then pkgs.pcre2 else pkgs.pcre) ];
+   };
  
-+  isPhp73 = pkgs.lib.versionAtLeast php.version "7.3";
-+
-   apcu = buildPecl {
--    name = "apcu-5.1.11";
--    sha256 = "0nz9m3fbxgyc2ij63yqmxm06a1f51g8rkxk85f85ziqdin66q2f1";
--    buildInputs = [ pkgs.pcre ];
-+    name = "apcu-5.1.15";
-+    sha256 = "0v91fxh3z3amwicqlmz7lvnh4zfl2d7kj2zc8pvlvj2lms8ql5zc";
-+    buildInputs = [ (if isPhp73 then pkgs.pcre2 else pkgs.pcre) ];
-     doCheck = true;
-     checkTarget = "test";
-     checkFlagsArray = ["REPORT_EXIT_STATUS=1" "NO_INTERACTION=1"];
+   ast = buildPecl {
