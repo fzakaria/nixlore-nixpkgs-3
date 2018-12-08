@@ -1,35 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mercurial: install zsh completions
-Date: Sat, 08 Dec 2018 03:23:42 +0000
-Message-ID: <51712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mercurial: install zsh completions
+Date: Sat, 08 Dec 2018 03:23:43 +0000
+Message-ID: <51712.patch.be034ca70e9e@nixpkgs.nixlore.dev>
+In-Reply-To: <51712@nixpkgs.nixlore.dev>
+References: <51712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51712/commits/be034ca70e9e0161ab4cbafda3428f3b035579c7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-They're useful, you know :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/mercurial/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51712
-base-commit: 2da30b1384147915922091fa17ce18fc9d0d6a8d
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index 35d374866c8a..e8b669d3d468 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -50,7 +50,8 @@ in python2Packages.buildPythonApplication {
+       chmod u+x $out/share/cgi-bin/hgweb.cgi
+ 
+       # install bash completion
+-      install -D -v contrib/bash_completion $out/share/bash-completion/completions/mercurial
++      install -v -m644 -D contrib/bash_completion $out/share/bash-completion/completions/mercurial
++      install -v -m644 -D contrib/zsh_completion $out/share/zsh/site-functions/_hg
+     '';
+ 
+   meta = {
