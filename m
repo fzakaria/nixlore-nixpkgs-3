@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python36Packages.pelican: 3.7.1 -> 4.0.0
-Date: Sat, 08 Dec 2018 03:22:04 +0000
-Message-ID: <50669.c445426122@nixpkgs.nixlore.dev>
-In-Reply-To: <50669@nixpkgs.nixlore.dev>
-References: <50669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bitcoind: add bitcoind service
+Date: Sat, 08 Dec 2018 09:00:05 +0000
+Message-ID: <50618.rc239998755@nixpkgs.nixlore.dev>
+In-Reply-To: <50618.rc239439925@nixpkgs.nixlore.dev>
+References: <50618@nixpkgs.nixlore.dev> <50618.rc239439925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50669#issuecomment-445426122
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50618#discussion_r239998755
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.0.1 is out now, FWIW.
+> diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +      (attrValues cfg.rpc.users)
+> +    }
+> +
+> +    # Extra config options (from bitcoind nixos service)
+> +    ${cfg.extraConfig}
+> +  '';
+> +  cmdlineOptions = escapeShellArgs [
+> +    "-conf=${configFile}"
+
+agreed, one-off reindexing is kind of annoying when it's in your declarative config
