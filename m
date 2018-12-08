@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winePackages.wine: add SDL support
-Date: Sat, 08 Dec 2018 09:50:55 +0000
-Message-ID: <51214.c445446893@nixpkgs.nixlore.dev>
-In-Reply-To: <51214@nixpkgs.nixlore.dev>
-References: <51214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee-discord: 0.4.1 -> 0.4.2
+Date: Sat, 08 Dec 2018 11:07:03 +0000
+Message-ID: <51531.merged.1544267223@nixpkgs.nixlore.dev>
+In-Reply-To: <51531@nixpkgs.nixlore.dev>
+References: <51531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51214#issuecomment-445446893
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51531
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Merged into master as 85d9f63975cd76d78a026f257cd7205d6a1a8801.
