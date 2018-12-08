@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminology: 1.2.1 -> 1.3.0
-Date: Sat, 08 Dec 2018 11:46:38 +0000
-Message-ID: <51703.merged.1544269598@nixpkgs.nixlore.dev>
-In-Reply-To: <51703@nixpkgs.nixlore.dev>
-References: <51703@nixpkgs.nixlore.dev>
+Subject: Re: Update for rust crate `openssl-sys` (for libressl-2.8 compat)
+Date: Sat, 08 Dec 2018 12:06:46 +0000
+Message-ID: <51686.c445454370@nixpkgs.nixlore.dev>
+In-Reply-To: <51686@nixpkgs.nixlore.dev>
+References: <51686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51703
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51686#issuecomment-445454370
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbb6975fe95f1a018fb43dfa8e05e143eb314dfa.
+It seems upstream vendors its dependencies: https://github.com/NixOS/nixpkgs/blob/135a7f9604c482a27caa2a6fff32c6a11a4d9035/pkgs/development/compilers/rust/cargo.nix#L15
