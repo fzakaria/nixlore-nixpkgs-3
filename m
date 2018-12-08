@@ -1,30 +1,17 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.binary-parsers : disable tests
-Date: Sat, 08 Dec 2018 21:32:35 +0000
-Message-ID: <51750.patch.186ec58e1ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <51750@nixpkgs.nixlore.dev>
-References: <51750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: 9.25 -> 9.26
+Date: Sat, 08 Dec 2018 21:37:40 +0000
+Message-ID: <51746.c445491836@nixpkgs.nixlore.dev>
+In-Reply-To: <51746@nixpkgs.nixlore.dev>
+References: <51746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51750/commits/186ec58e1ae97da8a1e9cff8b5fa4c0377e58dce
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51746#issuecomment-445491836
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 1 +
- 1 file changed, 1 insertion(+)
+This causes mass rebuild so should probably lend to `staging` branch first. On the other hand, it's a critical security issue, so I am not sure.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0d0eee11d5c5..b0d307244385 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -485,6 +485,7 @@ self: super: {
- 
-   # Test suite won't compile against tasty-hunit 0.10.x.
-   binary-parser = dontCheck super.binary-parser;
-+  binary-parsers = dontCheck super.binary-parsers;
-   bytestring-strict-builder = dontCheck super.bytestring-strict-builder;
-   bytestring-tree-builder = dontCheck super.bytestring-tree-builder;
- 
+@grahamc @fpletz @domenkozar what's our policy for security-related patches that cause mass rebuilds?
