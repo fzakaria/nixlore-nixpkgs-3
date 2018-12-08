@@ -1,43 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tootle: hicolor-icon-theme dep, clear cache
-Date: Sat, 08 Dec 2018 03:29:15 +0000
-Message-ID: <51714.patch.9947cda5c3a1@nixpkgs.nixlore.dev>
-In-Reply-To: <51714@nixpkgs.nixlore.dev>
-References: <51714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmicrohttpd: 0.9.60 -> 0.9.61
+Date: Sat, 08 Dec 2018 03:30:31 +0000
+Message-ID: <51715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51714/commits/9947cda5c3a1af39f15b588fcf26847324e8063b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51715
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tootle/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+err, changelog:
+https://gnunet.org/git/libmicrohttpd.git/commit/?h=v0.9.61&id=a78bc73beb1c34421659258801569128b256f797
 
-diff --git a/pkgs/applications/misc/tootle/default.nix b/pkgs/applications/misc/tootle/default.nix
-index d7a7de368776..2d540eeea66d 100644
---- a/pkgs/applications/misc/tootle/default.nix
-+++ b/pkgs/applications/misc/tootle/default.nix
-@@ -2,7 +2,7 @@
- , meson, ninja, pkgconfig, python3
- , gnome3, vala, gobjectIntrospection, wrapGAppsHook
- , gtk3, granite
--, json-glib, glib, glib-networking
-+, json-glib, glib, glib-networking, hicolor-icon-theme
- }:
- 
- let
-@@ -18,7 +18,10 @@ in stdenv.mkDerivation rec {
-     sha256 = "1z3wyx316nns6gi7vlvcfmalhvxncmvcmmlgclbv6b6hwl5x2ysi";
-   };
- 
--  nativeBuildInputs = [ meson ninja pkgconfig python3 vala gobjectIntrospection wrapGAppsHook ];
-+  nativeBuildInputs = [
-+    meson ninja pkgconfig
-+    python3 vala gobjectIntrospection
-+    wrapGAppsHook hicolor-icon-theme ];
-   buildInputs = [
-     gtk3 granite json-glib glib glib-networking
-     gnome3.libgee gnome3.libsoup gnome3.gsettings-desktop-schemas
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51715
+base-commit: 593a9148a9087d085edb1f930efcf0a4183bcda6
