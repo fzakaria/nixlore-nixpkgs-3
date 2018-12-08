@@ -1,23 +1,31 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowtie2: fix missing dependencies
-Date: Sat, 08 Dec 2018 18:38:55 +0000
-Message-ID: <51534.rc240012809@nixpkgs.nixlore.dev>
-In-Reply-To: <51534.rc240004315@nixpkgs.nixlore.dev>
-References: <51534@nixpkgs.nixlore.dev> <51534.rc240004315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: allow overriding lib
+Date: Sat, 08 Dec 2018 19:16:44 +0000
+Message-ID: <51109.rc240013824@nixpkgs.nixlore.dev>
+In-Reply-To: <51109.patch.cbbd839bc4c6@nixpkgs.nixlore.dev>
+References: <51109@nixpkgs.nixlore.dev> <51109.patch.cbbd839bc4c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240012809
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#discussion_r240013824
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/bowtie2/default.nix b/pkgs/applications/science/biology/bowtie2/default.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
->      sha256 = "1zl3cf327y2p7p03cavymbh7b00djc7lncfaqih33n96iy9q8ibp";
->    };
->  
-> -  buildInputs = [ zlib tbb ];
-> +  buildInputs = [ zlib tbb python perl ];
+> diff --git a/nixos/default.nix b/nixos/default.nix
+> @@ -1,4 +1,13 @@
+> [...]
+> +    prefix == "nixos-lib" ||
+> +    (prefix == "" && builtins.pathExists "${path}/nixos-lib");
+> +in
+> +
+>  { configuration ? import ./lib/from-env.nix "NIXOS_CONFIG" <nixos-config>
+> +, lib ? if builtins.any looks-like-nixos-lib builtins.nixPath
+> +          then import <nixos-lib>
+> +          else import ../lib
 
-I checked it out and tested it with the command I posted above and it broken as it couldn't find `perl`.
+Oh actually, we can just use `lib ? import <nixpkgs/lib>` here. Then users can override it by setting
+```
+NIX_PATH=nixpkgs/lib=/path/to/lib:nixpkgs=/path/to/nixpkgs
+```
+This is then a single-line change pretty much accomplishing the same :)
