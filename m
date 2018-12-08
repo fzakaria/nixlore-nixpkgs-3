@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: 5.3.4 -> 5.4.0
-Date: Sat, 08 Dec 2018 12:48:39 +0000
-Message-ID: <51583.c445456756@nixpkgs.nixlore.dev>
-In-Reply-To: <51583@nixpkgs.nixlore.dev>
-References: <51583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpad: 5.1.0 -> 5.2.0
+Date: Sat, 08 Dec 2018 12:49:04 +0000
+Message-ID: <51713.merged.1544273344@nixpkgs.nixlore.dev>
+In-Reply-To: <51713@nixpkgs.nixlore.dev>
+References: <51713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51583#issuecomment-445456756
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51713
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.grafana
+Merged into master as 61c3169a0e17d789c566d5b241bfe309ce4a6275.
