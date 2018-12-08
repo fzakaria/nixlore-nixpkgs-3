@@ -1,35 +1,37 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgpgerror: 1.32 -> 1.33
-Date: Sat, 08 Dec 2018 02:27:10 +0000
-Message-ID: <51687@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgpgerror: 1.32 -> 1.33
+Date: Sat, 08 Dec 2018 02:27:11 +0000
+Message-ID: <51687.patch.3183342fc16c@nixpkgs.nixlore.dev>
+In-Reply-To: <51687@nixpkgs.nixlore.dev>
+References: <51687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51687/commits/3183342fc16cb3f1201a475f53d4d26767f7b2e9
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://dev.gnupg.org/T4205
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgpg-error/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51687
-base-commit: 593a9148a9087d085edb1f930efcf0a4183bcda6
+diff --git a/pkgs/development/libraries/libgpg-error/default.nix b/pkgs/development/libraries/libgpg-error/default.nix
+index e713eb7f8918..05ae29358fa4 100644
+--- a/pkgs/development/libraries/libgpg-error/default.nix
++++ b/pkgs/development/libraries/libgpg-error/default.nix
+@@ -17,11 +17,11 @@
+   };
+ in stdenv.mkDerivation (rec {
+   name = "libgpg-error-${version}";
+-  version = "1.32";
++  version = "1.33";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/libgpg-error/${name}.tar.bz2";
+-    sha256 = "1jj08ns4sh1hmafqp1giskvdicdz18la516va26jycy27kkwaif3";
++    sha256 = "1zq3pw93d0ani8bam7f4qjivll1b0zg9qbblwwvcjip7ark84f2x";
+   };
+ 
+   postPatch = ''
