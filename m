@@ -1,15 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 0.9.60 -> 0.9.61
-Date: Sat, 08 Dec 2018 12:35:07 +0000
-Message-ID: <51715.c445456036@nixpkgs.nixlore.dev>
-In-Reply-To: <51715@nixpkgs.nixlore.dev>
-References: <51715@nixpkgs.nixlore.dev>
+Subject: monero compiled without hidapi breaks ledger nano s connection
+Date: Sat, 08 Dec 2018 12:36:43 +0000
+Message-ID: <51726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51715#issuecomment-445456036
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51726
+X-GitHub-Login: thedavidmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test systemd
+## Issue description
+
+ledger nano s cannot connect to monero wallet due to missing hidapi lib
+
+### Steps to reproduce
+
+lots of debug info and eventual solution here:
+
+https://www.reddit.com/r/Monero/comments/a3jxin/nixos_cant_connect_ledger_nano_s_to_monero_cligui/ebaavc4/?context=3
+
+## Technical details
+
+see link above, solution is to add `-p hidapi` when compiling monero
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51726
