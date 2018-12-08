@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bowtie2: fix missing dependencies
-Date: Sat, 08 Dec 2018 18:37:51 +0000
-Message-ID: <51534.rc240012789@nixpkgs.nixlore.dev>
+Date: Sat, 08 Dec 2018 18:38:55 +0000
+Message-ID: <51534.rc240012809@nixpkgs.nixlore.dev>
 In-Reply-To: <51534.rc240004315@nixpkgs.nixlore.dev>
 References: <51534@nixpkgs.nixlore.dev> <51534.rc240004315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240012789
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240012809
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ zlib tbb ];
 > +  buildInputs = [ zlib tbb python perl ];
 
-It might fix shebangs though, if that's the case.
+I checked it out and tested it with the command I posted above and it broken as it couldn't find `perl`.
