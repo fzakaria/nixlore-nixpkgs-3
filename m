@@ -1,13 +1,13 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vulkan-validation-layers: 1.1.82.0 -> 1.1.85.0
-Date: Sat, 08 Dec 2018 04:37:40 +0000
-Message-ID: <51672.rc239993335@nixpkgs.nixlore.dev>
+Date: Sat, 08 Dec 2018 04:40:52 +0000
+Message-ID: <51672.rc239993406@nixpkgs.nixlore.dev>
 In-Reply-To: <51672.rc239993184@nixpkgs.nixlore.dev>
 References: <51672@nixpkgs.nixlore.dev> <51672.rc239993184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672#discussion_r239993335
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672#discussion_r239993406
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  # Help vulkan-loader find the validation layers
 > +  setupHook = writeText "setup-hook" ''
 
-The `setupHook` affects the environment in a `nix-shell`, so if I am building and running a program under development in a `nix-shell`, this lines things up to work.
+That's what `shellHook` is for. Making changes only intended for shells in the setup hook might have unintended side effects.
