@@ -1,15 +1,22 @@
-From: "Taneb" <Taneb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Metamath: init at 0.167
-Date: Sat, 08 Dec 2018 23:35:15 +0000
-Message-ID: <51764.c445498108@nixpkgs.nixlore.dev>
-In-Reply-To: <51764@nixpkgs.nixlore.dev>
-References: <51764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] displaylink: changed systemd start to not block
+Date: Sat, 08 Dec 2018 23:45:03 +0000
+Message-ID: <51760.rc240019809@nixpkgs.nixlore.dev>
+In-Reply-To: <51760.patch.879ac57f2896@nixpkgs.nixlore.dev>
+References: <51760@nixpkgs.nixlore.dev> <51760.patch.879ac57f2896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51764#issuecomment-445498108
-X-GitHub-Login: Taneb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51760#discussion_r240019809
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This points to my own repository because there is no official repository for metamath, there's a download location but it gets updated in place with no permanent link. See discussion at https://groups.google.com/forum/#!topic/metamath/N4WEWQQVUfY
+> diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+> @@ -44,6 +44,7 @@ in stdenv.mkDerivation rec {
+>        main systemd "$out/lib/udev/rules.d/99-displaylink.rules" "$out/lib/udev/displaylink.sh"
+>      )
+>      sed -i '2iPATH=${systemd}/bin:$PATH' $out/lib/udev/displaylink.sh
+> +    sed -i 's,systemctl start,systemctl start --no-block,g' $out/lib/udev/displaylink.sh
+
+Can you replace both `sed` commands by a proper patch that, uses substituteAll for the dynamic parts? https://github.com/NixOS/nixpkgs/blob/c19083961d4bb271d9aa63d61f855683137bba4b/pkgs/development/python-modules/pyocr/default.nix#L21
