@@ -1,15 +1,15 @@
-From: "mthadley" <mthadley@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geckodriver version incompatible to Firefox version
-Date: Sat, 08 Dec 2018 01:28:22 +0000
-Message-ID: <50380.c445418196@nixpkgs.nixlore.dev>
-In-Reply-To: <50380@nixpkgs.nixlore.dev>
-References: <50380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/clightning: init module
+Date: Sat, 08 Dec 2018 06:25:04 +0000
+Message-ID: <50531.c445435534@nixpkgs.nixlore.dev>
+In-Reply-To: <50531@nixpkgs.nixlore.dev>
+References: <50531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50380#issuecomment-445418196
-X-GitHub-Login: mthadley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50531#issuecomment-445435534
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @Mic92, I'm also running into this issue. Have you made any progress?
+I'm having trouble getting both mainnet and testnet nodes to play nice together on the same machine, so I'm going to shelve this for now ...
