@@ -1,15 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox: add mesa and libxshmfence
-Date: Sat, 08 Dec 2018 18:12:06 +0000
-Message-ID: <51328.c445478587@nixpkgs.nixlore.dev>
-In-Reply-To: <51328@nixpkgs.nixlore.dev>
-References: <51328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bowtie2: fix missing dependencies
+Date: Sat, 08 Dec 2018 18:37:51 +0000
+Message-ID: <51534.rc240012789@nixpkgs.nixlore.dev>
+In-Reply-To: <51534.rc240004315@nixpkgs.nixlore.dev>
+References: <51534@nixpkgs.nixlore.dev> <51534.rc240004315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51328#issuecomment-445478587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240012789
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is a backport required here?
+> diff --git a/pkgs/applications/science/biology/bowtie2/default.nix b/pkgs/applications/science/biology/bowtie2/default.nix
+> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+>      sha256 = "1zl3cf327y2p7p03cavymbh7b00djc7lncfaqih33n96iy9q8ibp";
+>    };
+>  
+> -  buildInputs = [ zlib tbb ];
+> +  buildInputs = [ zlib tbb python perl ];
+
+It might fix shebangs though, if that's the case.
