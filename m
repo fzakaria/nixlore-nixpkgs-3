@@ -1,38 +1,30 @@
 From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.binary-parsers : disable tests
-Date: Sat, 08 Dec 2018 21:32:34 +0000
-Message-ID: <51750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.binary-parsers : disable tests
+Date: Sat, 08 Dec 2018 21:32:35 +0000
+Message-ID: <51750.patch.186ec58e1ae9@nixpkgs.nixlore.dev>
+In-Reply-To: <51750@nixpkgs.nixlore.dev>
+References: <51750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51750/commits/186ec58e1ae97da8a1e9cff8b5fa4c0377e58dce
 X-GitHub-Login: MarcFontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The tests  of the haskellPackages.binary-parser package break the build.
-
-###### Things done
-This patch disables the tests for binary-parsers package.
-
-Note: There are two distinct packages: binary-parser and binary-parsers
-The test suites of both packages seem to be broken.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51750
-base-commit: a27c51f71fca2232febdcb44ff1c5ab8521f9e99
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0d0eee11d5c5..b0d307244385 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -485,6 +485,7 @@ self: super: {
+ 
+   # Test suite won't compile against tasty-hunit 0.10.x.
+   binary-parser = dontCheck super.binary-parser;
++  binary-parsers = dontCheck super.binary-parsers;
+   bytestring-strict-builder = dontCheck super.bytestring-strict-builder;
+   bytestring-tree-builder = dontCheck super.bytestring-tree-builder;
+ 
