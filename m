@@ -1,46 +1,35 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsass: 3.5.4 -> 3.5.5
-Date: Sat, 08 Dec 2018 15:43:35 +0000
-Message-ID: <51741.patch.60532db0d384@nixpkgs.nixlore.dev>
-In-Reply-To: <51741@nixpkgs.nixlore.dev>
-References: <51741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libosmocore: 0.9.6 -> 0.12.1
+Date: Sat, 08 Dec 2018 15:43:42 +0000
+Message-ID: <51742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51741/commits/60532db0d38434667261f71c1718ba3c497b1c54
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51742
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libsass/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+###### Motivation for this change
+Update the rather old version. Should now be picked up by auto updater.
 
-diff --git a/pkgs/development/libraries/libsass/default.nix b/pkgs/development/libraries/libsass/default.nix
-index 38ba93d4f7c5..54108e1a007b 100644
---- a/pkgs/development/libraries/libsass/default.nix
-+++ b/pkgs/development/libraries/libsass/default.nix
-@@ -2,21 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "libsass-${version}";
--  version = "3.5.4";
-+  version = "3.5.5";
- 
-   src = fetchurl {
-     url = "https://github.com/sass/libsass/archive/${version}.tar.gz";
--    sha256 = "0w47hvzmbdpbjx8j83wn8dwcvglpab8abkszf9xfzrpqvb6wnqaz";
-+    sha256 = "0w6v1xa00jvfyk4b29ir7dfkhiq72anz015gg580bi7x3n7saz28";
-   };
- 
--  patches = [
--    # CVE-2018-11693, is in master but no release yet
--    (fetchpatch {
--      url = "https://github.com/sass/libsass/commit/af0e12cdf09d43dbd1fc11e3f64b244277cc1a1e.patch";
--      sha256 = "1y8yvjvvz91lcr1kpq2pw8729xhdgp15mbldcw392pfzdlliwdyl";
--    })
--  ];
--
-   preConfigure = ''
-     export LIBSASS_VERSION=${version}
-   '';
+###### Things done
+Add gnutls to buildInputs
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51742
+base-commit: f0f36737e20724aa8260c827c493ec0f26d879e2
