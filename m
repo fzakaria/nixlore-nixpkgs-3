@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-media-driver: init at 18.3.0
-Date: Sat, 08 Dec 2018 14:43:42 +0000
-Message-ID: <51410.merged.1544280222@nixpkgs.nixlore.dev>
-In-Reply-To: <51410@nixpkgs.nixlore.dev>
-References: <51410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sat, 08 Dec 2018 15:24:24 +0000
+Message-ID: <51444.c445466929@nixpkgs.nixlore.dev>
+In-Reply-To: <51444@nixpkgs.nixlore.dev>
+References: <51444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51410
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-445466929
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0578613752b81a1748d340ab71d58f6074e905e.
+> This merge will cause a lot more breakage of Python packages due to package set updates which includes some broken updates as well.
+
+This is incorrect, it's in the next merge that happens.
