@@ -1,77 +1,67 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.approvaltests: init at 0.2.4
-Date: Sat, 08 Dec 2018 14:37:39 +0000
-Message-ID: <51731.patch.e3a0c05a80ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.mockito: init at 1.1.1
+Date: Sat, 08 Dec 2018 14:37:40 +0000
+Message-ID: <51731.patch.0890aa4d6af9@nixpkgs.nixlore.dev>
 In-Reply-To: <51731@nixpkgs.nixlore.dev>
 References: <51731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731/commits/e3a0c05a80ab8534028cb962ecb9f691042ae6a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731/commits/0890aa4d6af9dd32f9dba5d8bce0bf952cf4309e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/approvaltests/default.nix  | 38 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/approvaltests/default.nix
+ .../python-modules/mockito/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mockito/default.nix
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
+diff --git a/pkgs/development/python-modules/mockito/default.nix b/pkgs/development/python-modules/mockito/default.nix
 new file mode 100644
-index 000000000000..de64f86d7282
+index 000000000000..bfef79b0f722
 --- /dev/null
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, isPy37, pyperclip }:
++++ b/pkgs/development/python-modules/mockito/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k, funcsigs, pytest, numpy }:
 +
 +buildPythonPackage rec {
-+  version = "0.2.4";
-+  pname = "approvaltests";
++  version = "1.1.1";
++  pname = "mockito";
 +
-+  # no tests included in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "approvals";
-+    repo = "ApprovalTests.Python";
-+    rev = version;
-+    sha256 = "05lj5i13zpkgw1wdc1v81wj4zqj8bpzqiwycdnwlg08azcy7k7j1";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "142f5e8865a422ad2d67b9c67a382e3296e8f1633dbccd0e322180fba7d5303d";
 +  };
 +
-+  propagatedBuildInputs = [ pyperclip ];
++  # Failing tests due 2to3
++  doCheck = !isPy3k;
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pyperclip==1.5.27" "pyperclip>=1.5.27"
-+  '';
++  propagatedBuildInputs = stdenv.lib.optionals (!isPy3k) [ funcsigs ];
++  checkInputs = [ pytest numpy ];
 +
-+  # Tests fail on Python 3.7
-+  # https://github.com/approvals/ApprovalTests.Python/issues/36
-+  doCheck = !isPy37;
-+
-+  # Disable Linux failing test, because tries to use darwin/windows specific reporters
-+  preCheck = stdenv.lib.optionalString stdenv.isLinux ''
-+    substituteInPlace tests/test_genericdiffreporter.py \
-+      --replace "test_find_working_reporter" "_find_working_reporter"
++  checkPhase = ''
++    pytest
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Assertion/verification library to aid testing";
-+    homepage = https://github.com/approvals/ApprovalTests.Python;
-+    license = licenses.asl20;
++    description = "Spying framework";
++    homepage = https://github.com/kaste/mockito-python;
++    license = licenses.mit;
 +    maintainers = [ maintainers.marsam ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8ac1a62be92..44db2c4cd3a2 100644
+index 44db2c4cd3a2..6173298d0262 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -835,6 +835,8 @@ in {
+@@ -2969,6 +2969,8 @@ in {
  
-   appnope = callPackage ../development/python-modules/appnope { };
+   mock-open = callPackage ../development/python-modules/mock-open { };
  
-+  approvaltests = callPackage ../development/python-modules/approvaltests { };
++  mockito = callPackage ../development/python-modules/mockito { };
 +
-   apsw = callPackage ../development/python-modules/apsw {};
+   modestmaps = callPackage ../development/python-modules/modestmaps { };
  
-   astor = callPackage ../development/python-modules/astor {};
+   # Needed here because moinmoin is loaded as a Python library.
