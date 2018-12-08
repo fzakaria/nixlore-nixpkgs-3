@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium 71 backport to stable
-Date: Sat, 08 Dec 2018 19:37:16 +0000
-Message-ID: <51602.c445484302@nixpkgs.nixlore.dev>
-In-Reply-To: <51602@nixpkgs.nixlore.dev>
-References: <51602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootle: hicolor-icon-theme dep, clear cache
+Date: Sat, 08 Dec 2018 19:40:58 +0000
+Message-ID: <51714.c445484517@nixpkgs.nixlore.dev>
+In-Reply-To: <51714@nixpkgs.nixlore.dev>
+References: <51714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51602#issuecomment-445484302
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51714#issuecomment-445484517
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding new packages to stable is OK.
+Merged in 77cdbf7e8f66bf4ff2e825c17d6d49dbe30010ae
