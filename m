@@ -1,35 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terminology: 1.2.1 -> 1.3.0
-Date: Sat, 08 Dec 2018 03:05:15 +0000
-Message-ID: <51703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terminology: 1.2.1 -> 1.3.0
+Date: Sat, 08 Dec 2018 03:05:16 +0000
+Message-ID: <51703.patch.64a72afe6362@nixpkgs.nixlore.dev>
+In-Reply-To: <51703@nixpkgs.nixlore.dev>
+References: <51703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51703/commits/64a72afe63621997649735e9506463bad863070c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.enlightenment.org/news/2018-11-23-terminology-1.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/enlightenment/terminology.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51703
-base-commit: 2da30b1384147915922091fa17ce18fc9d0d6a8d
+diff --git a/pkgs/desktops/enlightenment/terminology.nix b/pkgs/desktops/enlightenment/terminology.nix
+index 3b00ab55835f..3cac8bca2d3a 100644
+--- a/pkgs/desktops/enlightenment/terminology.nix
++++ b/pkgs/desktops/enlightenment/terminology.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "terminology-${version}";
+-  version = "1.2.1";
++  version = "1.3.0";
+ 
+   src = fetchurl {
+     url = "http://download.enlightenment.org/rel/apps/terminology/${name}.tar.xz";
+-    sha256 = "1ii8332bl88l8md3gvz5dhi9bjpm6shyf14ck9kfyy7d56hp71mc";
++    sha256 = "07vw28inkimi9avp16j0rqcfqjq16081554qsv29pcqhz18xp59r";
+   };
+ 
+   nativeBuildInputs = [
