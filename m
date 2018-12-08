@@ -1,34 +1,26 @@
-From: "Timothy Stott" <stott.timothy@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxinator: 0.11.3 -> 0.13.0
-Date: Sat, 08 Dec 2018 19:28:21 +0000
-Message-ID: <51747.patch.63c2dabccd77@nixpkgs.nixlore.dev>
-In-Reply-To: <51747@nixpkgs.nixlore.dev>
-References: <51747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cytoolz: fix build
+Date: Sat, 08 Dec 2018 19:28:53 +0000
+Message-ID: <51663.rc240014139@nixpkgs.nixlore.dev>
+In-Reply-To: <51663.rc240012838@nixpkgs.nixlore.dev>
+References: <51663@nixpkgs.nixlore.dev> <51663.rc240012838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51747/commits/63c2dabccd77932b483005a689d32d4a15237071
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51663#discussion_r240014139
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changes to dependencies.
----
- pkgs/tools/misc/tmuxinator/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
+> @@ -16,6 +17,15 @@ buildPythonPackage rec {
+>      sha256 = "84cc06fa40aa310f2df79dd440fc5f84c3e20f01f9f7783fc9c38d0a11ba00e5";
+>    };
+>  
+> +  patches = [
+> +    # temporal fix for a test failure: https://github.com/pytoolz/cytoolz/issues/122
+> +    (fetchpatch {
+> +      name = "py37.patch";
+> +      url = "https://salsa.debian.org/python-team/modules/python-cytoolz/raw/master/debian/patches/py37.patch";
 
-diff --git a/pkgs/tools/misc/tmuxinator/default.nix b/pkgs/tools/misc/tmuxinator/default.nix
-index be6a5070d611..d7f7c9f16698 100644
---- a/pkgs/tools/misc/tmuxinator/default.nix
-+++ b/pkgs/tools/misc/tmuxinator/default.nix
-@@ -8,8 +8,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "tmuxinator";
--  version = "0.11.3";
--  source.sha256 = "1l9pnfmfxjrszzqbw8w2r6akdi7g52q9iga01bxmy2nm27mbv2q1";
-+  version = "0.13.0";
-+  source.sha256 = "0jyyih8w8b30czfv0dc642vj8yp8iqyci89hjb2279xmmigjzmwc";
- 
-   erubis = buildRubyGem rec {
-     inherit ruby;
+Oh of course! Fixed it.
