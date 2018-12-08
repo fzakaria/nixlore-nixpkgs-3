@@ -1,69 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] acme, certbot: 0.29.1 -> 0.30.2
-Date: Sat, 08 Dec 2018 02:31:56 +0000
-Message-ID: <51690.patch.e79e038b095b@nixpkgs.nixlore.dev>
-In-Reply-To: <51690@nixpkgs.nixlore.dev>
-References: <51690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vnstat: 1.18 -> 2.1
+Date: Sat, 08 Dec 2018 02:33:23 +0000
+Message-ID: <51691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51690/commits/e79e038b095b047ffcb1808080114ac6182d2788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51691
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* move to python3
-* touchup deps
----
- pkgs/tools/admin/certbot/default.nix | 22 ++++++++++------------
- 1 file changed, 10 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/admin/certbot/default.nix b/pkgs/tools/admin/certbot/default.nix
-index fbf8d5c48576..a75d86c93e79 100644
---- a/pkgs/tools/admin/certbot/default.nix
-+++ b/pkgs/tools/admin/certbot/default.nix
-@@ -1,34 +1,32 @@
--{ stdenv, pythonPackages, fetchFromGitHub, dialog }:
-+{ stdenv, python3Packages, fetchFromGitHub, dialog }:
- 
--# Latest version of certbot supports python3 and python3 version of pythondialog
--
--pythonPackages.buildPythonApplication rec {
--  name = "certbot-${version}";
--  version = "0.29.1";
-+python3Packages.buildPythonApplication rec {
-+  pname = "certbot";
-+  version = "0.30.2";
- 
-   src = fetchFromGitHub {
--    owner = "certbot";
--    repo = "certbot";
-+    owner = pname;
-+    repo = pname;
-     rev = "v${version}";
--    sha256 = "13gnqkvmh6mmlqsf18pw0wv6rp8fy0nbqhpw0sv3shkv7iqsmh2k";
-+    sha256 = "0lycmxc6y7mk18irv8qdasw6hsqiiw5p34950h2f5s3vjc09wnw3";
-   };
- 
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = with python3Packages; [
-     ConfigArgParse
-     acme
-     configobj
-     cryptography
-+    josepy
-     parsedatetime
-     psutil
-     pyRFC3339
-     pyopenssl
--    python2-pythondialog
-     pytz
-     six
-     zope_component
-     zope_interface
-   ];
--  buildInputs = [ dialog ] ++ (with pythonPackages; [ nose mock gnureadline ]);
-+  buildInputs = [ dialog ] ++ (with python3Packages; [ mock gnureadline ]);
- 
-   patchPhase = ''
-     substituteInPlace certbot/notify.py --replace "/usr/sbin/sendmail" "/run/wrappers/bin/sendmail"
+No NixOS test for this, anyone use it and willing to test? :)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51691
+base-commit: 0e8e02e686363de53ad80953c265cf11a95304f4
