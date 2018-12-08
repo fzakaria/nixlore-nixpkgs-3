@@ -1,69 +1,61 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.robotframework-seleniumlibrary: init at 3.2.0
-Date: Sat, 08 Dec 2018 14:37:41 +0000
-Message-ID: <51731.patch.850b2592c35d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] pythonPackages.robotframework-selenium2library: 1.6.0 -> 3.0.0
+Date: Sat, 08 Dec 2018 14:37:42 +0000
+Message-ID: <51731.patch.cf46e28f0ad9@nixpkgs.nixlore.dev>
 In-Reply-To: <51731@nixpkgs.nixlore.dev>
 References: <51731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731/commits/850b2592c35d048134facf94ee6ee376dd69fb59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731/commits/cf46e28f0ad90d05c1653c18ad913e74b98ab037
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+ .../default.nix                               | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
-new file mode 100644
-index 000000000000..0affafb1f321
---- /dev/null
-+++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, python, robotframework, selenium, mockito, robotstatuschecker, approvaltests }:
-+
-+buildPythonPackage rec {
-+  version = "3.2.0";
-+  pname = "robotframework-seleniumlibrary";
-+
-+  # no tests included in PyPI tarball
-+  src = fetchFromGitHub {
-+    owner = "robotframework";
-+    repo = "SeleniumLibrary";
-+    rev = "v${version}";
-+    sha256 = "106dl0qgf52wqk1xn4ghj7n2fjhaq0fh2wlnqn29aczbv5q581y3";
-+  };
-+
-+  propagatedBuildInputs = [ robotframework selenium ];
-+  checkInputs = [ mockito robotstatuschecker approvaltests ];
-+
-+  # Only execute Unit Tests. Acceptance Tests require headlesschrome, currently
-+  # not available in nixpkgs
-+  checkPhase = ''
-+    ${python.interpreter} utest/run.py
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Web testing library for Robot Framework";
-+    homepage = https://github.com/robotframework/SeleniumLibrary;
-+    license = licenses.asl20;
+diff --git a/pkgs/development/python-modules/robotframework-selenium2library/default.nix b/pkgs/development/python-modules/robotframework-selenium2library/default.nix
+index 15fd977936bc..67f04f4f9919 100644
+--- a/pkgs/development/python-modules/robotframework-selenium2library/default.nix
++++ b/pkgs/development/python-modules/robotframework-selenium2library/default.nix
+@@ -1,30 +1,24 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-, robotframework
+-, selenium
+-, docutils
+-, decorator
+-}:
++{ stdenv, buildPythonPackage, fetchPypi, robotframework-seleniumlibrary }:
+ 
+ buildPythonPackage rec {
+-  version = "1.6.0";
++  version = "3.0.0";
+   pname = "robotframework-selenium2library";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1asdwrpb4s7q08bx641yrh3yicgba14n3hxmsqs58mqf86ignwly";
++    sha256 = "2a8e942b0788b16ded253039008b34d2b46199283461b294f0f41a579c70fda7";
+   };
+ 
+-  # error: invalid command 'test'
+-  #doCheck = false;
++  # Neither the PyPI tarball nor the repository has tests
++  doCheck = false;
+ 
+-  propagatedBuildInputs = [ robotframework selenium docutils decorator ];
++  propagatedBuildInputs = [ robotframework-seleniumlibrary ];
+ 
+   meta = with stdenv.lib; {
+     description = "Web testing library for Robot Framework";
+-    homepage = http://robotframework.org/;
++    homepage = https://github.com/robotframework/Selenium2Library;
+     license = licenses.asl20;
 +    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6173298d0262..da5fa4dd102f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3810,6 +3810,8 @@ in {
+   };
  
-   robotframework-ride = callPackage ../development/python-modules/robotframework-ride { };
- 
-+  robotframework-seleniumlibrary = callPackage ../development/python-modules/robotframework-seleniumlibrary { };
-+
-   robotframework-selenium2library = callPackage ../development/python-modules/robotframework-selenium2library { };
- 
-   robotframework-tools = callPackage ../development/python-modules/robotframework-tools { };
+ }
