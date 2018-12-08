@@ -1,15 +1,21 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "ThomasMader" <ThomasMader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel tries to recompile when building system from nix-shell
-Date: Sat, 08 Dec 2018 11:25:03 +0000
-Message-ID: <51681.c445452106@nixpkgs.nixlore.dev>
-In-Reply-To: <51681@nixpkgs.nixlore.dev>
-References: <51681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldc: 1.11.0 -> 1.12.0
+Date: Sat, 08 Dec 2018 11:41:27 +0000
+Message-ID: <51720.c445452999@nixpkgs.nixlore.dev>
+In-Reply-To: <51720@nixpkgs.nixlore.dev>
+References: <51720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51681#issuecomment-445452106
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51720#issuecomment-445452999
+X-GitHub-Login: ThomasMader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other than that, would really like to see `shellInputs` derivation attribute that is lazily evaluated in build context, and merged into `nativeBuildInputs` in shell context.
+I just realized that the testing/check phase is disabled for the bootstrap version at the moment.
+I introduced it with https://github.com/NixOS/nixpkgs/commit/f4f488de21c971c1280fff11b8fe217fa8ad015e#diff-a9931c506e99f6acd6420fb8c119b55cR161
+I did it because I figured that checking the bootstrapping version has not much of a value and is just prolonging the build time. It should be enough of a test If it builds ldc correctly and all tests are successful there.
+I should have removed the code for it with that commit.
+
+In that case you can just leave your patch as is or make the changes, I leave it up to you. If you don't want to make the cleanup I will do it afterwards.
+Let me know when you are ready for merging, I will trigger a GrahamcOfBorg build for testing.
