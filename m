@@ -1,36 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hackrf: 2017.02.1 -> 2018.01.1
-Date: Sat, 08 Dec 2018 15:20:05 +0000
-Message-ID: <51736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hackrf: 2017.02.1 -> 2018.01.1
+Date: Sat, 08 Dec 2018 15:20:06 +0000
+Message-ID: <51736.patch.e32d63223b42@nixpkgs.nixlore.dev>
+In-Reply-To: <51736@nixpkgs.nixlore.dev>
+References: <51736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51736/commits/e32d63223b420d409500531b7be0e9e5e36088ef
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor version bump.
-https://github.com/mossmann/hackrf/releases
-
-###### Things done
 Use fetchFromGitHub instead of fetchgit
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/hackrf/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51736
-base-commit: c0578613752b81a1748d340ab71d58f6074e905e
+diff --git a/pkgs/applications/misc/hackrf/default.nix b/pkgs/applications/misc/hackrf/default.nix
+index 6186ed6f8f41..81a66bf503c0 100644
+--- a/pkgs/applications/misc/hackrf/default.nix
++++ b/pkgs/applications/misc/hackrf/default.nix
+@@ -1,13 +1,14 @@
+-{ stdenv, fetchgit, cmake, pkgconfig, libusb, fftwSinglePrec }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, libusb, fftwSinglePrec }:
+ 
+ stdenv.mkDerivation rec {
+   name = "hackrf-${version}";
+-  version = "2017.02.1";
++  version = "2018.01.1";
+ 
+-  src = fetchgit {
+-    url = "git://github.com/mossmann/hackrf";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "16hd61icvzaciv7s9jpgm9c8q6m4mwvj97gxrb20sc65p5gjb7hv";
++  src = fetchFromGitHub {
++    owner = "mossmann";
++    repo = "hackrf";
++    rev = "v${version}";
++    sha256 = "0idh983xh6gndk9kdgx5nzz76x3mxb42b02c5xvdqahadsfx3b9w";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
