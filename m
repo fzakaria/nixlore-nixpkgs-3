@@ -1,33 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packagekit: 1.1.11 -> 1.1.12
-Date: Sat, 08 Dec 2018 03:20:38 +0000
-Message-ID: <51710@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packagekit: 1.1.11 -> 1.1.12
+Date: Sat, 08 Dec 2018 03:20:39 +0000
+Message-ID: <51710.patch.4cdc2efe74ae@nixpkgs.nixlore.dev>
+In-Reply-To: <51710@nixpkgs.nixlore.dev>
+References: <51710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51710/commits/4cdc2efe74ae31c043d9dcae4aabfa1944ca2a21
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/packagekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51710
-base-commit: 2da30b1384147915922091fa17ce18fc9d0d6a8d
+diff --git a/pkgs/tools/package-management/packagekit/default.nix b/pkgs/tools/package-management/packagekit/default.nix
+index 5ba387a12f82..927c77f30f95 100644
+--- a/pkgs/tools/package-management/packagekit/default.nix
++++ b/pkgs/tools/package-management/packagekit/default.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "packagekit-${version}";
+-  version = "1.1.11";
++  version = "1.1.12";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     owner = "hughsie";
+     repo = "PackageKit";
+     rev = "PACKAGEKIT_${lib.replaceStrings ["."] ["_"] version}";
+-    sha256 = "0zr4b3ax8lcd3wkgj1cybs2cqf38br2nvl91qkw9g2jmzlq6bvic";
++    sha256 = "02wq3jw3mkdld90irh5vdfd5bri2g1p89mhrmj56kvif1fqak46x";
+   };
+ 
+   buildInputs = [ glib polkit python gobjectIntrospection vala_0_38 ]
