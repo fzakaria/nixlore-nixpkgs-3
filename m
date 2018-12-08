@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix typo
-Date: Sat, 08 Dec 2018 15:24:31 +0000
-Message-ID: <51735.closed.1544282671@nixpkgs.nixlore.dev>
-In-Reply-To: <51735@nixpkgs.nixlore.dev>
-References: <51735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix link to poppler patch
+Date: Sat, 08 Dec 2018 15:25:54 +0000
+Message-ID: <51730.merged.1544282754@nixpkgs.nixlore.dev>
+In-Reply-To: <51730@nixpkgs.nixlore.dev>
+References: <51730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51735
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51730
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 4107c3dd014a79eacc93ed41b37adbda2586d32e.
