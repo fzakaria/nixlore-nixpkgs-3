@@ -1,34 +1,36 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "eyjhbb@gmail.com" <eyjhbb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] displaylink: 4.1.9 -> 4.4.24
-Date: Sat, 08 Dec 2018 23:20:22 +0000
-Message-ID: <51759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] displaylink: 4.1.9 -> 4.4.24
+Date: Sat, 08 Dec 2018 23:20:23 +0000
+Message-ID: <51759.patch.139c99ce9176@nixpkgs.nixlore.dev>
+In-Reply-To: <51759@nixpkgs.nixlore.dev>
+References: <51759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51759/commits/139c99ce9176d86b9b5020581c33df48cd93b73a
 X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumping the version to the latest displaylink version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [ x Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/displaylink/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51759
-base-commit: c19083961d4bb271d9aa63d61f855683137bba4b
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index af8c790e325f..2b2874ac07a8 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -11,11 +11,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "displaylink-${version}";
+-  version = "4.1.9";
++  version = "4.4.24";
+ 
+   src = requireFile rec {
+     name = "displaylink.zip";
+-    sha256 = "d762145014df7fea8ca7af12206a077d73d8e7f2259c8dc2ce7e5fb1e69ef9a3";
++    sha256 = "0c02mg7vbijpfpk9imh0hmls1yiglc216zfllw5ar86r1slhd5y0";
+     message = ''
+       In order to install the DisplayLink drivers, you must first
+       comply with DisplayLink's EULA and download the binaries and
