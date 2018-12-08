@@ -1,12 +1,12 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] phpPackages.yaml: 2.0.2 -> 2.0.4
-Date: Sat, 08 Dec 2018 15:36:38 +0000
-Message-ID: <51738.patch.2fb2d1f67a1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] phpPackages: disable build with php73
+Date: Sat, 08 Dec 2018 15:36:39 +0000
+Message-ID: <51738.patch.b0b623e03487@nixpkgs.nixlore.dev>
 In-Reply-To: <51738@nixpkgs.nixlore.dev>
 References: <51738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/2fb2d1f67a1ad3328ad8cadffeb598959504e5e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738/commits/b0b623e0348777df34d1f49e094b560f411e387b
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index 40b773d4c57a..f8d5b1728fec 100644
+index f8d5b1728fec..74b6b0dc52a5 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -155,9 +155,9 @@ let
+@@ -100,7 +100,7 @@ let
+     sha256 = "105nyn703k9p9c7wwy6npq7xd9mczmmlhyn0gn2v2wz0f88spjxs";
    };
  
-   yaml = buildPecl {
--    name = "yaml-2.0.2";
-+    name = "yaml-2.0.4";
+-  mailparse = buildPecl {
++  mailparse = assert !isPhp73; buildPecl {
+     name = "mailparse-3.0.2";
  
--    sha256 = "0f80zy79kyy4hn6iigpgfkwppwldjfj5g7s4gddklv3vskdb1by3";
-+    sha256 = "1036zhc5yskdfymyk8jhwc34kvkvsn5kaf50336153v4dqwb11lp";
+     sha256 = "0fw447ralqihsjnn0fm2hkaj8343cvb90v0d1wfclgz49256y6nq";
+@@ -166,7 +166,7 @@ let
+     nativeBuildInputs = [ pkgs.pkgconfig ];
+   };
  
-     configureFlags = [
-       "--with-yaml=${pkgs.libyaml}"
+-  zmq = buildPecl {
++  zmq = assert !isPhp73; buildPecl {
+     name = "zmq-1.1.3";
+ 
+     sha256 = "1kj487vllqj9720vlhfsmv32hs2dy2agp6176mav6ldx31c3g4n4";
