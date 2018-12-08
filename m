@@ -1,107 +1,38 @@
-From: "Averell Dalton" <averell+nixpkgs@rxd4.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/docker: add enableNvidia option
-Date: Sat, 08 Dec 2018 14:43:05 +0000
-Message-ID: <51733.patch.7f7209ef9ad1@nixpkgs.nixlore.dev>
-In-Reply-To: <51733@nixpkgs.nixlore.dev>
-References: <51733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] sssd: 1.16.2 -> 1.16.3
+Date: Sat, 08 Dec 2018 14:48:25 +0000
+Message-ID: <51734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733/commits/7f7209ef9ad16863d3a4c4e83a375e1795553bb7
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51734
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/video/nvidia.nix |  5 +++++
- nixos/modules/virtualisation/docker.nix | 25 ++++++++++++++++++++++---
- 2 files changed, 27 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 6ba8130af71f..80ea7bc5d5c9 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -172,6 +172,11 @@ in
-     environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
-       ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
- 
-+    systemd.tmpfiles.rules = optional config.virtualisation.docker.enableNvidia
-+        "L+ /run/nvidia-docker/bin - - - - ${nvidia_x11.bin}/origBin"
-+      ++ optional (nvidia_x11.persistenced != null && config.virtualisation.docker.enableNvidia)
-+        "L+ /run/nvidia-docker/extras/bin/nvidia-persistenced - - - - ${nvidia_x11.persistenced}/origBin/nvidia-persistenced";
-+
-     boot.extraModulePackages = [ nvidia_x11.bin ];
- 
-     # nvidia-uvm is required by CUDA applications.
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index a1a32c1c59a1..4ee84c5268e6 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -52,6 +52,15 @@ in
-           '';
-       };
- 
-+    enableNvidia =
-+      mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Enable nvidia-docker wrapper, supporting NVIDIA GPUs inside docker containers.
-+        '';
-+      };
-+
-     liveRestore =
-       mkOption {
-         type = types.bool;
-@@ -140,7 +149,8 @@ in
-   ###### implementation
- 
-   config = mkIf cfg.enable (mkMerge [{
--      environment.systemPackages = [ cfg.package ];
-+      environment.systemPackages = [ cfg.package ]
-+        ++ optional cfg.enableNvidia pkgs.nvidia-docker;
-       users.groups.docker.gid = config.ids.gids.docker;
-       systemd.packages = [ cfg.package ];
- 
-@@ -157,6 +167,7 @@ in
-                 --log-driver=${cfg.logDriver} \
-                 ${optionalString (cfg.storageDriver != null) "--storage-driver=${cfg.storageDriver}"} \
-                 ${optionalString cfg.liveRestore "--live-restore" } \
-+                ${optionalString cfg.enableNvidia "--add-runtime nvidia=${pkgs.nvidia-docker}/bin/nvidia-container-runtime" } \
-                 ${cfg.extraOptions}
-             ''];
-           ExecReload=[
-@@ -165,7 +176,8 @@ in
-           ];
-         };
- 
--        path = [ pkgs.kmod ] ++ (optional (cfg.storageDriver == "zfs") pkgs.zfs);
-+        path = [ pkgs.kmod ] ++ optional (cfg.storageDriver == "zfs") pkgs.zfs
-+          ++ optional cfg.enableNvidia pkgs.nvidia-docker;
-       };
- 
-       systemd.sockets.docker = {
-@@ -179,7 +191,6 @@ in
-         };
-       };
- 
--
-       systemd.services.docker-prune = {
-         description = "Prune docker resources";
- 
-@@ -194,7 +205,15 @@ in
- 
-         startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
-       };
-+
-+      assertions = [
-+        { assertion = cfg.enableNvidia -> config.hardware.opengl.driSupport32Bit or false;
-+          message = "Option enableNvidia requires 32bit support libraries";
-+        }];
-     }
-+    (mkIf cfg.enableNvidia {
-+      environment.etc."nvidia-container-runtime/config.toml".source = "${pkgs.nvidia-docker}/etc/config.toml";
-+    })
-   ]);
- 
-   imports = [
+CVE-2018-10852 / backport of #51707
+
+https://docs.pagure.org/SSSD.sssd/users/relnotes/notes_1_16_3.html
+(cherry picked from commit 01fab8778f2cc880698ba45128befe128c701ff3)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51734
+base-commit: e9a2c5328f097978dee80f8057745a5ae28b8db0
