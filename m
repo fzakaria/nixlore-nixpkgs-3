@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 08 Dec 2018 15:24:24 +0000
-Message-ID: <51444.c445466929@nixpkgs.nixlore.dev>
-In-Reply-To: <51444@nixpkgs.nixlore.dev>
-References: <51444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpt-rp1-py: init at 2018-10-16
+Date: Sat, 08 Dec 2018 15:27:27 +0000
+Message-ID: <51391.c445467124@nixpkgs.nixlore.dev>
+In-Reply-To: <51391@nixpkgs.nixlore.dev>
+References: <51391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-445466929
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51391#issuecomment-445467124
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This merge will cause a lot more breakage of Python packages due to package set updates which includes some broken updates as well.
+Hm... I'm currently getting a "Merge attempt failed" error from GitHub :confused: 
 
-This is incorrect, it's in the next merge that happens.
+I'll wait some hours (maybe this is just a bug on their side), if it's still broken, I'll ask in the IRC and contact their support.
