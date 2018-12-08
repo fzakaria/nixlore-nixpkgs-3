@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade to 18.03pre120540.b8f7027360 breaks Xorg under VirtualBox
-Date: Wed, 14 Nov 2018 14:17:35 +0000
-Message-ID: <31889.c438676680@nixpkgs.nixlore.dev>
-In-Reply-To: <31889@nixpkgs.nixlore.dev>
-References: <31889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Initial VDR integration
+Date: Sat, 08 Dec 2018 22:14:50 +0000
+Message-ID: <32050.c445493911@nixpkgs.nixlore.dev>
+In-Reply-To: <32050@nixpkgs.nixlore.dev>
+References: <32050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/31889#issuecomment-438676680
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050#issuecomment-445493911
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I intentionally omitted the rest of the command.  You may put different things in there, e.g. I personally prefer `boot` to `switch` for larger changes (and changes requiring X restart feel larger).
+updated PR contains:
+* restrict to linux 32 and 64 bit platforms
+* updated to vdr 2.4.0 and latest plugins
