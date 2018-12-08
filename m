@@ -1,31 +1,41 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cups: 2.2.6 -> 2.2.10
-Date: Sat, 08 Dec 2018 02:57:00 +0000
-Message-ID: <51699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cups: 2.2.6 -> 2.2.9
+Date: Sat, 08 Dec 2018 02:57:01 +0000
+Message-ID: <51699.patch.b21282ab57ca@nixpkgs.nixlore.dev>
+In-Reply-To: <51699@nixpkgs.nixlore.dev>
+References: <51699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51699/commits/b21282ab57ca7f22abf4f6f52bd17a0a7bb9eb3e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/apple/cups/releases/tag/v2.2.9
+https://github.com/apple/cups/releases/tag/v2.2.8
+https://github.com/apple/cups/releases/tag/v2.2.7
 ---
+ pkgs/misc/cups/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51699
-base-commit: 593a9148a9087d085edb1f930efcf0a4183bcda6
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index 227886e126fc..55621c7cd1a5 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -10,13 +10,13 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "cups-${version}";
+-  version = "2.2.6";
++  version = "2.2.9";
+ 
+   passthru = { inherit version; };
+ 
+   src = fetchurl {
+     url = "https://github.com/apple/cups/releases/download/v${version}/cups-${version}-source.tar.gz";
+-    sha256 = "16qn41b84xz6khrr2pa2wdwlqxr29rrrkjfi618gbgdkq9w5ff20";
++    sha256 = "0mhii4fq94v0sd8imv73mgr5zn5cfiazj2ys40rn95rv4pdda8kd";
+   };
+ 
+   outputs = [ "out" "lib" "dev" "man" ];
