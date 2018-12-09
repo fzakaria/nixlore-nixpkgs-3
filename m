@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl_1_1: Add "doc" output to contain HTML documentation
-Date: Sun, 09 Dec 2018 21:47:24 +0000
-Message-ID: <51781.c445574848@nixpkgs.nixlore.dev>
-In-Reply-To: <51781@nixpkgs.nixlore.dev>
-References: <51781@nixpkgs.nixlore.dev>
+Subject: Re: borgbackup.jobs.* does not serialize access to the same repo
+Date: Sun, 09 Dec 2018 21:51:36 +0000
+Message-ID: <51778.c445575194@nixpkgs.nixlore.dev>
+In-Reply-To: <51778@nixpkgs.nixlore.dev>
+References: <51778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51781#issuecomment-445574848
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51778#issuecomment-445575194
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I didn't know that - thanks!
+You can always set `startAt = [ ]` and have some other program start the backup jobs. This is definitely out of scope for the NixOS module.
