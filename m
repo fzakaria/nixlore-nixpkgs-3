@@ -1,19 +1,16 @@
-From: "thedavidmeister" <thedavidmeister@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: monero compiled without hidapi breaks ledger nano s connection
-Date: Sun, 09 Dec 2018 12:31:18 +0000
-Message-ID: <51726.c445533755@nixpkgs.nixlore.dev>
-In-Reply-To: <51726@nixpkgs.nixlore.dev>
-References: <51726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Sun, 09 Dec 2018 12:46:04 +0000
+Message-ID: <51756.c445534967@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51726#issuecomment-445533755
-X-GitHub-Login: thedavidmeister
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-445534967
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok interesting
-
-well i did it wrong, so take this with a grain of salt, but the gui did not work either for me
-
-i'll try what you're suggesting now
+I just did a rebase. This should eliminate the issue with `spice` and leave only the xfsprogs/grub-os-prober problem on x86_64-linux.
+@GrahamcOfBorg build nixosTests.installer.lvm
