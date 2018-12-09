@@ -1,21 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LVM installer test is broken on master
-Date: Sun, 09 Dec 2018 17:06:43 +0000
-Message-ID: <51790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Sun, 09 Dec 2018 17:09:54 +0000
+Message-ID: <51756.c445554421@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51790
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-445554421
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-As @pbogdan [found in staging-next](https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-445407559):
-> The xfsprogs update seems to break the LVM installer test. Looks to be an instance of https://bugzilla.redhat.com/show_bug.cgi?id=1575797 that's been patched in grub http://git.savannah.gnu.org/cgit/grub.git/commit/?id=cda0a857dd7a27cd5d621747464bfe71e8727fff.
-
-failure on hydra: https://hydra.nixos.org/build/85713125
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51790
+Locally it failed for GRUB reasons without this PR. #51790
