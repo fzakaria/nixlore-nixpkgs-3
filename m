@@ -1,36 +1,37 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perl: update perl-cross archive
-Date: Sun, 09 Dec 2018 23:03:38 +0000
-Message-ID: <51802.patch.ec59713c5c31@nixpkgs.nixlore.dev>
-In-Reply-To: <51802@nixpkgs.nixlore.dev>
-References: <51802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: allow `iwd` as Wi-Fi backend
+Date: Sun, 09 Dec 2018 23:04:45 +0000
+Message-ID: <51803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51802/commits/ec59713c5c317cfe8f0a0ffc90af55bbd3deeb1f
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51803
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/perl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index d3927fdee1d3..909991e03480 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -153,11 +153,11 @@ let
-       platforms = platforms.all;
-     };
-   } // stdenv.lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) rec {
--    crossVersion = "ab8d05c9e695d3db4f7dc15c70f23623349c2f49"; # Oct 03, 2018
-+    crossVersion = "276849e62f472c1b241d9e7b38a28e4cc9f98563"; # Dez 02, 2018
- 
-     perl-cross-src = fetchurlBoot {
-       url = "https://github.com/arsv/perl-cross/archive/${crossVersion}.tar.gz";
--      sha256 = "1g7p7mqmx8x3diqvbh881gr72d106cn6yvm4gx7f0ars3n3b3wj0";
-+      sha256 = "1fpr1m9lgkwdp1vmdr0s6gvmcpd0m8q6jwn024bkczc2h37bdynd";
-     };
- 
-     depsBuildBuild = [ buildPackages.stdenv.cc makeWrapper ];
+I wanted to make use of [iwd](https://git.kernel.org/pub/scm/network/wireless/iwd.git/about/) as wireless backend for NetworkManager.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Couldn't fully test it locally yet due to the number of packages having to be rebuilt in my local KF5/Plasma-based environment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51803
+base-commit: c362f98ba0c41ecc6f4f01401fe10e76df3a4265
