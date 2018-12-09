@@ -1,23 +1,23 @@
-From: "ottidmes" <ottidmes@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] allow extending lib with an overlay
-Date: Sun, 09 Dec 2018 23:24:48 +0000
-Message-ID: <51797.rc240058997@nixpkgs.nixlore.dev>
-In-Reply-To: <51797.rc240055820@nixpkgs.nixlore.dev>
-References: <51797@nixpkgs.nixlore.dev> <51797.rc240055820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools: Eliminate layer creation copypasta
+Date: Sun, 09 Dec 2018 23:26:04 +0000
+Message-ID: <51587.rc240059047@nixpkgs.nixlore.dev>
+In-Reply-To: <51587.rc239734582@nixpkgs.nixlore.dev>
+References: <51587@nixpkgs.nixlore.dev> <51587.rc239734582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51797#discussion_r240058997
-X-GitHub-Login: ottidmes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51587#discussion_r240059047
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/default.nix b/lib/default.nix
-> @@ -29,7 +32,7 @@ let
->      versions = callLibs ./versions.nix;
->  
->      # module system
-> -    modules = callLibs ./modules.nix;
-> +    modules = import ./modules.nix  { lib = self; inherit finalLib; }; # module argument needs the final lib
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -673,6 +646,9 @@ rec {
+>          if [[ -n "$fromImage" ]]; then
+>            echo "Unpacking base image..."
+>            tar -C image -xpf "$fromImage"
+> +
+> +          cat ./image/manifest.json  | jq -r '.[0].Layers | .[]' > layer-list
 
-No they are not equal, `self` refers to the original lib and `finalLib` refers to the potentially extended lib. Only when there has been no overlay specified via `lib-overlay` in `NIX_PATH` will they be equal (see the definition of `finalLib`).
+This is an improvement, but if performance is a concern, this should probably be rewritten in a 'real' language that doesn't need to start processes to perform non-trivial operations.
