@@ -1,30 +1,36 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: armv7l images are unable to run nixos-rebuild, nix, etc.
-Date: Sun, 09 Dec 2018 21:31:23 +0000
-Message-ID: <51798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghostscript: 9.25 -> 9.26
+Date: Sun, 09 Dec 2018 21:33:09 +0000
+Message-ID: <51799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51798
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51799
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+backport of #51746 to 18.09
 
-Not sure this is the correct repo. Will refile if needed, just let me know.
+###### Motivation for this change
+[CVE-2018-18284](https://nvd.nist.gov/vuln/detail/CVE-2018-18284)
 
-The wiki at https://nixos.wiki/wiki/NixOS_on_ARM links to http://nixos-arm.dezgeg.me/installer maintained by @dezgeg , and the armv7l image is affected by https://github.com/NixOS/nix/issues/2393 , meaning that it gets wedged and you cannot upgrade.
+###### Things done
 
-(Aside: The aarch64 image has nix 2.1.1, which is unaffected, but the disk image does not match the checksum in SHA256SUMS.)
-
-### Steps to reproduce
-
-Download https://www.cs.helsinki.fi/u/tmtynkky/nixos-arm/installer/sd-image-armv7l-linux.img , `dd` it to a micro sd and stick it in a pi 3b. Most invocations of `nix` will hit something that wants an `xz` archive, and from there it's impossible to proceed due to the linked bug above.
-
-### Workaround
-
-It is possible (if you have a day or so) to get a bootstrap toolchain from outside nix, install it, build nix and all its dependencies by hand, and then try to use an external nix to fix the nixos install. I have attached my notes to this issue: [upgrade-nix.txt](https://github.com/NixOS/nixpkgs/files/2661012/upgrade-nix.txt)
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51798
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51799
+base-commit: 1a5d5a570bb591356ca64e18f8c1630632ab1155
