@@ -1,27 +1,19 @@
-From: "averelld" <averelld@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-docker module/package
-Date: Sun, 09 Dec 2018 14:01:52 +0000
-Message-ID: <51733.rc240038085@nixpkgs.nixlore.dev>
-In-Reply-To: <51733.rc240030357@nixpkgs.nixlore.dev>
-References: <51733@nixpkgs.nixlore.dev> <51733.rc240030357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] llvmPackages_7: init on release-18.09
+Date: Sun, 09 Dec 2018 14:09:10 +0000
+Message-ID: <51771.r182979948@nixpkgs.nixlore.dev>
+In-Reply-To: <51771@nixpkgs.nixlore.dev>
+References: <51771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r240038085
-X-GitHub-Login: averelld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51771#pullrequestreview-182979948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/nvidia-docker/libnvc.nix b/pkgs/applications/virtualization/nvidia-docker/libnvc.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +in stdenv.mkDerivation rec {
-> +  name = "libnvidia-container-${version}";
-> +  version = "1.0.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "NVIDIA";
-> +    repo = "libnvidia-container";
-> +    rev = "deccb2801502675bd283c6936861814dbca99ecd";
+Approved.
 
-Done
+All packages build for me; clang compiles a hello-world program; the nix expressions are perfectly synced with nixpkgs master; other expressions are unaffected (except for URL updates).
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
