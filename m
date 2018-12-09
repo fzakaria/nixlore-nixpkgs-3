@@ -1,76 +1,63 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vielmetti" <vielmetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.elina: init at 1.1
-Date: Sun, 09 Dec 2018 05:38:56 +0000
-Message-ID: <51772.patch.95092af7fdb5@nixpkgs.nixlore.dev>
-In-Reply-To: <51772@nixpkgs.nixlore.dev>
-References: <51772@nixpkgs.nixlore.dev>
+Subject: Wireguard configuration does not survive upgrade from 18.03 to 18.09
+Date: Sun, 09 Dec 2018 07:00:09 +0000
+Message-ID: <51773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51772/commits/95092af7fdb5888bf1ebb4a8f322a8d6a5c1ca4a
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51773
+X-GitHub-Login: vielmetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ELINA contains optimized implementations of popular numerical abstract domains
-such as Polyhedra, Octagon and Zones for static analysis.
+I think I'm doing this mostly right, but this is a first-time user of NixOS, and there might be something else I messed up.
 
-homepage: http://elina.ethz.ch/
+## Issue description
+
+Wireguard, which was working find in 18.03, fails to come up when I do a channel upgrade to 18.09.
+
+### Steps to reproduce
+
+1. Boot NixOS 18.03 on Packet.
+2. Install Wireguard according to directions.
+3. Change to the 18.09 channel.
+4. Wireguard fails to come up with this error message:
+
+```
+warning: the following units failed: wireguard-wg0.service
+
+● wireguard-wg0.service - WireGuard Tunnel - wg0
+   Loaded: loaded (/nix/store/4ayrhns5x1q7ma8rilad6g6k7qpx62zr-unit-wireguard-wg0.service/wireguard-wg0.service; enabled; vendor preset: enabled)
+   Active: failed (Result: exit-code) since Sun 2018-12-09 06:53:46 UTC; 56ms ago
+  Process: 23839 ExecStopPost=/nix/store/nba7kfi606kmbni1gfr2hixfxbq4rs86-unit-script-wireguard-wg0-post-stop (code=exited, status=1/FAILURE)
+  Process: 23837 ExecStart=/nix/store/bsj3b4vav9pxv1vnfcvvbkab2vx0cp0d-unit-script-wireguard-wg0-start (code=exited, status=1/FAILURE)
+ Main PID: 23837 (code=exited, status=1/FAILURE)
+
+Dec 09 06:53:46 t.nixos.worksonarm.com systemd[1]: Starting WireGuard Tunnel - wg0...
+Dec 09 06:53:46 t.nixos.worksonarm.com bsj3b4vav9pxv1vnfcvvbkab2vx0cp0d-unit-script-wireguard-wg0-start[23837]: modprobe: FATAL: Module wireguard not found in directory /run/booted-system/kernel-modules/lib/modules/4.14.48
+Dec 09 06:53:46 t.nixos.worksonarm.com systemd[1]: wireguard-wg0.service: Main process exited, code=exited, status=1/FAILURE
+Dec 09 06:53:46 t.nixos.worksonarm.com nba7kfi606kmbni1gfr2hixfxbq4rs86-unit-script-wireguard-wg0-post-stop[23839]: Cannot find device "wg0"
+Dec 09 06:53:46 t.nixos.worksonarm.com systemd[1]: wireguard-wg0.service: Control process exited, code=exited status=1
+Dec 09 06:53:46 t.nixos.worksonarm.com systemd[1]: wireguard-wg0.service: Failed with result 'exit-code'.
+Dec 09 06:53:46 t.nixos.worksonarm.com systemd[1]: Failed to start WireGuard Tunnel - wg0.
+warning: error(s) occurred while switching to the new configuration
+
+```
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.48, NixOS, 18.09.1574.135a7f9604c (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1574.135a7f9604c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../ocaml-modules/elina/default.nix           | 33 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/elina/default.nix
-
-diff --git a/pkgs/development/ocaml-modules/elina/default.nix b/pkgs/development/ocaml-modules/elina/default.nix
-new file mode 100644
-index 000000000000..44bfeb2d4740
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/elina/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, perl, gmp, mpfr, ocaml, findlib, camlidl, apron }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.1";
-+  name = "ocaml${ocaml.version}-elina-${version}";
-+  src = fetchurl {
-+    url = "http://files.sri.inf.ethz.ch/elina-${version}.tar.gz";
-+    sha256 = "1nymykskq1yx87y4xl6hl9i4q6kv0qaq25rniqgl1bfn883p1ysc";
-+  };
-+
-+  buildInputs = [ perl ocaml findlib ];
-+
-+  propagatedBuildInputs = [ apron camlidl gmp mpfr ];
-+
-+  prefixKey = "--prefix ";
-+  configureFlags = [
-+    "--use-apron"
-+    "--use-opam"
-+    "--apron-prefix" "${apron}"
-+  ]
-+  ++ stdenv.lib.optional stdenv.isDarwin "--absolute-dylibs"
-+  ;
-+
-+  createFindlibDestdir = true;
-+
-+  meta = {
-+    description = "ETH LIbrary for Numerical Analysis";
-+    homepage = "http://elina.ethz.ch/";
-+    license = stdenv.lib.licenses.lgpl3;
-+    maintainers = [ stdenv.lib.maintainers.vbgl ];
-+    inherit (ocaml.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 197051f3c2ec..ae6da64a52c0 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -226,6 +226,8 @@ let
- 
-     easy-format = callPackage ../development/ocaml-modules/easy-format { };
- 
-+    elina = callPackage ../development/ocaml-modules/elina { };
-+
-     eliom = callPackage ../development/ocaml-modules/eliom {
-       js_of_ocaml-lwt = js_of_ocaml-lwt.override {
-         ocaml_lwt = lwt3;
+GitHub: https://github.com/NixOS/nixpkgs/issues/51773
