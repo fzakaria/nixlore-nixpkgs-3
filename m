@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binfmt_misc support for cross compiling
-Date: Sat, 01 Dec 2018 20:24:38 +0000
-Message-ID: <33553.closed.1543695878@nixpkgs.nixlore.dev>
-In-Reply-To: <33553@nixpkgs.nixlore.dev>
-References: <33553@nixpkgs.nixlore.dev>
+Subject: Re: ssh client: remove DSA key support
+Date: Sun, 09 Dec 2018 12:45:57 +0000
+Message-ID: <33381.c445534959@nixpkgs.nixlore.dev>
+In-Reply-To: <33381@nixpkgs.nixlore.dev>
+References: <33381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33553
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33381#issuecomment-445534959
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Probably fixed by update #48784
