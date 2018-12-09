@@ -1,27 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] giac: 1.4.9 -> 1.5.0
-Date: Sun, 09 Dec 2018 19:22:57 +0000
-Message-ID: <51786.rc240049488@nixpkgs.nixlore.dev>
-In-Reply-To: <51786.patch.2253b3e76053@nixpkgs.nixlore.dev>
-References: <51786@nixpkgs.nixlore.dev> <51786.patch.2253b3e76053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: 5.2.14 -> 5.2.22
+Date: Sun, 09 Dec 2018 19:23:32 +0000
+Message-ID: <51669.c445563884@nixpkgs.nixlore.dev>
+In-Reply-To: <51669@nixpkgs.nixlore.dev>
+References: <51669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51786#discussion_r240049488
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51669#issuecomment-445563884
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/nauty/default.nix b/pkgs/applications/science/math/nauty/default.nix
-> @@ -6,13 +6,20 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> -    cp $(find . -type f -perm -111 \! -name '*.*' ) "$out/bin"
-> +    cp $(find . -type f -perm -111 \! -name '*.*' \! -name configure) "$out/bin"
->      cp [Rr][Ee][Aa][Dd]* COPYRIGHT This* [Cc]hange* "$out/share/doc/nauty"
-> +
-> +    cp *.h $dev/include/nauty
-> +    for i in *.a; do
-> +      cp $i $dev/lib/lib$i;
+Maybe. The failure is a bit weird, I'm not sure why it the whole patchPhase isn't logged. But I'm guessing  this must (edit: it isn't) be the failing line: https://github.com/NixOS/nixpkgs/blob/66829ce40e86ae95e3f566ca3ee2a91fa6706f5c/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix#L76
 
-Should be quoted
+So it could be that we just need to change the directory name?
