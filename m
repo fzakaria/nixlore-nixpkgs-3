@@ -1,52 +1,27 @@
-From: "Andrew Dunham" <andrew@du.nham.ca>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl_1_1: Add "doc" output to contain HTML documentation
-Date: Sun, 09 Dec 2018 09:46:18 +0000
-Message-ID: <51776.patch.e2eb4ddd8665@nixpkgs.nixlore.dev>
-In-Reply-To: <51776@nixpkgs.nixlore.dev>
-References: <51776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-docker module/package
+Date: Sun, 09 Dec 2018 09:53:36 +0000
+Message-ID: <51733.rc240030310@nixpkgs.nixlore.dev>
+In-Reply-To: <51733.patch.d6c2fe76ed75@nixpkgs.nixlore.dev>
+References: <51733@nixpkgs.nixlore.dev> <51733.patch.d6c2fe76ed75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51776/commits/e2eb4ddd8665c882c5e9b32a004620c1292bd9b7
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51733#discussion_r240030310
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This prevents cluttering up openssl_1_1.out with many megabytes of
-documentation.
+> diff --git a/pkgs/applications/virtualization/nvidia-docker/default.nix b/pkgs/applications/virtualization/nvidia-docker/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  libnvidia-container = callPackage (import ./libnvc.nix) {
+> +    inherit nvidia_x11;
+> +  };
+> +
+> +  nvidia-container-runtime = fetchFromGitHub {
+> +    owner = "NVIDIA";
+> +    repo = "nvidia-container-runtime";
+> +    rev = "95836f333576730bf0cc5f3e6580a30495034926";
 
-Fixes #51659
----
- pkgs/development/libraries/openssl/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 5fd7e14f2bdb..32fd6e727f7d 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -7,7 +7,7 @@
- with stdenv.lib;
- 
- let
--  common = args@{ version, sha256, patches ? [] }: stdenv.mkDerivation rec {
-+  common = args@{ version, sha256, patches ? [], withDocs ? false }: stdenv.mkDerivation rec {
-     name = "openssl-${version}";
- 
-     src = fetchurl {
-@@ -33,7 +33,7 @@ let
-                   '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
-     '';
- 
--    outputs = [ "bin" "dev" "out" "man" ];
-+    outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
-     setOutputFlags = false;
-     separateDebugInfo = stdenv.hostPlatform.isLinux;
- 
-@@ -135,6 +135,7 @@ in {
-     version = "1.1.1a";
-     sha256 = "0hcz7znzznbibpy3iyyhvlqrq44y88plxwdj32wjzgbwic7i687w";
-     patches = [ ./1.1/nix-ssl-cert-file.patch ];
-+    withDocs = true;
-   };
- 
- }
+Was it possible to stick to released versions? https://github.com/NVIDIA/nvidia-container-runtime/releases
