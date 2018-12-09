@@ -1,15 +1,17 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 07 Dec 2018 08:33:09 +0000
-Message-ID: <44086.c445160146@nixpkgs.nixlore.dev>
-In-Reply-To: <44086@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add gnome wayland support
+Date: Sun, 09 Dec 2018 16:35:12 +0000
+Message-ID: <44497.c445551691@nixpkgs.nixlore.dev>
+In-Reply-To: <44497@nixpkgs.nixlore.dev>
+References: <44497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-445160146
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44497#issuecomment-445551691
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to `master`.
+Ported the `gnome3-gdm` test to wayland (it broke since gdm prefers the wayland session. It's not super pretty, but should work, so we'll have test too :)
+
+I think this should be ready now :tada:
