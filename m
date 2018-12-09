@@ -1,17 +1,33 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yquake2: 7.20 -> 7.30
-Date: Sun, 09 Dec 2018 15:10:11 +0000
-Message-ID: <51757.c445545443@nixpkgs.nixlore.dev>
-In-Reply-To: <51757@nixpkgs.nixlore.dev>
-References: <51757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glu: don't use valgrind on darwin
+Date: Sun, 09 Dec 2018 15:20:22 +0000
+Message-ID: <51784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51757#issuecomment-445545443
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51784
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Passes nix-review on NixOS. FWIW, I am not able to run either updated version or one in master—both fail to start in the same way.
+###### Motivation for this change
 
-@GrahamcOfBorg build yquake2 yquake2-all-games yquake2-ctf yquake2-ground-zero yquake2-the-reckoning
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51784
+base-commit: eefbc088a75957419d09a930140679642ebac101
