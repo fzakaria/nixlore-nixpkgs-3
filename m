@@ -1,19 +1,123 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: allow overriding lib
-Date: Sat, 08 Dec 2018 23:39:43 +0000
-Message-ID: <51109.c445498335@nixpkgs.nixlore.dev>
-In-Reply-To: <51109@nixpkgs.nixlore.dev>
-References: <51109@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Trilium
+Date: Sun, 09 Dec 2018 02:30:10 +0000
+Message-ID: <51355.c445505499@nixpkgs.nixlore.dev>
+In-Reply-To: <51355@nixpkgs.nixlore.dev>
+References: <51355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445498335
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51355#issuecomment-445505499
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, after trying to actually use an overridden `nixpkgs/lib` in my setup, I have to say that I'm not happy with it anymore for following reasons:
-1. the [above mentioned](https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445489213) `import <nixpkgs/nixos/../lib>` doesn't look particularly good to me, and I wouldn't like to promote such hacks as the conventional way to do things
-2. and more importantly, it's not possible to use just `NIX_PATH=/somepath` anymore, because `nixpkgs/lib` has to be overridden explicitly.
+This is an attempt to package the electron version. It fails because trilium was packaged against glibc-2.28, and we only have 2.27 now (https://github.com/NixOS/nixpkgs/issues/46890)
 
-Therefore I'm reverting this PR to the original state again. I'm not sure the implementation is the best possible, but having a separate path like `<nixos-lib>` feels cleaner to me.
+```nix
+{ lib, stdenv, fetchurl, p7zip
+, ffmpeg
+, glib
+, nss
+, nspr
+, gtk3
+, pango
+, atk
+, cairo
+, gdk_pixbuf
+, libX11
+, libxcb
+, libXcomposite
+, libXcursor
+, libXdamage
+, libXext
+, libXfixes
+, libXi
+, libXrender
+, libXtst
+, expat
+, libuuid
+, libXrandr
+, libXScrnSaver
+, alsaLib
+, dbus
+, at-spi2-atk
+, cups
+, glibc
+}:
+
+let
+  dependencies = [
+    stdenv.cc.cc
+    stdenv.cc.libc
+    glib
+    nss
+    nspr
+    gtk3
+    pango
+    atk
+    cairo
+    gdk_pixbuf
+    libX11
+    libxcb
+    libXcomposite
+    libXcursor
+    libXdamage
+    libXext
+    libXfixes
+    libXi
+    libXrender
+    libXtst
+    expat
+    libuuid
+    libXrandr
+    libXScrnSaver
+    alsaLib
+    dbus
+    at-spi2-atk
+    cups
+    glibc
+  ];
+
+  libPath = lib.makeLibraryPath dependencies;
+  searchPath = lib.makeSearchPathOutput "lib" "lib64" dependencies;
+
+in stdenv.mkDerivation rec {
+  name = "trilium-${version}";
+  version = "0.24.5";
+
+  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
+
+  src = fetchurl {
+    url = "https://github.com/zadam/trilium/releases/download/v${version}/trilium-linux-x64-${version}.7z";
+    sha256 = "0dpkw875k941wkj14r3x86q15da3kjihb4lg4sjxbmhq2gv4jdjv";
+  };
+
+  unpackCmd = ''
+    ${p7zip}/bin/7zr x $curSrc
+  '';
+
+  installPhase = ''
+    mkdir -p $out/bin
+    mkdir -p $out/lib/trilium
+
+    cp -r ./* $out/lib/trilium
+    ln -s $out/lib/trilium/trilium $out/bin/trilium
+  '';
+
+  postFixup = ''
+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+      --set-rpath "${libPath}:${searchPath}:$out/lib/trilium" \
+      $out/lib/trilium/trilium
+    find $out/lib/trilium -name "*.node" -exec patchelf --set-rpath "${libPath}:${searchPath}:$share" {} \;
+  '';
+
+  meta = with stdenv.lib; {
+    description = "Trilium Notes is a hierarchical note taking application with focus on building large personal knowledge bases.";
+    homepage = https://github.com/zadam/trilium;
+    license = licenses.agpl3;
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ rasendubi ];
+  };
+}
+```
