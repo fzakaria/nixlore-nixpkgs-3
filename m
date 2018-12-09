@@ -1,15 +1,20 @@
-From: "ottidmes" <ottidmes@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: allow overriding lib
-Date: Sun, 09 Dec 2018 20:26:13 +0000
-Message-ID: <51109.c445568535@nixpkgs.nixlore.dev>
-In-Reply-To: <51109@nixpkgs.nixlore.dev>
-References: <51109@nixpkgs.nixlore.dev>
+Date: Sun, 09 Dec 2018 20:36:34 +0000
+Message-ID: <51109.rc240052116@nixpkgs.nixlore.dev>
+In-Reply-To: <51109.patch.cbbd839bc4c6@nixpkgs.nixlore.dev>
+References: <51109@nixpkgs.nixlore.dev> <51109.patch.cbbd839bc4c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445568535
-X-GitHub-Login: ottidmes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#discussion_r240052116
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get the issues you have with `nixpkgs/lib` as a prefix, like (1) you mentioned, but I do not quite understand the issue described in (2), could you elaborate on that? It is already impossible to have just `NIX_PATH=/path/to/nixpkgs`, it needs to be at least `NIX_PATH=nixpkgs=/path/to/nixpkgs` and probably even `NIX_PATH=nixpkgs=/path/to/nixpkgs:/path/to/nixpkgs`. And how would using `nixos-lib` as a prefix address the issue in (2)?
+> diff --git a/nixos/default.nix b/nixos/default.nix
+> @@ -1,4 +1,13 @@
+> +let
+> +  looks-like-nixos-lib = { path, prefix }:
+
+`camelCase` please.
