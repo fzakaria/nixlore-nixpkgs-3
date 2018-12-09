@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openssl_1_1: Add "doc" output to contain HTML documentation
-Date: Sun, 09 Dec 2018 14:49:43 +0000
-Message-ID: <51781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openssl_1_1: Add "doc" output to contain HTML documentation
+Date: Sun, 09 Dec 2018 14:49:44 +0000
+Message-ID: <51781.patch.14087abe6a4a@nixpkgs.nixlore.dev>
+In-Reply-To: <51781@nixpkgs.nixlore.dev>
+References: <51781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51781/commits/14087abe6a4a38fbd9c1a8865ce6c5ff0211e22b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,37 @@ This prevents cluttering up openssl_1_1.out with many megabytes of
 documentation.
 
 Fixes #51659
-
-same as https://github.com/NixOS/nixpkgs/pull/51776 but on master branch.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/openssl/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51781
-base-commit: 0a8eea28ed46f56c44c68d67e5aad7820d3956e4
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 5fd7e14f2bdb..32fd6e727f7d 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -7,7 +7,7 @@
+ with stdenv.lib;
+ 
+ let
+-  common = args@{ version, sha256, patches ? [] }: stdenv.mkDerivation rec {
++  common = args@{ version, sha256, patches ? [], withDocs ? false }: stdenv.mkDerivation rec {
+     name = "openssl-${version}";
+ 
+     src = fetchurl {
+@@ -33,7 +33,7 @@ let
+                   '!defined(__ANDROID__) && !defined(__OpenBSD__) && 0'
+     '';
+ 
+-    outputs = [ "bin" "dev" "out" "man" ];
++    outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
+     setOutputFlags = false;
+     separateDebugInfo = stdenv.hostPlatform.isLinux;
+ 
+@@ -135,6 +135,7 @@ in {
+     version = "1.1.1a";
+     sha256 = "0hcz7znzznbibpy3iyyhvlqrq44y88plxwdj32wjzgbwic7i687w";
+     patches = [ ./1.1/nix-ssl-cert-file.patch ];
++    withDocs = true;
+   };
+ 
+ }
