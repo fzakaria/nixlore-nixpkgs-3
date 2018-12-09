@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bowtie2: fix missing dependencies
-Date: Sun, 09 Dec 2018 23:32:09 +0000
-Message-ID: <51534.rc240059315@nixpkgs.nixlore.dev>
+Date: Sun, 09 Dec 2018 23:58:35 +0000
+Message-ID: <51534.rc240060514@nixpkgs.nixlore.dev>
 In-Reply-To: <51534.rc240004315@nixpkgs.nixlore.dev>
 References: <51534@nixpkgs.nixlore.dev> <51534.rc240004315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240059315
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51534#discussion_r240060514
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ zlib tbb ];
 > +  buildInputs = [ zlib tbb python perl ];
 
-Just a bit reluctant to reimplement the shebang patching, better to use the mechanisms that are already there.
+full ack. I'm afraid I used the wrong Nix path when opening the shell, sorry!
