@@ -1,38 +1,45 @@
-From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] giac: build with nauty support
-Date: Sun, 09 Dec 2018 16:09:43 +0000
-Message-ID: <51786.patch.29242e472ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <51786@nixpkgs.nixlore.dev>
-References: <51786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iptables: prune libtool files after build
+Date: Sun, 09 Dec 2018 16:21:51 +0000
+Message-ID: <51787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51786/commits/29242e472ea0c8fc87aa7ee31143bf3340228547
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51787
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/giac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-index 2afa52dd511f..ad82d7572e34 100644
---- a/pkgs/applications/science/math/giac/default.nix
-+++ b/pkgs/applications/science/math/giac/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, fetchpatch, texlive, bison, flex, liblapack
--, gmp, mpfr, pari, ntl, gsl, blas, mpfi, ecm, glpk
-+, gmp, mpfr, pari, ntl, gsl, blas, mpfi, ecm, glpk, nauty
- , readline, gettext, libpng, libao, gfortran, perl
- , enableGUI ? false, libGLU_combined ? null, xorg ? null, fltk ? null
- }:
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   # perl is only needed for patchShebangs fixup.
-   buildInputs = [
--    gmp mpfr pari ntl gsl blas mpfi glpk
-+    gmp mpfr pari ntl gsl blas mpfi glpk nauty
-     readline gettext libpng libao perl ecm
-     # gfortran.cc default output contains static libraries compiled without -fPIC
-     # we want libgfortran.so.3 instead
+Follow-up to #51252 / cc @hedning
+Otherwise -lpcap gets propagated to reverse deps
+This can break strongswan build for example
+https://github.com/NixOS/nixpkgs/pull/51252#issuecomment-445512680
+
+Now the `.la` files contains
+```ini
+# Libraries that this one depends upon.
+dependency_libs='' #pruned
+```
+(also replaced the one local patch since it is now fixed upstream by combining 2 commits)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51787
+base-commit: 32788120f9d136737176e172292bbd645b06d0e9
