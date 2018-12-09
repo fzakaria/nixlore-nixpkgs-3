@@ -1,36 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghostscript: 9.25 -> 9.26
-Date: Sun, 09 Dec 2018 21:33:09 +0000
-Message-ID: <51799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghostscript: 9.25 -> 9.26
+Date: Sun, 09 Dec 2018 21:33:10 +0000
+Message-ID: <51799.patch.2549e2e977c7@nixpkgs.nixlore.dev>
+In-Reply-To: <51799@nixpkgs.nixlore.dev>
+References: <51799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51799/commits/2549e2e977c72dc0ac531a610336ff676cf96385
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport of #51746 to 18.09
-
-###### Motivation for this change
-[CVE-2018-18284](https://nvd.nist.gov/vuln/detail/CVE-2018-18284)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0ed7d3c62a9469da91804618f3a81f5360bd7413)
 ---
+ pkgs/misc/ghostscript/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51799
-base-commit: 1a5d5a570bb591356ca64e18f8c1630632ab1155
+diff --git a/pkgs/misc/ghostscript/default.nix b/pkgs/misc/ghostscript/default.nix
+index 20b91ba466a2..722f5344905f 100644
+--- a/pkgs/misc/ghostscript/default.nix
++++ b/pkgs/misc/ghostscript/default.nix
+@@ -9,8 +9,8 @@ assert x11Support -> xlibsWrapper != null;
+ assert cupsSupport -> cups != null;
+ let
+   version = "9.${ver_min}";
+-  ver_min = "25";
+-  sha512 = "18pcqzva7pq2a9mmqf9pq8x4winb6qmzni49vq2qx50k60rwyv1kdmixik3ym2bpj5p1j8g0vb47w7w2cf4lba5q583ylpd8rshn73s";
++  ver_min = "26";
++  sha512 = "0z2mvsh06qgnxl7p9isw7swg8jp8xcx3rnbqk727avw7ammvfh8785d2bn5i4fhz8y45ka3cpgp7b598m06yq5zawijhcnzkq187nrx";
+ 
+   fonts = stdenv.mkDerivation {
+     name = "ghostscript-fonts";
