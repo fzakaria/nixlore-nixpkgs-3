@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libosmocore: 0.9.6 -> 0.12.1
-Date: Sun, 09 Dec 2018 11:35:55 +0000
-Message-ID: <51742.c445529909@nixpkgs.nixlore.dev>
-In-Reply-To: <51742@nixpkgs.nixlore.dev>
-References: <51742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Sun, 09 Dec 2018 11:37:09 +0000
+Message-ID: <51756.c445530000@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51742#issuecomment-445529909
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-445530000
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR unbreaks rtl-sdr on darwin https://github.com/NixOS/nixpkgs/pull/51777. That should help also making gnuradio work on darwin again.
+@pbogdan Well, there was also that `spice` failure breaking all the tests…
