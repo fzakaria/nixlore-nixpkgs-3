@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: Update
-Date: Sun, 09 Dec 2018 23:46:51 +0000
-Message-ID: <51785.merged.1544399211@nixpkgs.nixlore.dev>
-In-Reply-To: <51785@nixpkgs.nixlore.dev>
-References: <51785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] rust-cbindgen: 0.6.2 -> 0.6.7
+Date: Sun, 09 Dec 2018 23:51:21 +0000
+Message-ID: <51805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51785
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51805
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d81439db9b1611191370b1728f072d15d68e3b72.
+This update is required for the upcoming firefox release. We can defer merging until the firefox bump has arrived since it provides little value and causes useless rebuilds.
+
+I did successfully rebuild the stable firefox and the latest ffx beta release with this bump.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51805
+base-commit: 13938acd034c645e2012f85925e9cdbf34dcb70a
