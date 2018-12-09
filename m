@@ -1,73 +1,53 @@
 From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] giac: 1.4.9 -> 1.5.0
-Date: Sun, 09 Dec 2018 16:09:39 +0000
-Message-ID: <51786.patch.b5435d0551ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] giac: don't split in multiple outputs for when gui enabled
+Date: Sun, 09 Dec 2018 16:09:40 +0000
+Message-ID: <51786.patch.e7801461e069@nixpkgs.nixlore.dev>
 In-Reply-To: <51786@nixpkgs.nixlore.dev>
 References: <51786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51786/commits/b5435d0551ce5244c8b4e873a173d91b3bd81da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51786/commits/e7801461e069753461a4ee50863bba72282aa99a
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This breaks the Phys and Turtle menu, among other things.
 ---
- pkgs/applications/science/math/giac/default.nix    |  4 ++--
- .../science/math/sage/patches/giac-1.5.0.patch     | 14 ++++++++++++++
- pkgs/applications/science/math/sage/sage-src.nix   |  3 +++
- 3 files changed, 19 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/science/math/sage/patches/giac-1.5.0.patch
+ pkgs/applications/science/math/giac/default.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/science/math/giac/default.nix b/pkgs/applications/science/math/giac/default.nix
-index 2823165d0226..4ad498e59224 100644
+index 4ad498e59224..ecd55f62e333 100644
 --- a/pkgs/applications/science/math/giac/default.nix
 +++ b/pkgs/applications/science/math/giac/default.nix
-@@ -9,11 +9,11 @@ assert enableGUI -> libGLU_combined != null && xorg != null && fltk != null;
- stdenv.mkDerivation rec {
-   name = "${attr}-${version}";
-   attr = if enableGUI then "giac-with-xcas" else "giac";
--  version = "1.4.9-59"; # TODO try to remove preCheck phase on upgrade
-+  version = "1.5.0-21"; # TODO try to remove preCheck phase on upgrade
+@@ -47,7 +47,9 @@ stdenv.mkDerivation rec {
+     libGLU_combined fltk xorg.libX11
+   ];
  
-   src = fetchurl {
-     url = "https://www-fourier.ujf-grenoble.fr/~parisse/debian/dists/stable/main/source/giac_${version}.tar.gz";
--    sha256 = "0dv5p5y6gkrsmz3xa7fw87rjyabwdwk09mqb09kb7gai9n9dgayk";
-+    sha256 = "1b9khiv0mk2xzw1rblm2jy6qsf8y6f9k7qy15sxpb21d72hzzbl2";
-   };
+-  outputs = [ "out" "doc" ];
++  # xcas Phys and Turtle menus are broken with split outputs
++  # and interactive use is likely to need docs
++  outputs = [ "out" ] ++ stdenv.lib.optional (!enableGUI) "doc";
  
-   patches = stdenv.lib.optionals (!enableGUI) [
-diff --git a/pkgs/applications/science/math/sage/patches/giac-1.5.0.patch b/pkgs/applications/science/math/sage/patches/giac-1.5.0.patch
-new file mode 100644
-index 000000000000..58090b241d2d
---- /dev/null
-+++ b/pkgs/applications/science/math/sage/patches/giac-1.5.0.patch
-@@ -0,0 +1,14 @@
-+--- a/src/sage/interfaces/giac.py	2018-12-08 22:11:56.285500644 +0100
-++++ b/src/sage/interfaces/giac.py	2018-12-08 22:11:56.285500644 +0100
-+@@ -617,10 +617,7 @@
-+             '4\n3'
-+             sage: s='g(x):={\nx+1;\nx+2;\n}'
-+             sage: giac(s)
-+-            (x)->{
-+-            x+1;
-+-            x+2;
-+-            }
-++            (x)->[x+1,x+2]
-+             sage: giac.g(5)
-+             7
-+         """
-diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
-index 5d729d9c5fdd..5dc73e26a596 100644
---- a/pkgs/applications/science/math/sage/sage-src.nix
-+++ b/pkgs/applications/science/math/sage/sage-src.nix
-@@ -79,6 +79,9 @@ stdenv.mkDerivation rec {
-     # https://trac.sagemath.org/ticket/25260
-     ./patches/numpy-1.15.1.patch
+   doCheck = true;
+   preCheck = ''
+@@ -80,9 +82,15 @@ stdenv.mkDerivation rec {
+     # reference cycle
+     rm "$out/share/giac/doc/el/"{casinter,tutoriel}/Makefile
  
-+    # https://trac.sagemath.org/ticket/26315
-+    ./patches/giac-1.5.0.patch
-+
-     # needed for ntl update
-     # https://trac.sagemath.org/ticket/25532
-     (fetchpatch {
+-    mkdir -p "$doc/share/giac"
+-    mv "$out/share/giac/doc" "$doc/share/giac"
+-    mv "$out/share/giac/examples" "$doc/share/giac"
++    if [ -n "$doc" ]; then
++      mkdir -p "$doc/share/giac"
++      mv "$out/share/giac/doc" "$doc/share/giac"
++      mv "$out/share/giac/examples" "$doc/share/giac"
++    fi
++  '' + stdenv.lib.optionalString (!enableGUI) ''
++    for i in pixmaps application-registry applications icons; do
++      rm -r "$out/share/$i";
++    done;
+   '';
+ 
+   meta = with stdenv.lib; {
