@@ -1,15 +1,27 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups: 2.2.6 -> 2.2.10
-Date: Sun, 09 Dec 2018 00:43:29 +0000
-Message-ID: <51699.c445501056@nixpkgs.nixlore.dev>
-In-Reply-To: <51699@nixpkgs.nixlore.dev>
-References: <51699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonPackages.robotframework-selenium2library: 1.6.0 -> 3.0.0
+Date: Sun, 09 Dec 2018 00:58:02 +0000
+Message-ID: <51731.rc240020905@nixpkgs.nixlore.dev>
+In-Reply-To: <51731.rc240020263@nixpkgs.nixlore.dev>
+References: <51731@nixpkgs.nixlore.dev> <51731.rc240020263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51699#issuecomment-445501056
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731#discussion_r240020905
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.2.10 is released: https://github.com/apple/cups/releases/tag/v2.2.10
+> diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    rev = "v${version}";
+> +    sha256 = "106dl0qgf52wqk1xn4ghj7n2fjhaq0fh2wlnqn29aczbv5q581y3";
+> +  };
+> +
+> +  propagatedBuildInputs = [ robotframework selenium ];
+> +  checkInputs = [ mockito robotstatuschecker approvaltests ];
+> +
+> +  # Only execute Unit Tests.  Acceptance Tests require headlesschrome, currently
+
+fixed
