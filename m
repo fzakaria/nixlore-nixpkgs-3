@@ -1,15 +1,15 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.robotframework-selenium2library: 1.6.0 -> 3.0.0
-Date: Sun, 09 Dec 2018 10:35:49 +0000
-Message-ID: <51731.r182972435@nixpkgs.nixlore.dev>
-In-Reply-To: <51731@nixpkgs.nixlore.dev>
-References: <51731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Sun, 09 Dec 2018 10:39:23 +0000
+Message-ID: <51756.c445526577@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731#pullrequestreview-182972435
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-445526577
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+IIRC there were also other problems with the installer tests, such as randomly timed out tests.
