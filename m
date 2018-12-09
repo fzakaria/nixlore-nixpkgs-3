@@ -1,17 +1,27 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtualbox: 5.2.14 -> 5.2.22
-Date: Sun, 09 Dec 2018 17:29:06 +0000
-Message-ID: <51669.c445555742@nixpkgs.nixlore.dev>
-In-Reply-To: <51669@nixpkgs.nixlore.dev>
-References: <51669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] certbot, acme: 0.24.0 -> 0.30.2
+Date: Sun, 09 Dec 2018 17:29:35 +0000
+Message-ID: <51690.rc240045603@nixpkgs.nixlore.dev>
+In-Reply-To: <51690.patch.44c84d10f391@nixpkgs.nixlore.dev>
+References: <51690@nixpkgs.nixlore.dev> <51690.patch.44c84d10f391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51669#issuecomment-445555742
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51690#discussion_r240045603
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this broke [VirtualBox-GuestAdditions](https://hydra.nixos.org/build/85573631) unfortunately.
+> diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
+> @@ -20,11 +22,11 @@ buildPythonPackage rec {
+> [...]
+> -    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
+> -    ndg-httpsclient josepy
+> +    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests requests-toolbelt six
+> +    werkzeug mock ndg-httpsclient josepy
+>    ];
+>  
+> -  checkInputs = [ nose ];
+> +  checkInputs = [ nose pytest ];
 
-The last upgrade fixed up the patches apparently: dd53d0f1a0c3b150592375955847bf50797d1a77. cc @NeQuissimus authored that last upgrade.
+I think `nose` is no longer needed.
