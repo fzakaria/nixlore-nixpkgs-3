@@ -1,20 +1,17 @@
-From: "netixx" <netixx@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [NixOS] systemd-networkd-wait-online.service fails with bridge interfaces configured
-Date: Sun, 09 Dec 2018 11:30:44 +0000
-Message-ID: <30904.c445529610@nixpkgs.nixlore.dev>
+Date: Sun, 09 Dec 2018 21:25:51 +0000
+Message-ID: <30904.c445573107@nixpkgs.nixlore.dev>
 In-Reply-To: <30904@nixpkgs.nixlore.dev>
 References: <30904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30904#issuecomment-445529610
-X-GitHub-Login: netixx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/30904#issuecomment-445573107
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I used this for a while, but it was not really practical (especially when adding or removing interfaces). Also, if a service really depends on network, this may lead the service to fail.
+Well, this will only work by disabling IPv6 on the machine in question, something I don't want to do anymore in 2018 ;-)
 
-I use this now (which is more adequate for fixing the specific ipv6 issue): 
-```nix
-  systemd.network.networks = mkIf (!config.networking.enableIPv6) (mapAttrs' (name: value: nameValuePair ("40-${name}") ({ networkConfig.IPv6AcceptRA = "no"; networkConfig.LinkLocalAddressing = "no";}) ) config.networking.interfaces);
-```
+`IPv6AcceptRA` and `LinkLocalAddressing` being the two components triggering the interface to not become "configured" in networkd is interesting - I would have assumed eth0 with a vlan child interface would also not become "configured", as networkd would wait for a DHCP lease on eth0…
