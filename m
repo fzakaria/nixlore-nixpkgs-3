@@ -1,44 +1,44 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: kubernetes: use /run instead of /var/run
-Date: Sun, 09 Dec 2018 21:55:37 +0000
-Message-ID: <51801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: kubernetes: use /run instead of /var/run
+Date: Sun, 09 Dec 2018 21:55:38 +0000
+Message-ID: <51801.patch.8a1578ac379a@nixpkgs.nixlore.dev>
+In-Reply-To: <51801@nixpkgs.nixlore.dev>
+References: <51801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51801/commits/8a1578ac379acaa9c9a51258ac2d4ade7b0029bd
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Currently `tmpfiles` is giving a warning upon `nixos-rebuild switch` like the following:
-```
-setting up tmpfiles
-[/etc/tmpfiles.d/nixos.conf:6] Line references path below legacy directory /var/run/, updating /var/run/kubernetes → /run/kubernetes; please update the tmpfiles.d/ drop-in file accordingly.
-```
-`/etc/tmpfiles.d/nixos.conf:6`:
-```
-d /var/run/kubernetes 0755 kubernetes kubernetes -
-```
-This PR changes the directory from `/var/run/kubernetes` to `/run/kubernetes`.
-
-Related #51800
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/51801
-base-commit: c362f98ba0c41ecc6f4f01401fe10e76df3a4265
+ nixos/modules/services/cluster/kubernetes/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
+index 6f3c45b29bf2..d1e90530e99d 100644
+--- a/nixos/modules/services/cluster/kubernetes/default.nix
++++ b/nixos/modules/services/cluster/kubernetes/default.nix
+@@ -1014,10 +1014,10 @@ in {
+             --leader-elect=${boolToString cfg.controllerManager.leaderElect} \
+             ${if (cfg.controllerManager.serviceAccountKeyFile!=null)
+               then "--service-account-private-key-file=${cfg.controllerManager.serviceAccountKeyFile}"
+-              else "--service-account-private-key-file=/var/run/kubernetes/apiserver.key"} \
++              else "--service-account-private-key-file=/run/kubernetes/apiserver.key"} \
+             ${if (cfg.controllerManager.rootCaFile!=null)
+               then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
+-              else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
++              else "--root-ca-file=/run/kubernetes/apiserver.crt"} \
+             ${if (cfg.clusterCidr!=null)
+               then "--cluster-cidr=${cfg.clusterCidr} --allocate-node-cidrs=true"
+               else "--allocate-node-cidrs=false"} \
+@@ -1132,7 +1132,7 @@ in {
+ 
+       systemd.tmpfiles.rules = [
+         "d /opt/cni/bin 0755 root root -"
+-        "d /var/run/kubernetes 0755 kubernetes kubernetes -"
++        "d /run/kubernetes 0755 kubernetes kubernetes -"
+         "d /var/lib/kubernetes 0755 kubernetes kubernetes -"
+       ];
+ 
