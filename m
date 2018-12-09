@@ -1,19 +1,16 @@
-From: "vielmetti" <vielmetti@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wireguard configuration does not survive upgrade from 18.03 to 18.09
-Date: Sun, 09 Dec 2018 09:27:33 +0000
-Message-ID: <51773.c445522719@nixpkgs.nixlore.dev>
-In-Reply-To: <51773@nixpkgs.nixlore.dev>
-References: <51773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Sun, 09 Dec 2018 09:34:38 +0000
+Message-ID: <51756.c445523098@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51773#issuecomment-445522719
-X-GitHub-Login: vielmetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-445523098
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I fixed things with a reboot, using instructions from
-
-https://logs.nix.samueldr.com/nixos/2018-08-09
-
-per a discussion between @makefu and @sigtrm
+What do you mean by backporting?
+@GrahamcOfBorg build nixosTests.installer.lvm
