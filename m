@@ -1,33 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glu: don't use valgrind on darwin
-Date: Sun, 09 Dec 2018 15:20:22 +0000
-Message-ID: <51784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glu: don't use valgrind on darwin
+Date: Sun, 09 Dec 2018 15:20:23 +0000
+Message-ID: <51784.patch.47bddf5a84f5@nixpkgs.nixlore.dev>
+In-Reply-To: <51784@nixpkgs.nixlore.dev>
+References: <51784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51784/commits/47bddf5a84f5b8ecb88d10e27bd7aae35528cc7d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51784
-base-commit: eefbc088a75957419d09a930140679642ebac101
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index faf1261da4a5..ede4dd889e58 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -146,10 +146,10 @@ let self = stdenv.mkDerivation {
+     glproto dri2proto dri3proto presentproto
+     libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
+     libffi libvdpau libelf libXvMC
+-    libpthreadstubs openssl/*or another sha1 provider*/
+-    valgrind-light python2 python2.pkgs.Mako
++    libpthreadstubs openssl /*or another sha1 provider*/
++    python2 python2.pkgs.Mako
+   ] ++ lib.optionals (elem "wayland" eglPlatforms) [ wayland wayland-protocols ]
+-    ++ lib.optionals stdenv.isLinux [ libomxil-bellagio libva-minimal ];
++    ++ lib.optionals stdenv.isLinux [ valgrind-light libomxil-bellagio libva-minimal ];
+ 
+   enableParallelBuilding = true;
+   doCheck = false;
