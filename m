@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ATK gobject introspection broken on macOS
-Date: Sat, 08 Dec 2018 15:33:20 +0000
-Message-ID: <40599.closed.1544283200@nixpkgs.nixlore.dev>
-In-Reply-To: <40599@nixpkgs.nixlore.dev>
-References: <40599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/auto-patchelf: Various fixes
+Date: Sun, 09 Dec 2018 17:37:06 +0000
+Message-ID: <40598.closed.1544377026@nixpkgs.nixlore.dev>
+In-Reply-To: <40598@nixpkgs.nixlore.dev>
+References: <40598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40599
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40598
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
