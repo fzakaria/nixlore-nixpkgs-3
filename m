@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "ottidmes" <ottidmes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: allow overriding lib
-Date: Sun, 09 Dec 2018 20:38:38 +0000
-Message-ID: <51109.c445569542@nixpkgs.nixlore.dev>
+Date: Sun, 09 Dec 2018 21:39:18 +0000
+Message-ID: <51109.c445574202@nixpkgs.nixlore.dev>
 In-Reply-To: <51109@nixpkgs.nixlore.dev>
 References: <51109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445569542
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51109#issuecomment-445574202
+X-GitHub-Login: ottidmes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really in favor of adding another ad-hoc override mechanism. Also, in the future, the Nix search path is likely to be deprecated in favor of flakes, where the Nixpkgs library may well be factored out into a separate flake, which would allow it to be overriden easily.
+I will eagerly await more news about these flakes! In the meantime I made a different proposal (#51797) on how to extend lib, which while still ad hoc, tries to address the problems I had with this proposal.
