@@ -1,17 +1,27 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: allow `iwd` as Wi-Fi backend
-Date: Mon, 10 Dec 2018 07:23:04 +0000
-Message-ID: <51803.c445711854@nixpkgs.nixlore.dev>
-In-Reply-To: <51803@nixpkgs.nixlore.dev>
-References: <51803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.neovim-0.3.0 -> pythonPackages.pynvim-0.3.1
+Date: Mon, 10 Dec 2018 07:38:48 +0000
+Message-ID: <51758.rc240105959@nixpkgs.nixlore.dev>
+In-Reply-To: <51758.patch.bc51418f1add@nixpkgs.nixlore.dev>
+References: <51758@nixpkgs.nixlore.dev> <51758.patch.bc51418f1add@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51803#issuecomment-445711854
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51758#discussion_r240105959
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like the same collision like the one I'm trying to prevent using the assertion for making sure `config.networking.wireless.iwd.enable` isn't enabled, just with wpa_supplicant in this case. 
+> diff --git a/pkgs/development/python-modules/neovim_gui/default.nix b/pkgs/development/python-modules/neovim_gui/default.nix
+> @@ -20,9 +21,16 @@ buildPythonPackage rec {
+> [...]
+> -  patchPhase = ''
+> +  patches = [
+> +    (fetchpatch {
+> +      url = https://github.com/neovim/python-gui/commit/48b714c96f0d0ea46921a1b670b2eec851e7af00.patch;
+> +      sha256 = "1gia7ksyf8x7lkawrslq3ppv6k0hpp87q19g3hi28fl7lhh17kjn";
+> +    })
+> +  ];
+> +
 
-Does anyone have an idea how to tackle this properly?
+seems like your patch was accepted upstream. Can we bump the gui instead of patching it ?
