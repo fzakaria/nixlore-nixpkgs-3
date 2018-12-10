@@ -1,76 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] w3m: fix cross-build
+Subject: [PATCH 0/1] Backport: zoom-us: 2.5.146186.1130 -> 2.6.146750.1204
 Date: Mon, 10 Dec 2018 21:51:21 +0000
-Message-ID: <51848.patch.98bbda33098b@nixpkgs.nixlore.dev>
-In-Reply-To: <51848@nixpkgs.nixlore.dev>
-References: <51848@nixpkgs.nixlore.dev>
+Message-ID: <51849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848/commits/98bbda33098baa730e5935002c0441dcfebef836
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51849
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/w3m/default.nix       | 26 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 4 deletions(-)
+(cherry picked from commit 8b3949d989f195df77c856bd0acf8a3ea1eb2f3e)
+Backport of #51662
 
-diff --git a/pkgs/applications/networking/browsers/w3m/default.nix b/pkgs/applications/networking/browsers/w3m/default.nix
-index 70eb381c60e8..75998662f7f2 100644
---- a/pkgs/applications/networking/browsers/w3m/default.nix
-+++ b/pkgs/applications/networking/browsers/w3m/default.nix
-@@ -4,7 +4,7 @@
- , graphicsSupport ? true, imlib2 ? null
- , x11Support ? graphicsSupport, libX11 ? null
- , mouseSupport ? !stdenv.isDarwin, gpm-ncurses ? null
--, perl, man, pkgconfig
-+, perl, man, pkgconfig, buildPackages, w3m
- }:
- 
- assert sslSupport -> openssl != null;
-@@ -14,7 +14,17 @@ assert mouseSupport -> gpm-ncurses != null;
- 
- with stdenv.lib;
- 
--stdenv.mkDerivation rec {
-+let
-+  mktable = buildPackages.stdenv.mkDerivation rec {
-+    name = "w3m-mktable";
-+    inherit (w3m) src;
-+    nativeBuildInputs = [ pkgconfig boehmgc ];
-+    makeFlags = [ "mktable" ];
-+    installPhase = ''
-+      install -D mktable $out/bin/mktable
-+    '';
-+  };
-+in stdenv.mkDerivation rec {
-   name = "w3m-0.5.3+git20180125";
- 
-   src = fetchFromGitHub {
-@@ -31,6 +41,8 @@ stdenv.mkDerivation rec {
-   PERL = "${perl}/bin/perl";
-   MAN = "${man}/bin/man";
- 
-+  makeFlags = [ "AR=${stdenv.cc.bintools.targetPrefix}ar" ];
-+
-   patches = [
-     ./RAND_egd.libressl.patch
-     (fetchpatch {
-@@ -40,8 +52,14 @@ stdenv.mkDerivation rec {
-     })
-   ] ++ optional (graphicsSupport && !x11Support) [ ./no-x11.patch ];
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ncurses boehmgc gettext zlib ]
-+  postPatch = optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    ln -s ${mktable}/bin/mktable mktable
-+    # stop make from recompiling mktable
-+    sed -ie 's!mktable.*:.*!mktable:!' Makefile.in
-+  '';
-+
-+  nativeBuildInputs = [ pkgconfig gettext ];
-+  buildInputs = [ ncurses boehmgc zlib ]
-     ++ optional sslSupport openssl
-     ++ optional mouseSupport gpm-ncurses
-     ++ optional graphicsSupport imlib2
+I don't have a stable system where I can test this right now, but the linking looks solid and it works on master. If anyone can give it a go on 18.09 first, all the better. :)
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51849
+base-commit: b144dfa3b270de784a294d1fb092e6215539bdbd
