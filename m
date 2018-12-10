@@ -1,41 +1,19 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "ottidmes" <ottidmes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbeaver: 5.2.5 -> 5.3.0
-Date: Mon, 10 Dec 2018 23:14:09 +0000
-Message-ID: <51856.patch.30e538bd4720@nixpkgs.nixlore.dev>
-In-Reply-To: <51856@nixpkgs.nixlore.dev>
-References: <51856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] allow extending lib with an overlay
+Date: Mon, 10 Dec 2018 23:40:00 +0000
+Message-ID: <51797.c446016704@nixpkgs.nixlore.dev>
+In-Reply-To: <51797@nixpkgs.nixlore.dev>
+References: <51797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51856/commits/30e538bd472080447a11433badea81f6d78c9a36
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51797#issuecomment-446016704
+X-GitHub-Login: ottidmes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c3079fce3cc98722b6aa0599abbdc2740a086a7)
----
- pkgs/applications/misc/dbeaver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@roberth I see my comment about `NIXOS_EXTRA_MODULE_PATH` has resulted in you making a PR about it, nicely done. I have tried a few things, but none of the alternatives I could come up were satisfactory. I doubt `NIXOS_EXTRA_MODULE_PATH` would be safe to use, because surely it is being used by something or it would not exist, and I would then not be able to use that something with my configuration, because it would overwrite my lib setting.
 
-diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
-index 03d34558413e..e90fccefb065 100644
---- a/pkgs/applications/misc/dbeaver/default.nix
-+++ b/pkgs/applications/misc/dbeaver/default.nix
-@@ -7,7 +7,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "dbeaver-ce-${version}";
--  version = "5.2.5";
-+  version = "5.3.0";
- 
-   desktopItem = makeDesktopItem {
-     name = "dbeaver";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dbeaver.io/files/${version}/dbeaver-ce-${version}-linux.gtk.x86_64.tar.gz";
--    sha256 = "0xjggjq2brhi9x3i4d7hqfi18cd8czs6rzvihvspfxaqilsai0dm";
-+    sha256 = "1gn52bffjn2fw9yhi1rv4iy9dfdn5qxc51gv6qri5g0c8pblvh7m";
-   };
- 
-   installPhase = ''
+The best alternative would need to add an extra argument at all call sites of `eval-config.nix`, which I am afraid will be too error prone. However the issue about purity and what the flexibility I would like to see in my configuration have made me rethink the issue. Using `NIX_PATH` to supply arguments to a configuration is not what it is intended for, but rises out of a lack of another way to do it. I guess what I want is an optional extra layer before `eval-config.nix` where I would be able to set everything the way I want it. Depending on how you set things, this extra layer would be pure or impure. Right now my configuration is dependent on the environment and hence impure, but such an extra layer could make it completely pure again. To be clear, it would not be like that extra layer would be applied to all configurations, instead it should become part of the configuration somehow. For example, the configuration could be changed from only being allowed to be a module, but it might also be a setup file that would modify the argument set passed to `eval-config.nix`, not sure how exactly, I am just brainstorming. It would allow me to say things about my setup that I am now unable to do just through `config`, like overwriting `lib` for my config.
+
+I will be closing this PR, because I no longer see it as the best course of action.
