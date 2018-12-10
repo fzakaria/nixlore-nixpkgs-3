@@ -1,17 +1,19 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slither: init at 0.3.0
-Date: Mon, 10 Dec 2018 20:05:18 +0000
-Message-ID: <50957.c445953631@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 20:24:53 +0000
+Message-ID: <50957.c445959682@nixpkgs.nixlore.dev>
 In-Reply-To: <50957@nixpkgs.nixlore.dev>
 References: <50957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#issuecomment-445953631
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#issuecomment-445959682
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace good catch, I had missed that comment.
+> Why is makeBinPath preferred to something like "${solc}/bin"?
 
-Why is `makeBinPath` preferred to something like `"${solc}/bin"`?
+`makeBinPath` basically does that.
+
+It's well commented here https://github.com/NixOS/nixpkgs/blob/475d653afdbd8fe3e00ccfd22a30014b0df7aeaa/lib/strings.nix#L163
