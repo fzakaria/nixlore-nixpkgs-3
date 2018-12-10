@@ -1,17 +1,27 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slither: init at 0.3.0
-Date: Mon, 10 Dec 2018 21:57:47 +0000
-Message-ID: <50957.c445989776@nixpkgs.nixlore.dev>
-In-Reply-To: <50957@nixpkgs.nixlore.dev>
-References: <50957@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 22:34:29 +0000
+Message-ID: <50957.rc240407783@nixpkgs.nixlore.dev>
+In-Reply-To: <50957.rc240389976@nixpkgs.nixlore.dev>
+References: <50957@nixpkgs.nixlore.dev> <50957.rc240389976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#issuecomment-445989776
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#discussion_r240407783
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This program has no python tests so can you add?
+> diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  disabled = pythonOlder "3.6";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "10vrcqm371kqmf702xmqmzimv3xgrn3k3ip06nr1l6gnj3jk138g";
+> +  };
+> +
+> +  buildInputs = [ makeWrapper ];
 
-Does it make sense? If they're added later on, we need to remember to set `doCheck = false`; does leaving it as is create any inconvenience?
+Because it's a build time only dependency.
