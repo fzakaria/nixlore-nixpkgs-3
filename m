@@ -1,23 +1,35 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] aarch64: ZHF for aarch64 (1/??)
-Date: Mon, 10 Dec 2018 19:56:14 +0000
-Message-ID: <51813.rc240357771@nixpkgs.nixlore.dev>
-In-Reply-To: <51813.rc240088623@nixpkgs.nixlore.dev>
-References: <51813@nixpkgs.nixlore.dev> <51813.rc240088623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ocamlPackages: fix a few evaluation issues
+Date: Mon, 10 Dec 2018 20:06:43 +0000
+Message-ID: <51843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51813#discussion_r240357771
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51843
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
-> @@ -42,7 +42,11 @@ in
->        enable = mkEnableOption "Aerospike server";
->  
->        package = mkOption {
-> -        default = pkgs.aerospike;
-> +        default =
+###### Motivation for this change
 
-Right! I knew there was a way, but completely forgot what it was. Thanks!
+Evaluation of some packages is broken.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51843
+base-commit: 475d653afdbd8fe3e00ccfd22a30014b0df7aeaa
