@@ -1,28 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Document printing
-Date: Mon, 10 Dec 2018 10:34:53 +0000
-Message-ID: <51823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pro-office-calculator: init at 1.0.6
+Date: Mon, 10 Dec 2018 10:45:22 +0000
+Message-ID: <51677.c445771289@nixpkgs.nixlore.dev>
+In-Reply-To: <51677@nixpkgs.nixlore.dev>
+References: <51677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51823
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51677#issuecomment-445771289
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
->How do i print on NixOS?
-
-probably just `services.printing.enable = true;`
-
-Then configure printer with settings of your DE. Maybe example with KDE/GNOME/Xfce?
-
->What other settings i might need?
-
-### Steps to reproduce
-
-This topic came up in https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-445766966
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51823
+I'll try to incorporate the patch into the derivation.
