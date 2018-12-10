@@ -1,26 +1,24 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TeXLive pygmentex package has a Python 2 script that does not work
-Date: Wed, 21 Nov 2018 00:18:53 +0000
-Message-ID: <10885.c440478351@nixpkgs.nixlore.dev>
-In-Reply-To: <10885@nixpkgs.nixlore.dev>
-References: <10885@nixpkgs.nixlore.dev>
+Subject: Re: Incorrect Home Directory Permissions
+Date: Mon, 10 Dec 2018 13:56:38 +0000
+Message-ID: <10888.c445823385@nixpkgs.nixlore.dev>
+In-Reply-To: <10888@nixpkgs.nixlore.dev>
+References: <10888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10885#issuecomment-440478351
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10888#issuecomment-445823385
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for necromancing this (should I have opened a new issue instead?), but it doesn't "just work" @romildo – or needs further documentation on how to use it:
+I see a few ways to handle this:
+1. Have update-users-groups.pl implicitly create intermediate directories. I did this in #50857
 
-The `pygmentex` created by building the pygmentex texlive package can not find the `pygments` module.
+2. Require the user explicitly make the directories outside Nix and treat it as a mutable component. In this case I think we should warn/error when the directories are not configured correctly.
 
-`nix-shell -E "with import <nixpkgs> {}; (pkgs.texlive.combine { inherit (pkgs.texlive) scheme-small pygmentex; })"` gives us such an environment, just try running the `pygmentex` command from there -> `ImportError: No module named pygments`
+3. Require the user to explicitly configure the directories and ownership within Nix. As @Mic92 said, "We don't really know, what the intention of the users is in that case. The upper directory could be also owned by the user itself."
 
-The `pkgs.pygmentex` package though provides a `pygmentex.py` executable which works just fine and finds the needed pygments python module.
+Personally I think 1 or 3 are better than 2. For 1 vs 3, on the one hand we want Nix to do something sensible and secure like make the directories so the user definition works. On the other hand, create-users-groups.pl isn't pure and depends on the current state of the system, breaking reproducibility.
 
-So how to combine these both packages?
-In particular I ran into this when trying to use the `minted` texlive package, as that seems to directly invoke the `pygmentex` executable during build.
-
-Issue appears on release-18.09
+Q: Do we rely on packages to create log directories at runtime if required?
