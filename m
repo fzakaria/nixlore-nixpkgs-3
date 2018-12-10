@@ -1,49 +1,47 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] aarch64: ZHF for aarch64 (1/??)
-Date: Mon, 10 Dec 2018 04:07:54 +0000
-Message-ID: <51813@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] aerospike: Disables build on aarch64
+Date: Mon, 10 Dec 2018 04:07:55 +0000
+Message-ID: <51813.patch.abcb25bd8df9@nixpkgs.nixlore.dev>
+In-Reply-To: <51813@nixpkgs.nixlore.dev>
+References: <51813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51813/commits/abcb25bd8df9bb53af359392ac7949533ddb85b4
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reduce the amount of failures for aarch64. This is done mainly through disabling builds for packages **which cannot** build on aarch64. I have skipped over some packages which could realistically be built, with effort. Most of those disabled here use x86_64 features pretty explicitly.
-
-There is either a comment preceding the `badPlatforms` property with details, or a detailed explanation in the commit message.
-
-* * *
-
-###### Some additional notes:
-
-**aerospike** has been disabled again on aarch64-linux, this time it's been removed as a default for aarch64 in the module, making it not fail uselessly in Hydra. ~~I'm thinking the entire module could also be conditional on valid platforms for the package, but it would stop end-users from using it with a fork for fixing it :/.~~ (With `defaultText` it's not as much an issue. No hairy conditional.) cc @kalbasit
-
-**boost** 1.55 was previously flagged as not building on aarch64-linux for versions preceding 1.59, but the semantics of *platforms* changed, re-adding the failing build.
-
-**openbabel** is given a patch from upstream to fix its build. This additional patch will be removed once they release another version including the change.
-
-Anything else is trivial.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The issue with its inclusion in the manual has been side-stepped by
+matching on the platforms in supports.
 ---
+ nixos/modules/services/databases/aerospike.nix | 1 +
+ pkgs/servers/nosql/aerospike/default.nix       | 3 +--
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51813
-base-commit: 475d653afdbd8fe3e00ccfd22a30014b0df7aeaa
+diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
+index 5f33164998be..4b905f90529d 100644
+--- a/nixos/modules/services/databases/aerospike.nix
++++ b/nixos/modules/services/databases/aerospike.nix
+@@ -43,6 +43,7 @@ in
+ 
+       package = mkOption {
+         default = pkgs.aerospike;
++        defaultText = "pkgs.aerospike";
+         type = types.package;
+         description = "Which Aerospike derivation to use";
+       };
+diff --git a/pkgs/servers/nosql/aerospike/default.nix b/pkgs/servers/nosql/aerospike/default.nix
+index 124daa4a5ccb..c5290709b625 100644
+--- a/pkgs/servers/nosql/aerospike/default.nix
++++ b/pkgs/servers/nosql/aerospike/default.nix
+@@ -30,8 +30,7 @@ stdenv.mkDerivation rec {
+     description = "Flash-optimized, in-memory, NoSQL database";
+     homepage = http://aerospike.com/;
+     license = licenses.agpl3;
+-    #platforms = [ "x86_64-linux" ];  # breaks eval of nixos manual for aarch64
+-    platforms = platforms.linux;
++    platforms = [ "x86_64-linux" ];
+     maintainers = with maintainers; [ kalbasit ];
+   };
+ }
