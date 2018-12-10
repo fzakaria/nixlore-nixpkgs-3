@@ -1,15 +1,41 @@
-From: "superm1" <superm1@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fwupd doesn't work for EFI updates
-Date: Mon, 10 Dec 2018 20:39:26 +0000
-Message-ID: <39386.c445964096@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 21:19:23 +0000
+Message-ID: <39386.c445977362@nixpkgs.nixlore.dev>
 In-Reply-To: <39386@nixpkgs.nixlore.dev>
 References: <39386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-445964096
-X-GitHub-Login: superm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-445977362
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks different to me.  What version of efivar? Please try with 37 if you can.
+Didn't know I was using `efivar`, is it a dependency of fwupd?
+
+The only thing mentioning efi in my config is this place, I think this is my relevant config:
+```
+  boot = {
+    # Use the systemd-boot EFI boot loader.
+    loader.systemd-boot.enable = true;
+    loader.efi.canTouchEfiVariables = true;
+    # Use the newer but stable kernel packages.
+    kernelPackages = pkgs.linuxPackages_latest;
+
+    # Kernel modules:
+    kernelModules = [
+      "fuse"
+    ];
+    blacklistedKernelModules = [
+      "fbcon"
+      "noveau"
+      "bbswitch"
+    ];
+  };
+
+  # Update support for firmware.
+  services.fwupd.enable = true;
+```
+
+Does the `loader.efi.canTouchEfiVariables` enable efivar? Thanks for the feedback.
