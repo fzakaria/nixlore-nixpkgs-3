@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "linux: inside nix-shell, allow make menuconfig"
-Date: Mon, 10 Dec 2018 15:22:08 +0000
-Message-ID: <51833.c445853536@nixpkgs.nixlore.dev>
-In-Reply-To: <51833@nixpkgs.nixlore.dev>
-References: <51833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: cross-build
+Date: Mon, 10 Dec 2018 15:22:22 +0000
+Message-ID: <51831.c445853642@nixpkgs.nixlore.dev>
+In-Reply-To: <51831@nixpkgs.nixlore.dev>
+References: <51831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51833#issuecomment-445853536
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51831#issuecomment-445853642
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could move these bits to: https://github.com/nix-community/nix-environments
+@GrahamcOfBorg build radare2
