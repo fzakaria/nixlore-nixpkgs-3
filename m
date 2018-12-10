@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: build with hidapi
-Date: Mon, 10 Dec 2018 12:39:34 +0000
-Message-ID: <51782.c445801491@nixpkgs.nixlore.dev>
-In-Reply-To: <51782@nixpkgs.nixlore.dev>
-References: <51782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] giac: 1.4.9 -> 1.5.0
+Date: Mon, 10 Dec 2018 12:39:51 +0000
+Message-ID: <51786.c445801559@nixpkgs.nixlore.dev>
+In-Reply-To: <51786@nixpkgs.nixlore.dev>
+References: <51786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51782#issuecomment-445801491
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51786#issuecomment-445801559
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thedavidmeister the easiest way would be `nix-shell -p nox --run 'nox-review pr 51782'`. It should build the package and print the store path of the result.
+Great! I don't think just null'ing the dependencies is a good option, but as I said thats not a blocker. Thanks again!
