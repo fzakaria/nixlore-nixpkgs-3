@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.18.0 -> 0.20.0
-Date: Mon, 10 Dec 2018 12:59:25 +0000
-Message-ID: <51748.c445806591@nixpkgs.nixlore.dev>
-In-Reply-To: <51748@nixpkgs.nixlore.dev>
-References: <51748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.tlslite-ng: init at 0.7.5, migrate tlslite references to it, delete tlslite
+Date: Mon, 10 Dec 2018 13:01:28 +0000
+Message-ID: <51664.c445807178@nixpkgs.nixlore.dev>
+In-Reply-To: <51664@nixpkgs.nixlore.dev>
+References: <51664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51748#issuecomment-445806591
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51664#issuecomment-445807178
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah #51783 avoids a lot of complexity by deleting some stuff, I think that's good assuming we're ok with deleting it.
+@grahamcofborg build pythonPackages.tlslite-ng python3Packages.tlslite-ng
