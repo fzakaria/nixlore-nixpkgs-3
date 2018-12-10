@@ -1,15 +1,19 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
-Date: Sun, 09 Dec 2018 21:47:47 +0000
-Message-ID: <48661.c445574873@nixpkgs.nixlore.dev>
-In-Reply-To: <48661@nixpkgs.nixlore.dev>
-References: <48661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pantheon: init at 5.0
+Date: Mon, 10 Dec 2018 10:31:26 +0000
+Message-ID: <48637.c445766966@nixpkgs.nixlore.dev>
+In-Reply-To: <48637@nixpkgs.nixlore.dev>
+References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661#issuecomment-445574873
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-445766966
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#51294 doesn't depend on #49703 though it should still work even if you merge both. Just adding `nvidiaLegacy390` to `videoDrivers` should work just fine after merging #51294. Though I would prefer #49703 over mine.
+>I think that is because printers are quite rare nowadays.
+
+That's right. I print something about once a year and don't own a printer anymore. I had one more than 10 years ago!
+
+So i think disabling by default is ok, but how to print on NixOS should be documented in nixos manual.
