@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "M-Gregoire" <M-Gregoire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Mon, 10 Dec 2018 11:21:14 +0000
-Message-ID: <51444.c445782005@nixpkgs.nixlore.dev>
-In-Reply-To: <51444@nixpkgs.nixlore.dev>
-References: <51444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunar-archive-plugin: 0.3.1 -> 0.4
+Date: Mon, 10 Dec 2018 14:21:18 +0000
+Message-ID: <51387.c445831584@nixpkgs.nixlore.dev>
+In-Reply-To: <51387@nixpkgs.nixlore.dev>
+References: <51387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51444#issuecomment-445782005
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51387#issuecomment-445831584
+X-GitHub-Login: M-Gregoire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a breakage introduced by the pyqt update (5.10 -> 5.11), the sip package must be handeled differently to be able to import the module.
-
-I did some investigation here : https://github.com/NixOS/nixpkgs/pull/49400#issuecomment-444536504
+Thank you for you explanation. Closing this issue, will reopen one for `xfce-4-13` if needed.
