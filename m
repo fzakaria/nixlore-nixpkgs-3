@@ -1,31 +1,34 @@
-From: "MMesch" <MMesch@users.noreply.github.com>
+From: "jappeace" <jappeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pythonPackages.geopy: enable python3 support
-Date: Mon, 10 Dec 2018 18:05:21 +0000
-Message-ID: <51839.patch.573109b23877@nixpkgs.nixlore.dev>
-In-Reply-To: <51839@nixpkgs.nixlore.dev>
-References: <51839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix someone getting powned trough bad docs
+Date: Mon, 10 Dec 2018 18:18:39 +0000
+Message-ID: <51840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51839/commits/573109b2387773d01d0ed5f132453748d05926f3
-X-GitHub-Login: MMesch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51840
+X-GitHub-Login: jappeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/geopy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/geopy/default.nix b/pkgs/development/python-modules/geopy/default.nix
-index 299a182d6c06..9ab3c24cfe93 100644
---- a/pkgs/development/python-modules/geopy/default.nix
-+++ b/pkgs/development/python-modules/geopy/default.nix
-@@ -11,7 +11,7 @@
- buildPythonPackage rec {
-   pname = "geopy";
-   version = "1.18.0";
--  disabled = !isPy27;
-+  disabled = false;
- 
-   src = fetchPypi {
-     inherit pname version;
+security
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51840
+base-commit: f07d5d125d697412018b615bff2887003c52e9b6
