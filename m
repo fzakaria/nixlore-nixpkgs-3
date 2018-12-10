@@ -1,54 +1,104 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octoprint-plugins: remove redundant platforms
-Date: Mon, 10 Dec 2018 13:22:00 +0000
-Message-ID: <51829.patch.6078310d02ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octoprint-plugins: standardize naming
+Date: Mon, 10 Dec 2018 13:22:01 +0000
+Message-ID: <51829.patch.22af980cc28d@nixpkgs.nixlore.dev>
 In-Reply-To: <51829@nixpkgs.nixlore.dev>
 References: <51829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51829/commits/6078310d02baf992b64c587589175b118688a742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51829/commits/22af980cc28d4bd00c36ccb431f6f13985c07861
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/applications/misc/octoprint/plugins.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index 2e3bc058280a..9332b60b7a07 100644
+index 9332b60b7a07..327a59618c2b 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -38,7 +38,6 @@ let
+@@ -2,6 +2,8 @@
+ 
+ let
+   buildPlugin = args: python2Packages.buildPythonPackage (args // {
++    pname = "OctoPrintPlugin-${args.pname}";
++    inherit (args) version;
+     propagatedBuildInputs = (args.propagatedBuildInputs or []) ++ [ octoprint ];
+     # none of the following have tests
+     doCheck = false;
+@@ -13,7 +15,7 @@ let
+     m3d-fio = self.m33-fio; # added 2016-08-13
+ 
+     m33-fio = buildPlugin rec {
+-      name = "M33-Fio-${version}";
++      pname = "M33-Fio";
+       version = "1.21";
+ 
+       src = fetchFromGitHub {
+@@ -36,15 +38,15 @@ let
+       '';
+ 
        meta = with stdenv.lib; {
-         homepage = https://github.com/donovan6000/M33-Fio;
+-        homepage = https://github.com/donovan6000/M33-Fio;
          description = "OctoPrint plugin for the Micro 3D printer";
--        platforms = platforms.all;
++        homepage = https://github.com/donovan6000/M33-Fio;
          license = licenses.gpl3;
          maintainers = with maintainers; [ abbradar ];
        };
-@@ -60,7 +59,6 @@ let
+     };
+ 
+     mqtt = buildPlugin rec {
+-      name = "OctoPrint-MQTT-${version}";
++      pname = "MQTT";
+       version = "0.8.0";
+ 
+       src = fetchFromGitHub {
+@@ -57,15 +59,15 @@ let
+       propagatedBuildInputs = with python2Packages; [ paho-mqtt ];
+ 
        meta = with stdenv.lib; {
-         homepage = https://github.com/OctoPrint/OctoPrint-MQTT;
+-        homepage = https://github.com/OctoPrint/OctoPrint-MQTT;
          description = "Publish printer status MQTT";
--        platforms = platforms.all;
++        homepage = https://github.com/OctoPrint/OctoPrint-MQTT;
          license = licenses.agpl3;
          maintainers = with maintainers; [ peterhoeg ];
        };
-@@ -80,7 +78,6 @@ let
+     };
+ 
+     titlestatus = buildPlugin rec {
+-      name = "OctoPrint-TitleStatus-${version}";
++      pname = "TitleStatus";
+       version = "0.0.4";
+ 
+       src = fetchFromGitHub {
+@@ -76,15 +78,15 @@ let
+       };
+ 
        meta = with stdenv.lib; {
-         homepage = https://github.com/MoonshineSG/OctoPrint-TitleStatus;
+-        homepage = https://github.com/MoonshineSG/OctoPrint-TitleStatus;
          description = "Show printers status in window title";
--        platforms = platforms.all;
++        homepage = https://github.com/MoonshineSG/OctoPrint-TitleStatus;
          license = licenses.agpl3;
          maintainers = with maintainers; [ abbradar ];
        };
-@@ -100,7 +97,6 @@ let
+     };
+ 
+     stlviewer = buildPlugin rec {
+-      name = "OctoPrint-STLViewer-${version}";
++      pname = "STLViewer";
+       version = "0.4.1";
+ 
+       src = fetchFromGitHub {
+@@ -95,8 +97,8 @@ let
+       };
+ 
        meta = with stdenv.lib; {
-         homepage = https://github.com/jneilliii/Octoprint-STLViewer;
+-        homepage = https://github.com/jneilliii/Octoprint-STLViewer;
          description = "A simple stl viewer tab for OctoPrint";
--        platforms = platforms.all;
++        homepage = https://github.com/jneilliii/Octoprint-STLViewer;
          license = licenses.agpl3;
          maintainers = with maintainers; [ abbradar ];
        };
