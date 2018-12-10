@@ -1,15 +1,29 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel tries to recompile when building system from nix-shell
-Date: Mon, 10 Dec 2018 16:00:49 +0000
-Message-ID: <51681.closed.1544457649@nixpkgs.nixlore.dev>
-In-Reply-To: <51681@nixpkgs.nixlore.dev>
-References: <51681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: 1.1.82.0 -> 1.1.85.0
+Date: Mon, 10 Dec 2018 16:02:41 +0000
+Message-ID: <51672.rc240271002@nixpkgs.nixlore.dev>
+In-Reply-To: <51672.rc240257871@nixpkgs.nixlore.dev>
+References: <51672@nixpkgs.nixlore.dev> <51672.rc240257871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51681
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672#discussion_r240271002
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
+> @@ -7,22 +7,22 @@ spirv_sources = {
+> [...]
+> +    sha256 = "18530mpa030ckjhn78z9vbfd35l5jgh3mg22ra6k8gw8zx4wjhsl";
+>    };
+>  };
+>  
+>  in
+>  
+>  stdenv.mkDerivation rec {
+>    name = "spirv-tools-${version}";
+
+> Should we do that in this PR or split it out into a separate task?
+
+If you want to do this, I think you might as well do it here. It's a small change.
