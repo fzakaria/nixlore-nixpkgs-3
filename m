@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel tries to recompile when building system from nix-shell
-Date: Mon, 10 Dec 2018 03:49:06 +0000
-Message-ID: <51681.c445660983@nixpkgs.nixlore.dev>
-In-Reply-To: <51681@nixpkgs.nixlore.dev>
-References: <51681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Fixes three altcoins packages to use boost165
+Date: Mon, 10 Dec 2018 03:53:46 +0000
+Message-ID: <51812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51681#issuecomment-445660983
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51812
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a consequence I realized was possible only after submitting my PR and it was merged by then already. As a short term fix, reverting may be the way to go. As someone who works quite often on the kernel source, or on packages, I believe default shellHooks could definitely be improved for a wide range of applications (https://github.com/NixOS/nixpkgs/pull/42864). So if we had a way to modify shellHooks that play nice with the rest of nix, that would be great.
+###### Motivation for this change
+
+Reduce the amount of ❌ in hydra.
+
+(These were found and fixed while working my way through aarch64 failures cleanups)
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+   - ⬜ macOS
+   - ⬜ other Linux distributions
+- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
+- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- ✔️ Assured whether relevant documentation is up to date
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51812
+base-commit: 48e49d01b6d3c3ecc30e44b4db7fb03197f7e932
