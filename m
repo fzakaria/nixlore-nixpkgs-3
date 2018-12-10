@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update Keybase software
-Date: Sun, 09 Dec 2018 19:42:04 +0000
-Message-ID: <51008.c445565230@nixpkgs.nixlore.dev>
-In-Reply-To: <51008@nixpkgs.nixlore.dev>
-References: <51008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: add StartLimitIntervalSec to unit config
+Date: Mon, 10 Dec 2018 00:04:56 +0000
+Message-ID: <50849.c445588200@nixpkgs.nixlore.dev>
+In-Reply-To: <50849@nixpkgs.nixlore.dev>
+References: <50849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51008#issuecomment-445565230
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50849#issuecomment-445588200
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got a message from keybase telling me that this needs updating to 2.11 (apparently they'll disable old version access, or so they claim). I'm currently in no position to do any testing, which is why I'm mentioning it here.
+(triage) @Infinisil is PR good to go now?
