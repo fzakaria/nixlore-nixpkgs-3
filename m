@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.tlslite-ng: init at 0.7.5, migrate tlslite references to it, delete tlslite
-Date: Mon, 10 Dec 2018 12:33:08 +0000
-Message-ID: <51664.c445799966@nixpkgs.nixlore.dev>
-In-Reply-To: <51664@nixpkgs.nixlore.dev>
-References: <51664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.neovim-0.3.0 -> pythonPackages.pynvim-0.3.1
+Date: Mon, 10 Dec 2018 12:33:39 +0000
+Message-ID: <51758.rc240192655@nixpkgs.nixlore.dev>
+In-Reply-To: <51758.rc240105959@nixpkgs.nixlore.dev>
+References: <51758@nixpkgs.nixlore.dev> <51758.rc240105959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51664#issuecomment-445799966
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51758#discussion_r240192655
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the normal way to do this is to delete the package and then add an alias to `throw “foo has been removed because bar. use baz instead”`.
+> diff --git a/pkgs/development/python-modules/neovim_gui/default.nix b/pkgs/development/python-modules/neovim_gui/default.nix
+> @@ -20,9 +21,16 @@ buildPythonPackage rec {
+> [...]
+> -  patchPhase = ''
+> +  patches = [
+> +    (fetchpatch {
+> +      url = https://github.com/neovim/python-gui/commit/48b714c96f0d0ea46921a1b670b2eec851e7af00.patch;
+> +      sha256 = "1gia7ksyf8x7lkawrslq3ppv6k0hpp87q19g3hi28fl7lhh17kjn";
+> +    })
+> +  ];
+> +
 
-I’d prefer that we don’t just alias this to the ng version, because then it’s not clear what libraries a derivation is actually using.
+I think we can drop it.
