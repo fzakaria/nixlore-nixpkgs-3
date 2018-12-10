@@ -1,35 +1,32 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] ocamlPackages: fix a few evaluation issues
-Date: Mon, 10 Dec 2018 20:06:43 +0000
-Message-ID: <51843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ocaml-ng.ocamlPackages_4_01_0.cstruct-lwt: fix evaluation
+Date: Mon, 10 Dec 2018 20:06:44 +0000
+Message-ID: <51843.patch.2075a009b756@nixpkgs.nixlore.dev>
+In-Reply-To: <51843@nixpkgs.nixlore.dev>
+References: <51843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51843/commits/2075a009b756604d2265f32d3f96a468c4a67c26
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Evaluation of some packages is broken.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/cstruct/lwt.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51843
-base-commit: 475d653afdbd8fe3e00ccfd22a30014b0df7aeaa
+diff --git a/pkgs/development/ocaml-modules/cstruct/lwt.nix b/pkgs/development/ocaml-modules/cstruct/lwt.nix
+index fc6218389662..5a10d7cae48d 100644
+--- a/pkgs/development/ocaml-modules/cstruct/lwt.nix
++++ b/pkgs/development/ocaml-modules/cstruct/lwt.nix
+@@ -1,4 +1,8 @@
+-{ buildDunePackage, cstruct, lwt }:
++{ lib, buildDunePackage, cstruct, lwt }:
++
++if !lib.versionAtLeast (cstruct.version or "1") "3"
++then cstruct
++else
+ 
+ buildDunePackage {
+ 	pname = "cstruct-lwt";
