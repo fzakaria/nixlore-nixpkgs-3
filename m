@@ -1,15 +1,21 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kkweon" <kkweon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome-dev: add at-spi2-core dependency
-Date: Mon, 10 Dec 2018 14:22:47 +0000
-Message-ID: <49636.c445832044@nixpkgs.nixlore.dev>
-In-Reply-To: <49636@nixpkgs.nixlore.dev>
-References: <49636@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-unstable broken: error loading shared libraries: libatspi.so.0
+Date: Mon, 10 Dec 2018 19:12:45 +0000
+Message-ID: <49634.c445935601@nixpkgs.nixlore.dev>
+In-Reply-To: <49634@nixpkgs.nixlore.dev>
+References: <49634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49636#issuecomment-445832044
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49634#issuecomment-445935601
+X-GitHub-Login: kkweon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.09 in 4921bf46981519ebf93d80b7bdfa7bb7473e368c.
+Same issue for `google-chrome-stable`  I'm on nixos 18.09
+Is there any workaround?
+
+```
+$ google-chrome-stable
+/nix/store/c29a8jwi02jffc2xhlgk6xpm4x8wljnf-google-chrome-71.0.3578.80/share/google/chrome/google-chrome: error while loading shared libraries: libatspi.so.0: cannot open shared object file: No such file or directory
+```
