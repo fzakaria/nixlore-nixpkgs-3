@@ -1,51 +1,65 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] pyqt5: make qtwebkit optional, disable by default
-Date: Mon, 10 Dec 2018 21:27:57 +0000
-Message-ID: <51846.patch.facefec1399f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] pyqt5: refactor
+Date: Mon, 10 Dec 2018 21:27:58 +0000
+Message-ID: <51846.patch.3c198294e7e7@nixpkgs.nixlore.dev>
 In-Reply-To: <51846@nixpkgs.nixlore.dev>
 References: <51846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846/commits/facefec1399fc718a0ad59fd1511e3b4c406af67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846/commits/3c198294e7e7760197e5054256307317f6873faa
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtwebkit appears to be unsupported in Qt 5.11. We are using some old port
-https://github.com/NixOS/nixpkgs/blob/475d653afdbd8fe3e00ccfd22a30014b0df7aeaa/pkgs/development/libraries/qt-5/5.11/default.nix#L39-L48
-and it is broken on darwin.
 ---
- pkgs/development/python-modules/pyqt/5.x.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/pyqt/5.x.nix | 24 +++++++++-----------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 17b4ecb75d96..50dbe51e7684 100644
+index 50dbe51e7684..2d2c04d5fb2c 100644
 --- a/pkgs/development/python-modules/pyqt/5.x.nix
 +++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -1,7 +1,8 @@
- { lib, fetchurl, fetchpatch, pythonPackages, pkgconfig
--, qmake, lndir, qtbase, qtsvg, qtwebkit, qtwebengine, dbus
--, withWebSockets ? false, qtwebsockets
-+, qmake, lndir, qtbase, qtsvg, qtwebengine, dbus
- , withConnectivity ? false, qtconnectivity
-+, withWebKit ? false, qtwebkit
-+, withWebSockets ? false, qtwebsockets
+@@ -6,26 +6,16 @@
  }:
  
  let
-@@ -36,9 +37,11 @@ in buildPythonPackage {
+-  pname = "PyQt";
+-  version = "5.11.3";
  
-   buildInputs = [ dbus sip ];
+   inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python enum34;
  
--  propagatedBuildInputs = [
--    qtbase qtsvg qtwebkit qtwebengine
--  ] ++ lib.optional (!isPy3k) enum34 ++ lib.optional withWebSockets qtwebsockets ++ lib.optional withConnectivity qtconnectivity;
-+  propagatedBuildInputs = [ qtbase qtsvg qtwebengine ]
-+    ++ lib.optional (!isPy3k) enum34
-+    ++ lib.optional withConnectivity qtconnectivity
-+    ++ lib.optional withWebKit qtwebkit
-+    ++ lib.optional withWebSockets qtwebsockets;
+   sip = pythonPackages.sip.override { sip-module = "PyQt5.sip"; };
  
-   configurePhase = ''
-     runHook preConfigure
+-in buildPythonPackage {
+-  pname = pname;
+-  version = version;
++in buildPythonPackage rec {
++  pname = "PyQt";
++  version = "5.11.3";
+   format = "other";
+ 
+-  meta = with lib; {
+-    description = "Python bindings for Qt5";
+-    homepage    = http://www.riverbankcomputing.co.uk;
+-    license     = licenses.gpl3;
+-    platforms   = platforms.mesaPlatforms;
+-    maintainers = with maintainers; [ sander ];
+-  };
+-
+   src = fetchurl {
+     url = "mirror://sourceforge/pyqt/PyQt5/PyQt-${version}/PyQt5_gpl-${version}.tar.gz";
+     sha256 = "0wqh4srqkcc03rvkwrcshaa028psrq58xkys6npnyhqxc0apvdf9";
+@@ -73,4 +63,12 @@ in buildPythonPackage {
+   '';
+ 
+   enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Python bindings for Qt5";
++    homepage    = http://www.riverbankcomputing.co.uk;
++    license     = licenses.gpl3;
++    platforms   = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ sander ];
++  };
+ }
