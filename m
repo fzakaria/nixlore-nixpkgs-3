@@ -1,31 +1,15 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cernlib: restrict supported arches
-Date: Mon, 10 Dec 2018 03:46:18 +0000
-Message-ID: <51811.patch.a1ef7fd87750@nixpkgs.nixlore.dev>
-In-Reply-To: <51811@nixpkgs.nixlore.dev>
-References: <51811@nixpkgs.nixlore.dev>
+Subject: Re: Kernel tries to recompile when building system from nix-shell
+Date: Mon, 10 Dec 2018 03:49:06 +0000
+Message-ID: <51681.c445660983@nixpkgs.nixlore.dev>
+In-Reply-To: <51681@nixpkgs.nixlore.dev>
+References: <51681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51811/commits/a1ef7fd87750dc9ff6b422b73633da0c65e653c6
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51681#issuecomment-445660983
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/cernlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/physics/cernlib/default.nix b/pkgs/development/libraries/physics/cernlib/default.nix
-index 36b385828bc8..f01fab74635b 100644
---- a/pkgs/development/libraries/physics/cernlib/default.nix
-+++ b/pkgs/development/libraries/physics/cernlib/default.nix
-@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
-     homepage = http://cernlib.web.cern.ch;
-     description = "Legacy collection of libraries and modules for data analysis in high energy physics";
-     broken = stdenv.isDarwin;
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = [ "i686-linux" "x86_64-linux" "x86_64-darwin" ];
-     maintainers = with stdenv.lib.maintainers; [ veprbl ];
-     license = stdenv.lib.licenses.gpl2;
-   };
+This is a consequence I realized was possible only after submitting my PR and it was merged by then already. As a short term fix, reverting may be the way to go. As someone who works quite often on the kernel source, or on packages, I believe default shellHooks could definitely be improved for a wide range of applications (https://github.com/NixOS/nixpkgs/pull/42864). So if we had a way to modify shellHooks that play nice with the rest of nix, that would be great.
