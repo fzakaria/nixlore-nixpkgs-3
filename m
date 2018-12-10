@@ -1,38 +1,54 @@
-From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zoom-us: 2.5.146186.1130 -> 2.6.146750.1204
-Date: Mon, 10 Dec 2018 21:51:22 +0000
-Message-ID: <51849.patch.80a92d22902f@nixpkgs.nixlore.dev>
-In-Reply-To: <51849@nixpkgs.nixlore.dev>
-References: <51849@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nginx: fix cross-build
+Date: Mon, 10 Dec 2018 21:51:23 +0000
+Message-ID: <51848.patch.40bd2d4157d5@nixpkgs.nixlore.dev>
+In-Reply-To: <51848@nixpkgs.nixlore.dev>
+References: <51848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51849/commits/80a92d22902f9c535e19cfeb8107c8c5f33824b7
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848/commits/40bd2d4157d5874b13af3bb94c644cde57728152
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8b3949d989f195df77c856bd0acf8a3ea1eb2f3e)
-Backport of #51662
 ---
- .../networking/instant-messengers/zoom-us/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/http/nginx/generic.nix | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-index 069d37a4c7f1..f8232f053eb1 100644
---- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
-@@ -13,11 +13,11 @@ assert pulseaudioSupport -> libpulseaudio != null;
- let
-   inherit (stdenv.lib) concatStringsSep makeBinPath optional;
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 25ff20635aff..9ea49267cf8c 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, openssl, zlib, pcre, libxml2, libxslt
++{ stdenv, fetchurl, fetchpatch, openssl, zlib, pcre, libxml2, libxslt
+ , gd, geoip
+ , withDebug ? false
+ , withStream ? true
+@@ -60,8 +60,25 @@ stdenv.mkDerivation {
  
--  version = "2.5.146186.1130";
-+  version = "2.6.146750.1204";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://zoom.us/client/${version}/zoom_x86_64.tar.xz";
--      sha256 = "1644xs7xg8a27xg7bgb7856hvlvfh2lin749alds782i52p9rsjr";
-+      sha256 = "18cpl1ggyw6nf9r85jqn0cq9j7qrhxfy6nah2qqs5bqj84dqhsrg";
-     };
-   };
+   NIX_CFLAGS_COMPILE = [ "-I${libxml2.dev}/include/libxml2" ] ++ optional stdenv.isDarwin "-Wno-error=deprecated-declarations";
  
++  configurePlatforms = [];
++
+   preConfigure = (concatMapStringsSep "\n" (mod: mod.preConfigure or "") modules);
+ 
++  patches = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/102-sizeof_test_fix.patch";
++      sha256 = "0i2k30ac8d7inj9l6bl0684kjglam2f68z8lf3xggcc2i5wzhh8a";
++    })
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/101-feature_test_fix.patch";
++      sha256 = "0v6890a85aqmw60pgj3mm7g8nkaphgq65dj4v9c6h58wdsrc6f0y";
++    })
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/103-sys_nerr.patch";
++      sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
++    })
++  ];
++
+   hardeningEnable = optional (!stdenv.isDarwin) "pie";
+ 
+   enableParallelBuilding = true;
