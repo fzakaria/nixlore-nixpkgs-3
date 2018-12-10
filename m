@@ -1,19 +1,21 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Mon, 10 Dec 2018 10:31:26 +0000
-Message-ID: <48637.c445766966@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 14:27:29 +0000
+Message-ID: <48637.c445833708@nixpkgs.nixlore.dev>
 In-Reply-To: <48637@nixpkgs.nixlore.dev>
 References: <48637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-445766966
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-445833708
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->I think that is because printers are quite rare nowadays.
+> 
 
-That's right. I print something about once a year and don't own a printer anymore. I had one more than 10 years ago!
+>>    I actually don't remember how this works in gnome or elementary. Last time I checked it would be unlocked on login because it was the users password.
+>
+>In GNOME, GDM pam module (IIRC) tries to unlock the default keyring with the login password. If the keyring password is different, it needs to be unlocked manually.
 
-So i think disabling by default is ok, but how to print on NixOS should be documented in nixos manual.
+So I think we need `security.pam.services.lightdm.enableGnomeKeyring`?
