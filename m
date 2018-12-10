@@ -1,31 +1,17 @@
-From: "Jappie Klooster" <jappieklooster@hotmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: Fix unsecure nginx docs
-Date: Mon, 10 Dec 2018 18:18:40 +0000
-Message-ID: <51840.patch.ad037f55ea92@nixpkgs.nixlore.dev>
-In-Reply-To: <51840@nixpkgs.nixlore.dev>
-References: <51840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptables: prune libtool files after build
+Date: Mon, 10 Dec 2018 18:30:10 +0000
+Message-ID: <51787.c445921141@nixpkgs.nixlore.dev>
+In-Reply-To: <51787@nixpkgs.nixlore.dev>
+References: <51787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51840/commits/ad037f55ea92042b15ee0fc815c8af73b6e9888b
-X-GitHub-Login: jappeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51787#issuecomment-445921141
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/vhost-options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I'm merging this so that it can be cherry-picked in staging-next
 
-diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-index 8e2b8819e71b..6a50d8ed5cd4 100644
---- a/nixos/modules/services/web-servers/nginx/vhost-options.nix
-+++ b/nixos/modules/services/web-servers/nginx/vhost-options.nix
-@@ -69,7 +69,7 @@ with lib;
-     acmeRoot = mkOption {
-       type = types.str;
-       default = "/var/lib/acme/acme-challenge";
--      description = "Directory to store certificates and keys managed by the ACME service.";
-+      description = "Directory for the acme challenge which is PUBLIC, don't put certs or keys in here";
-     };
- 
-     acmeFallbackHost = mkOption {
+It won't prevent build if we decide to pruneLibtoolFiles by default later on.
