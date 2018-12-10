@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
-Date: Thu, 06 Dec 2018 22:18:37 +0000
-Message-ID: <23078.c445050451@nixpkgs.nixlore.dev>
-In-Reply-To: <23078@nixpkgs.nixlore.dev>
-References: <23078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stanchion: added test
+Date: Mon, 10 Dec 2018 11:04:11 +0000
+Message-ID: <23103.c445777282@nixpkgs.nixlore.dev>
+In-Reply-To: <23103@nixpkgs.nixlore.dev>
+References: <23103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-445050451
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23103#issuecomment-445777282
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @wizeman @samueldr anyone willing to fix the merge conflict?
+Stalled
