@@ -1,37 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fixes three altcoins packages to use boost165
-Date: Mon, 10 Dec 2018 03:53:46 +0000
-Message-ID: <51812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] altcoins.dero: use boost165
+Date: Mon, 10 Dec 2018 03:53:47 +0000
+Message-ID: <51812.patch.7a1a98e745ac@nixpkgs.nixlore.dev>
+In-Reply-To: <51812@nixpkgs.nixlore.dev>
+References: <51812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51812/commits/7a1a98e745aca4b7d234acf0d44d79b4d8c829c8
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Reduce the amount of ❌ in hydra.
-
-(These were found and fixed while working my way through aarch64 failures cleanups)
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ⬜ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/altcoins/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51812
-base-commit: 48e49d01b6d3c3ecc30e44b4db7fb03197f7e932
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 87945988321b..9a47a853e473 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -45,7 +45,7 @@ rec {
+   dcrd = callPackage ./dcrd.nix { };
+   dcrwallet = callPackage ./dcrwallet.nix { };
+ 
+-  dero = callPackage ./dero.nix { };
++  dero = callPackage ./dero.nix { boost = boost165; };
+ 
+   dogecoin  = callPackage ./dogecoin.nix { boost = boost165; withGui = true; };
+   dogecoind = callPackage ./dogecoin.nix { boost = boost165; withGui = false; };
