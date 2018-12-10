@@ -1,31 +1,35 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnss-sdr: turn off unit tests explicitly
-Date: Mon, 10 Dec 2018 12:50:23 +0000
-Message-ID: <51826.patch.67de9c4617e3@nixpkgs.nixlore.dev>
-In-Reply-To: <51826@nixpkgs.nixlore.dev>
-References: <51826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] steam: ran update-runtime.py
+Date: Mon, 10 Dec 2018 12:53:17 +0000
+Message-ID: <51827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51826/commits/67de9c4617e3fcee654170d9afcebefab7edfd64
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51827
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0528001141170ef49ef37de41a40e7d2c7e0a49d)
----
- pkgs/applications/misc/gnss-sdr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/gnss-sdr/default.nix b/pkgs/applications/misc/gnss-sdr/default.nix
-index 0bb0926f048a..6cbdea8c6867 100644
---- a/pkgs/applications/misc/gnss-sdr/default.nix
-+++ b/pkgs/applications/misc/gnss-sdr/default.nix
-@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DGFlags_ROOT_DIR=${google-gflags}/lib"
-     "-DGLOG_INCLUDE_DIR=${glog}/include"
-+    "-DENABLE_UNIT_TESTING=OFF"
- 
-     # gnss-sdr doesn't truly depend on BLAS or LAPACK, as long as
-     # armadillo is built using both, so skip checking for them.
+Some files disappeared from the steam mirrors.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51827
+base-commit: f0ea741a9afaba86bb48ec2750874e2f6c03693d
