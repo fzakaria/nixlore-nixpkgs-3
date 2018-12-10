@@ -1,24 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make pkgs.nixos and pkgs.nixosTest pure wrt NIXOS_EXTRA_MODULE_PATH
-Date: Mon, 10 Dec 2018 22:38:11 +0000
-Message-ID: <51852.rc240408756@nixpkgs.nixlore.dev>
-In-Reply-To: <51852.patch.21b0ca42b6c9@nixpkgs.nixlore.dev>
-References: <51852@nixpkgs.nixlore.dev> <51852.patch.21b0ca42b6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux_testing: 4.20-rc5 -> 4.20-rc6
+Date: Mon, 10 Dec 2018 22:53:04 +0000
+Message-ID: <51853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51852#discussion_r240408756
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51853
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-> @@ -6,7 +6,8 @@
->    # Nixpkgs, for qemu, lib and more
->  , pkgs
->  , # NixOS configuration to add to the VMs
-> -  extraConfigurations ? []
-> +  extraConfigurations ? let e = builtins.getEnv "NIXOS_EXTRA_MODULE_PATH";
-> +                        in if e == "" then [] else [(import e)]
+###### Motivation for this change
+Tested on XPS 9570 and works fine.
 
-Hrm, a bit ugly to proliferate this code around. Are there nicer ways to accomplish this?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51853
+base-commit: 86344b3a52b1f91f497ee171a6f7263552536fc4
