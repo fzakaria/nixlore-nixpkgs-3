@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.neovim-0.3.0 -> pythonPackages.pynvim-0.3.1
-Date: Mon, 10 Dec 2018 12:33:39 +0000
-Message-ID: <51758.rc240192655@nixpkgs.nixlore.dev>
-In-Reply-To: <51758.rc240105959@nixpkgs.nixlore.dev>
-References: <51758@nixpkgs.nixlore.dev> <51758.rc240105959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwarden-cli: init at 1.6.0
+Date: Mon, 10 Dec 2018 12:36:42 +0000
+Message-ID: <51637.rc240193443@nixpkgs.nixlore.dev>
+In-Reply-To: <51637.rc239762551@nixpkgs.nixlore.dev>
+References: <51637@nixpkgs.nixlore.dev> <51637.rc239762551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51758#discussion_r240192655
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51637#discussion_r240193443
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neovim_gui/default.nix b/pkgs/development/python-modules/neovim_gui/default.nix
-> @@ -20,9 +21,16 @@ buildPythonPackage rec {
+> diff --git a/pkgs/tools/security/bitwarden-cli/default.nix b/pkgs/tools/security/bitwarden-cli/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> -  patchPhase = ''
-> +  patches = [
-> +    (fetchpatch {
-> +      url = https://github.com/neovim/python-gui/commit/48b714c96f0d0ea46921a1b670b2eec851e7af00.patch;
-> +      sha256 = "1gia7ksyf8x7lkawrslq3ppv6k0hpp87q19g3hi28fl7lhh17kjn";
-> +    })
-> +  ];
 > +
+> +  buildInputs = [ nodejs ];
+> +  buildCommand = ''
+> +    unpackPhase  
+> +    cd "$sourceRoot"
+> +    export HOME="."
+> +
+> +    npm install
 
-I think we can drop it.
+Yes. You’ll need to use Nixpkgs’s node infrastructure to pull in the dependencies purely. Have a look at other node packages to get an idea of how to do this. The manual should help too.
