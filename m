@@ -1,37 +1,44 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyjet: fix for python37
-Date: Mon, 10 Dec 2018 18:45:16 +0000
-Message-ID: <51841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyjet: fix for python37
+Date: Mon, 10 Dec 2018 18:45:17 +0000
+Message-ID: <51841.patch.da24df963e14@nixpkgs.nixlore.dev>
+In-Reply-To: <51841@nixpkgs.nixlore.dev>
+References: <51841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51841/commits/da24df963e14eec93c695eb55ec25796ba2ef4df
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-python37 breaks old API, cython files need to be regenerated
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pyjet/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Upstream issue scikit-hep/pyjet#8
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51841
-base-commit: 475d653afdbd8fe3e00ccfd22a30014b0df7aeaa
+diff --git a/pkgs/development/python-modules/pyjet/default.nix b/pkgs/development/python-modules/pyjet/default.nix
+index 69d20863a772..ca9492cb9485 100644
+--- a/pkgs/development/python-modules/pyjet/default.nix
++++ b/pkgs/development/python-modules/pyjet/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, nose, numpy }:
++{ lib, buildPythonPackage, fetchPypi, cython, nose, numpy }:
+ 
+ buildPythonPackage rec {
+   pname = "pyjet";
+@@ -9,6 +9,15 @@ buildPythonPackage rec {
+     sha256 = "1glcwv9ni8i40smfw6m456xjadlkackim5nk33xmas1fa96lpagg";
+   };
+ 
++  # fix for python37
++  # https://github.com/scikit-hep/pyjet/issues/8
++  nativeBuildInputs = [ cython ];
++  preBuild = ''
++    for f in pyjet/src/*.{pyx,pxd}; do
++      cython --cplus "$f"
++    done
++  '';
++
+   propagatedBuildInputs = [ numpy ];
+   checkInputs = [ nose ];
+ 
