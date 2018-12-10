@@ -1,31 +1,42 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] frescobaldi: add explicit dependency on sip
-Date: Mon, 10 Dec 2018 21:28:04 +0000
-Message-ID: <51846.patch.16f11dff3f4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] git-cola: doesn't need QtWebKit
+Date: Mon, 10 Dec 2018 21:28:05 +0000
+Message-ID: <51846.patch.eecc33608fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <51846@nixpkgs.nixlore.dev>
 References: <51846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846/commits/16f11dff3f4ca888f3b93252fd4a9222779169bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846/commits/eecc33608fbd80b1ca246268a633001875dd16ef
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+QtWebKit is only used if QtWebEngine is not available
 ---
- pkgs/misc/frescobaldi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../version-management/git-and-tools/git-cola/default.nix    | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/frescobaldi/default.nix b/pkgs/misc/frescobaldi/default.nix
-index df1d623930b5..2b38ed57c285 100644
---- a/pkgs/misc/frescobaldi/default.nix
-+++ b/pkgs/misc/frescobaldi/default.nix
-@@ -12,7 +12,7 @@ python3Packages.buildPythonApplication rec {
+diff --git a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+index 72bfe87230b6..039da03efb1f 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-cola/default.nix
+@@ -1,7 +1,8 @@
+ { stdenv, fetchFromGitHub, pythonPackages, gettext, git }:
+ 
+ let
+-  inherit (pythonPackages) buildPythonApplication pyqt5_with_qtwebkit sip pyinotify;
++  inherit (pythonPackages) buildPythonApplication pyqt5 sip pyinotify;
++
+ in buildPythonApplication rec {
+   name = "git-cola-${version}";
+   version = "3.2";
+@@ -14,7 +15,7 @@ in buildPythonApplication rec {
    };
  
-   propagatedBuildInputs = with python3Packages; [
--    lilypond pygame python-ly
-+    lilypond pygame python-ly sip
-     pyqt5_with_qtwebkit (poppler-qt5.override { pyqt5 = pyqt5_with_qtwebkit; })
-   ];
+   buildInputs = [ git gettext ];
+-  propagatedBuildInputs = [ pyqt5_with_qtwebkit sip pyinotify ];
++  propagatedBuildInputs = [ pyqt5 sip pyinotify ];
+ 
+   doCheck = false;
  
