@@ -1,27 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bitwarden-cli: init at 1.6.0
-Date: Mon, 10 Dec 2018 12:36:42 +0000
-Message-ID: <51637.rc240193443@nixpkgs.nixlore.dev>
-In-Reply-To: <51637.rc239762551@nixpkgs.nixlore.dev>
-References: <51637@nixpkgs.nixlore.dev> <51637.rc239762551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.tlslite-ng: init at 0.7.5, migrate tlslite references to it, delete tlslite
+Date: Mon, 10 Dec 2018 12:38:39 +0000
+Message-ID: <51664.c445801301@nixpkgs.nixlore.dev>
+In-Reply-To: <51664@nixpkgs.nixlore.dev>
+References: <51664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51637#discussion_r240193443
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51664#issuecomment-445801301
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden-cli/default.nix b/pkgs/tools/security/bitwarden-cli/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  buildInputs = [ nodejs ];
-> +  buildCommand = ''
-> +    unpackPhase  
-> +    cd "$sourceRoot"
-> +    export HOME="."
-> +
-> +    npm install
-
-Yes. You’ll need to use Nixpkgs’s node infrastructure to pull in the dependencies purely. Have a look at other node packages to get an idea of how to do this. The manual should help too.
+I'll take the argument against aliasing, though if we end up having to backport for a security issue, it should get aliased over in the backport.
+I can find some precedent (8 instances) in nixpkgs for `throw "deprecated 2018-12-10: use tlslite-ng instead";`
