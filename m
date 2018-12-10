@@ -1,22 +1,19 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Emby license change, now proprietary
-Date: Mon, 10 Dec 2018 14:49:03 +0000
-Message-ID: <51832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "linux: inside nix-shell, allow make menuconfig"
+Date: Mon, 10 Dec 2018 14:51:28 +0000
+Message-ID: <51833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51832
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51833
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the Emby server has changed license from GPL-2 to "proprietary core with open-source components":
+Reverts NixOS/nixpkgs#47909
 
-https://github.com/MediaBrowser/Emby/issues/3479#issuecomment-444985456
-
-As such, it seems that the sources for the 3.6 version and onward won't be distributed. I'm not sure what needs to be done here, but since I haven't seen a discussion about it yet, I'm opening a new issue.
-
-Thanks!
+Fix for https://github.com/NixOS/nixpkgs/issues/51681
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51832
+GitHub: https://github.com/NixOS/nixpkgs/pull/51833
+base-commit: e1a837cfb5af94df189b1563639592735fedc9ac
