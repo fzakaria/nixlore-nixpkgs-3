@@ -1,27 +1,23 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-validation-layers: 1.1.82.0 -> 1.1.85.0
-Date: Mon, 10 Dec 2018 19:41:03 +0000
-Message-ID: <51672.rc240352385@nixpkgs.nixlore.dev>
-In-Reply-To: <51672.rc240257871@nixpkgs.nixlore.dev>
-References: <51672@nixpkgs.nixlore.dev> <51672.rc240257871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf: apply patch for python 3.7 only when building with it
+Date: Mon, 10 Dec 2018 19:46:50 +0000
+Message-ID: <51808.rc240354461@nixpkgs.nixlore.dev>
+In-Reply-To: <51808.rc240085846@nixpkgs.nixlore.dev>
+References: <51808@nixpkgs.nixlore.dev> <51808.rc240085846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672#discussion_r240352385
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51808#discussion_r240354461
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/spirv-tools/default.nix b/pkgs/development/tools/spirv-tools/default.nix
-> @@ -7,22 +7,22 @@ spirv_sources = {
-> [...]
-> +    sha256 = "18530mpa030ckjhn78z9vbfd35l5jgh3mg22ra6k8gw8zx4wjhsl";
->    };
->  };
+> diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
+> @@ -16,14 +16,14 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [ protobuf google_apputils ];
+>    buildInputs = [ google_apputils pyext ];
 >  
->  in
->  
->  stdenv.mkDerivation rec {
->    name = "spirv-tools-${version}";
+> -  patches = [
+> +  patches = optional (versionAtLeast python.version "3.7")
 
-I don't have a strong opinion here; vulkan tools/validation layers selecting a specific glslang certainly seems like a declaration that it's stable enough for their purposes, but e.g. shaderc uses entirely different commits, and there doesn't seem to be any pretense of a conventional stability guarantee.
+Thanks! the things you can learn about the python ecosystem ;).
