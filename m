@@ -1,65 +1,31 @@
-From: "Patrick Mahoney" <pat@polycrystal.org>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freeswitch: build on darwin
-Date: Mon, 10 Dec 2018 22:55:53 +0000
-Message-ID: <51854.patch.5234948642f5@nixpkgs.nixlore.dev>
-In-Reply-To: <51854@nixpkgs.nixlore.dev>
-References: <51854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbeaver: 5.2.5 -> 5.3.0
+Date: Mon, 10 Dec 2018 23:14:02 +0000
+Message-ID: <51855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51854/commits/5234948642f5a257a44fe6a5f1f11e3e0e5e71f8
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51855
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- relax platform requirement
-- include required apple framework
----
- pkgs/servers/sip/freeswitch/default.nix | 9 ++++++---
- pkgs/top-level/all-packages.nix         | 1 +
- 2 files changed, 7 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index 32acba433b12..ab4147230a92 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -1,6 +1,9 @@
- { fetchurl, stdenv, ncurses, curl, pkgconfig, gnutls, readline
- , openssl, perl, sqlite, libjpeg, speex, pcre
--, ldns, libedit, yasm, which, lua, libopus, libsndfile }:
-+, ldns, libedit, yasm, which, lua, libopus, libsndfile
-+
-+, SystemConfiguration
-+}:
- 
- stdenv.mkDerivation rec {
-   name = "freeswitch-1.6.20";
-@@ -20,7 +23,7 @@ stdenv.mkDerivation rec {
-     openssl ncurses curl gnutls readline perl libjpeg
-     sqlite pcre speex ldns libedit yasm which lua libopus
-     libsndfile
--  ];
-+  ] ++ stdenv.lib.optionals stdenv.isDarwin [ SystemConfiguration ];
- 
-   NIX_CFLAGS_COMPILE = "-Wno-error";
- 
-@@ -31,6 +34,6 @@ stdenv.mkDerivation rec {
-     homepage = https://freeswitch.org/;
-     license = stdenv.lib.licenses.mpl11;
-     maintainers = with stdenv.lib.maintainers; [ ];
--    platforms = with stdenv.lib.platforms; linux;
-+    platforms = with stdenv.lib.platforms; unix;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d85a1ddf9a1a..a157a53dc6f3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13435,6 +13435,7 @@ in
- 
-   freeswitch = callPackage ../servers/sip/freeswitch {
-     openssl = openssl_1_0_2;
-+    inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
-   };
- 
-   fusionInventory = callPackage ../servers/monitoring/fusion-inventory { };
+ * [Updates dbeaver 5.3.0](https://dbeaver.io/2018/12/09/dbeaver-5-3/).
+
+###### Things done
+
+- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - ✔️ NixOS
+- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
+- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+> *As a side note, #34182 is still open and I will still gladly accept any help in figuring out how to build this using the source release.*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51855
+base-commit: 86344b3a52b1f91f497ee171a6f7263552536fc4
