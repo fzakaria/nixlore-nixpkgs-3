@@ -1,35 +1,41 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platformio: 3.6.1 -> 3.6.2
-Date: Mon, 10 Dec 2018 06:17:23 +0000
-Message-ID: <51814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platformio: 3.6.1 -> 3.6.2
+Date: Mon, 10 Dec 2018 06:17:24 +0000
+Message-ID: <51814.patch.796d270f531d@nixpkgs.nixlore.dev>
+In-Reply-To: <51814@nixpkgs.nixlore.dev>
+References: <51814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51814/commits/796d270f531d9a3e17a2d2a6aae9d00d6505af15
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor upgrade.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Broken on aarch64.
 ---
+ pkgs/development/arduino/platformio/core.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51814
-base-commit: 1a04bd44145dda65720ea95c0471d5aa911caf11
+diff --git a/pkgs/development/arduino/platformio/core.nix b/pkgs/development/arduino/platformio/core.nix
+index 5489adc5399d..bf0dd5229c68 100644
+--- a/pkgs/development/arduino/platformio/core.nix
++++ b/pkgs/development/arduino/platformio/core.nix
+@@ -44,14 +44,14 @@ let
+ 
+ in buildPythonApplication rec {
+   pname = "platformio";
+-  version = "3.6.1";
++  version = "3.6.2";
+ 
+-  # pypi tarball doesn't contain tests
++  # pypi tarballs don't contain tests - https://github.com/platformio/platformio-core/issues/1964
+   src = fetchFromGitHub {
+     owner = "platformio";
+     repo = "platformio-core";
+     rev = "v${version}";
+-    sha256 = "01xz9figqrzb0m9467q14lg51vmgq0hbaap0xdx08n5v2ycmzj0v";
++    sha256 = "1558adr73d7mgp0z92q9vzbgarddimadyk4467z8i3yp4g8k5irk";
+   };
+ 
+   propagatedBuildInputs =  [
