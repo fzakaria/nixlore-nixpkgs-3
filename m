@@ -1,18 +1,32 @@
 From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fwupd doesn't work for EFI updates
-Date: Mon, 10 Dec 2018 21:28:24 +0000
-Message-ID: <39386.c445980227@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 22:17:03 +0000
+Message-ID: <39386.c445995442@nixpkgs.nixlore.dev>
 In-Reply-To: <39386@nixpkgs.nixlore.dev>
 References: <39386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-445980227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39386#issuecomment-445995442
 X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I am running on master updated today for my nixpkgs, so it is 36:
-https://github.com/NixOS/nixpkgs/blob/a5a239ca2d2229e10d35ce2c2c9c31aba7510c8f/pkgs/tools/system/efivar/default.nix#L5
+It worked! Thanks a lot, I finally have my firmware updated now.
 
-I will see of I can add an overlay to use 37 and I will report back here.
+For reference I added this overlay:
+```
+self: super:
+{
+  efivar = super.efivar.overrideDerivation (finalAttrs: rec {
+    version = "37";
+    src = super.fetchFromGitHub {
+      owner = "rhinstaller";
+      repo = "efivar";
+      rev = version;
+      sha256 = "1z2dw5x74wgvqgd8jvibfff0qhwkc53kxg54v12pzymyibagwf09";
+      # date = 2018-12-05T11:17:42-05:00;
+    };
+  });
+}
+```
