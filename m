@@ -1,19 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: unstable-2018-02-24 -> 0.22.0
-Date: Mon, 10 Dec 2018 14:04:05 +0000
-Message-ID: <51725.c445825889@nixpkgs.nixlore.dev>
-In-Reply-To: <51725@nixpkgs.nixlore.dev>
-References: <51725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cernlib: fix build
+Date: Mon, 10 Dec 2018 14:09:44 +0000
+Message-ID: <51811.c445827749@nixpkgs.nixlore.dev>
+In-Reply-To: <51811@nixpkgs.nixlore.dev>
+References: <51811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51725#issuecomment-445825889
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51811#issuecomment-445827749
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build on Darwin.
-
->   = note: ld: framework not found Security
-
-Needs a dependency on `darwin.apple_sdk.frameworks.Security`.
+@markuskowa No idea. But let's disable it just to not bother aarch64 maintainers with this.
