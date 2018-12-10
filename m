@@ -1,15 +1,37 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptables: prune libtool files after build
-Date: Mon, 10 Dec 2018 18:30:19 +0000
-Message-ID: <51787.merged.1544466619@nixpkgs.nixlore.dev>
-In-Reply-To: <51787@nixpkgs.nixlore.dev>
-References: <51787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pyjet: fix for python37
+Date: Mon, 10 Dec 2018 18:45:16 +0000
+Message-ID: <51841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51787
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51841
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 00593d6685e83f4b775e3bc9467e999a07553c6b.
+###### Motivation for this change
+
+python37 breaks old API, cython files need to be regenerated
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Upstream issue scikit-hep/pyjet#8
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51841
+base-commit: 475d653afdbd8fe3e00ccfd22a30014b0df7aeaa
