@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] aarch64: ZHF for aarch64 (1/??)
-Date: Mon, 10 Dec 2018 10:02:18 +0000
-Message-ID: <51813.rc240147381@nixpkgs.nixlore.dev>
-In-Reply-To: <51813.patch.12fabbdb1be3@nixpkgs.nixlore.dev>
-References: <51813@nixpkgs.nixlore.dev> <51813.patch.12fabbdb1be3@nixpkgs.nixlore.dev>
+Date: Mon, 10 Dec 2018 10:10:42 +0000
+Message-ID: <51813.rc240150195@nixpkgs.nixlore.dev>
+In-Reply-To: <51813.rc240147381@nixpkgs.nixlore.dev>
+References: <51813@nixpkgs.nixlore.dev> <51813.rc240147381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51813#discussion_r240147381
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51813#discussion_r240150195
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Requires libdrm_intel
 > +    badPlatforms = [ "aarch64-linux" ];
 
-What is the semantics of badPlatforms?
+Right, I don't that described or even affecting any processing in nixpkgs.
