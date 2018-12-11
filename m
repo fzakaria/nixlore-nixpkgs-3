@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Tue, 11 Dec 2018 00:28:12 +0000
-Message-ID: <26007.rc240433800@nixpkgs.nixlore.dev>
+Date: Tue, 11 Dec 2018 04:30:23 +0000
+Message-ID: <26007.rc240470452@nixpkgs.nixlore.dev>
 In-Reply-To: <26007.rc240432085@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev> <26007.rc240432085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r240433800
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r240470452
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dashlessTarget = stdenv.lib.replaceStrings ["-"] ["_"] targetPlatform.config;
 
-Semi-similarly, we could consider doing `buildBuildPackages`, `buildTargetPakages`, etc, so the tool-for-target case doesn't need be conditional.
+Avoiding the salt sounds good! This ends up kind of polluting the environment anyway.
