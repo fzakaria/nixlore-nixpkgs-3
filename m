@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/slurm: set slurmd KillMode and add extraConfigPaths
-Date: Mon, 10 Dec 2018 23:45:48 +0000
-Message-ID: <50862.merged.1544485548@nixpkgs.nixlore.dev>
-In-Reply-To: <50862@nixpkgs.nixlore.dev>
-References: <50862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slither: init at 0.3.0
+Date: Tue, 11 Dec 2018 00:04:36 +0000
+Message-ID: <50957.c446022221@nixpkgs.nixlore.dev>
+In-Reply-To: <50957@nixpkgs.nixlore.dev>
+References: <50957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50862
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50957#issuecomment-446022221
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fba490258e127b533c342562f008fb07f0fa960.
+I respectfully disagree. I don't see the benefit of disabling the tests when there are none, as it brings virtually no benefits while exposing the package (and nixpkgs) to unnecessary risk.
+
+But if you feel strongly about it, I'll add it. I am just not convinced it's a good idea.
