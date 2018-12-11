@@ -1,15 +1,27 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] php: update php packages
-Date: Tue, 11 Dec 2018 19:50:44 +0000
-Message-ID: <51738.c446338169@nixpkgs.nixlore.dev>
-In-Reply-To: <51738@nixpkgs.nixlore.dev>
-References: <51738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] postfix/dovecot/nginx/bird: fix cross build
+Date: Tue, 11 Dec 2018 19:53:39 +0000
+Message-ID: <51848.rc240767722@nixpkgs.nixlore.dev>
+In-Reply-To: <51848.rc240440887@nixpkgs.nixlore.dev>
+References: <51848@nixpkgs.nixlore.dev> <51848.rc240440887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51738#issuecomment-446338169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848#discussion_r240767722
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported the 7.1 and 7.2 updates to 18.09: 043a2be17e71262d43a742e7485d598874ef47f0 6e0efb350dd15167fda88f54b554e650aad915d0
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -60,8 +60,25 @@ stdenv.mkDerivation {
+> [...]
+> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/101-feature_test_fix.patch";
+> +      sha256 = "0v6890a85aqmw60pgj3mm7g8nkaphgq65dj4v9c6h58wdsrc6f0y";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/103-sys_nerr.patch";
+> +      sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
+> +    })
+> +  ];
+
+Thanks! Makes sense now.
