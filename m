@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rstudioWrapper: include desktop file
-Date: Mon, 10 Dec 2018 22:18:45 +0000
-Message-ID: <49488.merged.1544480325@nixpkgs.nixlore.dev>
-In-Reply-To: <49488@nixpkgs.nixlore.dev>
-References: <49488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: add defaults option
+Date: Tue, 11 Dec 2018 18:45:21 +0000
+Message-ID: <49506.rc240742125@nixpkgs.nixlore.dev>
+In-Reply-To: <49506.rc240008310@nixpkgs.nixlore.dev>
+References: <49506@nixpkgs.nixlore.dev> <49506.rc240008310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49488
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49506#discussion_r240742125
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86344b3a52b1f91f497ee171a6f7263552536fc4.
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -394,6 +394,8 @@ let
+>                "session optional ${pkgs.gnome3.gnome-keyring}/lib/security/pam_gnome_keyring.so auto_start"}
+>            ${optionalString (config.virtualisation.lxc.lxcfs.enable)
+>                 "session optional ${pkgs.lxc}/lib/security/pam_cgfs.so -c all"}
+> +
+> +          ${optionalString (config.security.pam.defaults != null) ("# Lines appended via security.pam.defaults.\n" + config.security.pam.defaults)}
+
+Good point, done.
