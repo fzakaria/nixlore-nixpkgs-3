@@ -1,15 +1,37 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] railcar: init at 1.0.4
-Date: Tue, 11 Dec 2018 18:18:56 +0000
-Message-ID: <51838.merged.1544552336@nixpkgs.nixlore.dev>
-In-Reply-To: <51838@nixpkgs.nixlore.dev>
-References: <51838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Go cleanup: use buildGoPackage whenever possible
+Date: Tue, 11 Dec 2018 18:31:48 +0000
+Message-ID: <51876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51838
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51876
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebd47d7b542d05fd3f3992065e8327aa29094dda.
+###### Motivation for this change
+
+If someone wants to help me, there use:
+```
+$ ag 'buildInputs.*=.*\[.* go .*\]'
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51876
+base-commit: 1181d6153e3d43bdd68658358120e966037748f2
