@@ -1,19 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic fix for macOS
-Date: Tue, 11 Dec 2018 20:59:01 +0000
-Message-ID: <51881.r183900192@nixpkgs.nixlore.dev>
-In-Reply-To: <51881@nixpkgs.nixlore.dev>
-References: <51881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsview: init at 0.99
+Date: Tue, 11 Dec 2018 20:59:55 +0000
+Message-ID: <51796.rc240788750@nixpkgs.nixlore.dev>
+In-Reply-To: <51796.rc240727462@nixpkgs.nixlore.dev>
+References: <51796@nixpkgs.nixlore.dev> <51796.rc240727462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51881#pullrequestreview-183900192
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51796#discussion_r240788750
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/electronics/dsview/default.nix b/pkgs/applications/science/electronics/dsview/default.nix
+> @@ -0,0 +1,89 @@
+> +{ stdenv, fetchFromGitHub, pkgconfig, cmake, autoreconfHook,
+> +glib, libzip, boost, libserialport, fftw, qtbase,
+> +python3, check, libusb, libftdi, libudev, alsaLib,
 
-Does the internal assembler change work for ARM/`iOS`?
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+I started as a fork from the pulseview package. You are right it's not used, I will remove it.
