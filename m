@@ -1,19 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages.robotframework-selenium2library: 1.6.0 -> 3.0.0
-Date: Tue, 11 Dec 2018 14:36:28 +0000
-Message-ID: <51731.r183707404@nixpkgs.nixlore.dev>
-In-Reply-To: <51731@nixpkgs.nixlore.dev>
-References: <51731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] podman: init at 1.0.0
+Date: Tue, 11 Dec 2018 14:39:16 +0000
+Message-ID: <51627.c446225023@nixpkgs.nixlore.dev>
+In-Reply-To: <51627@nixpkgs.nixlore.dev>
+References: <51627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51731#pullrequestreview-183707404
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#issuecomment-446225023
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Ran `nix-review` with success
-
-Reviewed-by: worldofpeace <worldofpeace@users.noreply.github.com>
+Updated with the rebase and patch from upstream (PR containers/libpod#1977) to fix build failure.
+/cc @Mic92
