@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why testing kernel always get compiled??? I don't need it.
-Date: Sat, 08 Dec 2018 11:36:22 +0000
-Message-ID: <46466.closed.1544268982@nixpkgs.nixlore.dev>
-In-Reply-To: <46466@nixpkgs.nixlore.dev>
-References: <46466@nixpkgs.nixlore.dev>
+Subject: Re: python urllib3 build cripples metadata
+Date: Tue, 11 Dec 2018 04:59:34 +0000
+Message-ID: <46318.c446073028@nixpkgs.nixlore.dev>
+In-Reply-To: <46318@nixpkgs.nixlore.dev>
+References: <46318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46466
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-446073028
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Upstream issue was resolved. @stesie want to give it another shot?
