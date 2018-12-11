@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Tue, 11 Dec 2018 00:25:57 +0000
-Message-ID: <26007.rc240433389@nixpkgs.nixlore.dev>
+Date: Tue, 11 Dec 2018 00:28:12 +0000
+Message-ID: <26007.rc240433800@nixpkgs.nixlore.dev>
 In-Reply-To: <26007.rc240432085@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev> <26007.rc240432085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r240433389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r240433800
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  dashlessTarget = stdenv.lib.replaceStrings ["-"] ["_"] targetPlatform.config;
 
-(I.e. the wrapper script knows which of the 3 platforms it's for, and can thus pick up the right one of `NIX_BUILD_CFLAGS` vs `NIX_CFLAGS` vs `NIX_TARGET_CFLAGS` directly.
+Semi-similarly, we could consider doing `buildBuildPackages`, `buildTargetPakages`, etc, so the tool-for-target case doesn't need be conditional.
