@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] postfix/dovecot/nginx/bird: fix cross build
-Date: Tue, 11 Dec 2018 17:32:18 +0000
-Message-ID: <51848.rc240715456@nixpkgs.nixlore.dev>
+Date: Tue, 11 Dec 2018 17:33:45 +0000
+Message-ID: <51848.rc240716052@nixpkgs.nixlore.dev>
 In-Reply-To: <51848.rc240440887@nixpkgs.nixlore.dev>
 References: <51848@nixpkgs.nixlore.dev> <51848.rc240440887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848#discussion_r240715456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848#discussion_r240716052
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +  ];
 
-It searches in the binary for the result sizeof. This allows to get the size of the data structure in the compile test without executing the non-native binary. The text around `sizeof` is just used to create a search pattern.
+With a bit cleanup they might have a chance to get in upstream.
