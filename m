@@ -1,46 +1,104 @@
-From: "WilliButz" <wbutz@cyberfnord.de>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 5.4.0 -> 5.4.1
-Date: Tue, 11 Dec 2018 15:11:39 +0000
-Message-ID: <51873.patch.10a4b4917b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <51873@nixpkgs.nixlore.dev>
-References: <51873@nixpkgs.nixlore.dev>
+Subject: WireGuard with Networkd: netdev could not be created: Operation not supported
+Date: Tue, 11 Dec 2018 15:24:28 +0000
+Message-ID: <51874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51873/commits/10a4b4917b8cac78c06a81a25da3dceade78fec7
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51874
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/grafana/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index 45bb96cd4c78..f55fe9a8d58b 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoPackage, fetchurl, fetchFromGitHub, phantomjs2 }:
- 
- buildGoPackage rec {
--  version = "5.4.0";
-+  version = "5.4.1";
-   name = "grafana-${version}";
-   goPackagePath = "github.com/grafana/grafana";
- 
-@@ -9,12 +9,12 @@ buildGoPackage rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "090p8j0ddgpc6pz7ax2nz5d196xfhdmgxirszcpkgx2rkidndxlv";
-+    sha256 = "1bfxj2f9hid1nj3j1kqr33sdh89y7kgcj8rk9a95ldnpgkxi1n79";
-   };
- 
-   srcStatic = fetchurl {
-     url = "https://s3-us-west-2.amazonaws.com/grafana-releases/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "06ysq5njlnb9d5x4jchxlk6zmy2ahb9njnj6n3fblpjzdbkjlcgp";
-+    sha256 = "1f3qjk58dr30xvnck6s6655qr3njvdkg1whxij9canwx17wy022a";
-   };
- 
-   postPatch = ''
+I'm trying to setup WireGuard VPN using Networkd. For some reason, the interface can't be created:
+```terminal
+…
+machine# [    7.745654] systemd-networkd[609]: wg0: netdev could not be created: Operation not supported
+…
+```
+### Steps to reproduce
+
+Here is a NixOS test that reproduces the issue:
+```nix
+import <nixpkgs/nixos/tests/make-test.nix> ({ pkgs, ...}:
+
+{
+  name = "wg";
+
+  nodes = {
+
+    machine =
+      { config, pkgs, lib, ... }:{
+        systemd.network = {
+          enable = true;
+          netdevs = {
+            "10-wg0" = {
+              netdevConfig = {
+                Kind = "wireguard";
+                MTUBytes = "1300";
+                Name = "wg0";
+              };
+              extraConfig = ''
+                [WireGuard]
+                PrivateKey=EMlybyTmXI/4z311xU9S3m82mC2OOMRfRM0Okiik83o=
+                ListenPort=9918
+
+                [WireGuardPeer]
+                PublicKey=OhApdFoOYnKesRVpnYRqwk3pdM247j8PPVH5K7aIKX0=
+                AllowedIPs=fc00::1/64
+                Endpoint=8.8.8.8:32111
+              '';
+            };
+          };
+          networks = {
+            "40-wg0".extraConfig = ''
+              [Match]
+              Name=wg0
+
+              [Network]
+              DHCP=none
+              IPv6AcceptRA=false
+              Gateway=fc00::1
+              DNS=fc00::53
+              NTP=fc00::123
+
+              [Address]
+              Address=fe80::3/64
+
+              [Address]
+              Address=fc00::3/120
+            '';
+          };
+        };
+      };
+
+  };
+
+  testScript = ''
+    $machine->waitForUnit("systemd-networkd.service");
+    $machine->succeed("ip addr show eth1");
+    $machine->succeed("ip addr show wg0");
+  '';
+
+
+})
+```
+Put it in a file and build it with `nix build -f file.nix`.
+
+Edit: Pinging @fpletz, as he held a [talk at NixCon](https://www.youtube.com/watch?v=us7V2NvsQRA) about this.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.87, NixOS, 18.09 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(justin): `"nixos-18.03-18.03.133311.5d19e3e78fb, nixos-hardware"`
+ - channels(root): `"nixos-hardware"`
+ - nixpkgs: `/home/justin/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51874
