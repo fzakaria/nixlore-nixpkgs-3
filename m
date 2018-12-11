@@ -1,15 +1,21 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pyqt5: make qtwebkit optional, disable by default
-Date: Tue, 11 Dec 2018 01:12:35 +0000
-Message-ID: <51846.c446035413@nixpkgs.nixlore.dev>
-In-Reply-To: <51846@nixpkgs.nixlore.dev>
-References: <51846@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.praw does not build on nixos-unstable
+Date: Tue, 11 Dec 2018 01:46:47 +0000
+Message-ID: <51810.c446041848@nixpkgs.nixlore.dev>
+In-Reply-To: <51810@nixpkgs.nixlore.dev>
+References: <51810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846#issuecomment-446035413
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51810#issuecomment-446041848
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I should not remove QtWebEngine...
+I had tried to add to my overlay but for some reason it had no effect.
+```
+         praw = pythonsuper.praw.overrideAttrs (oldAttrs: {
+          doCheck = false;
+        });
+```
+I cherry picked the patch and could rebuild. Thanks for the info. !
