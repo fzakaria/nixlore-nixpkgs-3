@@ -1,58 +1,45 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "YuMingLiao" <YuMingLiao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.web-browser-in-haskell needs webkit
-Date: Tue, 11 Dec 2018 02:54:28 +0000
-Message-ID: <51857@nixpkgs.nixlore.dev>
+Subject: error: value is null while a set was expected, at pkgs/top-level/default.nix:63:5 (when nixops deploy)
+Date: Tue, 11 Dec 2018 03:05:26 +0000
+Message-ID: <51858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51857
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51858
+X-GitHub-Login: YuMingLiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-`web-browser-in-haskell` fails to build. It should probably be removed until `webkitgtk` is deemed secure.
-
+I am testing first example in [nixops] (https://nixos.org/nixops/)
+nixops deploy successfully when I use nixos-18.09 channel.
+The error occurs when I use nixos-unstable channel.
 
 ### Steps to reproduce
-Add `haskellPackages.web-browser-in-haskell` to packages and nixos-rebuild.
-Note, you must not have `webkitgtk` installed to reproduce.
+# nixops create -d simple network.nix
+created deployment ‘7928a9c0-fcee-11e8-ba69-080027437e26’
+7928a9c0-fcee-11e8-ba69-080027437e26
+# nixops deploy -d simple
+error: value is null while a set was expected, at /nix/store/hkc08vfykjn8nidf7q2zm1jka1r20rli-nixpkgs-19.03pre161883.e85c1f58680/nixpkgs/pkgs/top-level/default.nix:63:5
+error: evaluation of the deployment specification failed
+
+
 
 ## Technical details
-```
-error: Package ‘webkitgtk-2.4.11’ in /nix/store/syxm6jgcc0wj2qc7pg6vz44d5s9a42nc-nixos-18.09.1023.06fb0253afa/nixos/pkgs/development/libraries/webkitgtk/2.4.nix:21 is marked as insecure, refusing to evaluate.
 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.79, NixOS, 19.03pre158246.6141939d6e0 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixpkgs-19.03pre161883.e85c1f58680"`
+ - channels(demo): `"nixpkgs-19.03pre155767.8070a6333f3"`
+ - channels(ted): `"nixos-19.03pre151837.ca2ba44cab4"`
+ - nixpkgs: `/root/.nix-defexpr/channels/nixpkgs`
 
-Known issues:
- - WSA-2016-0004
- - WSA-2016-0005
- - WSA-2016-0006
- - WSA-2017-0001
- - WSA-2017-0002
+And default.nix:63:5 is about a varaible 'localSystem'.
 
-You can install it anyway by whitelisting this package, using the
-following methods:
-
-a) for `nixos-rebuild` you can add ‘webkitgtk-2.4.11’ to
-   `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-   like so:
-
-     {
-       nixpkgs.config.permittedInsecurePackages = [
-         "webkitgtk-2.4.11"
-       ];
-     }
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-‘webkitgtk-2.4.11’ to `permittedInsecurePackages` in
-~/.config/nixpkgs/config.nix, like so:
-
-     {
-       permittedInsecurePackages = [
-         "webkitgtk-2.4.11"
-       ];
-     }
-```
+I try 'git clone nixpkgs' and 'git log --follow -p -- pkgs/top-level/default.nix', but nothing I can understand :p .
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51857
+GitHub: https://github.com/NixOS/nixpkgs/issues/51858
