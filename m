@@ -1,15 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "c0deaddict" <c0deaddict@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: fix inverted assertion
-Date: Tue, 11 Dec 2018 18:43:06 +0000
-Message-ID: <51836.c446314312@nixpkgs.nixlore.dev>
-In-Reply-To: <51836@nixpkgs.nixlore.dev>
-References: <51836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftclient: init at 3.6.0
+Date: Tue, 11 Dec 2018 18:46:04 +0000
+Message-ID: <51815.rc240742398@nixpkgs.nixlore.dev>
+In-Reply-To: <51815.rc240579168@nixpkgs.nixlore.dev>
+References: <51815@nixpkgs.nixlore.dev> <51815.rc240579168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51836#issuecomment-446314312
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51815#discussion_r240742398
+X-GitHub-Login: c0deaddict
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug was introduced in 4ef82339c9a32548d2432ca71e8aac87abe79777
+> diff --git a/pkgs/tools/admin/swiftclient/default.nix b/pkgs/tools/admin/swiftclient/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  propagatedBuildInputs = [ requests six pbr ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/openstack/python-swiftclient;
+> +    description = "Python bindings to the OpenStack Object Storage API";
+> +    license = licenses.apache;
+
+Ah yes, thanks that's the one. Weird that my local build succeeded with this error in it.
