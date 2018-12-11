@@ -1,25 +1,24 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] cool-retro-term: fix on darwin
-Date: Tue, 11 Dec 2018 17:40:42 +0000
-Message-ID: <51830.rc240719017@nixpkgs.nixlore.dev>
-In-Reply-To: <51830.patch.7f82302b8ee7@nixpkgs.nixlore.dev>
-References: <51830@nixpkgs.nixlore.dev> <51830.patch.7f82302b8ee7@nixpkgs.nixlore.dev>
+Date: Tue, 11 Dec 2018 17:41:25 +0000
+Message-ID: <51830.rc240719348@nixpkgs.nixlore.dev>
+In-Reply-To: <51830.patch.7875e817cf9a@nixpkgs.nixlore.dev>
+References: <51830@nixpkgs.nixlore.dev> <51830.patch.7875e817cf9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51830#discussion_r240719017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51830#discussion_r240719348
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
-> @@ -38,7 +46,7 @@ stdenv.mkDerivation rec {
->      '';
->      homepage = https://github.com/Swordifish90/cool-retro-term;
->      license = with stdenv.lib.licenses; [ gpl2 gpl3 ];
+> diff --git a/pkgs/development/libraries/qmltermwidget/default.nix b/pkgs/development/libraries/qmltermwidget/default.nix
+> @@ -7,8 +7,8 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      repo = "qmltermwidget";
+>      owner = "Swordfish90";
+> -    rev = "v${version}";
+> -    sha256 = "0ca500mzcqglkj0i6km0z512y3a025dbm24605xyv18l6y0l2ny3";
+> +    rev = "48274c75660e28d44af7c195e79accdf1bd44963";
 
-```suggestion
-    license = stdenv.lib.licenses.gpl3Plus;
-```
-
-Source: https://github.com/Swordfish90/cool-retro-term/blob/master/app/qml/AboutDialog.qml#L97
+Was #51572 not enough to fix Darwin build of `qmltermwidget` ?
