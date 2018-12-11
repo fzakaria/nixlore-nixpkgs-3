@@ -1,27 +1,58 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "midischwarz12" <midischwarz12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.neovim-0.3.0 -> pythonPackages.pynvim-0.3.1
-Date: Tue, 11 Dec 2018 01:50:57 +0000
-Message-ID: <51758.rc240448539@nixpkgs.nixlore.dev>
-In-Reply-To: <51758.rc240105959@nixpkgs.nixlore.dev>
-References: <51758@nixpkgs.nixlore.dev> <51758.rc240105959@nixpkgs.nixlore.dev>
+Subject: haskellPackages.web-browser-in-haskell needs webkit
+Date: Tue, 11 Dec 2018 02:54:28 +0000
+Message-ID: <51857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51758#discussion_r240448539
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51857
+X-GitHub-Login: midischwarz12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/neovim_gui/default.nix b/pkgs/development/python-modules/neovim_gui/default.nix
-> @@ -20,9 +21,16 @@ buildPythonPackage rec {
-> [...]
-> -  patchPhase = ''
-> +  patches = [
-> +    (fetchpatch {
-> +      url = https://github.com/neovim/python-gui/commit/48b714c96f0d0ea46921a1b670b2eec851e7af00.patch;
-> +      sha256 = "1gia7ksyf8x7lkawrslq3ppv6k0hpp87q19g3hi28fl7lhh17kjn";
-> +    })
-> +  ];
-> +
+## Issue description
+`web-browser-in-haskell` fails to build. It should probably be removed until `webkitgtk` is deemed secure.
 
-the python neovim gui is mostly the experimental GUI where neovim devs (mostly bjorn) make sure the UI features actually work in a sensible way. It's not supposed to be used really so it can be dropped. I might save the recipe into my overlay though.
+
+### Steps to reproduce
+Add `haskellPackages.web-browser-in-haskell` to packages and nixos-rebuild.
+Note, you must not have `webkitgtk` installed to reproduce.
+
+## Technical details
+```
+error: Package ‘webkitgtk-2.4.11’ in /nix/store/syxm6jgcc0wj2qc7pg6vz44d5s9a42nc-nixos-18.09.1023.06fb0253afa/nixos/pkgs/development/libraries/webkitgtk/2.4.nix:21 is marked as insecure, refusing to evaluate.
+
+
+Known issues:
+ - WSA-2016-0004
+ - WSA-2016-0005
+ - WSA-2016-0006
+ - WSA-2017-0001
+ - WSA-2017-0002
+
+You can install it anyway by whitelisting this package, using the
+following methods:
+
+a) for `nixos-rebuild` you can add ‘webkitgtk-2.4.11’ to
+   `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+   like so:
+
+     {
+       nixpkgs.config.permittedInsecurePackages = [
+         "webkitgtk-2.4.11"
+       ];
+     }
+
+b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+‘webkitgtk-2.4.11’ to `permittedInsecurePackages` in
+~/.config/nixpkgs/config.nix, like so:
+
+     {
+       permittedInsecurePackages = [
+         "webkitgtk-2.4.11"
+       ];
+     }
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51857
