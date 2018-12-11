@@ -1,38 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/12]_evolution-data-server:_3.30.2_=E2=86=92_3.30.3?=
-Date: Tue, 11 Dec 2018 23:15:52 +0000
-Message-ID: <51889.patch.e77a8a5e7463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/12]_gnome3.gnome-contacts:_3.30.1_=E2=86=92_3.30.2?=
+Date: Tue, 11 Dec 2018 23:15:53 +0000
+Message-ID: <51889.patch.057d910e1293@nixpkgs.nixlore.dev>
 In-Reply-To: <51889@nixpkgs.nixlore.dev>
 References: <51889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51889/commits/e77a8a5e74636dbb9c31a2962955b2db7cfcb81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51889/commits/057d910e1293f9be73d9622efbd06a0fb6076729
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/core/evolution-data-server/default.nix | 4 ++--
+ pkgs/desktops/gnome-3/core/gnome-contacts/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-index c88d8c9c381f..c9c8acfecb3b 100644
---- a/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome-3/core/evolution-data-server/default.nix
+diff --git a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
+index 286bec4a367e..a7347f74ca4b 100644
+--- a/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
++++ b/pkgs/desktops/gnome-3/core/gnome-contacts/default.nix
 @@ -5,13 +5,13 @@
+ , vala, meson, ninja }:
  
- stdenv.mkDerivation rec {
-   name = "evolution-data-server-${version}";
--  version = "3.30.2";
-+  version = "3.30.3";
- 
-   outputs = [ "out" "dev" ];
+ let
+-  version = "3.30.1";
++  version = "3.30.2";
+ in stdenv.mkDerivation rec {
+   name = "gnome-contacts-${version}";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "0h4f71kpf2ypdgifg369z35pk4cq99daw540yzjpax52grav2fjv";
-+    sha256 = "1q1wpsc3p6b1cacwgkgqbni7rdx3skvb2fm6fyjs2wjgq6zi5753";
+     url = "mirror://gnome/sources/gnome-contacts/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
+-    sha256 = "1vizpjb3ll7pndxpvwjjplgdn6b2wf0mjqr9fga0p2cj57v00m89";
++    sha256 = "1b0pkdwz9yqcv82zzdf76rs2w3wa5zli8pka09wnahikx1ykk43h";
    };
  
-   patches = [
+   propagatedUserEnvPkgs = [ evolution-data-server ];
