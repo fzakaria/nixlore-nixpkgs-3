@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-compute-image: Remove fetch-ssh-keys.service
-Date: Thu, 06 Dec 2018 20:48:50 +0000
-Message-ID: <33004.closed.1544129330@nixpkgs.nixlore.dev>
-In-Reply-To: <33004@nixpkgs.nixlore.dev>
-References: <33004@nixpkgs.nixlore.dev>
+Subject: Re: uwsgi does not find pcre
+Date: Tue, 11 Dec 2018 23:34:16 +0000
+Message-ID: <32825.c446403797@nixpkgs.nixlore.dev>
+In-Reply-To: <32825@nixpkgs.nixlore.dev>
+References: <32825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33004
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/32825#issuecomment-446403797
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+will this be merged into 18.09?
