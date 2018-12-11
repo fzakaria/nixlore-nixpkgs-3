@@ -1,24 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Make pkgs.nixos and pkgs.nixosTest pure wrt NIXOS_EXTRA_MODULE_PATH
-Date: Tue, 11 Dec 2018 00:52:34 +0000
-Message-ID: <51852.rc240438227@nixpkgs.nixlore.dev>
-In-Reply-To: <51852.rc240408756@nixpkgs.nixlore.dev>
-References: <51852@nixpkgs.nixlore.dev> <51852.rc240408756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] postfix/dovecot/nginx/bird: fix cross build
+Date: Tue, 11 Dec 2018 01:05:58 +0000
+Message-ID: <51848.rc240440887@nixpkgs.nixlore.dev>
+In-Reply-To: <51848.patch.40bd2d4157d5@nixpkgs.nixlore.dev>
+References: <51848@nixpkgs.nixlore.dev> <51848.patch.40bd2d4157d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51852#discussion_r240438227
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848#discussion_r240440887
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-> @@ -6,7 +6,8 @@
->    # Nixpkgs, for qemu, lib and more
->  , pkgs
->  , # NixOS configuration to add to the VMs
-> -  extraConfigurations ? []
-> +  extraConfigurations ? let e = builtins.getEnv "NIXOS_EXTRA_MODULE_PATH";
-> +                        in if e == "" then [] else [(import e)]
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -60,8 +60,25 @@ stdenv.mkDerivation {
+> [...]
+> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/101-feature_test_fix.patch";
+> +      sha256 = "0v6890a85aqmw60pgj3mm7g8nkaphgq65dj4v9c6h58wdsrc6f0y";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/103-sys_nerr.patch";
+> +      sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
+> +    })
+> +  ];
 
-Maybe we can just not put it most places, and then see what breaks :D
+@fpletz @thoughtpolice do you find these patches acceptable w.r.t. cross-compiling or do you prefer excluding nginx here?
