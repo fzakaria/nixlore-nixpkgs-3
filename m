@@ -1,39 +1,45 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] firefox{-esr,-bin,}: update to 64.0, 60.4.0esr
-Date: Tue, 11 Dec 2018 10:05:36 +0000
-Message-ID: <51863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefox: updated common.nix to support ffx64
+Date: Tue, 11 Dec 2018 10:05:37 +0000
+Message-ID: <51863.patch.93a9e626d008@nixpkgs.nixlore.dev>
+In-Reply-To: <51863@nixpkgs.nixlore.dev>
+References: <51863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51863/commits/93a9e626d00880eca43f04d2894dc6f3b449d4a1
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to the latest versions of firefox.
-
-The version 64.0 release notes will appear here: https://www.mozilla.org/en-US/firefox/64.0/releasenotes/
-The version 60.4.0esr0 release notes will appear here: https://www.mozilla.org/en-US/firefox/60.4.0/releasenotes/
-
-This should be backported to 18.09. It depends on #51365 being ported first. The backport is trivial since most of the required dependencies have already been updated. The only catch is the change of `version` to `ffversion` that exists in master.
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51863
-base-commit: f07d5d125d697412018b615bff2887003c52e9b6
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4ce255319131..2a2f71d419fd 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -168,6 +168,10 @@ stdenv.mkDerivation rec {
+     configureFlagsArray+=("--with-google-api-keyfile=$TMPDIR/ga")
+   '' + lib.optionalString (lib.versionOlder ffversion "58") ''
+     cd obj-*
++  ''
++  # AS=as in the environment causes build failure https://bugzilla.mozilla.org/show_bug.cgi?id=1497286
++  + lib.optionalString (lib.versionAtLeast ffversion "64") ''
++    unset AS
+   '';
+ 
+   configureFlags = [
+@@ -189,10 +193,10 @@ stdenv.mkDerivation rec {
+     "--disable-necko-wifi" # maybe we want to enable this at some point
+     "--disable-updater"
+     "--enable-jemalloc"
+-    "--disable-maintenance-service"
+     "--disable-gconf"
+     "--enable-default-toolkit=${default-toolkit}"
+   ]
++  ++ lib.optional (lib.versionOlder ffversion "64") "--disable-maintenance-service"
+   ++ lib.optional (stdenv.isDarwin && lib.versionAtLeast ffversion "61") "--disable-xcode-checks"
+   ++ lib.optional (lib.versionOlder ffversion "61") "--enable-system-hunspell"
+   ++ lib.optionals (lib.versionAtLeast ffversion "56") [
