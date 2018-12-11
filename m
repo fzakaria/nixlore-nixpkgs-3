@@ -1,27 +1,33 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] postfix/dovecot/nginx/bird: fix cross build
-Date: Tue, 11 Dec 2018 13:09:34 +0000
-Message-ID: <51848.rc240602528@nixpkgs.nixlore.dev>
-In-Reply-To: <51848.rc240440887@nixpkgs.nixlore.dev>
-References: <51848@nixpkgs.nixlore.dev> <51848.rc240440887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luigi: 2.7.9 -> 2.8.0
+Date: Tue, 11 Dec 2018 13:11:10 +0000
+Message-ID: <51868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51848#discussion_r240602528
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51868
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -60,8 +60,25 @@ stdenv.mkDerivation {
-> [...]
-> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/101-feature_test_fix.patch";
-> +      sha256 = "0v6890a85aqmw60pgj3mm7g8nkaphgq65dj4v9c6h58wdsrc6f0y";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/103-sys_nerr.patch";
-> +      sha256 = "0s497x6mkz947aw29wdy073k8dyjq8j99lax1a1mzpikzr4rxlmd";
-> +    })
-> +  ];
+###### Motivation for this change
 
-I'm a bit confused by the first patch but the other two look fine to me. But no objection from me though as all of those patches come from OpenWRT and the first one has been in OpenWRT for a while. :+1:
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51868
+base-commit: 1a69b3303f3a406211441a4618e687a6e251c470
