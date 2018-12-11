@@ -1,17 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] railcar: init at 1.0.4
-Date: Tue, 11 Dec 2018 15:49:37 +0000
-Message-ID: <51838.c446251306@nixpkgs.nixlore.dev>
-In-Reply-To: <51838@nixpkgs.nixlore.dev>
-References: <51838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] podman: init at 1.0.0
+Date: Tue, 11 Dec 2018 15:55:48 +0000
+Message-ID: <51627.c446253768@nixpkgs.nixlore.dev>
+In-Reply-To: <51627@nixpkgs.nixlore.dev>
+References: <51627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51838#issuecomment-446251306
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51627#issuecomment-446253768
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added inline comment with the reference to the upstream PR.
-
-@GrahamcOfBorg build railcar
+And bumped to `0.12.1` :angel:
