@@ -1,55 +1,67 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] curl_unix_socket: use buildGoPackage
-Date: Tue, 11 Dec 2018 18:31:49 +0000
-Message-ID: <51876.patch.7494175f4d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] logstash-forwarder: remove
+Date: Tue, 11 Dec 2018 18:31:50 +0000
+Message-ID: <51876.patch.8b3cacfdcf12@nixpkgs.nixlore.dev>
 In-Reply-To: <51876@nixpkgs.nixlore.dev>
 References: <51876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51876/commits/7494175f4d57d39d446024f8fff04dbf9dbafbc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51876/commits/8b3cacfdcf12388c9a4c66ba15cbb57fea328294
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This project was replaced by file beat:
+https://github.com/elastic/logstash-forwarder#logstash-forwarder
 ---
- .../networking/curl-unix-socket/default.nix   | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ .../tools/misc/logstash-forwarder/default.nix | 26 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/tools/misc/logstash-forwarder/default.nix
 
-diff --git a/pkgs/tools/networking/curl-unix-socket/default.nix b/pkgs/tools/networking/curl-unix-socket/default.nix
-index d145e1e12c3a..e6f2dec30e6a 100644
---- a/pkgs/tools/networking/curl-unix-socket/default.nix
-+++ b/pkgs/tools/networking/curl-unix-socket/default.nix
-@@ -1,18 +1,25 @@
+diff --git a/pkgs/tools/misc/logstash-forwarder/default.nix b/pkgs/tools/misc/logstash-forwarder/default.nix
+deleted file mode 100644
+index 44fa1cb7cfb1..000000000000
+--- a/pkgs/tools/misc/logstash-forwarder/default.nix
++++ /dev/null
+@@ -1,26 +0,0 @@
 -{ stdenv, fetchFromGitHub, go }:
-+{ buildGoPackage, stdenv, fetchFromGitHub }:
- 
--stdenv.mkDerivation {
--  name = "curl-unix-socket-2014-09-01";
-+buildGoPackage rec {
-+  name = "curl-unix-socket-2015-04-10";
- 
-   src = fetchFromGitHub {
-     owner = "Soulou";
-     repo = "curl-unix-socket";
--    rev = "e926dca77ba7d4a1eeae073918fdd3db92f1a350";
-+    rev = "a7da90b01ed43e8c0d606f760c9da82f8e3ed307";
-     sha256 = "1ynrrav90y3dhk8jq2fxm3jswj5nvrffwslgykj429hk6n0czb3d";
-   };
- 
+-
+-stdenv.mkDerivation rec {
+-  name = "logstash-forwarder-${version}";
+-  version = "0.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "elasticsearch";
+-    repo = "logstash-forwarder";
+-    rev = "v${version}";
+-    sha256 = "05g7366w8f7h75n1ia7njdpmparr6sfvn45xxfh5412zigqidz6l";
+-  };
+-
 -  buildInputs = [ go ];
--  buildPhase = "go build -o curl-unix-socket";
--  installPhase = "install -D curl-unix-socket $out/bin/curl-unix-socket";
-+  goPackagePath = "github.com/Soulou/curl-unix-socket";
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    (
-+      cd go/src/${goPackagePath}
-+      go build -o $NIX_BUILD_TOP/go/bin/curl-unix-socket
-+    )
-+    runHook postBuild
-+  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    find . -name logstash-forwarder -type f -exec cp {} $out/bin \;
+-  '';
+-
+-  meta = {
+-    license = stdenv.lib.licenses.asl20;
+-    homepage = https://github.com/elasticsearch/logstash-forwarder;
+-    platforms = stdenv.lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d6d4f3490020..3c719f93d0be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3738,8 +3738,6 @@ in
  
-   meta = with stdenv.lib; {
-     description = "Run HTTP requests over UNIX socket";
+   logstash-contrib = callPackage ../tools/misc/logstash/contrib.nix { };
+ 
+-  logstash-forwarder = callPackage ../tools/misc/logstash-forwarder { };
+-
+   lolcat = callPackage ../tools/misc/lolcat { };
+ 
+   lsdvd = callPackage ../tools/cd-dvd/lsdvd {};
