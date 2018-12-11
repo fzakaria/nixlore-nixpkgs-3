@@ -1,67 +1,60 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_cctools:_don=E2=80=99t_depend_on_clang_at_runtime?=
-Date: Tue, 11 Dec 2018 20:45:55 +0000
-Message-ID: <51881.patch.9564b8ed9e77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] treewide: use "buildPackages" darwin for bootstrap_cmds
+Date: Tue, 11 Dec 2018 20:45:56 +0000
+Message-ID: <51881.patch.9ab67898f75b@nixpkgs.nixlore.dev>
 In-Reply-To: <51881@nixpkgs.nixlore.dev>
 References: <51881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51881/commits/9564b8ed9e77b527cb7443b3a7c62638454a3f31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51881/commits/9ab67898f75be85acc2406f2110690b16d1f9b0a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---disable-clang-as flag disables the use of clang by cctools-port
+These are almost always from buildPackages. Another issue where
+splicing doesn’t seem to pick them up correctly.
 ---
- pkgs/os-specific/darwin/cctools/port.nix | 16 +++++++---------
- pkgs/stdenv/cross/default.nix            |  1 -
- 2 files changed, 7 insertions(+), 10 deletions(-)
+ pkgs/top-level/all-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/cctools/port.nix b/pkgs/os-specific/darwin/cctools/port.nix
-index 2bca1bcc1d75..864fdca7efae 100644
---- a/pkgs/os-specific/darwin/cctools/port.nix
-+++ b/pkgs/os-specific/darwin/cctools/port.nix
-@@ -29,15 +29,11 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5191f9683a30..3f8ef8ce38dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6607,7 +6607,7 @@ in
+   };
  
-     outputs = [ "out" "dev" ];
+   ccl = callPackage ../development/compilers/ccl {
+-    inherit (darwin) bootstrap_cmds;
++    inherit (buildPackages.darwin) bootstrap_cmds;
+   };
  
--    nativeBuildInputs = [
--      autoconf automake libtool autoreconfHook
--    ];
--    buildInputs = [ libuuid ] ++
--      stdenv.lib.optionals stdenv.isDarwin [ llvm libcxxabi libobjc ];
-+    nativeBuildInputs = [ autoconf automake libtool autoreconfHook ];
-+    buildInputs = [ libuuid ]
-+      ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi libobjc ];
+   cdb = callPackage ../development/tools/database/cdb { };
+@@ -9080,7 +9080,7 @@ in
+   jhiccup = callPackage ../development/tools/java/jhiccup { };
  
--    patches = [
--      ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch
--    ];
-+    patches = [ ./ld-rpath-nonfinal.patch ./ld-ignore-rpath-link.patch ];
+   valgrind = callPackage ../development/tools/analysis/valgrind {
+-    inherit (darwin) xnu bootstrap_cmds cctools;
++    inherit (buildPackages.darwin) xnu bootstrap_cmds cctools;
+   };
+   valgrind-light = res.valgrind.override { gdb = null; };
  
-     __propagatedImpureHostDeps = [
-       # As far as I can tell, otool from cctools is the only thing that depends on these two, and we should fix them
-@@ -48,7 +44,9 @@ let
-     enableParallelBuilding = true;
+@@ -10357,7 +10357,7 @@ in
+   kinetic-cpp-client = callPackage ../development/libraries/kinetic-cpp-client { };
  
-     # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
--    configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
-+    configurePlatforms = [ "build" "host" ]
-+      ++ stdenv.lib.optional (stdenv.targetPlatform != stdenv.hostPlatform) "target";
-+    configureFlags = [ "--disable-clang-as" ];
- 
-     postPatch = stdenv.lib.optionalString stdenv.hostPlatform.isDarwin ''
-       substituteInPlace cctools/Makefile.am --replace libobjc2 ""
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index a6063049a3ad..4790145e01f6 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -60,7 +60,6 @@ in lib.init bootStages ++ [
-         ++ lib.optionals
-              (hostPlatform.isLinux && !buildPlatform.isLinux)
-              [ buildPackages.patchelf buildPackages.paxctl ]
--        ++ lib.optional hostPlatform.isDarwin buildPackages.clang
-         ++ lib.optional
-              (let f = p: !p.isx86 || p.libc == "musl"; in f hostPlatform && !(f buildPlatform))
-              buildPackages.updateAutotoolsGnuConfigScriptsHook
+   krb5 = callPackage ../development/libraries/kerberos/krb5.nix {
+-    inherit (darwin) bootstrap_cmds;
++    inherit (buildPackages.darwin) bootstrap_cmds;
+   };
+   krb5Full = krb5;
+   libkrb5 = krb5.override {
+@@ -14010,7 +14010,7 @@ in
+     inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices Carbon Cocoa;
+     inherit (darwin.apple_sdk.libs) Xplugin;
+-    bootstrap_cmds = if stdenv.isDarwin then darwin.bootstrap_cmds else null;
++    inherit (buildPackages.darwin) bootstrap_cmds;
+     udev = if stdenv.isLinux then udev else null;
+     libdrm = if stdenv.isLinux then libdrm else null;
+     abiCompat = config.xorg.abiCompat # `config` because we have no `xorg.override`
