@@ -1,15 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
-Date: Tue, 11 Dec 2018 21:30:20 +0000
-Message-ID: <51756.c446369319@nixpkgs.nixlore.dev>
-In-Reply-To: <51756@nixpkgs.nixlore.dev>
-References: <51756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "dropbox: add mesa, libxshmfence and libpthreadstubs"
+Date: Tue, 11 Dec 2018 21:32:19 +0000
+Message-ID: <51883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-446369319
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51883
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinstating 2.02.183 seems to be a natural plan…
+Breaks eval
+
+This reverts commit 1d83bd047bb68edec27b8dccb254c97c3ff2f9db.
+
+###### Motivation for this change
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51883
+base-commit: 13938acd034c645e2012f85925e9cdbf34dcb70a
