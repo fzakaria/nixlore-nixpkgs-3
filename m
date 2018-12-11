@@ -1,26 +1,32 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cytoolz: fix build
-Date: Tue, 11 Dec 2018 15:03:09 +0000
-Message-ID: <51663.rc240646472@nixpkgs.nixlore.dev>
-In-Reply-To: <51663.rc240012838@nixpkgs.nixlore.dev>
-References: <51663@nixpkgs.nixlore.dev> <51663.rc240012838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.4.0 -> 5.4.1
+Date: Tue, 11 Dec 2018 15:11:38 +0000
+Message-ID: <51873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51663#discussion_r240646472
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51873
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cytoolz/default.nix b/pkgs/development/python-modules/cytoolz/default.nix
-> @@ -16,6 +17,15 @@ buildPythonPackage rec {
->      sha256 = "84cc06fa40aa310f2df79dd440fc5f84c3e20f01f9f7783fc9c38d0a11ba00e5";
->    };
->  
-> +  patches = [
-> +    # temporal fix for a test failure: https://github.com/pytoolz/cytoolz/issues/122
-> +    (fetchpatch {
-> +      name = "py37.patch";
-> +      url = "https://salsa.debian.org/python-team/modules/python-cytoolz/raw/master/debian/patches/py37.patch";
+###### Motivation for this change
+[Latest release](https://github.com/grafana/grafana/releases/tag/v5.4.1) with various bugfixes.
 
-+1 fixed it
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51873
+base-commit: 3c71836095cfee1de2ae6ed6326854cae30a9754
