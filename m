@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "anna328p" <anna328p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krb5Full has lots of "non-dev" binaries in the dev output
-Date: Tue, 11 Dec 2018 20:33:29 +0000
-Message-ID: <39424.closed.1544560409@nixpkgs.nixlore.dev>
-In-Reply-To: <39424@nixpkgs.nixlore.dev>
-References: <39424@nixpkgs.nixlore.dev>
+Subject: Re: notmuch: build broken with gnupg 2.2.6 (18.03)
+Date: Wed, 12 Dec 2018 17:17:48 +0000
+Message-ID: <39124.c446668899@nixpkgs.nixlore.dev>
+In-Reply-To: <39124@nixpkgs.nixlore.dev>
+References: <39124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39424
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/39124#issuecomment-446668899
+X-GitHub-Login: anna328p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I am still having this issue
