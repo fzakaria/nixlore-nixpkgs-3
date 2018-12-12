@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
-Date: Wed, 12 Dec 2018 00:59:57 +0000
-Message-ID: <51893.rc240849660@nixpkgs.nixlore.dev>
-In-Reply-To: <51893.patch.554851e68924@nixpkgs.nixlore.dev>
-References: <51893@nixpkgs.nixlore.dev> <51893.patch.554851e68924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: fix inverted assertion
+Date: Wed, 12 Dec 2018 01:25:03 +0000
+Message-ID: <51836.c446426340@nixpkgs.nixlore.dev>
+In-Reply-To: <51836@nixpkgs.nixlore.dev>
+References: <51836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893#discussion_r240849660
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51836#issuecomment-446426340
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -98,7 +98,7 @@ rec {
->        in
->          if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
->             (final.parsed.cpu.name == pkgs.stdenv.hostPlatform.parsed.cpu.name ||
-> -            (final.platform.isi686 && pkgs.stdenv.hostPlatform.isx86_64))
-> +            ((final.platform.isi686 or false) && (pkgs.stdenv.hostPlatform.isx86_64 or false)))
-
-cc @matthewbauer
+Can verify that the assertion works for me based off the current master, thanks!
