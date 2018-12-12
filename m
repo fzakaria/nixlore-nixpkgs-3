@@ -1,68 +1,33 @@
-From: "wanderer" <wanderer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cannot install syncthing
-Date: Wed, 12 Dec 2018 00:55:33 +0000
-Message-ID: <51892@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
+Date: Wed, 12 Dec 2018 00:59:39 +0000
+Message-ID: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51892
-X-GitHub-Login: wanderer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-syncthing fails to instal with `nix-env -i syncthing`. Here is the relevant log
+###### Motivation for this change
 
-```
-warning: name collision in input Nix expressions, skipping '/home/null/.nix-defexpr/channels_root/nixos'
-installing 'syncthing-0.14.52'
-these derivations will be built:
-  /nix/store/3bz92qxq9pw38b2nlv4dpcvrnsp5qbjv-syncthing-0.14.52.drv
-building '/nix/store/3bz92qxq9pw38b2nlv4dpcvrnsp5qbjv-syncthing-0.14.52.drv'...
-unpacking sources
-unpacking source archive /nix/store/41qyzb3m6z0pnwfn864i2cf0f870r90k-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-GOPATH is /build/syncthing-9e3e8324
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-go: disabling cache (/homeless-shelter/.cache/go-build) due to initialization failure: mkdir /homeless-shelter: permission denied
-github.com/syncthing/syncthing/vendor/golang.org/x/net/internal/iana
-github.com/syncthing/syncthing/vendor/github.com/gobwas/glob/util/runes
-github.com/syncthing/syncthing/vendor/github.com/vitrun/qart/gf256
-github.com/syncthing/syncthing/vendor/golang.org/x/crypto/blowfish
-runtime/cgo
-github.com/syncthing/syncthing/vendor/github.com/petermattis/goid
-github.com/syncthing/syncthing/vendor/golang.org/x/sys/unix
-...
-go build runtime/cgo: open /nix/store/yh6p6ky7w2nfa64r3r7vhr5d5s1p87bk-go-1.11.2/share/go/pkg/linux_amd64/runtime/cgo.a: permission denied
-exit status 1
-exit status 1
-builder for '/nix/store/3bz92qxq9pw38b2nlv4dpcvrnsp5qbjv-syncthing-0.14.52.drv' failed with exit code 1
-error: build of '/nix/store/3bz92qxq9pw38b2nlv4dpcvrnsp5qbjv-syncthing-0.14.52.drv' failed
+###### Things done
 
-```
-
-### Steps to reproduce
-
-`nix-env -i syncthing`
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.87, NixOS, 19.03pre162412.6449501902c (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(null): `"nixos-19.03pre162412.6449501902c"`
- - channels(root): `"nixos-19.03pre162412.6449501902c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/51892
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51893
+base-commit: d5f4a4f478dfbc8ebbdf047dcbf1815b8a56bd43
