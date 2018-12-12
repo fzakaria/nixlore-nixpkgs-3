@@ -1,23 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
-Date: Wed, 12 Dec 2018 03:31:48 +0000
-Message-ID: <51893.rc240872458@nixpkgs.nixlore.dev>
-In-Reply-To: <51893.patch.048c48f40598@nixpkgs.nixlore.dev>
-References: <51893@nixpkgs.nixlore.dev> <51893.patch.048c48f40598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes: 1.12.3 -> 1.13.1
+Date: Wed, 12 Dec 2018 04:55:37 +0000
+Message-ID: <51896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893#discussion_r240872458
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51896
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -251,6 +252,8 @@ self: super:
->  
->    libXvMC = super.libXvMC.overrideAttrs (attrs: {
->      outputs = [ "out" "dev" "doc" ];
-> +    configureFlags = attrs.configureFlags or []
-> +      ++ malloc0ReturnsNullCrossFlag;
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (Nox errored out :p)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-@globin I assume your stuff covers this?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51896
+base-commit: 19dd528b35a934a2d25cbb8eaf57c47ad379245b
