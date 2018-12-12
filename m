@@ -1,21 +1,28 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.48.2_=E2=86=92_0.49.0?=
-Date: Wed, 12 Dec 2018 09:08:39 +0000
-Message-ID: <51890.r184071500@nixpkgs.nixlore.dev>
-In-Reply-To: <51890@nixpkgs.nixlore.dev>
-References: <51890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftclient: init at 3.6.0
+Date: Wed, 12 Dec 2018 09:11:34 +0000
+Message-ID: <51815.rc240930605@nixpkgs.nixlore.dev>
+In-Reply-To: <51815.rc240251550@nixpkgs.nixlore.dev>
+References: <51815@nixpkgs.nixlore.dev> <51815.rc240251550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51890#pullrequestreview-184071500
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51815#discussion_r240930605
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/admin/swiftclient/default.nix b/pkgs/tools/admin/swiftclient/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0sv6z72zdwzwdjng0djk3l2maryn9pz3khf69yq5ig2ycz8hh0qv";
+> +  };
+> +
+> +  propagatedBuildInputs = [ requests six pbr ];
+> +
+> +  doCheck = false;
 
-LGTM :+1: 
-
-I built a tiny random sampling of the changed packages, including `extra-utils`  just in case, no problems.
-
-Reviewed-by: hedning <hedning@users.noreply.github.com>
+I see. Can you add a comment with which ones are not in nixpkgs? 
+That way someone could package them in the future if they wanted to enable tests for this.
