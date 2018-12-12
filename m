@@ -1,15 +1,28 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Notmuch fails to build on master
-Date: Wed, 12 Dec 2018 12:36:40 +0000
-Message-ID: <51822.closed.1544618200@nixpkgs.nixlore.dev>
-In-Reply-To: <51822@nixpkgs.nixlore.dev>
-References: <51822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.secretstorage: 2.3.1 -> 3.1.0
+Date: Wed, 12 Dec 2018 13:15:14 +0000
+Message-ID: <51904.rc241008381@nixpkgs.nixlore.dev>
+In-Reply-To: <51904.patch.9f66479ffcb8@nixpkgs.nixlore.dev>
+References: <51904@nixpkgs.nixlore.dev> <51904.patch.9f66479ffcb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51822
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904#discussion_r241008381
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "0w1w1rawl9k4lx91w16d19kbmf1349mhy8ph8x3w0qp1blm432b0";
+> +  };
+> +
+> +  checkInputs = [
+> +    pytest
+> +    testpath
+> +    tornado_4
+
+Where is this requirement specified?
+It's really sad to see people adding different versions of python packages to `python-packages.nix` again and again. (I know it wasn't you).
