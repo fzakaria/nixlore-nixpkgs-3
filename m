@@ -1,10 +1,12 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "Yurii Rashkovskii" <yrashk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luigi: enable local modules discovery
-Date: Wed, 12 Dec 2018 09:15:23 +0000
-Message-ID: <51901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luigi: enable local modules discovery
+Date: Wed, 12 Dec 2018 09:15:24 +0000
+Message-ID: <51901.patch.a84a457f62a8@nixpkgs.nixlore.dev>
+In-Reply-To: <51901@nixpkgs.nixlore.dev>
+References: <51901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901/commits/a84a457f62a86fdc317c9feec50e31c11309c04c
 X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,41 @@ this derivation.
 
 In the documentation, you can see the following command line syntax
 used:
+
 ```
 luigi --module module_name ...
 ```
+
 However, currently this will result in an error:
+
 ```
 ModuleNotFoundError: No module named 'module_name'
 ```
+
 However, if the call is prepended with this:
+
 ```
 PYTHONPATH=.:$PYTHONPATH
 ```
+
 then it will work as expected.
 
 This patch makes this the default behaviour.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/luigi/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51901
-base-commit: 812805110b2f4d8cab24cdaad08ac133f5464fe1
+diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
+index 3a0164edeb04..eea992bc34c7 100644
+--- a/pkgs/applications/networking/cluster/luigi/default.nix
++++ b/pkgs/applications/networking/cluster/luigi/default.nix
+@@ -19,6 +19,9 @@ python3Packages.buildPythonApplication rec {
+   # Requires tox, hadoop, and google cloud
+   doCheck = false;
+ 
++  # This enables accessing modules stored in cwd
++  makeWrapperArgs = ["--prefix PYTHONPATH . :"];
++
+   meta = with lib; {
+     homepage = https://github.com/spotify/luigi;
+     description = "Python package that helps you build complex pipelines of batch jobs";
