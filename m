@@ -1,17 +1,34 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strip-nondeterminism: 0.016 -> 1.0.0
-Date: Wed, 12 Dec 2018 14:29:03 +0000
-Message-ID: <51905.r184203452@nixpkgs.nixlore.dev>
-In-Reply-To: <51905@nixpkgs.nixlore.dev>
-References: <51905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pytest-dependency: init at 0.4.0
+Date: Wed, 12 Dec 2018 14:29:45 +0000
+Message-ID: <51912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51905#pullrequestreview-184203452
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51912
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Fixes https://github.com/NixOS/nixpkgs/issues/51898
+cc: @CMCDragonkai
+###### Things done
 
-Reviewed-by: pSub <pSub@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51912
+base-commit: f9b07819389b631f5ea2c1daa2baf84fa0d30947
