@@ -1,78 +1,71 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jeepney: init at 0.4
-Date: Wed, 12 Dec 2018 10:18:13 +0000
-Message-ID: <51904.patch.9f66479ffcb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.secretstorage: 2.3.1 -> 3.1.0
+Date: Wed, 12 Dec 2018 10:18:14 +0000
+Message-ID: <51904.patch.851e2c7e212a@nixpkgs.nixlore.dev>
 In-Reply-To: <51904@nixpkgs.nixlore.dev>
 References: <51904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904/commits/9f66479ffcb89861c5fffe8076920e63bb8b4da7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904/commits/851e2c7e212ae63e9deff0e1111283ee992dc6d3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jeepney/default.nix        | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/jeepney/default.nix
+Changelog: https://github.com/mitya57/secretstorage/blob/master/changelog
 
-diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
-new file mode 100644
-index 000000000000..8b1100cd3f40
---- /dev/null
-+++ b/pkgs/development/python-modules/jeepney/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+, pytest
-+, testpath
-+, tornado
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jeepney";
-+  version = "0.4";
-+
+Pertinent changes:
+
+- ported from dbus-python to jeepney
+  Thusly Python 3.5 or newer is required.
+- We can use pypi
+- Add pygobject3
+---
+ .../python-modules/secretstorage/default.nix  | 29 +++++++++++--------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
+index 98bbef174ae7..c0df4d4a878e 100644
+--- a/pkgs/development/python-modules/secretstorage/default.nix
++++ b/pkgs/development/python-modules/secretstorage/default.nix
+@@ -1,23 +1,28 @@
+-{ stdenv, fetchFromGitHub, buildPythonPackage
+-, dbus-python, cryptography }:
++{ lib, fetchPypi, buildPythonPackage, pythonOlder, cryptography, jeepney, pygobject3 }:
+ 
+ buildPythonPackage rec {
+   pname = "secretstorage";
+-  version = "2.3.1";
++  version = "3.1.0";
+ 
+-  src = fetchFromGitHub {
+-    owner = "mitya57";
+-    repo = "secretstorage";
+-    rev = version;
+-    sha256 = "1sjd2jjbxgkkxyrfwx89x0hsnn39w2cr2qkxbg1iz52znr4sqism";
 +  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0w1w1rawl9k4lx91w16d19kbmf1349mhy8ph8x3w0qp1blm432b0";
-+  };
-+
++    pname = "SecretStorage";
++    inherit version;
++    sha256 = "12vxzradibfmznssh7x2zd7qym2hl7wn34fn2yn58pnx6sykrai9";
+   };
+ 
+-  propagatedBuildInputs = [ dbus-python cryptography ];
 +  propagatedBuildInputs = [
-+    tornado
++    cryptography
++    jeepney
++    pygobject3
 +  ];
-+
-+  checkInputs = [
-+    pytest
-+    testpath
-+  ];
-+
-+  checkPhase = ''
-+    pytest
-+  '';
-+
+ 
+-  doCheck = false; # requires dbus session
++  # Needs a D-Bus Sesison
++  doCheck = false;
+ 
+-  meta = with stdenv.lib; {
+-    homepage = "https://github.com/mitya57/secretstorage";
 +  meta = with lib; {
-+    homepage = https://gitlab.com/takluyver/jeepney;
-+    description = "Pure Python DBus interface";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da5fa4dd102f..b90ab2083e23 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2706,6 +2706,8 @@ in {
- 
-   jellyfish = callPackage ../development/python-modules/jellyfish { };
- 
-+  jeepney = callPackage ../development/python-modules/jeepney { };
-+
-   j2cli = callPackage ../development/python-modules/j2cli { };
- 
-   jinja2 = callPackage ../development/python-modules/jinja2 { };
++    homepage = https://github.com/mitya57/secretstorage;
+     description = "Python bindings to FreeDesktop.org Secret Service API";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ teto ];
