@@ -1,30 +1,16 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bibata-cursors: 0.4.1
-Date: Wed, 12 Dec 2018 15:09:46 +0000
-Message-ID: <51871.rc241051965@nixpkgs.nixlore.dev>
-In-Reply-To: <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
-References: <51871@nixpkgs.nixlore.dev> <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
+Subject: Re: Debug symbols not available despite following manual
+Date: Wed, 12 Dec 2018 15:11:38 +0000
+Message-ID: <51872.c446621707@nixpkgs.nixlore.dev>
+In-Reply-To: <51872@nixpkgs.nixlore.dev>
+References: <51872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51871#discussion_r241051965
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51872#issuecomment-446621707
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    }
-> +  '';
-> +
-> +  postPatch = ''
-> +    patchShebangs .
-> +  '';
-> +
-> +  buildInputs  = [
-
-According to https://github.com/KaizIqbal/Bibata_Cursor#dependencies
-`inkscape` and `xcursorgen` should be in `nativeBuildInputs` (needed at build time only)
-
-Upstream also mention a dependency on gnome-themes-standard (= `gnome-themes-extra` in nixpkgs)
+afaik derivations don't always live on disk, sometimes they are only in the nix database. Does nix show-derivation still work ?
+In any case, you can probably download the .drv from the cache with nix copy.
