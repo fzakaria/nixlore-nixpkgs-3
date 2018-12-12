@@ -1,44 +1,23 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: update CRAN package set
-Date: Wed, 12 Dec 2018 17:21:16 +0000
-Message-ID: <51916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: update CRAN package set
+Date: Wed, 12 Dec 2018 17:21:17 +0000
+Message-ID: <51916.patch.6f7459b40b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <51916@nixpkgs.nixlore.dev>
+References: <51916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51916/commits/6f7459b40b1e8a3c348cc12682129d2accfa26d4
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update CRAN snapshot
-
-###### Things done
-
-Following instructions in `doc/languages-frameworks/r.section.md`:
-
-```
-$ cd pkgs/development/r-modules
-$ nix-shell generate-shell.nix
-$ Rscript generate-r-packages.R cran  > cran-packages.nix.new
-$ mv cran-packages.nix.new cran-packages.nix
-$ nix-build test-evaluation.nix --dry-run
-```
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/cran-packages.nix | 2115 ++++++++++--------
+ 1 file changed, 1178 insertions(+), 937 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51916
-base-commit: e2ed882c17c8495c57e7468a847e7fe14ea15b12
+[nixlore: this patch is 1210250 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6f7459b40b1e8a3c348cc12682129d2accfa26d4.patch
