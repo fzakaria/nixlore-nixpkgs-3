@@ -1,28 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: remmina not usable as SSH client
-Date: Wed, 12 Dec 2018 05:16:29 +0000
-Message-ID: <51897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cytoolz: fix build
+Date: Wed, 12 Dec 2018 06:23:26 +0000
+Message-ID: <51663.c446476702@nixpkgs.nixlore.dev>
+In-Reply-To: <51663@nixpkgs.nixlore.dev>
+References: <51663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51897
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51663#issuecomment-446476702
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I am trying to use 'remmina' as a SSH client. 
-But when I click "Create a new connection profile", there is no SSH plugin in the list of plugins.
-
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.87, NixOS, 18.09.1642.f55c7cfa940 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1642.f55c7cfa940"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/51897
+@GrahamcOfBorg build python3Packages.cytoolz python2Packages.cytoolz
