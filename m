@@ -1,50 +1,27 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb.galera: 25.3.24 -> 25.3.26
-Date: Wed, 12 Dec 2018 09:31:53 +0000
-Message-ID: <51902.patch.e71d172982a6@nixpkgs.nixlore.dev>
-In-Reply-To: <51902@nixpkgs.nixlore.dev>
-References: <51902@nixpkgs.nixlore.dev>
+Subject: Re: Debug symbols not available despite following manual
+Date: Wed, 12 Dec 2018 09:32:25 +0000
+Message-ID: <51872.c446521630@nixpkgs.nixlore.dev>
+In-Reply-To: <51872@nixpkgs.nixlore.dev>
+References: <51872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51902/commits/e71d172982a60da167322e24f42d44adb74e327a
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51872#issuecomment-446521630
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+The [Debug_Symbols](https://nixos.wiki/wiki/Debug_Symbols) article has educated me some.
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 767565dd5820..74637e13aa71 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -221,13 +221,13 @@ connector-c = stdenv.mkDerivation rec {
- 
- galera = stdenv.mkDerivation rec {
-   name = "mariadb-galera-${version}";
--  version = "25.3.24";
-+  version = "25.3.26";
- 
-   src = fetchFromGitHub {
-     owner = "codership";
-     repo = "galera";
-     rev = "release_${version}";
--    sha256 = "1yx3rqy7r4w2l3hnrri30hvsa296v8xidi18p5fdzcpmnhnlwjbi";
-+    sha256 = "0fs0c1px9lknf1a5wwb12z1hj7j7b6hsfjddggikvkdkrnr2xs1f";
-     fetchSubmodules = true;
-   };
- 
-@@ -243,9 +243,9 @@ galera = stdenv.mkDerivation rec {
-     export LIBPATH="${galeraLibs}/lib"
-   '';
- 
--  sconsFlags = "ssl=1 system_asio=1 strict_build_flags=0";
-+  sconsFlags = "ssl=1 system_asio=0 strict_build_flags=0";
- 
--  postInstall = ''
-+  installPhase = ''
-     # copied with modifications from scripts/packages/freebsd.sh
-     GALERA_LICENSE_DIR="$share/licenses/${name}"
-     install -d $out/{bin,lib/galera,share/doc/galera,$GALERA_LICENSE_DIR}
+I've tried to read the derivation for the QtScript on my system, but it's missing:
+```
+$ realpath "$(type -P "kmail")"
+/nix/store/37angcmf0npkfxa3m7rr988na52pcln1-kmail-18.08.0/bin/kmail
+$ ldd /nix/store/37angcmf0npkfxa3m7rr988na52pcln1-kmail-18.08.0/bin/kmail | grep qtscript
+        libQt5Script.so.5 => /nix/store/vk1ifz8540zrzchs93y6z07wfxmwh62k-qtscript-5.11.1/lib/libQt5Script.so.5 (0x00007f41e994f000)
+$ nix-store --query --deriver /nix/store/vk1ifz8540zrzchs93y6z07wfxmwh62k-qtscript-5.11.1/
+/nix/store/92jkrjd1hx2df3l4c2mvdwgirj95cn8v-qtscript-5.11.1.drv
+$ ls /nix/store/92jkrjd1hx2df3l4c2mvdwgirj95cn8v-qtscript-5.11.1.drv
+ls: cannot access '/nix/store/92jkrjd1hx2df3l4c2mvdwgirj95cn8v-qtscript-5.11.1.drv': No such file or directory
+```
