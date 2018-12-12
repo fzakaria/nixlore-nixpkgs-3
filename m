@@ -1,33 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
-Date: Wed, 12 Dec 2018 00:59:39 +0000
-Message-ID: <51893@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] memcached: fix cross-compiling
+Date: Wed, 12 Dec 2018 00:59:40 +0000
+Message-ID: <51893.patch.6b92dd38e195@nixpkgs.nixlore.dev>
+In-Reply-To: <51893@nixpkgs.nixlore.dev>
+References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/6b92dd38e1950b6f3ba85fb2d65292706c831e99
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/memcached/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51893
-base-commit: d5f4a4f478dfbc8ebbdf047dcbf1815b8a56bd43
+diff --git a/pkgs/servers/memcached/default.nix b/pkgs/servers/memcached/default.nix
+index f35b8ff01884..73251bfd9e19 100644
+--- a/pkgs/servers/memcached/default.nix
++++ b/pkgs/servers/memcached/default.nix
+@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0aav15f0lh8k4i62aza2bdv4s8vv65j38pz2zc4v45snd3arfby0";
+   };
+ 
++  configureFlags = [
++     "ac_cv_c_endian=${if stdenv.hostPlatform.isBigEndian then "big" else "little"}"
++  ];
++
+   buildInputs = [cyrus_sasl libevent];
+ 
+   hardeningEnable = [ "pie" ];
