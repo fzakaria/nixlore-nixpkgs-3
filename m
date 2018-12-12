@@ -1,41 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] valgrind: fix cross-build
-Date: Wed, 12 Dec 2018 00:59:48 +0000
-Message-ID: <51893.patch.c6d83f297df6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] xorg.libXvMC: fix cross-build
+Date: Wed, 12 Dec 2018 00:59:49 +0000
+Message-ID: <51893.patch.220dcada7929@nixpkgs.nixlore.dev>
 In-Reply-To: <51893@nixpkgs.nixlore.dev>
 References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/c6d83f297df6e92e585cf3c583899dfb096aa73b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/220dcada792915dcd86e80b8b90d7e2e4f1645b8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/analysis/valgrind/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/x11/xorg/overrides.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
-index ca8d64f91327..3927361903c6 100644
---- a/pkgs/development/tools/analysis/valgrind/default.nix
-+++ b/pkgs/development/tools/analysis/valgrind/default.nix
-@@ -11,15 +11,15 @@ stdenv.mkDerivation rec {
-   # autoreconfHook is needed to pick up patching of Makefile.am
-   # Remove when the patch no longer applies.
-   patches = [ ./coregrind-makefile-race.patch ];
--  nativeBuildInputs = [ autoreconfHook ];
-+  # Perl is needed for `cg_annotate'.
-+  nativeBuildInputs = [ autoreconfHook perl ];
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 8c3917171ecc..68a2e93cb5ff 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -251,6 +251,8 @@ self: super:
  
-   outputs = [ "out" "dev" "man" "doc" ];
+   libXvMC = super.libXvMC.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" "doc" ];
++    configureFlags = attrs.configureFlags or []
++      ++ malloc0ReturnsNullCrossFlag;
+     buildInputs = attrs.buildInputs ++ [self.renderproto];
+   });
  
-   hardeningDisable = [ "stackprotector" ];
- 
--  # Perl is needed for `cg_annotate'.
-   # GDB is needed to provide a sane default for `--db-command'.
--  buildInputs = [ perl gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
-+  buildInputs = [ gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
- 
-   enableParallelBuilding = true;
-   separateDebugInfo = stdenv.isLinux;
