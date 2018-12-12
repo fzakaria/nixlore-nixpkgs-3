@@ -1,28 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.secretstorage: 2.3.1 -> 3.1.0
-Date: Wed, 12 Dec 2018 13:15:14 +0000
-Message-ID: <51904.rc241008381@nixpkgs.nixlore.dev>
-In-Reply-To: <51904.patch.9f66479ffcb8@nixpkgs.nixlore.dev>
-References: <51904@nixpkgs.nixlore.dev> <51904.patch.9f66479ffcb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip-nondeterminism: 0.016 -> 1.0.0
+Date: Wed, 12 Dec 2018 13:19:08 +0000
+Message-ID: <51905.rc241009694@nixpkgs.nixlore.dev>
+In-Reply-To: <51905.patch.5cbd18af4ea2@nixpkgs.nixlore.dev>
+References: <51905@nixpkgs.nixlore.dev> <51905.patch.5cbd18af4ea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904#discussion_r241008381
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51905#discussion_r241009694
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "0w1w1rawl9k4lx91w16d19kbmf1349mhy8ph8x3w0qp1blm432b0";
-> +  };
-> +
-> +  checkInputs = [
-> +    pytest
-> +    testpath
-> +    tornado_4
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5501,6 +5501,8 @@ with pkgs;
+>  
+>    sstp = callPackage ../tools/networking/sstp {};
+>  
+> +  strip-nondeterminism = perlPackages.strip-nondeterminism;
 
-Where is this requirement specified?
-It's really sad to see people adding different versions of python packages to `python-packages.nix` again and again. (I know it wasn't you).
+`aliases.nix` is just for renaming existing attributes.
