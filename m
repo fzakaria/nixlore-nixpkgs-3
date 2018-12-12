@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.secretstorage: 2.3.1 -> 3.1.0
-Date: Wed, 12 Dec 2018 11:34:33 +0000
-Message-ID: <51904.c446556809@nixpkgs.nixlore.dev>
-In-Reply-To: <51904@nixpkgs.nixlore.dev>
-References: <51904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bibata-cursors: 0.4.1
+Date: Wed, 12 Dec 2018 11:46:24 +0000
+Message-ID: <51871.rc240982843@nixpkgs.nixlore.dev>
+In-Reply-To: <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
+References: <51871@nixpkgs.nixlore.dev> <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904#issuecomment-446556809
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51871#discussion_r240982843
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.secretstorage python3Packages.keyring
+> diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "KaizIqbal";
+> +    repo = "Bibata_Cursor";
+> +    rev = "v${version}";
+> +    sha256 = "14gvpjp4gv0m59qr8wls7xs5yjx5llldyzack5kg5cg2mzk2nsml";
+> +  };
+> +
+> +  shellHook = ''
+
+What's this for?
