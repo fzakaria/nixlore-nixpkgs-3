@@ -1,15 +1,18 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cytoolz: fix build
-Date: Wed, 12 Dec 2018 06:23:26 +0000
-Message-ID: <51663.c446476702@nixpkgs.nixlore.dev>
-In-Reply-To: <51663@nixpkgs.nixlore.dev>
-References: <51663@nixpkgs.nixlore.dev>
+Subject: Request to package pytest-dependency
+Date: Wed, 12 Dec 2018 06:33:44 +0000
+Message-ID: <51898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51663#issuecomment-446476702
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51898
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.cytoolz python2Packages.cytoolz
+The pytest-dependency package allows you to express dependencies between tests allowing you express an ordering relationship between different tests: https://github.com/RKrahl/pytest-dependency
+
+If no one gets to it, I might get around to it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51898
