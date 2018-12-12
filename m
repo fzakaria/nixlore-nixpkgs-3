@@ -1,33 +1,31 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/46] nixos/fcron: /var/run -> /run
-Date: Wed, 12 Dec 2018 17:48:24 +0000
-Message-ID: <51918.patch.798931135e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/46] nixos/hologram-agent: /var/run -> /run
+Date: Wed, 12 Dec 2018 17:48:25 +0000
+Message-ID: <51918.patch.60481ba3fddc@nixpkgs.nixlore.dev>
 In-Reply-To: <51918@nixpkgs.nixlore.dev>
 References: <51918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918/commits/798931135e7bb3f4b975a391656c176fc063f558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918/commits/60481ba3fddca5d58b05dcef43d63408387f90dd
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/scheduling/fcron.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/security/hologram-agent.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/scheduling/fcron.nix b/nixos/modules/services/scheduling/fcron.nix
-index ae3828977753..f77b3bcd5921 100644
---- a/nixos/modules/services/scheduling/fcron.nix
-+++ b/nixos/modules/services/scheduling/fcron.nix
-@@ -100,8 +100,8 @@ in
-             in
-             pkgs.writeText "fcron.conf" ''
-               fcrontabs   =       /var/spool/fcron
--              pidfile     =       /var/run/fcron.pid
--              fifofile    =       /var/run/fcron.fifo
-+              pidfile     =       /run/fcron.pid
-+              fifofile    =       /run/fcron.fifo
-               fcronallow  =       /etc/fcron.allow
-               fcrondeny   =       /etc/fcron.deny
-               shell       =       /bin/sh
+diff --git a/nixos/modules/services/security/hologram-agent.nix b/nixos/modules/services/security/hologram-agent.nix
+index 39ed506f7617..a5087b0a99b4 100644
+--- a/nixos/modules/services/security/hologram-agent.nix
++++ b/nixos/modules/services/security/hologram-agent.nix
+@@ -45,7 +45,7 @@ in {
+       wantedBy    = [ "multi-user.target" ];
+       requires    = [ "network-link-dummy0.service" "network-addresses-dummy0.service" ]; 
+       preStart = ''
+-        /run/current-system/sw/bin/rm -fv /var/run/hologram.sock
++        /run/current-system/sw/bin/rm -fv /run/hologram.sock
+       '';
+       serviceConfig = {
+         ExecStart = "${pkgs.hologram.bin}/bin/hologram-agent -debug -conf ${cfgFile} -port ${cfg.httpPort}";
