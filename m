@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser is broken
+Subject: Re: [PATCH 0/8] Disable nscd caching
 Date: Wed, 12 Dec 2018 23:18:10 +0000
-Message-ID: <50273.closed.1544656690@nixpkgs.nixlore.dev>
-In-Reply-To: <50273@nixpkgs.nixlore.dev>
-References: <50273@nixpkgs.nixlore.dev>
+Message-ID: <50316.merged.1544656690@nixpkgs.nixlore.dev>
+In-Reply-To: <50316@nixpkgs.nixlore.dev>
+References: <50316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50316
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 5feba458a260e9f9821bf373eb83280d08b1a657.
