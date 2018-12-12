@@ -1,47 +1,39 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] tcl: fix cross-build
-Date: Wed, 12 Dec 2018 00:59:41 +0000
-Message-ID: <51893.patch.9637f4d58dd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] tcl: enable threads and 64-bit support
+Date: Wed, 12 Dec 2018 00:59:42 +0000
+Message-ID: <51893.patch.42070c9b0d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <51893@nixpkgs.nixlore.dev>
 References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/9637f4d58dd17847203d983954f0b23d9a88f0f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/42070c9b0d9e700b0eaf2c49e52955af88155b17
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+64-bit support is only enabled on 64-bit systems
 ---
- pkgs/development/interpreters/tcl/generic.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/tcl/generic.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index a472ccaafbf2..e1925821e5af 100644
+index e1925821e5af..011b3a125ef2 100644
 --- a/pkgs/development/interpreters/tcl/generic.nix
 +++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -15,15 +15,18 @@ stdenv.mkDerivation rec {
-   setOutputFlags = false;
- 
-   preConfigure = ''
--    # Note: using $out instead of $man to prevent a runtime dependency on $man.
--    configureFlagsArray+=(--mandir=$out/share/man --enable-man-symlinks)
--
--    # Don't install tzdata because NixOS already has a more up-to-date copy.
--    configureFlagsArray+=(--with-tzdata=no)
--
-     cd unix
+@@ -19,13 +19,14 @@ stdenv.mkDerivation rec {
    '';
  
-+  configureFlags = [
-+    # Note: using $out instead of $man to prevent a runtime dependency on $man.
-+    "--mandir=${placeholder "out"}/share/man"
-+    "--enable-man-symlinks"
-+    # Don't install tzdata because NixOS already has a more up-to-date copy.
-+    "--with-tzdata=no"
-+    "tcl_cv_strtod_unbroken=ok"
-+  ];
-+
+   configureFlags = [
++    "--enable-threads"
+     # Note: using $out instead of $man to prevent a runtime dependency on $man.
+     "--mandir=${placeholder "out"}/share/man"
+     "--enable-man-symlinks"
+     # Don't install tzdata because NixOS already has a more up-to-date copy.
+     "--with-tzdata=no"
+     "tcl_cv_strtod_unbroken=ok"
+-  ];
++  ] ++ stdenv.lib.optional stdenv.is64bit "--enable-64bit";
+ 
    enableParallelBuilding = true;
  
-   postInstall = ''
