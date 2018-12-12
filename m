@@ -1,29 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.secretstorage: 2.3.1 -> 3.1.0
-Date: Wed, 12 Dec 2018 10:54:14 +0000
-Message-ID: <51904.rc240966891@nixpkgs.nixlore.dev>
-In-Reply-To: <51904.patch.851e2c7e212a@nixpkgs.nixlore.dev>
-References: <51904@nixpkgs.nixlore.dev> <51904.patch.851e2c7e212a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cool-retro-term: fix on darwin
+Date: Wed, 12 Dec 2018 10:57:34 +0000
+Message-ID: <51830.rc240967978@nixpkgs.nixlore.dev>
+In-Reply-To: <51830.patch.7f82302b8ee7@nixpkgs.nixlore.dev>
+References: <51830@nixpkgs.nixlore.dev> <51830.patch.7f82302b8ee7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51904#discussion_r240966891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51830#discussion_r240967978
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/secretstorage/default.nix b/pkgs/development/python-modules/secretstorage/default.nix
-> @@ -1,23 +1,28 @@
+> diff --git a/pkgs/applications/misc/cool-retro-term/default.nix b/pkgs/applications/misc/cool-retro-term/default.nix
+> @@ -16,15 +16,23 @@ stdenv.mkDerivation rec {
 > [...]
-> +  version = "3.1.0";
->  
-> -  src = fetchFromGitHub {
-> -    owner = "mitya57";
-> -    repo = "secretstorage";
-> -    rev = version;
-> -    sha256 = "1sjd2jjbxgkkxyrfwx89x0hsnn39w2cr2qkxbg1iz52znr4sqism";
-> +  disabled = !(pythonAtLeast "3.5");
+>      rmdir $out/usr
+> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
+> +    # Fixes "This application failed to start because it could not find or load the Qt
+> +    # platform plugin "cocoa"."
+> +    wrapProgram $out/bin/cool-retro-term.app/Contents/MacOS/cool-retro-term \
+> +     --set QT_QPA_PLATFORM_PLUGIN_PATH ${qtbase.bin}/lib/qt-*/plugins/platforms \
+> +     --set QT_PLUGIN_PATH ${qtbase.bin}/${qtbase.qtPluginPrefix} \
+> +     --set QML2_IMPORT_PATH ${qmltermwidget}/${qtbase.qtQmlPrefix}:${qtdeclarative.bin}/${qtbase.qtQmlPrefix}:${qtgraphicaleffects}/${qtbase.qtQmlPrefix}:${qtquickcontrols}/${qtbase.qtQmlPrefix}
 
-```suggestion
-  disabled = pythonOlder "3.5";
-```
+Is this also the case if you install retro-term in your nix profile?
