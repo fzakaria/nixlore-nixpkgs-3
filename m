@@ -1,57 +1,27 @@
-From: "Yurii Rashkovskii" <yrashk@gmail.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luigi: enable local modules discovery
-Date: Wed, 12 Dec 2018 09:15:24 +0000
-Message-ID: <51901.patch.a84a457f62a8@nixpkgs.nixlore.dev>
-In-Reply-To: <51901@nixpkgs.nixlore.dev>
-References: <51901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftclient: init at 3.6.0
+Date: Wed, 12 Dec 2018 09:23:08 +0000
+Message-ID: <51815.rc240934664@nixpkgs.nixlore.dev>
+In-Reply-To: <51815.rc240579168@nixpkgs.nixlore.dev>
+References: <51815@nixpkgs.nixlore.dev> <51815.rc240579168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901/commits/a84a457f62a86fdc317c9feec50e31c11309c04c
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51815#discussion_r240934664
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, local module discovery is broken with luigi installed from
-this derivation.
+> diff --git a/pkgs/tools/admin/swiftclient/default.nix b/pkgs/tools/admin/swiftclient/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  propagatedBuildInputs = [ requests six pbr ];
+> +
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    homepage = https://github.com/openstack/python-swiftclient;
+> +    description = "Python bindings to the OpenStack Object Storage API";
+> +    license = licenses.apache;
 
-In the documentation, you can see the following command line syntax
-used:
-
-```
-luigi --module module_name ...
-```
-
-However, currently this will result in an error:
-
-```
-ModuleNotFoundError: No module named 'module_name'
-```
-
-However, if the call is prepended with this:
-
-```
-PYTHONPATH=.:$PYTHONPATH
-```
-
-then it will work as expected.
-
-This patch makes this the default behaviour.
----
- pkgs/applications/networking/cluster/luigi/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
-index 3a0164edeb04..eea992bc34c7 100644
---- a/pkgs/applications/networking/cluster/luigi/default.nix
-+++ b/pkgs/applications/networking/cluster/luigi/default.nix
-@@ -19,6 +19,9 @@ python3Packages.buildPythonApplication rec {
-   # Requires tox, hadoop, and google cloud
-   doCheck = false;
- 
-+  # This enables accessing modules stored in cwd
-+  makeWrapperArgs = ["--prefix PYTHONPATH . :"];
-+
-   meta = with lib; {
-     homepage = https://github.com/spotify/luigi;
-     description = "Python package that helps you build complex pipelines of batch jobs";
+It's not weird (unfortunately) since a normal nix-build doesn't even touch the meta attributes (aside, I think, from checking for unfree licenses)
