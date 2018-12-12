@@ -1,15 +1,35 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build pkgsStatic.mariadb.connector-c
-Date: Wed, 12 Dec 2018 15:12:44 +0000
-Message-ID: <51885.c446622155@nixpkgs.nixlore.dev>
-In-Reply-To: <51885@nixpkgs.nixlore.dev>
-References: <51885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia: Improve assertion documentation
+Date: Wed, 12 Dec 2018 15:26:22 +0000
+Message-ID: <51913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51885#issuecomment-446622155
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51913
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+###### Motivation for this change
+
+The previous patch causes previously at least partially working configurations to fail. We should explain how to fix them.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51913
+base-commit: f9b07819389b631f5ea2c1daa2baf84fa0d30947
