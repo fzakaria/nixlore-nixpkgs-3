@@ -1,88 +1,35 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] tdb: fix cross-compilation
-Date: Wed, 12 Dec 2018 00:59:45 +0000
-Message-ID: <51893.patch.b67c061f0a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] opendkim: fix cross-build
+Date: Wed, 12 Dec 2018 00:59:46 +0000
+Message-ID: <51893.patch.863ceb58912b@nixpkgs.nixlore.dev>
 In-Reply-To: <51893@nixpkgs.nixlore.dev>
 References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/b67c061f0a41fde700fa66c678ef9e655dba75b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/863ceb58912bd67b8210597604a3acb2960494e7
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tdb/default.nix | 26 +++++++++++++---------
- pkgs/top-level/all-packages.nix            |  4 +---
- 2 files changed, 16 insertions(+), 14 deletions(-)
+ pkgs/development/libraries/opendkim/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/tdb/default.nix b/pkgs/development/libraries/tdb/default.nix
-index f6e4a0472828..d2ff7c5efd34 100644
---- a/pkgs/development/libraries/tdb/default.nix
-+++ b/pkgs/development/libraries/tdb/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchurl, python, pkgconfig, readline, libxslt
--, docbook_xsl, docbook_xml_dtd_42
-+{ stdenv, fetchurl, python2, pkgconfig, readline, libxslt
-+, docbook_xsl, docbook_xml_dtd_42, buildPackages
- }:
- 
- stdenv.mkDerivation rec {
-@@ -10,28 +10,32 @@ stdenv.mkDerivation rec {
-     sha256 = "1ibcz466xwk1x6xvzlgzd5va4lyrjzm3rnjak29kkwk7cmhw4gva";
+diff --git a/pkgs/development/libraries/opendkim/default.nix b/pkgs/development/libraries/opendkim/default.nix
+index 71c2e56f5410..3d110910b159 100644
+--- a/pkgs/development/libraries/opendkim/default.nix
++++ b/pkgs/development/libraries/opendkim/default.nix
+@@ -10,7 +10,11 @@ stdenv.mkDerivation rec {
+     sha256 = "06v8bqhh604sz9rh5bvw278issrwjgc4h1wx2pz9a84lpxbvm823";
    };
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig python2 ];
-   buildInputs = [
--    python readline libxslt docbook_xsl docbook_xml_dtd_42
-+    readline libxslt docbook_xsl docbook_xml_dtd_42
-   ];
+-  configureFlags= [ "--with-milter=${libmilter}" ];
++  configureFlags= [
++    "--with-milter=${libmilter}"
++    "ac_cv_func_malloc_0_nonnull=yes"
++    "ac_cv_func_realloc_0_nonnull=yes"
++  ];
  
-   preConfigure = ''
--    sed -i 's,#!/usr/bin/env python,#!${python}/bin/python,g' buildtools/bin/waf
-+    patchShebangs buildtools/bin/waf
-   '';
- 
-   configureFlags = [
-     "--bundled-libraries=NONE"
-     "--builtin-libraries=replace"
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    "--cross-compile"
-+    "--cross-execute=${stdenv.hostPlatform.emulator buildPackages}"
-   ];
-+  configurePlatforms = [ ];
- 
-   meta = with stdenv.lib; {
-     description = "The trivial database";
--    longDescription =
--      '' TDB is a Trivial Database. In concept, it is very much like GDBM,
--         and BSD's DB except that it allows multiple simultaneous writers and
--         uses locking internally to keep writers from trampling on each
--         other.  TDB is also extremely small.
--      '';
-+    longDescription = ''
-+      TDB is a Trivial Database. In concept, it is very much like GDBM,
-+      and BSD's DB except that it allows multiple simultaneous writers
-+      and uses locking internally to keep writers from trampling on each
-+      other. TDB is also extremely small.
-+    '';
-     homepage = https://tdb.samba.org/;
-     license = licenses.lgpl3Plus;
-     maintainers = with maintainers; [ wkennington ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5191f9683a30..0d6b2cf31940 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12588,9 +12588,7 @@ in
-     python = python2;
-   };
- 
--  tdb = callPackage ../development/libraries/tdb {
--    python = python2;
--  };
-+  tdb = callPackage ../development/libraries/tdb {};
- 
-   tecla = callPackage ../development/libraries/tecla { };
+   nativeBuildInputs = [ pkgconfig makeWrapper ];
  
