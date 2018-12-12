@@ -1,23 +1,36 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
-Date: Wed, 12 Dec 2018 07:28:16 +0000
-Message-ID: <51893.rc240904683@nixpkgs.nixlore.dev>
-In-Reply-To: <51893.rc240872458@nixpkgs.nixlore.dev>
-References: <51893@nixpkgs.nixlore.dev> <51893.rc240872458@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luigi: include boto3
+Date: Wed, 12 Dec 2018 07:50:58 +0000
+Message-ID: <51899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893#discussion_r240904683
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51899
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-> @@ -251,6 +252,8 @@ self: super:
->  
->    libXvMC = super.libXvMC.overrideAttrs (attrs: {
->      outputs = [ "out" "dev" "doc" ];
-> +    configureFlags = attrs.configureFlags or []
-> +      ++ malloc0ReturnsNullCrossFlag;
+A number of luigi modules use boto3 to access AWS and will not work
+without it.
 
-Only had tested the build of a part of `xorg.*`, this is most probably just fine.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51899
+base-commit: da84602f616f51cb04ff9b416dc821f036b00a2b
