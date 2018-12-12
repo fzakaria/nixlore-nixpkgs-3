@@ -1,29 +1,57 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Nick Novitski" <nick@expo.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes: 1.12.3 -> 1.13.1
-Date: Wed, 12 Dec 2018 04:55:37 +0000
-Message-ID: <51896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes: 1.12.3 -> 1.13.1
+Date: Wed, 12 Dec 2018 04:55:38 +0000
+Message-ID: <51896.patch.18347fc05ca6@nixpkgs.nixlore.dev>
+In-Reply-To: <51896@nixpkgs.nixlore.dev>
+References: <51896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51896/commits/18347fc05ca662c96c6fd85bd830d86da32981e0
 X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (Nox errored out :p)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/kubernetes/default.nix          | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51896
-base-commit: 19dd528b35a934a2d25cbb8eaf57c47ad379245b
+diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
+index bf42fb7da16e..1a9df69fa592 100644
+--- a/pkgs/applications/networking/cluster/kubernetes/default.nix
++++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchFromGitHub, removeReferencesTo, which, go_1_10, go-bindata, makeWrapper, rsync
++{ stdenv, lib, fetchFromGitHub, removeReferencesTo, which, go, go-bindata, makeWrapper, rsync
+ , components ? [
+     "cmd/kubeadm"
+     "cmd/kubectl"
+@@ -15,16 +15,16 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "kubernetes-${version}";
+-  version = "1.12.3";
++  version = "1.13.1";
+ 
+   src = fetchFromGitHub {
+     owner = "kubernetes";
+     repo = "kubernetes";
+     rev = "v${version}";
+-    sha256 = "0y227qzv7hsibf0sil5ylfdvkfsd43qlsyprc1dwgbj8igjl6q2d";
++    sha256 = "048ckirz7v1djari6l9ddkcd9i4yafcv57wk131dv0cs2zady9va";
+   };
+ 
+-  buildInputs = [ removeReferencesTo makeWrapper which go_1_10 rsync go-bindata ];
++  buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
+ 
+   outputs = ["out" "man" "pause"];
+ 
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   preFixup = ''
+-    find $out/bin $pause/bin -type f -exec remove-references-to -t ${go_1_10} '{}' +
++    find $out/bin $pause/bin -type f -exec remove-references-to -t ${go} '{}' +
+   '';
+ 
+   meta = {
