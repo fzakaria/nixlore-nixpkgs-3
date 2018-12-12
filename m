@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] tree-wide: nixos: /var/run -> /run
-Date: Wed, 12 Dec 2018 17:50:21 +0000
-Message-ID: <51918.c446679783@nixpkgs.nixlore.dev>
-In-Reply-To: <51918@nixpkgs.nixlore.dev>
-References: <51918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cool-retro-term: fix on darwin
+Date: Wed, 12 Dec 2018 17:53:23 +0000
+Message-ID: <51830.merged.1544637203@nixpkgs.nixlore.dev>
+In-Reply-To: <51830@nixpkgs.nixlore.dev>
+References: <51830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#issuecomment-446679783
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51830
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure the individual commits with all the same commit message are usefully separate? May be good to squash them all together, or make their commit messages more specific about what they're doing.
+Merged into master as 007dfa8adcdb86c1442eeb07bc65416ec01d8e6f.
