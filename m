@@ -1,31 +1,23 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] libXinerama: fix cross-compilation
-Date: Wed, 12 Dec 2018 00:59:52 +0000
-Message-ID: <51893.patch.048c48f40598@nixpkgs.nixlore.dev>
-In-Reply-To: <51893@nixpkgs.nixlore.dev>
-References: <51893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] treewide: cross-fixes (memcached, opendkim, gdb, tcl, xorg*)
+Date: Wed, 12 Dec 2018 00:59:57 +0000
+Message-ID: <51893.rc240849660@nixpkgs.nixlore.dev>
+In-Reply-To: <51893.patch.554851e68924@nixpkgs.nixlore.dev>
+References: <51893@nixpkgs.nixlore.dev> <51893.patch.554851e68924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/048c48f405980b8ecad27150a9430ae035760601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893#discussion_r240849660
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -98,7 +98,7 @@ rec {
+>        in
+>          if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+>             (final.parsed.cpu.name == pkgs.stdenv.hostPlatform.parsed.cpu.name ||
+> -            (final.platform.isi686 && pkgs.stdenv.hostPlatform.isx86_64))
+> +            ((final.platform.isi686 or false) && (pkgs.stdenv.hostPlatform.isx86_64 or false)))
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index faabd30fa08c..95e427cf96b8 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -214,6 +214,8 @@ self: super:
- 
-   libXinerama = super.libXinerama.overrideAttrs (attrs: {
-     outputs = [ "out" "dev" ];
-+    configureFlags = attrs.configureFlags or []
-+      ++ malloc0ReturnsNullCrossFlag;
-   });
- 
-   libXmu = super.libXmu.overrideAttrs (attrs: {
+cc @matthewbauer
