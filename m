@@ -1,17 +1,32 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GCE OSLogin module: init
-Date: Wed, 12 Dec 2018 17:22:24 +0000
-Message-ID: <51566.c446670521@nixpkgs.nixlore.dev>
-In-Reply-To: <51566@nixpkgs.nixlore.dev>
-References: <51566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipykernel: fix permissions when installing kernels
+Date: Wed, 12 Dec 2018 17:23:37 +0000
+Message-ID: <51906.rc241109149@nixpkgs.nixlore.dev>
+In-Reply-To: <51906.patch.e351c2b7fe9d@nixpkgs.nixlore.dev>
+References: <51906@nixpkgs.nixlore.dev> <51906.patch.e351c2b7fe9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51566#issuecomment-446670521
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51906#discussion_r241109149
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading up on https://wiki.debian.org/LDAP/PAM, it seems this should at least work if all these 'external' pam modules provide an nss module, too. There are other examples on what can/should be done instead - but it seems to be very a combinatory hell.
+> diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
+> @@ -23,6 +23,8 @@ buildPythonPackage rec {
+>    checkInputs = [ pytest nose ];
+>    propagatedBuildInputs = [ ipython jupyter_client traitlets tornado ];
+>  
+> +  patches = [ ./ipykernel_writable_temp.patch ];
 
-Maybe we should limit the pam module to only allow one external pam module (sssd/ldap/oslogin/kerberos) to be active, and check configuration for them?
+```suggestion
+  # https://github.com/ipython/ipykernel/pull/377
+  patches = [ 
+    (fetchpatch { 
+      url = "https://github.com/ipython/ipykernel/commit/a3bf849dbd368a1826deb9dfc94c2bd3e5ed04fe.patch"; 
+      sha256 = "...";
+    })
+  ];
+```
+
+and add `fetchpatch` to the header.
