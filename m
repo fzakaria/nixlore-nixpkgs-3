@@ -1,26 +1,53 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.48.2_=E2=86=92_0.49.0?=
-Date: Wed, 12 Dec 2018 09:13:30 +0000
-Message-ID: <51890.rc240931208@nixpkgs.nixlore.dev>
-In-Reply-To: <51890.patch.414ea0a10ef9@nixpkgs.nixlore.dev>
-References: <51890@nixpkgs.nixlore.dev> <51890.patch.414ea0a10ef9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] luigi: enable local modules discovery
+Date: Wed, 12 Dec 2018 09:15:23 +0000
+Message-ID: <51901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51890#discussion_r240931208
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/fix-rpath.patch b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
-> @@ -1,27 +1,18 @@
->  --- a/mesonbuild/compilers/compilers.py
->  +++ b/mesonbuild/compilers/compilers.py
-> -@@ -1112,6 +1112,8 @@
-> -         for p in rpath_paths:
-> -             if p == from_dir:
-> -                 relative = '' # relpath errors out in this case
-> -+            elif os.path.isabs(p):
-> -+                relative = p # These can be outside of build dir.
+Currently, local module discovery is broken with luigi installed from
+this derivation.
 
-If anyone is wondering. this behavior is now upstream.
+In the documentation, you can see the following command line syntax
+used:
+```
+luigi --module module_name ...
+```
+However, currently this will result in an error:
+```
+ModuleNotFoundError: No module named 'module_name'
+```
+However, if the call is prepended with this:
+```
+PYTHONPATH=.:$PYTHONPATH
+```
+then it will work as expected.
+
+This patch makes this the default behaviour.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51901
+base-commit: 812805110b2f4d8cab24cdaad08ac133f5464fe1
