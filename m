@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simavr: work on macOS
-Date: Wed, 12 Dec 2018 02:36:59 +0000
-Message-ID: <51880.merged.1544582219@nixpkgs.nixlore.dev>
-In-Reply-To: <51880@nixpkgs.nixlore.dev>
-References: <51880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lvm2: 2.02.177 -> 2.03.01
+Date: Wed, 12 Dec 2018 03:24:33 +0000
+Message-ID: <51756.c446448236@nixpkgs.nixlore.dev>
+In-Reply-To: <51756@nixpkgs.nixlore.dev>
+References: <51756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51880
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-446448236
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 465a5e1d97bf97cd771354a1a3a220b6d3243bf1.
+:+1: do you want to file a patch for this? (feel free to ping me then, I can test and merge this for you then :))
