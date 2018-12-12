@@ -1,40 +1,41 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] gdb: fix cross-build
-Date: Wed, 12 Dec 2018 00:59:47 +0000
-Message-ID: <51893.patch.e4556c275cf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] valgrind: fix cross-build
+Date: Wed, 12 Dec 2018 00:59:48 +0000
+Message-ID: <51893.patch.c6d83f297df6@nixpkgs.nixlore.dev>
 In-Reply-To: <51893@nixpkgs.nixlore.dev>
 References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/e4556c275cf24811fe14f64dda2e77133f868688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/c6d83f297df6e92e585cf3c583899dfb096aa73b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/gdb/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/tools/analysis/valgrind/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 29942bb2fc4d..fa4bb3475938 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -1,7 +1,7 @@
- { stdenv
+diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+index ca8d64f91327..3927361903c6 100644
+--- a/pkgs/development/tools/analysis/valgrind/default.nix
++++ b/pkgs/development/tools/analysis/valgrind/default.nix
+@@ -11,15 +11,15 @@ stdenv.mkDerivation rec {
+   # autoreconfHook is needed to pick up patching of Makefile.am
+   # Remove when the patch no longer applies.
+   patches = [ ./coregrind-makefile-race.patch ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  # Perl is needed for `cg_annotate'.
++  nativeBuildInputs = [ autoreconfHook perl ];
  
- # Build time
--, fetchurl, fetchpatch, pkgconfig, perl, texinfo, setupDebugInfoDirs
-+, fetchurl, fetchpatch, pkgconfig, perl, texinfo, setupDebugInfoDirs, buildPackages
+   outputs = [ "out" "dev" "man" "doc" ];
  
- # Run time
- , ncurses, readline, gmp, mpfr, expat, zlib, dejagnu
-@@ -49,6 +49,8 @@ stdenv.mkDerivation rec {
+   hardeningDisable = [ "stackprotector" ];
  
-   propagatedNativeBuildInputs = [ setupDebugInfoDirs ];
+-  # Perl is needed for `cg_annotate'.
+   # GDB is needed to provide a sane default for `--db-command'.
+-  buildInputs = [ perl gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
++  buildInputs = [ gdb ]  ++ stdenv.lib.optionals (stdenv.isDarwin) [ bootstrap_cmds xnu ];
  
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
    enableParallelBuilding = true;
- 
-   # darwin build fails with format hardening since v7.12
+   separateDebugInfo = stdenv.isLinux;
