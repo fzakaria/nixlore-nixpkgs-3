@@ -1,43 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] libmilter: fix cross-build
-Date: Wed, 12 Dec 2018 00:59:43 +0000
-Message-ID: <51893.patch.c3e967dc35df@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] platform.emulator: fix non-x86 systems
+Date: Wed, 12 Dec 2018 00:59:44 +0000
+Message-ID: <51893.patch.554851e68924@nixpkgs.nixlore.dev>
 In-Reply-To: <51893@nixpkgs.nixlore.dev>
 References: <51893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/c3e967dc35df430bfe07a2df1be5af1d4ac7a389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51893/commits/554851e689245b04e79dd0371465d13cdf057a0f
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libmilter/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ lib/systems/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libmilter/default.nix b/pkgs/development/libraries/libmilter/default.nix
-index 7e3c45634d9e..aa606e2a177e 100644
---- a/pkgs/development/libraries/libmilter/default.nix
-+++ b/pkgs/development/libraries/libmilter/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/lib
-     cd libmilter
-     cat > a.m4 <<EOF
-+      define(\`confCC', \`$CC')
-+      define(\`confAR', \`$AR')
-       define(\`confEBINDIR', \`$out/libexec')
-       define(\`confINCLUDEDIR', \`$out/include')
-       define(\`confLIBDIR', \`$out/lib')
-@@ -29,9 +31,9 @@ stdenv.mkDerivation rec {
-     sh Build -f ./a.m4
-   '';
- 
--  patches = [ ./install.patch ./sharedlib.patch];
-+  patches = [ ./install.patch ./sharedlib.patch ];
- 
--  buildInputs = [ m4 ];
-+  nativeBuildInputs = [ m4 ];
- 
-   meta = with stdenv.lib; {
-     description = "Sendmail Milter mail filtering API library";
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index 25df5e174069..9b25052ab88d 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -98,7 +98,7 @@ rec {
+       in
+         if final.parsed.kernel.name == pkgs.stdenv.hostPlatform.parsed.kernel.name &&
+            (final.parsed.cpu.name == pkgs.stdenv.hostPlatform.parsed.cpu.name ||
+-            (final.platform.isi686 && pkgs.stdenv.hostPlatform.isx86_64))
++            (final.isi686 && pkgs.stdenv.hostPlatform.isx86_64))
+         then pkgs.runtimeShell
+         else if final.isWindows
+         then "${wine}/bin/${wine-name}"
