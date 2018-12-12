@@ -1,22 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bibata-cursors: 0.4.1
-Date: Wed, 12 Dec 2018 15:56:45 +0000
-Message-ID: <51871.rc241072598@nixpkgs.nixlore.dev>
-In-Reply-To: <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
-References: <51871@nixpkgs.nixlore.dev> <51871.patch.25d9ce2360b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql55: 5.5.60 -> 5.5.62
+Date: Wed, 12 Dec 2018 16:02:29 +0000
+Message-ID: <51909.c446640775@nixpkgs.nixlore.dev>
+In-Reply-To: <51909@nixpkgs.nixlore.dev>
+References: <51909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51871#discussion_r241072598
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51909#issuecomment-446640775
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-> @@ -0,0 +1,41 @@
-> +{ fetchFromGitHub, gksu, gnome-themes-extra, inkscape, pkgs, stdenv, xcursorgen }:
-
-```suggestion
-{ fetchFromGitHub, gnome-themes-extra, inkscape, stdenv, xcursorgen }:
-```
-Now that you don't need to scope `gksu` anymore. And `pkgs` is not used
+Should probably be marked as broken on aarch64. (Unless you feel like fixing it! https://bugs.mysql.com/bug.php?id=62769 looks like it might be relevant.)
