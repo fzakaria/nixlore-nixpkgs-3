@@ -1,44 +1,45 @@
 From: "Bob van der Linden" <bobvanderlinden@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/46] nixos/xrdp: /var/run -> /run
-Date: Wed, 12 Dec 2018 17:48:22 +0000
-Message-ID: <51918.patch.323e8ef37549@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/46] nixos/cups: /var/run -> /run
+Date: Wed, 12 Dec 2018 17:48:23 +0000
+Message-ID: <51918.patch.0cf1944c36de@nixpkgs.nixlore.dev>
 In-Reply-To: <51918@nixpkgs.nixlore.dev>
 References: <51918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918/commits/323e8ef37549c2cff1412c384858fc6e78d64c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918/commits/0cf1944c36de87a3fb231adec090bea595092f94
 X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/xrdp.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/printing/cupsd.nix | 2 +-
+ nixos/tests/printing.nix                  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
-index cc18f6d0064c..b7dd1c5d99dd 100644
---- a/nixos/modules/services/networking/xrdp.nix
-+++ b/nixos/modules/services/networking/xrdp.nix
-@@ -17,7 +17,7 @@ let
-     chmod +x $out/startwm.sh
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index 854c76cc0a16..9e9bdedff126 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -74,7 +74,7 @@ let
+     ${concatMapStrings (addr: ''
+       Listen ${addr}
+     '') cfg.listenAddresses}
+-    Listen /var/run/cups/cups.sock
++    Listen /run/cups/cups.sock
  
-     substituteInPlace $out/xrdp.ini \
--      --replace "#rsakeys_ini=" "rsakeys_ini=/var/run/xrdp/rsakeys.ini" \
-+      --replace "#rsakeys_ini=" "rsakeys_ini=/run/xrdp/rsakeys.ini" \
-       --replace "certificate=" "certificate=${cfg.sslCert}" \
-       --replace "key_file=" "key_file=${cfg.sslKey}" \
-       --replace LogFile=xrdp.log LogFile=/dev/null \
-@@ -132,9 +132,9 @@ in
-             chown root:xrdp ${cfg.sslKey} ${cfg.sslCert}
-             chmod 440 ${cfg.sslKey} ${cfg.sslCert}
-           fi
--          if [ ! -s /var/run/xrdp/rsakeys.ini ]; then
--            mkdir -p /var/run/xrdp
--            ${cfg.package}/bin/xrdp-keygen xrdp /var/run/xrdp/rsakeys.ini
-+          if [ ! -s /run/xrdp/rsakeys.ini ]; then
-+            mkdir -p /run/xrdp
-+            ${cfg.package}/bin/xrdp-keygen xrdp /run/xrdp/rsakeys.ini
-           fi
-         '';
-         serviceConfig = {
+     SetEnv PATH /var/lib/cups/path/lib/cups/filter:/var/lib/cups/path/bin
+ 
+diff --git a/nixos/tests/printing.nix b/nixos/tests/printing.nix
+index f009a7c706ee..e8702c1ffbf1 100644
+--- a/nixos/tests/printing.nix
++++ b/nixos/tests/printing.nix
+@@ -42,7 +42,7 @@ import ./make-test.nix ({pkgs, ... }: {
+       # check local encrypted connections work without error
+       $client->succeed("lpstat -E -r") =~ /scheduler is running/ or die;
+       # Test that UNIX socket is used for connections.
+-      $client->succeed("lpstat -H") =~ "/var/run/cups/cups.sock" or die;
++      $client->succeed("lpstat -H") =~ "/run/cups/cups.sock" or die;
+       # Test that HTTP server is available too.
+       $client->succeed("curl --fail http://localhost:631/");
+       $client->succeed("curl --fail http://server:631/");
