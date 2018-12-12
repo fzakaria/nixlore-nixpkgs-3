@@ -1,27 +1,34 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bibata-cursors: 0.4.1
-Date: Wed, 12 Dec 2018 11:58:32 +0000
-Message-ID: <51871.rc240986403@nixpkgs.nixlore.dev>
-In-Reply-To: <51871.rc240982843@nixpkgs.nixlore.dev>
-References: <51871@nixpkgs.nixlore.dev> <51871.rc240982843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mysql55: 5.5.60 -> 5.5.62
+Date: Wed, 12 Dec 2018 12:05:52 +0000
+Message-ID: <51909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51871#discussion_r240986403
-X-GitHub-Login: rawkode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51909
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/bibata-cursors/default.nix b/pkgs/data/icons/bibata-cursors/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "KaizIqbal";
-> +    repo = "Bibata_Cursor";
-> +    rev = "v${version}";
-> +    sha256 = "14gvpjp4gv0m59qr8wls7xs5yjx5llldyzack5kg5cg2mzk2nsml";
-> +  };
-> +
-> +  shellHook = ''
+###### Motivation for this change
+Update mysql55 to ver 5.5.62
 
-The installer script for this package tries to run `gksu chmod +x` on a file, which isn't needed. So I override it with a blank alias.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51909
+base-commit: e12009f390d368c83635ccf32cf918ba1c69b099
