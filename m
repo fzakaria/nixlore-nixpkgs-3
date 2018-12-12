@@ -1,23 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/46] tree-wide: nixos: /var/run -> /run
-Date: Wed, 12 Dec 2018 20:19:25 +0000
-Message-ID: <51918.rc241170955@nixpkgs.nixlore.dev>
-In-Reply-To: <51918.rc241146529@nixpkgs.nixlore.dev>
-References: <51918@nixpkgs.nixlore.dev> <51918.rc241146529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Gnome 3.30.3
+Date: Wed, 12 Dec 2018 20:27:29 +0000
+Message-ID: <51889.merged.1544646449@nixpkgs.nixlore.dev>
+In-Reply-To: <51889@nixpkgs.nixlore.dev>
+References: <51889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#discussion_r241170955
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51889
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
-> @@ -94,7 +94,7 @@ in stdenv.mkDerivation rec {
->    doCheck = false; # requires /sys, the net
->  
->    preInstall = ''
-> -    installFlagsArray=( "sysconfdir=$out/etc" "localstatedir=$out/var" "runstatedir=$out/var/run" )
-> +    installFlagsArray=( "sysconfdir=$out/etc" "localstatedir=$out/var" "runstatedir=/run" )
-
-Keeping the old code in mind, your comment makes sense. However, I do wonder whether `runstatedir` should just be `/run` instead of `$out/run`.
+Merged into master as 25ab74f853a829a691f937f74659d28aacc24d03.
