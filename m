@@ -1,28 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftclient: init at 3.6.0
-Date: Wed, 12 Dec 2018 09:11:34 +0000
-Message-ID: <51815.rc240930605@nixpkgs.nixlore.dev>
-In-Reply-To: <51815.rc240251550@nixpkgs.nixlore.dev>
-References: <51815@nixpkgs.nixlore.dev> <51815.rc240251550@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_meson:_0.48.2_=E2=86=92_0.49.0?=
+Date: Wed, 12 Dec 2018 09:13:30 +0000
+Message-ID: <51890.rc240931208@nixpkgs.nixlore.dev>
+In-Reply-To: <51890.patch.414ea0a10ef9@nixpkgs.nixlore.dev>
+References: <51890@nixpkgs.nixlore.dev> <51890.patch.414ea0a10ef9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51815#discussion_r240930605
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51890#discussion_r240931208
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/swiftclient/default.nix b/pkgs/tools/admin/swiftclient/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0sv6z72zdwzwdjng0djk3l2maryn9pz3khf69yq5ig2ycz8hh0qv";
-> +  };
-> +
-> +  propagatedBuildInputs = [ requests six pbr ];
-> +
-> +  doCheck = false;
+> diff --git a/pkgs/development/tools/build-managers/meson/fix-rpath.patch b/pkgs/development/tools/build-managers/meson/fix-rpath.patch
+> @@ -1,27 +1,18 @@
+>  --- a/mesonbuild/compilers/compilers.py
+>  +++ b/mesonbuild/compilers/compilers.py
+> -@@ -1112,6 +1112,8 @@
+> -         for p in rpath_paths:
+> -             if p == from_dir:
+> -                 relative = '' # relpath errors out in this case
+> -+            elif os.path.isabs(p):
+> -+                relative = p # These can be outside of build dir.
 
-I see. Can you add a comment with which ones are not in nixpkgs? 
-That way someone could package them in the future if they wanted to enable tests for this.
+If anyone is wondering. this behavior is now upstream.
