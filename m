@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cool-retro-term: fix on darwin
-Date: Wed, 12 Dec 2018 17:53:23 +0000
-Message-ID: <51830.merged.1544637203@nixpkgs.nixlore.dev>
-In-Reply-To: <51830@nixpkgs.nixlore.dev>
-References: <51830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.topicons-plus: 21 -> 22
+Date: Wed, 12 Dec 2018 18:01:25 +0000
+Message-ID: <51910.c446683593@nixpkgs.nixlore.dev>
+In-Reply-To: <51910@nixpkgs.nixlore.dev>
+References: <51910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51830
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51910#issuecomment-446683593
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 007dfa8adcdb86c1442eeb07bc65416ec01d8e6f.
+News: https://github.com/phocean/TopIcons-plus/releases/tag/22
+
+cc @emanueleperuffo
