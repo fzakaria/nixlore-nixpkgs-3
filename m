@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgsStatic for 18.09
-Date: Thu, 13 Dec 2018 19:34:08 +0000
-Message-ID: <51957.c447092507@nixpkgs.nixlore.dev>
-In-Reply-To: <51957@nixpkgs.nixlore.dev>
-References: <51957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heaptrack: wrap GUI for QT plugins
+Date: Thu, 13 Dec 2018 19:43:58 +0000
+Message-ID: <51597.c447095740@nixpkgs.nixlore.dev>
+In-Reply-To: <51597@nixpkgs.nixlore.dev>
+References: <51597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51957#issuecomment-447092507
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597#issuecomment-447095740
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is missing a patch for portable libsystem
+@GrahamcOfBorg build heaptrack
