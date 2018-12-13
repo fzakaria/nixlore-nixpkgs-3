@@ -1,31 +1,46 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.coqprime: enable for Coq 8.9
-Date: Thu, 13 Dec 2018 09:37:40 +0000
-Message-ID: <51934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.coqprime: enable for Coq 8.9
+Date: Thu, 13 Dec 2018 09:37:41 +0000
+Message-ID: <51934.patch.6d3019640ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <51934@nixpkgs.nixlore.dev>
+References: <51934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51934/commits/6d3019640ea6242ee3a6d0b4382d2324c125fb1c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/coqprime/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51934
-base-commit: 113a7562fed2353cfd49d89b899fa363acb19834
+diff --git a/pkgs/development/coq-modules/coqprime/default.nix b/pkgs/development/coq-modules/coqprime/default.nix
+index 54cb7c50e407..191812b3f2eb 100644
+--- a/pkgs/development/coq-modules/coqprime/default.nix
++++ b/pkgs/development/coq-modules/coqprime/default.nix
+@@ -1,16 +1,19 @@
+ { stdenv, fetchFromGitHub, coq, bignums }:
+ 
+ let params =
++  let v_8_8 = {
++      version = "8.8";
++      sha256 = "075yjczk79pf1hd3lgdjiz84ilkzfxjh18lgzrhhqp7d3kz5lxp5";
++    };
++  in
+   {
+     "8.7" = {
+       version = "8.7.2";
+       sha256 = "15zlcrx06qqxjy3nhh22wzy0rb4npc8l4nx2bbsfsvrisbq1qb7k";
+     };
+-    "8.8" = {
+-      version = "8.8";
+-      sha256 = "075yjczk79pf1hd3lgdjiz84ilkzfxjh18lgzrhhqp7d3kz5lxp5";
++    "8.8" = v_8_8;
++    "8.9" = v_8_8;
+     };
+-  };
+   param = params."${coq.coq-version}"
+ ; in
+ 
