@@ -1,45 +1,33 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "guibou" <guibou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime: add new download url
-Date: Thu, 13 Dec 2018 16:17:24 +0000
-Message-ID: <51949.patch.dcb5c0cd823a@nixpkgs.nixlore.dev>
-In-Reply-To: <51949@nixpkgs.nixlore.dev>
-References: <51949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix english in stdenv.xml
+Date: Thu, 13 Dec 2018 16:24:14 +0000
+Message-ID: <51950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51949/commits/dcb5c0cd823a1a57467a72ceb0cd7c8185ec8534
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51950
+X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old one gave a 404. I left it there for if it ever comes back
----
- pkgs/applications/editors/sublime/2/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/sublime/2/default.nix b/pkgs/applications/editors/sublime/2/default.nix
-index 11724d9802a5..24639f3bfd46 100644
---- a/pkgs/applications/editors/sublime/2/default.nix
-+++ b/pkgs/applications/editors/sublime/2/default.nix
-@@ -9,13 +9,19 @@ stdenv.mkDerivation rec {
-     if stdenv.hostPlatform.system == "i686-linux" then
-       fetchurl {
-         name = "sublimetext-2.0.2.tar.bz2";
--        url = http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2.tar.bz2;
-+        url = [
-+          http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2.tar.bz2
-+          https://download.sublimetext.com/Sublime%20Text%202.0.2.tar.bz2
-+        ];
-         sha256 = "026g5mppk28lzzzn9ibykcqkrd5msfmg0sc0z8w8jd7v3h28wcq7";
-       }
-     else
-       fetchurl {
-         name = "sublimetext-2.0.2.tar.bz2";
--        url = http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2%20x64.tar.bz2;
-+        url = [
-+          http://c758482.r82.cf2.rackcdn.com/Sublime%20Text%202.0.2.tar.bz2
-+          https://download.sublimetext.com/Sublime%20Text%202.0.2%20x64.tar.bz2
-+        ];
-         sha256 = "115b71nbv9mv8cz6bkjwpbdf2ywnjc1zy2d3080f6ck4sqqfvfh1";
-       };
-   buildCommand = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51950
+base-commit: 3d4cb55b718cfab054e86e864c90220d040d1935
