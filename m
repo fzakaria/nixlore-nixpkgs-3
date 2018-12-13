@@ -1,71 +1,42 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] zlib: clean up static/shared distincion
-Date: Thu, 13 Dec 2018 19:24:20 +0000
-Message-ID: <51957.patch.a8e0694993a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ncurses: make shared linking optinoal
+Date: Thu, 13 Dec 2018 19:24:21 +0000
+Message-ID: <51957.patch.3170d617ef76@nixpkgs.nixlore.dev>
 In-Reply-To: <51957@nixpkgs.nixlore.dev>
 References: <51957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51957/commits/a8e0694993a561483e6b28d745367d04a0772600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51957/commits/3170d617ef7618a27cacf2eabac3ce3ea9d5a7c4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is kind of a mess, but basically:
+when enableShared = false, we set --without-shared flag.
 
-- static=true, shared=true means to build statically but move it to
-  the static output
-- static=true, shared=false means to build statically and leave it in
-  the main output
-- static=false, shared=true means to not build static at all
-
-Confusingly, the old default was static=true, shared=true even though
-static=false? Still can’t figure out what was meant by that.
-
-(cherry picked from commit e999def1597de9d03a35cfa6b62277adb0e9a7ad)
+(cherry picked from commit 53a67891ab1fefd3aceed07f173cdd33f549fc70)
 ---
- pkgs/development/libraries/zlib/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/ncurses/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index d348f877f722..735a92bd370a 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , fetchurl
--, static ? false
-+, static ? true
-+, shared ? true
- }:
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index 6293efcca8b2..56727f5a5d83 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -4,6 +4,7 @@
+ , mouseSupport ? false
+ , unicode ? true
+ , enableStatic ? stdenv.hostPlatform.useAndroidPrebuilt
++, enableShared ? !enableStatic
+ , withCxx ? !stdenv.hostPlatform.useAndroidPrebuilt
  
- stdenv.mkDerivation (rec {
-@@ -24,13 +25,15 @@ stdenv.mkDerivation (rec {
-       --replace 'ARFLAGS="-o"' 'ARFLAGS="-r"'
-   '';
+ , gpm
+@@ -28,7 +29,7 @@ stdenv.mkDerivation rec {
+   setOutputFlags = false; # some aren't supported
  
--  outputs = [ "out" "dev" "static" ];
-+  outputs = [ "out" "dev" ]
-+    ++ stdenv.lib.optional (shared && static) "static";
-   setOutputFlags = false;
-   outputDoc = "dev"; # single tiny man3 page
- 
--  configureFlags = stdenv.lib.optional (!static) "--shared";
-+  configureFlags = stdenv.lib.optional shared "--shared"
-+                   ++ stdenv.lib.optional (static && !shared) "--static";
- 
--  postInstall = ''
-+  postInstall = stdenv.lib.optionalString (shared && static) ''
-     moveToOutput lib/libz.a "$static"
-   ''
-     # jww (2015-01-06): Sometimes this library install as a .so, even on
-@@ -64,7 +67,7 @@ stdenv.mkDerivation (rec {
-     "PREFIX=${stdenv.cc.targetPrefix}"
-   ] ++ stdenv.lib.optionals (stdenv.hostPlatform.libc == "msvcrt") [
-     "-f" "win32/Makefile.gcc"
--  ] ++ stdenv.lib.optionals (!static) [
-+  ] ++ stdenv.lib.optionals shared [
-     "SHARED_MODE=1"
-   ];
- 
+   configureFlags = [
+-    "--with-shared"
++    (lib.withFeature enableShared "shared")
+     "--without-debug"
+     "--enable-pc-files"
+     "--enable-symlinks"
