@@ -1,15 +1,15 @@
-From: "johanot" <johanot@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.12.3 -> 1.13.1
-Date: Thu, 13 Dec 2018 12:38:53 +0000
-Message-ID: <51896.c446954004@nixpkgs.nixlore.dev>
-In-Reply-To: <51896@nixpkgs.nixlore.dev>
-References: <51896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/xmonad: fix terminal title
+Date: Thu, 13 Dec 2018 13:02:23 +0000
+Message-ID: <51922.merged.1544706143@nixpkgs.nixlore.dev>
+In-Reply-To: <51922@nixpkgs.nixlore.dev>
+References: <51922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51896#issuecomment-446954004
-X-GitHub-Login: johanot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51922
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure. And... Let's get 1.13.1, since it was released just now! :)
+Merged into master as 562b7a7702cf502fa9ac57a888aadf2c55275379.
