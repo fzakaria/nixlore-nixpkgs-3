@@ -1,71 +1,95 @@
 From: "Chris Ostrouchov" <chris.ostrouchov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pagmo2: 2.8 -> 2.9 fix broken package
-Date: Thu, 13 Dec 2018 20:08:38 +0000
-Message-ID: <51959.patch.3eb461dedb76@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pygmo: 2.8 -> 2.9 refactor fix broken package
+Date: Thu, 13 Dec 2018 20:08:39 +0000
+Message-ID: <51959.patch.19d077a157ca@nixpkgs.nixlore.dev>
 In-Reply-To: <51959@nixpkgs.nixlore.dev>
 References: <51959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959/commits/3eb461dedb762289f3d5c9aa029cfc36a4b7f3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959/commits/19d077a157caabb65133e48fbd109e94932ffab3
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-corrects the library nlopt location as well.
+Introduce a `pagmo2WithPython` which overrides the pagmo2 expression
+and enables the pygmo build. Then hand it over to `buildPythonPackage`
+by making it the src to produce a usable package.
 ---
- pkgs/development/libraries/pagmo2/default.nix | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ .../python-modules/pygmo/default.nix          | 43 +++++++++++--------
+ 1 file changed, 24 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/libraries/pagmo2/default.nix b/pkgs/development/libraries/pagmo2/default.nix
-index c680efa95f89..842fae5ea938 100644
---- a/pkgs/development/libraries/pagmo2/default.nix
-+++ b/pkgs/development/libraries/pagmo2/default.nix
-@@ -11,32 +11,34 @@
+diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+index 2500121dc9e6..30e4444f5527 100644
+--- a/pkgs/development/python-modules/pygmo/default.nix
++++ b/pkgs/development/python-modules/pygmo/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , fetchFromGitHub
+ , buildPythonPackage
+-, cmake
+ , eigen
+ , nlopt
+ , ipopt
+@@ -11,38 +10,44 @@
+ , cloudpickle
+ , ipyparallel
+ , numba
++, python
+ }:
  
- stdenv.mkDerivation rec {
-   name = "pagmo2-${version}";
+-buildPythonPackage rec {
++let
++  propagatedBuildInputs = [ numpy cloudpickle ipyparallel numba ];
++
++  pagmo2WithPython = pagmo2.overrideAttrs (oldAttrs: {
++    cmakeFlags = oldAttrs.cmakeFlags ++ [
++      "-DPAGMO_BUILD_PYGMO=yes"
++      "-DPAGMO_BUILD_PAGMO=no"
++      "-DPagmo_DIR=${pagmo2}"
++    ];
++    buildInputs = [ eigen nlopt ipopt boost pagmo2 ] ++ propagatedBuildInputs;
++    postInstall = ''
++      mv wheel $out
++    '';
++  });
++
++in buildPythonPackage rec {
+   pname = "pygmo";
 -  version = "2.8";
-+  version = "2.9";
++  version = pagmo2WithPython.version;
  
-   src = fetchFromGitHub {
-      owner = "esa";
-      repo = "pagmo2";
-      rev = "v${version}";
+-  src = fetchFromGitHub {
+-     owner = "esa";
+-     repo = "pagmo2";
+-     rev = "v${version}";
 -     sha256 = "1xwxamcn3fkwr62jn6bkanrwy0cvsksf75hfwx4fvl56awnbz41z";
-+     sha256 = "0al2i59m5qr83wz5n5408zvys0b3mc40rszf0l5b9a0gp1axj400";
-   };
+-  };
++  inherit propagatedBuildInputs;
  
--  buildInputs = [ cmake eigen nlopt ipopt boost ];
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ eigen nlopt ipopt boost ];
+-  buildInputs = [ cmake eigen nlopt ipopt boost pagmo2 ];
+-  propagatedBuildInputs = [ numpy cloudpickle ipyparallel numba ];
++  src = pagmo2WithPython;
  
--  preBuild = ''
--    cp -r $src/* .
--  '';
-+  cmakeFlags = [
-+    "-DPAGMO_BUILD_TESTS=no"
-+    "-DPAGMO_WITH_EIGEN3=yes"
-+    "-DPAGMO_WITH_NLOPT=yes"
-+    "-DNLOPT_LIBRARY=${nlopt}/lib/libnlopt.so"
-+    "-DPAGMO_WITH_IPOPT=yes"
-+    "-DCMAKE_CXX_FLAGS='-fuse-ld=gold'"
-+  ];
- 
--  cmakeFlags = [ "-DPAGMO_BUILD_TESTS=no"
--                 "-DPAGMO_WITH_EIGEN3=yes" "-DPAGMO_WITH_NLOPT=yes"
--                 "-DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so" "-DPAGMO_WITH_IPOPT=yes"
--                 "-DCMAKE_CXX_FLAGS='-fuse-ld=gold'" ];
+   preBuild = ''
+-    cp -v -r $src/* .
+-    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
 -
--  # All but one test pass skip for now (tests also take about 30 min to compile)
-+  # tests pass but take 30+ minutes
+-    make install
+-    mv $out/lib/python*/site-packages/pygmo wheel
++    mv ${python.sitePackages}/pygmo wheel
+     cd wheel
+   '';
+ 
+   # dont do tests
    doCheck = false;
  
 -  meta = {
-+  meta = with stdenv.lib; {
++  meta = with lib; {
+     description = "Parallel optimisation for Python";
      homepage = https://esa.github.io/pagmo2/;
-     description = "Scientific library for massively parallel optimization";
--    license = stdenv.lib.licenses.gpl3Plus;
+-    license = lib.licenses.gpl3Plus;
+-    maintainers = with lib.maintainers; [ costrouc ];
 +    license = licenses.gpl3Plus;
 +    maintainers = [ maintainers.costrouc ];
    };
