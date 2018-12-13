@@ -1,17 +1,34 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R: update CRAN package set
-Date: Thu, 13 Dec 2018 17:08:14 +0000
-Message-ID: <51916.c447046336@nixpkgs.nixlore.dev>
-In-Reply-To: <51916@nixpkgs.nixlore.dev>
-References: <51916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 5.4.1 -> 5.4.2
+Date: Thu, 13 Dec 2018 17:10:34 +0000
+Message-ID: <51953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51916#issuecomment-447046336
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51953
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, that makes sense. 
+###### Motivation for this change
+[Patch release](https://github.com/grafana/grafana/releases/tag/v5.4.2) with some bugfixes.
 
-I don't think it would be very hard to come up with a reasonable whitelist. Perhaps the tidyverse + the X number of packages that have the highest number of reverse dependencies? Perhaps a few select others too based on the amount of compile time? `rstan` is one package (for me) that is annoying to compile locally because of the amount of time it takes.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51953
+base-commit: c301779be3ea179aa89767240f3eb06d657d873e
