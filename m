@@ -1,39 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-artwork: make wallpapers available to KDE
-Date: Thu, 13 Dec 2018 04:31:31 +0000
-Message-ID: <51926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-artwork: make wallpapers available to KDE
+Date: Thu, 13 Dec 2018 04:31:32 +0000
+Message-ID: <51926.patch.1572e1f72290@nixpkgs.nixlore.dev>
+In-Reply-To: <51926@nixpkgs.nixlore.dev>
+References: <51926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51926/commits/1572e1f72290abb63e2a175d9c5091754bf5c0d7
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We have some nice and clean wallpapers in https://github.com/NixOS/nixos-artwork - this PR makes them available to KDE when you right-click and choose "Configure Desktop".
-
-If they aren't installed, they're not available either so the closure size impact is 0.
-
-I haven't run the plasma tests yet but it works here.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/nixos-artwork/wallpapers.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51926
-base-commit: 47f008676fe3b77b9c8edda54db621a0dc16dd8e
+diff --git a/pkgs/data/misc/nixos-artwork/wallpapers.nix b/pkgs/data/misc/nixos-artwork/wallpapers.nix
+index 648b4f1dd960..50f874baa4ae 100644
+--- a/pkgs/data/misc/nixos-artwork/wallpapers.nix
++++ b/pkgs/data/misc/nixos-artwork/wallpapers.nix
+@@ -11,6 +11,15 @@ let
+       installPhase = ''
+         mkdir -p $out/share/artwork/gnome
+         ln -s $src $out/share/artwork/gnome/${src.name}
++
++        # KDE
++        mkdir -p $out/share/wallpapers/${name}/contents/images
++        ln -s $src $out/share/wallpapers/${name}/contents/images/${src.name}
++        cat >>$out/share/wallpapers/${name}/metadata.desktop <<_EOF
++[Desktop Entry]
++Name=${name}
++X-KDE-PluginInfo-Name=${name}
++_EOF
+       '';
+ 
+       meta = with stdenv.lib; {
