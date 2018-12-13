@@ -1,17 +1,20 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Allow the use to pass extraBuildMk to append to mk/build.mk
-Date: Thu, 13 Dec 2018 16:49:43 +0000
-Message-ID: <51927.c447039879@nixpkgs.nixlore.dev>
-In-Reply-To: <51927@nixpkgs.nixlore.dev>
-References: <51927@nixpkgs.nixlore.dev>
+Subject: GHC & LLVM versions
+Date: Thu, 13 Dec 2018 16:51:14 +0000
+Message-ID: <51952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51927#issuecomment-447039879
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51952
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There appears to be no sane way currently to add custom stuff to `mk/build.mk`.
+There are at least two places where llvmPackages defined: in compiler (ghc) definition
+ and in per-compiler package configuration. They may be different by accident.
 
-You can append code to `preConfigure` that modifies that file, i.e. by means of  `overrideDerivation`. There might be other ways, too, I haven't thought about this much.
+For example `self.llvmPackages` and `self.ghc.llvmPackages` may be different:
+in https://github.com/NixOS/nixpkgs/blob/8e11a25d5f58bc40d90578f767140ae3bff3beaf/pkgs/development/haskell-modules/configuration-ghc-8.6.x.nix LLVM is set to version 5, while each GHC version has LLVM version defined in another place.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51952
