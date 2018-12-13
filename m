@@ -1,19 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cryptix" <cryptix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.attr.out contains no libraries
-Date: Thu, 13 Dec 2018 18:47:38 +0000
-Message-ID: <51923.c447077370@nixpkgs.nixlore.dev>
-In-Reply-To: <51923@nixpkgs.nixlore.dev>
-References: <51923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systrayhelper: 0.0.4 -> 0.0.5
+Date: Thu, 13 Dec 2018 18:50:47 +0000
+Message-ID: <51652.c447078351@nixpkgs.nixlore.dev>
+In-Reply-To: <51652@nixpkgs.nixlore.dev>
+References: <51652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51923#issuecomment-447077370
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51652#issuecomment-447078351
+X-GitHub-Login: cryptix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentoo has a shim for attr/xattr.h:
+@rasendubi: indeed an oversight, thanks! 
 
-https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-apps/attr/files/xattr-shim.h
-
-You can also try bumping acl to v2.2.53.
+I'll try to add the ffmpeg record mechanics in pre/postCheckHook so that I can use them through an override from the source.
