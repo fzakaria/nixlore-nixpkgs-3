@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fbreader: 0.99.4 -> 0.99.6, switch to fetchFromGitHub, add more build options
-Date: Sun, 09 Dec 2018 09:35:18 +0000
-Message-ID: <45840.c445523125@nixpkgs.nixlore.dev>
-In-Reply-To: <45840@nixpkgs.nixlore.dev>
-References: <45840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: use python3Packages
+Date: Thu, 13 Dec 2018 02:57:13 +0000
+Message-ID: <45789.c446825001@nixpkgs.nixlore.dev>
+In-Reply-To: <45789@nixpkgs.nixlore.dev>
+References: <45789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45840#issuecomment-445523125
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45789#issuecomment-446825001
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does now; see 1970a4cd.
+#45890 was merged a while ago, so this can be closed
