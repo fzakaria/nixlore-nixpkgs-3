@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Rust cross compilation
-Date: Thu, 13 Dec 2018 08:52:24 +0000
-Message-ID: <50866.c446889514@nixpkgs.nixlore.dev>
-In-Reply-To: <50866@nixpkgs.nixlore.dev>
-References: <50866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dune/jbuilder: 1.0.1 -> 1.5.1
+Date: Thu, 13 Dec 2018 13:46:41 +0000
+Message-ID: <50997.c446973653@nixpkgs.nixlore.dev>
+In-Reply-To: <50997@nixpkgs.nixlore.dev>
+References: <50997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50866#issuecomment-446889514
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50997#issuecomment-446973653
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried a few things out and https://github.com/Ericson2314/nixpkgs/tree/rust-cross is what I came up with. (Caviat I think hashes should be the same but just made sure `rustc` evaluated). Hope the few comments sort of explain my intent.
+Dune is already in nixpkgs and is already at 1.5.1. I suppose the jbuilder package is mostly provided for compatibility so there is not much point to update it.
