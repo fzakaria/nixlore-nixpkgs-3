@@ -1,15 +1,17 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Spidermonkey cleanup
-Date: Thu, 13 Dec 2018 16:05:53 +0000
-Message-ID: <51942.c447023436@nixpkgs.nixlore.dev>
-In-Reply-To: <51942@nixpkgs.nixlore.dev>
-References: <51942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: update CRAN package set
+Date: Thu, 13 Dec 2018 16:10:58 +0000
+Message-ID: <51916.c447025389@nixpkgs.nixlore.dev>
+In-Reply-To: <51916@nixpkgs.nixlore.dev>
+References: <51916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51942#issuecomment-447023436
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51916#issuecomment-447025389
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default should probably be 38 as 52 and 60 doesn't include a `js` binary (only eg. `js60`). This breaks at least `jsawk`. Alternatively we could add a symlink, but might be safer to just go with 38.
+> I don't think I've ever had any R package substituted.
+
+R packages aren't usually built by Hydra.
