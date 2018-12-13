@@ -1,15 +1,35 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: Remove --menu from wrapper
-Date: Thu, 13 Dec 2018 10:47:32 +0000
-Message-ID: <51935.c446924483@nixpkgs.nixlore.dev>
-In-Reply-To: <51935@nixpkgs.nixlore.dev>
-References: <51935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.fb-re2: init at 1.0.6
+Date: Thu, 13 Dec 2018 10:55:07 +0000
+Message-ID: <51936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51935#issuecomment-446924483
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51936
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By the way, I didn't write the wrapper or anything, and don't know if it's there for some other reason. My guess is it was there for an earlier version of retroarch, or just because the author didn't know explicitly passing it was bad.
+###### Motivation for this change
+
+This dependency will be used by an upcoming PR that adds [grab-site](https://github.com/ludios/grab-site).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51936
+base-commit: 40c02415ae952ce1a2f0853cec8eb09c587084a3
