@@ -1,34 +1,59 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "Fritz Otlinghaus" <fritz.otlinghaus@stuvus.uni-stuttgart.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.x256: init at 0.0.3
-Date: Thu, 13 Dec 2018 15:29:05 +0000
-Message-ID: <51946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.x256: init at 0.0.3
+Date: Thu, 13 Dec 2018 15:29:06 +0000
+Message-ID: <51946.patch.b05489c34b19@nixpkgs.nixlore.dev>
+In-Reply-To: <51946@nixpkgs.nixlore.dev>
+References: <51946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51946/commits/b05489c34b1925c4937ece65775f129c9508d005
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to add the gif-for-cli python app and it needs this as dep
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/x256/default.nix           | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/development/python-modules/x256/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51946
-base-commit: 5e425e22a750bceb0f003cd1c5b652b63be0dac2
+diff --git a/pkgs/development/python-modules/x256/default.nix b/pkgs/development/python-modules/x256/default.nix
+new file mode 100644
+index 000000000000..7e973530af03
+--- /dev/null
++++ b/pkgs/development/python-modules/x256/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv, buildPythonPackage, fetchPypi
++ }:
++
++buildPythonPackage rec {
++  pname = "x256";
++  version = "0.0.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "00g02b9a6jsl377xb5fmxvkjff3lalw21n430a4zalqyv76dnmgq";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Return the nearest xterm 256 color code for rgb inputs.";
++    homepage = https://github.com/magarcia/python-x256;
++    license = licenses.mit;
++    maintainers = with maintainers; [ scriptkiddi ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6b1f1f4b2ef3..b49a3512baa8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17305,6 +17305,8 @@ EOF
+ 
+   simpy = callPackage ../development/python-modules/simpy { };
+ 
++  x256 = callPackage ../development/python-modules/x256 { };
++
+   z3 = (toPythonModule (pkgs.z3.override {
+     inherit python;
+   })).python;
