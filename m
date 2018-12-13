@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kubernetes: fix import path of default nixpkgs
-Date: Thu, 13 Dec 2018 12:05:26 +0000
-Message-ID: <51938.merged.1544702726@nixpkgs.nixlore.dev>
-In-Reply-To: <51938@nixpkgs.nixlore.dev>
-References: <51938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.12.3 -> 1.13.1
+Date: Thu, 13 Dec 2018 12:15:04 +0000
+Message-ID: <51896.c446948039@nixpkgs.nixlore.dev>
+In-Reply-To: <51896@nixpkgs.nixlore.dev>
+References: <51896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51938
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51896#issuecomment-446948039
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a577741583006c2781fba1036a54766af9ff2e3.
+Using v1.13 with the nixos/kubernetes module doesn't work, which I kind of expected. I will look into the details of the required module changes soon.
