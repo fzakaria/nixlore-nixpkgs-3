@@ -1,15 +1,31 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk3: init at 3.0.beta1
-Date: Thu, 13 Dec 2018 09:09:10 +0000
-Message-ID: <51611.merged.1544692150@nixpkgs.nixlore.dev>
-In-Reply-To: <51611@nixpkgs.nixlore.dev>
-References: <51611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coqPackages.coqprime: enable for Coq 8.9
+Date: Thu, 13 Dec 2018 09:37:40 +0000
+Message-ID: <51934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51934
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 113a7562fed2353cfd49d89b899fa363acb19834.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51934
+base-commit: 113a7562fed2353cfd49d89b899fa363acb19834
