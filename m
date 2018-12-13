@@ -1,15 +1,34 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.manhole: init at 1.5.0
-Date: Thu, 13 Dec 2018 11:33:43 +0000
-Message-ID: <51929.c446937175@nixpkgs.nixlore.dev>
-In-Reply-To: <51929@nixpkgs.nixlore.dev>
-References: <51929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/kubernetes: fix import path of default nixpkgs
+Date: Thu, 13 Dec 2018 11:34:39 +0000
+Message-ID: <51938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51929#issuecomment-446937175
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51938
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.manhole python37Packages.manhole
+###### Motivation for this change
+Fix the kubernetes nixos tests
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51938
+base-commit: b64e71e09cf8df9f5b70a04e87dde9f88fe2a773
