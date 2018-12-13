@@ -1,87 +1,75 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Spidermonkey cleanup
-Date: Thu, 13 Dec 2018 14:02:22 +0000
-Message-ID: <51942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] spidermonkey_60: 60.3.0 -> 60.4.0
+Date: Thu, 13 Dec 2018 14:02:23 +0000
+Message-ID: <51942.patch.32a5050e9571@nixpkgs.nixlore.dev>
+In-Reply-To: <51942@nixpkgs.nixlore.dev>
+References: <51942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51942/commits/32a5050e9571861b035d5403b640b5a78366b8fa
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We keep a lot of spidermonkey versions, one which wasn't used at all. The default version was also very old and was only used three places:
-  - jsawk
-  - plowshare
-  - pyload
-
-~I changed the default to ~60~ 38 which didn't break the build of the above packages, though I didn't tested them in any serious fashion~
-
-Changed default to 38 as some dependencies require a `js` binary which 52 and 60 doesn't ship with (could link, but eg. fedora and arch doesn't at least).
-
-###### Things done
-
-Of note:
-- changed default to 38
-- removed 17 and then unused 31
-- upgraded 60.3.0 to 60.4.0 and did some cleanup
-  In particular I turned on `--enable-optimize` this made the build a bit slower, but should hopefully be worth i (it turns on `-O3`). Eg. fedora disabled it a long time ago due to a gcc bug which is no longer with us. I ran up a VM with gnome and tested `gnome-maps` which uses gjs without problems
-- upraded 38.2.1.rc0 to last released 38.8.0, changed from random to url to official mozilla url.
-
-Did a nix-review:
-
-  34 package were build:
-- adapta-gtk-theme
-  - arc-theme
-  - buildah
-  - chrome-gnome-shell
-  - flatpak
-  - flatpak-builder
-  - gnome-builder
-  - gnome3.anjuta
-  - gnome3.gjs
-  - gnome3.gnome-characters
-  - gnome3.gnome-documents
-  - gnome3.gnome-flashback
-  - gnome3.gnome-maps
-  - gnome3.gnome-session
-  - gnome3.gnome-shell
-  - gnome3.gnome-shell-extensions
-  - gnome3.gnome-software
-  - gnome3.gnome-sound-recorder
-  - gnome3.gnome-terminal
-  - gnome3.gnome-tweak-tool
-  - gnome3.gnome-weather
-  - gnome3.gpaste
-  - gnome3.polari
-  - gnome3.pomodoro
-  - gnome3.sushi
-  - gtkpod
-  - jsawk
-  - minishift
-  - ostree
-  - plowshare
-  - pyload
-  - rpm-ostree
-  - skopeo
-  - spidermonkey
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- build with `--enable-optimize`
+- remove unused nspr dependency
+- cleanup a static library (saves ~20mb)
 ---
+ .../interpreters/spidermonkey/60.nix          | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51942
-base-commit: c301779be3ea179aa89767240f3eb06d657d873e
+diff --git a/pkgs/development/interpreters/spidermonkey/60.nix b/pkgs/development/interpreters/spidermonkey/60.nix
+index de65006be95a..1dfaf9a22860 100644
+--- a/pkgs/development/interpreters/spidermonkey/60.nix
++++ b/pkgs/development/interpreters/spidermonkey/60.nix
+@@ -1,16 +1,17 @@
+-{ stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip, which, readline, icu, zlib, nspr }:
++{ stdenv, fetchurl, fetchpatch, autoconf213, pkgconfig, perl, python2, zip
++, which, readline, zlib, icu }:
+ 
+ let
+-  version = "60.3.0";
++  version = "60.4.0";
+ in stdenv.mkDerivation rec {
+   name = "spidermonkey-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/firefox/releases/${version}esr/source/firefox-${version}esr.source.tar.xz";
+-    sha256 = "0qak5gmkx8xm88xgnxdmj4z7sivbbvmg2v029fp9q5ms38cg6rjm";
++    sha256 = "11gzxd82grc3kg1ha4yni6ag6b97n46qycvv6x15s91ziia5hli0";
+   };
+ 
+-  buildInputs = [ readline icu zlib nspr ];
++  buildInputs = [ readline zlib icu ];
+   nativeBuildInputs = [ autoconf213 pkgconfig perl which python2 zip ];
+ 
+   patches = [
+@@ -31,8 +32,6 @@ in stdenv.mkDerivation rec {
+     configureScript=../js/src/configure
+   '';
+ 
+-  # We need the flags specified here for gjs:
+-  # https://gitlab.gnome.org/GNOME/gnome-sdk-images/blob/bc8829439a4f1019d0c56a293ddd84e936fdf9f9/org.gnome.Sdk.json.in#L744
+   configureFlags = [
+     "--with-system-zlib"
+     "--with-system-icu"
+@@ -41,9 +40,18 @@ in stdenv.mkDerivation rec {
+     "--enable-shared-js"
+     "--enable-posix-nspr-emulation"
+     "--disable-jemalloc"
++    # Fedora and Arch disable optimize, but it doesn't seme to be necessary
++    # It turns on -O3 which some gcc version had a problem with:
++    # https://src.fedoraproject.org/rpms/mozjs38/c/761399aba092bcb1299bb4fccfd60f370ab4216e
++    "--enable-optimize"
+     "--enable-release"
+   ];
+ 
++  # Remove unnecessary static lib
++  preFixup = ''
++    rm $out/lib/libjs_static.ajs
++  '';
++
+   enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
