@@ -1,34 +1,50 @@
-From: "rawkode" <rawkode@users.noreply.github.com>
+From: "David McKay" <rawkode@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kind: master -> 0.0.1
-Date: Thu, 13 Dec 2018 20:33:58 +0000
-Message-ID: <51964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kind: master -> 0.0.1
+Date: Thu, 13 Dec 2018 20:33:59 +0000
+Message-ID: <51964.patch.fbabead2646c@nixpkgs.nixlore.dev>
+In-Reply-To: <51964@nixpkgs.nixlore.dev>
+References: <51964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51964/commits/fbabead2646cedcfad37ff5d2a58b9bc4592800b
 X-GitHub-Login: rawkode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Kind have tagged their first release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/kind/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51964
-base-commit: 81eed0f30a5303c7b9db7e1e25eddc4cb28a8ca0
+diff --git a/pkgs/development/tools/kind/default.nix b/pkgs/development/tools/kind/default.nix
+index 25bc79340001..bf73e436fa73 100644
+--- a/pkgs/development/tools/kind/default.nix
++++ b/pkgs/development/tools/kind/default.nix
+@@ -4,14 +4,13 @@ with stdenv.lib;
+ 
+ buildGoPackage rec {
+   name = "kind-${version}";
+-  version = "2018-10-03-${stdenv.lib.strings.substring 0 7 rev}";
+-  rev = "2ae73f8ef93609991b0e47a67825390ceec95b3f";
++  version = "0.0.1";
+ 
+   src = fetchFromGitHub {
+-    rev = rev;
++    rev = "${version}";
+     owner = "kubernetes-sigs";
+     repo = "kind";
+-    sha256 = "0bg3y35sc1c73z4rfq11x1jz340786q91ywm165ri7vx280ffjgh";
++    sha256 = "1jldj864ip8hrk3zhkjifr4gzgc8kxmxxwvklxglymhv8cxc179f";
+   };
+ 
+   goPackagePath = "sigs.k8s.io/kind";
+@@ -20,7 +19,8 @@ buildGoPackage rec {
+   meta = {
+     description = "Kubernetes IN Docker - local clusters for testing Kubernetes";
+     homepage = https://github.com/kubernetes-sigs/kind;
+-    maintainers = with maintainers; [ offline ];
++    maintainers = with maintainers; [ offline rawkode ];
+     license = stdenv.lib.licenses.asl20;
++    platforms = platforms.unix;
+   };
+ }
