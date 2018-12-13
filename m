@@ -1,16 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 7: Allow for specifying an arbitrary list of backends to build
-Date: Thu, 13 Dec 2018 13:43:01 +0000
-Message-ID: <51930.c446972442@nixpkgs.nixlore.dev>
-In-Reply-To: <51930@nixpkgs.nixlore.dev>
-References: <51930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dune: 1.5.1 -> 1.6.2
+Date: Thu, 13 Dec 2018 13:49:11 +0000
+Message-ID: <51941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51930#issuecomment-446972442
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51941
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed cross-compilation of llvm_6 and the build != host build for llvm_7 in this branch: https://github.com/Mic92/nixpkgs/commits/cross-llvm 
-you could cherry-pick/rebase the commits in question.
+###### Motivation for this change
+
+Coq will soon need Dune 1.6.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51941
+base-commit: 2727774ce1e3a9864f467bc2872fd09ba0f61e47
