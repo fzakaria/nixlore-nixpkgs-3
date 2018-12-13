@@ -1,24 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm 7: Allow for specifying an arbitrary list of backends to build
-Date: Thu, 13 Dec 2018 18:32:50 +0000
-Message-ID: <51930.rc241513724@nixpkgs.nixlore.dev>
-In-Reply-To: <51930.rc241366919@nixpkgs.nixlore.dev>
-References: <51930@nixpkgs.nixlore.dev> <51930.rc241366919@nixpkgs.nixlore.dev>
+Subject: Re: pkgsStatic.attr.out contains no libraries
+Date: Thu, 13 Dec 2018 18:47:38 +0000
+Message-ID: <51923.c447077370@nixpkgs.nixlore.dev>
+In-Reply-To: <51923@nixpkgs.nixlore.dev>
+References: <51923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51930#discussion_r241513724
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51923#issuecomment-447077370
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-> @@ -13,7 +13,8 @@
->  , debugVersion ? false
->  , enableManpages ? false
->  , enableSharedLibraries ? true
-> -, enableWasm ? true
-> +, targets ? [ stdenv.hostPlatform stdenv.targetPlatform ]
-> +, enableWasm ? true # TODO fold this into `targets` somehow
+Gentoo has a shim for attr/xattr.h:
 
-Eh I'm fine with how it is now. If anything, this TODO is really for later LLVMs when WASM becomes a stable backend.
+https://gitweb.gentoo.org/repo/gentoo.git/tree/sys-apps/attr/files/xattr-shim.h
+
+You can also try bumping acl to v2.2.53.
