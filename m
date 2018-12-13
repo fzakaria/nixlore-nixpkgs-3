@@ -1,15 +1,15 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime: add new download url
-Date: Thu, 13 Dec 2018 22:36:48 +0000
-Message-ID: <51949.merged.1544740608@nixpkgs.nixlore.dev>
-In-Reply-To: <51949@nixpkgs.nixlore.dev>
-References: <51949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.8.19 -> 1.8.20
+Date: Thu, 13 Dec 2018 22:45:33 +0000
+Message-ID: <51955.merged.1544741133@nixpkgs.nixlore.dev>
+In-Reply-To: <51955@nixpkgs.nixlore.dev>
+References: <51955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51955
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aad64b0f34febc6e5d7f88f098f8e69f0164d2b.
+Merged into master as feb6c54b7db5d606ab761a1c660183f22728d71f.
