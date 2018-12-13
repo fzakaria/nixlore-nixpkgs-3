@@ -1,37 +1,33 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.cchardet: init at 2.1.4
-Date: Thu, 13 Dec 2018 11:20:21 +0000
-Message-ID: <51937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ivan
+Date: Thu, 13 Dec 2018 11:20:22 +0000
+Message-ID: <51937.patch.da28c89797a0@nixpkgs.nixlore.dev>
+In-Reply-To: <51937@nixpkgs.nixlore.dev>
+References: <51937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51937/commits/da28c89797a0d879609c287bcadd32fd05c30724
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This dependency will be used by an upcoming PR that adds [grab-site](https://github.com/ludios/grab-site).
-
-[cChardet](https://github.com/PyYoshi/cChardet) is a faster version of [chardet](https://github.com/chardet/chardet).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51937
-base-commit: b64e71e09cf8df9f5b70a04e87dde9f88fe2a773
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fd6d2efa7d80..320a1aab9c39 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1894,6 +1894,10 @@
+     github = "ironpinguin";
+     name = "Michele Catalano";
+   };
++  ivan = {
++    email = "ivan@ludios.org";
++    name = "Ivan Kozik";
++  };
+   ivan-tkatchev = {
+     email = "tkatchev@gmail.com";
+     name = "Ivan Tkatchev";
