@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heaptrack: wrap GUI for QT plugins
-Date: Thu, 13 Dec 2018 21:32:36 +0000
-Message-ID: <51597.rc241568932@nixpkgs.nixlore.dev>
-In-Reply-To: <51597.rc241568782@nixpkgs.nixlore.dev>
-References: <51597@nixpkgs.nixlore.dev> <51597.rc241568782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix english in stdenv.xml
+Date: Thu, 13 Dec 2018 21:33:20 +0000
+Message-ID: <51950.merged.1544736800@nixpkgs.nixlore.dev>
+In-Reply-To: <51950@nixpkgs.nixlore.dev>
+References: <51950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597#discussion_r241568932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51950
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/profiling/heaptrack/default.nix b/pkgs/development/tools/profiling/heaptrack/default.nix
-> @@ -17,10 +17,14 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [
-> -    zlib boost libunwind elfutils sparsehash
-> +    zlib boost libunwind elfutils sparsehash makeWrapper
->      qtbase kio kitemmodels threadweaver kconfigwidgets kcoreaddons kdiagram
->    ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/heaptrack_gui --set QT_PLUGIN_PATH ${qtbase}/${qtbase.qtPluginPrefix}
-
-The impurity for qt is necessary because the way qt searches for plugins.
+Merged into master as 8092c40425a7bc82a47ead45b2d32fe1ab140a72.
