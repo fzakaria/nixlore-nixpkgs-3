@@ -1,17 +1,19 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftclient: init at 3.6.0
-Date: Thu, 13 Dec 2018 08:56:24 +0000
-Message-ID: <51815.r184554670@nixpkgs.nixlore.dev>
-In-Reply-To: <51815@nixpkgs.nixlore.dev>
-References: <51815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.manhole: init at 1.5.0
+Date: Thu, 13 Dec 2018 09:04:29 +0000
+Message-ID: <51929.c446892907@nixpkgs.nixlore.dev>
+In-Reply-To: <51929@nixpkgs.nixlore.dev>
+References: <51929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51815#pullrequestreview-184554670
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51929#issuecomment-446892907
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the review!
 
-Reviewed-by: srhb <srhb@users.noreply.github.com>
+I can't reproduce the `/tmp/manhole-socket` removal failure on my macOS 10.13 machine, but it looks like I need to disable the tests anyway: another test fails, suggesting upstream doesn't run them on macOS.
+
+Updated with tests disabled on Darwin.
