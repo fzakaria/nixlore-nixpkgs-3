@@ -1,17 +1,24 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune: 1.5.1 -> 1.6.2
-Date: Thu, 13 Dec 2018 15:15:07 +0000
-Message-ID: <51941.c447004269@nixpkgs.nixlore.dev>
-In-Reply-To: <51941@nixpkgs.nixlore.dev>
-References: <51941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Spidermonkey cleanup
+Date: Thu, 13 Dec 2018 15:23:44 +0000
+Message-ID: <51942.rc241441642@nixpkgs.nixlore.dev>
+In-Reply-To: <51942.patch.80de93f21bd7@nixpkgs.nixlore.dev>
+References: <51942@nixpkgs.nixlore.dev> <51942.patch.80de93f21bd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51941#issuecomment-447004269
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51942#discussion_r241441642
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
+> diff --git a/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome-3/core/gnome-shell-extensions/default.nix
+> @@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
+>  
+>    nativeBuildInputs = [ meson ninja pkgconfig gettext glib ];
+> +  # 52 is required for tests
+> +  # https://gitlab.gnome.org/GNOME/gnome-shell-extensions/blob/3.30.1/meson.build#L25
+>    buildInputs = [ spidermonkey_52 ];
 
->- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+Maybe we can move this to `checkInputs`.
