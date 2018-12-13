@@ -1,139 +1,116 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] liberationsansnarrow: 1.07.3 -> 1.07.6, rename to liberation-sans-narrow
-Date: Thu, 13 Dec 2018 18:10:49 +0000
-Message-ID: <51956.patch.7eee031bf919@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] liberation_ttf: drop binary packages
+Date: Thu, 13 Dec 2018 18:10:50 +0000
+Message-ID: <51956.patch.f0ae2ae02ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <51956@nixpkgs.nixlore.dev>
 References: <51956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51956/commits/7eee031bf919f88ee44d01158484071330c08a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51956/commits/f0ae2ae02ef3f99244c2f1f3ea821ae4fa3d2896
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream also moved to github
----
- .../fonts/liberation-sans-narrow/default.nix  | 39 +++++++++++++++++++
- .../fonts/liberationsansnarrow/default.nix    | 39 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 +-
- 4 files changed, 41 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/data/fonts/liberation-sans-narrow/default.nix
- delete mode 100644 pkgs/data/fonts/liberationsansnarrow/default.nix
+That means the following attributes are gone:
+  - liberation_ttf_v1_binary
+  - liberation_ttf_v2_binary
 
-diff --git a/pkgs/data/fonts/liberation-sans-narrow/default.nix b/pkgs/data/fonts/liberation-sans-narrow/default.nix
-new file mode 100644
-index 000000000000..97a1ff70f491
---- /dev/null
-+++ b/pkgs/data/fonts/liberation-sans-narrow/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchFromGitHub, fontforge, pythonPackages, python }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "liberation-sans-narrow";
-+  version = "1.07.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "liberationfonts";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1qw554jbdnqkg6pjjl4cqkgsalq3398kzvww2naw30vykcz752bm";
-+  };
-+
-+  buildInputs = [ fontforge pythonPackages.fonttools python ];
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    cp -v $(find . -name '*Narrow*.ttf') $out/share/fonts/truetype
-+
-+    mkdir -p "$out/doc/${pname}-${version}"
-+    cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${pname}-${version}" || true
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Liberation Sans Narrow Font Family is a replacement for Arial Narrow";
-+    longDescription = ''
-+      Liberation Sans Narrow is a font originally created by Ascender
-+      Inc and licensed to Oracle Corporation under a GPLv2 license. It is
-+      metrically compatible with the commonly used Arial Narrow fonts
-+      on Microsoft systems. It is no longer distributed with the
-+      latest versions of the Liberation Fonts, as Red Hat has changed the
-+      license to the Open Font License.
-+    '';
-+
-+    license = licenses.gpl2;
-+    homepage = https://github.com/liberationfonts;
-+    maintainers = [ maintainers.leenaars ];
-+  };
-+}
-diff --git a/pkgs/data/fonts/liberationsansnarrow/default.nix b/pkgs/data/fonts/liberationsansnarrow/default.nix
-deleted file mode 100644
-index 0027d44d9db5..000000000000
---- a/pkgs/data/fonts/liberationsansnarrow/default.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{stdenv, fetchurl, fontforge, pythonPackages, python}:
--
--stdenv.mkDerivation rec {
--  pname = "liberationsansnarrow";
--  version = "1.07.3";
--  name = "${pname}-${version}";
--
--  src = fetchurl {
--    url = "https://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
--    sha256 = "0qkr7n97jmj4q85jr20nsf6n5b48j118l9hr88vijn22ikad4wsp";
+Because of this Libreoffice uses liberation source fonts
+
+I've renamed these attributes because the binary form is gone:
+
+  - liberation_ttf_v1_from_source -> liberation_ttf_v1
+  - liberation_ttf_v2_from_source -> liberation_ttf_v2
+
+They're aliases for these.
+---
+ .../fonts/redhat-liberation-fonts/default.nix  | 18 ++----------------
+ pkgs/top-level/aliases.nix                     |  2 ++
+ pkgs/top-level/all-packages.nix                | 13 ++++++-------
+ 3 files changed, 10 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/data/fonts/redhat-liberation-fonts/default.nix b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+index 88d438096c10..bd83e16b89c0 100644
+--- a/pkgs/data/fonts/redhat-liberation-fonts/default.nix
++++ b/pkgs/data/fonts/redhat-liberation-fonts/default.nix
+@@ -49,21 +49,14 @@ let
+     };
+ 
+ in {
+-  liberation_ttf_v1_from_source = common rec {
++  liberation_ttf_v1 = common rec {
+     version = "1.07.4";
+     url = "https://releases.pagure.org/liberation-fonts/liberation-fonts-${version}.tar.gz";
+     sha256 = "01jlg88q2s6by7qv6fmnrlx0lwjarrjrpxv811zjz6f2im4vg65d";
+     nativeBuildInputs = [ fontforge ];
+     outputHash = "1q102rmg4004p74f8m4y8a6iklmnva0q39sq260jsq3lhcfypg7p";
+   };
+-  liberation_ttf_v1_binary = common rec {
+-    version = "1.07.4";
+-    url = "https://releases.pagure.org/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
+-    sha256 = "0p7frz29pmjlk2d0j2zs5kfspygwdnpzxkb2hwzcfhrafjvf59v1";
+-    nativeBuildInputs = [ ];
+-    outputHash = "12gwb9b4ij9d93ky4c9ykgp03fqr62axy37pds88q7y6zgciwkab";
 -  };
--
--  buildInputs = [ fontforge pythonPackages.fonttools python ];
--
--  installPhase = ''
--    mkdir -p $out/share/fonts/truetype
--    cp -v $(find . -name '*Narrow*.ttf') $out/share/fonts/truetype
--
--    mkdir -p "$out/doc/${name}"
--    cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${name}" || true
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Liberation Sans Narrow Font Family is a replacement for Arial Narrow";
--    longDescription = ''
--      Liberation Sans Narrow is a font originally created by Ascender
--      Inc and licensed to Oracle Corporation under a GPLv2 license. It is
--      metrically compatible with the commonly used Arial Narrow fonts
--      on Microsoft systems. It is no longer distributed with the
--      latest versions of the Liberation Fonts, as Red Hat has changed the
--      license to the Open Font License.
--    '';
--
--    license = licenses.gpl2;
--    homepage = https://fedorahosted.org/liberation-fonts/;
--    maintainers = [ maintainers.leenaars
--    ];
+-  liberation_ttf_v2_from_source = common rec {
++  liberation_ttf_v2 = common rec {
+     version = "2.00.1";
+     url = "https://releases.pagure.org/liberation-fonts/liberation-fonts-${version}.tar.gz";
+     sha256 = "1ymryvd2nw4jmw4w5y1i3ll2dn48rpkqzlsgv7994lk6qc9cdjvs";
+@@ -75,11 +68,4 @@ in {
+     '';
+     outputHash = "0nldgawm0a6lpn86w4w3rzx01ns3ph09ar1knq1g4jkxc8ci5rqn";
+   };
+-  liberation_ttf_v2_binary = common rec {
+-    version = "2.00.1";
+-    url = "https://releases.pagure.org/liberation-fonts/liberation-fonts-ttf-${version}.tar.gz";
+-    sha256 = "010m4zfqan4w04b6bs9pm3gapn9hsb18bmwwgp2p6y6idj52g43q";
+-    nativeBuildInputs = [ ];
+-    outputHash = "19jky9li345zsig9pcb0rnlsjqqclh7r60vbi4pwh16f14850gpk";
 -  };
--}
+ }
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 02971c5dcff6..f6ea76bbf35e 100644
+index f6ea76bbf35e..acee5397638e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -160,6 +160,7 @@ mapAliases ({
+@@ -160,6 +160,8 @@ mapAliases ({
    libcap_progs = libcap.out; # added 2016-04-29
    libdbusmenu_qt5 = libsForQt5.libdbusmenu;  # added 2015-12-19
    libdbusmenu-glib = libdbusmenu; # added 2018-05-01
-+  liberationsansnarrow = liberation-sans-narrow; # added 2018-12-12
++  liberation_ttf_v1_from_source = liberation_ttf_v1; # added 2018-12-12
++  liberation_ttf_v2_from_source = liberation_ttf_v2; # added 2018-12-12
+   liberationsansnarrow = liberation-sans-narrow; # added 2018-12-12
    libgnome_keyring = libgnome-keyring; # added 2018-02-25
    libgnome_keyring3 = libgnome-keyring3; # added 2018-02-25
-   libgumbo = gumbo; # added 2018-01-21
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 797954dbc002..35241eef5549 100644
+index 35241eef5549..7d02d360cb65 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15388,7 +15388,7 @@ with pkgs;
-     liberation_ttf_v2_binary;
-   liberation_ttf = liberation_ttf_v2_binary;
+@@ -15382,11 +15382,10 @@ with pkgs;
+   league-of-moveable-type = callPackage ../data/fonts/league-of-moveable-type {};
  
--  liberationsansnarrow = callPackage ../data/fonts/liberationsansnarrow { };
-+  liberation-sans-narrow = callPackage ../data/fonts/liberation-sans-narrow { };
+   inherit (callPackages ../data/fonts/redhat-liberation-fonts { })
+-    liberation_ttf_v1_from_source
+-    liberation_ttf_v1_binary
+-    liberation_ttf_v2_from_source
+-    liberation_ttf_v2_binary;
+-  liberation_ttf = liberation_ttf_v2_binary;
++    liberation_ttf_v1
++    liberation_ttf_v2
++    ;
++  liberation_ttf = liberation_ttf_v2;
  
-   liberastika = callPackage ../data/fonts/liberastika { };
+   liberation-sans-narrow = callPackage ../data/fonts/liberation-sans-narrow { };
  
+@@ -17737,8 +17736,8 @@ with pkgs;
+       fontDirectories = [
+         carlito dejavu_fonts
+         freefont_ttf xorg.fontmiscmisc
+-        liberation_ttf_v1_binary
+-        liberation_ttf_v2_binary
++        liberation_ttf_v1
++        liberation_ttf_v2
+       ];
+     };
+     clucene_core = clucene_core_2;
