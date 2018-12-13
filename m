@@ -1,33 +1,31 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fix english in stdenv.xml
-Date: Thu, 13 Dec 2018 16:24:14 +0000
-Message-ID: <51950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix english in stdenv.xml
+Date: Thu, 13 Dec 2018 16:24:15 +0000
+Message-ID: <51950.patch.d5c931992d4b@nixpkgs.nixlore.dev>
+In-Reply-To: <51950@nixpkgs.nixlore.dev>
+References: <51950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51950/commits/d5c931992d4bf0ddf067530d05a792e056727405
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51950
-base-commit: 3d4cb55b718cfab054e86e864c90220d040d1935
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 26190debc29b..de2bf00e0623 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -2500,7 +2500,7 @@ addEnvHooks "$hostOffset" myBashFunction
+      <listitem>
+       <para>
+        This hook will make a build pause instead of stopping when a failure
+-       happen. It prevents nix to cleanup the build environment immediatly and
++       happen. It prevents nix from cleaning up the build environment immediatly and
+        allows the user to attach to a build environment using the
+        <command>cntr</command> command. On build error it will print the
+        instruction that are neccessary for <command>cntr</command>. Installing
