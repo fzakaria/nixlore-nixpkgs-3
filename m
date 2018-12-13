@@ -1,30 +1,35 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: add github for ivan
-Date: Thu, 13 Dec 2018 17:51:24 +0000
-Message-ID: <51954.patch.a41ed47d2fe0@nixpkgs.nixlore.dev>
-In-Reply-To: <51954@nixpkgs.nixlore.dev>
-References: <51954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.8.19 -> 1.8.20
+Date: Thu, 13 Dec 2018 17:52:24 +0000
+Message-ID: <51955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51954/commits/a41ed47d2fe045e68603198a6e23a57cc991c08b
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51955
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 320a1aab9c39..7a0ff6fe4379 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1896,6 +1896,7 @@
-   };
-   ivan = {
-     email = "ivan@ludios.org";
-+    github = "ivan";
-     name = "Ivan Kozik";
-   };
-   ivan-tkatchev = {
+Update to latest geth.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/51955
+base-commit: 958a6c6dd39b0d6628e1408e798a8f1308f2f3e1
