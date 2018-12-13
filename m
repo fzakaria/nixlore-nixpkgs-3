@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cython 0.28.5, hypothesis 3.69.2
-Date: Tue, 11 Dec 2018 14:11:46 +0000
-Message-ID: <46875.c446215585@nixpkgs.nixlore.dev>
-In-Reply-To: <46875@nixpkgs.nixlore.dev>
-References: <46875@nixpkgs.nixlore.dev>
+Subject: Re: Taffybar should use `ghc-8.2.x`
+Date: Thu, 13 Dec 2018 18:44:44 +0000
+Message-ID: <46757.c447076459@nixpkgs.nixlore.dev>
+In-Reply-To: <46757@nixpkgs.nixlore.dev>
+References: <46757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46875#issuecomment-446215585
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46757#issuecomment-447076459
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We should get Cython in.
-
-It seems it didn't get in. Any reason to still backport?
+It works with ghc-8.4.4 that has been merged in stable nixos-18.09.
