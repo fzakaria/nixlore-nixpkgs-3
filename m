@@ -1,32 +1,32 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] vscode: 1.28.2 -> 1.29.0
-Date: Fri, 14 Dec 2018 13:18:33 +0000
-Message-ID: <52043.patch.ca10a0e94348@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] vscode: 1.29.0 -> 1.29.1 (#50462)
+Date: Fri, 14 Dec 2018 13:18:34 +0000
+Message-ID: <52043.patch.eaa89f1f72b6@nixpkgs.nixlore.dev>
 In-Reply-To: <52043@nixpkgs.nixlore.dev>
 References: <52043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/ca10a0e94348bdf2f58b308df8fe13819d69fcc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/eaa89f1f72b651440d2a0fa6df2885d043b08a20
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a23e3b05051098f261e89a1b9cb01c16a9cb4790)
+(cherry picked from commit 874b0175642d863353eeb96bf3c45ebc32ccd968)
 ---
  pkgs/applications/editors/vscode/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index 8d5dca0a3454..c62f78d4efdb 100644
+index c62f78d4efdb..b5cb6f6e3e14 100644
 --- a/pkgs/applications/editors/vscode/default.nix
 +++ b/pkgs/applications/editors/vscode/default.nix
 @@ -2,7 +2,7 @@
    gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
  
  let
--  version = "1.28.2";
-+  version = "1.29.0";
+-  version = "1.29.0";
++  version = "1.29.1";
    channel = "stable";
  
    plat = {
@@ -34,12 +34,12 @@ index 8d5dca0a3454..c62f78d4efdb 100644
    }.${stdenv.hostPlatform.system};
  
    sha256 = {
--    "i686-linux" = "13zgx80qzq1wvss3byh56rvp2bdxywc4xmhhljsqrxf17g86g2zr";
--    "x86_64-linux" = "1z50hkr9mcf76hlr1jb80nbvpxbpm2bh0l63yh9yqpalmz66xbfy";
--    "x86_64-darwin" = "0n7lavpylg1q89qa64z4z1v7pgmwb2kidc57cgpvjnhjg8idys33";
-+    "i686-linux" = "12qanqd3bviw2lzf23pd79wapzn463ckivfrl2wbbi8dcyhp4sda";
-+    "x86_64-linux" = "1v72i40hdsy8v7wrbsz6igj8r1q4sfzvrxri0ddxjb3y5mivzjwf";
-+    "x86_64-darwin" = "0qxz6j468nvgv4d8fibsi13q5ymc8z2gdx5kqcf6wixzrk0clnv8";
+-    "i686-linux" = "12qanqd3bviw2lzf23pd79wapzn463ckivfrl2wbbi8dcyhp4sda";
+-    "x86_64-linux" = "1v72i40hdsy8v7wrbsz6igj8r1q4sfzvrxri0ddxjb3y5mivzjwf";
+-    "x86_64-darwin" = "0qxz6j468nvgv4d8fibsi13q5ymc8z2gdx5kqcf6wixzrk0clnv8";
++    "i686-linux" = "0r19i3gg6iz8j7plb89c0k8r3wlh9vxbv7mwbssy0yvhid2af3ww";
++    "x86_64-linux" = "1r66mjz4lgv3dk0rjb9p27ha9y7vj7xld9x9gqnjxqx9ify71r9i";
++    "x86_64-darwin" = "0akr8675hnppxwr8xy5lr6rlqz8zg1fj823vks5mx3ssmd3sg189";
    }.${stdenv.hostPlatform.system};
  
    archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
