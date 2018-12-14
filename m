@@ -1,72 +1,78 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.namedlist: init at 1.7
-Date: Fri, 14 Dec 2018 04:45:24 +0000
-Message-ID: <51986.patch.9295ffbf8edc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.ludios_wpull: init at 3.0.7
+Date: Fri, 14 Dec 2018 04:45:25 +0000
+Message-ID: <51986.patch.33b906bacfb9@nixpkgs.nixlore.dev>
 In-Reply-To: <51986@nixpkgs.nixlore.dev>
 References: <51986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51986/commits/9295ffbf8edc76c777146b6d1b65d75118f2103b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51986/commits/33b906bacfb97182879e98bf9d8884a806c87d56
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/namedlist/default.nix      | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/namedlist/default.nix
+ .../python-modules/ludios_wpull/default.nix   | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ludios_wpull/default.nix
 
-diff --git a/pkgs/development/python-modules/namedlist/default.nix b/pkgs/development/python-modules/namedlist/default.nix
+diff --git a/pkgs/development/python-modules/ludios_wpull/default.nix b/pkgs/development/python-modules/ludios_wpull/default.nix
 new file mode 100644
-index 000000000000..ae07076bb057
+index 000000000000..1c707b320310
 --- /dev/null
-+++ b/pkgs/development/python-modules/namedlist/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/ludios_wpull/default.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, pytest
++, fetchFromGitHub
++, isPy3k
++, chardet
++, dnspython
++, html5-parser
++, lxml
++, namedlist
++, sqlalchemy
++, tornado_4
++, Yapsy
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "namedlist";
-+  version = "1.7";
++  pname = "ludios_wpull";
++  version = "3.0.7";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "11n9c4a5ak9971awkf1g92m6mcmiprhrw98ik2cmjsqxmz73j2qr";
++  disabled = !isPy3k;
++
++  src = fetchFromGitHub {
++    rev = "${version}";
++    owner = "ludios";
++    repo = "wpull";
++    sha256 = "1j96avm0ynbazypzp766wh26n4qc73y7wgsiqfrdfl6x7rx20wgf";
 +  };
 +
-+  # Test file has a `unittest.main()` at the bottom that fails the tests;
-+  # py.test can run the tests without it.
-+  postPatch = ''
-+    substituteInPlace test/test_namedlist.py --replace "unittest.main()" ""
-+  '';
++  propagatedBuildInputs = [ chardet dnspython html5-parser lxml namedlist sqlalchemy tornado_4 Yapsy ];
 +
-+  checkInputs = [ pytest ];
-+  checkPhase = ''
-+    py.test
-+  '';
++  # Test suite has tests that fail on all platforms
++  doCheck = false;
 +
 +  meta = {
-+    description = "Similar to namedtuple, but instances are mutable";
-+    homepage = https://bitbucket.org/ericvsmith/namedlist;
-+    license = lib.licenses.asl20;
++    description = "Web crawler; fork of wpull used by grab-site";
++    homepage = https://github.com/ludios/wpull;
++    license = lib.licenses.gpl3;
 +    maintainers = with lib.maintainers; [ ivan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9ecf9495e17..2586ca756f0e 100644
+index 2586ca756f0e..4a0fea0b4f32 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3076,6 +3076,8 @@ in {
+@@ -1872,6 +1872,8 @@ in {
  
-   namebench = callPackage ../development/python-modules/namebench { };
+   lpod = callPackage ../development/python-modules/lpod { };
  
-+  namedlist = callPackage ../development/python-modules/namedlist { };
++  ludios_wpull = callPackage ../development/python-modules/ludios_wpull { };
 +
-   nameparser = callPackage ../development/python-modules/nameparser { };
+   luftdaten = callPackage ../development/python-modules/luftdaten { };
  
-   nbconvert = callPackage ../development/python-modules/nbconvert { };
+   m2r = callPackage ../development/python-modules/m2r { };
