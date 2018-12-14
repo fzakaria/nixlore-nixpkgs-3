@@ -1,17 +1,18 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Thunderbird bin 60.3.3
-Date: Thu, 13 Dec 2018 23:58:03 +0000
-Message-ID: <51943.c447164570@nixpkgs.nixlore.dev>
-In-Reply-To: <51943@nixpkgs.nixlore.dev>
-References: <51943@nixpkgs.nixlore.dev>
+Subject: NixOS 18.09: python.pkgs.pip 18.1 breaks pipenv before 2018.10.9
+Date: Fri, 14 Dec 2018 00:23:51 +0000
+Message-ID: <51970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51943#issuecomment-447164570
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51970
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. That was a stupid thing to do (thunderbird-bin is unfree).
+Pip 18.1 was backported to release-18.09, but pipenv hasn't been upgraded past 2018.7.1, and pipenv versions before 2018.10.9 don't work with pip 18.1 or later. See pypa/pipenv#2924.
 
-`thunderbird-bin` builds fine on NixOS with sandboxing.
+Please either backport current pipenv to release-18.09, or revert the backport of pip 18.1.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/51970
