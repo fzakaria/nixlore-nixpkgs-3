@@ -1,12 +1,12 @@
 From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libcxxabi: also install libc++abi.a
-Date: Fri, 14 Dec 2018 11:11:43 +0000
-Message-ID: <51960.rc241720515@nixpkgs.nixlore.dev>
+Date: Fri, 14 Dec 2018 11:12:44 +0000
+Message-ID: <51960.rc241720807@nixpkgs.nixlore.dev>
 In-Reply-To: <51960.rc241564842@nixpkgs.nixlore.dev>
 References: <51960@nixpkgs.nixlore.dev> <51960.rc241564842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51960#discussion_r241720515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51960#discussion_r241720807
 X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,14 +19,12 @@ Content-Transfer-Encoding: 8bit
 >        install -d -m 755 $out/include $out/lib
 > +      install -m 644 lib/libc++abi.a $out/lib
 
-The argument expected by `makeStaticLibraries` has a double negative — it's called `dontDisableStatic`.  If we're going to add an argument to things, shouldn't we stick to that convention?
+But there are many more *files* with the double negative.
 
 ```
-[twey@uruz:~/nix/nixpkgs]$ grep -Irc enableStatic | awk -F: '{ s += $2 } END { print s }'
+[twey@uruz:~/nix/nixpkgs]$ grep -Irl dontDisableStatic | wc -l
 49
 
-[twey@uruz:~/nix/nixpkgs]$ grep -Irc dontDisableStatic | awk -F: '{ s += $2 } END { print s }'
-52
+[twey@uruz:~/nix/nixpkgs]$ grep -Irl enableStatic | wc -l
+19
 ```
-
-There doesn't seem to be consensus :laughing:
