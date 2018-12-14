@@ -1,31 +1,38 @@
-From: "Alexander Krupenkin" <mail@akru.me>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchcargo: fixed config installation path
-Date: Fri, 14 Dec 2018 13:25:30 +0000
-Message-ID: <52046.patch.451b18158616@nixpkgs.nixlore.dev>
-In-Reply-To: <52046@nixpkgs.nixlore.dev>
-References: <52046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solc: disable LLL installation
+Date: Fri, 14 Dec 2018 13:28:13 +0000
+Message-ID: <52047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52046/commits/451b181586161b548efba53fbd71a4fa141f6c9a
-X-GitHub-Login: akru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52047
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/fetchcargo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
-index 13d52e383379..e8465ba61624 100644
---- a/pkgs/build-support/rust/fetchcargo.nix
-+++ b/pkgs/build-support/rust/fetchcargo.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation {
-     # But not to break old cargoSha256, if the previous behavior was enough,
-     # we don't store the config.
-     if ! cmp $CARGO_CONFIG ${./fetchcargo-default-config.toml} > /dev/null; then
--      install -Dt $out/.cargo $CARGO_CONFIG;
-+      install -D $CARGO_CONFIG $out/.cargo/config;
-     fi;
-   '';
- 
+It has been [disabled by
+default](https://github.com/ethereum/solidity/releases/tag/v0.5.1) in 0.5.1.
+
+/cc @lionello
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52047
+base-commit: 38d4c09096cae258f6e5a0ccc6f2d1a416429582
