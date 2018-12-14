@@ -1,58 +1,66 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fprint: update packages
-Date: Fri, 14 Dec 2018 18:22:30 +0000
-Message-ID: <52092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fprint_demo: drop package
+Date: Fri, 14 Dec 2018 18:22:31 +0000
+Message-ID: <52092.patch.6b77a7f8bfb5@nixpkgs.nixlore.dev>
+In-Reply-To: <52092@nixpkgs.nixlore.dev>
+References: <52092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52092/commits/6b77a7f8bfb507eb5cd16c41068a885b2630c3b6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-cc @abbradar
-
 https://fprint.freedesktop.org/
 
-Release log for libfprint
-2018-12-14: v0.99.0 release
-* Library:
-  - All the internal API for device driver writers is now covered by the
-    documentation and has been enhanced to make it easier to write drivers
-  - Update internal NBIS fingerprint data processing library to one that's
-    nearly 10 years newer
-  - Re-add accessor for minutia coordinates which was used in the very
-    old fprint_demo program, but also by our new GTK+ test program (see below)
-  - Fix a crash when too many minutiae were detected in a capture
-
-* Drivers:
-  - **Support more devices in the Elan driver** (added devices 04f3: 0903, 0907, 0c01-0c33 https://github.com/iafilatov/libfprint/blob/elan-github-msg/README.md), stability improvements
-
-* Tools:
-  - **Add a test GTK+ application** (see `${pkgs.libfprint}/bin/gtk-libfprint-test`) that will eventually be used for testing
-    drivers without modifying the OS installed version. Note that this
-    application currently requires manually changing permissions of USB
-    devices, this will be fixed when the infrastructure exists to access
-    those devices without additional permissions, as a normal user.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fprint_demo is obsolete. Most features are integrated into fprintd’s helpers, and libfprint has an examples section
 ---
+ pkgs/tools/security/fprint_demo/default.nix | 24 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/tools/security/fprint_demo/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52092
-base-commit: ee82749bdb68efbe30f07f6a77a4c98267b9b4b1
+diff --git a/pkgs/tools/security/fprint_demo/default.nix b/pkgs/tools/security/fprint_demo/default.nix
+deleted file mode 100644
+index 2179b2b7b034..000000000000
+--- a/pkgs/tools/security/fprint_demo/default.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ stdenv, fetchgit, autoreconfHook, pkgconfig, libfprint, gtk2 }:
+-
+-stdenv.mkDerivation rec {
+-  name = "fprint_demo-2008-03-03";
+-
+-  src = fetchgit {
+-    url = "git://github.com/dsd/fprint_demo";
+-    rev = "5d86c3f778bf97a29b73bdafbebd1970e560bfb0";
+-    sha256 = "1rysqd8kdqgis1ykrbkiy1bcxav3vna8zdgbamyxw4hj5764xdcm";
+-  };
+-
+-  buildInputs = [ libfprint gtk2 ];
+-  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+-
+-  hardeningDisable = [ "format" ];
+-
+-  meta = with stdenv.lib; {
+-    homepage = http://www.freedesktop.org/wiki/Software/fprint/fprint_demo/;
+-    description = "A simple GTK+ application to demonstrate and test libfprint's capabilities";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ abbradar ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05dbfacb628d..7a4ea7aecd5f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2750,8 +2750,6 @@ in
+ 
+   fprintd = callPackage ../tools/security/fprintd { };
+ 
+-  fprint_demo = callPackage ../tools/security/fprint_demo { };
+-
+   franz = callPackage ../applications/networking/instant-messengers/franz { };
+ 
+   freedroidrpg = callPackage ../games/freedroidrpg { };
