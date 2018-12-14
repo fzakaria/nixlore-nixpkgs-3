@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgnomeplatform: 0.4 -> 0.5
-Date: Fri, 14 Dec 2018 14:45:58 +0000
-Message-ID: <52055.merged.1544798758@nixpkgs.nixlore.dev>
-In-Reply-To: <52055@nixpkgs.nixlore.dev>
-References: <52055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
+Date: Fri, 14 Dec 2018 14:50:19 +0000
+Message-ID: <51980.c447347432@nixpkgs.nixlore.dev>
+In-Reply-To: <51980@nixpkgs.nixlore.dev>
+References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52055
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-447347432
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f805d6d8a370379d89972d45b16d008112b56a.
+On further testing, the extraAutoPlugins option doesn't work reliably due to the way Munin searches for plugins. I'll see about fixing that this evening.
