@@ -1,15 +1,26 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yq: 2.6.0 -> 2.7.1
-Date: Fri, 14 Dec 2018 22:29:06 +0000
-Message-ID: <51975.merged.1544826546@nixpkgs.nixlore.dev>
-In-Reply-To: <51975@nixpkgs.nixlore.dev>
-References: <51975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
+Date: Fri, 14 Dec 2018 22:54:00 +0000
+Message-ID: <51980.rc241914388@nixpkgs.nixlore.dev>
+In-Reply-To: <51980.patch.ace4855cf699@nixpkgs.nixlore.dev>
+References: <51980@nixpkgs.nixlore.dev> <51980.patch.ace4855cf699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51975
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#discussion_r241914388
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 027b44aa97e521c07c91417bbbf456648e776c0f.
+> diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
+> @@ -24,6 +24,10 @@ let
+>        logdir    /var/log/munin
+>        rundir    /run/munin
+>  
+> +      ${if cronCfg.extraCSS != ""
+
+How about
+```
+${lib.optionalString (cronCfg.extraCSS != "") "staticdir ${customStaticDir}"}
+```
+- should give the same result and be more explicit.
