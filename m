@@ -1,69 +1,69 @@
 From: "Ben Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] nixos/munin: add types to Munin options
-Date: Fri, 14 Dec 2018 03:02:14 +0000
-Message-ID: <51980.patch.e7c1449ae926@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] nixos/munin: enable munin_update and disable munin_stats
+Date: Fri, 14 Dec 2018 03:02:15 +0000
+Message-ID: <51980.patch.ace4855cf699@nixpkgs.nixlore.dev>
 In-Reply-To: <51980@nixpkgs.nixlore.dev>
 References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980/commits/e7c1449ae92646723296bf3da12dcc53af8aa272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980/commits/ace4855cf6998d43c2d347aec03a65d0089201ed
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some options were missing their types.
+munin_update relies on a stats file that exists, but isn't found in the
+default location on NixOS; the appropriate plugin configuration is
+added.
+
+munin_stats relies on munin-cron writing a logfile, which the NixOS
+build of munin does not. (This is probably fixable in the munin package,
+but I don't have time to dig into that right now.)
 ---
- nixos/modules/services/monitoring/munin.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ nixos/modules/services/monitoring/munin.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
-index c65432b4bbf0..bf1be56ee9e1 100644
+index bf1be56ee9e1..f67986327245 100644
 --- a/nixos/modules/services/monitoring/munin.nix
 +++ b/nixos/modules/services/monitoring/munin.nix
-@@ -134,6 +134,7 @@ in
+@@ -66,6 +66,9 @@ let
+       user root
+       group root
  
-       enable = mkOption {
-         default = false;
-+        type = types.bool;
-         description = ''
-           Enable Munin Node agent. Munin node listens on 0.0.0.0 and
-           by default accepts connections only from 127.0.0.1 for security reasons.
-@@ -241,6 +242,7 @@ in
++      [munin*]
++      env.UPDATE_STATSFILE /var/lib/munin/munin-update.stats
++
+       ${nodeCfg.extraPluginConfig}
+     '';
  
-       enable = mkOption {
-         default = false;
-+        type = types.bool;
-         description = ''
-           Enable munin-cron. Takes care of all heavy lifting to collect data from
-           nodes and draws graphs to html. Runs munin-update, munin-limits,
-@@ -253,6 +255,7 @@ in
- 
-       extraGlobalConfig = mkOption {
-         default = "";
-+        type = types.lines;
-         description = ''
-           <filename>munin.conf</filename> extra global configuration.
-           See <link xlink:href='http://guide.munin-monitoring.org/en/latest/reference/munin.conf.html' />.
-@@ -265,15 +268,17 @@ in
+@@ -226,13 +229,20 @@ in
        };
  
-       hosts = mkOption {
--        example = ''
--          [''${config.networking.hostName}]
--          address localhost
--        '';
-+        default = "";
-+        type = types.lines;
+       disabledPlugins = mkOption {
+-        default = [];
++        # TODO: figure out why Munin isn't writing the log file and fix it.
++        # In the meantime this at least suppresses a useless graph full of
++        # NaNs in the output.
++        default = [ "munin_stats" ];
+         type = with types; listOf string;
          description = ''
-           Definitions of hosts of nodes to collect data from. Needs at least one
-           host for cron to succeed. See
-           <link xlink:href='http://guide.munin-monitoring.org/en/latest/reference/munin.conf.html' />
+           Munin plugins to disable, even if
+           <literal>munin-node-configure --suggest</literal> tries to enable
+           them. To disable a wildcard plugin, use an actual wildcard, as in
+           the example.
++
++          munin_stats is disabled by default as it tries to read
++          <literal>/var/log/munin/munin-update.log</literal> for timing
++          information, and the NixOS build of Munin does not write this file.
          '';
-+        example = ''
-+          [''${config.networking.hostName}]
-+          address localhost
-+        '';
+         example = [ "diskstats" "zfs_usage_*" ];
        };
+@@ -312,6 +322,7 @@ in
+       description = "Munin monitoring user";
+       group = "munin";
+       uid = config.ids.uids.munin;
++      home = "/var/lib/munin";
+     }];
  
-       extraCSS = mkOption {
+     users.groups = [{
