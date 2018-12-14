@@ -1,15 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: 2.6.4 -> 2.6.5
-Date: Fri, 14 Dec 2018 12:38:21 +0000
-Message-ID: <51992.merged.1544791101@nixpkgs.nixlore.dev>
-In-Reply-To: <51992@nixpkgs.nixlore.dev>
-References: <51992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scribus: 1.4.7 -> 1.4.6
+Date: Fri, 14 Dec 2018 12:45:52 +0000
+Message-ID: <52027.c447314813@nixpkgs.nixlore.dev>
+In-Reply-To: <52027@nixpkgs.nixlore.dev>
+References: <52027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51992
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52027#issuecomment-447314813
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fba6d81754bea9447b6005f3883f386637f67d9.
+@ryantm is there a particular reason why this package is automatically downgraded (from 1.4.7->1.4.6)?
+There is also version 1.5.4 already available.
