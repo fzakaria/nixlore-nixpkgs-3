@@ -1,50 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.thumbor: 6.5.2 -> 6.6.0
-Date: Fri, 14 Dec 2018 11:37:46 +0000
-Message-ID: <52030.patch.88fbb325226d@nixpkgs.nixlore.dev>
-In-Reply-To: <52030@nixpkgs.nixlore.dev>
-References: <52030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] LLVM: fix cross compilation (llvm_6 & llvm_7)
+Date: Fri, 14 Dec 2018 11:38:30 +0000
+Message-ID: <52031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52030/commits/88fbb325226d1ce2a31fb3ea0be9d06418def3be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52031
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now compatible with our pillow
----
- pkgs/development/python-modules/thumbor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/thumbor/default.nix b/pkgs/development/python-modules/thumbor/default.nix
-index 27e90514b729..0f10692685b7 100644
---- a/pkgs/development/python-modules/thumbor/default.nix
-+++ b/pkgs/development/python-modules/thumbor/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "thumbor";
--  version = "6.5.2";
-+  version = "6.6.0";
- 
-   disabled = isPy3k; # see https://github.com/thumbor/thumbor/issues/1004
- 
-@@ -16,14 +16,14 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1ys5ymwbvgh2ir85g9nyrzzf8vgi16j6pzzi53b0rgjx0kwlmnxg";
-+    sha256 = "0m4q40fcha1aydyr1khjhnb08cdfma67yxgyhsvwar5a6sl0906i";
-   };
- 
-   postPatch = ''
-     substituteInPlace "setup.py" \
-       --replace '"argparse",' "" ${lib.optionalString isPy3k ''--replace '"futures",' ""''}
--    substituteInPlace "setup.py" \
--      --replace "piexif>=1.0.13,<1.1.0" "piexif>=1.0.13"
-+    sed -i setup.py \
-+        -e 's/piexif[^"]*/piexif/;s/Pillow[^"]*/Pillow/'
-     substituteInPlace "tests/test_utils.py" \
-       --replace "/bin/ls" "${coreutils}/bin/ls"
-     substituteInPlace "tests/detectors/test_face_detector.py" \
+road to gtk
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52031
+base-commit: 4e19b09073e2507fd28ae71d96fcb11670b19d62
