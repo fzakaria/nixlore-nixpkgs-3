@@ -1,99 +1,34 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] vscode-extensions.WakaTime.vscode-wakatime: init at 1.2.3
-Date: Fri, 14 Dec 2018 13:18:43 +0000
-Message-ID: <52043.patch.9c853c7121f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] vscode-extensions.ms-python.python: 2018.10.1 -> 2018.11.0
+Date: Fri, 14 Dec 2018 13:18:44 +0000
+Message-ID: <52043.patch.18333ba7168c@nixpkgs.nixlore.dev>
 In-Reply-To: <52043@nixpkgs.nixlore.dev>
 References: <52043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/9c853c7121f20a2e20aded21feda377377cd5c51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/18333ba7168ca7310bbda63932907a13ed90ebe5
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f7b05cafff6e7cb64ecb2d4d01f876a263b9c1f3)
+(cherry picked from commit 7369c3a06d1e09dea7e93718429120c59c6179b8)
 ---
- pkgs/misc/vscode-extensions/default.nix       |  2 ++
- pkgs/misc/vscode-extensions/vscode-utils.nix  | 12 ++++----
- .../vscode-extensions/wakatime/default.nix    | 30 +++++++++++++++++++
- 3 files changed, 38 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/misc/vscode-extensions/wakatime/default.nix
+ pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index dd1bb0ad1244..59938b76fe0b 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -26,4 +26,6 @@ rec {
-   ms-vscode.cpptools = callPackage ./cpptools {};
+diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
+index 39e1341e15e2..6860a0d2ad0b 100644
+--- a/pkgs/misc/vscode-extensions/python/default.nix
++++ b/pkgs/misc/vscode-extensions/python/default.nix
+@@ -20,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+   mktplcRef = {
+     name = "python";
+     publisher = "ms-python";
+-    version = "2018.10.1";
+-    sha256 = "1j9nf09v31lmrjkxf7p1d78d064x6afzh0dvssmk3sjm2c5r432k";
++    version = "2018.11.0";
++    sha256 = "0z9ca14qzy6zw0cfir7hdnhin01c1wsr6lbb2xp6rpq06vh7nivl";
+   };
  
-   ms-python.python = callPackage ./python {};
-+
-+  WakaTime.vscode-wakatime = callPackage ./wakatime {};
- }
-diff --git a/pkgs/misc/vscode-extensions/vscode-utils.nix b/pkgs/misc/vscode-extensions/vscode-utils.nix
-index d7ec669204cd..82d39dbfec63 100644
---- a/pkgs/misc/vscode-extensions/vscode-utils.nix
-+++ b/pkgs/misc/vscode-extensions/vscode-utils.nix
-@@ -65,10 +65,10 @@ let
-     "sha256"
-   ];
- 
--  mktplcExtRefToExtDrv = ext: 
--    buildVscodeMarketplaceExtension ((removeAttrs ext mktplcRefAttrList) // { 
--      mktplcRef = ext; 
--    }); 
-+  mktplcExtRefToExtDrv = ext:
-+    buildVscodeMarketplaceExtension ((removeAttrs ext mktplcRefAttrList) // {
-+      mktplcRef = ext;
-+    });
- 
-   extensionFromVscodeMarketplace = mktplcExtRefToExtDrv;
-   extensionsFromVscodeMarketplace = mktplcExtRefList:
-@@ -77,7 +77,7 @@ let
- in
- 
- {
--  inherit fetchVsixFromVscodeMarketplace buildVscodeExtension 
-+  inherit fetchVsixFromVscodeMarketplace buildVscodeExtension
-           buildVscodeMarketplaceExtension extensionFromVscodeMarketplace
-           extensionsFromVscodeMarketplace;
--}
-\ No newline at end of file
-+}
-diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
-new file mode 100644
-index 000000000000..fe7943dbefb3
---- /dev/null
-+++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, wakatime, vscode-utils }:
-+
-+let
-+  inherit (vscode-utils) buildVscodeMarketplaceExtension;
-+in
-+  buildVscodeMarketplaceExtension {
-+    mktplcRef = {
-+      name = "vscode-wakatime";
-+      publisher = "WakaTime";
-+      version = "1.2.3";
-+      sha256 = "1n7bxkwgpip11k6d7zc3ifp9zb6p7f27f4x4g584wisrnfnqj1bp";
-+    };
-+
-+    postPatch = ''
-+      mkdir -p out/wakatime-master
-+
-+      cp -rt out/wakatime-master --no-preserve=all ${wakatime}/lib/python*/site-packages/wakatime
-+    '';
-+
-+    meta = with stdenv.lib; {
-+      description = ''
-+        Visual Studio Code plugin for automatic time tracking and metrics generated
-+        from your programming activity
-+      '';
-+      license = licenses.bsd3;
-+      maintainers = with maintainers; [
-+        eadwu
-+      ];
-+    };
-+  }
+   postPatch = ''
