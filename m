@@ -1,35 +1,85 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "Ben Kelly" <bk@ancilla.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
-Date: Fri, 14 Dec 2018 03:02:07 +0000
-Message-ID: <51980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/munin: fix documentation links
+Date: Fri, 14 Dec 2018 03:02:08 +0000
+Message-ID: <51980.patch.c02564e37c61@nixpkgs.nixlore.dev>
+In-Reply-To: <51980@nixpkgs.nixlore.dev>
+References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980/commits/c02564e37c6159408d09ef762ad2dde854bef50c
 X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The old Munin configuration had some outright bugs (wrong fonts used for graph generation, documentation links out of date) and was missing a lot of useful knobs. These changes fix those bugs, and add options for plugin configuration, loading extra plugins, disabling builtin plugins, and applying custom styles to the HTML that Munin generates.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since this module was written, Munin has moved their documentation from
+munin-monitoring.org/wiki to guide.munin-monitoring.org. Most of the
+links were broken, and the ones that weren't went to "please use the new
+site" pages.
 ---
+ nixos/modules/services/monitoring/munin.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/51980
-base-commit: 2d6f84c1090ae39c58dcec8f35a3ca62a43ad38c
+diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
+index 2b265d5b5a90..fb1a11a44f92 100644
+--- a/nixos/modules/services/monitoring/munin.nix
++++ b/nixos/modules/services/monitoring/munin.nix
+@@ -4,7 +4,7 @@
+ # TODO: LWP/Pg perl libs aren't recognized
+ 
+ # TODO: support fastcgi
+-# http://munin-monitoring.org/wiki/CgiHowto2
++# http://guide.munin-monitoring.org/en/latest/example/webserver/apache-cgi.html
+ # spawn-fcgi -s /run/munin/fastcgi-graph.sock -U www-data   -u munin -g munin /usr/lib/munin/cgi/munin-cgi-graph
+ # spawn-fcgi -s /run/munin/fastcgi-html.sock  -U www-data   -u munin -g munin /usr/lib/munin/cgi/munin-cgi-html
+ # https://paste.sh/vofcctHP#-KbDSXVeWoifYncZmLfZzgum
+@@ -86,7 +86,7 @@ in
+           Enable Munin Node agent. Munin node listens on 0.0.0.0 and
+           by default accepts connections only from 127.0.0.1 for security reasons.
+ 
+-          See <link xlink:href='http://munin-monitoring.org/wiki/munin-node.conf' />.
++          See <link xlink:href='http://guide.munin-monitoring.org/en/latest/architecture/index.html' />.
+         '';
+       };
+ 
+@@ -95,7 +95,7 @@ in
+         type = types.lines;
+         description = ''
+           <filename>munin-node.conf</filename> extra configuration. See
+-          <link xlink:href='http://munin-monitoring.org/wiki/munin-node.conf' />
++          <link xlink:href='http://guide.munin-monitoring.org/en/latest/reference/munin-node.conf.html' />
+         '';
+       };
+ 
+@@ -121,9 +121,9 @@ in
+         default = "";
+         description = ''
+           <filename>munin.conf</filename> extra global configuration.
+-          See <link xlink:href='http://munin-monitoring.org/wiki/munin.conf' />.
++          See <link xlink:href='http://guide.munin-monitoring.org/en/latest/reference/munin.conf.html' />.
+           Useful to setup notifications, see
+-          <link xlink:href='http://munin-monitoring.org/wiki/HowToContact' />
++          <link xlink:href='http://guide.munin-monitoring.org/en/latest/tutorial/alert.html' />
+         '';
+         example = ''
+           contact.email.command mail -s "Munin notification for ''${var:host}" someone@example.com
+@@ -137,8 +137,8 @@ in
+         '';
+         description = ''
+           Definitions of hosts of nodes to collect data from. Needs at least one
+-          hosts for cron to succeed. See
+-          <link xlink:href='http://munin-monitoring.org/wiki/munin.conf' />
++          host for cron to succeed. See
++          <link xlink:href='http://guide.munin-monitoring.org/en/latest/reference/munin.conf.html' />
+         '';
+       };
+ 
+@@ -173,7 +173,7 @@ in
+       environment.MUNIN_PLUGSTATE = "/run/munin";
+       environment.MUNIN_LOGDIR = "/var/log/munin";
+       preStart = ''
+-        echo "updating munin plugins..."
++        echo "Updating munin plugins..."
+ 
+         mkdir -p /etc/munin/plugins
+         rm -rf /etc/munin/plugins/*
