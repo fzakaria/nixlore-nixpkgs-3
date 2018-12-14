@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.18.0 -> 0.20.0
-Date: Fri, 14 Dec 2018 15:38:04 +0000
-Message-ID: <51748.c447361611@nixpkgs.nixlore.dev>
-In-Reply-To: <51748@nixpkgs.nixlore.dev>
-References: <51748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openldap: Support configuring the log level
+Date: Fri, 14 Dec 2018 16:04:31 +0000
+Message-ID: <51624.c447369734@nixpkgs.nixlore.dev>
+In-Reply-To: <51624@nixpkgs.nixlore.dev>
+References: <51624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51748#issuecomment-447361611
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51624#issuecomment-447369734
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uri-canva could you make a new pull request that switches to `BAZEL_BOOTSTRAP_STARTUP_OPTIONS`?
+No worries, was worth a shot ;-)
