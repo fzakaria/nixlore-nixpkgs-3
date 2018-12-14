@@ -1,15 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sysprof: 3.30.0 -> 3.31.1
-Date: Fri, 14 Dec 2018 10:59:38 +0000
-Message-ID: <52010.merged.1544785178@nixpkgs.nixlore.dev>
-In-Reply-To: <52010@nixpkgs.nixlore.dev>
-References: <52010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] coqPackages: fix StructTact, Cheerios, InfSeqExt, Verdi
+Date: Fri, 14 Dec 2018 11:00:59 +0000
+Message-ID: <52026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52010
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52026
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7309b6adabfb096fdb84a5d9ce6a3148e4117b83.
+###### Motivation for this change
+
+These packages don’t build, e.g.:
+
+> ./configure: /usr/bin/env: bad interpreter: No such file or directory
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc/ @jwiegley
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52026
+base-commit: 7309b6adabfb096fdb84a5d9ce6a3148e4117b83
