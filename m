@@ -1,35 +1,131 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "Sean Haugh" <sean@lfo.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/davmail: init
-Date: Fri, 14 Dec 2018 18:50:42 +0000
-Message-ID: <52096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/davmail: init
+Date: Fri, 14 Dec 2018 18:50:43 +0000
+Message-ID: <52096.patch.f2730d881b18@nixpkgs.nixlore.dev>
+In-Reply-To: <52096@nixpkgs.nixlore.dev>
+References: <52096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52096/commits/f2730d881b18e114e36b627639eeb5e14a355877
 X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PR adds NixOS options for davmail, an IMAP/SMTP gateway server for MS Exchange.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Aaron Andersen <aaron@fosslib.net>
+Co-authored-by: Silvan Mosberger <infinisil@icloud.com>
 ---
+ nixos/modules/module-list.nix           |  1 +
+ nixos/modules/services/mail/davmail.nix | 91 +++++++++++++++++++++++++
+ 2 files changed, 92 insertions(+)
+ create mode 100644 nixos/modules/services/mail/davmail.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52096
-base-commit: 40953c84e486625548dd81f45413178a0a9bfc48
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5ffb0c5ab223..c7850ad2bb30 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -316,6 +316,7 @@
+   ./services/logging/syslog-ng.nix
+   ./services/logging/syslogd.nix
+   ./services/mail/clamsmtp.nix
++  ./services/mail/davmail.nix
+   ./services/mail/dkimproxy-out.nix
+   ./services/mail/dovecot.nix
+   ./services/mail/dspam.nix
+diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
+new file mode 100644
+index 000000000000..a0cb81f84dac
+--- /dev/null
++++ b/nixos/modules/services/mail/davmail.nix
+@@ -0,0 +1,91 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.davmail;
++
++  configType = with types;
++    either (either (attrsOf configType) str) (either int bool) // {
++      description = "davmail config type (str, int, bool or attribute set thereof)";
++    };
++
++  toStr = val: if isBool val then boolToString val else toString val;
++
++  linesForAttrs = attrs: concatMap (name: let value = attrs.${name}; in
++    if isAttrs value
++      then map (line: name + "." + line) (linesForAttrs value)
++      else [ "${name}=${toStr value}" ]
++  ) (attrNames attrs);
++
++  configFile = pkgs.writeText "davmail.properties" (concatStringsSep "\n" (linesForAttrs cfg.config));
++
++in
++
++  {
++    options.services.davmail = {
++      enable = mkEnableOption "davmail, an MS Exchange gateway";
++
++      url = mkOption {
++        type = types.str;
++        description = "Outlook Web Access URL to access the exchange server, i.e. the base webmail URL.";
++        example = "https://outlook.office365.com/EWS/Exchange.asmx";
++      };
++
++      config = mkOption {
++        type = configType;
++        default = {};
++        description = ''
++          Davmail configuration. Refer to
++          <link xlink:href="http://davmail.sourceforge.net/serversetup.html"/>
++          and <link xlink:href="http://davmail.sourceforge.net/advanced.html"/>
++          for details on supported values.
++        '';
++        example = literalExample ''
++          {
++            davmail.allowRemote = true;
++            davmail.imapPort = 55555;
++            davmail.bindAddress = "10.0.1.2";
++            davmail.smtpSaveInSent = true;
++            davmail.folderSizeLimit = 10;
++            davmail.caldavAutoSchedule = false;
++            log4j.logger.rootLogger = "DEBUG";
++          }
++        '';
++      };
++    };
++
++    config = mkIf cfg.enable {
++
++      services.davmail.config.davmail = mapAttrs (name: mkDefault) {
++        server = true;
++        disableUpdateCheck = true;
++        logFilePath = "/var/log/davmail/davmail.log";
++        logFileSize = "1MB";
++        mode = "auto";
++        url = cfg.url;
++        caldavPort = 1080;
++        imapPort = 1143;
++        ldapPort = 1389;
++        popPort = 1110;
++        smtpPort = 1025;
++      };
++
++      systemd.services.davmail = {
++        description = "DavMail POP/IMAP/SMTP Exchange Gateway";
++        after = [ "network.target" ];
++        wantedBy = [ "multi-user.target" ];
++
++        serviceConfig = {
++          Type = "simple";
++          ExecStart = "${pkgs.davmail}/bin/davmail ${configFile}";
++          Restart = "on-failure";
++          DynamicUser = "yes";
++          LogsDirectory = "davmail";
++        };
++      };
++
++      environment.systemPackages = [ pkgs.davmail ];
++    };
++  }
