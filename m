@@ -1,47 +1,27 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sundials: cleanup
-Date: Fri, 14 Dec 2018 10:11:36 +0000
-Message-ID: <52022.patch.619181ea2d30@nixpkgs.nixlore.dev>
-In-Reply-To: <52022@nixpkgs.nixlore.dev>
-References: <52022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fltrator : init at 2.3
+Date: Fri, 14 Dec 2018 10:14:42 +0000
+Message-ID: <52021.rc241704148@nixpkgs.nixlore.dev>
+In-Reply-To: <52021.patch.5eb428e355b9@nixpkgs.nixlore.dev>
+References: <52021@nixpkgs.nixlore.dev> <52021.patch.5eb428e355b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52022/commits/619181ea2d30c59486b2b5639f65456a538b8391
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52021#discussion_r241704148
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sundials/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/games/fltrator/default.nix b/pkgs/games/fltrator/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    make HOME=$out RSC_PATH=$out/fltrator install
+> +    '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A simple retro style arcade side-scroller game.";
+> +    longDescription = "FLTrator is a simple retro style arcade side-scroller game in which you steer a spaceship through a landscape with hostile rockets and other obstacles.
 
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index c6b3f0148e13..2a5acc313826 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -7,19 +7,20 @@ stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
--  url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
--  sha256 = "06cspmhx9qn7x722lmy9q2jr80hnnv2h7n54da7y5m951p1xfgcm";
-+    url = "https://computation.llnl.gov/projects/${pname}/download/${pname}-${version}.tar.gz";
-+    sha256 = "06cspmhx9qn7x722lmy9q2jr80hnnv2h7n54da7y5m951p1xfgcm";
-   };
- 
-   preConfigure = ''
-     export cmakeFlags="-DCMAKE_INSTALL_PREFIX=$out -DEXAMPLES_INSTALL_PATH=$out/share/examples $cmakeFlags"
-   '';
-   
--  buildInputs = [ cmake python ];
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ python ];
- 
-   meta = with stdenv.lib; {
-     description = "Suite of nonlinear differential/algebraic equation solvers";
--    homepage    = https://computation.llnl.gov/casc/sundials/main.html;
-+    homepage    = https://computation.llnl.gov/projects/sundials;
-     platforms   = platforms.all;
-     maintainers = [ maintainers.idontgetoutmuch ];
-     license     = licenses.bsd3;
+Use a multiline string here in longDescription (`''foo''`) such that leading whitespace gets properly stripped.
