@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-dependency: init at 0.4.0
-Date: Fri, 14 Dec 2018 19:53:03 +0000
-Message-ID: <51912.merged.1544817183@nixpkgs.nixlore.dev>
-In-Reply-To: <51912@nixpkgs.nixlore.dev>
-References: <51912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satysfi: 2018-03-07 -> 0.0.3
+Date: Fri, 14 Dec 2018 21:06:31 +0000
+Message-ID: <51680.merged.1544821591@nixpkgs.nixlore.dev>
+In-Reply-To: <51680@nixpkgs.nixlore.dev>
+References: <51680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51912
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51680
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 87d84a6397b37f639a0d946510b1831248b3d006.
+Merged into master as 6a18963eeba2fa3970526cc19946e84893529d1e.
