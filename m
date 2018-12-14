@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Request to package pytest-dependency
+Subject: Re: [PATCH 0/1] pythonPackages.pytest-dependency: init at 0.4.0
 Date: Fri, 14 Dec 2018 19:53:03 +0000
-Message-ID: <51898.closed.1544817183@nixpkgs.nixlore.dev>
-In-Reply-To: <51898@nixpkgs.nixlore.dev>
-References: <51898@nixpkgs.nixlore.dev>
+Message-ID: <51912.merged.1544817183@nixpkgs.nixlore.dev>
+In-Reply-To: <51912@nixpkgs.nixlore.dev>
+References: <51912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51912
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 87d84a6397b37f639a0d946510b1831248b3d006.
