@@ -1,19 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Don't fail on haskell configure warning
-Date: Fri, 14 Dec 2018 16:09:20 +0000
-Message-ID: <51971.r185175980@nixpkgs.nixlore.dev>
-In-Reply-To: <51971@nixpkgs.nixlore.dev>
-References: <51971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snapper: 0.8.0 -> 0.8.1
+Date: Fri, 14 Dec 2018 16:20:06 +0000
+Message-ID: <52002.r185180908@nixpkgs.nixlore.dev>
+In-Reply-To: <52002@nixpkgs.nixlore.dev>
+References: <52002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971#pullrequestreview-185175980
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52002#pullrequestreview-185180908
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, but definitely should be reviewed by someone else.
-
-Reviewed-by: shlevy <shlevy@users.noreply.github.com>
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
