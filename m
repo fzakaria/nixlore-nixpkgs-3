@@ -1,35 +1,31 @@
-From: "akru" <akru@users.noreply.github.com>
+From: "Alexander Krupenkin" <mail@akru.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchcargo: fixed config installation path
-Date: Fri, 14 Dec 2018 13:25:29 +0000
-Message-ID: <52046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchcargo: fixed config installation path
+Date: Fri, 14 Dec 2018 13:25:30 +0000
+Message-ID: <52046.patch.451b18158616@nixpkgs.nixlore.dev>
+In-Reply-To: <52046@nixpkgs.nixlore.dev>
+References: <52046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52046/commits/451b181586161b548efba53fbd71a4fa141f6c9a
 X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR fix broken behaviour described in https://github.com/NixOS/nixpkgs/pull/46362#issuecomment-447321777.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/fetchcargo.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52046
-base-commit: 38d4c09096cae258f6e5a0ccc6f2d1a416429582
+diff --git a/pkgs/build-support/rust/fetchcargo.nix b/pkgs/build-support/rust/fetchcargo.nix
+index 13d52e383379..e8465ba61624 100644
+--- a/pkgs/build-support/rust/fetchcargo.nix
++++ b/pkgs/build-support/rust/fetchcargo.nix
+@@ -50,7 +50,7 @@ stdenv.mkDerivation {
+     # But not to break old cargoSha256, if the previous behavior was enough,
+     # we don't store the config.
+     if ! cmp $CARGO_CONFIG ${./fetchcargo-default-config.toml} > /dev/null; then
+-      install -Dt $out/.cargo $CARGO_CONFIG;
++      install -D $CARGO_CONFIG $out/.cargo/config;
+     fi;
+   '';
+ 
