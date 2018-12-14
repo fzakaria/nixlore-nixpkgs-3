@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27Packages.thumborPexif: 0.14 -> 0.14.1
-Date: Fri, 14 Dec 2018 18:18:07 +0000
-Message-ID: <52082.closed.1544811487@nixpkgs.nixlore.dev>
-In-Reply-To: <52082@nixpkgs.nixlore.dev>
-References: <52082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.splinter: 0.9.0 -> 0.10.0
+Date: Fri, 14 Dec 2018 18:20:09 +0000
+Message-ID: <52081.merged.1544811609@nixpkgs.nixlore.dev>
+In-Reply-To: <52081@nixpkgs.nixlore.dev>
+References: <52081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52081
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 517534810dd82b383316907ff39cdbc1556c5981.
