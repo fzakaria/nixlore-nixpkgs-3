@@ -1,36 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ola: use python36
-Date: Fri, 14 Dec 2018 18:57:36 +0000
-Message-ID: <52097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ola: use python36
+Date: Fri, 14 Dec 2018 18:57:37 +0000
+Message-ID: <52097.patch.5969a5463298@nixpkgs.nixlore.dev>
+In-Reply-To: <52097@nixpkgs.nixlore.dev>
+References: <52097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52097/commits/5969a5463298524a31a05a319fade32760a680ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 python37.pkgs.protobuf does not build with protobuf3_1
-Fixes https://github.com/NixOS/nixpkgs/issues/52090.
-A similar thing has been done in #51809.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ola/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52097
-base-commit: 76e284fc60f23cca8b871ef813155636e865b102
+diff --git a/pkgs/applications/misc/ola/default.nix b/pkgs/applications/misc/ola/default.nix
+index fce6b8426cbf..e16d9354bb43 100644
+--- a/pkgs/applications/misc/ola/default.nix
++++ b/pkgs/applications/misc/ola/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, bison, flex, pkgconfig
+ , libuuid, cppunit, protobuf3_1, zlib, avahi, libmicrohttpd
+-, perl, python3, python3Packages
++, perl, python36 # Replace by python3 after the next update
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook bison flex pkgconfig perl ];
+-  buildInputs = [ libuuid cppunit protobuf3_1 zlib avahi libmicrohttpd python3 ];
++  buildInputs = [ libuuid cppunit protobuf3_1 zlib avahi libmicrohttpd python36 ];
+   propagatedBuildInputs = [
+-    (python3Packages.protobuf.override { protobuf = protobuf3_1; })
+-    python3Packages.numpy
++    (python36.pkgs.protobuf.override { protobuf = protobuf3_1; })
++    python36.pkgs.numpy
+   ];
+ 
+   configureFlags = [ "--enable-python-libs" ];
