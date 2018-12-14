@@ -1,42 +1,33 @@
-From: "Darius Jahandarie" <djahandarie@gmail.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools.buildImage: fix two bugs introduced in c88337c9aca9d91804da7d1d05960c88e17455c9
-Date: Fri, 14 Dec 2018 20:53:15 +0000
-Message-ID: <52109.patch.a3c536fcb374@nixpkgs.nixlore.dev>
-In-Reply-To: <52109@nixpkgs.nixlore.dev>
-References: <52109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clean: 2.4 -> 3.0
+Date: Fri, 14 Dec 2018 20:59:11 +0000
+Message-ID: <52110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52109/commits/a3c536fcb374387b228c7a270987d6d38d697b86
-X-GitHub-Login: djahandarie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52110
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index f16cb7cec13a..731dd1ea9929 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -157,7 +157,7 @@ rec {
-         };
-         inherit fromImage fromImageName fromImageTag;
- 
--        buildInputs = [ utillinux e2fsprogs jshon rsync ];
-+        buildInputs = [ utillinux e2fsprogs jshon rsync jq ];
-       } ''
-       rm -rf $out
- 
-@@ -202,8 +202,8 @@ rec {
-         extractionID=$((extractionID + 1))
- 
-         mkdir -p image/$extractionID/layer
--        tar -C image/$extractionID/layer -xpf $layerTar
--        rm $layerTar
-+        tar -C image/$extractionID/layer -xpf image/$layerTar
-+        rm image/$layerTar
- 
-         find image/$extractionID/layer -name ".wh.*" -exec bash -c 'name="$(basename {}|sed "s/^.wh.//")"; mknod "$(dirname {})/$name" c 0 0; rm {}' \;
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52110
+base-commit: e0af2df2607e82b2eff5253801d5a787d55d8b85
