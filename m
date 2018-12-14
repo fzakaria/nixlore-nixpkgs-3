@@ -1,19 +1,15 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodePackages.elm-test: No such file or directory
-Date: Tue, 04 Dec 2018 21:28:37 +0000
-Message-ID: <45280.c444265136@nixpkgs.nixlore.dev>
-In-Reply-To: <45280@nixpkgs.nixlore.dev>
-References: <45280@nixpkgs.nixlore.dev>
+Subject: Re: conan doesn't build since it was updated to 1.6.0
+Date: Fri, 14 Dec 2018 22:14:20 +0000
+Message-ID: <45395.c447494890@nixpkgs.nixlore.dev>
+In-Reply-To: <45395@nixpkgs.nixlore.dev>
+References: <45395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45280#issuecomment-444265136
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45395#issuecomment-447494890
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-elmi-to-json now builds!
-
-@domenkozar Thanks for your suggestion! I managed to get node-elm-runner building with pnpm2nix. Do you have an example using it within nixpkgs? (nixos noob here).
-
-The issue of patching the path to elmi-to-json remains though. Also I think I might need to also patch the path to elm in node-elm-compiler. Anyway, we're progressing!
+I think there is simply noone who's willing to maintain conan. If nobody steps up, I suggest marking the package as broken.
