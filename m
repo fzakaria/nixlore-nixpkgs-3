@@ -1,69 +1,69 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.fb-re2: init at 1.0.6
-Date: Fri, 14 Dec 2018 04:45:26 +0000
-Message-ID: <51986.patch.cb3e6e72b9f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] grab-site: init at 2.1.11
+Date: Fri, 14 Dec 2018 04:45:27 +0000
+Message-ID: <51986.patch.66f59ee1ad37@nixpkgs.nixlore.dev>
 In-Reply-To: <51986@nixpkgs.nixlore.dev>
 References: <51986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51986/commits/cb3e6e72b9f6d5427b8f757df23c9d00c6521e6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51986/commits/66f59ee1ad3707fb25078f2f68e5b359eef98a6b
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fb-re2/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
+ pkgs/tools/backup/grab-site/default.nix | 30 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
  2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/fb-re2/default.nix
+ create mode 100644 pkgs/tools/backup/grab-site/default.nix
 
-diff --git a/pkgs/development/python-modules/fb-re2/default.nix b/pkgs/development/python-modules/fb-re2/default.nix
+diff --git a/pkgs/tools/backup/grab-site/default.nix b/pkgs/tools/backup/grab-site/default.nix
 new file mode 100644
-index 000000000000..88a75d29fd18
+index 000000000000..7209afd8e7ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/fb-re2/default.nix
++++ b/pkgs/tools/backup/grab-site/default.nix
 @@ -0,0 +1,30 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, re2
-+, pytest
-+}:
++{ stdenv, python3Packages, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "fb-re2";
-+  version = "1.0.6";
++python3Packages.buildPythonApplication rec {
++  version = "2.1.11";
++  name = "grab-site-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0wd97qdcafcca90s6692g2dmzl5n6cdvm20vn7pmag3l9gvx395c";
++  src = fetchFromGitHub {
++    rev = "${version}";
++    owner = "ludios";
++    repo = "grab-site";
++    sha256 = "0w24ngr2b7nipqiwkxpql2467b5aq2vbknkb0sry6a457kb5ppsl";
 +  };
 +
-+  buildInputs = [ re2 ];
++  propagatedBuildInputs = with python3Packages; [
++    click ludios_wpull manhole lmdb autobahn fb-re2 websockets cchardet
++  ];
 +
-+  checkInputs = [ pytest ];
 +  checkPhase = ''
-+    py.test
++    export PATH=$PATH:$out/bin
++    bash ./tests/offline-tests
 +  '';
 +
-+  meta = {
-+    description = "Python wrapper for Google's RE2";
-+    homepage = https://github.com/facebook/pyre2;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ivan ];
++  meta = with stdenv.lib; {
++    description = "Crawler for web archiving with WARC output";
++    homepage = https://github.com/ludios/grab-site;
++    license = licenses.mit;
++    maintainers = with maintainers; [ ivan ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4a0fea0b4f32..8020cf2fb898 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1671,6 +1671,8 @@ in {
-     then callPackage ../development/python-modules/faulthandler {}
-     else throw "faulthandler is built into ${python.executable}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 209a90a16017..3e392af3f650 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10004,6 +10004,8 @@ in
  
-+  fb-re2 = callPackage ../development/python-modules/fb-re2 { };
+   gperftools = callPackage ../development/libraries/gperftools { };
+ 
++  grab-site = callPackage ../tools/backup/grab-site { };
 +
-   flit = callPackage ../development/python-modules/flit { };
+   grib-api = callPackage ../development/libraries/grib-api { };
  
-   flowlogs_reader = callPackage ../development/python-modules/flowlogs_reader { };
+   grpc = callPackage ../development/libraries/grpc { };
