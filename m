@@ -1,27 +1,35 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metals: init at 0.3.2
-Date: Fri, 14 Dec 2018 13:25:23 +0000
-Message-ID: <51988.rc241753157@nixpkgs.nixlore.dev>
-In-Reply-To: <51988.rc241709212@nixpkgs.nixlore.dev>
-References: <51988@nixpkgs.nixlore.dev> <51988.rc241709212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchcargo: fixed config installation path
+Date: Fri, 14 Dec 2018 13:25:29 +0000
+Message-ID: <52046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51988#discussion_r241753157
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52046
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +let
-> +  baseName = "metals";
-> +  version = "0.3.1";
-> +  deps = stdenv.mkDerivation {
-> +    name = "${baseName}-deps-${version}";
-> +    buildCommand = ''
-> +      export COURSIER_CACHE=$(pwd)
-> +      ${coursier}/bin/coursier fetch org.scalameta:metals_2.12:${version} \
+###### Motivation for this change
 
-I was largely following the precedent of a few other Scala tools such as bloop, scalafmt, and scalafix. It looks like scalafmt has been using this approach for [a year](https://github.com/NixOS/nixpkgs/commit/614a6d43a7c81bdd58f5fe5e0fda682f87c1fb4d), so hopefully that's pretty good evidence that the hash is stable. It's conceivable that coursier could make a change such that changing the coursier input to this derivation would produce a different hash, but I suspect that's unlikely to be an issue in practice.
+This PR fix broken behaviour described in https://github.com/NixOS/nixpkgs/pull/46362#issuecomment-447321777.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52046
+base-commit: 38d4c09096cae258f6e5a0ccc6f2d1a416429582
