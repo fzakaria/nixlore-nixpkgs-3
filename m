@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.mwclient: 0.9.2 -> 0.9.3
-Date: Fri, 14 Dec 2018 20:04:03 +0000
-Message-ID: <52102.merged.1544817843@nixpkgs.nixlore.dev>
-In-Reply-To: <52102@nixpkgs.nixlore.dev>
-References: <52102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyfiglet: 0.7.6 -> 0.8.post0
+Date: Fri, 14 Dec 2018 20:04:26 +0000
+Message-ID: <52103.merged.1544817866@nixpkgs.nixlore.dev>
+In-Reply-To: <52103@nixpkgs.nixlore.dev>
+References: <52103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52103
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 153c14a9e4100be61381d7ea7f634d33e34a8d71.
+Merged into master as ae46af2a51d6f6f3e9d86d3eacad34221d325340.
