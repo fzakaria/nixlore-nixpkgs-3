@@ -1,82 +1,51 @@
-From: "TroyKomodo" <TroyKomodo@users.noreply.github.com>
+From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: chiaki-ng
-Date: Mon, 14 Dec 2026 11:02:40 +0000
-Message-ID: <602281@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/14] Don't fail on haskell configure warning
+Date: Fri, 14 Dec 2018 00:37:43 +0000
+Message-ID: <51971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/602281
-X-GitHub-Login: TroyKomodo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971
+X-GitHub-Login: TikhonJelvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+###### Motivation for this change
 
-- Unstable (27.05)
+The current Haskell builder fails when it encounters the a warning
+from Setup about "indirectly depending on multiple versions of the
+same pacakge". There is a call to grep which exits if the
+warning string is in the output of Setup.
 
-### Steps to reproduce
+While indirectly depending on different versions of the
+same package *can* be a problem, it can also be the desired
+behavior. I ran into this limitation when I was intentionally building
+a project that indirect dependencies on megaparsec 6 and megaparsec 7
+in a way that did not interfere—having different indirect dependency not
+only worked but was also the only way I could get the project to
+build.
 
-```
-nix build github:NixOS/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884#chiaki-ng
-```
+The cases where this *does* cause problems will be caught at
+compile time further into the build process with a reasonably readable
+error message, so it should be fine to let the warning remain a
+warning rather than exiting the build when we encounter it.
 
-### Can Hydra reproduce this build failure?
+###### Things done
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/357565587
-
-### Relevant log output
-
-```console
-File "/nix/store/96n65qb3b2xx8kws2xx8s6n27vsv96bn-nanopb-generator-0.4.9.1/bin/nanopb_generator.py", line 2
-    PATH=${PATH:+':'$PATH':'}
-         ^
-SyntaxError: invalid syntax
-```
-
-### Additional context
-
-Related issues
- 
-- #599542 keeps `nanopb_generator.py` a Python script.
-- #601544 adds nanopb tests which, per its description, fail with #599542.
-- #599050 backports #598646 to release-26.11, which would carry this
-  breakage there.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.3.6, NixOS, 27.05 (Axolotl), 27.05.e713fda`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Determinate Nix 3.24.3) 2.35.6`
- - nixpkgs: `/nix/store/br706si4f8pzjms39n16gnwfbr6qmika-source`
-
-### Notify maintainers
-
-@devusb 
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/602281
+GitHub: https://github.com/NixOS/nixpkgs/pull/51971
+base-commit: df6abca68d204aff2681e6f1634320e207e67636
