@@ -1,38 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode: cannot initialize, tries to write to /nix/store
-Date: Fri, 14 Dec 2018 16:09:19 +0000
-Message-ID: <52073@nixpkgs.nixlore.dev>
+Subject: pkgsStatic.busybox no longer builds
+Date: Fri, 14 Dec 2018 16:11:59 +0000
+Message-ID: <52074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52073
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52074
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-`code --verbose`
-```                                     
-(code:12592): Gtk-WARNING **: 10:06:23.950: Theme parsing error: gtk.css:68:35: The style property GtkButton:child-displacement-x is deprecated and shouldn't be used anymore. It will be removed in a future version
 
-(code:12592): Gtk-WARNING **: 10:06:23.950: Theme parsing error: gtk.css:69:35: The style property GtkButton:child-displacement-y is deprecated and shouldn't be used anymore. It will be removed in a future version
-(code:12592): Gtk-WARNING **: 10:06:23.950: Theme parsing error: gtk.css:73:46: The style property GtkScrolledWindow:scrollbars-within-bevel is deprecated and shouldn't be used anymore. It will be removed in a future version
-[12623:1214/100624.214195:ERROR:sandbox_linux.cc(344)] InitializeSandbox() called with multiple threads in process gpu-process.
-[main 10:06:24 AM] Startup error: Error: EROFS: read-only file system, mkdir '/nix/store/02h1wqnclzzww1b47p0wmxhipnlvlzip-vscode-extensions-1.29.1/share'
-[main 10:06:24 AM] Lifecycle#kill()
-```
+On Nixpkgs `f2f805d6d8a370379d89972d45b16d008112b56a`, `pkgsStatic.busybox` does not build. The `buildPhase` seems fine and the issue seems to be in the `installPhase`.
 
 ### Steps to reproduce
-Install vscode with extensions from nixpkgs, systemwide, try to run.
-
+```bash
+$ nix-build -A pkgsStatic.busybox
+<...>
+/nix/store/2wkwpm0qhkwwy393n55d0ag64mbhp9vw-x86_64-unknown-linux-musl-binutils-2.30/bin/x86_64-unknown-linux-musl-ld:INSTALL: file format not recognized; treating as linker script
+/nix/store/2wkwpm0qhkwwy393n55d0ag64mbhp9vw-x86_64-unknown-linux-musl-binutils-2.30/bin/x86_64-unknown-linux-musl-ld:INSTALL:2: syntax error
+collect2: error: ld returned 1 exit status
+builder for '/nix/store/14wlq7nxfx2s4ay7j0l17b43b6ffbvlf-musl-1.1.20-x86_64-unknown-linux-musl.drv' failed with exit code 1
+cannot build derivation '/nix/store/4kq0f9icgk481ayy8pbb9k3dzbab74p2-busybox-1.29.3-x86_64-unknown-linux-musl.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/4kq0f9icgk481ayy8pbb9k3dzbab74p2-busybox-1.29.3-x86_64-unknown-linux-musl.drv' failed
+```
 ## Technical details
+
  - system: `"x86_64-linux"`
- - host os: `Linux 4.18.0, NixOS, 19.03pre162639.e0a4d1083f5 (Koi)`
+ - host os: `Linux 4.19.4, NixOS, 18.09.1420.5d4a1a3897e (Jellyfish)`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre162639.e0a4d1083f5, nixpkgs-19.03pre155263.20c4986c4dd"`
+ - channels(root): `"nixos-18.09.1420.5d4a1a3897e"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52073
+GitHub: https://github.com/NixOS/nixpkgs/issues/52074
