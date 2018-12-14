@@ -1,15 +1,15 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-applications: 18.08.1 -> 18.12.0
-Date: Fri, 14 Dec 2018 08:38:55 +0000
-Message-ID: <51449.c447254851@nixpkgs.nixlore.dev>
-In-Reply-To: <51449@nixpkgs.nixlore.dev>
-References: <51449@nixpkgs.nixlore.dev>
+Subject: Re: macOS: ranlib timestamp resolution bugs break parallel builds?
+Date: Fri, 14 Dec 2018 13:56:51 +0000
+Message-ID: <51221.c447332716@nixpkgs.nixlore.dev>
+In-Reply-To: <51221@nixpkgs.nixlore.dev>
+References: <51221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51449#issuecomment-447254851
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51221#issuecomment-447332716
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel as it is released now, this pr is ready to be merged :)
+https://github.com/tpoechtrager/cctools-port/pull/62 has been merged.
