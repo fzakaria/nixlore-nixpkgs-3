@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS: ranlib timestamp resolution bugs break parallel builds?
-Date: Fri, 14 Dec 2018 13:56:51 +0000
-Message-ID: <51221.c447332716@nixpkgs.nixlore.dev>
-In-Reply-To: <51221@nixpkgs.nixlore.dev>
-References: <51221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pagmo2, pythonPackages.pygmo refactor fix broken packages
+Date: Fri, 14 Dec 2018 18:00:25 +0000
+Message-ID: <51399.closed.1544810425@nixpkgs.nixlore.dev>
+In-Reply-To: <51399@nixpkgs.nixlore.dev>
+References: <51399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51221#issuecomment-447332716
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51399
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tpoechtrager/cctools-port/pull/62 has been merged.
+Closed without merging.
