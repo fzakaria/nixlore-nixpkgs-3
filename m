@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vielmetti" <vielmetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildbot broken by pylint upgrade
-Date: Thu, 13 Dec 2018 07:19:09 +0000
-Message-ID: <45782.closed.1544685549@nixpkgs.nixlore.dev>
-In-Reply-To: <45782@nixpkgs.nixlore.dev>
-References: <45782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] certmgr: Add patch for optional trust of self-signed certificates at remote cfssl apiserver
+Date: Fri, 14 Dec 2018 07:29:04 +0000
+Message-ID: <45567.c447239504@nixpkgs.nixlore.dev>
+In-Reply-To: <45567@nixpkgs.nixlore.dev>
+References: <45567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45782
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45567#issuecomment-447239504
+X-GitHub-Login: vielmetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I opened https://github.com/cloudflare/certmgr/issues/53 to attempt to make it more clear whether `certmgr` will support self-signed certs.
