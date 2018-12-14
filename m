@@ -1,15 +1,15 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libc is broken
-Date: Fri, 14 Dec 2018 15:15:29 +0000
-Message-ID: <51939.c447354948@nixpkgs.nixlore.dev>
-In-Reply-To: <51939@nixpkgs.nixlore.dev>
-References: <51939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libosmocore: 0.9.6 -> 0.12.1
+Date: Fri, 14 Dec 2018 15:20:49 +0000
+Message-ID: <51742.merged.1544800849@nixpkgs.nixlore.dev>
+In-Reply-To: <51742@nixpkgs.nixlore.dev>
+References: <51742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51939#issuecomment-447354948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51742
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthewbauer google-chrome is still required for streaming services like netflix or amazon prime video due to a DRM module. Those services do not work with chromium.
+Merged into master as 052379cd756038046f9459da10edfb1a21283343.
