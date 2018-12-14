@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python urllib3 build cripples metadata
-Date: Tue, 11 Dec 2018 14:49:38 +0000
-Message-ID: <46318.c446228785@nixpkgs.nixlore.dev>
-In-Reply-To: <46318@nixpkgs.nixlore.dev>
-References: <46318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] WIP/feedback request: add SSB tale:net
+Date: Fri, 14 Dec 2018 11:32:27 +0000
+Message-ID: <46521.rc241725575@nixpkgs.nixlore.dev>
+In-Reply-To: <46521.patch.01722f424d5b@nixpkgs.nixlore.dev>
+References: <46521@nixpkgs.nixlore.dev> <46521.patch.01722f424d5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46318#issuecomment-446228785
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46521#discussion_r241725575
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can try applying https://github.com/urllib3/urllib3/commit/f80ff34bffb2018528ccd2ccf82e533d321f2af8 as a patch if you want.
+> diff --git a/pkgs/applications/networking/ssb/talenet/default.nix b/pkgs/applications/networking/ssb/talenet/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +# auxilary dep to scuttle-shell - needs to avail at runtime
+> +, systrayhelper
+> +}:
+> +
+> +let
+> +  # might become a problem with electron once this builds
+> +  # just a workaround anyway: https://github.com/svanderburg/node2nix/issues/106#issuecomment-418707444
+> +  nodejs = nodejs-6_x;
+
+Could you check if this has been [solved](https://github.com/svanderburg/node2nix/issues/106#issuecomment-442952578)?
