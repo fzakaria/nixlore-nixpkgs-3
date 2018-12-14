@@ -1,28 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pagmo2, pythonPackages.pygmo fixes
-Date: Fri, 14 Dec 2018 17:20:56 +0000
-Message-ID: <51959.rc241829247@nixpkgs.nixlore.dev>
-In-Reply-To: <51959.patch.66a6445f6671@nixpkgs.nixlore.dev>
-References: <51959@nixpkgs.nixlore.dev> <51959.patch.66a6445f6671@nixpkgs.nixlore.dev>
+Date: Fri, 14 Dec 2018 17:21:28 +0000
+Message-ID: <51959.rc241829396@nixpkgs.nixlore.dev>
+In-Reply-To: <51959.patch.19d077a157ca@nixpkgs.nixlore.dev>
+References: <51959@nixpkgs.nixlore.dev> <51959.patch.19d077a157ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959#discussion_r241829247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959#discussion_r241829396
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ase/default.nix b/pkgs/development/python-modules/ase/default.nix
-> @@ -10,12 +10,12 @@
->  }:
+> diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
+> @@ -11,38 +11,44 @@
+> [...]
 >  
->  buildPythonPackage rec {
-> -  version = "3.16.2";
-> +  version = "3.17.0";
->    pname = "ase";
->  
->    src = fetchurl {
+>    preBuild = ''
+> -    cp -v -r $src/* .
+> -    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
+> -
+> -    make install
+> -    mv $out/lib/python*/site-packages/pygmo wheel
+> +    mv ${python.sitePackages}/pygmo wheel
 
-```suggestion
-  src = fetchFromGitLab {
-```
+:+1:
