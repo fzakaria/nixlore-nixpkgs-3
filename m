@@ -1,45 +1,159 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] vscode: 1.29.0 -> 1.29.1 (#50462)
-Date: Fri, 14 Dec 2018 13:18:34 +0000
-Message-ID: <52043.patch.eaa89f1f72b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] vscode,vscode-extensions: fix insiders build
+Date: Fri, 14 Dec 2018 13:18:35 +0000
+Message-ID: <52043.patch.899933277851@nixpkgs.nixlore.dev>
 In-Reply-To: <52043@nixpkgs.nixlore.dev>
 References: <52043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/eaa89f1f72b651440d2a0fa6df2885d043b08a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043/commits/899933277851275592e80b1d869923c2e929b92d
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 874b0175642d863353eeb96bf3c45ebc32ccd968)
+(cherry picked from commit d41e868e02b10ab4e9693f06a7c7f202edadd3b1)
 ---
- pkgs/applications/editors/vscode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/vscode/default.nix  | 32 +++++++++++--------
+ .../editors/vscode/with-extensions.nix        | 27 ++++------------
+ 2 files changed, 26 insertions(+), 33 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index c62f78d4efdb..b5cb6f6e3e14 100644
+index b5cb6f6e3e14..2a6926a87087 100644
 --- a/pkgs/applications/editors/vscode/default.nix
 +++ b/pkgs/applications/editors/vscode/default.nix
-@@ -2,7 +2,7 @@
-   gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
+@@ -1,9 +1,9 @@
+ { stdenv, lib, fetchurl, unzip, atomEnv, makeDesktopItem,
+-  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret }:
++  gtk2, wrapGAppsHook, libXScrnSaver, libxkbfile, libsecret,
++  isInsiders ? false }:
  
  let
--  version = "1.29.0";
-+  version = "1.29.1";
-   channel = "stable";
+-  version = "1.29.1";
+-  channel = "stable";
++  executableName = "code" + lib.optionalString isInsiders "-insiders";
  
    plat = {
-@@ -12,9 +12,9 @@ let
-   }.${stdenv.hostPlatform.system};
+     "i686-linux" = "linux-ia32";
+@@ -31,19 +31,24 @@ let
+ in
+   stdenv.mkDerivation rec {
+     name = "vscode-${version}";
++    version = "1.29.1";
  
-   sha256 = {
--    "i686-linux" = "12qanqd3bviw2lzf23pd79wapzn463ckivfrl2wbbi8dcyhp4sda";
--    "x86_64-linux" = "1v72i40hdsy8v7wrbsz6igj8r1q4sfzvrxri0ddxjb3y5mivzjwf";
--    "x86_64-darwin" = "0qxz6j468nvgv4d8fibsi13q5ymc8z2gdx5kqcf6wixzrk0clnv8";
-+    "i686-linux" = "0r19i3gg6iz8j7plb89c0k8r3wlh9vxbv7mwbssy0yvhid2af3ww";
-+    "x86_64-linux" = "1r66mjz4lgv3dk0rjb9p27ha9y7vj7xld9x9gqnjxqx9ify71r9i";
-+    "x86_64-darwin" = "0akr8675hnppxwr8xy5lr6rlqz8zg1fj823vks5mx3ssmd3sg189";
-   }.${stdenv.hostPlatform.system};
+     src = fetchurl {
+       name = "VSCode_${version}_${plat}.${archive_fmt}";
+-      url = "https://vscode-update.azurewebsites.net/${version}/${plat}/${channel}";
++      url = "https://vscode-update.azurewebsites.net/${version}/${plat}/stable";
+       inherit sha256;
+     };
  
-   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
++    passthru = {
++      inherit executableName;
++    };
++
+     desktopItem = makeDesktopItem {
+-      name = "code";
+-      exec = "code";
+-      icon = "code";
++      name = executableName;
++      exec = executableName;
++      icon = "@out@/share/pixmaps/code.png";
+       comment = "Code editor redefined and optimized for building and debugging modern web and cloud applications";
+-      desktopName = "Visual Studio Code";
++      desktopName = "Visual Studio Code" + lib.optionalString isInsiders " Insiders";
+       genericName = "Text Editor";
+       categories = "GNOME;GTK;Utility;TextEditor;Development;";
+     };
+@@ -56,17 +61,18 @@ in
+       if stdenv.hostPlatform.system == "x86_64-darwin" then ''
+         mkdir -p $out/lib/vscode $out/bin
+         cp -r ./* $out/lib/vscode
+-        ln -s $out/lib/vscode/Contents/Resources/app/bin/code $out/bin
++        ln -s $out/lib/vscode/Contents/Resources/app/bin/${executableName} $out/bin
+       '' else ''
+         mkdir -p $out/lib/vscode $out/bin
+         cp -r ./* $out/lib/vscode
+ 
+-        substituteInPlace $out/lib/vscode/bin/code --replace '"$CLI" "$@"' '"$CLI" "--skip-getting-started" "$@"'
++        substituteInPlace $out/lib/vscode/bin/${executableName} --replace '"$CLI" "$@"' '"$CLI" "--skip-getting-started" "$@"'
+ 
+-        ln -s $out/lib/vscode/bin/code $out/bin
++        ln -s $out/lib/vscode/bin/${executableName} $out/bin
+ 
+         mkdir -p $out/share/applications
+-        cp $desktopItem/share/applications/* $out/share/applications
++        substitute $desktopItem/share/applications/${executableName}.desktop $out/share/applications/${executableName}.desktop \
++          --subst-var out
+ 
+         mkdir -p $out/share/pixmaps
+         cp $out/lib/vscode/resources/app/resources/linux/code.png $out/share/pixmaps/code.png
+@@ -76,7 +82,7 @@ in
+       patchelf \
+         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath "${rpath}" \
+-        $out/lib/vscode/code
++        $out/lib/vscode/${executableName}
+ 
+       patchelf \
+         --set-rpath "${rpath}" \
+diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+index 5535d9ab1128..0af96e8bea81 100644
+--- a/pkgs/applications/editors/vscode/with-extensions.nix
++++ b/pkgs/applications/editors/vscode/with-extensions.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, runCommand, buildEnv, vscode, which, writeScript
++{ stdenv, lib, runCommand, buildEnv, vscode, makeWrapper
+ , vscodeExtensions ? [] }:
+ 
+ /*
+@@ -43,6 +43,7 @@
+ 
+ let
+ 
++  inherit (vscode) executableName;
+   wrappedPkgVersion = lib.getVersion vscode;
+   wrappedPkgName = lib.removeSuffix "-${wrappedPkgVersion}" vscode.name;
+ 
+@@ -51,22 +52,12 @@ let
+     paths = vscodeExtensions;
+   };
+ 
+-  wrappedExeName = "code";
+-  exeName = wrappedExeName;
+-
+-  wrapperExeFile = writeScript "${exeName}" ''
+-    #!${stdenv.shell}
+-    exec ${vscode}/bin/${wrappedExeName} \
+-      --extensions-dir "${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions" \
+-      "$@"
+-  '';
+-
+ in
+ 
+ # When no extensions are requested, we simply redirect to the original
+ # non-wrapped vscode executable.
+ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+-  buildInputs = [ vscode which ];
++  buildInputs = [ vscode makeWrapper ];
+   dontPatchELF = true;
+   dontStrip = true;
+   meta = vscode.meta;
+@@ -75,13 +66,9 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+   mkdir -p "$out/share/applications"
+   mkdir -p "$out/share/pixmaps"
+ 
+-  ln -sT "${vscode}/share/applications/code.desktop" "$out/share/applications/code.desktop"
+   ln -sT "${vscode}/share/pixmaps/code.png" "$out/share/pixmaps/code.png"
+-  ${if [] == vscodeExtensions
+-    then ''
+-      ln -sT "${vscode}/bin/${wrappedExeName}" "$out/bin/${exeName}"
+-    ''
+-    else ''
+-      ln -sT "${wrapperExeFile}" "$out/bin/${exeName}"
+-    ''}
++  ln -sT "${vscode}/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
++  makeWrapper "${vscode}/bin/${executableName}" "$out/bin/${executableName}" \
++    --add-flags \
++      "--extensions-dir ${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions"
+ ''
