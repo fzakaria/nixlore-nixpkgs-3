@@ -1,27 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pagmo2, pythonPackages.pygmo fixes
-Date: Fri, 14 Dec 2018 17:21:28 +0000
-Message-ID: <51959.rc241829396@nixpkgs.nixlore.dev>
-In-Reply-To: <51959.patch.19d077a157ca@nixpkgs.nixlore.dev>
-References: <51959@nixpkgs.nixlore.dev> <51959.patch.19d077a157ca@nixpkgs.nixlore.dev>
+Date: Fri, 14 Dec 2018 17:32:43 +0000
+Message-ID: <51959.c447395839@nixpkgs.nixlore.dev>
+In-Reply-To: <51959@nixpkgs.nixlore.dev>
+References: <51959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959#discussion_r241829396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51959#issuecomment-447395839
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygmo/default.nix b/pkgs/development/python-modules/pygmo/default.nix
-> @@ -11,38 +11,44 @@
-> [...]
->  
->    preBuild = ''
-> -    cp -v -r $src/* .
-> -    cmake -DCMAKE_INSTALL_PREFIX=$out -DPAGMO_BUILD_TESTS=no -DCMAKE_SYSTEM_NAME=Linux -DPagmo_DIR=${pagmo2} -DPAGMO_BUILD_PYGMO=yes -DPAGMO_BUILD_PAGMO=no -DPAGMO_WITH_EIGEN3=yes -DPAGMO_WITH_NLOPT=yes -DNLOPT_LIBRARY=${nlopt}/lib/libnlopt_cxx.so -DPAGMO_WITH_IPOPT=yes -DIPOPT=${ipopt}
-> -
-> -    make install
-> -    mv $out/lib/python*/site-packages/pygmo wheel
-> +    mv ${python.sitePackages}/pygmo wheel
-
-:+1:
+Just because this might be of interest to some:
+```
+$ nix why-depends -f . python3.pkgs.pygmo pagmo2
+/nix/store/j2k5f520hj79njqp1kb6fxhnqxx2kjsz-python3.7-pygmo-2.9
+╚═══lib/python3.7/site-packages/pygmo/core.so: …volume objects......./nix/store/asyfspmrvghxq5v0fyzw2f2r4yzjbv89-pagmo2-2.9/include/pagmo/popula…
+    => /nix/store/asyfspmrvghxq5v0fyzw2f2r4yzjbv89-pagmo2-2.9
+$ nix why-depends -f . python3.pkgs.pygmo python3.pkgs.pygmo.src
+'python3.pkgs.pygmo' does not depend on 'python3.pkgs.pygmo.src'
+```
+This is exactly what we expect as the relevant output of `pagmo2WithPython` is copied to `pygmo`'s output.
