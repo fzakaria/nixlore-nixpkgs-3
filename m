@@ -1,27 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] buildSupport: add helpers for verifying code signatures
-Date: Fri, 14 Dec 2018 11:34:38 +0000
-Message-ID: <43233.rc241726098@nixpkgs.nixlore.dev>
-In-Reply-To: <43233.rc241725988@nixpkgs.nixlore.dev>
-References: <43233@nixpkgs.nixlore.dev> <43233.rc241725988@nixpkgs.nixlore.dev>
+Date: Fri, 14 Dec 2018 11:35:29 +0000
+Message-ID: <43233.rc241726293@nixpkgs.nixlore.dev>
+In-Reply-To: <43233.patch.8f961de8df4d@nixpkgs.nixlore.dev>
+References: <43233@nixpkgs.nixlore.dev> <43233.patch.8f961de8df4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43233#discussion_r241726098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/43233#discussion_r241726293
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/verify-signature.sh b/pkgs/build-support/setup-hooks/verify-signature.sh
-> @@ -0,0 +1,45 @@
-> [...]
+> diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
+> @@ -24,6 +24,19 @@ stdenv.mkDerivation rec {
+>        }
+>      else throw "Architecture not supported";
+>  
+> +  nativeBuildInputs = [ verifySignatureHook ];
 > +
-> +# verifySignature SIGFILE DATAFILE UNCOMPRESS
-> +# verify the signature SIGFILE for the file DATAFILE
-> +# if DATAFILE is omitted, it is derived from SIGFILE by dropping the .asc or .sig suffix
-> +# if UNCOMPRESS is set, uncompress DATAFILE before verification
-> +verifySignature() {
-> +  if [ -z "$3" ]; then
-> +    gpgv --keyring pubring.kbx "$1" "$2" || exit 1
+> +  signaturePublicKey = fetchpgpkey {
+> +    url = https://keybase.io/1password/pgp_keys.asc;
 
-The warning should be good enough for the TOFU case.
+What if they update their key?
