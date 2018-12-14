@@ -2,14 +2,14 @@ From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python37Packages.shippai: 0.2.4 -> 0.3.0
 Date: Fri, 14 Dec 2018 14:59:38 +0000
-Message-ID: <52057.c447350230@nixpkgs.nixlore.dev>
+Message-ID: <52057.closed.1544799578@nixpkgs.nixlore.dev>
 In-Reply-To: <52057@nixpkgs.nixlore.dev>
 References: <52057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52057#issuecomment-447350230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52057
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`vdirsyncer` build failed.
+Closed without merging.
