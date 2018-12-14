@@ -1,55 +1,46 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvm_6: fix cross-compilation
-Date: Fri, 14 Dec 2018 11:38:31 +0000
-Message-ID: <52031.patch.fd463810ae7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvm_7: fix cross-compilation
+Date: Fri, 14 Dec 2018 11:38:32 +0000
+Message-ID: <52031.patch.e84bd8db9f6e@nixpkgs.nixlore.dev>
 In-Reply-To: <52031@nixpkgs.nixlore.dev>
 References: <52031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52031/commits/fd463810ae7a453b4cccea44d3076e2cfadd00c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52031/commits/e84bd8db9f6ebacd46e21009e40c0a402930dc5b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/6/llvm.nix | 58 ++++++++++++++--------
- 1 file changed, 36 insertions(+), 22 deletions(-)
+ pkgs/development/compilers/llvm/7/llvm.nix | 44 +++++++++++-----------
+ 1 file changed, 22 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/6/llvm.nix b/pkgs/development/compilers/llvm/6/llvm.nix
-index 787a48416ab7..6c391e78f283 100644
---- a/pkgs/development/compilers/llvm/6/llvm.nix
-+++ b/pkgs/development/compilers/llvm/6/llvm.nix
-@@ -9,18 +9,27 @@
+diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
+index 6fcdc394bed4..69d76effca74 100644
+--- a/pkgs/development/compilers/llvm/7/llvm.nix
++++ b/pkgs/development/compilers/llvm/7/llvm.nix
+@@ -10,15 +10,17 @@
  , version
  , release_version
  , zlib
 +, buildPackages
-+, fetchpatch
  , debugVersion ? false
  , enableManpages ? false
-+, enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform ]
  , enableSharedLibraries ? true
--, enableWasm ? true
+-, targets ? [ stdenv.hostPlatform stdenv.targetPlatform ]
+-, enableWasm ? true # TODO fold this into `targets` somehow
++, enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform ]
+ , enablePFM ? !stdenv.isDarwin
  }:
  
  let
 +  inherit (stdenv.lib) optional optionals optionalString;
 +
-   src = fetch "llvm" "1qpls3vk85lydi5b4axl0809fv932qgsqgdgrk098567z4jc7mmn";
+   src = fetch "llvm" "08p27wv1pr9ql2zc3f3qkkymci46q7myvh8r5ijippnbwr2gihcb";
  
    # Used when creating a version-suffixed symlink of libLLVM.dylib
-   shortVersion = with stdenv.lib;
-     concatStringsSep "." (take 2 (splitString "." release_version));
-+
-+  inherit
-+    (import ../common.nix { inherit (stdenv) lib; })
-+    llvmBackendList;
-+
- in stdenv.mkDerivation (rec {
-   name = "llvm-${version}";
- 
-@@ -31,22 +40,30 @@ in stdenv.mkDerivation (rec {
+@@ -38,23 +40,23 @@ in stdenv.mkDerivation (rec {
    '';
  
    outputs = [ "out" "python" ]
@@ -60,19 +51,13 @@ index 787a48416ab7..6c391e78f283 100644
 -    ++ stdenv.lib.optional enableManpages python.pkgs.sphinx;
 +    ++ optional enableManpages python.pkgs.sphinx;
  
-   buildInputs = [ libxml2 libffi ];
+   buildInputs = [ libxml2 libffi ]
+-    ++ stdenv.lib.optional enablePFM libpfm; # exegesis
++    ++ optional enablePFM libpfm; # exegesis
  
    propagatedBuildInputs = [ ncurses zlib ];
  
 -  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+  patches = [
-+    # fixes tests, included in llvm_7
-+    (fetchpatch {
-+      url = "https://github.com/llvm-mirror/llvm/commit/737553be0c9c25c497b45a241689994f177d5a5d.patch";
-+      sha256 = "0hnaxnkx7zy5yg98f1ggv8a9l0r6g19n6ygqsv26masrnlcbccli";
-+    })
-+  ];
-+
 +  postPatch = optionalString stdenv.isDarwin ''
      substituteInPlace cmake/modules/AddLLVM.cmake \
        --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir INSTALL_NAME_DIR "$lib/lib")" \
@@ -84,7 +69,7 @@ index 787a48416ab7..6c391e78f283 100644
      substitute '${./llvm-outputs.patch}' ./llvm-outputs.patch --subst-var lib
      patch -p1 < ./llvm-outputs.patch
    '' + ''
-@@ -54,7 +71,7 @@ in stdenv.mkDerivation (rec {
+@@ -62,7 +64,7 @@ in stdenv.mkDerivation (rec {
      substituteInPlace unittests/Support/CMakeLists.txt \
        --replace "Path.cpp" ""
      rm unittests/Support/Path.cpp
@@ -93,16 +78,12 @@ index 787a48416ab7..6c391e78f283 100644
      patch -p1 -i ${../TLI-musl.patch}
      substituteInPlace unittests/Support/CMakeLists.txt \
        --replace "add_subdirectory(DynamicLibrary)" ""
-@@ -73,31 +90,28 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_BUILD_TESTS=ON"
-     "-DLLVM_ENABLE_FFI=ON"
+@@ -85,28 +87,26 @@ in stdenv.mkDerivation (rec {
      "-DLLVM_ENABLE_RTTI=ON"
--
      "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.hostPlatform.config}"
--    "-DTARGET_TRIPLE=${stdenv.hostPlatform.config}"
+     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
+-    "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList targets}"
 -
-+    "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
 +    "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList enableTargets}"
 +    "-DLLVM_EXPERIMENTAL_TARGETS_TO_BUILD=WebAssembly"
      "-DLLVM_ENABLE_DUMP=ON"
@@ -131,12 +112,12 @@ index 787a48416ab7..6c391e78f283 100644
 -  ;
 +  ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
 +    "-DCMAKE_CROSSCOMPILING=True"
-+    "-DLLVM_TABLEGEN=${buildPackages.llvm_6}/bin/llvm-tblgen"
++    "-DLLVM_TABLEGEN=${buildPackages.llvm_7}/bin/llvm-tblgen"
 +  ];
  
    postBuild = ''
      rm -fR $out
-@@ -117,13 +131,13 @@ in stdenv.mkDerivation (rec {
+@@ -126,13 +126,13 @@ in stdenv.mkDerivation (rec {
      mkdir -p $python/share
      mv $out/share/opt-viewer $python/share/opt-viewer
    ''
