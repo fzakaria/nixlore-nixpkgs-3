@@ -1,35 +1,34 @@
-From: "Timo Kaufmann" <timokau@zoho.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] sage: don't test the downgraded R (#51192)
-Date: Sat, 15 Dec 2018 07:21:37 +0000
-Message-ID: <52178.patch.b7747ce27ef6@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] sd-image: Verifies the FAT partition before copying it.
+Date: Sat, 15 Dec 2018 07:21:38 +0000
+Message-ID: <52178.patch.19f0f4758ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/b7747ce27ef6c5fb2f30a7ff57e2e93ea46a42ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/19f0f4758ed5499aab0a918b004f214efc013550
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails transiently. See https://github.com/NixOS/nixpkgs/pull/49249. The
-failures look harmless and are fixed with R 3.5 which will be used in
-sage 8.5.
+This is to ensure `mtools`-based operations don't wreck the FS.
 
-(cherry picked from commit d6376bca6de2014705492ed70c93054b74540523)
+(cherry picked from commit 2e5eb135aac300032edd82e4b7a49a17dc80ba4d)
 ---
- pkgs/applications/science/math/sage/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/installer/cd-dvd/sd-image.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/science/math/sage/default.nix b/pkgs/applications/science/math/sage/default.nix
-index 08e3a752b8b6..a2375dcdae40 100644
---- a/pkgs/applications/science/math/sage/default.nix
-+++ b/pkgs/applications/science/math/sage/default.nix
-@@ -91,6 +91,7 @@ let
-     # https://trac.sagemath.org/ticket/25674
-     R = nixpkgs.R.overrideAttrs (attrs: rec {
-       name = "R-3.4.4";
-+      doCheck = false;
-       src = fetchurl {
-         url = "http://cran.r-project.org/src/base/R-3/${name}.tar.gz";
-         sha256 = "0dq3jsnwsb5j3fhl0wi3p5ycv8avf8s5j1y4ap3d2mkjmcppvsdk";
+diff --git a/nixos/modules/installer/cd-dvd/sd-image.nix b/nixos/modules/installer/cd-dvd/sd-image.nix
+index b6e1d11c2b54..e3b1ce3b7c42 100644
+--- a/nixos/modules/installer/cd-dvd/sd-image.nix
++++ b/nixos/modules/installer/cd-dvd/sd-image.nix
+@@ -135,6 +135,8 @@ in
+ 
+         # Copy the populated /boot into the SD image
+         (cd boot; mcopy -bpsvm -i ../bootpart.img ./* ::)
++        # Verify the FAT partition before copying it.
++        fsck.vfat -vn bootpart.img
+         dd conv=notrunc if=bootpart.img of=$img seek=$START count=$SECTORS
+       '';
+     }) {};
