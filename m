@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.gym: init at 0.9.6
-Date: Sat, 15 Dec 2018 01:03:17 +0000
-Message-ID: <50221.merged.1544835797@nixpkgs.nixlore.dev>
-In-Reply-To: <50221@nixpkgs.nixlore.dev>
-References: <50221@nixpkgs.nixlore.dev>
+Subject: Re: fails to build pythonPackages.graph-tool
+Date: Sat, 15 Dec 2018 21:42:10 +0000
+Message-ID: <50446.c447599838@nixpkgs.nixlore.dev>
+In-Reply-To: <50446@nixpkgs.nixlore.dev>
+References: <50446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50221
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/50446#issuecomment-447599838
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 246efb21e5856dfa63a1a9c1c8114a7f1c2cb83a.
+This is caused by https://github.com/NixOS/nixpkgs/pull/47826.
