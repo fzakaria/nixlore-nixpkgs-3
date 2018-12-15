@@ -1,42 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "Doug Beardsley" <mightybyte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] seafile-client: 6.2.5 -> 6.2.7
-Date: Sat, 15 Dec 2018 07:21:42 +0000
-Message-ID: <52178.patch.f135007e8c57@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] Add name parameter to developPackage
+Date: Sat, 15 Dec 2018 07:21:43 +0000
+Message-ID: <52178.patch.fca28547b53d@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/f135007e8c579dfd6e7dc83fdf9e6c83706f317f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/fca28547b53d9fbc46b30b6014c78d3e52bfb85f
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 377e0e9b0fd01f3415ed21620a7913521e693600)
-
-reason: built-error of seafile-shared-6.2.4 (see #51238)
+(cherry picked from commit d36c55a530e31955ef9657dab745faf9f315eae8)
 ---
- pkgs/applications/networking/seafile-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/make-package-set.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/seafile-client/default.nix b/pkgs/applications/networking/seafile-client/default.nix
-index 06c84759a590..3e6a057c422b 100644
---- a/pkgs/applications/networking/seafile-client/default.nix
-+++ b/pkgs/applications/networking/seafile-client/default.nix
-@@ -5,14 +5,14 @@
- with stdenv.lib;
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index fd74034a0744..fa48991e5242 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -191,6 +191,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+        });
  
- stdenv.mkDerivation rec {
--  version = "6.2.4";
-+  version = "6.2.7";
-   name = "seafile-client-${version}";
+     # : { root : Path
++    #   , name : Defaulted String
+     #   , source-overrides : Defaulted (Either Path VersionNumber)
+     #   , overrides : Defaulted (HaskellPackageOverrideSet)
+     #   , modifier : Defaulted
+@@ -204,6 +205,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+     # for nix-build or nix-shell to build that package.
+     developPackage =
+       { root
++      , name ? builtins.baseNameOf root
+       , source-overrides ? {}
+       , overrides ? self: super: {}
+       , modifier ? drv: drv
+@@ -213,7 +215,7 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+            (pkgs.lib.composeExtensions
+               (self.packageSourceOverrides source-overrides)
+               overrides))
+-        .callCabal2nix (builtins.baseNameOf root) root {};
++        .callCabal2nix name root {};
+       in if returnShellEnv then (modifier drv).env else modifier drv;
  
-   src = fetchFromGitHub {
-     owner = "haiwen";
-     repo = "seafile-client";
-     rev = "v${version}";
--    sha256 = "0z5li1d7ipsm1mp0lk6mls220v4vlmsqm8ym8kxlkinqbmkky0hz";
-+    sha256 = "16ikl6vkp9v16608bq2sfg48idn2p7ik3q8n6j866zxkmgdvkpsg";
-   };
- 
-   nativeBuildInputs = [ pkgconfig cmake makeWrapper ];
+     ghcWithPackages = selectFrom: withPackages (selectFrom self);
