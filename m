@@ -1,73 +1,41 @@
-From: "Clemens Fruhwirth" <clemens@endorphin.org>
+From: =?utf-8?q?J=C3=A1n_Hrnko?= <jan.hrnko@satoshilabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] androidsdk: Re-add emulator that was broken out of the sdk-tools package.
-Date: Sat, 15 Dec 2018 07:21:52 +0000
-Message-ID: <52178.patch.854e94d26257@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] trezord: 2.0.24 -> 2.0.25
+Date: Sat, 15 Dec 2018 07:21:53 +0000
+Message-ID: <52178.patch.46f7707f0890@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/854e94d2625786ec72606fd1d58ab23fedda4f2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/46f7707f08903e5a7daee23f05edb750caf0c919
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b4d9f6ddca2597af0323f4546b4ae466e0280243)
+(cherry picked from commit e3768c8063e06531320b5519d9a1bba87115cc79)
 ---
- .../mobile/androidenv/androidsdk.nix          | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ pkgs/servers/trezord/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/mobile/androidenv/androidsdk.nix b/pkgs/development/mobile/androidenv/androidsdk.nix
-index 3c2e6c530d22..26750aed6cfc 100644
---- a/pkgs/development/mobile/androidenv/androidsdk.nix
-+++ b/pkgs/development/mobile/androidenv/androidsdk.nix
-@@ -41,10 +41,16 @@ stdenv.mkDerivation rec {
-     }
-     else throw "platform not ${stdenv.hostPlatform.system} supported!";
+diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+index 86fe1d7b008c..98079c37f1f8 100644
+--- a/pkgs/servers/trezord/default.nix
++++ b/pkgs/servers/trezord/default.nix
+@@ -2,7 +2,7 @@
  
-+  emulator = fetchurl {
-+     url = "https://dl.google.com/android/repository/emulator-linux-4969155.zip";
-+     sha256 = "0iw0j6j3w9zpfalsa7xq2czz4vzgq96zk2zddjhanwwx4p8fhrfd";
-+  };
-+
-   buildCommand = ''
-     mkdir -p $out/libexec
-     cd $out/libexec
-     unpackFile $src
-+    unpackFile $emulator
-     cd tools
+ buildGoPackage rec {
+   name = "trezord-go-${version}";
+-  version = "2.0.24";
++  version = "2.0.25";
  
-     for f in monitor bin/monkeyrunner bin/uiautomatorviewer
-@@ -76,13 +82,16 @@ stdenv.mkDerivation rec {
-       # The emulators need additional libraries, which are dynamically loaded => let's wrap them
+   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
+   hardeningDisable = [ "fortify" ];
+@@ -13,7 +13,7 @@ buildGoPackage rec {
+     owner  = "trezor";
+     repo   = "trezord-go";
+     rev    = "v${version}";
+-    sha256 = "1fl2d57qqrrwl995w4b2d57rvl2cxxy6afjmcp648hhb3dnmp7c3";
++    sha256 = "151szgfbikijpwqrvqj43kw38kbbgx2g1khlbj6l4925qba7fycd";
+   };
  
-       ${stdenv.lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
--        for i in emulator emulator-check
-+        cd ..
-+        for i in emulator/emulator* emulator/qemu/linux-x86_64/qemu-system-*
-         do
-+            patchelf --set-interpreter ${stdenv.cc.libc.out}/lib/ld-linux-x86-64.so.2 $i
-             wrapProgram `pwd`/$i \
-               --prefix PATH : ${stdenv.lib.makeBinPath [ file glxinfo ]} \
-               --suffix LD_LIBRARY_PATH : `pwd`/lib:${makeLibraryPath [ stdenv.cc.cc libX11 libxcb libXau libXdmcp libXext libGLU_combined alsaLib zlib libpulseaudio dbus.lib ]} \
-               --suffix QT_XKB_CONFIG_ROOT : ${xkeyboardconfig}/share/X11/xkb
-         done
-+        cd tools
-       ''}
-     ''}
- 
-@@ -263,6 +272,14 @@ stdenv.mkDerivation rec {
-         fi
-     done
- 
-+    for i in $out/libexec/emulator/*
-+    do
-+        if [ ! -d $i ] && [ -x $i ]
-+        then
-+            ln -sf $i $out/bin/$(basename $i)
-+        fi
-+    done
-+
-     wrapProgram $out/bin/sdkmanager \
-       --set JAVA_HOME ${jdk}
- 
+   meta = with stdenv.lib; {
