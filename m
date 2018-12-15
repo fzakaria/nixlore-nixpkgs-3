@@ -2,14 +2,14 @@ From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Don't fail on haskell configure warning
 Date: Sat, 15 Dec 2018 22:54:51 +0000
-Message-ID: <51971.c447603693@nixpkgs.nixlore.dev>
+Message-ID: <51971.closed.1544914491@nixpkgs.nixlore.dev>
 In-Reply-To: <51971@nixpkgs.nixlore.dev>
 References: <51971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971#issuecomment-447603693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by #52257
+Closed without merging.
