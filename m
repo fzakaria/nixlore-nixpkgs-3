@@ -1,16 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kodi: support aarch64
-Date: Sat, 15 Dec 2018 22:47:40 +0000
-Message-ID: <52263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell generic builder: Add flag to allow inconsistent dependencies.
+Date: Sat, 15 Dec 2018 22:53:43 +0000
+Message-ID: <52257.r185369612@nixpkgs.nixlore.dev>
+In-Reply-To: <52257@nixpkgs.nixlore.dev>
+References: <52257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52263
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52257#pullrequestreview-185369612
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like we need openjre to work on aarch64, which seems feasible: https://hub.docker.com/r/arm64v8/openjdk/
+Approved.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52263
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
