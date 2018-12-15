@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cgal: 4.12.1 -> 4.13
-Date: Sat, 15 Dec 2018 21:43:31 +0000
-Message-ID: <47826.c447599931@nixpkgs.nixlore.dev>
-In-Reply-To: <47826@nixpkgs.nixlore.dev>
-References: <47826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
+Date: Sat, 15 Dec 2018 21:46:52 +0000
+Message-ID: <47678.c447600111@nixpkgs.nixlore.dev>
+In-Reply-To: <47678@nixpkgs.nixlore.dev>
+References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47826#issuecomment-447599931
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-447600111
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update causes a `graph-tool` build failure.
+Sorry the original commit was missing the new symbols to libSystem. That error should be fixed in 716f9fb. Going to do a rebuild and then merge.
