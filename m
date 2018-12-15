@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: Allow the use to pass extraBuildMk to append to mk/build.mk
-Date: Sat, 15 Dec 2018 09:10:56 +0000
-Message-ID: <51927.c447552420@nixpkgs.nixlore.dev>
-In-Reply-To: <51927@nixpkgs.nixlore.dev>
-References: <51927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-artwork: make wallpapers available to KDE
+Date: Sat, 15 Dec 2018 15:39:03 +0000
+Message-ID: <51926.merged.1544888343@nixpkgs.nixlore.dev>
+In-Reply-To: <51926@nixpkgs.nixlore.dev>
+References: <51926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51927#issuecomment-447552420
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51926
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The file gets overwritten in configurePhase ...
-
-No, I don't think so. What I saw is that It get's written to in `preConfigure`.
+Merged into master as 68baf6bdd10bc162ad762c76c134fd330458da2d.
