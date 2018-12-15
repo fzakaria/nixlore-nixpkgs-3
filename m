@@ -1,47 +1,52 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] sssd: fix build with updated curl-7.62
-Date: Sat, 15 Dec 2018 07:21:09 +0000
-Message-ID: <52178.patch.56aac496ffd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] gitlab-runner: 11.2.0 -> 11.5.0
+Date: Sat, 15 Dec 2018 07:21:10 +0000
+Message-ID: <52178.patch.aa4599bef04d@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/56aac496ffd2d37639a3ebb0dbcfc0e3a25cb1ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/aa4599bef04d36aef19dbb2916854a11c73dc00d
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #51106.
-
-(cherry picked from commit 439bf86ca9aef141b36dffb98540936c099e391a)
-The patch seems very safe to pick.
+(cherry picked from commit c3c57c798f95ed2653d579868ec2d2fded994bf7)
 ---
- pkgs/os-specific/linux/sssd/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index 4224c4900db6..852e2deed899 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgs, glibc, augeas, dnsutils, c-ares, curl,
-+{ stdenv, fetchurl, fetchpatch, pkgs, glibc, augeas, dnsutils, c-ares, curl,
-   cyrus_sasl, ding-libs, libnl, libunistring, nss, samba, nfs-utils, doxygen,
-   python, python3, pam, popt, talloc, tdb, tevent, pkgconfig, ldb, openldap,
-   pcre, kerberos, cifs-utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
-@@ -18,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "032ppk57qs1lnvz7pb7lw9ldwm9i1yagh9fzgqgn6na3bg61ynzy";
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+index 0b6d0cd28efd..04f0c5cb66fa 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
+@@ -1,16 +1,16 @@
+ { lib, buildGoPackage, fetchFromGitLab, fetchurl }:
+ 
+ let
+-  version = "11.2.0";
++  version = "11.5.0";
+   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
+   docker_x86_64 = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-x86_64.tar.xz";
+-    sha256 = "1dphrws6118l0ryvgny0z5h9fsdbwckm4x21bh8hwb6bxdbqr0yn";
++    sha256 = "1siiws19qzfv2nnyp9fy215yd08iv70x830b61kr1742ywc0jcbn";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "duplicate-case-value.diff";
-+      url = "https://github.com/SSSD/sssd/commit/1ee12b05570fcfb8.diff";
-+      sha256 = "01y8i8cfs2gydn84097cl5fynx0db8b0vr345gh57ypp84in3ixw";
-+    })
-+  ];
-+
-   # Something is looking for <libxml/foo.h> instead of <libxml2/libxml/foo.h>
-   NIX_CFLAGS_COMPILE = "-I${libxml2.dev}/include/libxml2";
+   docker_arm = fetchurl {
+     url = "https://gitlab-runner-downloads.s3.amazonaws.com/v${version}/helper-images/prebuilt-arm.tar.xz";
+-    sha256 = "162lzbi7z9afp470w0qkcja728jyb48s7krzinmvg45fb3fb0lfn";
++    sha256 = "0d7wnpry4861dcmpspbaar97mkf0jf2bcxvr4nph9xnkw8w7fs2z";
+   };
+ in
+ buildGoPackage rec {
+@@ -29,7 +29,7 @@ buildGoPackage rec {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+     rev = "v${version}";
+-    sha256 = "1y4fb5jbks6xab7zim10s112h11bq04hh3lddmhm4f2nyqcmlrqh";
++    sha256 = "028bl249yfccdnwskbn6sxzf1xsg94chbm107n2h83j7a81cz8kw";
+   };
  
+   patches = [ ./fix-shell-path.patch ];
