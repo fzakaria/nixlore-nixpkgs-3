@@ -1,15 +1,29 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Gif for cli
-Date: Sat, 15 Dec 2018 10:55:07 +0000
-Message-ID: <52201.c447559759@nixpkgs.nixlore.dev>
-In-Reply-To: <52201@nixpkgs.nixlore.dev>
-References: <52201@nixpkgs.nixlore.dev>
+Date: Sat, 15 Dec 2018 10:57:17 +0000
+Message-ID: <52201.rc241945965@nixpkgs.nixlore.dev>
+In-Reply-To: <52201.patch.cf97a0372f50@nixpkgs.nixlore.dev>
+References: <52201@nixpkgs.nixlore.dev> <52201.patch.cf97a0372f50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52201#issuecomment-447559759
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52201#discussion_r241945965
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda hey I reopened this as a new PR because the rebasing was causing problems I hope you do not mind, I fixed everything now  besides the NixOs tests
+> diff --git a/pkgs/tools/misc/gif-for-cli/default.nix b/pkgs/tools/misc/gif-for-cli/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    repo = "gif-for-cli";
+> +    rev = "master";
+> +    sha256 = "1rj8wjfsabn27k1ds7a5fdqgf2r28zpz4lvhbzssjfj1yf0mfh7s";
+> +  };
+> +
+> +  checkInputs = [ python3Packages.coverage ];
+> +  buildInputs = [ ffmpeg zlib libjpeg ];
+> +  propagatedBuildInputs = [ python3Packages.pillow python3Packages.requests python3Packages.x256 ];
+
+```suggestion
+  propagatedBuildInputs = with python3Packages; [ pillow requests x256 ];
+```
