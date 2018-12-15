@@ -1,17 +1,15 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Introduce DWARF-enabled Haskell package set
-Date: Sat, 15 Dec 2018 19:58:02 +0000
-Message-ID: <51987.c447593913@nixpkgs.nixlore.dev>
-In-Reply-To: <51987@nixpkgs.nixlore.dev>
-References: <51987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
+Date: Sat, 15 Dec 2018 20:04:11 +0000
+Message-ID: <51980.c447594284@nixpkgs.nixlore.dev>
+In-Reply-To: <51980@nixpkgs.nixlore.dev>
+References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51987#issuecomment-447593913
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-447594284
+X-GitHub-Login: ToxicFrog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah it will probably require modifications to some things but IMO a separate output makes more sense in this case than a separate package set.
-
-That's a fair point.
+Made a small tweak to the CSS commit (so that the example code doesn't look hideous on warning/critical graphs) and added a new commit to bump the Munin version to the latest stable release (and fix a small bug in the build).
