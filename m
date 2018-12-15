@@ -1,141 +1,72 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] elm: extract makeDotElm and fetchElmDeps
-Date: Sat, 15 Dec 2018 07:21:34 +0000
-Message-ID: <52178.patch.d7e3a072ecb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] postgresql: enable systemd service notification on 9.6+
+Date: Sat, 15 Dec 2018 07:21:35 +0000
+Message-ID: <52178.patch.4169ce094cfa@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/d7e3a072ecb1dd759e9ef589314cde18153255f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/4169ce094cfa3ef3185314fa4a3728e090e01831
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 206a1c00baea8678dcce8c75dcc3df48ba59539b)
+This results in a marginal closure size increase of ~137mb -> ~141mb.
+This only affects the 'out' output, not the 'lib' output, so
+libpq-dependent expressions should not bloat as a result of this.
+
+The type of the systemd service is changed to 'notify' on 9.6+, which
+will help identify when Postgres is starting/shutting down.
+
+Signed-off-by: Austin Seipp <aseipp@pobox.com>
+(cherry picked from commit 1e83cf317443cbc381af72aa09959266bc2d207b)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/compilers/elm/default.nix    | 40 +++----------------
- .../compilers/elm/fetchElmDeps.nix            | 11 +++++
- pkgs/development/compilers/elm/makeDotElm.nix | 30 ++++++++++++++
- 3 files changed, 47 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/development/compilers/elm/fetchElmDeps.nix
- create mode 100644 pkgs/development/compilers/elm/makeDotElm.nix
+ nixos/modules/services/databases/postgresql.nix | 2 ++
+ pkgs/servers/sql/postgresql/default.nix         | 8 ++++++--
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index e9678ddc4ca1..47a0d459a93d 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -51,46 +51,17 @@
- # that the default of ~/.elm isn't used.
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index de2a757196a5..06d7f18001a2 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -247,6 +247,8 @@ in
+             # Give Postgres a decent amount of time to clean up after
+             # receiving systemd's SIGINT.
+             TimeoutSec = 120;
++
++            Type = if versionAtLeast postgresqlPackage.psqlSchema "9.6" then "notify" else "simple";
+           };
+ 
+         # Wait for PostgreSQL to be ready to accept connections.
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 73266fa30aba..85a1d8c85ead 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, glibc, fetchurl, zlib, readline, libossp_uuid, openssl, libxml2, makeWrapper, tzdata }:
++{ stdenv, lib, fetchurl, makeWrapper
++, glibc, zlib, readline, libossp_uuid, openssl, libxml2, tzdata, systemd
++}:
  
  let
--  makeDotElm = ver: deps:
--    let versionsDat = ./versions.dat;
--        cmds = lib.mapAttrsToList (name: info: let
--                 pkg = stdenv.mkDerivation {
--
--                   name = lib.replaceChars ["/"] ["-"] name + "-${info.version}";
--
--                   src = fetchurl {
--                     url = "https://github.com/${name}/archive/${info.version}.tar.gz";
--                     meta.homepage = "https://github.com/${name}/";
--                     inherit (info) sha256;
--                   };
--
--                   phases = [ "unpackPhase" "installPhase" ];
--
--                   installPhase = ''
--                     mkdir -p $out
--                     cp -r * $out
--                   '';
--
--                 };
--               in ''
--                 mkdir -p .elm/${ver}/package/${name}
--                 cp -R ${pkg} .elm/${ver}/package/${name}/${info.version}
--               '') deps;
--    in (lib.concatStrings cmds) + ''
--      mkdir -p .elm/${ver}/package;
--      cp ${versionsDat} .elm/${ver}/package/versions.dat;
--      chmod -R +w .elm
--    '';
--
-+  fetchElmDeps = import ./fetchElmDeps.nix { inherit stdenv lib fetchurl; };
-   hsPkgs = haskell.packages.ghc822.override {
-     overrides = self: super: with haskell.lib;
-       let elmPkgs = {
-             elm = overrideCabal (self.callPackage ./packages/elm.nix { }) (drv: {
-               # sadly with parallelism most of the time breaks compilation
-               enableParallelBuilding = false;
--              preConfigure = ''
--                export ELM_HOME=`pwd`/.elm
--              '' + (makeDotElm "0.19.0" (import ./packages/elm-elm.nix));
-+              preConfigure = fetchElmDeps {
-+                elmPackages = (import ./packages/elm-elm.nix);
-+                versionsDat = ./versions.dat;
-+              };
-               buildTools = drv.buildTools or [] ++ [ makeWrapper ];
-               patches = [
-                 (fetchpatch {
-@@ -111,6 +82,7 @@ let
-             `pacakge/nix/build.sh`
-             */
-             elm-format = self.callPackage ./packages/elm-format.nix {};
-+            inherit fetchElmDeps;
-           };
-       in elmPkgs // {
-         inherit elmPkgs;
-diff --git a/pkgs/development/compilers/elm/fetchElmDeps.nix b/pkgs/development/compilers/elm/fetchElmDeps.nix
-new file mode 100644
-index 000000000000..3da2445e0c52
---- /dev/null
-+++ b/pkgs/development/compilers/elm/fetchElmDeps.nix
-@@ -0,0 +1,11 @@
-+{stdenv, lib, fetchurl}:
-+
-+{elmPackages, versionsDat}:
-+
-+let
-+  makeDotElm = import ./makeDotElm.nix {inherit stdenv lib fetchurl versionsDat;};
-+
-+in
-+''
-+  export ELM_HOME=`pwd`/.elm
-+'' + (makeDotElm "0.19.0" elmPackages)
-diff --git a/pkgs/development/compilers/elm/makeDotElm.nix b/pkgs/development/compilers/elm/makeDotElm.nix
-new file mode 100644
-index 000000000000..1bc8e61d27ca
---- /dev/null
-+++ b/pkgs/development/compilers/elm/makeDotElm.nix
-@@ -0,0 +1,30 @@
-+{stdenv, lib, fetchurl, versionsDat}:
-+
-+ver: deps:
-+  let cmds = lib.mapAttrsToList (name: info: let
-+               pkg = stdenv.mkDerivation {
-+                 name = lib.replaceChars ["/"] ["-"] name + "-${info.version}";
-+
-+                 src = fetchurl {
-+                   url = "https://github.com/${name}/archive/${info.version}.tar.gz";
-+                   meta.homepage = "https://github.com/${name}/";
-+                   inherit (info) sha256;
-+                 };
-+
-+                 phases = [ "unpackPhase" "installPhase" ];
-+
-+                 installPhase = ''
-+                   mkdir -p $out
-+                   cp -r * $out
-+                 '';
-+
-+               };
-+             in ''
-+               mkdir -p .elm/${ver}/package/${name}
-+               cp -R ${pkg} .elm/${ver}/package/${name}/${info.version}
-+             '') deps;
-+  in (lib.concatStrings cmds) + ''
-+    mkdir -p .elm/${ver}/package;
-+    cp ${versionsDat} .elm/${ver}/package/versions.dat;
-+    chmod -R +w .elm
-+  ''
+ 
+@@ -16,7 +18,8 @@ let
+ 
+     buildInputs =
+       [ zlib readline openssl libxml2 makeWrapper ]
+-      ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ];
++      ++ lib.optionals (!stdenv.isDarwin) [ libossp_uuid ]
++      ++ lib.optionals (atLeast "9.6" && !stdenv.isDarwin) [ systemd ];
+ 
+     enableParallelBuilding = true;
+ 
+@@ -33,6 +36,7 @@ let
+       "--sysconfdir=/etc"
+       "--libdir=$(lib)/lib"
+       "--with-system-tzdata=${tzdata}/share/zoneinfo"
++      (lib.optionalString (atLeast "9.6" && !stdenv.isDarwin) "--with-systemd")
+       (if stdenv.isDarwin then "--with-uuid=e2fs" else "--with-ossp-uuid")
+     ];
+ 
