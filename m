@@ -1,49 +1,44 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] gitlab tests: enable recommendedProxySettings, test redirection works as it should
-Date: Sat, 15 Dec 2018 07:21:02 +0000
-Message-ID: <52178.patch.86e84c6d1545@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] php71: 7.1.22 -> 7.1.23
+Date: Sat, 15 Dec 2018 07:21:03 +0000
+Message-ID: <52178.patch.96d56c863549@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/86e84c6d15458434b85e27020091801941ab7500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/96d56c863549bfb5044e9649a3f77a32b49a8cfc
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nixos test is a bit misleading, as the given nginx configuration
-would always cause gitlab to redirect to localhost, which is clearly not
-what you want in a production setup.
-
-Instead we now enable services.nginx.recommendedProxySettings,
-curl against http://gitlab, and assure we get redirected to that same
-hostname, too.
-
-(cherry picked from commit 6870eafe724a4f864ae54a5ae75cb6e00a4f76ad)
+Changelog: https://secure.php.net/ChangeLog-7.php#7.1.23
+(cherry picked from commit 36e3fdd9b6d78ba720ddc7c3ba8a73358fd485f7)
 ---
- nixos/tests/gitlab.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/php/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/gitlab.nix b/nixos/tests/gitlab.nix
-index 661caa8aa832..269da8aa215f 100644
---- a/nixos/tests/gitlab.nix
-+++ b/nixos/tests/gitlab.nix
-@@ -16,6 +16,7 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 67c38a354b43..42767f3c70c2 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -227,7 +227,7 @@ in {
+   # We can't update the darwin versions because they simply don't compile at
+   # all due to a bug in the intl extensions.
+   #
+-  # The bug so far is present in 7.1.21, 7.1.22, 7.2.9, 7.2.10.
++  # The bug so far is present in 7.1.21, 7.1.22, 7.1.23, 7.2.9, 7.2.10.
  
-       services.nginx = {
-         enable = true;
-+        recommendedProxySettings = true;
-         virtualHosts = {
-           "localhost" = {
-             locations."/".proxyPass = "http://unix:/run/gitlab/gitlab-workhorse.socket";
-@@ -75,7 +76,8 @@ import ./make-test.nix ({ pkgs, lib, ...} : with lib; {
-     $gitlab->waitForUnit("gitlab.service");
-     $gitlab->waitForUnit("gitlab-sidekiq.service");
-     $gitlab->waitForFile("/var/gitlab/state/tmp/sockets/gitlab.socket");
--    $gitlab->waitUntilSucceeds("curl -sSf http://localhost/users/sign_in");
-+    $gitlab->waitUntilSucceeds("curl -sSf http://gitlab/users/sign_in");
-+    $gitlab->succeed("curl -isSf http://gitlab  | grep -i location | grep -q http://gitlab/users/sign_in");
-     $gitlab->succeed("${pkgs.sudo}/bin/sudo -u gitlab -H gitlab-rake gitlab:check 1>&2")
-   '';
- })
+   php71 = generic (
+     if stdenv.isDarwin then
+@@ -237,8 +237,8 @@ in {
+       }
+     else
+       {
+-        version = "7.1.22";
+-        sha256 = "0qz74qdlk19cw478f42ckyw5r074y0fg73r2bzlhm0dar0cizsf8";
++        version = "7.1.23";
++        sha256 = "0jyc5q666xh808sgy78cfylkhy5ma2zdg88jlxhagyphv23aly9d";
+       }
+   );
+ 
