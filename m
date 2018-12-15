@@ -1,31 +1,15 @@
-From: "Ingolf Wagner" <palo@pepe>
+From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] bitwig-studio1: fix dependency to libxkbcommon_7
-Date: Sat, 15 Dec 2018 07:20:20 +0000
-Message-ID: <52178.patch.172eb14358f5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_003/100]_Merge_pull_request_#50880_from_ElvishJerricco/1?= =?utf-8?q?8.09-bump-ghcjs-2018-1=E2=80=A6?=
+Date: Sat, 15 Dec 2018 07:20:21 +0000
+Message-ID: <52178.patch.a85aacc8061c@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/172eb14358f5480e67b4ca9ee417262b02c928db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/a85aacc8061ce12091f252c0c05d0df9673c9bf0
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fcc67e189e6cf21c99142ec5e01d6ca01dc0e03)
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b832f5186595..4db6a9bde4fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15595,6 +15595,7 @@ with pkgs;
- 
-   bitwig-studio1 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio1.nix {
-     inherit (gnome3) zenity;
-+    libxkbcommon = libxkbcommon_7;
-   };
-   bitwig-studio2 =  callPackage ../applications/audio/bitwig-studio/bitwig-studio2.nix {
-     inherit (gnome3) zenity;
+[nixlore: commit a85aacc8061ce12091f252c0c05d0df9673c9bf0 is a merge and has no patch of its own.]
