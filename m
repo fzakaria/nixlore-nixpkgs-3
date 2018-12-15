@@ -1,15 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Don't fail on haskell configure warning
-Date: Sat, 15 Dec 2018 03:18:41 +0000
-Message-ID: <51971.c447532901@nixpkgs.nixlore.dev>
-In-Reply-To: <51971@nixpkgs.nixlore.dev>
-References: <51971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
+Date: Sat, 15 Dec 2018 09:12:58 +0000
+Message-ID: <51980.c447552569@nixpkgs.nixlore.dev>
+In-Reply-To: <51980@nixpkgs.nixlore.dev>
+References: <51980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971#issuecomment-447532901
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-447552569
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that if it's allowed by Cabal, it should be allowed by nixpkgs.
+@GrahamcOfBorg build nixosTests.munin
