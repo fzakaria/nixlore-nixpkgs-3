@@ -1,22 +1,35 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 56: systemd-239: 3 advisories
-Date: Sat, 15 Dec 2018 17:48:40 +0000
-Message-ID: <52250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: Use "buildPackages" darwin for bootstrap_cmds
+Date: Sat, 15 Dec 2018 17:51:01 +0000
+Message-ID: <52251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52250
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52251
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=systemd&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=systemd+in%3Apath&type=Code)
+###### Motivation for this change
 
-* [x] [CVE-2018-15686](https://nvd.nist.gov/vuln/detail/CVE-2018-15686) (nixos-unstable, nixos-18.09)
-* [x] [CVE-2018-15687](https://nvd.nist.gov/vuln/detail/CVE-2018-15687) (nixos-unstable, nixos-18.09)
-* [x] [CVE-2018-15688](https://nvd.nist.gov/vuln/detail/CVE-2018-15688) (nixos-unstable, nixos-18.09)
+Getting @matthewbauer's 9ab67898f75be85acc2406f2110690b16d1f9b0a out quicker :).
 
-Scanned versions: nixos-unstable: 44b02b52ea6; nixos-18.09: 7e88992a8c7. May contain false positives.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52250
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52251
+base-commit: 7d3993295ce3642617afe1a1b0d1dc613d671262
