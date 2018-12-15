@@ -1,103 +1,208 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] curl: cherry-pick upstream patch for ipv6 url parsing
-Date: Sat, 15 Dec 2018 07:20:52 +0000
-Message-ID: <52178.patch.a7fd4310c0cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] gitlab-shell: move to pkgs/applications/version-management/gitlab
+Date: Sat, 15 Dec 2018 07:20:53 +0000
+Message-ID: <52178.patch.df9c1df13933@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/a7fd4310c0cc7f50d2e5eb1f6172c31969569930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/df9c1df13933c57adb783a2753306e27e57876f0
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug: curl/curl#3218.
-
-This causes nixos/tests/ipv6.nix to fix since the last staging merge.
-
-(cherry picked from commit 90720d0139feaf7421344073430d2a6f5ecbb231)
-In the end I decided to pick it directly without staging,
-so that the various security fixes get to stable* channels fast.
+(cherry picked from commit 8e8f692e22b16176fa1ba83adfdfea09c49d0dbf)
 ---
- pkgs/tools/networking/curl/default.nix        |  5 ++
- .../curl/fix-ipv6-url-parsing.patch           | 54 +++++++++++++++++++
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/tools/networking/curl/fix-ipv6-url-parsing.patch
+ .../gitlab-shell/default.nix                  | 45 -------------------
+ .../remove-hardcoded-locations.patch          | 27 -----------
+ .../gitlab/gitlab-shell/default.nix           | 45 +++++++++++++++++++
+ .../remove-hardcoded-locations.patch          | 27 +++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 5 files changed, 73 insertions(+), 73 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/gitlab-shell/default.nix
+ delete mode 100644 pkgs/applications/version-management/gitlab-shell/remove-hardcoded-locations.patch
+ create mode 100644 pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+ create mode 100644 pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index b404a1a20628..983930c185c9 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -34,6 +34,11 @@ stdenv.mkDerivation rec {
-     sha256 = "084niy7cin13ba65p8x38w2xcyc54n3fgzbin40fa2shfr0ca0kq";
-   };
- 
-+  patches = [
-+    # Cherry picked fix for https://github.com/curl/curl/issues/3218
-+    ./fix-ipv6-url-parsing.patch
-+  ];
-+
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-   separateDebugInfo = stdenv.isLinux;
- 
-diff --git a/pkgs/tools/networking/curl/fix-ipv6-url-parsing.patch b/pkgs/tools/networking/curl/fix-ipv6-url-parsing.patch
+diff --git a/pkgs/applications/version-management/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab-shell/default.nix
+deleted file mode 100644
+index 69c4b9a255e3..000000000000
+--- a/pkgs/applications/version-management/gitlab-shell/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ stdenv, ruby, bundler, fetchFromGitLab, go }:
+-
+-stdenv.mkDerivation rec {
+-  version = "8.3.3";
+-  name = "gitlab-shell-${version}";
+-
+-  src = fetchFromGitLab {
+-    owner = "gitlab-org";
+-    repo = "gitlab-shell";
+-    rev = "v${version}";
+-    sha256 = "1qapw0yvlw1nxjik7jpbbbl3yx299sfvdx67zsd5ai7bhk1gd8xl";
+-  };
+-
+-  buildInputs = [ ruby bundler go ];
+-
+-  patches = [ ./remove-hardcoded-locations.patch ];
+-
+-  installPhase = ''
+-    ruby bin/compile
+-    mkdir -p $out/
+-    cp -R . $out/
+-
+-    # Nothing to install ATM for non-development but keeping the
+-    # install command anyway in case that changes in the future:
+-    export HOME=$(pwd)
+-    bundle install -j4 --verbose --local --deployment --without development test
+-  '';
+-
+-  # gitlab-shell will try to read its config relative to the source
+-  # code by default which doesn't work in nixos because it's a
+-  # read-only filesystem
+-  postPatch = ''
+-    substituteInPlace lib/gitlab_config.rb --replace \
+-       "File.join(ROOT_PATH, 'config.yml')" \
+-       "'/run/gitlab/shell-config.yml'"
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "SSH access and repository management app for GitLab";
+-    homepage = http://www.gitlab.com/;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ fpletz globin ];
+-    license = licenses.mit;
+-  };
+-}
+diff --git a/pkgs/applications/version-management/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab-shell/remove-hardcoded-locations.patch
+deleted file mode 100644
+index 38181399eec8..000000000000
+--- a/pkgs/applications/version-management/gitlab-shell/remove-hardcoded-locations.patch
++++ /dev/null
+@@ -1,27 +0,0 @@
+-diff --git a/go/internal/config/config.go b/go/internal/config/config.go
+-index c57b4de..88cfc95 100644
+---- a/go/internal/config/config.go
+-+++ b/go/internal/config/config.go
+-@@ -27,7 +27,7 @@ func New() (*Config, error) {
+- 	}
+- 	cfg.RootDir = dir
+- 
+--	configBytes, err := ioutil.ReadFile(path.Join(cfg.RootDir, configFile))
+-+	configBytes, err := ioutil.ReadFile("/run/gitlab/shell-config.yml")
+- 	if err != nil {
+- 		return nil, err
+- 	}
+-diff --git a/lib/gitlab_shell.rb b/lib/gitlab_shell.rb
+-index 1452f95..2b40327 100644
+---- a/lib/gitlab_shell.rb
+-+++ b/lib/gitlab_shell.rb
+-@@ -180,7 +180,8 @@ class GitlabShell
+-     end
+- 
+-     # We use 'chdir: ROOT_PATH' to let the next executable know where config.yml is.
+--    Kernel.exec(env, *args, unsetenv_others: true, chdir: ROOT_PATH)
+-+    # Except we don't, because we're already in the right directory on nixos!
+-+    Kernel.exec(env, *args, unsetenv_others: true)
+-   end
+- 
+-   def api
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
 new file mode 100644
-index 000000000000..8a74b27ce7fd
+index 000000000000..69c4b9a255e3
 --- /dev/null
-+++ b/pkgs/tools/networking/curl/fix-ipv6-url-parsing.patch
-@@ -0,0 +1,54 @@
-+From b28094833a971870fd8c07960b3b12bf6fbbaad3 Mon Sep 17 00:00:00 2001
-+From: Daniel Stenberg <daniel@haxx.se>
-+Date: Fri, 2 Nov 2018 15:11:16 +0100
-+Subject: [PATCH] URL: fix IPv6 numeral address parser
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, ruby, bundler, fetchFromGitLab, go }:
 +
-+Regression from 46e164069d1a52. Extended test 1560 to verify.
++stdenv.mkDerivation rec {
++  version = "8.3.3";
++  name = "gitlab-shell-${version}";
 +
-+Reported-by: tpaukrt on github
-+Fixes #3218
-+Closes #3219
-+---
-+ lib/urlapi.c            | 8 ++++++--
-+ tests/libtest/lib1560.c | 9 +++++++++
-+ 2 files changed, 15 insertions(+), 2 deletions(-)
++  src = fetchFromGitLab {
++    owner = "gitlab-org";
++    repo = "gitlab-shell";
++    rev = "v${version}";
++    sha256 = "1qapw0yvlw1nxjik7jpbbbl3yx299sfvdx67zsd5ai7bhk1gd8xl";
++  };
 +
-+diff --git a/lib/urlapi.c b/lib/urlapi.c
-+index c53e523434..18a6076fff 100644
-+--- a/lib/urlapi.c
-++++ b/lib/urlapi.c
-+@@ -499,8 +499,12 @@ static CURLUcode parse_port(struct Curl_URL *u, char *hostname)
-+      (']' == endbracket)) {
-+     /* this is a RFC2732-style specified IP-address */
-+     portptr = &hostname[len];
-+-    if (*portptr != ':')
-+-      return CURLUE_MALFORMED_INPUT;
-++    if(*portptr) {
-++      if(*portptr != ':')
-++        return CURLUE_MALFORMED_INPUT;
-++    }
-++    else
-++      portptr = NULL;
-+   }
-+   else
-+     portptr = strchr(hostname, ':');
-+diff --git a/tests/libtest/lib1560.c b/tests/libtest/lib1560.c
-+index e0faa12b29..57469a9063 100644
-+--- a/tests/libtest/lib1560.c
-++++ b/tests/libtest/lib1560.c
-+@@ -128,6 +128,15 @@ struct querycase {
-+ };
++  buildInputs = [ ruby bundler go ];
++
++  patches = [ ./remove-hardcoded-locations.patch ];
++
++  installPhase = ''
++    ruby bin/compile
++    mkdir -p $out/
++    cp -R . $out/
++
++    # Nothing to install ATM for non-development but keeping the
++    # install command anyway in case that changes in the future:
++    export HOME=$(pwd)
++    bundle install -j4 --verbose --local --deployment --without development test
++  '';
++
++  # gitlab-shell will try to read its config relative to the source
++  # code by default which doesn't work in nixos because it's a
++  # read-only filesystem
++  postPatch = ''
++    substituteInPlace lib/gitlab_config.rb --replace \
++       "File.join(ROOT_PATH, 'config.yml')" \
++       "'/run/gitlab/shell-config.yml'"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "SSH access and repository management app for GitLab";
++    homepage = http://www.gitlab.com/;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ fpletz globin ];
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
+new file mode 100644
+index 000000000000..38181399eec8
+--- /dev/null
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/remove-hardcoded-locations.patch
+@@ -0,0 +1,27 @@
++diff --git a/go/internal/config/config.go b/go/internal/config/config.go
++index c57b4de..88cfc95 100644
++--- a/go/internal/config/config.go
+++++ b/go/internal/config/config.go
++@@ -27,7 +27,7 @@ func New() (*Config, error) {
++ 	}
++ 	cfg.RootDir = dir
 + 
-+ static struct testcase get_parts_list[] ={
-++  {"http://[fd00:a41::50]:8080",
-++   "http | [11] | [12] | [13] | [fd00:a41::50] | 8080 | / | [16] | [17]",
-++   CURLU_DEFAULT_SCHEME, 0, CURLUE_OK},
-++  {"http://[fd00:a41::50]/",
-++   "http | [11] | [12] | [13] | [fd00:a41::50] | [15] | / | [16] | [17]",
-++   CURLU_DEFAULT_SCHEME, 0, CURLUE_OK},
-++  {"http://[fd00:a41::50]",
-++   "http | [11] | [12] | [13] | [fd00:a41::50] | [15] | / | [16] | [17]",
-++   CURLU_DEFAULT_SCHEME, 0, CURLUE_OK},
-+   {"https://[::1%252]:1234",
-+    "https | [11] | [12] | [13] | [::1%252] | 1234 | / | [16] | [17]",
-+    CURLU_DEFAULT_SCHEME, 0, CURLUE_OK},
++-	configBytes, err := ioutil.ReadFile(path.Join(cfg.RootDir, configFile))
+++	configBytes, err := ioutil.ReadFile("/run/gitlab/shell-config.yml")
++ 	if err != nil {
++ 		return nil, err
++ 	}
++diff --git a/lib/gitlab_shell.rb b/lib/gitlab_shell.rb
++index 1452f95..2b40327 100644
++--- a/lib/gitlab_shell.rb
+++++ b/lib/gitlab_shell.rb
++@@ -180,7 +180,8 @@ class GitlabShell
++     end
++ 
++     # We use 'chdir: ROOT_PATH' to let the next executable know where config.yml is.
++-    Kernel.exec(env, *args, unsetenv_others: true, chdir: ROOT_PATH)
+++    # Except we don't, because we're already in the right directory on nixos!
+++    Kernel.exec(env, *args, unsetenv_others: true)
++   end
++ 
++   def api
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4db6a9bde4fa..e1b6767ad3de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2760,7 +2760,7 @@ with pkgs;
+   gitlab-runner = callPackage ../development/tools/continuous-integration/gitlab-runner { };
+   gitlab-runner_1_11 = callPackage ../development/tools/continuous-integration/gitlab-runner/v1.nix { };
+ 
+-  gitlab-shell = callPackage ../applications/version-management/gitlab-shell { };
++  gitlab-shell = callPackage ../applications/version-management/gitlab/gitlab-shell { };
+ 
+   gitlab-workhorse = callPackage ../applications/version-management/gitlab-workhorse { };
+ 
