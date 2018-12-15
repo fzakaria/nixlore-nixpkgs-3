@@ -1,32 +1,37 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gnome3.gnome-keyring: disable test suite on i686 to fix the build
-Date: Sat, 15 Dec 2018 07:21:11 +0000
-Message-ID: <52178.patch.86d1ba34b424@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] linux: 4.4.164 -> 4.4.165
+Date: Sat, 15 Dec 2018 07:21:12 +0000
+Message-ID: <52178.patch.1e1faecaeb31@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/86d1ba34b4249d4403cedef8a2ee66b1409f6f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/1e1faecaeb31efcfe50a6c010fe43d17e3c08427
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/51121
+(cherry picked from commit 2c3325ecf9af6f1d5a237190028d28a44ba210b3)
 ---
- pkgs/desktops/gnome-3/core/gnome-keyring/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-index cce192c9f29d..95ab84bd01b7 100644
---- a/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gnome-keyring/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     patchShebangs build
-   '';
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index b0733857c80e..01bcc6f25250 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,11 +1,11 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, ... } @ args:
  
--  doCheck = true;
-+  doCheck = !stdenv.isi686; # https://github.com/NixOS/nixpkgs/issues/51121
-   # In 3.20.1, tests do not support Python 3
-   checkInputs = [ dbus python2 ];
+ buildLinux (args // rec {
+-  version = "4.4.164";
++  version = "4.4.165";
+   extraMeta.branch = "4.4";
  
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "041w65dxsdcdpf7isis2r4xabfm9pbhfgxxx7n9d1nv7grss3d4v";
++    sha256 = "19zmigb1avq63n0cbvsqaw9ygddwx13mrvl80p92abw7ns26b2va";
+   };
+ } // (args.argsOverride or {}))
