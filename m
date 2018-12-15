@@ -1,37 +1,39 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rtl8812au: 5.2.20_25672.20171213 -> 5.2.20.2_28373.20180619
-Date: Sat, 15 Dec 2018 04:17:31 +0000
-Message-ID: <52158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rtl8812au: 5.2.20_25672.20171213 -> 5.2.20.2_28373.20180619
+Date: Sat, 15 Dec 2018 04:17:32 +0000
+Message-ID: <52158.patch.82c3d05d9e7e@nixpkgs.nixlore.dev>
+In-Reply-To: <52158@nixpkgs.nixlore.dev>
+References: <52158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52158/commits/82c3d05d9e7e29857640c3cdaafbc1e29b33fec6
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Current version in nixpkgs doesn't support latest kernels >= 4.19. The updated version does.
-
-Tested `linuxPackages.rtl8812au` and `linuxPackages_latest.rtl8812au`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/rtl8812au/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52158
-base-commit: e75d0c343fd5b66ee3644a3be6d8d4de2da3ea4d
+diff --git a/pkgs/os-specific/linux/rtl8812au/default.nix b/pkgs/os-specific/linux/rtl8812au/default.nix
+index 879c427b0494..4205cab6da69 100644
+--- a/pkgs/os-specific/linux/rtl8812au/default.nix
++++ b/pkgs/os-specific/linux/rtl8812au/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "rtl8812au-${kernel.version}-${version}";
+-  version = "5.2.20_25672.20171213";
++  version = "5.2.20.2_28373.20180619";
+ 
+   src = fetchFromGitHub {
+     owner = "zebulon2";
+     repo = "rtl8812au-driver-5.2.20";
+-    rev = "aca1e0677bfe56c6c4914358df007c97486e7095";
+-    sha256 = "19av8fkh3mvs2f57iibrg0cfyhjnnx4cbnfzv5aj7v5gb0j3dp0p";
++    rev = "2dad788f5d71d50df4f692b67a4428967ba3d42c";
++    sha256 = "17pn73j2xqya0g8f86hn1jyf9x9wp52md05yrg1md58ixsbh1kz3";
+   };
+ 
+   nativeBuildInputs = [ bc ];
