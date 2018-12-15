@@ -1,33 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] root5: fix build on linux
-Date: Sat, 15 Dec 2018 17:57:32 +0000
-Message-ID: <52253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] root5: fix build on linux
+Date: Sat, 15 Dec 2018 17:57:33 +0000
+Message-ID: <52253.patch.555e55423a28@nixpkgs.nixlore.dev>
+In-Reply-To: <52253@nixpkgs.nixlore.dev>
+References: <52253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52253/commits/555e55423a289df930473a6003f33d6b60c3e381
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/misc/root/5.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52253
-base-commit: 7d3993295ce3642617afe1a1b0d1dc613d671262
+diff --git a/pkgs/applications/science/misc/root/5.nix b/pkgs/applications/science/misc/root/5.nix
+index 7f43dfb328a8..1f09fd9908a9 100644
+--- a/pkgs/applications/science/misc/root/5.nix
++++ b/pkgs/applications/science/misc/root/5.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, pcre, pkgconfig, python2
++{ stdenv, fetchurl, fetchpatch, cmake, pcre, pkgconfig, python2
+ , libX11, libXpm, libXft, libXext, libGLU_combined, zlib, libxml2, lzma, gsl_1
+ , Cocoa, OpenGL, noSplash ? false }:
+ 
+@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./sw_vers_root5.patch
++    (fetchpatch {
++      name = "enable_new_gcc.patch";
++      url = "https://aur.archlinux.org/cgit/aur.git/plain/enable_new_gcc.patch?h=root5&id=91c50876081a0af36f84ec4f0f9dba869107fa4f";
++      sha256 = "1rnp0xlw0yqi7mjs4w145njd79i8kkir1qik7zwicdik9axf8ygm";
++    })
+   ];
+ 
+   preConfigure = ''
