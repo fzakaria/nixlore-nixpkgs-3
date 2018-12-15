@@ -1,39 +1,38 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] minetest: 0.4.17 -> 0.4.17.1
-Date: Sat, 15 Dec 2018 07:20:34 +0000
-Message-ID: <52178.patch.1fd295ff0d16@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] nss: 3.39 -> 3.40
+Date: Sat, 15 Dec 2018 07:20:35 +0000
+Message-ID: <52178.patch.7146449bf40f@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/1fd295ff0d160e935c1eb68484c8f92935fbdc20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/7146449bf40f53b015634e23f9a25c9a4954b2d5
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f88543769e53354a21fda880e2582611a59e6393)
+(cherry picked from commit 376f4b9f0570d5609da6d5cc9a1e80de24a895a1)
 ---
- pkgs/games/minetest/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-index 28616fe845fc..379794c1f863 100644
---- a/pkgs/games/minetest/default.nix
-+++ b/pkgs/games/minetest/default.nix
-@@ -4,13 +4,13 @@
- }:
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 8a3de28b7842..e559b9a076ac 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -8,11 +8,11 @@ let
  
- let
--  version = "0.4.17";
-+  version = "0.4.17.1";
-   sources = {
-     src = fetchFromGitHub {
-       owner = "minetest";
-       repo = "minetest";
-       rev = "${version}";
--      sha256 = "0ri9hyhvcnyyy2k83qvv543s10476g9fn3vcbjwvxjfqap9mkc5m";
-+      sha256 = "19sfblgh9mchkgw32n7gdvm7a8a9jxsl9cdlgmxn9bk9m939a2sg";
-     };
-     data = fetchFromGitHub {
-       owner = "minetest";
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.39";
++  version = "3.40";
+ 
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_3_39_RTM/src/${name}.tar.gz";
+-    sha256 = "0jw6qlfl2g47hhx056nvnj6h92bk3sn46hy3ig61a911dzblvrkb";
++    url = "mirror://mozilla/security/nss/releases/NSS_3_40_RTM/src/${name}.tar.gz";
++    sha256 = "1p9jidi3nysirf3lhkrqkjjrf2cw3y2wz2jgjvsjn1ysidxhhqh5";
+   };
+ 
+   buildInputs = [ perl zlib sqlite ]
