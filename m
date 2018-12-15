@@ -1,15 +1,26 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic builder: Add flag to allow inconsistent dependencies.
-Date: Sat, 15 Dec 2018 22:54:21 +0000
-Message-ID: <52257.merged.1544914461@nixpkgs.nixlore.dev>
-In-Reply-To: <52257@nixpkgs.nixlore.dev>
-References: <52257@nixpkgs.nixlore.dev>
+Subject: Package request: ballerina
+Date: Sat, 15 Dec 2018 23:00:33 +0000
+Message-ID: <52264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52257
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52264
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82c510126679d71f41234909848492ec0c6b968c.
+[Ballerina](https://ballerina.io/) is a cloud-native programming language that makes it easy to write microservices that integrate APIs.
+
+Source code available on GitHub here: https://github.com/ballerina-platform/ballerina-lang
+
+Build dependencies: 
+- Oracle JDK 8 or OpenJDK 8
+- Maven 3.5.0 or later
+- Node (v8.9.x) + npm (v5.6.0 or later)
+- Docker
+
+License: Apache 2.0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52264
