@@ -1,22 +1,35 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gif for cli
-Date: Sat, 15 Dec 2018 11:00:04 +0000
-Message-ID: <52201.rc241946014@nixpkgs.nixlore.dev>
-In-Reply-To: <52201.rc241945996@nixpkgs.nixlore.dev>
-References: <52201@nixpkgs.nixlore.dev> <52201.rc241945996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.cysignals: 1.7.2 -> 1.8.0
+Date: Sat, 15 Dec 2018 11:04:21 +0000
+Message-ID: <52202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52201#discussion_r241946014
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52202
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gif-for-cli/default.nix b/pkgs/tools/misc/gif-for-cli/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, python3Packages, ffmpeg, zlib, libjpeg }:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "gif-for-cli";
+###### Motivation for this change
 
-my bad its there now
+Update cysignals to the latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52202
+base-commit: feb0aba9690bc11b5160a638d4590fec1753048c
