@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] mtools: 4.0.18 -> 4.0.19
-Date: Sat, 15 Dec 2018 07:21:24 +0000
-Message-ID: <52178.patch.75c1a76c6c24@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] mtools: 4.0.19 -> 4.0.20
+Date: Sat, 15 Dec 2018 07:21:25 +0000
+Message-ID: <52178.patch.a58cdb9edd1a@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/75c1a76c6c248d8b45ac30c95b6b9d72316a9ce6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/a58cdb9edd1a61fa3a75b3c2a3ab97e5289fc3f6
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/mtools/versions
 
-(cherry picked from commit aee3689349c3ba13422c4c63de82dd6902abbb1f)
+(cherry picked from commit 4f99f26f9b6064c7394e2d4bb94964d6e19d6855)
 ---
  pkgs/tools/filesystems/mtools/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
-index f153e59019e3..762368651d70 100644
+index 762368651d70..94769723969b 100644
 --- a/pkgs/tools/filesystems/mtools/default.nix
 +++ b/pkgs/tools/filesystems/mtools/default.nix
 @@ -1,11 +1,11 @@
  { stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
--  name = "mtools-4.0.18";
-+  name = "mtools-4.0.19";
+-  name = "mtools-4.0.19";
++  name = "mtools-4.0.20";
  
    src = fetchurl {
      url = "mirror://gnu/mtools/${name}.tar.bz2";
--    sha256 = "119gdfnsxc6hzicnsf718k0fxgy2q14pxn7557rc96aki20czsar";
-+    sha256 = "1pqhv5l4fqj1d3698vajkccz65xqxs3991wpylbw7hm1kqcrgh8v";
+-    sha256 = "1pqhv5l4fqj1d3698vajkccz65xqxs3991wpylbw7hm1kqcrgh8v";
++    sha256 = "1vcahr9s6zv1hnrx2bgjnzcas2y951q90r1jvvv4q9v5kwfd6qb0";
    };
  
    # Prevents errors such as "mainloop.c:89:15: error: expected ')'"
