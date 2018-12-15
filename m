@@ -1,41 +1,33 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Unknown" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] browserpass: 2.0.18 -> 2.0.22
-Date: Sat, 15 Dec 2018 07:20:44 +0000
-Message-ID: <52178.patch.b2030e8240c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] marble: Fix include install to dev output
+Date: Sat, 15 Dec 2018 07:20:45 +0000
+Message-ID: <52178.patch.5d4a1a3897e2@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/b2030e8240c11732f71bfd7d51411dc983e41635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/5d4a1a3897e2d674522bcb3aa0026c9e32d8fd7c
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ea22c49f1c02575467215d3a628ea25b7479f3d)
----
- pkgs/tools/security/browserpass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 956a4b2bb691da64934a73509dc98a6cb9b7e9bc)
 
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index c7ed511753d4..dd797fb9348f 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -3,7 +3,7 @@
- 
- buildGoPackage rec {
-   name = "browserpass-${version}";
--  version = "2.0.18";
-+  version = "2.0.22";
- 
-   goPackagePath = "github.com/dannyvankooten/browserpass";
- 
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     repo = "browserpass";
-     owner = "dannyvankooten";
-     rev = version;
--    sha256 = "0wszjpxfa0krr2zdx7a33vl1r86k74dpy5c940r6ww1zbgqzcibg";
-+    sha256 = "05cacrx08k99c5zra7ksdik9xxn3vih3x6in7536zs5gm55mkbfx";
-   };
- 
-   postPatch = ''
+Fixes #50938
+---
+ pkgs/applications/kde/marble.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+index ea140cad5ee5..b02e29e33513 100644
+--- a/pkgs/applications/kde/marble.nix
++++ b/pkgs/applications/kde/marble.nix
+@@ -14,4 +14,7 @@ mkDerivation {
+     qtscript qtsvg qtquickcontrols qtwebkit shared-mime-info krunner kparts
+     knewstuff gpsd
+   ];
++  preConfigure = ''
++    cmakeFlags+=" -DINCLUDE_INSTALL_DIR=''${!outputDev}/include"
++  '';
+ }
