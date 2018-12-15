@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpich: 3.2.1 -> 3.3
-Date: Sat, 15 Dec 2018 12:10:15 +0000
-Message-ID: <52199.merged.1544875815@nixpkgs.nixlore.dev>
-In-Reply-To: <52199@nixpkgs.nixlore.dev>
-References: <52199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bloop: 1.1.1 -> 1.1.2
+Date: Sat, 15 Dec 2018 12:12:00 +0000
+Message-ID: <52197.rc241947685@nixpkgs.nixlore.dev>
+In-Reply-To: <52197.rc241945679@nixpkgs.nixlore.dev>
+References: <52197@nixpkgs.nixlore.dev> <52197.rc241945679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52199
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52197#discussion_r241947685
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4acf668d18cab1bfd6b0930101014cb4d30bbdd8.
+> diff --git a/pkgs/development/tools/build-managers/bloop/default.nix b/pkgs/development/tools/build-managers/bloop/default.nix
+> @@ -16,12 +16,12 @@ let
+> [...]
+> -    outputHash     = "0w2gk9ladkzm3mx3qsmjqjakj94g7s4s3xfzl6yny1h4dg1456n6";
+> +    outputHash     = "0ki4xh8z31nv42jik998r7gvsxcm0vysx83w0nyvbhi18cah1qh6";
+>    };
+>  in
+>  stdenv.mkDerivation rec {
+>    name = "${baseName}-${version}";
+> -  nailgunCommit = "6992a3bf";
+> +  nailgunCommit = "dc1dd806";
+
+Done
