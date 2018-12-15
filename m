@@ -1,15 +1,19 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: macOS: ranlib timestamp resolution bugs break parallel builds?
-Date: Fri, 14 Dec 2018 21:33:28 +0000
-Message-ID: <51221.c447485697@nixpkgs.nixlore.dev>
-In-Reply-To: <51221@nixpkgs.nixlore.dev>
-References: <51221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.25.3 -> 3.26.0
+Date: Sat, 15 Dec 2018 00:57:27 +0000
+Message-ID: <51352.c447521743@nixpkgs.nixlore.dev>
+In-Reply-To: <51352@nixpkgs.nixlore.dev>
+References: <51352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51221#issuecomment-447485697
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51352#issuecomment-447521743
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update @alyssais, and @delroth for making the change. What else need to happen here before this gets closed?
+Needs to be cherry-picked to stable!
+
+https://blade.tencent.com/magellan/index_en.html
+
+@samueldr @fpletz @vcunat @grahamc
