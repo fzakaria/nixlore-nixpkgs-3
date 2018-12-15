@@ -1,32 +1,40 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] playerctl: mark as broken on darwin
-Date: Sat, 15 Dec 2018 03:04:41 +0000
-Message-ID: <52150.patch.47cc83dcc81e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] yabar-unstable: patch for playerctl-2.0 support
+Date: Sat, 15 Dec 2018 03:04:42 +0000
+Message-ID: <52150.patch.f9c06d41ddcf@nixpkgs.nixlore.dev>
 In-Reply-To: <52150@nixpkgs.nixlore.dev>
 References: <52150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52150/commits/47cc83dcc81e00e453c9f621098ee0f4a1697ad7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52150/commits/f9c06d41ddcf1cdd22febb1ad14f9e7db97971bf
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails with:
-../playerctl/playerctl-player.c:274:19: error: use of undeclared identifier 'CLOCK_MONOTONIC'
-    clock_gettime(CLOCK_MONOTONIC, &player->priv->cached_position_monotonic);
 ---
- pkgs/tools/audio/playerctl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/window-managers/yabar/unstable.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/audio/playerctl/default.nix b/pkgs/tools/audio/playerctl/default.nix
-index 6bc15cb65d87..d1edbf94fe07 100644
---- a/pkgs/tools/audio/playerctl/default.nix
-+++ b/pkgs/tools/audio/playerctl/default.nix
-@@ -20,5 +20,6 @@ stdenv.mkDerivation rec {
-     license = licenses.lgpl3;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ puffnfresh ];
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+diff --git a/pkgs/applications/window-managers/yabar/unstable.nix b/pkgs/applications/window-managers/yabar/unstable.nix
+index 77abc0c7ed4b..47c8f6c5e568 100644
+--- a/pkgs/applications/window-managers/yabar/unstable.nix
++++ b/pkgs/applications/window-managers/yabar/unstable.nix
+@@ -1,4 +1,4 @@
+-{ playerctl, libxkbcommon, callPackage, attrs ? {} }:
++{ fetchpatch, playerctl, libxkbcommon, callPackage, attrs ? {} }:
+ 
+ let
+   pkg = callPackage ./build.nix ({
+@@ -15,4 +15,11 @@ in pkg.overrideAttrs (o: {
+   makeFlags = o.makeFlags ++ [
+     "PLAYERCTL=1"
+   ];
++
++  patches = (o.patches or []) ++ [
++    (fetchpatch {
++      url = "https://github.com/geommer/yabar/commit/008dc1420ff684cf12ce2ef3ac9d642e054e39f5.patch";
++      sha256 = "1q7nd66ai6nr2m6iqxn55gvbr4r5gjc00c8wyjc3riv31qcbqbhv";
++    })
++  ];
+ })
