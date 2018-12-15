@@ -1,75 +1,73 @@
 From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Package.thinc: 6.12.0 -> 6.12.1
-Date: Sat, 15 Dec 2018 08:33:03 +0000
-Message-ID: <52187.patch.d1edf245e8c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.spacy: 2.0.16 -> 2.0.18
+Date: Sat, 15 Dec 2018 08:33:04 +0000
+Message-ID: <52187.patch.0730a55dca2d@nixpkgs.nixlore.dev>
 In-Reply-To: <52187@nixpkgs.nixlore.dev>
 References: <52187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52187/commits/d1edf245e8c1838a4c6df43a81ac976e36e70b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52187/commits/0730a55dca2d76c14f306254dbd1654506f8cba0
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/thinc/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+Changes:
 
-diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
-index cdf2de9e7302..acbc2a608173 100644
---- a/pkgs/development/python-modules/thinc/default.nix
-+++ b/pkgs/development/python-modules/thinc/default.nix
-@@ -19,18 +19,17 @@
+https://github.com/explosion/spaCy/releases/tag/v2.0.18
+https://github.com/explosion/spaCy/releases/tag/v2.0.17
+---
+ pkgs/development/python-modules/spacy/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 035d0f705494..275e924e4113 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -2,14 +2,12 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-, html5lib
+ , pytest
+ , preshed
+ , ftfy
+ , numpy
+ , murmurhash
  , plac
- , six
- , mock
--, termcolor
- , wrapt
+-, six
+ , ujson
  , dill
- }:
+ , requests
+@@ -23,19 +21,17 @@
  
  buildPythonPackage rec {
-   pname = "thinc";
--  version = "6.12.0";
-+  version = "6.12.1";
+   pname = "spacy";
+-  version = "2.0.16";
++  version = "2.0.18";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0lfdf08v7rrj9b29z2vf8isaqa0zh16acw9im8chkqsh8bay4ykm";
-+    sha256 = "1kkp8b3xcs3yn3ia5sxrh086c9xv27s2khdxd17abdypxxa99ich";
+-    sha256 = "1ghgbv819ff4777904p1kzayq1dj34i7853anvg859sak59r7pj1";
++    sha256 = "0mybdms7c40jvk8ak180n65anjiyg4c8gkaqwkzicrd1mxq3ngqj";
    };
  
-   buildInputs = lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-@@ -45,20 +44,18 @@ buildPythonPackage rec {
-    preshed
-    numpy
-    murmurhash
--   pytest
--   hypothesis
-    tqdm
-    cytoolz
-    plac
-    six
--   mock
--   termcolor
-    wrapt
-    dill
-   ] ++ lib.optional (pythonOlder "3.4") pathlib;
- 
- 
-   checkInputs = [
-+    hypothesis
-+    mock
-     pytest
-   ];
- 
-@@ -66,7 +63,7 @@ buildPythonPackage rec {
+   prePatch = ''
      substituteInPlace setup.py \
-       --replace "pathlib==1.0.1" "pathlib>=1.0.0,<2.0.0" \
-       --replace "plac>=0.9.6,<1.0.0" "plac>=0.9.6" \
+       --replace "regex==" "regex>=" \
+-      --replace "plac<1.0.0,>=0.9.6" "plac>=0.9.6" \
+-      --replace "thinc>=6.12.0,<6.13.0" "thinc>=6.12.0" \
 -      --replace "wheel>=0.32.0,<0.33.0" "wheel>=0.31.0"
-+      --replace "msgpack-numpy<0.4.4" "msgpack-numpy"
++      --replace "plac<1.0.0,>=0.9.6" "plac>=0.9.6"
    '';
  
-   # Cannot find cython modules.
+   propagatedBuildInputs = [
+@@ -45,8 +41,6 @@ buildPythonPackage rec {
+    preshed
+    thinc
+    plac
+-   six
+-   html5lib
+    ujson
+    dill
+    requests
