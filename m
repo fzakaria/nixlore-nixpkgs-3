@@ -1,15 +1,22 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus: 8.2 -> 8.3
-Date: Sat, 15 Dec 2018 10:46:45 +0000
-Message-ID: <52153.merged.1544870805@nixpkgs.nixlore.dev>
-In-Reply-To: <52153@nixpkgs.nixlore.dev>
-References: <52153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-changelog-generator: init at v1.14.3
+Date: Sat, 15 Dec 2018 10:51:29 +0000
+Message-ID: <52176.rc241945801@nixpkgs.nixlore.dev>
+In-Reply-To: <52176.patch.82d9c2b093e6@nixpkgs.nixlore.dev>
+References: <52176@nixpkgs.nixlore.dev> <52176.patch.82d9c2b093e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52153
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52176#discussion_r241945801
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as feb0aba9690bc11b5160a638d4590fec1753048c.
+> diff --git a/pkgs/development/tools/github-changelog-generator/Gemfile b/pkgs/development/tools/github-changelog-generator/Gemfile
+> @@ -0,0 +1,4 @@
+> +# frozen_string_literal: true
+> +source "https://rubygems.org"
+> +
+> +gem "github_changelog_generator", git: "https://github.com/github-changelog-generator/github-changelog-generator/", ref: "v1.14.3"
+
+Why not just use the version from RubyGems?
