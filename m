@@ -1,37 +1,47 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnupg: 2.2.11 -> 2.2.12
-Date: Sat, 15 Dec 2018 23:53:01 +0000
-Message-ID: <52266.patch.971dfac1397f@nixpkgs.nixlore.dev>
-In-Reply-To: <52266@nixpkgs.nixlore.dev>
-References: <52266@nixpkgs.nixlore.dev>
+Subject: SSH AddressFamily set globally
+Date: Sat, 15 Dec 2018 23:56:59 +0000
+Message-ID: <52267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52266/commits/971dfac1397f896b5531bdeb18a0d761e362c07c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52267
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://dev.gnupg.org/T4289
----
- pkgs/tools/security/gnupg/22.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/security/gnupg/22.nix b/pkgs/tools/security/gnupg/22.nix
-index 08dc68889809..b6de575edb90 100644
---- a/pkgs/tools/security/gnupg/22.nix
-+++ b/pkgs/tools/security/gnupg/22.nix
-@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
- stdenv.mkDerivation rec {
-   name = "gnupg-${version}";
- 
--  version = "2.2.11";
-+  version = "2.2.12";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
--    sha256 = "1ncwqjhcxh46fgkp84g2lhf91amcha7abk6wdm1kagzm7q93wv29";
-+    sha256 = "1jw282iy27j1qygym52aa44zxy7ly4bdadhd628hwr4q9j5hy0yv";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+The following setting has no effect:
+
+```
+programs.ssh.extraConfig = ''
+  Host foo.example.com
+    AddressFamily inet
+''
+```
+
+This is because the `AddressFamily` is set globally depending on whether the host is IPv6 capable [here](https://github.com/NixOS/nixpkgs/blob/9d724038141f0ff649ae5089d9692939376b4853/nixos/modules/programs/ssh.nix#L206). This line should be set after `programs.ssh.extraConfig`, otherwise it is not possible to override it for a specific host (first match wins). Perhaps the other options should be moved as well?
+
+Alternatively, the `AddressFamily` line could only be set if it is not `any`, as that is the default. However, I don't think that is the right solution.
+
+### Steps to reproduce
+
+Insert the above snippet into `/etc/nixos/configuration.nix`, and try to connect to an IPv4 only server from an IPv6-capable client.
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.86, NixOS, 18.09pre-git (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1676.7e88992a8c7"`
+ - channels(kai): `"nixpkgs-19.03pre161900.61c3169a0e1"`
+ - nixpkgs: `/home/kai/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52267
