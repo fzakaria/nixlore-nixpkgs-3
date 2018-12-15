@@ -1,19 +1,21 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Don't fail on haskell configure warning
-Date: Sat, 15 Dec 2018 17:50:50 +0000
-Message-ID: <51971.c447585713@nixpkgs.nixlore.dev>
+Date: Sat, 15 Dec 2018 18:13:54 +0000
+Message-ID: <51971.r185362577@nixpkgs.nixlore.dev>
 In-Reply-To: <51971@nixpkgs.nixlore.dev>
 References: <51971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971#issuecomment-447585713
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51971#pullrequestreview-185362577
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am happy to admit that i am NOT an expert on the technical details here... The point I’d like to make though, is that I believe this really isn’t an issue on technical details and implications - which this thread went into discussing.
+Changes requested.
 
-I think that what it boils down to is: Should nixpkgs incorporate modifications to potentially improve/secure or generally augment the way haskell packages are built even if that means it will then differ from upstream/everyone else.
+I am sorry, but this modification has very bad consequences for our ability to detect broken configurations in Nixpkgs. I cannot in good consciousness merge this PR.
 
-“This works just fine with vanilla cabal but not via nix” doesn’t seem like something desirable?
+What we could do is to make the consistency check configurable, i.e. we could add an argument to the generic builder, like `allowInconsistentDependencies`, that disables the configure-time check for that particular build, but defaults to false for everyone who doesn't set it otherwise explicitly.
+
+Removing that check unconditionally is not an option.
