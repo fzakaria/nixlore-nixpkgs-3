@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josm: 14382 -> 14460
-Date: Sat, 15 Dec 2018 18:00:33 +0000
-Message-ID: <52245.closed.1544896833@nixpkgs.nixlore.dev>
-In-Reply-To: <52245@nixpkgs.nixlore.dev>
-References: <52245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fix lldb on macOS
+Date: Sat, 15 Dec 2018 18:17:04 +0000
+Message-ID: <52254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52245
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52254
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Fixes #47886
+
+Gets the install_name set correctly for lldb.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52254
+base-commit: ddd0570617c5ec408edd272fd7cbc757f6d5d2be
