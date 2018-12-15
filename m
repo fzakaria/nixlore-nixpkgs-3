@@ -1,41 +1,34 @@
-From: =?utf-8?q?J=C3=A1n_Hrnko?= <jan.hrnko@satoshilabs.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] trezord: 2.0.24 -> 2.0.25
-Date: Sat, 15 Dec 2018 07:21:53 +0000
-Message-ID: <52178.patch.46f7707f0890@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] kernel: enable MLX5_CORE_EN when possible
+Date: Sat, 15 Dec 2018 07:21:54 +0000
+Message-ID: <52178.patch.4934f82f43a4@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/46f7707f08903e5a7daee23f05edb750caf0c919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/4934f82f43a4bd1f4d1448625c468480cafbc6f8
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e3768c8063e06531320b5519d9a1bba87115cc79)
----
- pkgs/servers/trezord/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hydra's builders from Packet.net use this option a lot, causing
+lots of slow deploys.
 
-diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
-index 86fe1d7b008c..98079c37f1f8 100644
---- a/pkgs/servers/trezord/default.nix
-+++ b/pkgs/servers/trezord/default.nix
-@@ -2,7 +2,7 @@
+(cherry picked from commit d65b39a8052e60f6ad3e70472f7a64d8e2c8c613)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 27a615d7bb96..20a2fc2c8e61 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -638,6 +638,7 @@ let
+       MEGARAID_NEWGEN       = yes;
  
- buildGoPackage rec {
-   name = "trezord-go-${version}";
--  version = "2.0.24";
-+  version = "2.0.25";
+       MLX4_EN_VXLAN = whenOlder "4.8" yes;
++      MLX5_CORE_EN       = option yes;
  
-   # Fixes Cgo related build failures (see https://github.com/NixOS/nixpkgs/issues/25959 )
-   hardeningDisable = [ "fortify" ];
-@@ -13,7 +13,7 @@ buildGoPackage rec {
-     owner  = "trezor";
-     repo   = "trezord-go";
-     rev    = "v${version}";
--    sha256 = "1fl2d57qqrrwl995w4b2d57rvl2cxxy6afjmcp648hhb3dnmp7c3";
-+    sha256 = "151szgfbikijpwqrvqj43kw38kbbgx2g1khlbj6l4925qba7fycd";
-   };
- 
-   meta = with stdenv.lib; {
+       MODVERSIONS        = whenOlder "4.9" yes;
+       MOUSE_PS2_ELANTECH = yes; # Elantech PS/2 protocol extension
