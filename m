@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] riot-web: 0.16.5 -> 0.17.0
-Date: Sat, 15 Dec 2018 07:20:30 +0000
-Message-ID: <52178.patch.4acd14a9a4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] riot-web: 0.17.0 -> 0.17.3
+Date: Sat, 15 Dec 2018 07:20:31 +0000
+Message-ID: <52178.patch.7f2243a39606@nixpkgs.nixlore.dev>
 In-Reply-To: <52178@nixpkgs.nixlore.dev>
 References: <52178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/4acd14a9a4cb74e67540399c6592a32b71e733be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52178/commits/7f2243a3960635ffe5698f5a9fb62fccd8af9b41
 X-GitHub-Login: Scriptkiddi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/riot-web/versions
 
-(cherry picked from commit 5d88d542e3010cccc6dae47cd4021cb681f6f432)
+(cherry picked from commit f091b32b165e708ef61bc2bbd03263ed74fe1de1)
 ---
  .../networking/instant-messengers/riot/riot-web.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
-index 70d272187837..fd9fe0bdfbfc 100644
+index fd9fe0bdfbfc..0b298324fb0b 100644
 --- a/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
 +++ b/pkgs/applications/networking/instant-messengers/riot/riot-web.nix
 @@ -3,11 +3,11 @@
  let configFile = writeText "riot-config.json" conf; in
  stdenv.mkDerivation rec {
    name= "riot-web-${version}";
--  version = "0.16.5";
-+  version = "0.17.0";
+-  version = "0.17.0";
++  version = "0.17.3";
  
    src = fetchurl {
      url = "https://github.com/vector-im/riot-web/releases/download/v${version}/riot-v${version}.tar.gz";
--    sha256 = "1b82d82pfv4kjdxghc8y78zwmnc89hi7arvql2bx0zyfhzxj6drl";
-+    sha256 = "1ffbwz7wp1xhfv8a5nhrhw97nl5ybf0j97dkk2sy9cdlribzxs04";
+-    sha256 = "1ffbwz7wp1xhfv8a5nhrhw97nl5ybf0j97dkk2sy9cdlribzxs04";
++    sha256 = "16grvk780k9sfqcj3ab0szcwxjq5ybdh34dpp7n26pckk8hzypaw";
    };
  
    installPhase = ''
