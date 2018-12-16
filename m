@@ -1,15 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 16:31:27 +0000
-Message-ID: <52379.c447656675@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 16:38:15 +0000
+Message-ID: <52379.rc241987172@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-447656675
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987172
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point! I've [switched to `nix-prefetch-url`](https://github.com/NixOS/nixpkgs/pull/52379/commits/f2d64f0341a19d895459ca1a43362b67957bbcee).
+> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> @@ -1,67 +1,91 @@
+> [...]
+>  , leptonica, libpng, libtiff, icu, pango, opencl-headers
+>  # Supported list of languages or `null' for all available languages
+>  , enableLanguages ? null
+>  # if you want just a specific list of languages, optionally specify a hash
+>  # to make tessdata a fixed output derivation.
+>  , enableLanguagesHash ? (if enableLanguages == null # all languages
+> -                         then "1h48xfzabhn0ldbx5ib67cp9607pr0zpblsy8z6fs4knn0zznfnw"
+> +                         then "11bi1hj2ihqrgvi9cam8mi70p4spm3syljkpnbglf4s8jkpfn15a"
+
+Is this default ever used? If `enableLanguages` is `null`, `languages.all` is passed through without any extra processing…
