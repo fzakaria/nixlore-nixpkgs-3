@@ -1,15 +1,29 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flyway: 5.2.1 -> 5.2.4
-Date: Sun, 16 Dec 2018 20:15:56 +0000
-Message-ID: <52325.merged.1544991356@nixpkgs.nixlore.dev>
-In-Reply-To: <52325@nixpkgs.nixlore.dev>
-References: <52325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Sun, 16 Dec 2018 20:18:38 +0000
+Message-ID: <52379.rc241994312@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52325
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994312
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42a3276e9ac19c1659e106127cac9ab38824a572.
+> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> @@ -1,67 +1,91 @@
+> [...]
+> +      else
+> +        # Copy the selected languages from languages.all
+> +        stdenv.mkDerivation ({
+> +          name = "tessdata";
+> +          buildCommand = ''
+> +            mkdir $out
+> +            cd ${languages.all}
+> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
+
+With the current approach we're evaluating one `fetchurl` drv for each language (107 total) and pass their store paths to the builder.
+
+If we bring back a single fixed output drv for all langs, then the performance will be the same as before.
