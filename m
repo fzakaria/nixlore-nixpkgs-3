@@ -1,47 +1,36 @@
-From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SSH AddressFamily set globally
-Date: Sat, 15 Dec 2018 23:56:59 +0000
-Message-ID: <52267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ibm-plex: 1.2.1 -> 1.2.3
+Date: Sun, 16 Dec 2018 00:08:02 +0000
+Message-ID: <52268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52267
-X-GitHub-Login: kwohlfahrt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52268
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://github.com/IBM/plex/releases/tag/v1.2.3
+https://github.com/IBM/plex/releases/tag/v1.2.2
 
-The following setting has no effect:
+###### Motivation for this change
 
-```
-programs.ssh.extraConfig = ''
-  Host foo.example.com
-    AddressFamily inet
-''
-```
+###### Things done
 
-This is because the `AddressFamily` is set globally depending on whether the host is IPv6 capable [here](https://github.com/NixOS/nixpkgs/blob/9d724038141f0ff649ae5089d9692939376b4853/nixos/modules/programs/ssh.nix#L206). This line should be set after `programs.ssh.extraConfig`, otherwise it is not possible to override it for a specific host (first match wins). Perhaps the other options should be moved as well?
-
-Alternatively, the `AddressFamily` line could only be set if it is not `any`, as that is the default. However, I don't think that is the right solution.
-
-### Steps to reproduce
-
-Insert the above snippet into `/etc/nixos/configuration.nix`, and try to connect to an IPv4 only server from an IPv6-capable client.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.86, NixOS, 18.09pre-git (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1676.7e88992a8c7"`
- - channels(kai): `"nixpkgs-19.03pre161900.61c3169a0e1"`
- - nixpkgs: `/home/kai/.nix-defexpr/channels/nixpkgs`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52267
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52268
+base-commit: 3e62cdd72e2ae58fefe43ba50601c205105d7c3f
