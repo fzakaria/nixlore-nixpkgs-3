@@ -1,53 +1,38 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.csv-lwt: init at 2.2
-Date: Sun, 16 Dec 2018 10:53:44 +0000
-Message-ID: <52342.patch.d393a0fd34c2@nixpkgs.nixlore.dev>
-In-Reply-To: <52342@nixpkgs.nixlore.dev>
-References: <52342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 14.0.4 -> 15.0.0
+Date: Sun, 16 Dec 2018 10:54:44 +0000
+Message-ID: <52343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52342/commits/d393a0fd34c21d4bcdd0caa062710911ec9f9845
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52343
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/csv/lwt.nix | 14 ++++++++++++++
- pkgs/top-level/ocaml-packages.nix          |  2 ++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/csv/lwt.nix
+###### Motivation for this change
+This updates Nextcloud to 15.0.0, their latest stable release.
 
-diff --git a/pkgs/development/ocaml-modules/csv/lwt.nix b/pkgs/development/ocaml-modules/csv/lwt.nix
-new file mode 100644
-index 000000000000..2fa9296d7e44
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/csv/lwt.nix
-@@ -0,0 +1,14 @@
-+{ lib, buildDunePackage, ocaml, csv, ocaml_lwt }:
-+
-+if !lib.versionAtLeast ocaml.version "4.02"
-+then throw "csv-lwt is not available for OCaml ${ocaml.version}"
-+else
-+
-+buildDunePackage {
-+  pname = "csv-lwt";
-+  inherit (csv) src version meta;
-+
-+  propagatedBuildInputs = [ csv ocaml_lwt ];
-+
-+  doCheck = lib.versionAtLeast ocaml.version "4.03";
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 0af48890ff1c..5d19b9664511 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -200,6 +200,8 @@ let
-       then callPackage ../development/ocaml-modules/csv { }
-       else callPackage ../development/ocaml-modules/csv/1.5.nix { };
- 
-+    csv-lwt = callPackage ../development/ocaml-modules/csv/lwt.nix { };
-+
-     curses = callPackage ../development/ocaml-modules/curses { };
- 
-     custom_printf = callPackage ../development/ocaml-modules/custom_printf { };
+The patch fixing the sendmail path was included into their codebase, so this finally silences the code integrity check warning.
+
+Updated my own instance from 14.0.4 to 15.0.0.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52343
+base-commit: 3dbf0f9f58a672dee62a6ea776d58f8057029627
