@@ -1,23 +1,22 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] tree-wide: nixos: /var/run -> /run
-Date: Sun, 16 Dec 2018 14:52:26 +0000
-Message-ID: <51918.rc241983664@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 14:52:53 +0000
+Message-ID: <51918.rc241983678@nixpkgs.nixlore.dev>
 In-Reply-To: <51918@nixpkgs.nixlore.dev>
 References: <51918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#discussion_r241983664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#discussion_r241983678
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
-> @@ -39,8 +39,6 @@ stdenv.mkDerivation rec {
->  
->      substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_aux \
->        --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
-> -    substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
-> -      --replace '/var/run/' '/run/'
+> diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+> @@ -111,7 +111,7 @@ rec {
+>      mkdir -p /fs/tmp /fs/run /fs/var
+>      mount -t tmpfs -o "mode=1777" none /fs/tmp
+>      mount -t tmpfs -o "mode=755" none /fs/run
+> -    ln -sfn /run /fs/var/run
 
-That should probably be kept
+Have you checked that this works correctly?
