@@ -1,37 +1,38 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypifw: 1.20180919 -> 1.20181112
-Date: Sun, 16 Dec 2018 04:04:00 +0000
-Message-ID: <52296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypifw: 1.20180919 -> 1.20181112
+Date: Sun, 16 Dec 2018 04:04:01 +0000
+Message-ID: <52296.patch.f7780d902f82@nixpkgs.nixlore.dev>
+In-Reply-To: <52296@nixpkgs.nixlore.dev>
+References: <52296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52296/commits/f7780d902f828457b66644c4b24b8f24c24f1ec5
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates raspberrypifw to the latest version. This includes a fix for a regression in the hardware h264 encoder.
-
-###### Things done
-
-Updated and built for armv7l.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/firmware/raspberrypi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52296
-base-commit: 5ba44ede4d5f3e5cb70543b8135efb9e1361fa27
+diff --git a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+index db1091e349dc..8965e5d60d78 100644
+--- a/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
++++ b/pkgs/os-specific/linux/firmware/raspberrypi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "raspberrypi-firmware-${version}";
+-  version = "1.20180919";
++  version = "1.20181112";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "firmware";
+     rev = version;
+-    sha256 = "0aw5fzz7kr18cc4phdn81g45swkpaf4022sgi72pq2q6zzqnrdg4";
++    sha256 = "0jjxr8k8vdziynj8101ikcc9hmm61r2la51nrx6zv8a7j9a4m5zg";
+   };
+ 
+   installPhase = ''
