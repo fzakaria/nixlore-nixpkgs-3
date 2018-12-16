@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "chreekat" <chreekat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild build-vm-with-bootloader fails to build
-Date: Sun, 16 Dec 2018 09:43:10 +0000
-Message-ID: <44918.c447629400@nixpkgs.nixlore.dev>
-In-Reply-To: <44918@nixpkgs.nixlore.dev>
-References: <44918@nixpkgs.nixlore.dev>
+Subject: Re: Redshift, localtime can't talk to geoclue
+Date: Sun, 16 Dec 2018 14:49:56 +0000
+Message-ID: <44725.c447648986@nixpkgs.nixlore.dev>
+In-Reply-To: <44725@nixpkgs.nixlore.dev>
+References: <44725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44918#issuecomment-447629400
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44725#issuecomment-447648986
+X-GitHub-Login: chreekat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dup of #39036 and/or #8666?
+> The maintainer has agreed, but hasn't done anything yet.
+
+@michaelpj already knows this, but for everyone else playing along, the geoclue app-whitelist change has since been applied, which might open up the possibility for redshift and localtime to get fixed in NixOS.
