@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.0.5 -> 2.0.6
-Date: Sun, 16 Dec 2018 16:25:22 +0000
-Message-ID: <52366.merged.1544977522@nixpkgs.nixlore.dev>
-In-Reply-To: <52366@nixpkgs.nixlore.dev>
-References: <52366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drumkv1: 0.9.3 -> 0.9.4
+Date: Sun, 16 Dec 2018 16:25:49 +0000
+Message-ID: <52375.merged.1544977549@nixpkgs.nixlore.dev>
+In-Reply-To: <52375@nixpkgs.nixlore.dev>
+References: <52375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52366
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52375
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c081bded6cd71e8b35a76daf2229a6213b5af345.
+Merged into master as dc0cb47b5ed135cdd539d8bbec68e3a2ec9d4eb5.
