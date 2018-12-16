@@ -1,27 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 20:13:20 +0000
-Message-ID: <52379.rc241994130@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.rc241993688@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.rc241993688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flyway: 5.2.1 -> 5.2.4
+Date: Sun, 16 Dec 2018 20:15:56 +0000
+Message-ID: <52325.merged.1544991356@nixpkgs.nixlore.dev>
+In-Reply-To: <52325@nixpkgs.nixlore.dev>
+References: <52325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994130
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52325
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/get-language-hashes.sh b/pkgs/applications/graphics/tesseract/get-language-hashes.sh
-> @@ -10,14 +14,29 @@
-> [...]
-> +else
-> +    langCodes=$(echo $(curl -s https://github.com/tesseract-ocr/tessdata/tree/$tessdataRev \
-> +                       | grep -ohP "(?<=/)[^/]+?(?=\.traineddata)" | sort))
-> +    langCodesExpr="lib.splitString \" \" \"$langCodes\""
-> +fi
-> 
-> -nixSrc=$(sed "s/TESSDATA_REV/$tessdataRev/" <<'EOF'
-> +nixSrc=$(sed -e "s/TESSDATA_REV/$tessdataRev/" -e "s/LANGUAGE_CODES/$langCodesExpr/" <<'EOF'
-
-Could you clarify a bit what you mean by this?
+Merged into master as 42a3276e9ac19c1659e106127cac9ab38824a572.
