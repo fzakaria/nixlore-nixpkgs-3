@@ -1,35 +1,40 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Frank Lanitz" <frank@frank.uvena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] geany: 1.33 -> 1.34
-Date: Sun, 16 Dec 2018 12:04:09 +0000
-Message-ID: <52356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] geany: 1.33 -> 1.34
+Date: Sun, 16 Dec 2018 12:04:10 +0000
+Message-ID: <52356.patch.2b3dda6c5118@nixpkgs.nixlore.dev>
+In-Reply-To: <52356@nixpkgs.nixlore.dev>
+References: <52356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356/commits/2b3dda6c5118b8383eb741330423853bba5cf612
 X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/geany/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52356
-base-commit: b94a62b24eb94aadd7cc529e1d71fee5dd2b2975
+diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
+index 24954a602ccc..d1499fc2180f 100644
+--- a/pkgs/applications/editors/geany/default.nix
++++ b/pkgs/applications/editors/geany/default.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ let
+-  version = "1.33";
++  version = "1.34";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.geany.org/${name}.tar.bz2";
+-    sha256 = "66baaff43f12caebcf0efec9a5533044dc52837f799c73a1fd7312caa86099c2";
++    sha256 = "63b93d25d037eaffa77895ae6dd29c91bca570e4053eff5cc8490f87e6021f8e";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool libintl ];
