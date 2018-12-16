@@ -1,27 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 21:28:43 +0000
-Message-ID: <52379.rc241996827@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gthumb: 3.6.1 -> 3.6.2
+Date: Sun, 16 Dec 2018 21:31:05 +0000
+Message-ID: <52292.c447677674@nixpkgs.nixlore.dev>
+In-Reply-To: <52292@nixpkgs.nixlore.dev>
+References: <52292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241996827
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52292#issuecomment-447677674
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> +      else
-> +        # Copy the selected languages from languages.all
-> +        stdenv.mkDerivation ({
-> +          name = "tessdata";
-> +          buildCommand = ''
-> +            mkdir $out
-> +            cd ${languages.all}
-> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
-
-Ah, silly me, by removing `nixpkgs.tesseractLanguages` Hydra wouldn't store the individual languages in the first place. So I guess that's the best solution...
+built and tested locally. Other platforms seem to work according to ofborg as well :+1:
