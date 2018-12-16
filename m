@@ -1,15 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: 2018.3 -> 2018.3.1
-Date: Sun, 16 Dec 2018 23:24:26 +0000
-Message-ID: <52335.merged.1545002666@nixpkgs.nixlore.dev>
-In-Reply-To: <52335@nixpkgs.nixlore.dev>
-References: <52335@nixpkgs.nixlore.dev>
+Subject: Support network-namespace based wireguard vpn setup [feature request]
+Date: Sun, 16 Dec 2018 23:35:23 +0000
+Message-ID: <52411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52335
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52411
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b12cc03c3b86254c8f75784937af6978e90ea135.
+At https://www.wireguard.com/netns/, the wireguard documentation recommends as the top option a vpn setup based on a network user-namespace, rather than routing. It would probably require some integration with other services - for example, variants of the wpa_supplicant and dhcpcd services that run inside the network namespace.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52411
