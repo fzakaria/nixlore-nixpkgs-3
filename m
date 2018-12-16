@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bwidget: 1.9.12 -> 1.9.13
-Date: Sun, 16 Dec 2018 19:55:17 +0000
-Message-ID: <52400.merged.1544990117@nixpkgs.nixlore.dev>
-In-Reply-To: <52400@nixpkgs.nixlore.dev>
-References: <52400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Sun, 16 Dec 2018 20:00:34 +0000
+Message-ID: <52379.rc241993688@nixpkgs.nixlore.dev>
+In-Reply-To: <52379@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52400
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241993688
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b00dfe1698345627df4a9b5478c7ca93c13eed6.
+> diff --git a/pkgs/applications/graphics/tesseract/get-language-hashes.sh b/pkgs/applications/graphics/tesseract/get-language-hashes.sh
+> @@ -10,14 +14,29 @@
+> [...]
+> +else
+> +    langCodes=$(echo $(curl -s https://github.com/tesseract-ocr/tessdata/tree/$tessdataRev \
+> +                       | grep -ohP "(?<=/)[^/]+?(?=\.traineddata)" | sort))
+> +    langCodesExpr="lib.splitString \" \" \"$langCodes\""
+> +fi
+> 
+> -nixSrc=$(sed "s/TESSDATA_REV/$tessdataRev/" <<'EOF'
+> +nixSrc=$(sed -e "s/TESSDATA_REV/$tessdataRev/" -e "s/LANGUAGE_CODES/$langCodesExpr/" <<'EOF'
+
+Is it just me, or would just using shell (and exporting the list from Nix using `concatStringsSep, if needed`) be simpler in the current approach?
