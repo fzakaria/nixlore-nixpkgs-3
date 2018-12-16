@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urh: 2.4.2 -> 2.5.1
-Date: Sun, 16 Dec 2018 01:09:39 +0000
-Message-ID: <51981.merged.1544922579@nixpkgs.nixlore.dev>
-In-Reply-To: <51981@nixpkgs.nixlore.dev>
-References: <51981@nixpkgs.nixlore.dev>
+Subject: Re: Introduce DWARF-enabled Haskell package set
+Date: Sun, 16 Dec 2018 01:18:02 +0000
+Message-ID: <51987.c447610140@nixpkgs.nixlore.dev>
+In-Reply-To: <51987@nixpkgs.nixlore.dev>
+References: <51987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51981
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51987#issuecomment-447610140
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a24029d3e8e4b492abcac90e9c9591d50c1edc0.
+> `{ configureFlags = (xs.configureFlags or "") + "--ghc-options=-g --disable-executable-stripping --disable-library-stripping"; }`
+
+I think that needs an extra space, like `+ " --ghc-options=..."`, otherwise it may append directly to the last word in `xs.configureFlags`.
