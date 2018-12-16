@@ -1,15 +1,15 @@
-From: "DerSaidin" <DerSaidin@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel panic booting 4.18 after crash
-Date: Sun, 16 Dec 2018 11:58:37 +0000
-Message-ID: <52347.c447637272@nixpkgs.nixlore.dev>
-In-Reply-To: <52347@nixpkgs.nixlore.dev>
-References: <52347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ghc: Add `enableDwarf` flag, off by default.
+Date: Sun, 16 Dec 2018 12:00:32 +0000
+Message-ID: <52255.c447637387@nixpkgs.nixlore.dev>
+In-Reply-To: <52255@nixpkgs.nixlore.dev>
+References: <52255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52347#issuecomment-447637272
-X-GitHub-Login: DerSaidin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52255#issuecomment-447637387
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing to 4.19 seems to have fixed this.
+@GrahamcOfBorg build haskell.packages.dwarf.ghc863.hello
