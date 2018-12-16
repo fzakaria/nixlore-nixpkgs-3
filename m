@@ -1,27 +1,27 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 20:00:34 +0000
-Message-ID: <52379.rc241993688@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 20:01:40 +0000
+Message-ID: <52379.rc241993721@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241993688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241993721
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/get-language-hashes.sh b/pkgs/applications/graphics/tesseract/get-language-hashes.sh
-> @@ -10,14 +14,29 @@
+> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> @@ -1,67 +1,91 @@
 > [...]
-> +else
-> +    langCodes=$(echo $(curl -s https://github.com/tesseract-ocr/tessdata/tree/$tessdataRev \
-> +                       | grep -ohP "(?<=/)[^/]+?(?=\.traineddata)" | sort))
-> +    langCodesExpr="lib.splitString \" \" \"$langCodes\""
-> +fi
-> 
-> -nixSrc=$(sed "s/TESSDATA_REV/$tessdataRev/" <<'EOF'
-> +nixSrc=$(sed -e "s/TESSDATA_REV/$tessdataRev/" -e "s/LANGUAGE_CODES/$langCodesExpr/" <<'EOF'
+> +      else
+> +        # Copy the selected languages from languages.all
+> +        stdenv.mkDerivation ({
+> +          name = "tessdata";
+> +          buildCommand = ''
+> +            mkdir $out
+> +            cd ${languages.all}
+> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
 
-Is it just me, or would just using shell (and exporting the list from Nix using `concatStringsSep, if needed`) be simpler in the current approach?
+Maybe default to the old list of languages? Would it bring the time back down?
