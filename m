@@ -1,12 +1,12 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 16:38:15 +0000
-Message-ID: <52379.rc241987172@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 16:41:15 +0000
+Message-ID: <52379.rc241987246@nixpkgs.nixlore.dev>
 In-Reply-To: <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
 References: <52379@nixpkgs.nixlore.dev> <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987246
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
 > @@ -1,67 +1,91 @@
 > [...]
->  , leptonica, libpng, libtiff, icu, pango, opencl-headers
->  # Supported list of languages or `null' for all available languages
->  , enableLanguages ? null
->  # if you want just a specific list of languages, optionally specify a hash
->  # to make tessdata a fixed output derivation.
->  , enableLanguagesHash ? (if enableLanguages == null # all languages
-> -                         then "1h48xfzabhn0ldbx5ib67cp9607pr0zpblsy8z6fs4knn0zznfnw"
-> +                         then "11bi1hj2ihqrgvi9cam8mi70p4spm3syljkpnbglf4s8jkpfn15a"
+> +      else
+> +        # Copy the selected languages from languages.all
+> +        stdenv.mkDerivation ({
+> +          name = "tessdata";
+> +          buildCommand = ''
+> +            mkdir $out
+> +            cd ${languages.all}
+> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
 
-Is this default ever used? If `enableLanguages` is `null`, `languages.all` is passed through without any extra processing…
+Is there anything large enough _not_ copied in the downloaded language packs? If no, you could just `ln -s`, I guess?
