@@ -1,189 +1,169 @@
 From: "Amar1729" <amar.paul16@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] add opam dependencies for infer (using opam-lock)
-Date: Sun, 16 Dec 2018 21:23:58 +0000
-Message-ID: <52408.patch.152429762ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] (wip) fb clang - compiler-rt not working yet
+Date: Sun, 16 Dec 2018 21:23:59 +0000
+Message-ID: <52408.patch.2f8800682baa@nixpkgs.nixlore.dev>
 In-Reply-To: <52408@nixpkgs.nixlore.dev>
 References: <52408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408/commits/152429762ed70e99898fc7d4e0a6db4d7e6f3be2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408/commits/2f8800682baaa4650c9e8ff7dfa5bbb39e4e1aac
 X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/infer-deps/default.nix     | 60 ++++++++++++++
- .../tools/analysis/infer-deps/opam.lock       | 83 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 144 insertions(+)
- create mode 100644 pkgs/development/tools/analysis/infer-deps/default.nix
- create mode 100644 pkgs/development/tools/analysis/infer-deps/opam.lock
+ .../tools/analysis/facebook-clang/default.nix | 128 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 2 files changed, 132 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/facebook-clang/default.nix
 
-diff --git a/pkgs/development/tools/analysis/infer-deps/default.nix b/pkgs/development/tools/analysis/infer-deps/default.nix
+diff --git a/pkgs/development/tools/analysis/facebook-clang/default.nix b/pkgs/development/tools/analysis/facebook-clang/default.nix
 new file mode 100644
-index 000000000000..c8ce70e6d007
+index 000000000000..e591d4849325
 --- /dev/null
-+++ b/pkgs/development/tools/analysis/infer-deps/default.nix
-@@ -0,0 +1,60 @@
-+{ stdenv,
-+autoconf, automake, git, gnum4, ocaml, opam_1_2, perl, pkgconfig, python2, sqlite, which, zlib, }:
++++ b/pkgs/development/tools/analysis/facebook-clang/default.nix
+@@ -0,0 +1,128 @@
++{ stdenv, fetchurl,
++# libs required to build clang
++cmake, ncurses, perl, python,
++# ocaml/opam support, libs for required opam packages
++ocaml, opam_1_2,
++infer-deps, zlib,
++#autoconf, automake, git, gnum4, pkgconfig, sqlite, which, zlib,
++# Darwin support
++xpc }:
 +
 +stdenv.mkDerivation rec {
-+  name = "infer-deps";
-+  version = "0.15.0"; # version-locked to infer
++  name = "facebook-clang";
++  tag = "f31f7c9c28d8fb9b59c0dacc74a24e4bfe90a904";
++  version = "7.0";
 +
-+  src = ./.; # this is a trivial package - just opam deps for infer!
++  # NOTE! this is just a dep of the facebook-clang-plugins project
++  src = fetchurl {
++    # this is the clang version used by infer v0.15.0 (8bda23fadcc51c6ed38a4c3a75be25a266e8f7b4)
++    url = "https://github.com/facebook/facebook-clang-plugins/raw/${tag}/clang/src/clang-${version}.tar.xz";
++    sha256 = "1fq7dkiksw1fhdxh401xqkbq3qzakkhy6i2myjr6drj37fhkgf19";
++  };
 +
-+  opamlock = ./opam.lock;
++  # the srcfile looks like a gzip so nix unpackPhase gets confused
++  unpackCmd = "tar -xf $src";
 +
-+  dontBuild = true;
++  # want checks in overarching facebook-clang-plugins project
++  doCheck = false;
++  enableParallelBuilding = true;
 +
-+  # only need git for installing and using opam-lock
-+  depsBuildBuild = [ git ];
++  # this needs to be built inside the directory to use hardcoded libc++
++  dontUseCmakeBuildDir = true;
 +
-+  buildInputs = [
-+    autoconf
-+	automake
-+	gnum4
-+    ocaml
-+    opam_1_2
-+    perl
-+    pkgconfig
-+    sqlite
-+    which
-+    zlib
++  cmakeDir = "../";
++
++  # per original setup.sh, stripping only on darwin (what to do on linux?)
++  stripDebugList = [ "bin" "lib" ];
++  stripDebugFlags = "-x";
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE=Release"
++    #"-DCMAKE_C_FLAGS=$CFLAGS $CMAKE_C_FLAGS"
++    #"-DCMAKE_CXX_FLAGS=$CXXFLAGS $CMAKE_CXX_FLAGS"
++    "-DLLVM_ENABLE_ASSERTIONS=Off"
++    "-DLLVM_ENABLE_EH=On"
++    "-DLLVM_ENABLE_RTTI=On"
++    "-DLLVM_INCLUDE_DOCS=Off"
++    "-DLLVM_TARGETS_TO_BUILD=all"
++    # TODO: this is needed for infer (build? runtime?)
++    # but i can't get it to build w/out "impure path being linked":
++    # /usr/lib/crt1.o is being linked instead of nix glibc/lib/crt1.o
++    #"-DLLVM_BUILD_EXTERNAL_COMPILER_RT=On"
++  ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [
++    "-DLLVM_ENABLE_LIBCXX=On"
++    #"-DCMAKE_SHARED_LINKER_FLAGS=$LDFLAGS $CMAKE_SHARED_LINKER_FLAGS"
++    "-DLLVM_BUILD_LLVM_DYLIB=On"
++  ]
++  ++ stdenv.lib.optionals stdenv.isLinux [
++    #"-DCMAKE_SHARED_LINKER_FLAGS=$LDFLAGS $CMAKE_SHARED_LINKER_FLAGS -lstdc++"
++    "-DCMAKE_SHARED_LINKER_FLAGS=-lstdc++"
++    "-DCMAKE_C_FLAGS=-s"
++    "-DCMAKE_CXX_FLAGS=-s"
 +  ];
 +
-+  installPhase = "
-+    # make sure we can git clone stuff (opam pin add -k git)
-+    export GIT_SSL_NO_VERIFY=true
++  buildInputs = [
++    cmake
++    infer-deps
++    ncurses
++    perl
++    python
++    # include ocaml+opam so clang builds with opam support
++    ocaml
++    opam_1_2
++    zlib
++  ]
++  #++ stdenv.lib.optionals stdenv.isLinux [ gcc gcc_multi ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [ xpc ]
++  ;
 +
-+    export OPAMROOT=$out/opam
++  outputs = [ "out" ];
++
++  postUnpack = "
++    # setup opam stuff
++    export OPAMROOT=${infer-deps}/opam
++    export OPAM_BACKUP=${infer-deps}/opam.bak
 +    export OCAML_VERSION='4.06.1+flambda'
 +    export INFER_OPAM_SWITCH=infer-$OCAML_VERSION
 +
-+    mkdir -p $OPAMROOT
-+    opam init --no-setup
-+    opam switch set $INFER_OPAM_SWITCH --alias-of $OCAML_VERSION
++    # dumb hack: some opam operations need to write minor build files to opam repo
++    chmod u+w ${infer-deps}
++    # backup stays around if previous builds have failed: make sure to nuke it
++    [[ -d $OPAM_BACKUP ]] && (chmod -R u+w $OPAM_BACKUP && rm -rf $OPAM_BACKUP)
++    cp -r $OPAMROOT $OPAM_BACKUP
++    chmod -R u+w $OPAMROOT
 +
 +    eval $(SHELL=bash opam config env --switch=$INFER_OPAM_SWITCH)
++  ";
 +
-+    # install infer deps
-+	opam pin add -k git lock 'https://github.com/rgrinberg/opam-lock'
-+	opam lock --install < ${opamlock}
++  preConfigure = ''
++    cmakeFlagsArray+=(
++      -G "Unix Makefiles"
++    )
++
++    mkdir -p build && cd build
++
++    # workaround install issue with ocaml llvm bindings and ocamldoc
++    mkdir -p docs/ocamldoc/html
++  '';
++  
++  #postBuild = "make ocaml_doc";
++
++  postInstall = "
++    # clean up opam build files
++    rm -rf $OPAMROOT
++    mv $OPAM_BACKUP $OPAMROOT
 +  ";
 +
 +  meta = with stdenv.lib; {
-+    description = "Opam dependencies for infer";
++    description = "Custom clang for use with infer";
 +    longDescription = ''
-+      Dependencies opam/ocaml for static analysis tool infer.
-+      Provided as a separate package to keep builds clean, since
-+      both infer and facebook-clang-plugins depend on this.
++        A custom-built clang to support plugins to clang-analyzer and clang-frontend
 +    '';
-+    license = with licenses; [ mit ];
++    homepage = "https://github.com/facebook/facebook-clang-plugins";
++    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ amar1729 ];
 +    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/development/tools/analysis/infer-deps/opam.lock b/pkgs/development/tools/analysis/infer-deps/opam.lock
-new file mode 100644
-index 000000000000..f60868baf104
---- /dev/null
-+++ b/pkgs/development/tools/analysis/infer-deps/opam.lock
-@@ -0,0 +1,83 @@
-+ANSITerminal = 0.8
-+atd = 1.12.0
-+atdgen = 1.12.0
-+base = v0.11.0
-+base64 = 2.2.0
-+bin_prot = v0.11.0
-+biniou = 1.2.0
-+camlp4 = 4.06+1
-+camlzip = 1.07
-+cmdliner = 1.0.2
-+conf-aclocal = 1.0.0
-+conf-autoconf = 0.1
-+conf-m4 = 1
-+conf-pkg-config = 1.0
-+conf-sqlite3 = 1
-+conf-which = 1
-+conf-zlib = 1
-+configurator = v0.11.0
-+core = v0.11.0
-+core_kernel = v0.11.0
-+cppo = 1.6.4
-+cppo_ocamlbuild = 1.6.0
-+ctypes = 0.14.0
-+easy-format = 1.3.1
-+extlib-compat = 1.7.2
-+fieldslib = v0.11.0
-+integers = 0.2.2
-+jane-street-headers = v0.11.0
-+javalib = 2.3.4
-+jbuilder = 1.0+beta20
-+menhir = 20171222
-+mtime = 1.1.0
-+num = 1.1
-+ocaml-compiler-libs = v0.11.0
-+ocaml-migrate-parsetree = 1.0.9
-+ocamlbuild = 0.12.0
-+ocamlfind = 1.8.0
-+octavius = 1.2.0
-+ounit = 2.0.5
-+parmap = 1.0-rc9
-+parsexp = v0.11.0
-+ppx_assert = v0.11.0
-+ppx_base = v0.11.0
-+ppx_bench = v0.11.0
-+ppx_bin_prot = v0.11.0
-+ppx_compare = v0.11.0
-+ppx_custom_printf = v0.11.0
-+ppx_derivers = 1.0
-+ppx_deriving = 4.2.1
-+ppx_enumerate = v0.11.0
-+ppx_expect = v0.11.0
-+ppx_fail = v0.11.0
-+ppx_fields_conv = v0.11.0
-+ppx_hash = v0.11.0
-+ppx_here = v0.11.0
-+ppx_inline_test = v0.11.0
-+ppx_jane = v0.11.0
-+ppx_js_style = v0.11.0
-+ppx_let = v0.11.0
-+ppx_optcomp = v0.11.0
-+ppx_optional = v0.11.0
-+ppx_pipebang = v0.11.0
-+ppx_sexp_conv = v0.11.0
-+ppx_sexp_message = v0.11.0
-+ppx_sexp_value = v0.11.0
-+ppx_tools = 5.1+4.06.0
-+ppx_typerep_conv = v0.11.0
-+ppx_variants_conv = v0.11.0
-+ppxlib = 0.2.0
-+re = 1.7.3
-+result = 1.3
-+sawja = 1.5.3
-+sexplib = v0.11.0
-+sexplib0 = v0.11.0
-+spawn = v0.11.1
-+splittable_random = v0.11.0
-+sqlite3 = 4.3.2
-+stdio = v0.11.0
-+topkg = 0.9.1
-+typerep = v0.11.0
-+variantslib = v0.11.0
-+xmlm = 1.3.0
-+yojson = 1.4.1
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e0f3c1f8c77..7dbf50a00189 100644
+index 7dbf50a00189..a6ea6907545f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8462,6 +8462,7 @@ in
-   cppcheck = callPackage ../development/tools/analysis/cppcheck { };
+@@ -6641,6 +6641,10 @@ in
  
-   infer = callPackage ../development/tools/analysis/infer { };
-+  infer-deps = callPackage ../development/tools/analysis/infer-deps { };
+   clang-analyzer = callPackage ../development/tools/analysis/clang-analyzer { };
  
-   cpplint = callPackage ../development/tools/analysis/cpplint { };
- 
++  facebook-clang = callPackage ../development/tools/analysis/facebook-clang {
++    inherit (darwin.apple_sdk.libs) xpc;
++  };
++
+   #Use this instead of stdenv to build with clang
+   clangStdenv = if stdenv.cc.isClang then stdenv else lowPrio llvmPackages.stdenv;
+   clang-sierraHack-stdenv = overrideCC stdenv clang-sierraHack;
