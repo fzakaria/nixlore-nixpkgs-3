@@ -1,22 +1,15 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: package request: deepin-screenshot
-Date: Sun, 16 Dec 2018 12:08:33 +0000
-Message-ID: <52358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.deepin-wm: 1.9.33 -> 1.9.34
+Date: Sun, 16 Dec 2018 12:09:28 +0000
+Message-ID: <52353.merged.1544962168@nixpkgs.nixlore.dev>
+In-Reply-To: <52353@nixpkgs.nixlore.dev>
+References: <52353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52353
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It would be nice to have [deepin-screenshot](https://www.deepin.org/en/original/deepin-screenshot/) available for NixOS. I used to like it's cropping and editing capabilities a lot.
-
- - https://www.deepin.org/wp-content/uploads/2017/01/deepin-screenshot1.png
- - https://www.deepin.org/wp-content/uploads/2017/01/deepin-screenshot2.png
-
-cc @romildo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52358
+Merged into master as 630fa54d39a86572ea0c9c03df793508dece1cc4.
