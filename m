@@ -1,15 +1,15 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cppcheck: 1.85 -> 1.86
-Date: Sun, 16 Dec 2018 14:33:12 +0000
-Message-ID: <52341.merged.1544970792@nixpkgs.nixlore.dev>
-In-Reply-To: <52341@nixpkgs.nixlore.dev>
-References: <52341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.33 -> 1.34
+Date: Sun, 16 Dec 2018 14:35:06 +0000
+Message-ID: <52356.c447647970@nixpkgs.nixlore.dev>
+In-Reply-To: <52356@nixpkgs.nixlore.dev>
+References: <52356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356#issuecomment-447647970
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa2c5a8a849da1f4fa9e5778637dc0dbdac6a78.
+@GrahamcOfBorg build geany geany-with-vte
