@@ -1,83 +1,219 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/36] deepin.deepin-anything: init at 0.0.4
-Date: Sun, 16 Dec 2018 19:09:53 +0000
-Message-ID: <52403.patch.83b93de30658@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/36] deepin.dde-api: 3.5.0 -> 3.16.0
+Date: Sun, 16 Dec 2018 19:09:54 +0000
+Message-ID: <52403.patch.c7cc2e24cd0d@nixpkgs.nixlore.dev>
 In-Reply-To: <52403@nixpkgs.nixlore.dev>
 References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/83b93de306586518e65602218811f6c9dcf834a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/c7cc2e24cd0d6fc864843d540f3e25c824612c4f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/deepin-anything/default.nix        | 45 +++++++++++++++++++
- pkgs/desktops/deepin/default.nix              |  1 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/desktops/deepin/deepin-anything/default.nix
+ pkgs/desktops/deepin/dde-api/default.nix | 96 ++++++++++++++++++------
+ pkgs/desktops/deepin/dde-api/deps.nix    | 22 +++---
+ 2 files changed, 84 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/deepin-anything/default.nix b/pkgs/desktops/deepin/deepin-anything/default.nix
-new file mode 100644
-index 000000000000..5862242b3e6d
---- /dev/null
-+++ b/pkgs/desktops/deepin/deepin-anything/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchFromGitHub, qtbase, python, deepin }:
+diff --git a/pkgs/desktops/deepin/dde-api/default.nix b/pkgs/desktops/deepin/dde-api/default.nix
+index c1321acb853e..0d3e586523e1 100644
+--- a/pkgs/desktops/deepin/dde-api/default.nix
++++ b/pkgs/desktops/deepin/dde-api/default.nix
+@@ -1,12 +1,32 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, pkgconfig,
+-  deepin-gettext-tools, go-dbus-factory, go-gir-generator, go-lib,
+-  alsaLib, glib, gtk3, libcanberra, libgudev, librsvg, poppler,
+-  pulseaudio, go, deepin }:
++  alsaLib,
++  bc,
++  blur-effect,
++  coreutils,
++  dbus-factory,
++  deepin,
++  deepin-gettext-tools,
++  fontconfig,
++  glib,
++  go,
++  go-dbus-factory,
++  go-gir-generator,
++  go-lib,
++  grub2,
++  gtk3,
++  libcanberra,
++  libgudev,
++  librsvg,
++  poppler,
++  pulseaudio,
++  rfkill,
++  xcur2png
++}:
+ 
+ buildGoPackage rec {
+   name = "${pname}-${version}";
+   pname = "dde-api";
+-  version = "3.5.0";
++  version = "3.16.0";
+ 
+   goPackagePath = "pkg.deepin.io/dde/api";
+ 
+@@ -14,33 +34,64 @@ buildGoPackage rec {
+     owner = "linuxdeepin";
+     repo = pname;
+     rev = version;
+-    sha256 = "1g3s0i5wa6qyv00yksz4r4cy2vhiknq8v0yx7aribvwm3gxf7jw3";
++    sha256 = "1nrx9rg6cb77yrvs5sx5b28i1i8l2kld2lccv1d9ypq753ydciby";
+   };
+ 
+   goDeps = ./deps.nix;
+ 
++  outputs = [ "out" ];
 +
-+stdenv.mkDerivation rec {
-+  name = "${pname}-${version}";
-+  pname = "deepin-anything";
-+  version = "0.0.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "linuxdeepin";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0b3mz9hk1nv4kbjaknwcjajksvm55f0nb6zx2iwv3a61yf4yw6wv";
-+  };
-+
-+  nativeBuildInputs = [
-+    python
+   nativeBuildInputs = [
+     pkgconfig
+-    deepin-gettext-tools
+-    go-dbus-factory
+-    go-gir-generator
+-    go-lib
++    deepin-gettext-tools # build
++    dbus-factory         # build
++    go-dbus-factory      # needed
++    go-gir-generator     # needed
++    go-lib               # build
 +    deepin.setupHook
-+  ];
+   ];
+ 
+   buildInputs = [
+-    alsaLib
+-    glib
+-    gtk3
+-    libcanberra
+-    libgudev
+-    librsvg
+-    poppler
+-    pulseaudio
+-  ];
++    alsaLib     # needed
++    bc          # run (to adjust grub theme?)
++    blur-effect # run (is it really needed?)
++    coreutils   # run (is it really needed?)
++    fontconfig  # run (is it really needed?)
++    #glib        # ? arch
++    grub2       # run (is it really needed?)
++    gtk3        # build run
++    libcanberra # build run
++    libgudev    # needed
++    librsvg     # build run
++    poppler     # build run
++    pulseaudio  # needed
++    rfkill      # run
++    xcur2png    # run
++    #locales     # run (locale-helper needs locale-gen, which is unavailable on NixOS?)
++ ];
+ 
+   postPatch = ''
++    searchHardCodedPaths # debugging
 +
-+  buildInputs = [
-+    qtbase
-+  ];
+     patchShebangs .
+-    sed -i -e "s|/var|$bin/var|" Makefile
 +
-+  postPatch = ''
-+    searchHardCodedPaths
-+    patchShebangs .
-+    sed -i -e 's,PREFIX=/usr,PREFIX=$(PREFIX),' -e 's,LIB_INSTALL_DIR=/usr,LIB_INSTALL_DIR=$(PREFIX),' Makefile
-+    sed -i -e 's,/lib/systemd,$$PREFIX/lib/systemd,' server/src/src.pro
-+    fixPath $out /usr/bin/deepin-anything-server server/deepin-anything-server.service
++    sed -i -e "s|/var|$out/var|" Makefile
 +
-+    sed -i -e 's,$(DESTDIR)/usr,$(PREFIX),' Makefile
-+  '';
++    # TODO: confirm where to install grub themes
++    sed -i -e "s|/boot/grub|$out/boot/grub|" Makefile
 +
-+  makeFlags = [ "DEB_HOST_MULTIARCH=" "PREFIX=$(out)" ];
-+
-+  passthru.updateScript = deepin.updateScript { inherit name; };
-+
-+  meta = with stdenv.lib; {
-+    description = "Deepin Anything file search tool";
-+    homepage = https://github.com/linuxdeepin/deepin-anything;
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ romildo ];
-+  };
-+}
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index acaf781373eb..ef323824b2bb 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -16,6 +16,7 @@ let
-     dde-polkit-agent = callPackage ./dde-polkit-agent { };
-     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
-     dde-session-ui = callPackage ./dde-session-ui { };
-+    deepin-anything = callPackage ./deepin-anything { };
-     deepin-desktop-base = callPackage ./deepin-desktop-base { };
-     deepin-desktop-schemas = callPackage ./deepin-desktop-schemas { };
-     deepin-gettext-tools = callPackage ./deepin-gettext-tools { };
++    fixPath $out /usr/lib/deepin-api \
++      lunar-calendar/main.go \
++      misc/services/com.deepin.api.CursorHelper.service \
++      misc/services/com.deepin.api.Graphic.service \
++      misc/services/com.deepin.api.LunarCalendar.service \
++      misc/services/com.deepin.api.Pinyin.service \
++      misc/system-services/com.deepin.api.Device.service \
++      misc/system-services/com.deepin.api.LocaleHelper.service \
++      misc/system-services/com.deepin.api.SoundThemePlayer.service \
++      misc/systemd/system/deepin-shutdown-sound.service \
++      theme_thumb/gtk/gtk.go \
++      thumbnails/gtk/gtk.go
+   '';
+ 
+   buildPhase = ''
+@@ -48,10 +99,9 @@ buildGoPackage rec {
+   '';
+ 
+   installPhase = ''
+-    make install PREFIX="$bin" SYSTEMD_LIB_DIR="$bin/lib" -C go/src/${goPackagePath}
+-    mkdir -p $out/share
+-    mv $bin/share/gocode $out/share/go
+-    remove-references-to -t ${go} $bin/bin/* $bin/lib/deepin-api/*
++    make install PREFIX="$out" SYSTEMD_LIB_DIR="$out/lib" -C go/src/${goPackagePath}
++    mv $out/share/gocode $out/share/go
++    remove-references-to -t ${go} $out/bin/* $out/lib/deepin-api/*
+   '';
+ 
+   passthru.updateScript = deepin.updateScript { inherit name; };
+diff --git a/pkgs/desktops/deepin/dde-api/deps.nix b/pkgs/desktops/deepin/dde-api/deps.nix
+index bd7a13043da2..de50c04fb23e 100644
+--- a/pkgs/desktops/deepin/dde-api/deps.nix
++++ b/pkgs/desktops/deepin/dde-api/deps.nix
+@@ -1,4 +1,4 @@
+-# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
++# This file was generated by https://github.com/kamilchm/go2nix v1.3.0
+ [
+   {
+     goPackagePath = "github.com/alecthomas/template";
+@@ -32,8 +32,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/disintegration/imaging";
+-      rev = "9458da53d1e65e098d48467a4317c403327e4424";
+-      sha256 = "1b0ma9if8s892qfx5b1vjinxn00ah9vsyxijs8knkilrhf5vqcx4";
++      rev = "6b1a0e7447cb1ebaca4b10543571bdb6e3e324c6";
++      sha256 = "1ax3k7cl2fazglawxga5jcpgf8gsia64n3jmz56ajk0jvpn3f25g";
+     };
+   }
+   {
+@@ -41,8 +41,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/fogleman/gg";
+-      rev = "0e0ff3ade7039063fe954cc1b45fad6cd4ac80db";
+-      sha256 = "06gvsngfwizdxin90nldix5503fqgnwqmqvxzrz0xg5hfazwfra5";
++      rev = "37955628002c73809f9a8bd4d317f7c76b991589";
++      sha256 = "17pz1gds4cp0j79k3y9dcdhxx8zf6wk72czj913c8x1rkhj6vkfh";
+     };
+   }
+   {
+@@ -59,8 +59,8 @@
+     fetch = {
+       type = "git";
+       url = "https://github.com/linuxdeepin/go-x11-client";
+-      rev = "03541136501cab4910ad8852fe749ef8e18907ca";
+-      sha256 = "1iiw8qclpklim81hz1sdjp2ajw0ljvjz19n9jly86nbw6m8x4gkp";
++      rev = "c22b2003577b797880cd2cc6f4df6b16a092cda2";
++      sha256 = "1lbgr6iy3hlg9dl6llls88cpy1v75pkkkppsh4mhjgvgly34wcjq";
+     };
+   }
+   {
+@@ -77,8 +77,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/image";
+-      rev = "69cc3646b96e61de0b417f4815b86c36e65783ee";
+-      sha256 = "0nkywb3r0qvwkmykpswnf0svxi463ycn293y5jjididzxv9qxdp9";
++      rev = "183bebdce1b249c42a7cf6772817e8c2e873b966";
++      sha256 = "0kqk16qn2mxwqric8nj7swywrw4i5cvglyw2cva7012kxhx9d27p";
+     };
+   }
+   {
+@@ -86,8 +86,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/net";
+-      rev = "c44066c5c816ec500d459a2a324a753f78531ae0";
+-      sha256 = "0mgww74bl15d0jvsh4f3qr1ckjzb8icb8hn0mgs5ppa0b2fgpc4f";
++      rev = "d26f9f9a57f3fab6a695bec0d84433c2c50f8bbf";
++      sha256 = "0yr4y5laqxprfd0lq93c9c64i6h6hvwfg1cyx837h8b85088c51v";
+     };
+   }
+   {
