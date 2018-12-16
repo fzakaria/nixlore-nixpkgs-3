@@ -1,29 +1,71 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/36] deepin: ignore '2014rc' versions in update.nix
-Date: Sun, 16 Dec 2018 19:09:40 +0000
-Message-ID: <52403.patch.87b4fe301a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/36] xcur2png: init at 0.7.1
+Date: Sun, 16 Dec 2018 19:09:41 +0000
+Message-ID: <52403.patch.841fc986cac2@nixpkgs.nixlore.dev>
 In-Reply-To: <52403@nixpkgs.nixlore.dev>
 References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/87b4fe301a49e2dc2a284bf9e106f0a56051f03e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/841fc986cac2de6f16e0be3bb9d4628074c3110c
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/update.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/graphics/xcur2png/default.nix | 32 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/graphics/xcur2png/default.nix
 
-diff --git a/pkgs/desktops/deepin/update.nix b/pkgs/desktops/deepin/update.nix
-index 22a6acb8ce31..089d9289827e 100644
---- a/pkgs/desktops/deepin/update.nix
-+++ b/pkgs/desktops/deepin/update.nix
-@@ -1,5 +1,5 @@
- { stdenv, lib, writeScript, coreutils, curl, gnugrep, gnused, jq, common-updater-scripts, nix }:
--{ name, ignored-versions ? "^2014\\.|^v[0-9]+" }:
-+{ name, ignored-versions ? "^2014(\\.|rc)|^v[0-9]+" }:
+diff --git a/pkgs/tools/graphics/xcur2png/default.nix b/pkgs/tools/graphics/xcur2png/default.nix
+new file mode 100644
+index 000000000000..54c4be433a39
+--- /dev/null
++++ b/pkgs/tools/graphics/xcur2png/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchFromGitHub, pkgconfig, libpng, xorg }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "xcur2png";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "eworm-de";
++    repo = pname;
++    rev = version;
++    sha256 = "0858wn2p14bxpv9lvaz2bz1rk6zk0g8zgxf8iy595m8fqv4q2fya";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++  ];
++
++  buildInputs = [
++    libpng
++    xorg.libXcursor
++    xorg.libXrender
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/eworm-de/xcur2png/releases;
++    description = "Convert X cursors to PNG images";
++    license = licenses.gpl3;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5477c91251b2..b8cf168c72d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6301,6 +6301,8 @@ in
  
- let
-   nameAndVersion = builtins.parseDrvName name;
+   xclip = callPackage ../tools/misc/xclip { };
+ 
++  xcur2png = callPackage ../tools/graphics/xcur2png { };
++
+   xcwd = callPackage ../tools/X11/xcwd { };
+ 
+   xtitle = callPackage ../tools/misc/xtitle { };
