@@ -1,103 +1,80 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/36] deepin.dde-dock: init at 4.8.9
-Date: Sun, 16 Dec 2018 19:09:45 +0000
-Message-ID: <52403.patch.e288907d3e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/36] deepin.deepin-turbo: init at 0.0.2
+Date: Sun, 16 Dec 2018 19:09:46 +0000
+Message-ID: <52403.patch.b3fa541322da@nixpkgs.nixlore.dev>
 In-Reply-To: <52403@nixpkgs.nixlore.dev>
 References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/e288907d3e3bd7327c8b9affb749b1de3b7e90ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/b3fa541322dadfdcf1f836401f4f2c28c200ea0f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-dock/default.nix | 65 +++++++++++++++++++++++
- pkgs/desktops/deepin/default.nix          |  1 +
- 2 files changed, 66 insertions(+)
- create mode 100644 pkgs/desktops/deepin/dde-dock/default.nix
+ pkgs/desktops/deepin/deepin-turbo/default.nix | 42 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  1 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/deepin-turbo/default.nix
 
-diff --git a/pkgs/desktops/deepin/dde-dock/default.nix b/pkgs/desktops/deepin/dde-dock/default.nix
+diff --git a/pkgs/desktops/deepin/deepin-turbo/default.nix b/pkgs/desktops/deepin/deepin-turbo/default.nix
 new file mode 100644
-index 000000000000..4db00a8ee449
+index 000000000000..94e0c313640b
 --- /dev/null
-+++ b/pkgs/desktops/deepin/dde-dock/default.nix
-@@ -0,0 +1,65 @@
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, qttools, qtx11extras,
-+  qtsvg, libsForQt5, gsettings-qt, dtkcore, dtkwidget,
-+  dde-qt-dbus-factory, dde-network-utils, dde-daemon,
-+  deepin-desktop-schemas, xorg, glib, wrapGAppsHook, deepin }:
++++ b/pkgs/desktops/deepin/deepin-turbo/default.nix
+@@ -0,0 +1,42 @@
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, qtbase,
++  dde-network-utils, dde-daemon, xorg, deepin }:
 +
 +stdenv.mkDerivation rec {
 +  name = "${pname}-${version}";
-+  pname = "dde-dock";
-+  version = "4.8.9";
++  pname = "deepin-turbo";
++  version = "0.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "0rcd19cw066h0nn20sivkrlc5si63sqmiznqn9s04if46k66anzb";
++    sha256 = "13vbj18pclv7c25pb1y5x6dd7wmcgisa40mb13qyixnzpq2ssjg5";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkgconfig
-+    qttools
-+    #wrapGAppsHook
 +    deepin.setupHook
 +  ];
 +
 +  buildInputs = [
-+    dde-daemon
-+    dde-network-utils
-+    dde-qt-dbus-factory
-+    deepin-desktop-schemas
-+    dtkcore
-+    dtkwidget
-+    glib.bin
-+    gsettings-qt
-+    libsForQt5.libdbusmenu
-+    qtsvg
-+    qtx11extras
-+    xorg.libXdmcp
-+    xorg.libXtst
-+    xorg.libpthreadstubs
++    qtbase
 +  ];
 +
 +  postPatch = ''
 +    searchHardCodedPaths
 +    patchShebangs .
-+    fixPath ${dde-daemon}        /usr/lib/deepin-daemon       frame/item/showdesktopitem.cpp
-+    fixPath ${dde-network-utils} /usr/share/dde-network-utils frame/main.cpp
-+    fixPath $out                 /usr/bin/dde-dock            frame/com.deepin.dde.Dock.service
-+    fixPath $out                 /usr/share/dbus-1            CMakeLists.txt
-+    fixPath $out                 /etc/dde-dock                plugins/keyboard-layout/CMakeLists.txt
-+    fixPath $out                 /usr                         dde-dock.pc cmake/DdeDock/DdeDockConfig.cmake
++    fixPath $out /usr/lib/systemd src/booster-dtkwidget/CMakeLists.txt
++    fixPath $out /usr/lib/deepin-turbo src/booster-dtkwidget/deepin-turbo-booster-dtkwidget.service
 +  '';
-+
-+  cmakeFlags = [ "-DDOCK_TRAY_USE_NATIVE_POPUP=YES" ];
 +
 +  passthru.updateScript = deepin.updateScript { inherit name; };
 +
 +  meta = with stdenv.lib; {
-+    description = "Dock for Deepin Desktop Environment";
-+    homepage = https://github.com/linuxdeepin/dde-dock;
++    description = "A daemon that helps to launch applications faster";
++    homepage = https://github.com/linuxdeepin/deepin-turbo;
 +    license = licenses.gpl3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ romildo ];
 +  };
 +}
 diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index bec1d8329432..49255e80ddb9 100644
+index 49255e80ddb9..f99a9f49f931 100644
 --- a/pkgs/desktops/deepin/default.nix
 +++ b/pkgs/desktops/deepin/default.nix
-@@ -10,6 +10,7 @@ let
-     dde-api = callPackage ./dde-api { };
-     dde-calendar = callPackage ./dde-calendar { };
-     dde-daemon = callPackage ./dde-daemon { };
-+    dde-dock = callPackage ./dde-dock { };
-     dde-network-utils = callPackage ./dde-network-utils { };
-     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
-     dde-session-ui = callPackage ./dde-session-ui { };
+@@ -30,6 +30,7 @@ let
+       inherit (pkgs.gnome3) libgee;
+       wnck = pkgs.libwnck3;
+     };
++    deepin-turbo = callPackage ./deepin-turbo { };
+     deepin-wallpapers = callPackage ./deepin-wallpapers { };
+     deepin-wm = callPackage ./deepin-wm { };
+     dtkcore = callPackage ./dtkcore { };
