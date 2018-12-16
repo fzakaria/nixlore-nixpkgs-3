@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.0.5 -> 2.0.6
-Date: Sun, 16 Dec 2018 17:46:51 +0000
-Message-ID: <52366.c447662148@nixpkgs.nixlore.dev>
-In-Reply-To: <52366@nixpkgs.nixlore.dev>
-References: <52366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible: 2.7.2 -> 2.7.4
+Date: Sun, 16 Dec 2018 17:48:27 +0000
+Message-ID: <52387.merged.1544982507@nixpkgs.nixlore.dev>
+In-Reply-To: <52387@nixpkgs.nixlore.dev>
+References: <52387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52366#issuecomment-447662148
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52387
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported along with #50156 in aa6d82d9f514a306b0e111b0aa9b26ca6b076cfc and de9cec48090326971964bc7db4725f534d9589d6
+Merged into master as 4f73b718d1ae9a0b0ebfb41a5bbfef35ac756e5d.
