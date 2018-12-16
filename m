@@ -1,15 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia_x11: 390.87 -> 410.66
-Date: Wed, 12 Dec 2018 22:31:38 +0000
-Message-ID: <48661.c446769195@nixpkgs.nixlore.dev>
-In-Reply-To: <48661@nixpkgs.nixlore.dev>
-References: <48661@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel 4.19
+Date: Sun, 16 Dec 2018 15:09:06 +0000
+Message-ID: <48828.c447650338@nixpkgs.nixlore.dev>
+In-Reply-To: <48828@nixpkgs.nixlore.dev>
+References: <48828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48661#issuecomment-446769195
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48828#issuecomment-447650338
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With #51294, every time there needs to be a legacy package, the way most users use it would be through `videoDrivers`, so someone would have to add it there every single time. Though through #49703, you just need add `nvidia` to `videoDrivers` and then set `hardware.nvidia.package` to the desired package and it should give the same results. Also keeps the nvidia packages in its `default.nix` since the exposure is through `config.boot.kernelPackages` instead of searching and matching through `videoDrivers`.
+As a temporary mitigation to those who run into that issue, you can use [this NixOS module](https://gist.github.com/aszlig/ed853b2f37321f88b46913f06780e89d) which contains the revert (and fix of the `d_real` function args) of the commit introducing the issue.
