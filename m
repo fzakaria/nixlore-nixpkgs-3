@@ -1,23 +1,33 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ps2client: init at 2018-10-18
-Date: Sun, 16 Dec 2018 19:06:08 +0000
-Message-ID: <52396.rc241992087@nixpkgs.nixlore.dev>
-In-Reply-To: <52396.patch.dd6742bece98@nixpkgs.nixlore.dev>
-References: <52396@nixpkgs.nixlore.dev> <52396.patch.dd6742bece98@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/36] [WIP] deepin: updates, new packages and fixes
+Date: Sun, 16 Dec 2018 19:09:39 +0000
+Message-ID: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52396#discussion_r241992087
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ps2client/default.nix b/pkgs/applications/networking/ps2client/default.nix
-> @@ -0,0 +1,25 @@
-> +{ fetchFromGitHub, stdenv }:
+###### Motivation for this change
 
-Normally, stdenv is the first derivation and the fetch function the second, followed by the other parameters.
+Updates, new packages and fixes for the Deepin Desktop Environment.
 
-```suggestion
-{ stdenv, fetchFromGitHub }:
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52403
+base-commit: 70765af1a695c06e5cbab64945faaab2bdaeeba7
