@@ -1,29 +1,22 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "bignaux" <bignaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 20:18:38 +0000
-Message-ID: <52379.rc241994312@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps2client: init at 2018-10-18
+Date: Sun, 16 Dec 2018 20:25:19 +0000
+Message-ID: <52396.rc241994498@nixpkgs.nixlore.dev>
+In-Reply-To: <52396.rc241992049@nixpkgs.nixlore.dev>
+References: <52396@nixpkgs.nixlore.dev> <52396.rc241992049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994312
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52396#discussion_r241994498
+X-GitHub-Login: bignaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> +      else
-> +        # Copy the selected languages from languages.all
-> +        stdenv.mkDerivation ({
-> +          name = "tessdata";
-> +          buildCommand = ''
-> +            mkdir $out
-> +            cd ${languages.all}
-> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
+> diff --git a/pkgs/applications/networking/ps2client/default.nix b/pkgs/applications/networking/ps2client/default.nix
+> @@ -0,0 +1,25 @@
+> +{ fetchFromGitHub, stdenv }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "unstable-2018-10-18";
 
-With the current approach we're evaluating one `fetchurl` drv for each language (107 total) and pass their store paths to the builder.
-
-If we bring back a single fixed output drv for all langs, then the performance will be the same as before.
+i don't think so. I wrote with the right version shema and i don't like unstable- prefix but other time people complains about i didn't put it ( see #51423 for example). same concerning compiler search include path, we don't matter about that.
