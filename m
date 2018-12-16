@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wimlib: 1.12.0 -> 1.13.0
-Date: Sun, 16 Dec 2018 18:11:44 +0000
-Message-ID: <51995.merged.1544983904@nixpkgs.nixlore.dev>
-In-Reply-To: <51995@nixpkgs.nixlore.dev>
-References: <51995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unit: 1.6 -> 1.7
+Date: Sun, 16 Dec 2018 18:16:54 +0000
+Message-ID: <52032.c447664247@nixpkgs.nixlore.dev>
+In-Reply-To: <52032@nixpkgs.nixlore.dev>
+References: <52032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51995
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52032#issuecomment-447664247
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a374696d78a9a8bd7f29fb577392f4f88af3ed01.
+Fixed package name
