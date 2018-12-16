@@ -1,12 +1,12 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 20:28:09 +0000
-Message-ID: <52379.rc241994601@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 20:35:44 +0000
+Message-ID: <52379.rc241994910@nixpkgs.nixlore.dev>
 In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
 References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994910
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            cd ${languages.all}
 > +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
 
-I meant trimming down that 107 to the old 16 or so by default; I think parsing the list of languages is much faster than actually instantiating 107 derivations.
+Hm. Now I wonder if it is better to have a medium-size list of languages by default, or just download the huge all-languages tarball…
