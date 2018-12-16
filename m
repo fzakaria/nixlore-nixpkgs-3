@@ -1,201 +1,145 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/36] deepin.startdde: init at 3.11.0
-Date: Sun, 16 Dec 2018 19:09:49 +0000
-Message-ID: <52403.patch.9b1167cba3dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/36] Revert "deepin: remove obseleted dde-polkit-agent and dpa-ext-gnomekeyring"
+Date: Sun, 16 Dec 2018 19:09:50 +0000
+Message-ID: <52403.patch.5bc34fb6ead5@nixpkgs.nixlore.dev>
 In-Reply-To: <52403@nixpkgs.nixlore.dev>
 References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/9b1167cba3dcd7ac384f6376a06747d25999b5d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/5bc34fb6ead5c4142206abc8e20bc0e42f527fb1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/default.nix          |   1 +
- pkgs/desktops/deepin/startdde/default.nix | 116 ++++++++++++++++++++++
- pkgs/desktops/deepin/startdde/deps.nix    |  39 ++++++++
- 3 files changed, 156 insertions(+)
- create mode 100644 pkgs/desktops/deepin/startdde/default.nix
- create mode 100644 pkgs/desktops/deepin/startdde/deps.nix
+ .../deepin/dde-polkit-agent/default.nix       | 48 +++++++++++++++++++
+ pkgs/desktops/deepin/default.nix              |  2 +
+ .../deepin/dpa-ext-gnomekeyring/default.nix   | 43 +++++++++++++++++
+ 3 files changed, 93 insertions(+)
+ create mode 100644 pkgs/desktops/deepin/dde-polkit-agent/default.nix
+ create mode 100644 pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
 
-diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
-index 24726b53d789..4e13d702cfb9 100644
---- a/pkgs/desktops/deepin/default.nix
-+++ b/pkgs/desktops/deepin/default.nix
-@@ -43,6 +43,7 @@ let
-     go-lib = callPackage ./go-lib { };
-     qt5dxcb-plugin = callPackage ./qt5dxcb-plugin { };
-     qt5integration = callPackage ./qt5integration { };
-+    startdde = callPackage ./startdde { };
- 
-   };
- 
-diff --git a/pkgs/desktops/deepin/startdde/default.nix b/pkgs/desktops/deepin/startdde/default.nix
+diff --git a/pkgs/desktops/deepin/dde-polkit-agent/default.nix b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
 new file mode 100644
-index 000000000000..1e42b97192cf
+index 000000000000..e5d1df6d53b5
 --- /dev/null
-+++ b/pkgs/desktops/deepin/startdde/default.nix
-@@ -0,0 +1,116 @@
-+{ stdenv, buildGoPackage, fetchFromGitHub, pkgconfig, gnome3, alsaLib,
-+  pulseaudio, libX11, libXi, gtk3, jq, go-dbus-factory,
-+  go-gir-generator, go-lib, dde-api, dbus-factory, dde-daemon,
-+  deepin-metacity, deepin-wm, go, deepin, coreutils,
-+  deepin-desktop-base, deepin-desktop-schemas, kmod, dde-session-ui,
-+  dde-dock, dde-file-manager, deepin-turbo, dde-polkit-agent,
-+  libcgroup, pciutils, wrapGAppsHook }:
++++ b/pkgs/desktops/deepin/dde-polkit-agent/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, polkit-qt,
++  dtkcore, dtkwidget, dde-qt-dbus-factory, deepin }:
 +
-+buildGoPackage rec {
++stdenv.mkDerivation rec {
 +  name = "${pname}-${version}";
-+  pname = "startdde";
-+  version = "3.11.0";
-+
-+  goPackagePath = "pkg.deepin.io/dde/startdde";
++  pname = "dde-polkit-agent";
++  version = "0.2.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "linuxdeepin";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "17v00a8781dm48v57lzhnpiz189rbkzx314xd7c47m08myfjvp7f";
++    sha256 = "1n3hys5hhhd99ycpx4im6ihy53vl9c28z7ls7smn117h3ca4c8wc";
 +  };
-+
-+  goDeps = ./deps.nix;
-+
-+  outputs = [ "out" ];
 +
 +  nativeBuildInputs = [
 +    pkgconfig
-+    dbus-factory
-+    go-dbus-factory
-+    go-gir-generator
-+    go-lib
-+    dde-api
-+    jq
-+    wrapGAppsHook
-+    deepin.setupHook
++    qmake
++    qttools
 +  ];
 +
 +  buildInputs = [
-+    alsaLib
-+    dde-daemon
-+    dde-dock
-+    dde-file-manager
-+    dde-polkit-agent
-+    dde-session-ui
-+    deepin-desktop-schemas
-+    deepin-metacity
-+    deepin-turbo
-+    deepin-wm
-+    gnome3.dconf
-+    gtk3
-+    libX11
-+    libXi
-+    libcgroup
-+    gnome3.gnome-keyring
-+    gnome3.libgnome-keyring
-+    pciutils
-+    pulseaudio
++    dde-qt-dbus-factory
++    dtkcore
++    dtkwidget
++    polkit-qt
 +  ];
 +
 +  postPatch = ''
-+    searchHardCodedPaths
 +    patchShebangs .
-+     fixPath ${coreutils}            /bin/ls                                   copyfile_test.go
-+     fixPath $out                    /etc/X11                                  Makefile
-+     fixPath ${deepin-desktop-base}  /etc/deepin-version                       session.go
-+    #fixPath ?                       /etc/deepin-wm-switcher/config.json       wm/switcher_config.go
-+    #fixPath ?                       /etc/xdg/autostop                         autostop/autostop.go
-+     fixPath ${kmod}                 /sbin/lsmod                               wm/driver.go
-+     fixPath ${dde-file-manager}     /usr/bin/dde-desktop                      misc/auto_launch/default.json misc/auto_launch/chinese.json
-+     fixPath ${dde-dock}             /usr/bin/dde-dock                         misc/auto_launch/default.json misc/auto_launch/chinese.json
-+     fixPath ${dde-file-manager}     /usr/bin/dde-file-manager                 misc/auto_launch/chinese.json
-+     fixPath ${dde-session-ui}       /usr/bin/dde-shutdown                     session.go
-+     fixPath ${dde-session-ui}       /usr/lib/deepin-daemon/dde-welcome        utils.go
-+     fixPath ${dde-session-ui}       /usr/lib/deepin-daemon/dde-osd            session.go
-+     fixPath ${dde-daemon}           /usr/lib/deepin-daemon/dde-session-daemon misc/auto_launch/default.json misc/auto_launch/chinese.json
-+     fixPath ${pulseaudio}           /usr/bin/pulseaudio                       sound_effect.go
-+     fixPath ${gnome3.gnome-keyring} /usr/bin/gnome-keyring-daemon             session.go
-+    #fixPath ?                       /usr/lib/UIAppSched.hooks                 startmanager.go
-+     fixPath ${deepin-turbo}         /usr/lib/deepin-turbo/booster-dtkwidget   misc/auto_launch/chinese.json
-+    #fixPath ?                       /usr/lib/lightdm/config-error-dialog.sh   misc/deepin-session
-+     fixPath ${dde-polkit-agent}     /usr/lib/polkit-1-dde/dde-polkit-agent    watchdog/dde_polkit_agent.go
-+    #fixPath ?                       /usr/sbin/lightdm-session                 misc/deepin-session
-+     fixPath $out                    /usr/bin/startdde                         misc/deepin-session
-+     fixPath $out                    /usr/sbin/deepin-session                  misc/lightdm.conf
-+     fixPath $out                    /usr/sbin/deepin-fix-xauthority-perm      misc/lightdm.conf
-+     fixPath $out                    /usr/share/startdde/auto_launch.json      launch_group.go
-+    #fixPath $out                    /usr/share/startdde/memchecker.json       memchecker/config.go
-+    #fixPath ?                       /var/log/Xorg.0.log                       wm/driver.go
-+  '';
 +
-+  buildPhase = ''
-+    make -C go/src/${goPackagePath}
-+    searchHardCodedPaths $out
-+  '';
++    sed -i dde-polkit-agent.pro polkit-dde-authentication-agent-1.desktop \
++      -e "s,/usr,$out,"
 +
-+  installPhase = ''
-+    make install PREFIX="$out" -C go/src/${goPackagePath}
-+    remove-references-to -t ${go} $out/bin/* $out/sbin/*
-+    searchHardCodedPaths $out
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=( --prefix PATH : ${stdenv.lib.makeBinPath [ libcgroup pciutils ]} )
++    sed -i pluginmanager.cpp \
++      -e "s,/usr/lib/polkit-1-dde/plugins,/run/current-system/sw/lib/polkit-1-dde/plugins,"
 +  '';
 +
 +  passthru.updateScript = deepin.updateScript { inherit name; };
 +
 +  meta = with stdenv.lib; {
-+    description = "Starter of deepin desktop environment";
-+    homepage = https://github.com/linuxdeepin/startdde;
++    description = "PolicyKit agent for Deepin Desktop Environment";
++    homepage = https://github.com/linuxdeepin/dde-polkit-agent;
 +    license = licenses.gpl3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ romildo ];
 +  };
 +}
-diff --git a/pkgs/desktops/deepin/startdde/deps.nix b/pkgs/desktops/deepin/startdde/deps.nix
+diff --git a/pkgs/desktops/deepin/default.nix b/pkgs/desktops/deepin/default.nix
+index 4e13d702cfb9..acaf781373eb 100644
+--- a/pkgs/desktops/deepin/default.nix
++++ b/pkgs/desktops/deepin/default.nix
+@@ -13,6 +13,7 @@ let
+     dde-dock = callPackage ./dde-dock { };
+     dde-file-manager = callPackage ./dde-file-manager { };
+     dde-network-utils = callPackage ./dde-network-utils { };
++    dde-polkit-agent = callPackage ./dde-polkit-agent { };
+     dde-qt-dbus-factory = callPackage ./dde-qt-dbus-factory { };
+     dde-session-ui = callPackage ./dde-session-ui { };
+     deepin-desktop-base = callPackage ./deepin-desktop-base { };
+@@ -34,6 +35,7 @@ let
+     deepin-turbo = callPackage ./deepin-turbo { };
+     deepin-wallpapers = callPackage ./deepin-wallpapers { };
+     deepin-wm = callPackage ./deepin-wm { };
++    dpa-ext-gnomekeyring = callPackage ./dpa-ext-gnomekeyring { };
+     dtkcore = callPackage ./dtkcore { };
+     dtkwm = callPackage ./dtkwm { };
+     dtkwidget = callPackage ./dtkwidget { };
+diff --git a/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
 new file mode 100644
-index 000000000000..96571bd62ece
+index 000000000000..c9af2930500d
 --- /dev/null
-+++ b/pkgs/desktops/deepin/startdde/deps.nix
-@@ -0,0 +1,39 @@
-+# This file was generated by https://github.com/kamilchm/go2nix v1.3.0
-+[
-+  {
-+    goPackagePath = "github.com/cryptix/wav";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/cryptix/wav";
-+      rev = "8bdace674401f0bd3b63c65479b6a6ff1f9d5e44";
-+      sha256 = "18nyqv0ic35fs9fny8sj84c00vbxs8mnric6vr6yl42624fh5id6";
-+    };
-+  }
-+  {
-+    goPackagePath = "github.com/linuxdeepin/go-x11-client";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/linuxdeepin/go-x11-client";
-+      rev = "c22b2003577b797880cd2cc6f4df6b16a092cda2";
-+      sha256 = "1lbgr6iy3hlg9dl6llls88cpy1v75pkkkppsh4mhjgvgly34wcjq";
-+    };
-+  }
-+  {
-+    goPackagePath = "golang.org/x/net";
-+    fetch = {
-+      type = "git";
-+      url = "https://go.googlesource.com/net";
-+      rev = "d26f9f9a57f3fab6a695bec0d84433c2c50f8bbf";
-+      sha256 = "0yr4y5laqxprfd0lq93c9c64i6h6hvwfg1cyx837h8b85088c51v";
-+    };
-+  }
-+  {
-+    goPackagePath = "pkg.deepin.io/lib";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/linuxdeepin/go-lib.git";
-+      rev = "594e03614489ceebaaf8f9393710f5eea60bcd45";
-+      sha256 = "124kyp0j9l2s65qbr8j40pi7l27h80k444bll9wkgfwz1qsbswz3";
-+    };
-+  }
-+]
++++ b/pkgs/desktops/deepin/dpa-ext-gnomekeyring/default.nix
+@@ -0,0 +1,43 @@
++{ stdenv, fetchFromGitHub, pkgconfig, qmake, qttools, gnome3,
++  dde-polkit-agent, deepin }:
++
++stdenv.mkDerivation rec {
++  name = "${pname}-${version}";
++  pname = "dpa-ext-gnomekeyring";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "linuxdeepin";
++    repo = pname;
++    rev = version;
++    sha256 = "168j42nwyw7vcgwc0fha2pjpwwlgir70fq1hns4ia1dkdqa1nhzw";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    qmake
++    qttools
++  ];
++
++  buildInputs = [
++    dde-polkit-agent
++    gnome3.libgnome-keyring
++  ];
++
++  postPatch = ''
++    patchShebangs .
++
++    sed -i dpa-ext-gnomekeyring.pro gnomekeyringextention.cpp \
++      -e "s,/usr,$out,"
++  '';
++
++  passthru.updateScript = deepin.updateScript { inherit name; };
++
++  meta = with stdenv.lib; {
++    description = "GNOME keyring extension for dde-polkit-agent";
++    homepage = https://github.com/linuxdeepin/dpa-ext-gnomekeyring;
++    license = licenses.gpl3;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ romildo ];
++  };
++}
