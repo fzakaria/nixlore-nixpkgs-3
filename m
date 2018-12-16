@@ -1,12 +1,12 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin.deepin-desktop-schemas: 3.4.0 -> 3.6.0
-Date: Sun, 16 Dec 2018 17:57:00 +0000
-Message-ID: <52333.c447662880@nixpkgs.nixlore.dev>
-In-Reply-To: <52333@nixpkgs.nixlore.dev>
-References: <52333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dtkcore: 2.0.9.8 -> 2.0.9.10
+Date: Sun, 16 Dec 2018 17:57:43 +0000
+Message-ID: <52337.c447662924@nixpkgs.nixlore.dev>
+In-Reply-To: <52337@nixpkgs.nixlore.dev>
+References: <52337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52333#issuecomment-447662880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52337#issuecomment-447662924
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
