@@ -1,15 +1,26 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kea: 1.4.0-P1 -> 1.5.0
-Date: Sun, 16 Dec 2018 19:03:24 +0000
-Message-ID: <52274.merged.1544987004@nixpkgs.nixlore.dev>
-In-Reply-To: <52274@nixpkgs.nixlore.dev>
-References: <52274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ps2client: init at 2018-10-18
+Date: Sun, 16 Dec 2018 19:04:44 +0000
+Message-ID: <52396.rc241992049@nixpkgs.nixlore.dev>
+In-Reply-To: <52396.patch.dd6742bece98@nixpkgs.nixlore.dev>
+References: <52396@nixpkgs.nixlore.dev> <52396.patch.dd6742bece98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52274
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52396#discussion_r241992049
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f55e84f3d89974c22099b0767fd590d7a8811ca.
+> diff --git a/pkgs/applications/networking/ps2client/default.nix b/pkgs/applications/networking/ps2client/default.nix
+> @@ -0,0 +1,25 @@
+> +{ fetchFromGitHub, stdenv }:
+> +
+> +stdenv.mkDerivation rec {
+> +  version = "unstable-2018-10-18";
+
+
+
+```suggestion
+  version = "20181018";
+```
