@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] vscode backports
-Date: Sun, 16 Dec 2018 22:15:08 +0000
-Message-ID: <52043.merged.1544998508@nixpkgs.nixlore.dev>
-In-Reply-To: <52043@nixpkgs.nixlore.dev>
-References: <52043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] star: 2.6.1c -> 2.6.1d
+Date: Sun, 16 Dec 2018 22:38:37 +0000
+Message-ID: <52015.merged.1544999917@nixpkgs.nixlore.dev>
+In-Reply-To: <52015@nixpkgs.nixlore.dev>
+References: <52015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52015
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as f0b6661d19338fa5b2cfccc9c9cef88a542ade52.
+Merged into master as 96b0a38f07206d101e31b5fd8b08e67c28245d7d.
