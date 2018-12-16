@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-applications: 18.08.1 -> 18.12.0
-Date: Sun, 16 Dec 2018 12:56:25 +0000
-Message-ID: <51449.merged.1544964985@nixpkgs.nixlore.dev>
-In-Reply-To: <51449@nixpkgs.nixlore.dev>
-References: <51449@nixpkgs.nixlore.dev>
+Subject: Re: wireguard: unable to route all traffic through interface
+Date: Sun, 16 Dec 2018 23:40:35 +0000
+Message-ID: <51258.c447687367@nixpkgs.nixlore.dev>
+In-Reply-To: <51258@nixpkgs.nixlore.dev>
+References: <51258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51449
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51258#issuecomment-447687367
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8401fe28e25d7fa8d05dc0c4ecacb65c0d3c8e38.
+likewise. I can ping the interface with allowedIPs of `10.100.0.1` exactly, but with a catchall rule of `0.0.0.0/0`, I can't even ping the interface anymore
