@@ -1,23 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashing: enable on darwin
-Date: Sun, 16 Dec 2018 11:31:48 +0000
-Message-ID: <52349.rc241976941@nixpkgs.nixlore.dev>
-In-Reply-To: <52349.patch.7a97f697d53f@nixpkgs.nixlore.dev>
-References: <52349@nixpkgs.nixlore.dev> <52349.patch.7a97f697d53f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gparted: 0.32.0 -> 0.33.0
+Date: Sun, 16 Dec 2018 11:32:01 +0000
+Message-ID: <52279.c447635876@nixpkgs.nixlore.dev>
+In-Reply-To: <52279@nixpkgs.nixlore.dev>
+References: <52279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52349#discussion_r241976941
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52279#issuecomment-447635876
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dashing/default.nix b/pkgs/tools/misc/dashing/default.nix
-> @@ -21,6 +21,6 @@ buildGoPackage rec {
->      homepage    = https://github.com/technosophos/dashing;
->      license     = licenses.mit;
->      maintainers = [ ];
-> -    platforms   = platforms.linux;
-> +    platforms   = platforms.linux ++ platforms.darwin;
-
-Is there any reason for this not to be `platforms.all`?
+gparted fails with:
+```
+======================
+libparted : 3.2
+======================
+/nix/store/h6yr54ggrimb6zbbkwgbql27bvfa44md-gparted-0.33.0/bin/.gparted-wrapped: line 202: 17108 Segmentation fault      $BASE_CMD
+--runtime cannot be used with unmask
+```
