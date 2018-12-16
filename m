@@ -1,184 +1,189 @@
 From: "Amar1729" <amar.paul16@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] separate infer, infer opam deps, and clang
-Date: Sun, 16 Dec 2018 21:23:57 +0000
-Message-ID: <52408.patch.1c4be1de135d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] add opam dependencies for infer (using opam-lock)
+Date: Sun, 16 Dec 2018 21:23:58 +0000
+Message-ID: <52408.patch.152429762ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <52408@nixpkgs.nixlore.dev>
 References: <52408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408/commits/1c4be1de135d9fe3e1fa65ce38366bed07298fcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408/commits/152429762ed70e99898fc7d4e0a6db4d7e6f3be2
 X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/analysis/infer/default.nix          | 121 ++++++++++++------
- 1 file changed, 79 insertions(+), 42 deletions(-)
+ .../tools/analysis/infer-deps/default.nix     | 60 ++++++++++++++
+ .../tools/analysis/infer-deps/opam.lock       | 83 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 144 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/infer-deps/default.nix
+ create mode 100644 pkgs/development/tools/analysis/infer-deps/opam.lock
 
-diff --git a/pkgs/development/tools/analysis/infer/default.nix b/pkgs/development/tools/analysis/infer/default.nix
-index 5c966d329512..6924992f7fbf 100644
---- a/pkgs/development/tools/analysis/infer/default.nix
-+++ b/pkgs/development/tools/analysis/infer/default.nix
-@@ -1,5 +1,9 @@
- { stdenv, fetchFromGitHub,
--autoconf, automake, clang_5, cmake, git, gnum4, libtool, ocaml, opam_1_2, openjdk, perl, pkgconfig, python2, rsync, sqlite, which, zlib, }:
-+infer-deps, facebook-clang,
-+autoconf, automake, cmake, gcc, git, gnum4, ocaml, opam_1_2, openjdk, perl, pkgconfig, python2, sqlite, which, zlib,
-+withC ? true,
-+withJava ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "infer";
-@@ -9,76 +13,109 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "infer";
--    #tag = "v0.15.0";
--    rev = "8bda23fadcc51c6ed38a4c3a75be25a266e8f7b4";
-+    rev = "v${version}";
-     sha256 = "1fzm5s0cwah6jk37rrb9dsrfd61f2ird3av0imspyi4qyp6pyrm6";
-   };
- 
-+  facebook-clang-plugins = fetchFromGitHub {
-+    owner = "facebook";
-+    repo = "facebook-clang-plugins";
-+    rev = "f31f7c9c28d8fb9b59c0dacc74a24e4bfe90a904";
-+    sha256 = "11icpjm73xmyjla9cgg117sn380iibcd3xk743v0z8scwi79aaq8";
-+  };
+diff --git a/pkgs/development/tools/analysis/infer-deps/default.nix b/pkgs/development/tools/analysis/infer-deps/default.nix
+new file mode 100644
+index 000000000000..c8ce70e6d007
+--- /dev/null
++++ b/pkgs/development/tools/analysis/infer-deps/default.nix
+@@ -0,0 +1,60 @@
++{ stdenv,
++autoconf, automake, git, gnum4, ocaml, opam_1_2, perl, pkgconfig, python2, sqlite, which, zlib, }:
 +
-   case_fail = ./FailingTest.java;
-   case_pass = ./PassingTest.java;
- 
-   dontUseCmakeConfigure = true;
--  doCheck = false;
++stdenv.mkDerivation rec {
++  name = "infer-deps";
++  version = "0.15.0"; # version-locked to infer
++
++  src = ./.; # this is a trivial package - just opam deps for infer!
++
++  opamlock = ./opam.lock;
++
 +  dontBuild = true;
-+  doCheck = false; # for now, but want to set to true later
- 
--  depsBuildBuild = [ gnum4 git which ];
++
++  # only need git for installing and using opam-lock
 +  depsBuildBuild = [ git ];
 +
-+  nativeBuildInputs = [ which ];
- 
--  #nativeBuildInputs = [ ];
-   buildInputs = [
-     autoconf
-     automake
--    # clang or gcc on linux for c/c obj analysis
--    #clang_5
--    # on mac for c/c obj analysis
--    cmake
--    # only for java analysis:
--    openjdk
-+    facebook-clang
-+    gnum4
-+    infer-deps
-     ocaml
-     opam_1_2
-     perl
-     pkgconfig
-     python2
--    # only on mac?
-     sqlite
-+    # TODO - include ocamlPackages.utop v2.1.0 for infer-repl
-     zlib
--  ];
--
--  postUnpack = ''
--    # make sure we can git clone stuff (opam pin add -k git)
--    export GIT_SSL_NO_VERIFY=true
--
--    export OPAMROOT=$out/opam
-+  ]
-+  # infer will need recent gcc or clang to work properly on linux (custom clang depends on libs)
-+  #++ stdenv.lib.optionals stdenv.isLinux [ gcc ]
-+  ++ stdenv.lib.optionals withC [ cmake facebook-clang ]
-+  ++ stdenv.lib.optionals withJava [ openjdk ]
-+  ;
++  buildInputs = [
++    autoconf
++	automake
++	gnum4
++    ocaml
++    opam_1_2
++    perl
++    pkgconfig
++    sqlite
++    which
++    zlib
++  ];
 +
-+  postUnpack = "
-+    # setup opam stuff
-+    export OPAMROOT=${infer-deps}/opam
-+    export OPAM_BACKUP=${infer-deps}/opam.bak
-     export OCAML_VERSION='4.06.1+flambda'
-     export INFER_OPAM_SWITCH=infer-$OCAML_VERSION
- 
--    mkdir -p $OPAMROOT
--    opam init --no-setup
--    opam switch set $INFER_OPAM_SWITCH --alias-of $OCAML_VERSION
-+    # dumb hack: some opam operations need to write minor build files to opam repo
-+    chmod u+w ${infer-deps}
-+    # backup stays around if previous builds have failed: make sure to nuke it
-+    [[ -d $OPAM_BACKUP ]] && (chmod -R u+w $OPAM_BACKUP && rm -rf $OPAM_BACKUP)
-+    cp -r $OPAMROOT $OPAM_BACKUP
-+    chmod -R u+w $OPAMROOT
- 
-     eval $(SHELL=bash opam config env --switch=$INFER_OPAM_SWITCH)
- 
--    # install opam deps
--    opam pin add -k git lock 'https://github.com/rgrinberg/opam-lock'
--    opam lock --install < $src/opam.lock
--  '';
--
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
--  configureFlags = [ "--disable-c-analyzers" ];
--
--  buildPhase = "";
--  installPhase = ''make install'';
--
--  postInstall = ''
--    #$out/bin/infer --fail-on-issue -- javac ${case_fail}
--    #$out/bin/infer --fail-on-issue -- javac ${case_pass}
--  '';
-+    # link facebook clang plugins and the custom clang itself (bit hacky)
-+    chmod u+w $src
-+    rm -rf $src/facebook-clang-plugins
-+    ln -s ${facebook-clang-plugins} $src/facebook-clang-plugins
-+    chmod -R u+w $src/facebook-clang-plugins
++  installPhase = "
++    # make sure we can git clone stuff (opam pin add -k git)
++    export GIT_SSL_NO_VERIFY=true
 +
-+    pushd $src/facebook-clang-plugins/clang > /dev/null
-+    [[ -h include ]] && rm include
-+    [[ -h install ]] && rm install
-+    ln -s ${facebook-clang} $src/facebook-clang-plugins/clang/install
-+    ln -s ${facebook-clang}/include $src/facebook-clang-plugins/clang/include
-+    shasum -a 256 setup.sh src/clang-7.0.tar.xz > installed.version
-+    popd > /dev/null
++    export OPAMROOT=$out/opam
++    export OCAML_VERSION='4.06.1+flambda'
++    export INFER_OPAM_SWITCH=infer-$OCAML_VERSION
++
++    mkdir -p $OPAMROOT
++    opam init --no-setup
++    opam switch set $INFER_OPAM_SWITCH --alias-of $OCAML_VERSION
++
++    eval $(SHELL=bash opam config env --switch=$INFER_OPAM_SWITCH)
++
++    # install infer deps
++	opam pin add -k git lock 'https://github.com/rgrinberg/opam-lock'
++	opam lock --install < ${opamlock}
 +  ";
 +
-+  preConfigure = "./autogen.sh";
-+
-+  configureFlags = [ "--with-fcp-clang" ]
-+    ++ stdenv.lib.optionals (!withC) [ "--disable-c-analyzers" ]
-+    ++ stdenv.lib.optionals (!withJava) [ "--disable-java-analyzers" ]
-+  ;
-+
-+  installPhase = "make install";
-+
-+  postInstall = "
-+    # restore original opam state
-+    rm -rf $OPAMROOT
-+    mv $OPAM_BACKUP $OPAMROOT
-+  ";
-+
-+  #checkPhase = ''
-+  #  #$out/bin/infer --fail-on-issue -- javac ${case_fail}
-+  #  #$out/bin/infer --fail-on-issue -- javac ${case_pass}
-+  #'';
++  meta = with stdenv.lib; {
++    description = "Opam dependencies for infer";
++    longDescription = ''
++      Dependencies opam/ocaml for static analysis tool infer.
++      Provided as a separate package to keep builds clean, since
++      both infer and facebook-clang-plugins depend on this.
++    '';
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ amar1729 ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/development/tools/analysis/infer-deps/opam.lock b/pkgs/development/tools/analysis/infer-deps/opam.lock
+new file mode 100644
+index 000000000000..f60868baf104
+--- /dev/null
++++ b/pkgs/development/tools/analysis/infer-deps/opam.lock
+@@ -0,0 +1,83 @@
++ANSITerminal = 0.8
++atd = 1.12.0
++atdgen = 1.12.0
++base = v0.11.0
++base64 = 2.2.0
++bin_prot = v0.11.0
++biniou = 1.2.0
++camlp4 = 4.06+1
++camlzip = 1.07
++cmdliner = 1.0.2
++conf-aclocal = 1.0.0
++conf-autoconf = 0.1
++conf-m4 = 1
++conf-pkg-config = 1.0
++conf-sqlite3 = 1
++conf-which = 1
++conf-zlib = 1
++configurator = v0.11.0
++core = v0.11.0
++core_kernel = v0.11.0
++cppo = 1.6.4
++cppo_ocamlbuild = 1.6.0
++ctypes = 0.14.0
++easy-format = 1.3.1
++extlib-compat = 1.7.2
++fieldslib = v0.11.0
++integers = 0.2.2
++jane-street-headers = v0.11.0
++javalib = 2.3.4
++jbuilder = 1.0+beta20
++menhir = 20171222
++mtime = 1.1.0
++num = 1.1
++ocaml-compiler-libs = v0.11.0
++ocaml-migrate-parsetree = 1.0.9
++ocamlbuild = 0.12.0
++ocamlfind = 1.8.0
++octavius = 1.2.0
++ounit = 2.0.5
++parmap = 1.0-rc9
++parsexp = v0.11.0
++ppx_assert = v0.11.0
++ppx_base = v0.11.0
++ppx_bench = v0.11.0
++ppx_bin_prot = v0.11.0
++ppx_compare = v0.11.0
++ppx_custom_printf = v0.11.0
++ppx_derivers = 1.0
++ppx_deriving = 4.2.1
++ppx_enumerate = v0.11.0
++ppx_expect = v0.11.0
++ppx_fail = v0.11.0
++ppx_fields_conv = v0.11.0
++ppx_hash = v0.11.0
++ppx_here = v0.11.0
++ppx_inline_test = v0.11.0
++ppx_jane = v0.11.0
++ppx_js_style = v0.11.0
++ppx_let = v0.11.0
++ppx_optcomp = v0.11.0
++ppx_optional = v0.11.0
++ppx_pipebang = v0.11.0
++ppx_sexp_conv = v0.11.0
++ppx_sexp_message = v0.11.0
++ppx_sexp_value = v0.11.0
++ppx_tools = 5.1+4.06.0
++ppx_typerep_conv = v0.11.0
++ppx_variants_conv = v0.11.0
++ppxlib = 0.2.0
++re = 1.7.3
++result = 1.3
++sawja = 1.5.3
++sexplib = v0.11.0
++sexplib0 = v0.11.0
++spawn = v0.11.1
++splittable_random = v0.11.0
++sqlite3 = 4.3.2
++stdio = v0.11.0
++topkg = 0.9.1
++typerep = v0.11.0
++variantslib = v0.11.0
++xmlm = 1.3.0
++yojson = 1.4.1
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e0f3c1f8c77..7dbf50a00189 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8462,6 +8462,7 @@ in
+   cppcheck = callPackage ../development/tools/analysis/cppcheck { };
  
-   meta = with stdenv.lib; {
--    description = "";
-+    description = "A static analyzer for Java, C, C++, and Objective-C";
-     longDescription = ''
-+        A tool written in OCaml by Facebook for static analysis.
-+        See homepage or https://github.com/facebook/infer for more information.
-+
-+        Note: building java analyzers requires downloading some GPL-licensed components.
-     '';
-+    homepage = "https://fbinfer.com";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ amar1729 ];
-     platforms = platforms.all;
+   infer = callPackage ../development/tools/analysis/infer { };
++  infer-deps = callPackage ../development/tools/analysis/infer-deps { };
+ 
+   cpplint = callPackage ../development/tools/analysis/cpplint { };
+ 
