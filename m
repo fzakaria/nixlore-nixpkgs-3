@@ -1,53 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 2.5.0 -> 2.5.1
-Date: Sun, 16 Dec 2018 11:47:11 +0000
-Message-ID: <52354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 2.5.0 -> 2.5.1
+Date: Sun, 16 Dec 2018 11:47:12 +0000
+Message-ID: <52354.patch.f5c9ceaf43dc@nixpkgs.nixlore.dev>
+In-Reply-To: <52354@nixpkgs.nixlore.dev>
+References: <52354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52354/commits/f5c9ceaf43dc5a46dc485546f42253c00fd73667
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changelog:
-```
-Fixup the port in server notification URLs
-GUI: let Clang-Tidy modernize nullptr & override usage
-Improve the slide show
-Libsync: let Clang-Tidy modernize nullptr & override usage 1
-SettingsDialog: fix a little glitch in the account tool button size
-SettingsDialog: tweak color aware icons
-More verbose error and proper app name on configuration read error 1
-Fix cmake build using WITH_PROVIDERS=OFF 1
-Debian/Ubuntu target repository update 4
-Change man page names and contents for nextcloud 1
-Share dialog alignment
-Fixed typo
-Change link to docs for NC 15 1
-Do not fetch activities if they are not enabled
-Do not read system exclude list if user exclude is present
-Fix the activity loop 5
-Write the actual folder to the log
-Fix appname for Nautilus integration script
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52354
-base-commit: b94a62b24eb94aadd7cc529e1d71fee5dd2b2975
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 3d54ff3a7c34..740a67bcf8d9 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -4,12 +4,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nextcloud-client-${version}";
+-  version = "2.5.0";
++  version = "2.5.1";
+ 
+   src = fetchgit {
+     url = "git://github.com/nextcloud/desktop.git";
+     rev = "refs/tags/v${version}";
+-    sha256 = "1wz5bz4nmni0qxzcvgmpg9ywrfixzvdd7ixgqmdm4d8g6dm8pk9k";
++    sha256 = "0r6jj3vbmwh7ipv83c8w1b25pbfq3mzrjgcijdw2gwfxwx9pfq7d";
+     fetchSubmodules = true;
+   };
+ 
