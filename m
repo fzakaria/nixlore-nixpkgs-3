@@ -1,37 +1,57 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsecurelock: 1.1 -> 1.2
-Date: Sun, 16 Dec 2018 08:56:31 +0000
-Message-ID: <52329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsecurelock: 1.1 -> 1.2
+Date: Sun, 16 Dec 2018 08:56:32 +0000
+Message-ID: <52329.patch.bbe5e97f1b4b@nixpkgs.nixlore.dev>
+In-Reply-To: <52329@nixpkgs.nixlore.dev>
+References: <52329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52329/commits/bbe5e97f1b4b623989d019f6eef1b7a9d5f06fcd
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fixes upgrade so r-ryantm can do upgrades again.
-Minimal testing beyond that.
-cc @fpletz
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/X11/xsecurelock/default.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52329
-base-commit: b6ca91fba5fd2b6c5db4ececcf2b6cbaf846143e
+diff --git a/pkgs/tools/X11/xsecurelock/default.nix b/pkgs/tools/X11/xsecurelock/default.nix
+index 88e36bfde39c..738b9d3dcea9 100644
+--- a/pkgs/tools/X11/xsecurelock/default.nix
++++ b/pkgs/tools/X11/xsecurelock/default.nix
+@@ -4,16 +4,18 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xsecurelock-${version}";
+-  version = "1.1";
++  version = "1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "xsecurelock";
+     rev = "v${version}";
+-    sha256 = "0yqp5xhkl9jpjyrmrxbyp7azwxmqc3lxv5lxrjqjaapl3q3096g5";
++    sha256 = "1vaw2m3yyfazj1x7xdwppmm0ch075q399g5vzrmhhrkzdrs53r1x";
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkgconfig ];
++  nativeBuildInputs = [
++    autoreconfHook pkgconfig
++  ];
+   buildInputs = [
+     libX11 libXcomposite libXft libXmu pam
+     apacheHttpd imagemagick pamtester
+@@ -24,6 +26,12 @@ stdenv.mkDerivation rec {
+     "--with-xscreensaver=${xscreensaver}/libexec/xscreensaver"
+   ];
+ 
++  preConfigure = ''
++    cat > version.c <<'EOF'
++      const char *const git_version = "${version}";
++    EOF
++  '';
++
+   preInstall = ''
+     substituteInPlace helpers/saver_blank \
+       --replace 'protect xset' 'protect ${xset}/bin/xset'
