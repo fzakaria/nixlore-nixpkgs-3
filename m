@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.0.5 -> 2.0.6
-Date: Sun, 16 Dec 2018 16:02:22 +0000
-Message-ID: <52366.c447654466@nixpkgs.nixlore.dev>
-In-Reply-To: <52366@nixpkgs.nixlore.dev>
-References: <52366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 8.14 -> 8.15
+Date: Sun, 16 Dec 2018 16:05:18 +0000
+Message-ID: <52383.merged.1544976318@nixpkgs.nixlore.dev>
+In-Reply-To: <52383@nixpkgs.nixlore.dev>
+References: <52383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52366#issuecomment-447654466
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52383
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: "All users of cryptsetup 2.0.x should upgrade to this version.", so I will merge and backport this after testing with the luksroot installer test.
+Merged into master as 6ce38871975054f9965f7ea3f0dde8206d79d1e9.
