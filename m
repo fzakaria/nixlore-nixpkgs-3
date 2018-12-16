@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.elina: init at 1.1
-Date: Sun, 16 Dec 2018 08:54:53 +0000
-Message-ID: <51772.merged.1544950493@nixpkgs.nixlore.dev>
-In-Reply-To: <51772@nixpkgs.nixlore.dev>
-References: <51772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: 1.1.82.0 -> 1.1.85.0
+Date: Sun, 16 Dec 2018 11:07:03 +0000
+Message-ID: <51672.c447634489@nixpkgs.nixlore.dev>
+In-Reply-To: <51672@nixpkgs.nixlore.dev>
+References: <51672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51772
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51672#issuecomment-447634489
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6ca91fba5fd2b6c5db4ececcf2b6cbaf846143e.
+@GrahamcOfBorg build vulkan-validation-layers
