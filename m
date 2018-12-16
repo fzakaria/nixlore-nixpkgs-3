@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwnck3: 3.24.1 -> 3.30.0
-Date: Sun, 16 Dec 2018 22:47:14 +0000
-Message-ID: <52230.merged.1545000434@nixpkgs.nixlore.dev>
-In-Reply-To: <52230@nixpkgs.nixlore.dev>
-References: <52230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin.dde-session-ui: 4.6.2 -> 4.7.0
+Date: Sun, 16 Dec 2018 22:52:32 +0000
+Message-ID: <52327.c447684194@nixpkgs.nixlore.dev>
+In-Reply-To: <52327@nixpkgs.nixlore.dev>
+References: <52327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52230
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52327#issuecomment-447684194
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a2c004d0f044b1055e4e6197dfd0db86caa0398.
+@ryantm I think they can be blacklisted.
