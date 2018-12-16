@@ -1,21 +1,34 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [18.09] nextcloud-client: 2.3.3 -> 2.5.1
-Date: Sun, 16 Dec 2018 12:37:51 +0000
-Message-ID: <52355.rc241978890@nixpkgs.nixlore.dev>
-In-Reply-To: <52355.rc241978408@nixpkgs.nixlore.dev>
-References: <52355@nixpkgs.nixlore.dev> <52355.rc241978408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sequeler: 0.6.4 -> 0.6.5
+Date: Sun, 16 Dec 2018 12:38:09 +0000
+Message-ID: <52363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52355#discussion_r241978890
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52363
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-> @@ -1,54 +1,45 @@
->  { stdenv, fetchgit, cmake, pkgconfig, qtbase, qtwebkit, qtkeychain, qttools, sqlite
-> -, inotify-tools, withGnomeKeyring ? false, makeWrapper, libgnome-keyring }:
-> +, inotify-tools, makeWrapper, libgnome-keyring, openssl_1_1, pcre, qtwebengine
+###### Motivation for this change
+Changelog: https://github.com/Alecaddd/sequeler/releases/tag/v0.6.5
 
-Whoops, forgot to push these changes
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52363
+base-commit: 087ca2ee987881d235e04349fb3b14aa1055788d
