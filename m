@@ -1,34 +1,33 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-with-extensions: only add flag if extensions > 0
-Date: Sun, 16 Dec 2018 04:11:33 +0000
-Message-ID: <52298@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-with-extensions: only add flag if extensions > 0
+Date: Sun, 16 Dec 2018 04:11:34 +0000
+Message-ID: <52298.patch.df8dccfdcf02@nixpkgs.nixlore.dev>
+In-Reply-To: <52298@nixpkgs.nixlore.dev>
+References: <52298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52298/commits/df8dccfdcf027ebd94f51b58fa8104434a66925d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes #52073.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/with-extensions.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52298
-base-commit: 5ba44ede4d5f3e5cb70543b8135efb9e1361fa27
+diff --git a/pkgs/applications/editors/vscode/with-extensions.nix b/pkgs/applications/editors/vscode/with-extensions.nix
+index 0af96e8bea81..88bea0c08095 100644
+--- a/pkgs/applications/editors/vscode/with-extensions.nix
++++ b/pkgs/applications/editors/vscode/with-extensions.nix
+@@ -68,7 +68,7 @@ runCommand "${wrappedPkgName}-with-extensions-${wrappedPkgVersion}" {
+ 
+   ln -sT "${vscode}/share/pixmaps/code.png" "$out/share/pixmaps/code.png"
+   ln -sT "${vscode}/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
+-  makeWrapper "${vscode}/bin/${executableName}" "$out/bin/${executableName}" \
+-    --add-flags \
+-      "--extensions-dir ${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions"
++  makeWrapper "${vscode}/bin/${executableName}" "$out/bin/${executableName}" ${lib.optionalString (vscodeExtensions != []) ''
++    --add-flags "--extensions-dir ${combinedExtensionsDrv}/share/${wrappedPkgName}/extensions"
++  ''}
+ ''
