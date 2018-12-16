@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ase: 3.16.2 -> 3.17.0
-Date: Sun, 16 Dec 2018 23:26:22 +0000
-Message-ID: <52130.closed.1545002782@nixpkgs.nixlore.dev>
-In-Reply-To: <52130@nixpkgs.nixlore.dev>
-References: <52130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python27Packages.cmdtest: 0.18 -> 0.32
+Date: Sun, 16 Dec 2018 23:32:34 +0000
+Message-ID: <52124.merged.1545003154@nixpkgs.nixlore.dev>
+In-Reply-To: <52124@nixpkgs.nixlore.dev>
+References: <52124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52124
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7a4521ada6a20016a8589ab36b43f3abaf06aa9d.
