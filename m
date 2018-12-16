@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.eyeD3: 0.8.7 -> 0.8.8
-Date: Sun, 16 Dec 2018 21:34:38 +0000
-Message-ID: <52309.merged.1544996078@nixpkgs.nixlore.dev>
-In-Reply-To: <52309@nixpkgs.nixlore.dev>
-References: <52309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glabels: 3.4.0 -> 3.4.1
+Date: Sun, 16 Dec 2018 21:35:08 +0000
+Message-ID: <52285.c447677974@nixpkgs.nixlore.dev>
+In-Reply-To: <52285@nixpkgs.nixlore.dev>
+References: <52285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52309
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52285#issuecomment-447677974
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 713561aed908faa883e08e283a407fbfbef6b3ca.
+http://glabels.org/releases/2018/04/28/release-3.4.1
