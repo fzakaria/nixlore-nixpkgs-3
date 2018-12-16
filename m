@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlcipher: 3.4.2 -> 4.0.0
-Date: Sun, 16 Dec 2018 19:42:24 +0000
-Message-ID: <51998.merged.1544989344@nixpkgs.nixlore.dev>
-In-Reply-To: <51998@nixpkgs.nixlore.dev>
-References: <51998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] vscode backports
+Date: Sun, 16 Dec 2018 22:15:08 +0000
+Message-ID: <52043.merged.1544998508@nixpkgs.nixlore.dev>
+In-Reply-To: <52043@nixpkgs.nixlore.dev>
+References: <52043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52043
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc1a94bc86d73cbe50159c98ef279f47f6c83b8d.
+Merged into release-18.09 as f0b6661d19338fa5b2cfccc9c9cef88a542ade52.
