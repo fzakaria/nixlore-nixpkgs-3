@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unit: 1.6 -> 1.7
-Date: Sun, 16 Dec 2018 17:52:46 +0000
-Message-ID: <52032.c447662588@nixpkgs.nixlore.dev>
-In-Reply-To: <52032@nixpkgs.nixlore.dev>
-References: <52032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rspamd: 1.8.2 -> 1.8.3
+Date: Sun, 16 Dec 2018 18:06:00 +0000
+Message-ID: <52039.merged.1544983560@nixpkgs.nixlore.dev>
+In-Reply-To: <52039@nixpkgs.nixlore.dev>
+References: <52039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52032#issuecomment-447662588
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52039
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build unit
+Merged into master as 1942f3c8f85b98c60c72b716a66d13ccf88a9c25.
