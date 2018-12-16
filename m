@@ -1,19 +1,27 @@
-From: "Amar1729" <Amar1729@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] (wip) init infer at v0.15.0
-Date: Sun, 16 Dec 2018 21:27:59 +0000
-Message-ID: <52408.c447677432@nixpkgs.nixlore.dev>
-In-Reply-To: <52408@nixpkgs.nixlore.dev>
-References: <52408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Sun, 16 Dec 2018 21:28:43 +0000
+Message-ID: <52379.rc241996827@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52408#issuecomment-447677432
-X-GitHub-Login: Amar1729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241996827
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- impure path issue on linux - possible related issues:
-  - ~explicitly pass glibc #7698~ clang's cmake config does NOT accept `-DGLIBC_LIBRARY` option. in fact using `[ gcc gcc_multi glibc ]` as a linux-specific buildInput just prevents `make` from finding stdenv stuff
-  - force cmake to use certain libs: #7141
-  - using clang is impuree: #24697
-- hope this callout is OK, but I'd like to @lovek323 @raskin @dtzWill , the maintainers of the `llvm` package, to see if they have any ideas from their work writing the actual llvm pkg
+> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> @@ -1,67 +1,91 @@
+> [...]
+> +      else
+> +        # Copy the selected languages from languages.all
+> +        stdenv.mkDerivation ({
+> +          name = "tessdata";
+> +          buildCommand = ''
+> +            mkdir $out
+> +            cd ${languages.all}
+> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
+
+Ah, silly me, by removing `nixpkgs.tesseractLanguages` Hydra wouldn't store the individual languages in the first place. So I guess that's the best solution...
