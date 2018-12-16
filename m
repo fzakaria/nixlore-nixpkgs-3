@@ -1,189 +1,89 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo_Malaquias?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/36] deepin.dde-daemon: 3.6.0 -> 3.22.0
-Date: Sun, 16 Dec 2018 19:09:55 +0000
-Message-ID: <52403.patch.853b2af1f993@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/36] deepin.deepin-desktop-schemas: 3.4.0 -> 3.11.0
+Date: Sun, 16 Dec 2018 19:09:56 +0000
+Message-ID: <52403.patch.a217d1e28294@nixpkgs.nixlore.dev>
 In-Reply-To: <52403@nixpkgs.nixlore.dev>
 References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/853b2af1f993c658f1dff0e46964dd5547a0da1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403/commits/a217d1e28294cca9293356dfe4cfac2a4af8af07
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/dde-daemon/default.nix | 39 +++++++++++++++------
- pkgs/desktops/deepin/dde-daemon/deps.nix    | 22 ++++++------
- 2 files changed, 40 insertions(+), 21 deletions(-)
+ .../deepin/deepin-desktop-schemas/default.nix | 38 +++++++++++++++----
+ 1 file changed, 31 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/dde-daemon/default.nix b/pkgs/desktops/deepin/dde-daemon/default.nix
-index 3678694be9ee..951d8195b5ff 100644
---- a/pkgs/desktops/deepin/dde-daemon/default.nix
-+++ b/pkgs/desktops/deepin/dde-daemon/default.nix
-@@ -1,13 +1,15 @@
- { stdenv, buildGoPackage, fetchFromGitHub, fetchpatch, pkgconfig,
-   dbus-factory, go-dbus-factory, go-gir-generator, go-lib,
--  deepin-gettext-tools, dde-api, alsaLib, glib, gtk3, libinput, libnl,
--  librsvg, linux-pam, networkmanager, pulseaudio, xorg, gnome3,
--  python3Packages, hicolor-icon-theme, go, deepin }:
-+  deepin-gettext-tools, dde-api, deepin-desktop-schemas,
-+  deepin-wallpapers, deepin-desktop-base, alsaLib, glib, gtk3,
-+  libinput, libnl, librsvg, linux-pam, networkmanager, pulseaudio,
-+  xorg, gnome3, python3Packages, hicolor-icon-theme, glibc, tzdata,
-+  go, deepin, makeWrapper }:
+diff --git a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
+index d2b70ec4a896..e45ed4ef60c3 100644
+--- a/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
++++ b/pkgs/desktops/deepin/deepin-desktop-schemas/default.nix
+@@ -1,21 +1,22 @@
+-{ stdenv, fetchFromGitHub, python, deepin-gtk-theme,
+-  deepin-icon-theme, deepin-sound-theme, deepin-wallpapers, gnome3,
+-  deepin }:
++{ stdenv, fetchFromGitHub, python3, gnome3, deepin-gtk-theme,
++  deepin-icon-theme, deepin-sound-theme, deepin-wallpapers, deepin }:
  
- buildGoPackage rec {
+ stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "dde-daemon";
--  version = "3.6.0";
-+  version = "3.22.0";
+   pname = "deepin-desktop-schemas";
+-  version = "3.4.0";
++  version = "3.11.0";
  
-   goPackagePath = "pkg.deepin.io/dde/daemon";
- 
-@@ -15,15 +17,14 @@ buildGoPackage rec {
+   src = fetchFromGitHub {
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    sha256 = "0gn2zp34wg79lvzdfla6yb4gs3f9ll83kj765zvig1wpx51nq1aj";
-+    sha256 = "04jp8wv85jk9mggnscdswi5hl9i992vzrnk87ggi6x4k6vqjflsp";
+-    sha256 = "10x0rh9z925yzyp8h0vgmg4313smvran06lvr12c3931qkmkzwgq";
++    sha256 = "086fx62rmxv339k6jcf10mx5xi85732s3y3nz6240vc4x2vcjsgr";
    };
  
-   patches = [
-     # https://github.com/linuxdeepin/dde-daemon/issues/51
-     (fetchpatch {
--      name = "dde-daemon_3.2.3.patch";
--      url = https://github.com/jouyouyun/tap-gesture-patches/raw/master/patches/dde-daemon_3.2.3.patch;
--      sha256 = "0a3xb15czpfl2vajpf7ycw37vr7fbw2png1a67mvjjkgx7d1k7dg";
-+      url = https://github.com/jouyouyun/tap-gesture-patches/raw/master/patches/dde-daemon_3.8.0.patch;
-+      sha256 = "1ampdsp9zlg263flswdw9gj10n7gxh7zi6w6z9jgh29xlai05pvh";
-     })
-   ];
- 
-@@ -38,15 +39,20 @@ buildGoPackage rec {
-     go-gir-generator
-     go-lib
-     deepin-gettext-tools
--    dde-api
-     linux-pam
-     networkmanager
-     networkmanager.dev
-     python3Packages.python
-+    makeWrapper
+   nativeBuildInputs = [
+-    python
++    python3
++    gnome3.glib.dev
 +    deepin.setupHook
    ];
  
    buildInputs = [
-     alsaLib
-+    dde-api
-+    deepin-desktop-base
-+    deepin-desktop-schemas
-+    deepin-wallpapers
-     glib
-     gnome3.libgudev
-     gtk3
-@@ -55,18 +61,28 @@ buildGoPackage rec {
-     libnl
-     librsvg
-     pulseaudio
-+    tzdata
+@@ -27,13 +28,36 @@ stdenv.mkDerivation rec {
    ];
  
    postPatch = ''
 +    searchHardCodedPaths
-     patchShebangs .
- 
--    sed -i network/nm_generator/Makefile -e 's,/usr/share/gir-1.0/NM-1.0.gir,${networkmanager.dev}/share/gir-1.0/NM-1.0.gir,'
-+    fixPath $out /usr/share/dde/data launcher/manager.go dock/dock_manager_init.go
-+    fixPath ${networkmanager.dev} /usr/share/gir-1.0/NM-1.0.gir network/nm_generator/Makefile
-+    fixPath ${glibc.bin} /usr/bin/getconf systeminfo/utils.go
-+    fixPath ${deepin-desktop-base} /etc/deepin-version systeminfo/version.go accounts/deepinversion.go
-+    fixPath ${tzdata} /usr/share/zoneinfo timedate/zoneinfo/zone.go
-+    fixPath ${dde-api} /usr/lib/deepin-api grub2/modify_manger.go accounts/image_blur.go
-+    fixPath ${deepin-wallpapers} /usr/share/wallpapers appearance/background/list.go accounts/user.go
- 
-     sed -i -e "s|{DESTDIR}/etc|{DESTDIR}$out/etc|" Makefile
-     sed -i -e "s|{DESTDIR}/var|{DESTDIR}$out/var|" Makefile
-     sed -i -e "s|{DESTDIR}/lib|{DESTDIR}$out/lib|" Makefile
- 
-     find -type f -exec sed -i -e "s,/usr/lib/deepin-daemon,$out/lib/deepin-daemon," {} +
++    patchShebangs .
 +
-+    searchHardCodedPaths
+     # fix default background url
+-    sed -i '/picture-uri/s|/usr/share/backgrounds/default_background.jpg|$out/share/backgrounds/deepin/default.png|' \
++    sed -i -e 's,/usr/share/backgrounds/default_background.jpg,/usr/share/backgrounds/deepin/desktop.jpg,' \
++      overrides/common/com.deepin.wrap.gnome.desktop.override
++      
++    fixPath ${deepin-wallpapers} /usr/share/backgrounds \
+       overrides/common/com.deepin.wrap.gnome.desktop.override
++
++    fixPath ${deepin-wallpapers} /usr/share/wallpapers/deepin \
++      schemas/com.deepin.dde.appearance.gschema.xml
++
++    # still hardcoded paths:
++    #   /etc/gnome-settings-daemon/xrandr/monitors.xml                                ? gnome3.gnome-settings-daemon
++    #   /usr/share/backgrounds/gnome/adwaita-lock.jpg                                 ? gnome3.gnome-backgrounds
++    #   /usr/share/backgrounds/gnome/adwaita-timed.xml                                gnome3.gnome-backgrounds
++    #   /usr/share/desktop-directories
    '';
  
-   buildPhase = ''
-@@ -78,6 +94,9 @@ buildGoPackage rec {
-   installPhase = ''
-     make install PREFIX="$out" -C go/src/${goPackagePath}
-     remove-references-to -t ${go} $out/lib/deepin-daemon/*
-+    wrapProgram $out/lib/deepin-daemon/dde-session-daemon \
-+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
+   makeFlags = [ "PREFIX=$(out)" ];
+ 
++  doCheck = true;
++  checkTarget = "test";
++
++  postInstall = ''
++    glib-compile-schemas --strict $out/share/glib-2.0/schemas
 +    searchHardCodedPaths $out
-   '';
- 
++  '';
++
    passthru.updateScript = deepin.updateScript { inherit name; };
-diff --git a/pkgs/desktops/deepin/dde-daemon/deps.nix b/pkgs/desktops/deepin/dde-daemon/deps.nix
-index 3d241baa3260..fd7d0aaf9024 100644
---- a/pkgs/desktops/deepin/dde-daemon/deps.nix
-+++ b/pkgs/desktops/deepin/dde-daemon/deps.nix
-@@ -1,4 +1,4 @@
--# This file was generated by https://github.com/kamilchm/go2nix v1.2.1
-+# This file was generated by https://github.com/kamilchm/go2nix v1.3.0
- [
-   {
-     goPackagePath = "github.com/alecthomas/template";
-@@ -41,8 +41,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/linuxdeepin/go-x11-client";
--      rev = "03541136501cab4910ad8852fe749ef8e18907ca";
--      sha256 = "1iiw8qclpklim81hz1sdjp2ajw0ljvjz19n9jly86nbw6m8x4gkp";
-+      rev = "c22b2003577b797880cd2cc6f4df6b16a092cda2";
-+      sha256 = "1lbgr6iy3hlg9dl6llls88cpy1v75pkkkppsh4mhjgvgly34wcjq";
-     };
-   }
-   {
-@@ -68,8 +68,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/image";
--      rev = "69cc3646b96e61de0b417f4815b86c36e65783ee";
--      sha256 = "0nkywb3r0qvwkmykpswnf0svxi463ycn293y5jjididzxv9qxdp9";
-+      rev = "183bebdce1b249c42a7cf6772817e8c2e873b966";
-+      sha256 = "0kqk16qn2mxwqric8nj7swywrw4i5cvglyw2cva7012kxhx9d27p";
-     };
-   }
-   {
-@@ -77,8 +77,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/net";
--      rev = "c44066c5c816ec500d459a2a324a753f78531ae0";
--      sha256 = "0mgww74bl15d0jvsh4f3qr1ckjzb8icb8hn0mgs5ppa0b2fgpc4f";
-+      rev = "d26f9f9a57f3fab6a695bec0d84433c2c50f8bbf";
-+      sha256 = "0yr4y5laqxprfd0lq93c9c64i6h6hvwfg1cyx837h8b85088c51v";
-     };
-   }
-   {
-@@ -86,8 +86,8 @@
-     fetch = {
-       type = "git";
-       url = "https://go.googlesource.com/text";
--      rev = "6f44c5a2ea40ee3593d98cdcc905cc1fdaa660e2";
--      sha256 = "00mwzxly5isgf0glz7k3k2dkyqkjfc4z55qxajx4lgcp3h8xn9xj";
-+      rev = "e6919f6577db79269a6443b9dc46d18f2238fb5d";
-+      sha256 = "1p830sa7zqv4vzan3sn34qgfzc8466glv5ln2w6la96yw70wwky3";
-     };
-   }
-   {
-@@ -104,8 +104,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/linuxdeepin/go-lib.git";
--      rev = "b199d0dc96e979398ea3985334ccf9c20236d1a7";
--      sha256 = "0g84v1adnnyqc1mv45n3wlvnivkm1fi8ywszzgwx8irl3iddfvxv";
-+      rev = "594e03614489ceebaaf8f9393710f5eea60bcd45";
-+      sha256 = "124kyp0j9l2s65qbr8j40pi7l27h80k444bll9wkgfwz1qsbswz3";
-     };
-   }
- ]
+ 
+   meta = with stdenv.lib; {
