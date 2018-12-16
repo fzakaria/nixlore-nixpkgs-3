@@ -1,35 +1,31 @@
-From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] csound: depend on fluidsynth_1
-Date: Sun, 16 Dec 2018 12:16:58 +0000
-Message-ID: <52361.patch.86fac8b52863@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fluidsynth: keep version
+Date: Sun, 16 Dec 2018 12:16:59 +0000
+Message-ID: <52361.patch.6bdcc10767dd@nixpkgs.nixlore.dev>
 In-Reply-To: <52361@nixpkgs.nixlore.dev>
 References: <52361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52361/commits/86fac8b52863dac169f92c9b5abb286244a8db28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52361/commits/6bdcc10767dd0c3c96ad1a3c24b4bae38bea3fe1
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-csound is incompatible with fluidsynth 2
-https://github.com/csound/csound/issues/1078
+This avoids a mass-rebuild for packages which depend on fluidsynth 2.x.
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/fluidsynth/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 82db9a17f38e..bb1be7dc2e41 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16267,7 +16267,9 @@ in
+diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+index 8727c49398e4..d40544a0fa40 100644
+--- a/pkgs/applications/audio/fluidsynth/default.nix
++++ b/pkgs/applications/audio/fluidsynth/default.nix
+@@ -21,6 +21,7 @@ with versionMap.${version};
  
-   csa = callPackage ../applications/audio/csa { };
+ stdenv.mkDerivation  rec {
+   name = "fluidsynth-${fluidsynthVersion}";
++  version = fluidsynthVersion;
  
--  csound = callPackage ../applications/audio/csound { };
-+  csound = callPackage ../applications/audio/csound {
-+    fluidsynth = fluidsynth_1;
-+  };
- 
-   cinepaint = callPackage ../applications/graphics/cinepaint {
-     fltk = fltk13;
+   src = fetchFromGitHub {
+     owner = "FluidSynth";
