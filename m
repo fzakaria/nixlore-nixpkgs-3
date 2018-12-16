@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cadvisor: 0.31.0 -> 0.32.0
-Date: Sun, 16 Dec 2018 20:07:30 +0000
-Message-ID: <52397.c447671704@nixpkgs.nixlore.dev>
-In-Reply-To: <52397@nixpkgs.nixlore.dev>
-References: <52397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Sun, 16 Dec 2018 20:13:20 +0000
+Message-ID: <52379.rc241994130@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc241993688@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc241993688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52397#issuecomment-447671704
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241994130
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/applications/graphics/tesseract/get-language-hashes.sh b/pkgs/applications/graphics/tesseract/get-language-hashes.sh
+> @@ -10,14 +14,29 @@
+> [...]
+> +else
+> +    langCodes=$(echo $(curl -s https://github.com/tesseract-ocr/tessdata/tree/$tessdataRev \
+> +                       | grep -ohP "(?<=/)[^/]+?(?=\.traineddata)" | sort))
+> +    langCodesExpr="lib.splitString \" \" \"$langCodes\""
+> +fi
+> 
+> -nixSrc=$(sed "s/TESSDATA_REV/$tessdataRev/" <<'EOF'
+> +nixSrc=$(sed -e "s/TESSDATA_REV/$tessdataRev/" -e "s/LANGUAGE_CODES/$langCodesExpr/" <<'EOF'
+
+Could you clarify a bit what you mean by this?
