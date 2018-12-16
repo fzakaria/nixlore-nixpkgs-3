@@ -1,22 +1,23 @@
 From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/46] tree-wide: nixos: /var/run -> /run
-Date: Sun, 16 Dec 2018 14:51:58 +0000
-Message-ID: <51918.rc241983646@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 14:52:26 +0000
+Message-ID: <51918.rc241983664@nixpkgs.nixlore.dev>
 In-Reply-To: <51918@nixpkgs.nixlore.dev>
 References: <51918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#discussion_r241983646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51918#discussion_r241983664
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/lightdm/run-dir.patch b/pkgs/applications/display-managers/lightdm/run-dir.patch
-> @@ -6,7 +6,7 @@ index 16b80f7..b3af435 100644
->   #guest-account-script=guest-account
->   #logind-check-graphical=false
->   #log-directory=/var/log/lightdm
-> --#run-directory=/var/run/lightdm
+> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+> @@ -39,8 +39,6 @@ stdenv.mkDerivation rec {
+>  
+>      substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_aux \
+>        --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
+> -    substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+> -      --replace '/var/run/' '/run/'
 
-That looks incorrect
+That should probably be kept
