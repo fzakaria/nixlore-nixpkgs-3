@@ -1,17 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.33 -> 1.34
-Date: Sun, 16 Dec 2018 19:13:09 +0000
-Message-ID: <52356.c447668044@nixpkgs.nixlore.dev>
-In-Reply-To: <52356@nixpkgs.nixlore.dev>
-References: <52356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] [WIP] deepin: updates, new packages and fixes
+Date: Sun, 16 Dec 2018 19:13:11 +0000
+Message-ID: <52403.c447668046@nixpkgs.nixlore.dev>
+In-Reply-To: <52403@nixpkgs.nixlore.dev>
+References: <52403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356#issuecomment-447668044
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52403#issuecomment-447668046
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected down to b9d77e9f518cb2986c093ee53250ec284d855c8a
-
-@jtojnar did you see other applications segfault due to gdk_pixbuf update?
+@GrahamcOfBorg build deepin.dbus-factory deepin.dde-api deepin.dde-calendar deepin.dde-daemon deepin.dde-dock deepin.dde-file-manager deepin.dde-network-utils deepin.dde-polkit-agent deepin.dde-qt-dbus-factory deepin.dde-session-ui deepin.deepin-anything deepin.deepin-desktop-base deepin.deepin-desktop-schemas deepin.deepin-gettext-tools deepin.deepin-gtk-theme deepin.deepin-icon-theme deepin.deepin-image-viewer deepin.deepin-menu deepin.deepin-metacity deepin.deepin-movie-reborn deepin.deepin-mutter deepin.deepin-shortcut-viewer deepin.deepin-sound-theme deepin.deepin-terminal deepin.deepin-turbo deepin.deepin-wallpapers deepin.deepin-wm deepin.dpa-ext-gnomekeyring deepin.dtkcore deepin.dtkwm deepin.dtkwidget deepin.go-dbus-factory deepin.go-dbus-generator deepin.go-gir-generator deepin.go-lib deepin.qt5dxcb-plugin deepin.qt5integration deepin.startdde
