@@ -1,44 +1,35 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud: 14.0.4 -> 15.0.0
-Date: Sun, 16 Dec 2018 10:54:45 +0000
-Message-ID: <52343.patch.66060d3bb0e3@nixpkgs.nixlore.dev>
-In-Reply-To: <52343@nixpkgs.nixlore.dev>
-References: <52343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [18.09] nextcloud: 14.0.4 -> 15.0.0
+Date: Sun, 16 Dec 2018 10:57:05 +0000
+Message-ID: <52344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52343/commits/66060d3bb0e390c76051a63f5f45d4993143bad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52344
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nextcloud/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Backport of #52343 to 18.09
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index ecd3a5e5c9bf..0d9533b30f25 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -2,19 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "nextcloud-${version}";
--  version = "14.0.4";
-+  version = "15.0.0";
- 
-   src = fetchurl {
-     url = "https://download.nextcloud.com/server/releases/${name}.tar.bz2";
--    sha256 = "1s20dds4sci3g981ql8kp9d1ynss5sa2y3dsbzqx4jv9f5dd2pag";
-+    sha256 = "0y7bk1588n5rmmranmmrkajh50074460hr4v052ahg9mf60wbc2v";
-   };
- 
--  patches = [ (fetchpatch {
--    name = "Mailer-discover-sendmail-path-instead-of-hardcoding-.patch";
--    url = https://github.com/nextcloud/server/pull/11404.patch;
--    sha256 = "1h0cqnfwn735vqrm3yh9nh6a7h6srr9h29p13vywd6rqbcndqjjd";
--  }) ];
--
-   installPhase = ''
-     mkdir -p $out/
-     cp -R . $out/
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52344
+base-commit: d683610bda98d67985313a686cd54a22d8bc0d4b
