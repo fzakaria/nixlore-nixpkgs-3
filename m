@@ -1,12 +1,12 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 16:50:10 +0000
-Message-ID: <52379.rc241987616@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.rc241987172@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.rc241987172@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 16:52:51 +0000
+Message-ID: <52379.rc241987720@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc241987246@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc241987246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987720
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
 > @@ -1,67 +1,91 @@
 > [...]
->  , leptonica, libpng, libtiff, icu, pango, opencl-headers
->  # Supported list of languages or `null' for all available languages
->  , enableLanguages ? null
->  # if you want just a specific list of languages, optionally specify a hash
->  # to make tessdata a fixed output derivation.
->  , enableLanguagesHash ? (if enableLanguages == null # all languages
-> -                         then "1h48xfzabhn0ldbx5ib67cp9607pr0zpblsy8z6fs4knn0zznfnw"
-> +                         then "11bi1hj2ihqrgvi9cam8mi70p4spm3syljkpnbglf4s8jkpfn15a"
+> +      else
+> +        # Copy the selected languages from languages.all
+> +        stdenv.mkDerivation ({
+> +          name = "tessdata";
+> +          buildCommand = ''
+> +            mkdir $out
+> +            cd ${languages.all}
+> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
 
-I meant that if we switch to single lang derivations only, `tessdata` could be just a list of fixed-output lang derivations, so no extra output hash would be needed.
+Yes. If we just need a single exotic language, like `cym`, all other languages (1.2 GB) are needlessly kept in the store.
+The old behaviour was also to copy the files. 
+Edit: Note that we can get rid of this `if`-branch when we switch to individual lang derivations.
