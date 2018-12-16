@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectx: 0.6.1 -> 0.6.2
-Date: Sun, 16 Dec 2018 19:11:56 +0000
-Message-ID: <52242.merged.1544987516@nixpkgs.nixlore.dev>
-In-Reply-To: <52242@nixpkgs.nixlore.dev>
-References: <52242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geany: 1.33 -> 1.34
+Date: Sun, 16 Dec 2018 19:13:09 +0000
+Message-ID: <52356.c447668044@nixpkgs.nixlore.dev>
+In-Reply-To: <52356@nixpkgs.nixlore.dev>
+References: <52356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52242
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356#issuecomment-447668044
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51deb8951d8910e2706a3c48d9765fc8d410d5f5.
+Bisected down to b9d77e9f518cb2986c093ee53250ec284d855c8a
+
+@jtojnar did you see other applications segfault due to gdk_pixbuf update?
