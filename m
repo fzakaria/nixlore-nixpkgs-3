@@ -1,29 +1,29 @@
 From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] thelounge: init at 3.0.1
-Date: Sun, 16 Dec 2018 21:09:52 +0000
-Message-ID: <51947.rc241996102@nixpkgs.nixlore.dev>
-In-Reply-To: <51947.rc241995602@nixpkgs.nixlore.dev>
-References: <51947@nixpkgs.nixlore.dev> <51947.rc241995602@nixpkgs.nixlore.dev>
+Date: Sun, 16 Dec 2018 21:24:43 +0000
+Message-ID: <51947.rc241996689@nixpkgs.nixlore.dev>
+In-Reply-To: <51947.rc241575628@nixpkgs.nixlore.dev>
+References: <51947@nixpkgs.nixlore.dev> <51947.rc241575628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#discussion_r241996102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51947#discussion_r241996689
 X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/networking/thelounge.nix b/nixos/modules/services/networking/thelounge.nix
-> @@ -0,0 +1,79 @@
+> @@ -0,0 +1,85 @@
 > [...]
-> +  cfg = config.services.thelounge;
-> +  dataDir = "/var/lib/thelounge";
-> +  configJsData = "module.exports = " + builtins.toJSON (
-> +    { private = cfg.private; port = cfg.port; } // cfg.extraConfig
-> +  );
+> +      createHome = true;
+> +    };
 > +
-> +  thelounge-wrapper-script = pkgs.writeShellScriptBin "thelounge" ''
-> +    systemd-run --pty --property=DynamicUser=yes \
+> +    systemd.services.thelounge = {
+> +      description = "The Lounge web IRC client";
+> +      wantedBy = [ "multi-user.target" ];
+> +      wants = [ "network-online.target" ];
+> +      after = [ "network-online.target" ];
 
-Yup. User-management is done with `thelounge add` etc. This becomes really awkward with systemd's DynamicUser because sessions using `sudo -u thelounge` somehow can't access `/var/lib/thelounge`.
+Afaik services using systemd's `Wants` attribute are still started even after the desired service fails. I've understood this as a optimization, so that the services won't need to handle network downtime on boot. It looks like every service in `modules/services/networking` references either `network.target` or `network-online.target` in the systemd service section.
 
-Not sure whether `systemd-run` is the preferred solution. It doesn't seem like there's any other package in the same situation.
+Is there a reason to remove this?
