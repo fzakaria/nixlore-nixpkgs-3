@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arb: 2.15.1 -> 2.16.0
-Date: Sun, 16 Dec 2018 19:01:11 +0000
-Message-ID: <52394.merged.1544986871@nixpkgs.nixlore.dev>
-In-Reply-To: <52394@nixpkgs.nixlore.dev>
-References: <52394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsd: 4.1.25 -> 4.1.26
+Date: Sun, 16 Dec 2018 19:02:51 +0000
+Message-ID: <52190.c447667378@nixpkgs.nixlore.dev>
+In-Reply-To: <52190@nixpkgs.nixlore.dev>
+References: <52190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52394
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52190#issuecomment-447667378
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 314fc8390bdf3e95823188e3dd2e3929710f494f.
+Tested locally and cherry picked onto master in 2b0b12223f4fe81f900553229350b2a2f1c91686, thanks!
