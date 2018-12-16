@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geany: 1.33 -> 1.34
-Date: Sun, 16 Dec 2018 19:33:48 +0000
-Message-ID: <52356.c447669365@nixpkgs.nixlore.dev>
-In-Reply-To: <52356@nixpkgs.nixlore.dev>
-References: <52356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dejagnu: 1.6.1 -> 1.6.2
+Date: Sun, 16 Dec 2018 19:35:52 +0000
+Message-ID: <52331.merged.1544988952@nixpkgs.nixlore.dev>
+In-Reply-To: <52331@nixpkgs.nixlore.dev>
+References: <52331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52356#issuecomment-447669365
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52331
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `wrapGAppsHook` to `nativeBuildInputs` helps. Thank you @jtojnar!
+Merged into staging as 4027966602c1d3bfac7091e390c2cf678115d59f.
