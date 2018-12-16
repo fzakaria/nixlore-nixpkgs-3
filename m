@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Sun, 16 Dec 2018 16:41:15 +0000
-Message-ID: <52379.rc241987246@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 0.100.2 -> 0.101.0
+Date: Sun, 16 Dec 2018 16:42:03 +0000
+Message-ID: <52382.merged.1544978523@nixpkgs.nixlore.dev>
+In-Reply-To: <52382@nixpkgs.nixlore.dev>
+References: <52382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r241987246
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52382
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
-> @@ -1,67 +1,91 @@
-> [...]
-> +      else
-> +        # Copy the selected languages from languages.all
-> +        stdenv.mkDerivation ({
-> +          name = "tessdata";
-> +          buildCommand = ''
-> +            mkdir $out
-> +            cd ${languages.all}
-> +            cp ${stdenv.lib.concatMapStringsSep " " (x: x + ".traineddata") enableLanguages} $out
-
-Is there anything large enough _not_ copied in the downloaded language packs? If no, you could just `ln -s`, I guess?
+Merged into master as 3f4dbf5b41a5c0092e0a2ca8102f13894dba9c69.
