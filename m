@@ -1,39 +1,77 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icu63: init at 63.1
-Date: Mon, 17 Dec 2018 01:13:40 +0000
-Message-ID: <52416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icu63: init at 63.1
+Date: Mon, 17 Dec 2018 01:13:41 +0000
+Message-ID: <52416.patch.70b8ab6e7265@nixpkgs.nixlore.dev>
+In-Reply-To: <52416@nixpkgs.nixlore.dev>
+References: <52416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52416/commits/70b8ab6e7265561afa0f80a2f3cfb9c079579f2a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Next version of Firefox will require this.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/icu/63.nix   | 14 ++++++++++++++
+ pkgs/development/libraries/icu/base.nix |  4 ++--
+ pkgs/top-level/all-packages.nix         |  5 +++++
+ 3 files changed, 21 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/icu/63.nix
 
-It's highly likely that we don't need to be packaging so many versions of this, but as far as I can tell, last time it was planned to test whether the default could be bumped (#35294), that test never actually happened.
-
-Let's get this added, and then check on staging what a bump does.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52416
-base-commit: 6294ccee6bb44e4dd2874f54c4173f36fd5967cf
+diff --git a/pkgs/development/libraries/icu/63.nix b/pkgs/development/libraries/icu/63.nix
+new file mode 100644
+index 000000000000..719318990c62
+--- /dev/null
++++ b/pkgs/development/libraries/icu/63.nix
+@@ -0,0 +1,14 @@
++{ stdenv, lib, fetchurl, fetchpatch, fixDarwinDylibNames, nativeBuildRoot }:
++
++import ./base.nix {
++  version = "63.1";
++  sha256 = "17fbk0lm2clsxbmjzvyp245ayx0n4chji3ky1f3fbz2ljjv91i05";
++  patches = [
++    # https://bugzilla.mozilla.org/show_bug.cgi?id=1499398
++    (fetchpatch {
++      url = https://github.com/unicode-org/icu/commit/8baff8f03e07d8e02304d0c888d0bb21ad2eeb01.patch;
++      sha256 = "1awfa98ljcf95a85cssahw6bvdnpbq5brf1kgspy14w4mlmhd0jb";
++    })
++  ];
++  patchFlags = [ "-p3" ];
++} { inherit stdenv lib fetchurl fixDarwinDylibNames nativeBuildRoot; }
+diff --git a/pkgs/development/libraries/icu/base.nix b/pkgs/development/libraries/icu/base.nix
+index 8ad58c5f90b0..0a8cb7d46843 100644
+--- a/pkgs/development/libraries/icu/base.nix
++++ b/pkgs/development/libraries/icu/base.nix
+@@ -1,5 +1,5 @@
+ { version, sha256, patches ? [], patchFlags ? "" }:
+-{ stdenv, fetchurl, fixDarwinDylibNames
++{ stdenv, lib, fetchurl, fixDarwinDylibNames
+   # Cross-compiled icu4c requires a build-root of a native compile
+ , buildRootOnly ? false, nativeBuildRoot
+ }:
+@@ -20,7 +20,7 @@ let
+     '';
+ 
+     # https://sourceware.org/glibc/wiki/Release/2.26#Removal_of_.27xlocale.h.27
+-    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
++    postPatch = if (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") && lib.versionOlder version "62.1"
+       then "substituteInPlace i18n/digitlst.cpp --replace '<xlocale.h>' '<locale.h>'"
+       else null; # won't find locale_t on darwin
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 787e223bdfd2..398459415d67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10321,6 +10321,11 @@ in
+   } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
+       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
++  icu63 = callPackage ../development/libraries/icu/63.nix ({
++    nativeBuildRoot = buildPackages.icu63.override { buildRootOnly = true; };
++  } // (stdenv.lib.optionalAttrs (stdenv.cc.isGNU && stdenv.hostPlatform.isi686) {
++      stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
++    }));
+ 
+   icu = icu59;
+ 
