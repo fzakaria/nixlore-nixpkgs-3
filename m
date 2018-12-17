@@ -1,35 +1,39 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 4.20-rc6 -> 4.20-rc7
-Date: Mon, 17 Dec 2018 03:16:04 +0000
-Message-ID: <52423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing: 4.20-rc6 -> 4.20-rc7
+Date: Mon, 17 Dec 2018 03:16:05 +0000
+Message-ID: <52423.patch.cb6c9af45723@nixpkgs.nixlore.dev>
+In-Reply-To: <52423@nixpkgs.nixlore.dev>
+References: <52423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52423/commits/cb6c9af457236013061ddc4b73691acd977396b2
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tested and running on my 9570.
-@NeQuissimus since I already changed the version/hash.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52423
-base-commit: f640a811986cabf503e663fb97681b45416579fd
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 81945290bf66..1e810a129318 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, buildPackages, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
+ 
+ buildLinux (args // rec {
+-  version = "4.20-rc6";
+-  modDirVersion = "4.20.0-rc6";
++  version = "4.20-rc7";
++  modDirVersion = "4.20.0-rc7";
+   extraMeta.branch = "4.20";
+ 
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "1hmcwlf3lcim4z265pqz6v4na6072xcqzrnq57wacznmg31m7y0c";
++    sha256 = "0qga2x4rz1vphi7j044f4b4la24qyk5sm7lm8q991imq5wm5s2rl";
+   };
+ 
+   # Should the testing kernels ever be built on Hydra?
