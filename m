@@ -1,19 +1,15 @@
-From: "mat8913" <mat8913@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vagrant: build and install vagrant-libvirt plugin
-Date: Mon, 17 Dec 2018 10:54:18 +0000
-Message-ID: <52413.rc242102487@nixpkgs.nixlore.dev>
-In-Reply-To: <52413.rc242090545@nixpkgs.nixlore.dev>
-References: <52413@nixpkgs.nixlore.dev> <52413.rc242090545@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu driver failed to initialize
+Date: Mon, 17 Dec 2018 11:15:29 +0000
+Message-ID: <52430.c447810063@nixpkgs.nixlore.dev>
+In-Reply-To: <52430@nixpkgs.nixlore.dev>
+References: <52430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52413#discussion_r242102487
-X-GitHub-Login: mat8913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52430#issuecomment-447810063
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vagrant/0004-Support-system-installed-plugins.patch b/pkgs/development/tools/vagrant/0004-Support-system-installed-plugins.patch
-> @@ -0,0 +1,96 @@
-> +From: Antonio Terceiro <terceiro@debian.org>
-
-Done
+Hmm, the only changes between those two revisions that seem relevant are stable kernel bumps.
