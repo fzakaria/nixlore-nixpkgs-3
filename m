@@ -1,27 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vagrant: build and install vagrant-libvirt plugin
-Date: Mon, 17 Dec 2018 10:28:14 +0000
-Message-ID: <52413.rc242094135@nixpkgs.nixlore.dev>
-In-Reply-To: <52413.patch.08488bcf946e@nixpkgs.nixlore.dev>
-References: <52413@nixpkgs.nixlore.dev> <52413.patch.08488bcf946e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duplicacy: init at 2.1.2
+Date: Mon, 17 Dec 2018 10:31:52 +0000
+Message-ID: <52409.rc242095412@nixpkgs.nixlore.dev>
+In-Reply-To: <52409.patch.9e293b3bdb8f@nixpkgs.nixlore.dev>
+References: <52409@nixpkgs.nixlore.dev> <52409.patch.9e293b3bdb8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52413#discussion_r242094135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52409#discussion_r242095412
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vagrant/0004-Support-system-installed-plugins.patch b/pkgs/development/tools/vagrant/0004-Support-system-installed-plugins.patch
-> @@ -0,0 +1,96 @@
-> [...]
-> ++      rescue Errno::EACCES
-> ++        # Ignore permission denied against system-installed plugins; regular
-> ++        # users are not supposed to write there.
-> ++        raise unless @system
-> ++      rescue Errno::EROFS
-> ++        # Ignore read-only filesystem against system-installed plugins; regular
-> ++        # users are not supposed to write there.
-> ++        raise unless @system
+> diff --git a/pkgs/tools/backup/duplicacy/default.nix b/pkgs/tools/backup/duplicacy/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, buildGoPackage, fetchFromGitHub }:
+> +
+> +buildGoPackage rec {
+> +  name = "duplicacy-${version}";
 
-Is this some kind of registry of installed plugins or what does this function do?
+```suggestion
+  pname = "duplicacy";
+```
