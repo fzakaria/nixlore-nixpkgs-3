@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsStatic.busybox no longer builds
-Date: Mon, 17 Dec 2018 04:24:42 +0000
-Message-ID: <52074.c447718887@nixpkgs.nixlore.dev>
-In-Reply-To: <52074@nixpkgs.nixlore.dev>
-References: <52074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qalculate-gtk: 2.8.1 -> 2.8.2
+Date: Mon, 17 Dec 2018 08:46:32 +0000
+Message-ID: <52067.merged.1545036392@nixpkgs.nixlore.dev>
+In-Reply-To: <52067@nixpkgs.nixlore.dev>
+References: <52067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52074#issuecomment-447718887
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52067
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fair. But now that https://github.com/NixOS/nixpkgs/pull/51966 is merged, isn't that again not needed?
+Merged into master as 21597583f9224e038f2ce549d52a13f5a60563e8.
