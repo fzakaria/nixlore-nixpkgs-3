@@ -1,45 +1,35 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nv-codec-headers: 8.1.24.2 -> 8.2.15.6
-Date: Mon, 17 Dec 2018 22:12:30 +0000
-Message-ID: <52453.patch.25f9129f86da@nixpkgs.nixlore.dev>
-In-Reply-To: <52453@nixpkgs.nixlore.dev>
-References: <52453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] adoptopenjdk: autogenerate sources + add support for aarch64
+Date: Mon, 17 Dec 2018 22:13:20 +0000
+Message-ID: <52454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52453/commits/25f9129f86da831d443b8a7f28a086afed80009f
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52454
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nv-codec-headers/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/nv-codec-headers/default.nix b/pkgs/development/libraries/nv-codec-headers/default.nix
-index 03599c91bf04..07ec502cd12a 100644
---- a/pkgs/development/libraries/nv-codec-headers/default.nix
-+++ b/pkgs/development/libraries/nv-codec-headers/default.nix
-@@ -2,18 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   name = "nv-codec-headers-${version}";
--  version = "n8.1.24.2";
-+  version = "8.2.15.6";
- 
-   src = fetchgit {
-     url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
--    rev = "${version}";
--    sha256 = "122i3f6whiz5yp44dhk73ifr1973z8vvfbg4216vb782bl8b5bam";
-+    rev = "n${version}";
-+    sha256 = "0216ww8byjxz639kagyw0mr9vxxwj89xdnj448d579vjr54jychv";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   meta = {
--    description = "ffmpeg nvidia headers for NVENC";
-+    description = "FFmpeg version of headers for NVENC";
-     homepage = http://ffmpeg.org/;
-     license = stdenv.lib.licenses.gpl3Plus;
-     maintainers = [ stdenv.lib.maintainers.MP2E ];
+This automatically generates all the source hashes for the latest adoptopenjdk builds using the API, making updates easier. Another benefit is that it becomes easy to add support for other architectures, in this case I added support for aarch64-linux.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`) (only on linux, not darwin)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52454
+base-commit: 54d1529269bdfc792b9eef68f1f6eea3b5e6b860
