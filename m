@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Mon, 17 Dec 2018 23:50:29 +0000
-Message-ID: <52439.c448043067@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bash: Fix prompt regression in Emacs term mode
+Date: Mon, 17 Dec 2018 23:53:44 +0000
+Message-ID: <52458.c448043759@nixpkgs.nixlore.dev>
+In-Reply-To: <52458@nixpkgs.nixlore.dev>
+References: <52458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-448043067
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52458#issuecomment-448043759
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying now with `openblas-0.3.4`.
+cc @yegortimoshenko
