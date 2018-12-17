@@ -1,41 +1,49 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] boost169: init (at 1.69)
-Date: Mon, 17 Dec 2018 05:21:11 +0000
-Message-ID: <52426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] boost169: init (at 1.69)
+Date: Mon, 17 Dec 2018 05:21:12 +0000
+Message-ID: <52426.patch.28d85b274dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <52426@nixpkgs.nixlore.dev>
+References: <52426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52426/commits/28d85b274dbcd7267bda3e3cfb32b8f9e9ec6440
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://www.boost.org/users/history/version_1_69_0.html
-
-From a maintainer perspective, the visibility changes are welcome
-(but also may cause problems at first).
-
-However this doesn't change our default boost version
-(currently at 1.67) so there's no breakage "yet" :).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/boost/1.69.nix | 11 +++++++++++
+ pkgs/top-level/all-packages.nix           |  1 +
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/libraries/boost/1.69.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52426
-base-commit: 9e36eee829273f7a7a11a198ad03a345be6ec24a
+diff --git a/pkgs/development/libraries/boost/1.69.nix b/pkgs/development/libraries/boost/1.69.nix
+new file mode 100644
+index 000000000000..798db8dd46e4
+--- /dev/null
++++ b/pkgs/development/libraries/boost/1.69.nix
+@@ -0,0 +1,11 @@
++{ stdenv, callPackage, fetchurl, fetchpatch, ... } @ args:
++
++callPackage ./generic.nix (args // rec {
++  version = "1.69_0";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/boost/boost_1_69_0.tar.bz2";
++    # SHA256 from http://www.boost.org/users/history/version_1_69_0.html
++    sha256 = "8f32d4617390d1c2d16f26a27ab60d97807b35440d45891fa340fc2648b04406";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08523ba099f3..0dfd9df6973f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9369,6 +9369,7 @@ in
+   boost166 = callPackage ../development/libraries/boost/1.66.nix { };
+   boost167 = callPackage ../development/libraries/boost/1.67.nix { };
+   boost168 = callPackage ../development/libraries/boost/1.68.nix { };
++  boost169 = callPackage ../development/libraries/boost/1.69.nix { };
+   boost16x = boost167;
+   boost = boost16x;
+ 
