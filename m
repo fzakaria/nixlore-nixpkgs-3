@@ -1,26 +1,39 @@
-From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu driver failed to initialize
-Date: Mon, 17 Dec 2018 14:45:55 +0000
-Message-ID: <52430.c447870104@nixpkgs.nixlore.dev>
-In-Reply-To: <52430@nixpkgs.nixlore.dev>
-References: <52430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildkit: init at v0.4.0
+Date: Mon, 17 Dec 2018 14:48:40 +0000
+Message-ID: <52441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52430#issuecomment-447870104
-X-GitHub-Login: s9gf4ult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52441
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rolled back nix-channel and `amdgpu` driver works. So now `/etc/nixos` are fully identical for working and broken configurations. The difference is nix channels generation. The previous generation works, but not latest.
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-```
-# nix-env -p /nix/var/nix/profiles/per-user/root/channels --list-generations
-   1   2018-11-25 18:45:20
-   2   2018-11-25 21:05:03
-   3   2018-11-27 16:09:11
-   4   2018-11-27 16:21:43
-   5   2018-12-06 01:55:17
-   6   2018-12-07 17:49:25   (current)
-   7   2018-12-15 20:10:26
-```
+###### Motivation for this change
+
+> BuildKit is a toolkit for converting source code to build artifacts in an efficient, expressive and repeatable manner.
+
+`buildkit` is also used inside the `docker` daemon since 18.06 (experimental) and 18.09 (stable).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52441
+base-commit: 8f9e283f929120f2579f791c9ac9b0df7bd8d938
