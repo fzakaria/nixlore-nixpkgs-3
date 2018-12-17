@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: inherit preUnpack
-Date: Wed, 28 Nov 2018 09:14:12 +0000
-Message-ID: <26206.closed.1543396452@nixpkgs.nixlore.dev>
-In-Reply-To: <26206@nixpkgs.nixlore.dev>
-References: <26206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vagrant_libvirt: init at 1.9.5
+Date: Mon, 17 Dec 2018 00:54:17 +0000
+Message-ID: <26202.c447692983@nixpkgs.nixlore.dev>
+In-Reply-To: <26202@nixpkgs.nixlore.dev>
+References: <26202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26206
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26202#issuecomment-447692983
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This has been superseded by the PRs in the references above.
