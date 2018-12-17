@@ -1,17 +1,27 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easystroke: init at unstable-2016-07-05
-Date: Mon, 17 Dec 2018 23:11:26 +0000
-Message-ID: <52424.c448034142@nixpkgs.nixlore.dev>
-In-Reply-To: <52424@nixpkgs.nixlore.dev>
-References: <52424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rendersvg: init at 0.7.0
+Date: Mon, 17 Dec 2018 23:15:45 +0000
+Message-ID: <52433.rc242353772@nixpkgs.nixlore.dev>
+In-Reply-To: <52433.patch.0913c1ee7b9b@nixpkgs.nixlore.dev>
+References: <52433@nixpkgs.nixlore.dev> <52433.patch.0913c1ee7b9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52424#issuecomment-448034142
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52433#discussion_r242353772
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!  I think I fixed everything mentioned.  I was also required to add two `name = `s for the patches that now have a `&` in their URLs.
+> diff --git a/pkgs/applications/graphics/rendersvg/default.nix b/pkgs/applications/graphics/rendersvg/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  cargoSha256 = "1ahw4q6nyq6jqxy1lcpbwyf3ip38cwc7lcsk6z0kjdcr7ngf71nn";
+> +
+> +  nativeBuildInputs = [
+> +    pkgconfig
+> +    pango
+> +    gdk_pixbuf
+> +    qtbase
 
-I also noticed that the man page wasn't being installed, so I fixed that as well.
+Shouldn't the last three be in `buildInputs`?
