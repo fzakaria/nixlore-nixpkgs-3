@@ -1,27 +1,35 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "ryanholbrook" <ryanholbrook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Gif for cli
-Date: Mon, 17 Dec 2018 09:48:22 +0000
-Message-ID: <52201.rc242080773@nixpkgs.nixlore.dev>
-In-Reply-To: <52201.rc241945982@nixpkgs.nixlore.dev>
-References: <52201@nixpkgs.nixlore.dev> <52201.rc241945982@nixpkgs.nixlore.dev>
+Subject: bash.bashrc
+Date: Mon, 17 Dec 2018 09:57:00 +0000
+Message-ID: <52431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52201#discussion_r242080773
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52431
+X-GitHub-Login: ryanholbrook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/gif-for-cli/default.nix b/pkgs/tools/misc/gif-for-cli/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  propagatedBuildInputs = [ python3Packages.pillow python3Packages.requests python3Packages.x256 ];
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/google/gif-for-cli;
-> +    description = "Takes in a GIF, short video, or a query to the Tenor GIF API and converts it to animated ASCII art.";
-> +    license = licenses.apache2;
-> +    maintainers = with maintainers; [ scriptkiddi ];
-> +    platforms = platforms.linux;
+## Issue description
 
-sure :D, I fixed it
+On my machine (Ubuntu 18.04.1 LTS) the nix installer doesn't detect my bash shell profile.
+
+### Steps to reproduce
+
+Multi-user install: `sh <(curl https://nixos.org/nix/install) --daemon`
+
+Symlinking `/etc/bash.bashrc` to `/etc/bashrc` seems to have fixed the problem.
+
+## Technical details
+
+` - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-42-generic, Ubuntu, 18.04.1 LTS (Bionic Beaver)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixpkgs-19.03pre161900.61c3169a0e1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52431
