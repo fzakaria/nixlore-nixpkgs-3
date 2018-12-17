@@ -1,35 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "novaluke" <novaluke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GCC fails because argument list created by nix is too long
-Date: Mon, 26 Nov 2018 21:13:59 +0000
-Message-ID: <41340.c441800078@nixpkgs.nixlore.dev>
-In-Reply-To: <41340@nixpkgs.nixlore.dev>
-References: <41340@nixpkgs.nixlore.dev>
+Subject: Re: Zoom black video on NixOS
+Date: Mon, 17 Dec 2018 19:23:15 +0000
+Message-ID: <41203.c447966616@nixpkgs.nixlore.dev>
+In-Reply-To: <41203@nixpkgs.nixlore.dev>
+References: <41203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41340#issuecomment-441800078
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/41203#issuecomment-447966616
+X-GitHub-Login: novaluke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once we have that fixed, we can move on to using response files when we invoke the compiler, and that should be pretty straightforward. But there's not much point doing that until the `-filelist` thing is implemented. Since I've been testing it anyway, though, it should be something like this:
+I'm seeing this issue with `zoom-us` from `18.09` as well as from `unstable`, and with kernel `4.14.88` as well as `4.19.9`.
 
-```diff
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 8003fe1d8f3..cdc3b1ce86d 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -180,7 +180,10 @@ fi
+When using Zoom, the video is blank (black) in the settings pane as well as any call, started by myself or anyone else, and waiting does not appear to make any difference. Other applications have no problem accessing the webcam (eg. `cheese`, `chromium`, etc.)
 
- PATH="$path_backup"
- # Old bash workaround, see above.
--exec @prog@ \
-+responseFile=$(mktemp)
-+printf "%q " \
-     ${extraBefore+"${extraBefore[@]}"} \
-     ${params+"${params[@]}"} \
--    ${extraAfter+"${extraAfter[@]}"}
-+    ${extraAfter+"${extraAfter[@]}"} \
-+    > "$responseFile"
-+exec @prog@ "@$responseFile"
-```
+Edit: it *does* work when I roll back to back when I was on `18.03` and had `zoom-us` installed from `18.03` (`zoom-us` version `2.0.106600.0904`), using kernel `4.14.87`. However, trying to use `zoom-us` from `18.03` when I've actually got `18.09` installed results in an error to do with not being able to access some `.so`
