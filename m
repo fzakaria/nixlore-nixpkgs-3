@@ -1,27 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "tadfisher" <tadfisher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: fix rpath for native modules
-Date: Mon, 17 Dec 2018 03:58:32 +0000
-Message-ID: <52419.rc242020659@nixpkgs.nixlore.dev>
-In-Reply-To: <52419.patch.351306304935@nixpkgs.nixlore.dev>
-References: <52419@nixpkgs.nixlore.dev> <52419.patch.351306304935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plata-theme: init at 0.4.9
+Date: Mon, 17 Dec 2018 04:19:18 +0000
+Message-ID: <52425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52419#discussion_r242020659
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52425
+X-GitHub-Login: tadfisher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-> @@ -84,14 +85,8 @@ in
-> [...]
-> -        --set-rpath "${rpath}" \
-> -        $out/lib/vscode/resources/app/node_modules.asar.unpacked/keytar/build/Release/keytar.node
-> -
-> -      patchelf \
-> -        --set-rpath "${rpath}" \
-> -        "$out/lib/vscode/resources/app/node_modules.asar.unpacked/native-keymap/build/Release/\
-> -      keymapping.node"
-> +      find $out/lib/vscode/resources/app/node_modules.asar.unpacked -type f -name "*.node" \
+###### Motivation for this change
 
-Should I expand this to every module instead of using find? Most of the native node modules need to be patched with `libstdc++.so.6`.
+Plata is a GTK+ theme based on Material Design Refresh. It was formerly known as Adapta 3.95.0, which I PR'd here: https://github.com/NixOS/nixpkgs/pull/47610
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52425
+base-commit: cc1d13ae0f0d7c2bb6d6be9e64349a628ca0512f
