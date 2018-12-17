@@ -1,33 +1,40 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopass: 1.8.2 -> 1.8.3
-Date: Mon, 17 Dec 2018 00:11:11 +0000
-Message-ID: <52412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopass: 1.8.2 -> 1.8.3
+Date: Mon, 17 Dec 2018 00:11:12 +0000
+Message-ID: <52412.patch.c32752fb129a@nixpkgs.nixlore.dev>
+In-Reply-To: <52412@nixpkgs.nixlore.dev>
+References: <52412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52412/commits/c32752fb129ab40699a83ab1ef2828a269c28dd0
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/gopass/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52412
-base-commit: 5a93f6149abb404e053f3759e64e93f20de312da
+diff --git a/pkgs/tools/security/gopass/default.nix b/pkgs/tools/security/gopass/default.nix
+index 88b15ebf43f5..2242a9c109e4 100644
+--- a/pkgs/tools/security/gopass/default.nix
++++ b/pkgs/tools/security/gopass/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, git, gnupg, xclip, makeWrapper }:
+ 
+ buildGoPackage rec {
+-  version = "1.8.2";
++  version = "1.8.3";
+   name = "gopass-${version}";
+ 
+   goPackagePath = "github.com/gopasspw/gopass";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "gopasspw";
+     repo = "gopass";
+     rev = "v${version}";
+-    sha256 = "0a2nnm3liilp2jcsvgyp87cjw92gspcc3azaszfvx125l63r4c9f";
++    sha256 = "1m4dmydgbpyrqv0blbrw66f2340c6hbz2wg22mpybf0zvd5i9ba6";
+   };
+ 
+   wrapperPath = with stdenv.lib; makeBinPath ([
