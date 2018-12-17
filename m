@@ -1,27 +1,23 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Mon, 17 Dec 2018 09:02:39 +0000
-Message-ID: <52379.rc242066416@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.rc242064352@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.rc242064352@nixpkgs.nixlore.dev>
+Date: Mon, 17 Dec 2018 09:02:44 +0000
+Message-ID: <52379.rc242066447@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc242061270@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc242061270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242066416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242066447
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
-> @@ -1,67 +1,82 @@
-> [...]
-> -    platforms = with stdenv.lib.platforms; linux ++ darwin;
-> +    passthru = { inherit languages; };
-> +
-> +    meta = {
-> +      description = "OCR engine";
-> +      homepage = https://github.com/tesseract-ocr/tesseract;
-> +      license = stdenv.lib.licenses.asl20;
-> +      maintainers = with stdenv.lib.maintainers; [viric];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19486,6 +19486,7 @@ in
+>    termtosvg = callPackage ../tools/misc/termtosvg { };
+>  
+>    tesseract = callPackage ../applications/graphics/tesseract { };
+> +  tesseractWithoutData = callPackage ../applications/graphics/tesseract { enableLanguages = false; };
 
-[Done.](https://github.com/NixOS/nixpkgs/pull/52379/commits/412a5b33213a9bc07498b43beca81a5ec01dc5e4)
+1. I have no preference, I'll let you decide.
+2. We need a top-level attr so that the no-languages drv is cached. Without it, we would incur a full compilation when `enableLanguages` is customized.
