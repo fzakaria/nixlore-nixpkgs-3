@@ -1,15 +1,15 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: immutable user creation yields bad ownership
-Date: Mon, 17 Dec 2018 20:04:53 +0000
-Message-ID: <51685.c447980143@nixpkgs.nixlore.dev>
-In-Reply-To: <51685@nixpkgs.nixlore.dev>
-References: <51685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.atdgen: init at 2.0.0
+Date: Mon, 17 Dec 2018 21:38:51 +0000
+Message-ID: <51844.merged.1545082731@nixpkgs.nixlore.dev>
+In-Reply-To: <51844@nixpkgs.nixlore.dev>
+References: <51844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51685#issuecomment-447980143
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51844
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat related: https://github.com/NixOS/nixpkgs/issues/10888
+Merged into master as 6620de7594cf2b4dd89c1b15c49495a52140d785.
