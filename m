@@ -1,15 +1,16 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 1.4.2 -> 1.5.0
-Date: Mon, 17 Dec 2018 14:24:37 +0000
-Message-ID: <52391.merged.1545056677@nixpkgs.nixlore.dev>
-In-Reply-To: <52391@nixpkgs.nixlore.dev>
-References: <52391@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu driver failed to initialize
+Date: Mon, 17 Dec 2018 14:25:25 +0000
+Message-ID: <52430.c447863564@nixpkgs.nixlore.dev>
+In-Reply-To: <52430@nixpkgs.nixlore.dev>
+References: <52430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52391
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52430#issuecomment-447863564
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7ec30328981a89e8c0a3facd1922a768f157aff.
+Can anyone tell me how to bisect the commit which caused this? 
+How to set nix-channel to specific commit in nixpkgs?
