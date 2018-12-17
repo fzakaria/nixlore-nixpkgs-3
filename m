@@ -1,88 +1,42 @@
-From: "Markus Kohlhase" <mail@markus-kohlhase.de>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rendersvg: init at 0.7.0
-Date: Mon, 17 Dec 2018 12:07:36 +0000
-Message-ID: <52433.patch.0913c1ee7b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <52433@nixpkgs.nixlore.dev>
-References: <52433@nixpkgs.nixlore.dev>
+Subject: qt-full-5.11.1 on macOS incorrectly depends on bluez
+Date: Mon, 17 Dec 2018 12:13:10 +0000
+Message-ID: <52434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52433/commits/0913c1ee7b9b6e5f3b7fb0c31e9002ab22982182
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52434
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../graphics/rendersvg/default.nix            | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/applications/graphics/rendersvg/default.nix
+## Issue description
 
-diff --git a/pkgs/applications/graphics/rendersvg/default.nix b/pkgs/applications/graphics/rendersvg/default.nix
-new file mode 100644
-index 000000000000..af824dcd4b47
---- /dev/null
-+++ b/pkgs/applications/graphics/rendersvg/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  pango,
-+  gdk_pixbuf,
-+  pkgconfig,
-+  qtbase
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  name = "rendersvg-${version}";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "RazrFalcon";
-+    repo = "resvg";
-+    rev = "v${version}";
-+    sha256 = "1aajrs6alcm8l9b89w9gva6ljyhda803lmdasaw8s8ga76apb729";
-+  };
-+
-+  cargoSha256 = "056cdpd79r6j2vh3h6k8kzlnyvhaqfsfc2igmq2riab2zjfrz1dz";
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+  ];
-+
-+  buildInputs = [
-+    pango
-+    gdk_pixbuf
-+    qtbase
-+  ];
-+
-+  buildPhase = ''
-+    cd tools/rendersvg/
-+    cargo build --release --features="qt-backend cairo-backend raqote-backend"
-+  '';
-+
-+  installPhase = ''
-+    install -D ../../target/release/rendersvg $out/bin/rendersvg
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A SVG rendering application based on resvg";
-+    homepage = https://github.com/RazrFalcon/resvg/tree/master/tools/rendersvg;
-+    license = with licenses; [ mpl20 ];
-+    maintainers = with maintainers; [ flosse ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8b082ccf7c98..2b99ddd9fdc0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5719,6 +5719,8 @@ in
- 
-   renderdoc = libsForQt5.callPackage ../applications/graphics/renderdoc { };
- 
-+  rendersvg = libsForQt5.callPackage ../applications/graphics/rendersvg { };
-+
-   replace = callPackage ../tools/text/replace { };
- 
-   reckon = callPackage ../tools/text/reckon { };
+qt-full-5.11.1 cannot be installed on macOS because of a dependency on bluez, which is only available on Linux.
+
+### Steps to reproduce
+
+```
+➜  ~ nix-env -i qt-full-5.11.1
+installing 'qt-full-5.11.1'
+error: Package ‘bluez-5.50’ in /nix/store/j956msyywdw56ws3g2iq3bqmjgq1c2hg-nixpkgs-19.03pre161900.61c3169a0e1/nixpkgs/pkgs/os-specific/linux/bluez/default.nix:89 is not supported on ‘x86_64-apple-darwin’, refusing to evaluate.
+```
+
+## Technical details
+
+```these paths will be fetched (0.01 MiB download, 0.03 MiB unpacked):
+  /nix/store/a4dxvb46m8ybvh7b2ygad3s6pv7hi2ln-nix-info
+  /nix/store/bl9bjrg9d4c73l66zxhadddaqcjc67kx-DarwinTools-1
+copying path '/nix/store/bl9bjrg9d4c73l66zxhadddaqcjc67kx-DarwinTools-1' from 'https://cache.nixos.org'...
+copying path '/nix/store/a4dxvb46m8ybvh7b2ygad3s6pv7hi2ln-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.2.0, macOS 10.14.1`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(lukeworth): `"nixpkgs-19.03pre161900.61c3169a0e1"`
+ - nixpkgs: `/Users/lukeworth/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52434
