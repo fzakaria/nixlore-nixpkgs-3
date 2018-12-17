@@ -1,17 +1,17 @@
 From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fprint: update packages
-Date: Mon, 17 Dec 2018 19:05:14 +0000
-Message-ID: <52092.r185749564@nixpkgs.nixlore.dev>
-In-Reply-To: <52092@nixpkgs.nixlore.dev>
-References: <52092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtbitcointrader: 1.40.23 -> 1.40.30
+Date: Mon, 17 Dec 2018 19:07:51 +0000
+Message-ID: <52077.r185750722@nixpkgs.nixlore.dev>
+In-Reply-To: <52077@nixpkgs.nixlore.dev>
+References: <52077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52092#pullrequestreview-185749564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52077#pullrequestreview-185750722
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: c0bw3b <c0bw3b@users.noreply.github.com>
+`fetchurl` should not be used to fetch unstable GH archive tarballs
