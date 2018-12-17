@@ -1,36 +1,32 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] ffmpeg-full: 4.0.2 -> 4.0.3
-Date: Mon, 17 Dec 2018 16:05:13 +0000
-Message-ID: <52444.patch.842e9184a955@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ffmpeg_3_4: 3.4.4 -> 3.4.5
+Date: Mon, 17 Dec 2018 16:05:14 +0000
+Message-ID: <52444.patch.6ba05c7dac6d@nixpkgs.nixlore.dev>
 In-Reply-To: <52444@nixpkgs.nixlore.dev>
 References: <52444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444/commits/842e9184a955ccf307ff00b2a671330a65ce0013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444/commits/6ba05c7dac6dbba27f997ceff0ad400da6bb7854
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
+ pkgs/development/libraries/ffmpeg/3.4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 4c1ad34f6da3..9f34c86107c0 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
-@@ -232,11 +232,11 @@ assert nvenc -> nvidia-video-sdk != null && nonfreeLicensing;
+diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
+index b99c7240daec..f8343e668a67 100644
+--- a/pkgs/development/libraries/ffmpeg/3.4.nix
++++ b/pkgs/development/libraries/ffmpeg/3.4.nix
+@@ -6,7 +6,7 @@
  
- stdenv.mkDerivation rec {
-   name = "ffmpeg-full-${version}";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchurl {
-     url = "https://www.ffmpeg.org/releases/ffmpeg-${version}.tar.xz";
--    sha256 = "15rgzcmdccy4flajs63gkz4n3k24wkkg50r13l1r83lrxg4hqp59";
-+    sha256 = "1vg229mxcrm415cq6q1nfm891hm4x56mb5p4cqjnlqnky7ikfg15";
-   };
- 
-   prePatch = ''
+ callPackage ./generic.nix (args // rec {
+   version = "${branch}";
+-  branch = "3.4.4";
+-  sha256 = "0xmcijcpa7b59ws5ycmnp0a3pjmnpgly0zv8yff6if4p7pw7406f";
++  branch = "3.4.5";
++  sha256 = "0cbzysj9pskxh1kfdwmq2848fn6gi4pvh5y3insv10pdhpcjp8a3";
+   darwinFrameworks = [ Cocoa CoreMedia ];
+ })
