@@ -1,39 +1,41 @@
-From: "Edmund Wu" <fangkazuto@gmail.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_testing: 4.20-rc6 -> 4.20-rc7
-Date: Mon, 17 Dec 2018 03:16:05 +0000
-Message-ID: <52423.patch.cb6c9af45723@nixpkgs.nixlore.dev>
-In-Reply-To: <52423@nixpkgs.nixlore.dev>
-References: <52423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] easystroke: init at unstable-2016-07-05
+Date: Mon, 17 Dec 2018 03:54:28 +0000
+Message-ID: <52424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52423/commits/cb6c9af457236013061ddc4b73691acd977396b2
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52424
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
-index 81945290bf66..1e810a129318 100644
---- a/pkgs/os-specific/linux/kernel/linux-testing.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
-@@ -1,13 +1,13 @@
- { stdenv, buildPackages, fetchurl, perl, buildLinux, libelf, utillinux, ... } @ args:
- 
- buildLinux (args // rec {
--  version = "4.20-rc6";
--  modDirVersion = "4.20.0-rc6";
-+  version = "4.20-rc7";
-+  modDirVersion = "4.20.0-rc7";
-   extraMeta.branch = "4.20";
- 
-   src = fetchurl {
-     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
--    sha256 = "1hmcwlf3lcim4z265pqz6v4na6072xcqzrnq57wacznmg31m7y0c";
-+    sha256 = "0qga2x4rz1vphi7j044f4b4la24qyk5sm7lm8q991imq5wm5s2rl";
-   };
- 
-   # Should the testing kernels ever be built on Hydra?
+[easystroke](https://github.com/thjaeger/easystroke) allows binding mouse gestures to commands. Upstream development has apparently ceased, but the program is very useful and, as far as I know, there is no equivalent alternative.
+
+@revast [investigated which patches should be applied](https://github.com/thjaeger/easystroke/pull/10#issuecomment-444132355) and I've closely followed [the list of patches in the new build instructions](https://github.com/thjaeger/easystroke/wiki/BuildInstructions#releases).
+
+I have tested the resulting binary and it seems to work fine with my existing configuration and without an existing configuration.
+
+This PR obsoletes #37353.  I have fixed the things @andir mentioned in the review.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52424
+base-commit: 9b61b2bd905a9315c5e900ee903729d48f883e75
