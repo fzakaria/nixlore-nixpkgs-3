@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: 2.2.11 -> 2.2.12
-Date: Mon, 17 Dec 2018 12:24:18 +0000
-Message-ID: <52266.c447827325@nixpkgs.nixlore.dev>
-In-Reply-To: <52266@nixpkgs.nixlore.dev>
-References: <52266@nixpkgs.nixlore.dev>
+Subject: Re: qt-full-5.11.1 on macOS incorrectly depends on bluez
+Date: Mon, 17 Dec 2018 12:52:53 +0000
+Message-ID: <52434.c447835601@nixpkgs.nixlore.dev>
+In-Reply-To: <52434@nixpkgs.nixlore.dev>
+References: <52434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52266#issuecomment-447827325
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52434#issuecomment-447835601
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should go to staging together with #52240.
+Removing this dependency manually leaves a number of other issues, e.g. qtwebengine doesn't compile, so this may be nontrivial.
