@@ -1,16 +1,17 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Mon, 17 Dec 2018 18:30:46 +0000
-Message-ID: <52439.c447949178@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Mon, 17 Dec 2018 18:33:28 +0000
+Message-ID: <52379.c447950058@nixpkgs.nixlore.dev>
+In-Reply-To: <52379@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-447949178
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-447950058
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 What has openblas to do with haskell compilation?
-Does GHC use linear algebra for compilation?
+It's because it is called from the top-level; `newScope` per se is used, say, in `winePackages`.
+
+Or maybe it should just be called a top-level `tesseract-unwrapped` — see, for example, `weechat`
