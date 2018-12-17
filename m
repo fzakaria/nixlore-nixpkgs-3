@@ -1,39 +1,54 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] libaom: go back to building libraries however upstream decides
-Date: Mon, 17 Dec 2018 16:05:18 +0000
-Message-ID: <52444.patch.d349cfee8838@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] ffmpeg-full: use cf-private to fix Darwin build
+Date: Mon, 17 Dec 2018 16:05:19 +0000
+Message-ID: <52444.patch.471804736d21@nixpkgs.nixlore.dev>
 In-Reply-To: <52444@nixpkgs.nixlore.dev>
 References: <52444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444/commits/d349cfee88384b4cc353dba8d1154f230520bcc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444/commits/471804736d2187b41b3e49cdefa1dadf11b423ed
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presently this means static, instead of the shared we started
-building after a recent change (my blame).
-
-Darwin build breaks with this,
-and it was introduced on a whim so instead of making this
-platform-specific, go back to how things were previously.
 ---
- pkgs/development/libraries/libaom/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/libraries/ffmpeg-full/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
-index 43916d27d24f..6ce84bef15e4 100644
---- a/pkgs/development/libraries/libaom/default.nix
-+++ b/pkgs/development/libraries/libaom/default.nix
-@@ -14,10 +14,6 @@ stdenv.mkDerivation rec {
-     yasm perl cmake pkgconfig python3
-   ];
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index d20d7a9e6b25..202ca502d688 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -140,7 +140,7 @@
+  *  Darwin frameworks
+  */
+ , Cocoa, CoreAudio, CoreServices, AVFoundation, MediaToolbox
+-, VideoDecodeAcceleration, CF
++, VideoDecodeAcceleration, cf-private
+ }:
  
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
--  ];
--
-   preConfigure = ''
-     # build uses `git describe` to set the build version
-     cat > $NIX_BUILD_TOP/git << "EOF"
+ /* Maintainer notes:
+@@ -434,7 +434,7 @@ stdenv.mkDerivation rec {
+     FILES+=($(ls $out/lib/*.dylib))
+     for f in ''${FILES[@]}; do
+       if [ ! -h "$f" ]; then
+-        install_name_tool -change ${CF}/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation "$f"
++        install_name_tool -change ${cf-private}/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation "$f"
+       fi
+     done
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d0ccf05902d1..5170802e046a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9731,7 +9731,7 @@ in
+     vid-stab = if stdenv.isDarwin then null else vid-stab;
+     x265 = if stdenv.isDarwin then null else x265;
+     xavs = if stdenv.isDarwin then null else xavs;
+-    inherit (darwin) CF;
++    inherit (darwin) cf-private;
+     inherit (darwin.apple_sdk.frameworks)
+       Cocoa CoreServices CoreAudio AVFoundation MediaToolbox
+       VideoDecodeAcceleration;
