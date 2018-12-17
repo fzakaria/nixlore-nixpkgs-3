@@ -1,15 +1,21 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "mboes" <mboes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kodi: support aarch64
-Date: Mon, 17 Dec 2018 22:18:59 +0000
-Message-ID: <52263.c448020398@nixpkgs.nixlore.dev>
-In-Reply-To: <52263@nixpkgs.nixlore.dev>
-References: <52263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bazel: fix sandbox execution
+Date: Mon, 17 Dec 2018 22:23:04 +0000
+Message-ID: <52456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52263#issuecomment-448020398
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52456
+X-GitHub-Login: mboes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged adoptopenjdk binary for aarch64 builds in #52454.
+Bazel runs actions in a sandbox by default on Darwin and Linux.
+However, the sandboxing was always and *silently* disabled previously,
+because a Bazel feature test was always failing. The feature test
+involved running `/bin/true` inside a sandbox. But on NixOS,
+`/bin/true` does not exist...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52456
+base-commit: 54d1529269bdfc792b9eef68f1f6eea3b5e6b860
