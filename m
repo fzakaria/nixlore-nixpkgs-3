@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2018.11.18 -> 2018.12.17
-Date: Mon, 17 Dec 2018 22:36:59 +0000
-Message-ID: <52452.merged.1545086219@nixpkgs.nixlore.dev>
-In-Reply-To: <52452@nixpkgs.nixlore.dev>
-References: <52452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Mon, 17 Dec 2018 22:38:14 +0000
+Message-ID: <52379.c448025729@nixpkgs.nixlore.dev>
+In-Reply-To: <52379@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52452
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448025729
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d186571653924999f276de6bcff7f502faaec03f.
+>  not sure if using unwrapped (or `tesseract.tesseract`) is better for the public interface
+
+In the latest update I've settled for `tesseract.tesseractBase`.
+
+I'm reasonably happy with what we have now. What do you think?
