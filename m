@@ -1,17 +1,17 @@
-From: "d12frosted" <d12frosted@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: login manager (slim, lightdm) does not start the window manager
-Date: Sun, 16 Dec 2018 18:57:30 +0000
-Message-ID: <25068.c447667004@nixpkgs.nixlore.dev>
-In-Reply-To: <25068@nixpkgs.nixlore.dev>
-References: <25068@nixpkgs.nixlore.dev>
+Subject: Re: nix-env and nixpkgs/config.nix matches no derivations
+Date: Mon, 17 Dec 2018 01:41:51 +0000
+Message-ID: <25474.c447698246@nixpkgs.nixlore.dev>
+In-Reply-To: <25474@nixpkgs.nixlore.dev>
+References: <25474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25068#issuecomment-447667004
-X-GitHub-Login: d12frosted
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25474#issuecomment-447698246
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still experience it on `18.09`. The workaround with `.xsession` file works.
+In this this case I think an [overlay](https://nixos.org/nixpkgs/manual/#chap-overlays) would handle the problem quite well.
 
-`.xsession-errors` says that Window manager `xterm` not found. Though my window manager is `xmonad`.
+Closing as this kind of questions would be better-located on the [discourse](https://discourse.nixos.org/), feel free to open a thread there if this answer doesn't work for you!
