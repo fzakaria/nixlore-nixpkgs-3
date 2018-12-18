@@ -1,26 +1,18 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Tue, 18 Dec 2018 15:50:39 +0000
-Message-ID: <52439.c448267693@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-google-auth: use python36 (#52445)
+Date: Tue, 18 Dec 2018 15:54:20 +0000
+Message-ID: <52470.c448269123@nixpkgs.nixlore.dev>
+In-Reply-To: <52470@nixpkgs.nixlore.dev>
+References: <52470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-448267693
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52470#issuecomment-448269123
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm trying now with `openblas-0.3.4`.
+What's happening here is that [`keyring` wants `secretstorage 2.x.x` when python is older than 3.5](https://github.com/jaraco/keyring/blob/1b8ab570b2b392f253d004bf325c7e6013d40f95/setup.cfg#L38).
+python 3.5 is a requirement for  `secretstorage 3.x.x`.
 
-Doesn't help: The tests hang for 15 hours already at 100% CPU, `strace` shows a loop of:
-
-```
-[pid  8658] rt_sigreturn({mask=[]})     = 64
-[pid  8658] --- SIGSEGV {si_signo=SIGSEGV, si_code=SI_KERNEL, si_addr=0} ---
-[pid  8658] rt_sigreturn({mask=[]})     = 64
-[pid  8658] --- SIGSEGV {si_signo=SIGSEGV, si_code=SI_KERNEL, si_addr=0} ---
-[pid  8658] rt_sigreturn({mask=[]})     = 64
-[pid  8658] --- SIGSEGV {si_signo=SIGSEGV, si_code=SI_KERNEL, si_addr=0} ---
-```
+Since we can't mix another version of `secretstorage` into nixpkgs, this is the appropriate fix :+1:
