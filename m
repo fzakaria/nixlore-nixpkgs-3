@@ -1,30 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault in Setup when building Haskell packages
-Date: Tue, 18 Dec 2018 20:35:45 +0000
-Message-ID: <52439.c448361074@nixpkgs.nixlore.dev>
-In-Reply-To: <52439@nixpkgs.nixlore.dev>
-References: <52439@nixpkgs.nixlore.dev>
+Subject: Re: Zoom is broken after update (channel 18.09 AND unstable)
+Date: Tue, 18 Dec 2018 20:38:07 +0000
+Message-ID: <52498.c448361780@nixpkgs.nixlore.dev>
+In-Reply-To: <52498@nixpkgs.nixlore.dev>
+References: <52498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-448361074
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52498#issuecomment-448361780
+X-GitHub-Login: svalaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsurprisingly disabling `openblas` in `opencv3` gets rids of the segfault. It does fail on the `libgomp` error that @nh2 reported earlier:
-
-```
-$ cd haskell-opencv
-$ nix-build -E \
-  "let pkgs = import ./. {}; \
-   in pkgs.haskellPackages.opencv.override { \
-     opencv3 = pkgs.opencv3.override { \
-       enableOpenblas = false; \
-     }; \
-   }"
-...
-    Feature Detection
-      houghLinesP:
-libgomp: Out of memory allocating 927712937064 bytes
-```
+tried with older kernel - the same
