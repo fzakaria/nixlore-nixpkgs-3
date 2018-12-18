@@ -1,15 +1,30 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: 2.25 -> 2.26
-Date: Tue, 18 Dec 2018 20:33:17 +0000
-Message-ID: <52228.merged.1545165197@nixpkgs.nixlore.dev>
-In-Reply-To: <52228@nixpkgs.nixlore.dev>
-References: <52228@nixpkgs.nixlore.dev>
+Subject: Re: Segfault in Setup when building Haskell packages
+Date: Tue, 18 Dec 2018 20:35:45 +0000
+Message-ID: <52439.c448361074@nixpkgs.nixlore.dev>
+In-Reply-To: <52439@nixpkgs.nixlore.dev>
+References: <52439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52228
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-448361074
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cbf9402574a51b27b64a2fc1c731b0df6ee7f464.
+Unsurprisingly disabling `openblas` in `opencv3` gets rids of the segfault. It does fail on the `libgomp` error that @nh2 reported earlier:
+
+```
+$ cd haskell-opencv
+$ nix-build -E \
+  "let pkgs = import ./. {}; \
+   in pkgs.haskellPackages.opencv.override { \
+     opencv3 = pkgs.opencv3.override { \
+       enableOpenblas = false; \
+     }; \
+   }"
+...
+    Feature Detection
+      houghLinesP:
+libgomp: Out of memory allocating 927712937064 bytes
+```
