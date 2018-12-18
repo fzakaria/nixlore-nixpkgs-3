@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heaptrack: wrap GUI for QT plugins
-Date: Tue, 18 Dec 2018 11:10:06 +0000
-Message-ID: <51597.rc242495345@nixpkgs.nixlore.dev>
-In-Reply-To: <51597.rc241568782@nixpkgs.nixlore.dev>
-References: <51597@nixpkgs.nixlore.dev> <51597.rc241568782@nixpkgs.nixlore.dev>
+Subject: Re: error: value is null while a set was expected, at pkgs/top-level/default.nix:63:5 (when nixops deploy)
+Date: Tue, 18 Dec 2018 11:44:08 +0000
+Message-ID: <51858.c448193197@nixpkgs.nixlore.dev>
+In-Reply-To: <51858@nixpkgs.nixlore.dev>
+References: <51858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597#discussion_r242495345
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51858#issuecomment-448193197
+X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/profiling/heaptrack/default.nix b/pkgs/development/tools/profiling/heaptrack/default.nix
-> @@ -17,10 +17,14 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = [
-> -    zlib boost libunwind elfutils sparsehash
-> +    zlib boost libunwind elfutils sparsehash makeWrapper
->      qtbase kio kitemmodels threadweaver kconfigwidgets kcoreaddons kdiagram
->    ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/heaptrack_gui --set QT_PLUGIN_PATH ${qtbase}/${qtbase.qtPluginPrefix}
+Based on `nixops deploy --show-trace`, pinpointed to issue to `config` being `null` in `pkgs/top-level/default.nix`:63, so set intersection fails.
 
-This seems a such a fix: https://github.com/NixOS/nixpkgs/pull/44047
+I'm not sure what I'm doing, but replaced `config` with `(if config == null then {} else config)` and it got further.
+
+```
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index dcd443a1c29..2f41b0a27ca 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -60,7 +60,7 @@ in let
+   localSystem = lib.systems.elaborate (
+     # Allow setting the platform in the config file. This take precedence over
+     # the inferred platform, but not over an explicitly passed-in one.
+-    builtins.intersectAttrs { platform = null; } config
++    builtins.intersectAttrs { platform = null; } (if config == null then {} else config)
+     // args.localSystem);
+```
+
+You can checkout `nixpkgs-channel`'s `nixos-unstable` branch, apply the patch, and do `NIX_PATH=nixpkgs=/path/to/my/nixpkgs-channels nixops deploy`.
