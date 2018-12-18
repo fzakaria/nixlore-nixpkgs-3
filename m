@@ -1,43 +1,27 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeroad: fix build with spidermonkey-38.8.0
-Date: Tue, 18 Dec 2018 11:15:54 +0000
-Message-ID: <52472.patch.4f4fff275a44@nixpkgs.nixlore.dev>
-In-Reply-To: <52472@nixpkgs.nixlore.dev>
-References: <52472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Tue, 18 Dec 2018 11:17:18 +0000
+Message-ID: <52379.rc242497445@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc242479675@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc242479675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52472/commits/4f4fff275a44d6c7bd172ebb252408c48fcdeab8
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242497445
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/0ad/game.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+> @@ -1,67 +1,80 @@
+> [...]
+> +        for lang in $tessdata; do
+> +          ln -s $lang $out/share/tessdata/''${lang#/nix/store*-}
+> +        done
+> +      fi
+> +    '';
+> +  });
+> +
+> +  tesseract = (if enableLanguages == [] then tesseractBase else tesseractWithData) // passthru;
 
-diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
-index d05f19d3171c..ab9ffd0470b6 100644
---- a/pkgs/games/0ad/game.nix
-+++ b/pkgs/games/0ad/game.nix
-@@ -33,11 +33,15 @@ stdenv.mkDerivation rec {
-     "-I${SDL2}/include/SDL2"
-   ];
- 
--  patches = [ ./rootdir_env.patch ];
--
--  postPatch = ''
--    sed -i 's/MOZJS_MINOR_VERSION/false \&\& MOZJS_MINOR_VERSION/' source/scriptinterface/ScriptTypes.h
--  '';
-+  patches = [
-+    ./rootdir_env.patch
-+    # Fixes build with spidermonkey-38.8.0, includes the minor version check:
-+    # https://src.fedoraproject.org/rpms/0ad/c/26dc1657f6e3c0ad9f1180ca38cd79b933ef0c8b
-+    (fetchurl {
-+      url = https://src.fedoraproject.org/rpms/0ad/raw/26dc1657f6e3c0ad9f1180ca38cd79b933ef0c8b/f/0ad-mozjs-incompatible.patch;
-+      sha256 = "1rzpaalcrzihsgvlk3nqd87n2kxjldlwvb3qp5fcd5ffzr6k90wa";
-+    })
-+  ];
- 
-   configurePhase = ''
-     # Delete shipped libraries which we don't need.
+Ah right, there a normal override is donw
