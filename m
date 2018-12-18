@@ -1,27 +1,35 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] love_11: 11.1 -> 11.2
-Date: Tue, 18 Dec 2018 15:30:58 +0000
-Message-ID: <52207.c448260476@nixpkgs.nixlore.dev>
-In-Reply-To: <52207@nixpkgs.nixlore.dev>
-References: <52207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libinput: 1.12.3 -> 1.12.4
+Date: Tue, 18 Dec 2018 15:36:54 +0000
+Message-ID: <52487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52207#issuecomment-448260476
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52487
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the problem might be with `nix-prefetch-url` and not them changing the source. Can anyone else confirm this output using https://github.com/NixOS/nixpkgs/commit/5256cb8353c120e7507aecb579ec60441fa9bfa9?
+###### Motivation for this change
 
-```
-[ryantm@home1:~/p/nixpkgs]$ nix-build -A love_11.src
-these paths will be fetched (2.64 MiB download, 14.25 MiB unpacked):
-  /nix/store/fg2hz90z5bc773gpsx4gfxn3l6fl66nw-source
-copying path '/nix/store/fg2hz90z5bc773gpsx4gfxn3l6fl66nw-source' from 'https://cache.nixos.org'...
-/nix/store/fg2hz90z5bc773gpsx4gfxn3l6fl66nw-source
-[ryantm@home1:~/p/nixpkgs]$ nix-prefetch-url -A love_11.src
-unpacking...
-path is '/nix/store/5v19bw7fggsfd3jx38qdl7i0xw3gy2mg-source'
-0bp22mzkjy48gncj5vm9b7whzrggcbs5pd4cnb6k8jpl9j02dhdv
-```
+https://lists.freedesktop.org/archives/wayland-devel/2018-December/039782.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52487
+base-commit: fcce28f1af9e89cbce9d0c32899af25240c1d751
