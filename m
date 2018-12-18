@@ -1,53 +1,34 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luigi: enable local modules discovery
-Date: Tue, 18 Dec 2018 13:23:13 +0000
-Message-ID: <51901.c448219319@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 14:17:34 +0000
+Message-ID: <51901.c448235302@nixpkgs.nixlore.dev>
 In-Reply-To: <51901@nixpkgs.nixlore.dev>
 References: <51901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901#issuecomment-448219319
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901#issuecomment-448235302
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your point makes sense. However, the experience of an oblivious newcomer is
-that one of "copy pasting command line examples from the official
-documentation" doesn't work. What's a worse trade-off?
+Indeed, one of the greatest strengths of NixPkg is that things tend to "just
+work", because the higher level of purity allows us to test more faithfully and
+reproduce environments consistently across machines -- so I'm all for changes
+that make the out-of-the-box experience more seamless.
 
-Can we expose the impure version by default and allow the previous version
-to be enabled with a flag, for example?
+In this particular case, though, it appears that the command does not "just
+work" for the official examples, either, and fails in this same way:
 
-On Tue, Dec 18, 2018, 8:15 PM Benjamin Hipple <notifications@github.com
-wrote:
+- https://github.com/spotify/luigi/issues/1321
+- https://github.com/spotify/luigi/pull/1662/files
+- https://stackoverflow.com/questions/42843544/running-luigi-task-from-cmd-no-module-named-tasks
 
-> *@bhipple* commented on this pull request.
-> ------------------------------
->
-> In pkgs/applications/networking/cluster/luigi/default.nix
-> <https://github.com/NixOS/nixpkgs/pull/51901#discussion_r242531516>:
->
-> > @@ -19,6 +19,9 @@ python3Packages.buildPythonApplication rec {
->    # Requires tox, hadoop, and google cloud
->    doCheck = false;
->
-> +  # This enables accessing modules stored in cwd
-> +  makeWrapperArgs = ["--prefix PYTHONPATH . :"];
->
-> At first glance this approach seems a little impure. If you're testing
-> user-provided python modules in dev shouldn't you set PYTHONPATH on your
-> own to your own modules, rather than have all invocations of luigi add .,
-> wherever that may be? Once you have your module ready to go to production,
-> it seems like the best way might be to package it properly and add it as a
-> dependency of luigi (perhaps via an extra plugins attribute), as we do for
-> things like git plugins?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/51901#pullrequestreview-186061310>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAABxHTpy3WhWtXKmbm_1LsdqRXL19Lzks5u6OqNgaJpZM4ZPBdO>
-> .
->
+Given that the upstream docs tell users to set `PYTHONPATH` themselves when
+working with local modules and examples, it seems like we should stay consistent
+with them? Even if we make no code changes I think we should at least leave a
+comment in the luigi/defalt.nix explaining how to load your own user modules.
+
+Coincidentally, I'm working on a very similar PR (#51597), but the contrast
+there is that the binary always depends on those modules at runtime, and those
+modules are other NixPkgs. (This'll eventually be fixed by #44047.)
