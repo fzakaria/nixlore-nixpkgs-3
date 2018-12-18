@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Tue, 18 Dec 2018 10:43:03 +0000
-Message-ID: <52379.rc242486620@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 10:43:54 +0000
+Message-ID: <52379.rc242486918@nixpkgs.nixlore.dev>
 In-Reply-To: <52379.rc242479675@nixpkgs.nixlore.dev>
 References: <52379@nixpkgs.nixlore.dev> <52379.rc242479675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242486620
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242486918
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  tesseract = (if enableLanguages == [] then tesseractBase else tesseractWithData) // passthru;
 
-I am not sure what is the value of `k2pdf.tesseract_modded.tesseractBase`, but I guess it is not supposed to be accessible from outside anyway.
+Ah, you mean `tesseract.overrideAttrs (_: { tesseractBase = … })`.
+Sure, that won't work. That's what I meant by "`tessdata` and `tesseractBase` are attrs of `tesseractWithData` purely for the nix to builder env variable conversion".
