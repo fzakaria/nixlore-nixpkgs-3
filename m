@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haproxy: 1.8.13 -> 1.8.14
-Date: Tue, 18 Dec 2018 12:22:05 +0000
-Message-ID: <52478.patch.49aabfa88de9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haproxy: 1.8.14 -> 1.8.15
+Date: Tue, 18 Dec 2018 12:22:06 +0000
+Message-ID: <52478.patch.ce6719d3e6ae@nixpkgs.nixlore.dev>
 In-Reply-To: <52478@nixpkgs.nixlore.dev>
 References: <52478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52478/commits/49aabfa88de90ac604b215acb6fa8752dc323ab8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52478/commits/ce6719d3e6aede7e41d1eaf2597232e8f8aab31c
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/haproxy/versions
 
-(cherry picked from commit 365dad81f8468d9f5081111600055b9dfcff686b)
+(cherry picked from commit 44482c54ff9212808a541dee028e7328494f53b2)
 ---
  pkgs/tools/networking/haproxy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-index 8f72976d7dce..381489cc4360 100644
+index 381489cc4360..785c22ff4f8d 100644
 --- a/pkgs/tools/networking/haproxy/default.nix
 +++ b/pkgs/tools/networking/haproxy/default.nix
 @@ -9,12 +9,12 @@ assert usePcre -> pcre != null;
  
  stdenv.mkDerivation rec {
    pname = "haproxy";
--  version = "1.8.13";
-+  version = "1.8.14";
+-  version = "1.8.14";
++  version = "1.8.15";
    name = "${pname}-${version}";
  
    src = fetchurl {
      url = "https://www.haproxy.org/download/${stdenv.lib.versions.majorMinor version}/src/${name}.tar.gz";
--    sha256 = "2bf5dafbb5f1530c0e67ab63666565de948591f8e0ee2a1d3c84c45e738220f1";
-+    sha256 = "1przpp8xp2ygcklz4ypnm6z56nb73ydwksm3yy5fb1dyg0jl0zmi";
+-    sha256 = "1przpp8xp2ygcklz4ypnm6z56nb73ydwksm3yy5fb1dyg0jl0zmi";
++    sha256 = "0cm008i7cz4gq0j7wxmpyzvwfcrmmck5ix34is5xxms624pqc4vi";
    };
  
    buildInputs = [ openssl zlib ]
