@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Few fixes for Prosody service
-Date: Mon, 17 Dec 2018 00:04:44 +0000
-Message-ID: <40302.closed.1545005084@nixpkgs.nixlore.dev>
-In-Reply-To: <40302@nixpkgs.nixlore.dev>
-References: <40302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pypy: 5.10.0 -> 6.0.0
+Date: Tue, 18 Dec 2018 20:35:39 +0000
+Message-ID: <40459.merged.1545165339@nixpkgs.nixlore.dev>
+In-Reply-To: <40459@nixpkgs.nixlore.dev>
+References: <40459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40302
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40459
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ab9c602fd4cff166f9b3b2cba56807d10af2414e.
