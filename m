@@ -1,38 +1,47 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] hwloc: 1.11.10 -> 1.11.12
-Date: Tue, 18 Dec 2018 11:48:02 +0000
-Message-ID: <52473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwloc: 1.11.10 -> 1.11.12
+Date: Tue, 18 Dec 2018 11:48:03 +0000
+Message-ID: <52473.patch.d34d2b19587c@nixpkgs.nixlore.dev>
+In-Reply-To: <52473@nixpkgs.nixlore.dev>
+References: <52473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52473/commits/d34d2b19587c5ac9a7ea7ab986b1f773988c8759
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream bugfix release. Release notes: https://www.mail-archive.com/hwloc-announce@lists.open-mpi.org/msg00121.html
-
 additionally, refactor version string and download link to make it
 comatible with automatic updates as in
-ac85a1ec47352806d803c392186abe4362e824cd/#52360 (thanks @markuskowa)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+ac85a1ec47352806d803c392186abe4362e824cd (thanks @markuskowa)
 ---
+ pkgs/development/libraries/hwloc/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52473
-base-commit: 2a0f4d2d502d8c83e03ea3230f8f085a161e6376
+diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
+index 90a16bcf7f94..612d0edf684b 100644
+--- a/pkgs/development/libraries/hwloc/default.nix
++++ b/pkgs/development/libraries/hwloc/default.nix
+@@ -6,12 +6,17 @@ assert x11Support -> libX11 != null && cairo != null;
+ 
+ with stdenv.lib;
+ 
+-stdenv.mkDerivation rec {
+-  name = "hwloc-1.11.10";
++let
++  version = "1.11.12";
++  versmm = versions.major version + "." + versions.minor version;
++  name = "hwloc-${version}";
++
++in stdenv.mkDerivation {
++  inherit name;
+ 
+   src = fetchurl {
+-    url = "http://www.open-mpi.org/software/hwloc/v1.11/downloads/${name}.tar.bz2";
+-    sha256 = "1ryibcng40xcq22lsj85fn2vcvrksdx9rr3wwxpq8dw37lw0is1b";
++    url = "http://www.open-mpi.org/software/hwloc/v${versmm}/downloads/${name}.tar.bz2";
++    sha256 = "0za1b9lvrm3rhn0lrxja5f64r0aq1qs4m0pxn1ji2mbi8ndppyyx";
+   };
+ 
+   configureFlags = [
