@@ -1,33 +1,23 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: value is null while a set was expected, at pkgs/top-level/default.nix:63:5 (when nixops deploy)
-Date: Tue, 18 Dec 2018 11:44:08 +0000
-Message-ID: <51858.c448193197@nixpkgs.nixlore.dev>
-In-Reply-To: <51858@nixpkgs.nixlore.dev>
-References: <51858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luigi: enable local modules discovery
+Date: Tue, 18 Dec 2018 13:15:53 +0000
+Message-ID: <51901.rc242531516@nixpkgs.nixlore.dev>
+In-Reply-To: <51901.patch.a84a457f62a8@nixpkgs.nixlore.dev>
+References: <51901@nixpkgs.nixlore.dev> <51901.patch.a84a457f62a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51858#issuecomment-448193197
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901#discussion_r242531516
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on `nixops deploy --show-trace`, pinpointed to issue to `config` being `null` in `pkgs/top-level/default.nix`:63, so set intersection fails.
+> diff --git a/pkgs/applications/networking/cluster/luigi/default.nix b/pkgs/applications/networking/cluster/luigi/default.nix
+> @@ -19,6 +19,9 @@ python3Packages.buildPythonApplication rec {
+>    # Requires tox, hadoop, and google cloud
+>    doCheck = false;
+>  
+> +  # This enables accessing modules stored in cwd
+> +  makeWrapperArgs = ["--prefix PYTHONPATH . :"];
 
-I'm not sure what I'm doing, but replaced `config` with `(if config == null then {} else config)` and it got further.
-
-```
-diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index dcd443a1c29..2f41b0a27ca 100644
---- a/pkgs/top-level/default.nix
-+++ b/pkgs/top-level/default.nix
-@@ -60,7 +60,7 @@ in let
-   localSystem = lib.systems.elaborate (
-     # Allow setting the platform in the config file. This take precedence over
-     # the inferred platform, but not over an explicitly passed-in one.
--    builtins.intersectAttrs { platform = null; } config
-+    builtins.intersectAttrs { platform = null; } (if config == null then {} else config)
-     // args.localSystem);
-```
-
-You can checkout `nixpkgs-channel`'s `nixos-unstable` branch, apply the patch, and do `NIX_PATH=nixpkgs=/path/to/my/nixpkgs-channels nixops deploy`.
+At first glance this approach seems a little impure.  If you're testing user-provided python modules in dev shouldn't you set PYTHONPATH on your own to your own modules, rather than have all invocations of `luigi` add `.`, wherever that may be?  Once you have your module ready to go to production, it seems like the best way might be to package it properly and add it as a dependency of luigi (perhaps via an extra plugins attribute), as we do for things like git plugins?
