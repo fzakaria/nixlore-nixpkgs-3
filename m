@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fwup: 1.2.5 -> 1.2.6
-Date: Tue, 18 Dec 2018 12:07:30 +0000
-Message-ID: <52475.patch.4422afe5099e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fwup: 1.2.6 -> 1.2.7
+Date: Tue, 18 Dec 2018 12:07:31 +0000
+Message-ID: <52475.patch.5b05a5cec1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <52475@nixpkgs.nixlore.dev>
 References: <52475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52475/commits/4422afe5099e8286da7df637a004500b88c6f695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52475/commits/5b05a5cec1f7452b87f87991296eeb4d9d847a9f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/fwup/versions
 
-(cherry picked from commit 0a387d40e1924e128ca8ec5a521e23415ecbda10)
+(cherry picked from commit 9be286ecb7aea4751a8a853e7a561176c2f7c60f)
 ---
  pkgs/tools/misc/fwup/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
-index 97eedd9be25e..160ea2faab61 100644
+index 160ea2faab61..4a95563b2ecd 100644
 --- a/pkgs/tools/misc/fwup/default.nix
 +++ b/pkgs/tools/misc/fwup/default.nix
 @@ -4,13 +4,13 @@
  
  stdenv.mkDerivation rec {
    name = "fwup-${version}";
--  version = "1.2.5";
-+  version = "1.2.6";
+-  version = "1.2.6";
++  version = "1.2.7";
  
    src = fetchFromGitHub {
      owner = "fhunleth";
      repo = "fwup";
      rev = "v${version}";
--    sha256 = "0kraip4lr3fvcxvvq1dwjw7fyzs6bcjg14xn0g52985krxxn5pdc";
-+    sha256 = "1rbpa0dcm9w1anz2bhcpmj2b678807s8j43zzkbkwh71aymfwr14";
+-    sha256 = "1rbpa0dcm9w1anz2bhcpmj2b678807s8j43zzkbkwh71aymfwr14";
++    sha256 = "0r48l5jcb4pxb72ykigmaissm4ikadi7f6lkfma4jnd037w15bnl";
    };
  
    doCheck = true;
