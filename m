@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] squirrel-sql: 3.8.1 -> 3.9.0
-Date: Tue, 18 Dec 2018 10:46:39 +0000
-Message-ID: <52029.rc242487818@nixpkgs.nixlore.dev>
-In-Reply-To: <52029.patch.453cd1759568@nixpkgs.nixlore.dev>
-References: <52029@nixpkgs.nixlore.dev> <52029.patch.453cd1759568@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 11:07:00 +0000
+Message-ID: <52029.rc242494432@nixpkgs.nixlore.dev>
+In-Reply-To: <52029.rc242487818@nixpkgs.nixlore.dev>
+References: <52029@nixpkgs.nixlore.dev> <52029.rc242487818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52029#discussion_r242487818
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52029#discussion_r242494432
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper unzip ];
 > +  buildInputs = [ jre stdenv ];
 
-having `stdenv` there does not serve a purpose.
+Indeed. Will remove.
