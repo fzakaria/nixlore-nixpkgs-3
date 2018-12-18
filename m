@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] heaptrack: wrap GUI for QT plugins
-Date: Tue, 18 Dec 2018 11:08:46 +0000
-Message-ID: <51597.rc242494967@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 11:10:06 +0000
+Message-ID: <51597.rc242495345@nixpkgs.nixlore.dev>
 In-Reply-To: <51597.rc241568782@nixpkgs.nixlore.dev>
 References: <51597@nixpkgs.nixlore.dev> <51597.rc241568782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597#discussion_r242494967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51597#discussion_r242495345
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    wrapProgram $out/bin/heaptrack_gui --set QT_PLUGIN_PATH ${qtbase}/${qtbase.qtPluginPrefix}
 
-Setting `QT_PLUGIN_PATH` will break integration with desktop environments: https://github.com/NixOS/nixpkgs/issues/24256#issuecomment-328349797
-
-This needs to be fixed in a central place.
+This seems a such a fix: https://github.com/NixOS/nixpkgs/pull/44047
