@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Tue, 18 Dec 2018 10:50:38 +0000
-Message-ID: <52379.c448179288@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.10 -> 0.11.11
+Date: Tue, 18 Dec 2018 10:52:36 +0000
+Message-ID: <52459.c448179830@nixpkgs.nixlore.dev>
+In-Reply-To: <52459@nixpkgs.nixlore.dev>
+References: <52459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448179288
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52459#issuecomment-448179830
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build k2pdfopt nixosTests.chromium
+@GrahamcOfBorg build terraform terraform-full terraform_plugins_test terragrunt
