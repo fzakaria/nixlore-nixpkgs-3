@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] hwloc: 1.11.10 -> 1.11.12
-Date: Tue, 18 Dec 2018 13:03:28 +0000
-Message-ID: <52473.merged.1545138208@nixpkgs.nixlore.dev>
-In-Reply-To: <52473@nixpkgs.nixlore.dev>
-References: <52473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.8.2 -> 1.8.3
+Date: Tue, 18 Dec 2018 13:04:19 +0000
+Message-ID: <52474.merged.1545138259@nixpkgs.nixlore.dev>
+In-Reply-To: <52474@nixpkgs.nixlore.dev>
+References: <52474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52474
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as b3b01efca2a65bac1cb004265c0744fea3c91423.
+Merged into release-18.09 as d6104293d78bef87db1e356a18e2c7e6bcc178ec.
