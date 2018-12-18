@@ -1,37 +1,17 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libinput: 1.12.3 -> 1.12.4
-Date: Tue, 18 Dec 2018 15:36:55 +0000
-Message-ID: <52487.patch.435565d58d12@nixpkgs.nixlore.dev>
-In-Reply-To: <52487@nixpkgs.nixlore.dev>
-References: <52487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] love_11: 11.1 -> 11.2
+Date: Tue, 18 Dec 2018 15:38:27 +0000
+Message-ID: <52207.c448263165@nixpkgs.nixlore.dev>
+In-Reply-To: <52207@nixpkgs.nixlore.dev>
+References: <52207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52487/commits/435565d58d12dc04a917329a0008c104808789c0
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52207#issuecomment-448263165
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.freedesktop.org/archives/wayland-devel/2018-December/039782.html
----
- pkgs/development/libraries/libinput/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+>[ryantm@home1:~/p/nixpkgs]$ nix-prefetch-url -A love_11.src
 
-diff --git a/pkgs/development/libraries/libinput/default.nix b/pkgs/development/libraries/libinput/default.nix
-index 09fa16fcf1d2..a1563420630b 100644
---- a/pkgs/development/libraries/libinput/default.nix
-+++ b/pkgs/development/libraries/libinput/default.nix
-@@ -27,11 +27,11 @@ in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "libinput-${version}";
--  version = "1.12.3";
-+  version = "1.12.4";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libinput/${name}.tar.xz";
--    sha256 = "0mg2zqbjcgj0aq7d9nwawvyhx43vakilahrc83hrfyif3a3gyrpj";
-+    sha256 = "1riircgrj002w1sd1053aq9098s6ys99gya0k0crhb9f3ij2kwx4";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
+Wait, does nix-prefetch-url even support fetchFromBitBucket? It might have fetched whatever it could by the provided URL…
