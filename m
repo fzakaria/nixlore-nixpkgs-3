@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] servant: Sphinx is a build-time dependency, for 18.09
-Date: Tue, 18 Dec 2018 22:44:53 +0000
-Message-ID: <52500.merged.1545173093@nixpkgs.nixlore.dev>
-In-Reply-To: <52500@nixpkgs.nixlore.dev>
-References: <52500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotop: 1.5.0 -> 1.7.1
+Date: Tue, 18 Dec 2018 22:57:30 +0000
+Message-ID: <52476.c448403203@nixpkgs.nixlore.dev>
+In-Reply-To: <52476@nixpkgs.nixlore.dev>
+References: <52476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52500
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52476#issuecomment-448403203
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 02f47920b56bd29b55b1578a31377627872bf07b.
+@GrahamcOfBorg build gotop
