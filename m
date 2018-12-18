@@ -1,60 +1,65 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ppxfind: init at 1.2
-Date: Tue, 18 Dec 2018 07:54:25 +0000
-Message-ID: <52467.patch.886dc01fcb8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.ppx_deriving_yojson: 3.1 -> 3.3
+Date: Tue, 18 Dec 2018 07:54:26 +0000
+Message-ID: <52467.patch.56fad30cddd5@nixpkgs.nixlore.dev>
 In-Reply-To: <52467@nixpkgs.nixlore.dev>
 References: <52467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52467/commits/886dc01fcb8cac78d2ff6557aa6c4372401b14de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52467/commits/56fad30cddd5faa09bca8b2acb6db15c976b73fa
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ppxfind/default.nix         | 21 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ppxfind/default.nix
+ .../ppx_deriving_yojson/default.nix           | 25 ++++++++++---------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ppxfind/default.nix b/pkgs/development/ocaml-modules/ppxfind/default.nix
-new file mode 100644
-index 000000000000..ebb592dddd29
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ppxfind/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildDunePackage, fetchurl, ocaml-migrate-parsetree }:
-+
+diff --git a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+index 26fa24d8dc0f..53e8265c3a74 100644
+--- a/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_deriving_yojson/default.nix
+@@ -1,29 +1,30 @@
+-{ stdenv, fetchFromGitHub, ocaml, findlib, ocamlbuild, topkg, cppo
+-, ppx_deriving, yojson, ounit
++{ lib, buildDunePackage, fetchFromGitHub, ppxfind, ounit
++, ppx_deriving, yojson
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "ocaml${ocaml.version}-ppx_deriving_yojson-${version}";
+-  version = "3.1";
 +buildDunePackage rec {
-+	pname = "ppxfind";
-+	version = "1.2";
-+	src = fetchurl {
-+		url = "https://github.com/diml/ppxfind/releases/download/${version}/ppxfind-${version}.tbz";
-+		sha256 = "1687jbgii5w5dvvid3ri2cx006ysv0rrspn8dz8x7ma8615whz2h";
-+	};
++  pname = "ppx_deriving_yojson";
++  version = "3.3";
 +
-+	minimumOCamlVersion = "4.03";
-+
-+	buildInputs = [ ocaml-migrate-parsetree ];
-+
-+	meta = {
-+		homepage = "https://github.com/diml/ppxfind";
-+		description = "ocamlfind ppx tool";
-+		license = lib.licenses.bsd3;
-+		maintainers = [ lib.maintainers.vbgl ];
-+	};
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 9c3e81e3177d..ea2240aa0e42 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -578,6 +578,8 @@ let
-     piqi = callPackage ../development/ocaml-modules/piqi { };
-     piqi-ocaml = callPackage ../development/ocaml-modules/piqi-ocaml { };
++  minimumOCamlVersion = "4.04";
  
-+    ppxfind = callPackage ../development/ocaml-modules/ppxfind { };
-+
-     ppxlib = callPackage ../development/ocaml-modules/ppxlib { };
+   src = fetchFromGitHub {
+     owner = "ocaml-ppx";
+     repo = "ppx_deriving_yojson";
+     rev = "v${version}";
+-    sha256 = "1pwfnq7z60nchba4gnf58918ll11w3gj5i88qhz1p2jm45hxqgnw";
++    sha256 = "1gbfziw03r9azqlsmyn6izrgrf1xc30s88jgdany1kblpgq41rsz";
+   };
  
-     psmt2-frontend = callPackage ../development/ocaml-modules/psmt2-frontend { };
+-  buildInputs = [ ocaml findlib ocamlbuild cppo ounit ];
++  buildInputs = [ ppxfind ounit ];
+ 
+   propagatedBuildInputs = [ ppx_deriving yojson ];
+ 
+-  inherit (topkg) installPhase;
++  doCheck = true;
+ 
+   meta = {
+-    description = "A Yojson codec generator for OCaml >= 4.02.";
++    description = "A Yojson codec generator for OCaml >= 4.04";
+     inherit (src.meta) homepage;
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = [ stdenv.lib.maintainers.vbgl ];
+-    inherit (ocaml.meta) platforms;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
+   };
+ }
