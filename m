@@ -1,13 +1,13 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Tue, 18 Dec 2018 10:39:07 +0000
-Message-ID: <52379.rc242485375@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 10:43:03 +0000
+Message-ID: <52379.rc242486620@nixpkgs.nixlore.dev>
 In-Reply-To: <52379.rc242479675@nixpkgs.nixlore.dev>
 References: <52379@nixpkgs.nixlore.dev> <52379.rc242479675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242485375
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242486620
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  tesseract = (if enableLanguages == [] then tesseractBase else tesseractWithData) // passthru;
 
-You mean that `pkgs.tesseract.tesseractBase.tesseractLanguages` doesn't work?
-That could be fixed by 
-```
-passthru = { inherit (tesseractBase // passthru) tesseractLanguages tessdata; };
-```
-If you meant something else, could you give a short example?
+I am not sure what is the value of `k2pdf.tesseract_modded.tesseractBase`, but I guess it is not supposed to be accessible from outside anyway.
