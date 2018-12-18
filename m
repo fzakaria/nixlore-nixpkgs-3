@@ -1,13 +1,13 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introduce hardware/bladeRF module
-Date: Sun, 16 Dec 2018 02:15:31 +0000
-Message-ID: <47297.rc241965811@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 08:11:41 +0000
+Message-ID: <47297.rc242438311@nixpkgs.nixlore.dev>
 In-Reply-To: <47297.rc235697936@nixpkgs.nixlore.dev>
 References: <47297@nixpkgs.nixlore.dev> <47297.rc235697936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47297#discussion_r241965811
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47297#discussion_r242438311
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    # Let us avoid nettools as a dependency.
 >    patchPhase = ''
 
-@greydot Could you handle this comment? It should (hopefully) fix the darwin build :)
+@Ekleog done. Sorry for the delay.
