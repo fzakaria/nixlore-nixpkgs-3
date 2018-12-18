@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fswatch: 1.12.0 -> 1.13.0
-Date: Tue, 18 Dec 2018 12:59:24 +0000
-Message-ID: <52482.patch.aceb0f90d3ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fswatch: 1.13.0 -> 1.14.0
+Date: Tue, 18 Dec 2018 12:59:25 +0000
+Message-ID: <52482.patch.7cf11fc0f7df@nixpkgs.nixlore.dev>
 In-Reply-To: <52482@nixpkgs.nixlore.dev>
 References: <52482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52482/commits/aceb0f90d3ea1d2a2446c64c11e428178f29f73e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52482/commits/7cf11fc0f7df8befb6b8ddcb915e6497f5bdd9d4
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/fswatch/versions
 
-(cherry picked from commit e7c2c5784fa06a0bf5a67b698a591712db869b65)
+(cherry picked from commit 2cbaaa55d53584be24a1a3c6e543d64599530b18)
 ---
  pkgs/development/tools/misc/fswatch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/fswatch/default.nix b/pkgs/development/tools/misc/fswatch/default.nix
-index a1f33fdfc9e7..0e8e0116a8b0 100644
+index 0e8e0116a8b0..0e4af1348902 100644
 --- a/pkgs/development/tools/misc/fswatch/default.nix
 +++ b/pkgs/development/tools/misc/fswatch/default.nix
 @@ -10,13 +10,13 @@
  
  stdenv.mkDerivation rec {
    name = "fswatch-${version}";
--  version = "1.12.0";
-+  version = "1.13.0";
+-  version = "1.13.0";
++  version = "1.14.0";
  
    src = fetchFromGitHub {
      owner = "emcrisostomo";
      repo = "fswatch";
      rev = version;
--    sha256 = "16f3g6s79gs1sp2ra3cka4c5mf5b557cx697bwcdfgj6r19ni5j7";
-+    sha256 = "18nrp2l1rzrhnw4p6d9r6jaxkkvxkiahvahgws2j00q623v0f3ij";
+-    sha256 = "18nrp2l1rzrhnw4p6d9r6jaxkkvxkiahvahgws2j00q623v0f3ij";
++    sha256 = "1d1fvm36qgh6a5j9v24wai61d297pvzxr14jngjlhh4i474ff21i";
    };
  
    nativeBuildInputs = [ autoreconfHook ];
