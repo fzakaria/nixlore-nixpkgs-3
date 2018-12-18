@@ -1,15 +1,15 @@
-From: "svalaskevicius" <svalaskevicius@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zoom is broken after update (channel 18.09 AND unstable)
-Date: Tue, 18 Dec 2018 20:18:20 +0000
-Message-ID: <52498.c448356024@nixpkgs.nixlore.dev>
-In-Reply-To: <52498@nixpkgs.nixlore.dev>
-References: <52498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmediainfo: 18.08.1 -> 18.12
+Date: Tue, 18 Dec 2018 20:26:09 +0000
+Message-ID: <52209.c448358207@nixpkgs.nixlore.dev>
+In-Reply-To: <52209@nixpkgs.nixlore.dev>
+References: <52209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52498#issuecomment-448356024
-X-GitHub-Login: svalaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52209#issuecomment-448358207
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tried running old zoom versions from the nix store, all result in the same screenshot, however the older ones don't have the "Assert failed: !g_pConfUI." line - so I guess it's not the cause
+@GrahamcOfBorg build lidarr mediainfo mediainfo-gui python27Packages.pymediainfo python37Packages.pymediainfo radarr rapid-photo-downloader sonarr ultrastar-manager ums
