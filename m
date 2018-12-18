@@ -1,27 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "lucasimi" <lucasimi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llpp: 2018-03-02 -> 30
-Date: Tue, 18 Dec 2018 07:34:34 +0000
-Message-ID: <51313.rc242430666@nixpkgs.nixlore.dev>
-In-Reply-To: <51313.rc242394904@nixpkgs.nixlore.dev>
-References: <51313@nixpkgs.nixlore.dev> <51313.rc242394904@nixpkgs.nixlore.dev>
+Subject: Re: Dropbox fails to start since update 62.4.103
+Date: Tue, 18 Dec 2018 08:07:31 +0000
+Message-ID: <51468.closed.1545120451@nixpkgs.nixlore.dev>
+In-Reply-To: <51468@nixpkgs.nixlore.dev>
+References: <51468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51313#discussion_r242430666
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51468
+X-GitHub-Login: lucasimi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/llpp/fix-build-bash.patch b/pkgs/applications/misc/llpp/fix-build-bash.patch
-> @@ -0,0 +1,66 @@
-> [...]
-> +     local incs1=
-> +@@ -90,8 +83,8 @@ mflags() {
-> + }
-> +
-> + overs="$(ocamlc -vnum 2>/dev/null)" || overs=""
-> +-test "$overs" = "4.07.0" || {
-> +-    url=https://caml.inria.fr/pub/distrib/ocaml-4.07/ocaml-4.07.0.tar.xz
-> ++test "$overs" = "4.07.1" || {
-
-Removed :smile:
+Closed.
