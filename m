@@ -1,40 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ttyrec: open(fd, O_RDWR): Bad address
-Date: Tue, 18 Dec 2018 16:41:56 +0000
-Message-ID: <52491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 4.1.5 -> 4.1.7
+Date: Tue, 18 Dec 2018 16:42:20 +0000
+Message-ID: <52247.c448286476@nixpkgs.nixlore.dev>
+In-Reply-To: <52247@nixpkgs.nixlore.dev>
+References: <52247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52491
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52247#issuecomment-448286476
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-```
-$ ttyrec 
-open(fd, O_RDWR): Bad address
-```
-
-This problem was also mentioned earlier in https://github.com/NixOS/nixpkgs/issues/18460#issuecomment-245900775.
-
-### Steps to reproduce
-
-1. `nix run nixpkgs.ttyrec`
-2. `ttyrec`
-
-It's the same when you install it.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.87, NixOS, 18.09.1651.4f3446f2991 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1651.4f3446f2991, nixos-hardware, nixos-unstable-19.03pre162468.ad3e9191d16"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52491
+#### [Release Notes](https://krita.org/en/item/krita-4-1-7-released/)
