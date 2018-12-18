@@ -1,13 +1,13 @@
-From: "ceedubs" <ceedubs@users.noreply.github.com>
+From: "olafurpg" <olafurpg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] metals: init at 0.3.2
-Date: Tue, 18 Dec 2018 16:27:18 +0000
-Message-ID: <51988.rc242607923@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 16:52:09 +0000
+Message-ID: <51988.rc242618388@nixpkgs.nixlore.dev>
 In-Reply-To: <51988.rc242399919@nixpkgs.nixlore.dev>
 References: <51988@nixpkgs.nixlore.dev> <51988.rc242399919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51988#discussion_r242607923
-X-GitHub-Login: ceedubs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51988#discussion_r242618388
+X-GitHub-Login: olafurpg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      This executable includes a minimal number of flags by default, and when
 > +      using it, you will likely want to pass in additional flags such as:
 
-One possible approach is to do something like this: https://github.com/ceedubs/dotfiles/blob/282be59488af7b2a53eb69f6494bda75c870edef/metals/default.nix#L33
-
-But this means that if someone wants to specify different java flags (ex: for emacs defaults), they have to change what they pass into the nix derivation as opposed to just changing a runtime flag that they pass to `metals`.
-
-Ultimately I guess that what makes this kind of awkward is the positional nature of arguments passed into `java` (first flags then class name then `main` arguments).
+It's not a big change in Metals to support regular cli argument `-Dmetals.client=emacs`. However, users should still be able to customize `-Xmx` and `-Xms` in my opinion.
