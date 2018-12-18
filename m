@@ -1,15 +1,24 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopass: 1.8.2 -> 1.8.3
-Date: Tue, 18 Dec 2018 11:59:17 +0000
-Message-ID: <52412.c448196855@nixpkgs.nixlore.dev>
-In-Reply-To: <52412@nixpkgs.nixlore.dev>
-References: <52412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Tue, 18 Dec 2018 11:59:22 +0000
+Message-ID: <52379.rc242509445@nixpkgs.nixlore.dev>
+In-Reply-To: <52379.rc242507064@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev> <52379.rc242507064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52412#issuecomment-448196855
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242509445
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gopasspw/gopass/releases/tag/v1.8.3 is the closest I can find to release notes, this looks like a candidate for backporting. #52474
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19485,8 +19485,9 @@ in
+>  
+>    termtosvg = callPackage ../tools/misc/termtosvg { };
+>  
+> -  tesseract = callPackage ../applications/graphics/tesseract { };
+> -  tesseract_4 = lowPrio (callPackage ../applications/graphics/tesseract/4.x.nix { });
+> +  inherit (import ../applications/graphics/tesseract pkgs)
+
+Like so? https://github.com/erikarvstedt/nixpkgs/commit/d7f298d4526bafd50149be668ffd89b0e21e32c7
