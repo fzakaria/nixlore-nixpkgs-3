@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Sat, 15 Dec 2018 21:46:52 +0000
-Message-ID: <47678.c447600111@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 15:59:45 +0000
+Message-ID: <47678.merged.1545148785@nixpkgs.nixlore.dev>
 In-Reply-To: <47678@nixpkgs.nixlore.dev>
 References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-447600111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry the original commit was missing the new symbols to libSystem. That error should be fixed in 716f9fb. Going to do a rebuild and then merge.
+Merged into staging as d1dfc9218744bbd0fe961ffcb96c3e638d55cf7b.
