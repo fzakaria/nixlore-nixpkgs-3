@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umockdev: 0.12 -> 0.12.1
-Date: Mon, 17 Dec 2018 15:25:22 +0000
-Message-ID: <51979.merged.1545060322@nixpkgs.nixlore.dev>
-In-Reply-To: <51979@nixpkgs.nixlore.dev>
-References: <51979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metals: init at 0.3.2
+Date: Tue, 18 Dec 2018 03:54:36 +0000
+Message-ID: <51988.rc242399919@nixpkgs.nixlore.dev>
+In-Reply-To: <51988.patch.4dc6d3ff47c4@nixpkgs.nixlore.dev>
+References: <51988@nixpkgs.nixlore.dev> <51988.patch.4dc6d3ff47c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51979
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51988#discussion_r242399919
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 059920226802cc771fa1461286d6825fabc140dd.
+> diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage = https://scalameta.org/metals/;
+> +    license = licenses.asl20;
+> +    description = "Language server for Scala";
+> +    longDescription = ''
+> +      This executable includes a minimal number of flags by default, and when
+> +      using it, you will likely want to pass in additional flags such as:
+
+I just realized that if you add additional arguments to the command as it's currently set up, they will be interpreted as arguments to the `main` method as opposed to as java flags (which is what the call probably wants). I'm going to close this out until we resolve this.
