@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eclipse-sdk-47 download is failing in the stable 18.03 channel
-Date: Sat, 15 Dec 2018 18:07:30 +0000
-Message-ID: <44262.closed.1544897250@nixpkgs.nixlore.dev>
-In-Reply-To: <44262@nixpkgs.nixlore.dev>
-References: <44262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] paperless: add package and service
+Date: Tue, 18 Dec 2018 16:43:14 +0000
+Message-ID: <44086.rc242614652@nixpkgs.nixlore.dev>
+In-Reply-To: <44086.patch.0231273a5768@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev> <44086.patch.0231273a5768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44262
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r242614652
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
+> @@ -0,0 +1,222 @@
+> [...]
+> +      pdftotext
+> +      pillow
+> +      pycodestyle
+> +      pyocrWithUserTesseract
+> +      pytest
+> +      pytest-django
+> +      pytest-env
+> +      # pytest_xdist # Disabled, broken in nixpkgs
+
+I think this is no longer the case.
