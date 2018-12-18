@@ -1,31 +1,22 @@
-From: "Simon Lackerbauer" <simon@lackerbauer.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfmod: fix build by using current mono514
-Date: Tue, 18 Dec 2018 13:48:28 +0000
-Message-ID: <52484.patch.b356ddafadfd@nixpkgs.nixlore.dev>
-In-Reply-To: <52484@nixpkgs.nixlore.dev>
-References: <52484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adoptopenjdk: autogenerate sources + add support for aarch64
+Date: Tue, 18 Dec 2018 14:02:23 +0000
+Message-ID: <52454.rc242547066@nixpkgs.nixlore.dev>
+In-Reply-To: <52454.patch.23859991e90a@nixpkgs.nixlore.dev>
+References: <52454@nixpkgs.nixlore.dev> <52454.patch.23859991e90a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52484/commits/b356ddafadfd5d6ff4e3d676426d58e310eca77c
-X-GitHub-Login: ciil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52454#discussion_r242547066
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py b/pkgs/development/compilers/adoptopenjdk-bin/generate-sources.py
+> @@ -0,0 +1,69 @@
+> +#!/usr/bin/env nix-shell
+> +#!nix-shell --pure -i python3 -p python3 -p python3Packages.requests
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2b3ce642bb9c..99159cc941cc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4783,7 +4783,7 @@ in
- 
-   fmodex = callPackage ../games/zandronum/fmod.nix { };
- 
--  pdfmod = callPackage ../applications/misc/pdfmod { mono = mono4; };
-+  pdfmod = callPackage ../applications/misc/pdfmod { mono = mono514; };
- 
-   pdf-quench = callPackage ../applications/misc/pdf-quench { };
- 
+```suggestion
+#!nix-shell --pure -i python3 -p "python3.withPackages (ps: with ps; [ requests ])"
+```
