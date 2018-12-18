@@ -1,17 +1,15 @@
-From: "yrashk" <yrashk@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luigi: enable local modules discovery
-Date: Tue, 18 Dec 2018 17:01:47 +0000
-Message-ID: <51901.c448293526@nixpkgs.nixlore.dev>
-In-Reply-To: <51901@nixpkgs.nixlore.dev>
-References: <51901@nixpkgs.nixlore.dev>
+Subject: Re: nouveau needs video decode firmwares from the nvidia driver
+Date: Tue, 18 Dec 2018 18:40:07 +0000
+Message-ID: <51944.c448325105@nixpkgs.nixlore.dev>
+In-Reply-To: <51944@nixpkgs.nixlore.dev>
+References: <51944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901#issuecomment-448293526
-X-GitHub-Login: yrashk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51944#issuecomment-448325105
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those are very good references, but I am here because of https://luigi.readthedocs.io/en/stable/running_luigi.html :) It does not mention the need for the parameter.
-
-Anyway, not a big deal. Perhaps their documentation should be fixed in the first place.
+Well, yes, I've known about that for a very long time, but I'm unlikely to ever find time for implementation.  Nouveau tends to have relatively lots of other problems as well (slow 3D, power management, ...) and by using the firmware you won't be fully on open-source anyway.
