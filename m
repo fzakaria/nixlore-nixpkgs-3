@@ -1,15 +1,27 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Tue, 18 Dec 2018 12:43:10 +0000
-Message-ID: <52379.c448208008@nixpkgs.nixlore.dev>
+Date: Tue, 18 Dec 2018 12:43:13 +0000
+Message-ID: <52379.rc242521643@nixpkgs.nixlore.dev>
 In-Reply-To: <52379@nixpkgs.nixlore.dev>
 References: <52379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448208008
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242521643
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pyocr was previously broken on aarch64, this is not related to this PR.
+> diff --git a/pkgs/applications/graphics/tesseract/get-language-hashes.sh b/pkgs/applications/graphics/tesseract/get-language-hashes.sh
+> @@ -0,0 +1,44 @@
+> [...]
+> +    fi
+> +done
+> +
+> +if [[ $localLangs ]]; then
+> +  langCodes=$(nix eval --raw '(
+> +    with (import ../../../.. { config = {}; overlays = []; });
+> +    let
+> +      languages = (pkgs.callPackage ./languages.nix {}).v3;
+
+Should we allow overriding version for the language list?
