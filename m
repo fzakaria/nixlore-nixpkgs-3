@@ -1,35 +1,43 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zeroad: fix build with spidermonkey-38.8.0
-Date: Tue, 18 Dec 2018 11:15:53 +0000
-Message-ID: <52472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zeroad: fix build with spidermonkey-38.8.0
+Date: Tue, 18 Dec 2018 11:15:54 +0000
+Message-ID: <52472.patch.4f4fff275a44@nixpkgs.nixlore.dev>
+In-Reply-To: <52472@nixpkgs.nixlore.dev>
+References: <52472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52472/commits/4f4fff275a44d6c7bd172ebb252408c48fcdeab8
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/NixOS/nixpkgs/pull/51942 broke zeroad, picked a patch from fedora fixing it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/0ad/game.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52472
-base-commit: 6e0cfe0696bde801798a8fb4619f854c3afddef2
+diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
+index d05f19d3171c..ab9ffd0470b6 100644
+--- a/pkgs/games/0ad/game.nix
++++ b/pkgs/games/0ad/game.nix
+@@ -33,11 +33,15 @@ stdenv.mkDerivation rec {
+     "-I${SDL2}/include/SDL2"
+   ];
+ 
+-  patches = [ ./rootdir_env.patch ];
+-
+-  postPatch = ''
+-    sed -i 's/MOZJS_MINOR_VERSION/false \&\& MOZJS_MINOR_VERSION/' source/scriptinterface/ScriptTypes.h
+-  '';
++  patches = [
++    ./rootdir_env.patch
++    # Fixes build with spidermonkey-38.8.0, includes the minor version check:
++    # https://src.fedoraproject.org/rpms/0ad/c/26dc1657f6e3c0ad9f1180ca38cd79b933ef0c8b
++    (fetchurl {
++      url = https://src.fedoraproject.org/rpms/0ad/raw/26dc1657f6e3c0ad9f1180ca38cd79b933ef0c8b/f/0ad-mozjs-incompatible.patch;
++      sha256 = "1rzpaalcrzihsgvlk3nqd87n2kxjldlwvb3qp5fcd5ffzr6k90wa";
++    })
++  ];
+ 
+   configurePhase = ''
+     # Delete shipped libraries which we don't need.
