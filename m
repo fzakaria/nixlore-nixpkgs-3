@@ -1,27 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Tue, 18 Dec 2018 07:49:47 +0000
-Message-ID: <52379.rc242433647@nixpkgs.nixlore.dev>
-In-Reply-To: <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev> <52379.patch.0289f4adf032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.ppx_deriving_yojson: 3.1 -> 3.3
+Date: Tue, 18 Dec 2018 07:54:24 +0000
+Message-ID: <52467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#discussion_r242433647
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52467
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
-> @@ -1,67 +1,83 @@
-> [...]
-> -    sha256 = "11wrpcfl118wxsv2c3w2scznwb48c4547qml42s2bpdz079g8y30";
-> -  };
-> +  tesseractWithData = tesseractBase.overrideAttrs (_: {
-> +    inherit tesseractBase;
->  
-> -  enableParallelBuilding = true;
-> +    # tessdata can be a list of files or a directory containing files
-> +    inherit tessdata;
+###### Things done
 
-How does this work without adding `tesseractBase` and `tessdata` to `passthru`?
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52467
+base-commit: dbd0a78e5a3897fe402b63b977db1b2f9a91385b
