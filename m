@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llpp: 2018-03-02 -> 30
-Date: Tue, 18 Dec 2018 03:15:07 +0000
-Message-ID: <51313.rc242395217@nixpkgs.nixlore.dev>
-In-Reply-To: <51313.rc242394904@nixpkgs.nixlore.dev>
-References: <51313@nixpkgs.nixlore.dev> <51313.rc242394904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Csoundqt init 0.9.6-beta2 and python-qt init 3.2
+Date: Tue, 18 Dec 2018 05:39:13 +0000
+Message-ID: <51422.merged.1545111553@nixpkgs.nixlore.dev>
+In-Reply-To: <51422@nixpkgs.nixlore.dev>
+References: <51422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51313#discussion_r242395217
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51422
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/llpp/fix-build-bash.patch b/pkgs/applications/misc/llpp/fix-build-bash.patch
-> @@ -0,0 +1,66 @@
-> [...]
-> +     local incs1=
-> +@@ -90,8 +83,8 @@ mflags() {
-> + }
-> +
-> + overs="$(ocamlc -vnum 2>/dev/null)" || overs=""
-> +-test "$overs" = "4.07.0" || {
-> +-    url=https://caml.inria.fr/pub/distrib/ocaml-4.07/ocaml-4.07.0.tar.xz
-> ++test "$overs" = "4.07.1" || {
-
-The block could be also removed as well.
+Merged into master as 657220349d8930b3f6656e34454c1f747bffb6a6.
