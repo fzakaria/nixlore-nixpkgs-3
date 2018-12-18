@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] add sepaxml & fints
-Date: Tue, 18 Dec 2018 14:29:27 +0000
-Message-ID: <52486.r186094275@nixpkgs.nixlore.dev>
-In-Reply-To: <52486@nixpkgs.nixlore.dev>
-References: <52486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Emacs site-start: Use correct feature name
+Date: Tue, 18 Dec 2018 14:36:08 +0000
+Message-ID: <52448.c448241234@nixpkgs.nixlore.dev>
+In-Reply-To: <52448@nixpkgs.nixlore.dev>
+References: <52448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52486#pullrequestreview-186094275
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52448#issuecomment-448241234
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@matthewbauer That variable has been defined in `tramp-sh.el` since at least Emacs 24, so should be all good.
