@@ -1,18 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: aws-google-auth: U2F login unavailable
-Date: Tue, 18 Dec 2018 11:40:41 +0000
-Message-ID: <52471.c448192385@nixpkgs.nixlore.dev>
-In-Reply-To: <52471@nixpkgs.nixlore.dev>
-References: <52471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Major tesseract improvements
+Date: Tue, 18 Dec 2018 11:44:02 +0000
+Message-ID: <52379.c448193173@nixpkgs.nixlore.dev>
+In-Reply-To: <52379@nixpkgs.nixlore.dev>
+References: <52379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52471#issuecomment-448192385
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448193173
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to override the `withU2F` argument
-```
-pkgs.aws-google-auth.override { withU2F = true; }
-```
+To reassure you, I've changed nothing in the old code, just refactored it to include v4.
