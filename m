@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: shorten evaluation errors when in Hydra
-Date: Tue, 18 Dec 2018 15:55:06 +0000
-Message-ID: <52489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: shorten evaluation errors when in Hydra
+Date: Tue, 18 Dec 2018 15:55:07 +0000
+Message-ID: <52489.patch.a375d4bfc359@nixpkgs.nixlore.dev>
+In-Reply-To: <52489@nixpkgs.nixlore.dev>
+References: <52489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52489/commits/a375d4bfc35998aec36ee15b7c71d99a5b78fa2d
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -45,25 +47,38 @@ patch set makes the output much more condensed in Hydra:
     Failed to evaluate ldcBuild-1.11.0: «unsupported»: is not supported on ‘aarch64-unknown-linux-gnu’
     Failed to evaluate ldc-0.17.5: «unsupported»: is not supported on ‘aarch64-unknown-linux-gnu’
     Failed to evaluate ldcBuild-0.17.5: «unsupported»: is not supported on ‘aarch64-unknown-linux-gnu’
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/check-meta.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52489
-base-commit: f486f475e712750b91e9d97bf69c2f77dcfc2e65
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index d09dff10b278..fe0c8cfad919 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -4,6 +4,10 @@
+ { lib, config, hostPlatform, meta }:
+ 
+ let
++  # If we're in hydra, we can dispense with the more verbose error
++  # messages and make problems easier to spot.
++  inHydra = config.inHydra or false;
++
+   # See discussion at https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298385426
+   # for why this defaults to false, but I (@copumpkin) want to default it to true soon.
+   shouldCheckMeta = config.checkMeta or false;
+@@ -141,10 +145,12 @@ let
+ 
+   handleEvalIssue = attrs: { reason , errormsg ? "" }:
+     let
+-      msg = ''
+-        Package ‘${attrs.name or "«name-missing»"}’ in ${pos_str} ${errormsg}, refusing to evaluate.
++      msg = if inHydra
++        then "Failed to evaluate ${attrs.name or "«name-missing»"}: «${reason}»: ${errormsg}"
++        else ''
++          Package ‘${attrs.name or "«name-missing»"}’ in ${pos_str} ${errormsg}, refusing to evaluate.
+ 
+-      '' + (builtins.getAttr reason remediation) attrs;
++        '' + (builtins.getAttr reason remediation) attrs;
+ 
+       handler = if config ? "handleEvalIssue"
+         then config.handleEvalIssue reason
