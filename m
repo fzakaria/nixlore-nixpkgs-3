@@ -1,15 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.17.1 -> 1.17.2
-Date: Tue, 18 Dec 2018 13:24:36 +0000
-Message-ID: <52440.c448219698@nixpkgs.nixlore.dev>
-In-Reply-To: <52440@nixpkgs.nixlore.dev>
-References: <52440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] adoptopenjdk: autogenerate sources + add support for aarch64
+Date: Tue, 18 Dec 2018 13:30:15 +0000
+Message-ID: <52454.c448221312@nixpkgs.nixlore.dev>
+In-Reply-To: <52454@nixpkgs.nixlore.dev>
+References: <52454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52440#issuecomment-448219698
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52454#issuecomment-448221312
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I invited @alyssais to collaborate on bundix. I'm also fine with moving it to nix-community if it has any benefits.
+Looks good :+1:.
