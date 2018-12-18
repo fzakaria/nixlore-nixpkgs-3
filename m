@@ -1,15 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcap: 2.25 -> 2.26
-Date: Tue, 18 Dec 2018 17:47:01 +0000
-Message-ID: <52228.c448308355@nixpkgs.nixlore.dev>
-In-Reply-To: <52228@nixpkgs.nixlore.dev>
-References: <52228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: init at v0.4.0
+Date: Tue, 18 Dec 2018 17:50:57 +0000
+Message-ID: <52441.rc242639455@nixpkgs.nixlore.dev>
+In-Reply-To: <52441.rc242633057@nixpkgs.nixlore.dev>
+References: <52441@nixpkgs.nixlore.dev> <52441.rc242633057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52228#issuecomment-448308355
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52441#discussion_r242639455
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### [Release Notes](https://sites.google.com/site/fullycapable/release-notes-for-libcap/pre-releasenotesfor226)
+> diff --git a/pkgs/development/tools/buildkit/default.nix b/pkgs/development/tools/buildkit/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +buildGoPackage rec {
+> +  name = "buildkit${version}";
+> +  version = "0.3.3";
+> +  rev = "v${version}";
+> +
+> +  goPackagePath = "github.com/moby/buildkit";
+> +  subPackages = [ "cmd/buildctl" "cmd/buildkitd" ];
+
+Ah good point @marsam :+1:
