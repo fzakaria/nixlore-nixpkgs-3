@@ -1,44 +1,67 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix builds for pythonPackages.azure-mgmt-*
-Date: Wed, 19 Dec 2018 23:18:21 +0000
-Message-ID: <52550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.msrest: init 0.6.2
+Date: Wed, 19 Dec 2018 23:18:22 +0000
+Message-ID: <52550.patch.0013485d4cfe@nixpkgs.nixlore.dev>
+In-Reply-To: <52550@nixpkgs.nixlore.dev>
+References: <52550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52550/commits/0013485d4cfebcc43438ad3b8edf6a761500df5c
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# ~~Don't merge until nixops is updated!~~
-
-__EDIT__ Nixops has received a [package-private, pinned version](https://github.com/NixOS/nixpkgs/pull/56775) of `azure-mgmt-*`, so this can be merged at leisure
-
-###### Motivation for this change
-
-Followup to the reverts in https://github.com/NixOS/nixpkgs/issues/52547
-
-Revert the reverted updates and apply some build fixes on top
-
-~~With this, `nixops` still fails, because it can't work with these versions, so this will need to wait until nixops is updated:~~
-```
-Traceback (most recent call last):
-  File "/nix/store/jsnrx8ggppa9q7iiry88s763y0p2qhb5-nixops-1.6.1pre2706_d5ad09c/bin/..nixops-wrapped-wrapped", line 5, in <module>
-    from nixops import deployment
-  File "/nix/store/jsnrx8ggppa9q7iiry88s763y0p2qhb5-nixops-1.6.1pre2706_d5ad09c/lib/python2.7/site-packages/nixops/deployment.py", line 1275, in <module>
-    _load_modules_from("backends")
-  File "/nix/store/jsnrx8ggppa9q7iiry88s763y0p2qhb5-nixops-1.6.1pre2706_d5ad09c/lib/python2.7/site-packages/nixops/deployment.py", line 1273, in _load_modules_from
-    importlib.import_module("nixops." + dir + "." + module[:-3])
-  File "/nix/store/w30zkhdjf6qp4ppx9xzffsh9dic31aq8-python-2.7.15/lib/python2.7/importlib/__init__.py", line 37, in import_module
-    __import__(name)
-  File "/nix/store/jsnrx8ggppa9q7iiry88s763y0p2qhb5-nixops-1.6.1pre2706_d5ad09c/lib/python2.7/site-packages/nixops/backends/azure_vm.py", line 23, in <module>
-    from nixops.azure_common import ResourceDefinition, ResourceState, ResId, normalize_location
-  File "/nix/store/jsnrx8ggppa9q7iiry88s763y0p2qhb5-nixops-1.6.1pre2706_d5ad09c/lib/python2.7/site-packages/nixops/azure_common.py", line 19, in <module>
-    from azure.mgmt.network import NetworkResourceProviderClient
-ImportError: cannot import name NetworkResourceProviderClient
-```
-cc @olcai @FRidh
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/52550
-base-commit: 9b3da9ef64f066c0bcf42f495a3d81b9e4dfa06e
+ .../python-modules/msrest/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msrest/default.nix
+
+diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+new file mode 100644
+index 000000000000..d57eb1cd1a0f
+--- /dev/null
++++ b/pkgs/development/python-modules/msrest/default.nix
+@@ -0,0 +1,28 @@
++{ pkgs
++, buildPythonPackage
++, fetchPypi
++, python
++, certifi
++, requests_oauthlib
++, typing
++, isodate
++}:
++
++buildPythonPackage rec {
++  version = "0.6.2";
++  pname = "msrest";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0icklfjaagk0j9iwq897avmqhwwmgs7c5yy5jw3ppdqz6h0sm38v";
++  };
++
++  propagatedBuildInputs = [ certifi requests_oauthlib typing isodate ];
++
++  meta = with pkgs.lib; {
++    description = "The runtime library 'msrest' for AutoRest generated Python clients.";
++    homepage = "https://azure.microsoft.com/en-us/develop/python/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bendlas ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f011fdd1236c..1157c2931c9c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -498,6 +498,8 @@ in {
+     mpi = pkgs.openmpi;
+   };
+ 
++  msrest = callPackage ../development/python-modules/msrest { };
++
+   multiset = callPackage ../development/python-modules/multiset { };
+ 
+   mwclient = callPackage ../development/python-modules/mwclient { };
