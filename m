@@ -1,24 +1,15 @@
-From: "rydnr" <rydnr@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pharo: Simple fix for Iceberg
-Date: Wed, 19 Dec 2018 09:13:53 +0000
-Message-ID: <52466.rc242839477@nixpkgs.nixlore.dev>
-In-Reply-To: <52466.rc242460782@nixpkgs.nixlore.dev>
-References: <52466@nixpkgs.nixlore.dev> <52466.rc242460782@nixpkgs.nixlore.dev>
+Date: Wed, 19 Dec 2018 09:16:10 +0000
+Message-ID: <52466.c448524277@nixpkgs.nixlore.dev>
+In-Reply-To: <52466@nixpkgs.nixlore.dev>
+References: <52466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52466#discussion_r242839477
-X-GitHub-Login: rydnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52466#issuecomment-448524277
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
-> @@ -92,6 +92,9 @@ stdenv.mkDerivation rec {
->      LD_LIBRARY_PATH="\$LD_LIBRARY_PATH:$libs" exec $out/pharo "\$@"
->      EOF
->      chmod +x "$out/bin/${cmd}"
-> +    cp ${libgit2}/lib/libgit2.so.0.26.6 "$out/"
-> +    cp ${libgit2}/lib/libgit2.so.26 "$out/"
-> +    cp ${libgit2}/lib/libgit2.so "$out/"
-
->  This is needed because Iceberg assumes it'll be using the libgit2 bundled by Pharo, which is expected to be in the same folder as the VM itself. Even if libgit2 dependency is resolved at runtime, Iceberg performs that check and would fail if the file is not where Iceberg expects it to be.
+Sorry, I am not really maintaining the Pharo package, and we should take my name off. I was not able to find a Git workflow that works for me and nixpkgs - because I want to work on the stable branch but packaging updates have to be based on master - and so I created a separate out-of-tree packaging of Pharo for my own needs over at https://github.com/studio/studio/tree/master/backend/pharo/vm.
