@@ -1,19 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.9 -> 2.9.1
-Date: Wed, 19 Dec 2018 16:01:26 +0000
-Message-ID: <52524.c448647481@nixpkgs.nixlore.dev>
-In-Reply-To: <52524@nixpkgs.nixlore.dev>
-References: <52524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Flexget: 2.17.14 -> 2.17.20 & Python: 2.7 -> 3.6
+Date: Wed, 19 Dec 2018 16:02:27 +0000
+Message-ID: <52529.rc242973402@nixpkgs.nixlore.dev>
+In-Reply-To: <52529.patch.828eb2c2a621@nixpkgs.nixlore.dev>
+References: <52529@nixpkgs.nixlore.dev> <52529.patch.828eb2c2a621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52524#issuecomment-448647481
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52529#discussion_r242973402
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think nox is a bit unmaintained, you can try [nix-review](https://github.com/Mic92/nix-review)
-```
-nix-shell -p nix-review --run "nix-review pr 52524"
-```
-beware that is a huge amount of rebuilds
+> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+> @@ -36,22 +36,25 @@ with python'.pkgs;
+> [...]
+> +    sed -i -e 's/py27/py36/g' setup.cfg
+>    '';
+>  
+>    # ~400 failures
+>    doCheck = false;
+>  
+>    propagatedBuildInputs = [
+> +    python27
+
+This does not look right.
