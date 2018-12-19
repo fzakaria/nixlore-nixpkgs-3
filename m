@@ -1,38 +1,40 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iasl: 20180313 -> 20181213; patch xen to work with new acpica-tools
-Date: Wed, 19 Dec 2018 19:44:47 +0000
-Message-ID: <52541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iasl: 20180313 -> 20181213; match acpica-tools
+Date: Wed, 19 Dec 2018 19:44:48 +0000
+Message-ID: <52541.patch.dd152dbd95cc@nixpkgs.nixlore.dev>
+In-Reply-To: <52541@nixpkgs.nixlore.dev>
+References: <52541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52541/commits/dd152dbd95cc016face19ae4a9c6e3d7460420fc
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Not sure how valueable the separation is,
+but keep it for now and just bump this.
 
-Uses upstream commit for the patch.
-
-Not sure how to best build-test all the xen bits,
-notably this may not work on all versions?
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Needs xen fix, coming soon...
 ---
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52541
-base-commit: 65dfc2b272819760f7c7adf848ccff36390c0425
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 22f80ae559f7..7b0b1f2fb417 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iasl-${version}";
+-  version = "20180313";
++  version = "20181213";
+ 
+   src = fetchurl {
+     url = "https://acpica.org/sites/acpica/files/acpica-unix-${version}.tar.gz";
+-    sha256 = "05ab2xfv9wqwbzjaa9xqgrvvan87rxv29hw48h1gcckpc5smp2wm";
++    sha256 = "1vgqlv9pvxc52faxixpgz7hi1awqmj88bw5vqn3bldf6fmkh147w";
+   };
+ 
+   NIX_CFLAGS_COMPILE = "-O3";
