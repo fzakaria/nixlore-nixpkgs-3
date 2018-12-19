@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Tue, 18 Dec 2018 15:59:45 +0000
-Message-ID: <47678.merged.1545148785@nixpkgs.nixlore.dev>
-In-Reply-To: <47678@nixpkgs.nixlore.dev>
-References: <47678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Minor initrd improvements
+Date: Wed, 19 Dec 2018 21:54:29 +0000
+Message-ID: <47665.c448757419@nixpkgs.nixlore.dev>
+In-Reply-To: <47665@nixpkgs.nixlore.dev>
+References: <47665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#issuecomment-448757419
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d1dfc9218744bbd0fe961ffcb96c3e638d55cf7b.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review-december/1711/2
