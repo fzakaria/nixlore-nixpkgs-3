@@ -1,22 +1,35 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ffmpeg{_3_4,_4,-full}: updates
-Date: Wed, 19 Dec 2018 14:00:35 +0000
-Message-ID: <52444.c448605956@nixpkgs.nixlore.dev>
-In-Reply-To: <52444@nixpkgs.nixlore.dev>
-References: <52444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetype: 2.9 -> 2.9.1
+Date: Wed, 19 Dec 2018 14:01:00 +0000
+Message-ID: <52524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444#issuecomment-448605956
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52524
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me? (not sure it matters but using git 2.20.1)
+exclude freetype-config
 
-Tried using `git am` on patch generated with `git format-patch` as well as by github via this URL:
-https://github.com/NixOS/nixpkgs/pull/52444/commits/f773cb2e4d82c005fc2476d914dada7f5d01f7eb.patch
+###### Motivation for this change
 
-However sounds like these cute arrows aren't worth the trouble, was hoping it was a solved problem by now :(.
+###### Things done
 
-(and they look terrible in the patch text? eep)
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52524
+base-commit: c55a42359a51d5802356923adc07c622e4eb6c2e
