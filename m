@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wineStable: 3.0.3 -> 3.0.4; winetricks 20180815 -> 20181203
-Date: Wed, 19 Dec 2018 21:55:10 +0000
-Message-ID: <51819.merged.1545256510@nixpkgs.nixlore.dev>
-In-Reply-To: <51819@nixpkgs.nixlore.dev>
-References: <51819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luigi: enable local modules discovery
+Date: Wed, 19 Dec 2018 22:00:04 +0000
+Message-ID: <51901.merged.1545256804@nixpkgs.nixlore.dev>
+In-Reply-To: <51901@nixpkgs.nixlore.dev>
+References: <51901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51819
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51901
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a960696f711b6b68518ca18e67ea876fcedbb466.
+Merged into master as cd906a3b33934a4caab9e1a37a5d48a82cf176ba.
