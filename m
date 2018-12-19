@@ -1,35 +1,32 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pathpy: skip performance test
-Date: Wed, 19 Dec 2018 22:37:16 +0000
-Message-ID: <52548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pathpy: skip performance test
+Date: Wed, 19 Dec 2018 22:37:17 +0000
+Message-ID: <52548.patch.bc869bdcef2f@nixpkgs.nixlore.dev>
+In-Reply-To: <52548@nixpkgs.nixlore.dev>
+References: <52548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52548/commits/bc869bdcef2f9be3c52281d4ed295388897b699a
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The test may fail non-deterministically, as it does right now on hydra.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/path.py/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52548
-base-commit: af83f8b3986792e6b2b74a2fb12756d2abebdcbd
+diff --git a/pkgs/development/python-modules/path.py/default.nix b/pkgs/development/python-modules/path.py/default.nix
+index f9f748581499..fc20624e3fa7 100644
+--- a/pkgs/development/python-modules/path.py/default.nix
++++ b/pkgs/development/python-modules/path.py/default.nix
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
+   checkPhase = ''
+     # Ignore pytest configuration
+     rm pytest.ini
+-    py.test test_path.py
++    # ignore performance test which may fail when the system is under load
++    py.test -v -k 'not TestPerformance' test_path.py
+   '';
+ }
