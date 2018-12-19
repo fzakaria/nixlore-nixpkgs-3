@@ -1,36 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <robert.schuetz@stud.uni-heidelberg.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python.pkgs.pydot: 1.4.0 -> 1.4.1
-Date: Wed, 19 Dec 2018 13:54:42 +0000
-Message-ID: <52523.patch.354b0d48d8ae@nixpkgs.nixlore.dev>
-In-Reply-To: <52523@nixpkgs.nixlore.dev>
-References: <52523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
+Date: Wed, 19 Dec 2018 13:55:24 +0000
+Message-ID: <52523.rc242923651@nixpkgs.nixlore.dev>
+In-Reply-To: <52523.patch.4d29e16bf2dc@nixpkgs.nixlore.dev>
+References: <52523@nixpkgs.nixlore.dev> <52523.patch.4d29e16bf2dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523/commits/354b0d48d8aeeac62ee1acb849134ace3f7c9b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#discussion_r242923651
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
+> @@ -14,7 +18,20 @@ buildPythonPackage rec {
+> [...]
+> -  propagatedBuildInputs = [ pkgs.graphviz ];
+> +  postPatch = ''
+> +    substituteInPlace graphviz/backend.py \
+> +      --replace "cmd = [" "cmd = ['${graphviz}/bin/' + "
+> +    substituteInPlace tests/test_backend.py \
+> +      --replace "assert_called_once_with(['dot'" "assert_called_once_with(['${graphviz}/bin/dot'" \
+> +      --replace "@pytest.mark.usefixtures('empty_path')" "@pytest.mark.skip(reason='empty $PATH has no effect')" \
+> +      --replace "assert capsys.readouterr() == (''', ''')" "" # Fontconfig error: cannot load default config file
 
-diff --git a/pkgs/development/python-modules/pydot/default.nix b/pkgs/development/python-modules/pydot/default.nix
-index 694315f2013e..021043d9e9db 100644
---- a/pkgs/development/python-modules/pydot/default.nix
-+++ b/pkgs/development/python-modules/pydot/default.nix
-@@ -10,11 +10,11 @@
- 
- buildPythonPackage rec {
-   pname = "pydot";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "02yp2k7p1kh0azwd932jhvfc3nxxdv9dimh7hdgwdnmp05yms6cq";
-+    sha256 = "d49c9d4dd1913beec2a997f831543c8cbd53e535b1a739e921642fe416235f01";
-   };
- 
-   patches = [
+@FRidh Would you prefer doing this stuff with a proper patch?
