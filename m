@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xl2tpd: 1.3.12 -> 1.3.13
-Date: Tue, 18 Dec 2018 23:23:16 +0000
-Message-ID: <51753.merged.1545175396@nixpkgs.nixlore.dev>
-In-Reply-To: <51753@nixpkgs.nixlore.dev>
-References: <51753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wineStable: 3.0.3 -> 3.0.4; winetricks 20180815 -> 20181203
+Date: Wed, 19 Dec 2018 00:50:31 +0000
+Message-ID: <51819.c448428151@nixpkgs.nixlore.dev>
+In-Reply-To: <51819@nixpkgs.nixlore.dev>
+References: <51819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51753
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51819#issuecomment-448428151
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0594eb6fd22b93aa172e0d4f0c030d6dfc2a8379.
+@GrahamcOfBorg build wineStable wineWowPackages.stable winetricks
