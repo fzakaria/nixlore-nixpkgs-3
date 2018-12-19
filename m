@@ -1,28 +1,37 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "tkonolige" <tkonolige@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nomachine-client needs libpulse
-Date: Wed, 19 Dec 2018 01:29:02 +0000
-Message-ID: <52507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] suitesparse: Fix darwin support
+Date: Wed, 19 Dec 2018 01:32:43 +0000
+Message-ID: <52508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52507
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52508
+X-GitHub-Login: tkonolige
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sound is not working.
+###### Motivation for this change
 
-```
-$ strace -f nxplayer |& tee stracelog
-$ cat stracelog | grep pulse
-[pid  1255] openat(AT_FDCWD, "/run/opengl-driver/lib/libpulse.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid  1255] openat(AT_FDCWD, "/nix/store/nz27yv2lrmwwq5bh192f1zvp8h5w70w7-nomachine-client-6.4.6_1/NX/lib/libpulse.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-[pid  1255] openat(AT_FDCWD, "/nix/store/1mnsmslnx5anjfksac6417xfzzglrwhr-glibc-2.27/lib/libpulse.so.0", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-```
+Suitesparse libraries would end up containing references to the build
+directory. fixDarwinDylibNames appears to not fix this problem. We
+manually use intall_name_tool to set the library paths correctly.
 
-If I do the following (look for libpulse.so.0 with find, and add it manually), sound starts working
+###### Things done
 
-    LD_LIBRARY_PATH=/nix/store/dl6q0sya45sij9gmn0xnchiq484ayn86-libpulseaudio-12.2/lib/ nxplayer
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52507
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52508
+base-commit: 357566ec37274d04be9836f6aea1e1a67e0892e2
