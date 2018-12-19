@@ -1,34 +1,45 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.WakaTime.vscode-wakatime: 1.2.4 -> 1.2.5
-Date: Wed, 19 Dec 2018 01:23:08 +0000
-Message-ID: <52506.patch.478c36bb474d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode: 1.30.0 -> 1.30.1
+Date: Wed, 19 Dec 2018 01:23:09 +0000
+Message-ID: <52506.patch.0e23459d1f23@nixpkgs.nixlore.dev>
 In-Reply-To: <52506@nixpkgs.nixlore.dev>
 References: <52506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52506/commits/478c36bb474d5e0762ebd5c17b402bf8130c38d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52506/commits/0e23459d1f2375cf626aeffc45564428dc6ab010
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 59b30d9aa7d1064b0ea6e801dfe895bd11a3df65)
+(cherry picked from commit 4b0e96f3b7ad55f2029ad6654f9ca847e3e5ea6d)
 ---
- pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
-index 48e7c9268ee6..084a1e013758 100644
---- a/pkgs/misc/vscode-extensions/wakatime/default.nix
-+++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
-@@ -7,8 +7,8 @@ in
-     mktplcRef = {
-       name = "vscode-wakatime";
-       publisher = "WakaTime";
--      version = "1.2.4";
--      sha256 = "0qghn4kakv0jrjcl65p1v5r6j7608269zyhh75b15p12mdvi21vb";
-+      version = "1.2.5";
-+      sha256 = "011yx3pwqbcz5fmzani57k0axgh458r4ipqwbjlklnrwbrkjhzra";
-     };
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index 35fe273cdac4..167a8fe7b706 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.hostPlatform.system};
  
-     postPatch = ''
+   sha256 = {
+-    "i686-linux" = "0bd2jdn67vnbhrsqy54bymz4di3fw3p18ni5j2wikqkl4d9h4jj1";
+-    "x86_64-linux" = "1zbnyff0q15xkvkrs14rfgyn6xb9v0xivcnbl8yckl71s45vb2l1";
+-    "x86_64-darwin" = "1qgzhpfzcwym1qyzx2v14336l106hzhs7ii84g356vxkm219x7kw";
++    "i686-linux" = "1xadkgqfwsl53blm2f0kdvczwmag47585dswa1hpafzc8i86009b";
++    "x86_64-linux" = "0h77kc6z9c5bkkb8svjxjabnbbv0lb835kzd1c2yypamkhag9j4a";
++    "x86_64-darwin" = "1f8grgav5capd2mm1nx0416na8c6qjh91680cfvf1jh4pjihs6g4";
+   }.${stdenv.hostPlatform.system};
+ 
+   archive_fmt = if stdenv.hostPlatform.system == "x86_64-darwin" then "zip" else "tar.gz";
+@@ -31,7 +31,7 @@ let
+ in
+   stdenv.mkDerivation rec {
+     name = "vscode-${version}";
+-    version = "1.30.0";
++    version = "1.30.1";
+ 
+     src = fetchurl {
+       name = "VSCode_${version}_${plat}.${archive_fmt}";
