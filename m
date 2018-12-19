@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wine update: 3.20 -> 4.0-rc2
-Date: Wed, 19 Dec 2018 02:29:24 +0000
-Message-ID: <51341.merged.1545186564@nixpkgs.nixlore.dev>
-In-Reply-To: <51341@nixpkgs.nixlore.dev>
-References: <51341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swig: fix cross compilation
+Date: Wed, 19 Dec 2018 07:59:05 +0000
+Message-ID: <51172.c448502983@nixpkgs.nixlore.dev>
+In-Reply-To: <51172@nixpkgs.nixlore.dev>
+References: <51172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51341
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51172#issuecomment-448502983
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 946e6af857e84c723ad98e3882242c5e9968e0f2.
+There is no `/usr/bin/env` in the nix sandbox. `/bin/sh` has its own set of problems, in the sandbox it is a stripped down bash, on systems without a sandbox it might be a dash.
