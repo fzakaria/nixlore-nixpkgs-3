@@ -1,25 +1,26 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Minor initrd improvements
-Date: Wed, 19 Dec 2018 22:26:56 +0000
-Message-ID: <47665.rc243097831@nixpkgs.nixlore.dev>
-In-Reply-To: <47665@nixpkgs.nixlore.dev>
-References: <47665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
+Date: Wed, 19 Dec 2018 22:46:16 +0000
+Message-ID: <47678.c448771378@nixpkgs.nixlore.dev>
+In-Reply-To: <47678@nixpkgs.nixlore.dev>
+References: <47678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#discussion_r243097831
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-448771378
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -221,7 +221,7 @@ in
->          "xhci_pci"
->          "usbhid"
->          "hid_generic" "hid_lenovo" "hid_apple" "hid_roccat"
-> -        "hid_logitech_hidpp" "hid_logitech_dj"
-> +        "hid_logitech_hidpp" "hid_logitech_dj" "hid_cherry"
+Like I mentioned before, this should be tested on hydra before merging to staging. It causes 8600 breakages and the stdenv is still broken on 10.12 and thus will block the new staging-next until fixed or reverted.
 
-IMHO it's wrong to add a whole bunch of kernel modules to everybody's initrd. Instead `nixos-generate-config` should emit the required configuration in `hardware-configuration.nix`.
+https://hydra.nixos.org/eval/1496326#tabs-now-fail
 
-You may want to add `hid_cherry` to the initrd of the installation CD, though.
+```
+Undefined symbols for architecture x86_64:
+  "_fs_snapshot_root", referenced from:
+     -reexported_symbols_list command line option
+  "_mk_timer_arm_leeway", referenced from:
+     -reexported_symbols_list command line option
+ld: symbol(s) not found for architecture x86_64
+```
