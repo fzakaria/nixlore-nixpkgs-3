@@ -1,33 +1,42 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "Brenton Horne" <brentonhorne77@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openra: 20180923->20181215
-Date: Wed, 19 Dec 2018 17:26:58 +0000
-Message-ID: <52531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openra: 20180923->20181215
+Date: Wed, 19 Dec 2018 17:26:59 +0000
+Message-ID: <52531.patch.2df9920c7983@nixpkgs.nixlore.dev>
+In-Reply-To: <52531@nixpkgs.nixlore.dev>
+References: <52531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52531/commits/2df9920c7983d6dfd7c0f9f7677e7ac91775c435
 X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-OpenRA is out of date and it needs to be updated, simple as that. 
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I have tried out all three mods and all three work fine, at least in single player mode (haven't tried multiplayer as I have never played a multiplayer game).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/52531
-base-commit: 772759173d362a557a78ad58605579b417a9b08c
+ pkgs/games/openra/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/openra/default.nix b/pkgs/games/openra/default.nix
+index 130a413f1ae0..922d4f4762c8 100644
+--- a/pkgs/games/openra/default.nix
++++ b/pkgs/games/openra/default.nix
+@@ -4,8 +4,8 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "openra-${version}";
+-  version = "20180923";
++  pname = "openra";
++  version = "20181215";
+ 
+   meta = with stdenv.lib; {
+     description = "Real Time Strategy game engine recreating the C&C titles";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     owner = "OpenRA";
+     repo = "OpenRA";
+     rev = "release-${version}";
+-    sha256 = "1pgi3zaq9fwwdq6yh19bwxscslqgabjxkvl9bcn1a5agy4bfbqk5";
++    sha256 = "0p0izykjnz7pz02g2khp7msqa00jhjsrzk9y0g29dirmdv75qa4r";
+ 
+     extraPostFetch = ''
+       sed -i 's,curl,curl --insecure,g' $out/thirdparty/{fetch-thirdparty-deps,noget}.sh
