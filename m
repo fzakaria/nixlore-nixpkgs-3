@@ -1,33 +1,36 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] albert: 0.14.22 -> 0.15.0
-Date: Wed, 19 Dec 2018 17:58:17 +0000
-Message-ID: <52532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] albert: minor refactor
+Date: Wed, 19 Dec 2018 17:58:18 +0000
+Message-ID: <52532.patch.c7e382d68bb2@nixpkgs.nixlore.dev>
+In-Reply-To: <52532@nixpkgs.nixlore.dev>
+References: <52532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52532/commits/c7e382d68bb281fd764dd85714973709af4ec84c
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/albert/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52532
-base-commit: ddeb896744c36a541a0d96afe5998e0db8ca979b
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index d1a62dad6c9f..ab9244ed0505 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -1,12 +1,9 @@
+ { mkDerivation, lib, fetchFromGitHub, makeWrapper, qtbase,
+   qtdeclarative, qtsvg, qtx11extras, muparser, cmake, python3 }:
+ 
+-let
++mkDerivation rec {
+   pname = "albert";
+   version = "0.14.22";
+-in
+-mkDerivation rec {
+-  name = "${pname}-${version}";
+ 
+   src = fetchFromGitHub {
+     owner  = "albertlauncher";
