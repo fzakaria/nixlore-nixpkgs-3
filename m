@@ -1,15 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Wed, 19 Dec 2018 12:36:20 +0000
-Message-ID: <52379.c448580842@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shades-of-gray-theme: 1.1.1 -> 1.1.3
+Date: Wed, 19 Dec 2018 12:52:24 +0000
+Message-ID: <52521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448580842
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52521
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are you going to squash the last three commits into the first three?
+###### Motivation for this change
+
+- Update to version [1.1.3](https://github.com/WernerFP/Shades-of-gray-theme/releases/tag/1.1.3)
+- Move to `pkgs/data/themes`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52521
+base-commit: da093022a43c305a1c15fe645d36f3ba29b57db3
