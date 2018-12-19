@@ -1,67 +1,64 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.msrest: init 0.6.2
-Date: Wed, 19 Dec 2018 23:18:22 +0000
-Message-ID: <52550.patch.0013485d4cfe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.msrestazure: init 0.6.0
+Date: Wed, 19 Dec 2018 23:18:23 +0000
+Message-ID: <52550.patch.33c12fe21806@nixpkgs.nixlore.dev>
 In-Reply-To: <52550@nixpkgs.nixlore.dev>
 References: <52550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52550/commits/0013485d4cfebcc43438ad3b8edf6a761500df5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52550/commits/33c12fe218067ab7e8e36c83eef4fbed9c464dcc
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/msrest/default.nix         | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/msrest/default.nix
+ .../python-modules/msrestazure/default.nix    | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/msrestazure/default.nix
 
-diff --git a/pkgs/development/python-modules/msrest/default.nix b/pkgs/development/python-modules/msrest/default.nix
+diff --git a/pkgs/development/python-modules/msrestazure/default.nix b/pkgs/development/python-modules/msrestazure/default.nix
 new file mode 100644
-index 000000000000..d57eb1cd1a0f
+index 000000000000..7e71f618d8a0
 --- /dev/null
-+++ b/pkgs/development/python-modules/msrest/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/msrestazure/default.nix
+@@ -0,0 +1,26 @@
 +{ pkgs
 +, buildPythonPackage
 +, fetchPypi
 +, python
-+, certifi
-+, requests_oauthlib
-+, typing
-+, isodate
++, adal
++, msrest
 +}:
 +
 +buildPythonPackage rec {
-+  version = "0.6.2";
-+  pname = "msrest";
++  version = "0.6.0";
++  pname = "msrestazure";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0icklfjaagk0j9iwq897avmqhwwmgs7c5yy5jw3ppdqz6h0sm38v";
++    sha256 = "06s04f6nng4na2663kc12a3skiaqb631nscjfwpsrx4lzkf8bccr";
 +  };
 +
-+  propagatedBuildInputs = [ certifi requests_oauthlib typing isodate ];
++  propagatedBuildInputs = [ adal msrest ];
 +
 +  meta = with pkgs.lib; {
-+    description = "The runtime library 'msrest' for AutoRest generated Python clients.";
++    description = "The runtime library 'msrestazure' for AutoRest generated Python clients.";
 +    homepage = "https://azure.microsoft.com/en-us/develop/python/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ bendlas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f011fdd1236c..1157c2931c9c 100644
+index 1157c2931c9c..22abdc827067 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -498,6 +498,8 @@ in {
+@@ -498,6 +498,7 @@ in {
      mpi = pkgs.openmpi;
    };
  
-+  msrest = callPackage ../development/python-modules/msrest { };
-+
-   multiset = callPackage ../development/python-modules/multiset { };
++  msrestazure = callPackage ../development/python-modules/msrestazure { };
+   msrest = callPackage ../development/python-modules/msrest { };
  
-   mwclient = callPackage ../development/python-modules/mwclient { };
+   multiset = callPackage ../development/python-modules/multiset { };
