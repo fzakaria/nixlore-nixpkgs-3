@@ -1,23 +1,15 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetype: 2.9 -> 2.9.1
-Date: Wed, 19 Dec 2018 14:01:39 +0000
-Message-ID: <52493.rc242925677@nixpkgs.nixlore.dev>
-In-Reply-To: <52493.rc242796223@nixpkgs.nixlore.dev>
-References: <52493@nixpkgs.nixlore.dev> <52493.rc242796223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ffmpeg{_3_4,_4,-full}: updates
+Date: Wed, 19 Dec 2018 14:05:08 +0000
+Message-ID: <52444.c448607302@nixpkgs.nixlore.dev>
+In-Reply-To: <52444@nixpkgs.nixlore.dev>
+References: <52444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52493#discussion_r242925677
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444#issuecomment-448607302
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-> @@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
->  
->    outputs = [ "out" "dev" ];
->  
-> -  configureFlags = [ "--disable-static" "--bindir=$(dev)/bin" ];
-> +  configureFlags = [ "--disable-static" "--bindir=$(dev)/bin" "--enable-freetype-config" ];
-
-@endgame see #52524
+Ah, you are correct, I was actually seeing a bug in `tig` 2.2's rendering of commits in the commit list.
