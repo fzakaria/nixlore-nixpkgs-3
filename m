@@ -1,49 +1,40 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] albert: 0.14.22 -> 0.15.0
-Date: Wed, 19 Dec 2018 17:58:19 +0000
-Message-ID: <52532.patch.4863e9e6fc05@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] albert: use qtcharts from pkgs instead of from qt5
+Date: Wed, 19 Dec 2018 17:58:20 +0000
+Message-ID: <52532.patch.c6fd11261072@nixpkgs.nixlore.dev>
 In-Reply-To: <52532@nixpkgs.nixlore.dev>
 References: <52532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52532/commits/4863e9e6fc0588c60371971f9c688e2ba254e757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52532/commits/c6fd112610722b6087129eeb4ec07b98d78f7d3e
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As suggested by @Mic92
 ---
- pkgs/applications/misc/albert/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/albert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index ab9244ed0505..1b6d4639fda4 100644
+index 1b6d4639fda4..39dae0db1250 100644
 --- a/pkgs/applications/misc/albert/default.nix
 +++ b/pkgs/applications/misc/albert/default.nix
-@@ -1,21 +1,22 @@
+@@ -1,6 +1,6 @@
  { mkDerivation, lib, fetchFromGitHub, makeWrapper, qtbase,
--  qtdeclarative, qtsvg, qtx11extras, muparser, cmake, python3 }:
-+  qtdeclarative, qtsvg, qtx11extras, muparser, cmake, python3,
-+  qt5 }:
+   qtdeclarative, qtsvg, qtx11extras, muparser, cmake, python3,
+-  qt5 }:
++  qtcharts }:
  
  mkDerivation rec {
    pname = "albert";
--  version = "0.14.22";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner  = "albertlauncher";
-     repo   = "albert";
-     rev    = "v${version}";
--    sha256 = "0i9kss5szirmd0pzw3cm692kl9rhkan1zfywfqrjdf3i3b6914sg";
-+    sha256 = "063z9yq6bsxcsqsw1n93ks5dzhzv6i252mjz1d5mxhxvgmqlfk0v";
-     fetchSubmodules = true;
-   };
+@@ -16,7 +16,7 @@ mkDerivation rec {
  
    nativeBuildInputs = [ cmake makeWrapper ];
  
--  buildInputs = [ qtbase qtdeclarative qtsvg qtx11extras muparser python3 ];
-+  buildInputs = [ qtbase qtdeclarative qtsvg qtx11extras muparser python3 qt5.qtcharts ];
+-  buildInputs = [ qtbase qtdeclarative qtsvg qtx11extras muparser python3 qt5.qtcharts ];
++  buildInputs = [ qtbase qtdeclarative qtsvg qtx11extras muparser python3 qtcharts ];
  
    enableParallelBuilding = true;
  
