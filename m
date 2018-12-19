@@ -1,15 +1,22 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] getdp: init at 3.0.4
-Date: Wed, 19 Dec 2018 14:13:06 +0000
-Message-ID: <49871.c448609732@nixpkgs.nixlore.dev>
-In-Reply-To: <49871@nixpkgs.nixlore.dev>
-References: <49871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ansible py3
+Date: Wed, 19 Dec 2018 16:39:26 +0000
+Message-ID: <49764.c448661429@nixpkgs.nixlore.dev>
+In-Reply-To: <49764@nixpkgs.nixlore.dev>
+References: <49764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49871#issuecomment-448609732
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49764#issuecomment-448661429
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo Adjusted the build according to your suggestion. Also updated to the newest stable release.
+> `ansible` and `ansible-lint` are applications, first and foremost.
+> They should stay visible in `all-packages.nix`
+
+That's absolutely possible by adding e.g.
+```
+anisble = with python3.pkgs; toPythonApplication ansible;
+```
+to `all-packages.nix`.
