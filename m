@@ -1,34 +1,34 @@
 From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] vscode-extensions.ms-python.python: 2018.11.0 -> 2018.12.1
-Date: Wed, 19 Dec 2018 01:23:07 +0000
-Message-ID: <52506.patch.99b713e69e51@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vscode-extensions.WakaTime.vscode-wakatime: 1.2.4 -> 1.2.5
+Date: Wed, 19 Dec 2018 01:23:08 +0000
+Message-ID: <52506.patch.478c36bb474d@nixpkgs.nixlore.dev>
 In-Reply-To: <52506@nixpkgs.nixlore.dev>
 References: <52506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52506/commits/99b713e69e51681b26c4aeb3cf7fd409429e244a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52506/commits/478c36bb474d5e0762ebd5c17b402bf8130c38d4
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8ac14eb0bbabd1db42c372fdaa6e21c48484860e)
+(cherry picked from commit 59b30d9aa7d1064b0ea6e801dfe895bd11a3df65)
 ---
- pkgs/misc/vscode-extensions/python/default.nix | 4 ++--
+ pkgs/misc/vscode-extensions/wakatime/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/vscode-extensions/python/default.nix b/pkgs/misc/vscode-extensions/python/default.nix
-index 6860a0d2ad0b..65130da9095b 100644
---- a/pkgs/misc/vscode-extensions/python/default.nix
-+++ b/pkgs/misc/vscode-extensions/python/default.nix
-@@ -20,8 +20,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "python";
-     publisher = "ms-python";
--    version = "2018.11.0";
--    sha256 = "0z9ca14qzy6zw0cfir7hdnhin01c1wsr6lbb2xp6rpq06vh7nivl";
-+    version = "2018.12.1";
-+    sha256 = "1cf3yll2hfililcwq6avscgi35caccv8m8fdsvzqdfrggn5h41h4";
-   };
+diff --git a/pkgs/misc/vscode-extensions/wakatime/default.nix b/pkgs/misc/vscode-extensions/wakatime/default.nix
+index 48e7c9268ee6..084a1e013758 100644
+--- a/pkgs/misc/vscode-extensions/wakatime/default.nix
++++ b/pkgs/misc/vscode-extensions/wakatime/default.nix
+@@ -7,8 +7,8 @@ in
+     mktplcRef = {
+       name = "vscode-wakatime";
+       publisher = "WakaTime";
+-      version = "1.2.4";
+-      sha256 = "0qghn4kakv0jrjcl65p1v5r6j7608269zyhh75b15p12mdvi21vb";
++      version = "1.2.5";
++      sha256 = "011yx3pwqbcz5fmzani57k0axgh458r4ipqwbjlklnrwbrkjhzra";
+     };
  
-   postPatch = ''
+     postPatch = ''
