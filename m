@@ -1,35 +1,86 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jupytext: init at 0.8.4
-Date: Wed, 19 Dec 2018 22:20:37 +0000
-Message-ID: <52545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jupytext: init at 0.8.4
+Date: Wed, 19 Dec 2018 22:20:38 +0000
+Message-ID: <52545.patch.435569e0489b@nixpkgs.nixlore.dev>
+In-Reply-To: <52545@nixpkgs.nixlore.dev>
+References: <52545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52545/commits/435569e0489b8607f0cde306ac5183650c441f85
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to work with a jupyter notebook without having to deal with the web interface.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jupytext/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jupytext/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52545
-base-commit: af83f8b3986792e6b2b74a2fb12756d2abebdcbd
+diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
+new file mode 100644
+index 000000000000..5622ee1669df
+--- /dev/null
++++ b/pkgs/development/python-modules/jupytext/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, testfixtures
++, pyyaml
++, mock
++, nbformat
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "jupytext";
++  version = "0.8.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1m35m9z4vy480d2200nd4lk9n5s4z3zcnq0d9rdlh4yv5264mrgf";
++  };
++
++  propagatedBuildInputs = [
++    pyyaml
++    nbformat
++    testfixtures
++  ];
++  checkInputs = [
++    pytest
++  ];
++  # setup.py checks for those even though they're not needed at runtime (only
++  # for tests), thus not propagated
++  buildInputs = [
++    mock
++    pytest
++  ];
++
++  # requires test notebooks which are not shipped with the pypi release
++  doCheck = false;
++  checkPhase = ''
++    py.test
++  '';
++
++  meta = with lib; {
++    description = "Jupyter notebooks as Markdown documents, Julia, Python or R scripts";
++    homepage = https://github.com/mwouts/jupytext;
++    license = licenses.mit;
++    maintainers = with maintainers; [ timokau ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 66ca01dc7b48..3f5ae962697b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1871,6 +1871,8 @@ in {
+ 
+   jupyterlab = callPackage ../development/python-modules/jupyterlab {};
+ 
++  jupytext = callPackage ../development/python-modules/jupytext { };
++
+   PyLTI = callPackage ../development/python-modules/pylti { };
+ 
+   lmdb = callPackage ../development/python-modules/lmdb { };
