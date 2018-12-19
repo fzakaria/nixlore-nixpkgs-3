@@ -1,23 +1,26 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcap: Add missing include, fix w/musl
-Date: Wed, 19 Dec 2018 18:57:44 +0000
-Message-ID: <52533.rc243035724@nixpkgs.nixlore.dev>
-In-Reply-To: <52533.rc243021199@nixpkgs.nixlore.dev>
-References: <52533@nixpkgs.nixlore.dev> <52533.rc243021199@nixpkgs.nixlore.dev>
+Subject: Re: Segfault in Setup when building Haskell packages
+Date: Wed, 19 Dec 2018 19:11:52 +0000
+Message-ID: <52439.c448710702@nixpkgs.nixlore.dev>
+In-Reply-To: <52439@nixpkgs.nixlore.dev>
+References: <52439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52533#discussion_r243035724
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52439#issuecomment-448710702
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
-> @@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
-> 
->    prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
->      substituteInPlace configure --replace " -arch i386" ""
-> +  '' + ''
-> +    sed -i '1i#include <limits.h>' pcap-usb-linux.c
+> > I'm trying now with `openblas-0.3.4`.
+>
+> Doesn't help: The tests hang for 15 hours already at 100%
 
-Didn't know there was a PR, found fix in void and figured local sed was clearer than patch from void for this; using upstream patch and mentioning PR is definitely the way to go.  Good calls!
+I forgot to mention: That one succeeds past the linker step where we usually get the segfault:
+
+```
+[3 of 3] Compiling Main             ( doc/images.hs, dist/build/doc-images-opencv/doc-images-opencv-tmp/Main.o )
+Linking dist/build/doc-images-opencv/doc-images-opencv ...
+Preprocessing benchmark 'bench-opencv' for opencv-0.0.2.1..
+...
+```
