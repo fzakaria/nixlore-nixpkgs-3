@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unbound: 1.8.1 -> 1.8.3
-Date: Tue, 18 Dec 2018 23:10:44 +0000
-Message-ID: <51984.c448406628@nixpkgs.nixlore.dev>
-In-Reply-To: <51984@nixpkgs.nixlore.dev>
-References: <51984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5: 5.11 -> 5.12
+Date: Wed, 19 Dec 2018 08:15:15 +0000
+Message-ID: <52006.merged.1545207315@nixpkgs.nixlore.dev>
+In-Reply-To: <52006@nixpkgs.nixlore.dev>
+References: <52006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51984#issuecomment-448406628
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52006
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://nlnetlabs.nl/svn/unbound/tags/release-1.8.3/doc/Changelog
+Merged into staging as 8e811ec295424649bd7fca81ec136e2d28bf8230.
