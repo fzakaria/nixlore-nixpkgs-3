@@ -1,15 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] Mobile updates
-Date: Wed, 19 Dec 2018 04:41:23 +0000
-Message-ID: <50596.c448467486@nixpkgs.nixlore.dev>
-In-Reply-To: <50596@nixpkgs.nixlore.dev>
-References: <50596@nixpkgs.nixlore.dev>
+Date: Wed, 19 Dec 2018 05:24:02 +0000
+Message-ID: <50596.rc242794331@nixpkgs.nixlore.dev>
+In-Reply-To: <50596.patch.7a5a370c2574@nixpkgs.nixlore.dev>
+References: <50596@nixpkgs.nixlore.dev> <50596.patch.7a5a370c2574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#issuecomment-448467486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50596#discussion_r242794331
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great job! And sorry I didn't get to it before. I am taking a look now. BTW since you are doing xcode stuff, you may also want to checkout out what we did for ios cross here: https://github.com/nixos/nixpkgs/blob/master/pkgs/os-specific/darwin/xcode/default.nix using https://github.com/nixos/nixpkgs/blob/master/pkgs/os-specific/darwin/ios-sdk-pkgs/default.nix for the cross packages.
+> diff --git a/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix b/pkgs/development/androidndk-pkgs/androidndk-pkgs.nix
+> @@ -54,8 +56,15 @@ rec {
+>        mkdir -p $out/bin
+>        for prog in ${ndkBinDir}/${targetInfo.triple}-*; do
+>          prog_suffix=$(basename $prog | sed 's/${targetInfo.triple}-//')
+> -        ln -s $prog $out/bin/${stdenv.targetPlatform.config}-$prog_suffix
+> +        cat > $out/bin/${stdenv.targetPlatform.config}-$prog_suffix <<EOF
+
+Any particular reason you switched from a here-doc?
