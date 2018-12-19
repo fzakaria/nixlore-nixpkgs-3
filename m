@@ -1,22 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Wed, 19 Dec 2018 14:07:43 +0000
-Message-ID: <52379.c448608098@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.megaparsec: disable tests on version 6.5
+Date: Wed, 19 Dec 2018 14:09:22 +0000
+Message-ID: <52451.closed.1545228562@nixpkgs.nixlore.dev>
+In-Reply-To: <52451@nixpkgs.nixlore.dev>
+References: <52451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448608098
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52451
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you mean the game engine :smile: 
-```
-inherit (callPackage ../applications/graphics/tesseract {})
-    tesseract3
-    tesseract4;
-tesseract = tesseract3;
-```
-That's fine, too, I'll add it.
+Closed without merging.
