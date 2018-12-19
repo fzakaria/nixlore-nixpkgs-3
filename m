@@ -1,15 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/release-combined: adds aarch64-linux as supported
-Date: Wed, 19 Dec 2018 18:36:46 +0000
-Message-ID: <52534.c448699792@nixpkgs.nixlore.dev>
-In-Reply-To: <52534@nixpkgs.nixlore.dev>
-References: <52534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plano-theme: 3.30-1 -> 3.30-2
+Date: Wed, 19 Dec 2018 18:40:31 +0000
+Message-ID: <52535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52534#issuecomment-448699792
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52535
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @vielmetti
+###### Motivation for this change
+
+Update to version [3.30-2](https://github.com/lassekongo83/plano-theme/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52535
+base-commit: df90fdf62b556ef9106aebc6930cb8931c486a96
