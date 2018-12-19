@@ -1,65 +1,35 @@
-From: "Tristan Konolige" <tristan.konolige@gmail.com>
+From: "tkonolige" <tkonolige@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] suitesparse: Fix darwin support
-Date: Wed, 19 Dec 2018 01:32:44 +0000
-Message-ID: <52508.patch.00005ce0bdbc@nixpkgs.nixlore.dev>
-In-Reply-To: <52508@nixpkgs.nixlore.dev>
-References: <52508@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpich2: Add darwin support
+Date: Wed, 19 Dec 2018 01:33:15 +0000
+Message-ID: <52509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52508/commits/00005ce0bdbc3c13804adc9a7fd71a02cc0b8db2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52509
 X-GitHub-Login: tkonolige
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suitesparse libraries would end up containing references to the build
-directory. fixDarwinDylibNames appears to not fix this problem. We
-manually use intall_name_tool to set the library paths correctly.
----
- .../science/math/suitesparse/default.nix      | 27 +++++++++++++++++--
- 1 file changed, 25 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse/default.nix b/pkgs/development/libraries/science/math/suitesparse/default.nix
-index 528fe5ed0739..ce3b048e764d 100644
---- a/pkgs/development/libraries/science/math/suitesparse/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse/default.nix
-@@ -87,14 +87,37 @@ stdenv.mkDerivation rec {
-     cp -r lib $out/
-     cp -r include $out/
-     cp -r share $out/
-+    ''
-+    + stdenv.lib.optionalString stdenv.isDarwin ''
-+    # The fixDarwinDylibNames in nixpkgs can't seem to fix all the libraries.
-+    # We manually fix them up here.
-+    fixDarwinDylibNames() {
-+        local flags=()
-+        local old_id
-+
-+        for fn in "$@"; do
-+            flags+=(-change "$PWD/lib/$(basename "$fn")" "$fn")
-+        done
-+
-+        for fn in "$@"; do
-+            if [ -L "$fn" ]; then continue; fi
-+            echo "$fn: fixing dylib"
-+            install_name_tool -id "$fn" "''${flags[@]}" "$fn"
-+        done
-+    }
- 
-+    fixDarwinDylibNames $(find "$out" -name "*.dylib")
-+    ''
-+    + stdenv.lib.optionalString (!stdenv.isDarwin) ''
-     # Fix rpaths
-     cd $out
-     find -name \*.so\* -type f -exec \
-       patchelf --set-rpath "$out/lib:${stdenv.lib.makeLibraryPath buildInputs}" {} \;
--
-+    ''
-+    +
-+    ''
-     runHook postInstall
--  '';
-+    '';
- 
-   nativeBuildInputs = [ cmake ]
-     ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+MPICH2 is supported on darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52509
+base-commit: 357566ec37274d04be9836f6aea1e1a67e0892e2
