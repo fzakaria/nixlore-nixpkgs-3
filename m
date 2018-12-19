@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdk_aac: 0.1.6 -> 2.0.0
-Date: Wed, 19 Dec 2018 08:24:14 +0000
-Message-ID: <52323.merged.1545207854@nixpkgs.nixlore.dev>
-In-Reply-To: <52323@nixpkgs.nixlore.dev>
-References: <52323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpich2: Add darwin support
+Date: Wed, 19 Dec 2018 08:24:39 +0000
+Message-ID: <52509.merged.1545207879@nixpkgs.nixlore.dev>
+In-Reply-To: <52509@nixpkgs.nixlore.dev>
+References: <52509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52323
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52509
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e87da96c34f56cb764db9627477acd2e251339f.
+Merged into master as 1490094fffea9b6ff9c87bdc76caa4812b0b8aed.
