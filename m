@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcxxabi: also install libc++abi.a
-Date: Wed, 19 Dec 2018 08:17:10 +0000
-Message-ID: <51960.merged.1545207430@nixpkgs.nixlore.dev>
-In-Reply-To: <51960@nixpkgs.nixlore.dev>
-References: <51960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipykernel: fix permissions when installing kernels
+Date: Wed, 19 Dec 2018 08:18:29 +0000
+Message-ID: <51906.merged.1545207509@nixpkgs.nixlore.dev>
+In-Reply-To: <51906@nixpkgs.nixlore.dev>
+References: <51906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51906
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f10a7a216c27c0cf72cf63f2ec34116a12ea0493.
+Merged into master as 7c2d6388022cd53622e3bb558c0c8706f7564279.
