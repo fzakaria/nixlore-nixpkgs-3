@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers: bump versions
-Date: Wed, 19 Dec 2018 00:58:56 +0000
-Message-ID: <52461.merged.1545181136@nixpkgs.nixlore.dev>
-In-Reply-To: <52461@nixpkgs.nixlore.dev>
-References: <52461@nixpkgs.nixlore.dev>
+Subject: Re: amdgpu driver failed to initialize
+Date: Wed, 19 Dec 2018 00:59:15 +0000
+Message-ID: <52430.c448429818@nixpkgs.nixlore.dev>
+In-Reply-To: <52430@nixpkgs.nixlore.dev>
+References: <52430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52461
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52430#issuecomment-448429818
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 357566ec37274d04be9836f6aea1e1a67e0892e2.
+Yep, updating the firmware derivation to use the above commit worked for me.
