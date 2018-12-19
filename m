@@ -1,22 +1,26 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nm-applet: not working in taffybar
-Date: Thu, 13 Dec 2018 19:02:07 +0000
-Message-ID: <43836.c447082035@nixpkgs.nixlore.dev>
-In-Reply-To: <43836@nixpkgs.nixlore.dev>
-References: <43836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
+Date: Wed, 19 Dec 2018 18:54:39 +0000
+Message-ID: <44047.c448705326@nixpkgs.nixlore.dev>
+In-Reply-To: <44047@nixpkgs.nixlore.dev>
+References: <44047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43836#issuecomment-447082035
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-448705326
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I could comment the example taffybar.hs as soon as I decipher what each expression means. `ewmh` in xmonad.hs.example was by far the most surprising thing.
+It seems like we have a large number of tickets over the last few years related to QT applications not working in nix-shell, store path invocations, etc., without the impure `nix-env` installation, so it'd be fantastic to get generic support to make them all work.  
 
-The best thing to do is just to add an entry to the (soon to be created) FAQ.
+That said, while testing to see if this handles the issue in #51597, I ran these commands from your feature branch:
+```
+nix-shell --pure -p heaptrack
+heaptrack_gui
+```
+which immediately aborts with the familiar error:
 
-> What do you mean by “logger information”? It gave me dock icons! XD
-Oh that comment is outdated. I think the code changed but maybe the comment didn't.
+    qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
 
-EWMH allows taffybar to learn things about the state of the window manager.
+Any ideas?
