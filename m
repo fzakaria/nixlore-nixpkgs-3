@@ -1,17 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: init at 11.5.0
-Date: Wed, 19 Dec 2018 02:09:04 +0000
-Message-ID: <48911.c448443489@nixpkgs.nixlore.dev>
-In-Reply-To: <48911@nixpkgs.nixlore.dev>
-References: <48911@nixpkgs.nixlore.dev>
+Subject: Re: numpy-mkl: undefined symbol: omp_get_num_procs
+Date: Wed, 19 Dec 2018 21:05:23 +0000
+Message-ID: <48876.closed.1545253523@nixpkgs.nixlore.dev>
+In-Reply-To: <48876@nixpkgs.nixlore.dev>
+References: <48876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48911#issuecomment-448443489
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48876
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nodejs v11.5.0 released https://nodejs.org/en/blog/release/v11.5.0/
-
-Can we get this merged? I can build it on Darwin and NixOS
+Closed.
