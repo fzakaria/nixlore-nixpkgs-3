@@ -1,54 +1,34 @@
-From: "Stephen" <stephengroat@users.noreply.github.com>
+From: "Vskilet" <Vskilet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetype: 2.9 -> 2.9.1
-Date: Wed, 19 Dec 2018 14:01:01 +0000
-Message-ID: <52524.patch.ff8d76ab3e9d@nixpkgs.nixlore.dev>
-In-Reply-To: <52524@nixpkgs.nixlore.dev>
-References: <52524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qlcplus: 4.11.2 -> 4.12
+Date: Wed, 19 Dec 2018 14:01:24 +0000
+Message-ID: <52525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52524/commits/ff8d76ab3e9d3ce69cb670d31825526f014fc80c
-X-GitHub-Login: stephengroat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52525
+X-GitHub-Login: Vskilet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exclude freetype-config
----
- pkgs/development/libraries/freetype/default.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+###### Motivation for this change
+Update of QLC+
 
-diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
-index 59ffd47c3104..b7189e26699c 100644
---- a/pkgs/development/libraries/freetype/default.nix
-+++ b/pkgs/development/libraries/freetype/default.nix
-@@ -14,7 +14,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "freetype-${version}";
--  version = "2.9";
-+  version = "2.9.1";
- 
-   meta = with stdenv.lib; {
-     description = "A font rendering engine";
-@@ -33,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://savannah/freetype/${name}.tar.bz2";
--    sha256 = "12jcdz1in20yaa55izxalg3hm1pf7nydfrzps5bzb4zgihybmzz6";
-+    sha256 = "0kg8w6qyiizlyzh4a8lpzslipcbv96hcg3rqqpnxba8ffbm8g3fv";
-   };
- 
-   propagatedBuildInputs = [ zlib bzip2 libpng ]; # needed when linking against freetype
-@@ -61,11 +61,5 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
--  postInstall = glib.flattenInclude + ''
--    substituteInPlace $dev/bin/freetype-config \
--      --replace ${buildPackages.pkgconfig} ${pkgconfig}
--
--    wrapProgram "$dev/bin/freetype-config" \
--      --set PKG_CONFIG_PATH "$PKG_CONFIG_PATH:$dev/lib/pkgconfig"
--  '';
-+  postInstall = glib.flattenInclude;
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52525
+base-commit: 407f9ba5c9ec325c43fb466e9e51cab9e1713eaf
