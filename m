@@ -1,35 +1,78 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "sjau" <github.com@sjau.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Flexget: 2.17.14 -> 2.17.20 & Python: 2.7 -> 3.6
-Date: Wed, 19 Dec 2018 16:00:13 +0000
-Message-ID: <52529@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Flexget: 2.17.14 -> 2.17.20 & Python: 2.7 -> 3.6
+Date: Wed, 19 Dec 2018 16:00:14 +0000
+Message-ID: <52529.patch.828eb2c2a621@nixpkgs.nixlore.dev>
+In-Reply-To: <52529@nixpkgs.nixlore.dev>
+References: <52529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52529/commits/828eb2c2a621fdd1f4f301e0868698d182993cab
 X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Flexget fails on current master because of Cherrypy for python 2.7, so updated flexget to using python 3.6 and updated it to v2.17.20
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/flexget/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52529
-base-commit: b7355e6f7a03623dc10858e9ddcc74bf9637792c
+diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
+index 3fec84d224f0..b2509d0b0d1e 100644
+--- a/pkgs/applications/networking/flexget/default.nix
++++ b/pkgs/applications/networking/flexget/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, python
++{ lib, python36, python27
+ , delugeSupport ? true, deluge ? null
+ }:
+ 
+@@ -10,7 +10,7 @@ assert delugeSupport -> deluge != null;
+ # -- Mic92
+ 
+ let
+-  python' = python.override { inherit packageOverrides; };
++  python' = python36.override { inherit packageOverrides; };
+ 
+   packageOverrides = self: super: {
+     sqlalchemy = super.sqlalchemy.overridePythonAttrs (old: rec {
+@@ -36,22 +36,25 @@ with python'.pkgs;
+ 
+ buildPythonApplication rec {
+   pname = "FlexGet";
+-  version = "2.17.14";
++  version = "2.17.20";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1wh12nspjzsgb0a7qp67s4k8wssbhhf500s8x8mx2smb1mgy4xzz";
++    sha256 = "1hw16rn3wsc3adkx5ja16cxc9ic7jv2hhkcbxfb7wkym5r4gk7m0";
+   };
+ 
+   postPatch = ''
+     # remove dependency constraints
+     sed 's/==\([0-9]\.\?\)\+//' -i requirements.txt
++    # Set python to 3.6
++    sed -i -e 's/py27/py36/g' setup.cfg
+   '';
+ 
+   # ~400 failures
+   doCheck = false;
+ 
+   propagatedBuildInputs = [
++    python27
+     feedparser sqlalchemy pyyaml
+     chardet beautifulsoup4 html5lib
+     PyRSS2Gen pynzb rpyc jinja2
+@@ -61,10 +64,10 @@ buildPythonApplication rec {
+     cherrypy flask flask-restful
+     flask-restplus flask-compress
+     flask_login flask-cors safe
+-    pyparsing future zxcvbn-python
++    pyparsing zxcvbn-python
+     werkzeug tempora cheroot rebulk
+     portend transmissionrpc aniso8601
+-    babelfish certifi click futures
++    babelfish certifi click future
+     idna itsdangerous markupsafe
+     plumbum pytz six tzlocal urllib3
+     webencodings werkzeug zxcvbn-python
