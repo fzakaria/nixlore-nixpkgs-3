@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.30.0 -> 1.30.1
-Date: Wed, 19 Dec 2018 00:58:27 +0000
-Message-ID: <52503.merged.1545181107@nixpkgs.nixlore.dev>
-In-Reply-To: <52503@nixpkgs.nixlore.dev>
-References: <52503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers: bump versions
+Date: Wed, 19 Dec 2018 00:58:56 +0000
+Message-ID: <52461.merged.1545181136@nixpkgs.nixlore.dev>
+In-Reply-To: <52461@nixpkgs.nixlore.dev>
+References: <52461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52503
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52461
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c06faef52a763821c7e586cad87c652656ad6a1.
+Merged into master as 357566ec37274d04be9836f6aea1e1a67e0892e2.
