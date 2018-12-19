@@ -1,36 +1,34 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Major tesseract improvements
-Date: Wed, 19 Dec 2018 12:30:23 +0000
-Message-ID: <52379.c448579000@nixpkgs.nixlore.dev>
-In-Reply-To: <52379@nixpkgs.nixlore.dev>
-References: <52379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plano-theme: 3.28-3 -> 3.30-1
+Date: Wed, 19 Dec 2018 12:33:04 +0000
+Message-ID: <52520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52379#issuecomment-448579000
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52520
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. If we split `bin` and `man`, we can't run `man tesseract` inside `nix-shell -p tesseract` (or even from profiles built with `nix-env`, I haven't tested that). So I'd strongly vote against that split.
+###### Motivation for this change
 
-2. If we split outputs `out` and `lib`, we also have to create an additional `data` output. 
-   Reason:  Outputs `out` and `lib` create a cyclic output depency which isn't allowed by the builder:
+- Update to version [3.30-1](https://github.com/lassekongo83/plano-theme/releases)
+- Move to `pkgs/data/themes/plano`
 
-   `bin/tesseract` in `out` references `lib` in `lib`
-   and
-   `lib/libtesseract.so.3.0.5` in `lib` references `share` in `out`
+###### Things done
 
-   If we have a `data` output, we'd be force to create it (as empty dirs) in the tesseractBase builders.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-   We could also patch the autoconf phase to avoid the extra `data` output.
-   In any case, we add extra complexity.
-
-3. Even if we have successfully split the `tesseractBase` outputs, the `tesseractWithData` gets still more
-   complicated. We have to:
-      - copy the `lib` output and patch it.
-      - symlink `$dev/lib/include
-      - copy and patch `$dev/lib/pkgconfig`, `$dev/nix-support/propagated-build-inputs`.
-   
-It's all doable, but I don't think we gain much from it.
-So I'd propose to keep things as they are.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52520
+base-commit: da093022a43c305a1c15fe645d36f3ba29b57db3
