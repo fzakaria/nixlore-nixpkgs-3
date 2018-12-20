@@ -1,61 +1,51 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cups: drop patches
-Date: Thu, 20 Dec 2018 16:50:15 +0000
-Message-ID: <52574.patch.ec040d9b2206@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] network-manager: 1.12.2 -> 1.12.6
+Date: Thu, 20 Dec 2018 16:50:16 +0000
+Message-ID: <52574.patch.27e6de9ce390@nixpkgs.nixlore.dev>
 In-Reply-To: <52574@nixpkgs.nixlore.dev>
 References: <52574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52574/commits/ec040d9b2206e60e1dc86dbfab3b1942490f3c48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52574/commits/27e6de9ce3908661f1a439fd111c32ba9a1f3ef6
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 085a74cb42074384958c23bd762af589da570042)
----
- pkgs/misc/cups/cups-clean-dirty.patch | 13 -------------
- pkgs/misc/cups/default.nix            | 10 ----------
- 2 files changed, 23 deletions(-)
- delete mode 100644 pkgs/misc/cups/cups-clean-dirty.patch
+https://github.com/NetworkManager/NetworkManager/blob/1.12.6/NEWS
 
-diff --git a/pkgs/misc/cups/cups-clean-dirty.patch b/pkgs/misc/cups/cups-clean-dirty.patch
-deleted file mode 100644
-index 0bdc8198e8fb..000000000000
---- a/pkgs/misc/cups/cups-clean-dirty.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/scheduler/main.c b/scheduler/main.c
--index 8925c8373..acf031684 100644
----- a/scheduler/main.c
--+++ b/scheduler/main.c
--@@ -893,7 +893,7 @@ main(int  argc,				/* I - Number of command-line args */
--     * Write dirty config/state files...
--     */
-- 
---    if (DirtyCleanTime && current_time >= DirtyCleanTime && cupsArrayCount(Clients) == 0)
--+    if (DirtyCleanTime && current_time >= DirtyCleanTime)
--       cupsdCleanDirty();
-- 
-- #ifdef __APPLE__
-diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
-index df2d94c1f898..e3649bb821b3 100644
---- a/pkgs/misc/cups/default.nix
-+++ b/pkgs/misc/cups/default.nix
-@@ -21,16 +21,6 @@ stdenv.mkDerivation rec {
+Notably fixes CVE-2018-15688, although I don't believe we use
+the internal dhcp client by default.
+---
+ pkgs/tools/networking/network-manager/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 7b06b521aaa8..babfd22a4521 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -9,11 +9,11 @@ let
+   pname = "NetworkManager";
+ in stdenv.mkDerivation rec {
+   name = "network-manager-${version}";
+-  version = "1.12.2";
++  version = "1.12.6";
  
-   outputs = [ "out" "lib" "dev" "man" ];
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "09hsh34m8hg4m402pw5n11f29vsfjw6lm3p5m56yxwq57bwnzq3b";
++    sha256 = "04q091prvk3msvd875qrgp1zw1rhpfc3az59m44pw3194wfkfn54";
+   };
  
--  patches = [
+   outputs = [ "out" "dev" ];
+@@ -71,10 +71,6 @@ in stdenv.mkDerivation rec {
+       url = https://bugzilla.gnome.org/attachment.cgi?id=372953;
+       sha256 = "0xg7bzs6dvkbv2qp67i7mi1c5yrmfd471xgmlkn15b33pqkzy3mc";
+     })
 -    (fetchpatch {
--      name = "cups"; # weird name to avoid change (for now)
--      url = "https://git.archlinux.org/svntogit/packages.git/plain/trunk/cups-systemd-socket.patch"
--          + "?h=packages/cups&id=41fefa22ac518";
--      sha256 = "1ddgdlg9s0l2ph6l8lx1m1lx6k50gyxqi3qiwr44ppq1rxs80ny5";
+-      url = https://gitlab.freedesktop.org/NetworkManager/NetworkManager/commit/0a3755c1799d3a4dc1875d4c59c7c568a64c8456.patch;
+-      sha256 = "0r7338q3za7mf419a244vi65b1q497rg84avijybmv6w4x6p1ksd";
 -    })
--    ./cups-clean-dirty.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace cups/testfile.c \
-       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
+     (substituteAll {
+       src = ./fix-paths.patch;
+       inherit inetutils kmod openconnect;
