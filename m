@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnugrep: 3.1 -> 3.3
-Date: Thu, 20 Dec 2018 17:26:50 +0000
-Message-ID: <52577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnugrep: 3.1 -> 3.2
+Date: Thu, 20 Dec 2018 17:26:51 +0000
+Message-ID: <52577.patch.e41ea1dfef5d@nixpkgs.nixlore.dev>
+In-Reply-To: <52577@nixpkgs.nixlore.dev>
+References: <52577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52577/commits/e41ea1dfef5d8bdb4cabd50987f91d39eaddef98
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +17,27 @@ https://savannah.gnu.org/forum/forum.php?forum_id=9332
 Similar to gnused update, hash not obtained from mirrors
 (since they currently 404 for this) but nix-prefetch-url
 on master gnu site.
-
-###### Motivation for this change
-
-For christmas I got you a big stack of rebuilds! ;)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/gnugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52577
-base-commit: 2972f871151e1fcad066bfd1a79831ed18392a48
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 0b6f36bea724..2b9946305ab4 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, pcre, libiconv, perl }:
+ 
+-let version = "3.1"; in
++let version = "3.2"; in
+ 
+ stdenv.mkDerivation {
+   name = "gnugrep-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "0zm0ywmyz9g8vn1plw14mn8kj74yipx5qsljndbyfgmvndx5qqnv";
++    sha256 = "172r64n2rzd8k4s1jg4ylszyf8n30smx0y2jc190zhvnpw2iyvlf";
+   };
+ 
+   # Perl is needed for testing
