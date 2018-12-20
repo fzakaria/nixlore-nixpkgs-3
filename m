@@ -1,70 +1,36 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefox: updated common.nix to support ffx64
-Date: Thu, 20 Dec 2018 23:22:17 +0000
-Message-ID: <52598.patch.9a9a7cc1c3b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefox: 63.0.3 -> 64.0
+Date: Thu, 20 Dec 2018 23:22:18 +0000
+Message-ID: <52598.patch.232f20d50331@nixpkgs.nixlore.dev>
 In-Reply-To: <52598@nixpkgs.nixlore.dev>
 References: <52598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52598/commits/9a9a7cc1c3b95710f19ba203d2f74119f7f17304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52598/commits/232f20d5033159ddaeed0d209b9cd56f9538eb49
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 93a9e626d00880eca43f04d2894dc6f3b449d4a1)
+(cherry picked from commit d8cde6882cd91fd4e1743b52cbb3c7cf58b87213)
 ---
- .../networking/browsers/firefox/common.nix        | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 3e9e287b95b2..71af81eb1bd2 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -10,7 +10,7 @@
- , hunspell, libevent, libstartup_notification, libvpx
- , icu, libpng, jemalloc, glib
- , autoconf213, which, gnused, cargo, rustc, llvmPackages
--, rust-cbindgen, nodejs, rust_1_29
-+, rust-cbindgen, rust-cbindgen_0_6_7, nodejs, rust_1_29
- , debugBuild ? false
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index c9ae934390c4..891a1ba49098 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -20,10 +20,10 @@ rec {
  
- ### optionals
-@@ -127,8 +127,13 @@ stdenv.mkDerivation (rec {
-   nativeBuildInputs =
-     [ autoconf213 which gnused pkgconfig perl python2 ]
-     ++ (if (lib.versionAtLeast version "63") then [
--      rust-cbindgen nodejs rust_1_29.rustc rust_1_29.cargo
-+      nodejs rust_1_29.rustc rust_1_29.cargo
-     ] else [ cargo rustc ])
-+    ++ (if (lib.versionAtLeast version "64") then [
-+      rust-cbindgen_0_6_7
-+    ] else [
-+      rust-cbindgen
-+    ])
-     ++ lib.optional gtk3Support wrapGAppsHook
-     ++ lib.optionals stdenv.isDarwin [ xcbuild rsync ]
-     ++ extraNativeBuildInputs;
-@@ -170,6 +175,10 @@ stdenv.mkDerivation (rec {
-     configureFlagsArray+=("--with-google-api-keyfile=$TMPDIR/ga")
-   '' + lib.optionalString (lib.versionOlder version "58") ''
-     cd obj-*
-+  ''
-+  # AS=as in the environment causes build failure https://bugzilla.mozilla.org/show_bug.cgi?id=1497286
-+  + lib.optionalString (lib.versionAtLeast version "64") ''
-+    unset AS
-   '';
+   firefox = common rec {
+     pname = "firefox";
+-    version = "63.0.3";
++    version = "64.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "319bdkvk1r53i8l9ilz9ffllp2yxn02glhjsf26bqchw0c4ym8y6d62j1g7s55lddzqka3kcsmzba0k8wna1aw3pydf7v84nyhaw1bc";
++      sha512 = "10zbzwpdadj3ap2z66d0bz8l11qkgzlzd22nj7n3k2bzy7rd0m6cfznd9d4mgyl4ivxjv6wz8pasvacrala2dr0m78ysxiz2fpvrahs";
+     };
  
-   configureFlags = [
-@@ -191,10 +200,10 @@ stdenv.mkDerivation (rec {
-     "--disable-necko-wifi" # maybe we want to enable this at some point
-     "--disable-updater"
-     "--enable-jemalloc"
--    "--disable-maintenance-service"
-     "--disable-gconf"
-     "--enable-default-toolkit=${default-toolkit}"
-   ]
-+  ++ lib.optional (lib.versionOlder version "64") "--disable-maintenance-service"
-   ++ lib.optional (stdenv.isDarwin && lib.versionAtLeast version "61") "--disable-xcode-checks"
-   ++ lib.optional (lib.versionOlder version "61") "--enable-system-hunspell"
-   ++ lib.optionals (lib.versionAtLeast version "56") [
+     patches = nixpkgsPatches ++ [
