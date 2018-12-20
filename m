@@ -1,35 +1,39 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "Lassi Haasio" <ilikeavocadoes@hush.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 0.14.52 -> 0.14.54
-Date: Thu, 20 Dec 2018 19:17:41 +0000
-Message-ID: <52585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] syncthing: 0.14.52 -> 0.14.54
+Date: Thu, 20 Dec 2018 19:17:42 +0000
+Message-ID: <52585.patch.202008bbb42f@nixpkgs.nixlore.dev>
+In-Reply-To: <52585@nixpkgs.nixlore.dev>
+References: <52585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52585/commits/202008bbb42f197d3e47bcbb1cdda68e6060f5e0
 X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/syncthing/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52585
-base-commit: f7daa8ec48100ddcecbdb54514b72749a4553525
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index 16649653eb37..b084e4af972a 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -3,14 +3,14 @@
+ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoPackage rec {
+-      version = "0.14.52";
++      version = "0.14.54";
+       name = "${stname}-${version}";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "1qzzbqfyjqlgzysyf6dr0xsm3gn35irmllxjjd94v169swvkk5kd";
++        sha256 = "0l73ka71l6gxv46wmlyzj8zhfpfj3vf6nv6x3x0z25ymr3wa2fza";
+       };
+ 
+       goPackagePath = "github.com/syncthing/syncthing";
