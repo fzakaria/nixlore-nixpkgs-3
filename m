@@ -1,10 +1,12 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnused: 4.5 -> 4.7
-Date: Thu, 20 Dec 2018 17:23:02 +0000
-Message-ID: <52576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnused: 4.5 -> 4.6
+Date: Thu, 20 Dec 2018 17:23:03 +0000
+Message-ID: <52576.patch.81b785ceae5e@nixpkgs.nixlore.dev>
+In-Reply-To: <52576@nixpkgs.nixlore.dev>
+References: <52576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52576/commits/81b785ceae5e18332f9265634db28d562b4f4cbc
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,25 +17,25 @@ https://savannah.gnu.org/forum/forum.php?forum_id=9331
 Mirrors didn't seem to have it, hash obtained via
 
 $ nix-prefetch-url https://ftp.gnu.org/gnu/sed/sed-4.6.tar.xz
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/gnused/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52576
-base-commit: 8fcabc9ee66dc0a7f17c647667fc47155383ec9b
+diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
+index 4fa1a44f4ae8..c87ed762640f 100644
+--- a/pkgs/tools/text/gnused/default.nix
++++ b/pkgs/tools/text/gnused/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gnused-${version}";
+-  version = "4.5";
++  version = "4.6";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/sed/sed-${version}.tar.xz";
+-    sha256 = "0h3b2jfj57wmz680vkbyavlsrkak556qhvs7m7fdlawwhg477bbs";
++    sha256 = "17mv15mmjbqmfp6x600ypp9jyvkh9sk47l8l4xrcqf3q3k7nmzxy";
+   };
+ 
+   outputs = [ "out" "info" ];
