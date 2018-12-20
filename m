@@ -1,31 +1,26 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/glusterfs: remove unused PYTHONPATH
-Date: Thu, 20 Dec 2018 14:20:32 +0000
-Message-ID: <52568.patch.2dd13d4ba0fb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-wrap: fix for pypy
+Date: Thu, 20 Dec 2018 14:29:24 +0000
+Message-ID: <52568.c449017008@nixpkgs.nixlore.dev>
 In-Reply-To: <52568@nixpkgs.nixlore.dev>
 References: <52568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52568/commits/2dd13d4ba0fb22bf5b6e86ddcb916075e070a455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52568#issuecomment-449017008
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this directory does not exists
----
- nixos/modules/services/network-filesystems/glusterfs.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-index eb7f060c7da0..00875c6c4a18 100644
---- a/nixos/modules/services/network-filesystems/glusterfs.nix
-+++ b/nixos/modules/services/network-filesystems/glusterfs.nix
-@@ -201,7 +201,6 @@ in
- 
-       serviceConfig = {
-         Type="simple";
--        Environment="PYTHONPATH=${glusterfs}/usr/lib/python2.7/site-packages";
-         PIDFile="/run/glustereventsd.pid";
-         ExecStart="${glusterfs}/sbin/glustereventsd --pid-file /run/glustereventsd.pid";
-         ExecReload="/bin/kill -SIGUSR2 $MAINPID";
+python2:
+```console
+$ nix run '(with import <nixpkgs> {}; python2.withPackages (ps: [ps.virtualenv]))' -c virtualenv --version
+[2 built, 1 copied, 0.0 MiB DL]
+16.1.0
+```
+python3:
+```console
+nix run '(with import <nixpkgs> {}; python3.withPackages (ps: [ps.virtualenv]))' -c virtualenv --version
+[4 built, 3 copied (62.8 MiB), 10.9 MiB DL]
+16.1.0
+```
