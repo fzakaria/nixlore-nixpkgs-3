@@ -1,31 +1,35 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundix: add qyliss (me) to maintainers
-Date: Thu, 20 Dec 2018 14:33:04 +0000
-Message-ID: <52569.patch.843b40ff6b38@nixpkgs.nixlore.dev>
-In-Reply-To: <52569@nixpkgs.nixlore.dev>
-References: <52569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idrisPackages.tparsec: 2018-06-26 -> 2018-11-09
+Date: Thu, 20 Dec 2018 14:53:57 +0000
+Message-ID: <52570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52569/commits/843b40ff6b3818903c89cf49964b33430ab52990
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52570
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 45be83f6ebee..92f14114cf10 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -38,7 +38,7 @@ buildRubyGem rec {
-     '';
-     homepage = https://github.com/manveru/bundix;
-     license = "MIT";
--    maintainers = with lib.maintainers; [ manveru zimbatm ];
-+    maintainers = with lib.maintainers; [ manveru qyliss zimbatm ];
-     platforms = lib.platforms.all;
-   };
- }
+update idrisPackages.tparsec
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52570
+base-commit: 256deeb33e41b1c4b84df16058aa944db4d39b4d
