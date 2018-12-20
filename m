@@ -1,58 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wrap-python: fix pypy site-packages path
-Date: Thu, 20 Dec 2018 14:20:31 +0000
-Message-ID: <52568.patch.855777ad22e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/glusterfs: remove unused PYTHONPATH
+Date: Thu, 20 Dec 2018 14:20:32 +0000
+Message-ID: <52568.patch.2dd13d4ba0fb@nixpkgs.nixlore.dev>
 In-Reply-To: <52568@nixpkgs.nixlore.dev>
 References: <52568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52568/commits/855777ad22e056557d8e8a8c71aebb156f21a711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52568/commits/2dd13d4ba0fb22bf5b6e86ddcb916075e070a455
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+this directory does not exists
 ---
- pkgs/development/interpreters/python/wrap-python.nix | 2 +-
- pkgs/development/interpreters/python/wrap.sh         | 8 ++++----
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/services/network-filesystems/glusterfs.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
-index 1efd777bb052..4ff0a62d7fbd 100644
---- a/pkgs/development/interpreters/python/wrap-python.nix
-+++ b/pkgs/development/interpreters/python/wrap-python.nix
-@@ -7,7 +7,7 @@ with lib;
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index eb7f060c7da0..00875c6c4a18 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -201,7 +201,6 @@ in
  
- makeSetupHook {
-       deps = makeWrapper;
--      substitutions.libPrefix = python.libPrefix;
-+      substitutions.sitePackages = python.sitePackages;
-       substitutions.executable = python.interpreter;
-       substitutions.python = python;
-       substitutions.magicalSedExpression = let
-diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-index 01b573e6ad5d..6fa8c316a17d 100644
---- a/pkgs/development/interpreters/python/wrap.sh
-+++ b/pkgs/development/interpreters/python/wrap.sh
-@@ -92,7 +92,7 @@ _addToPythonPath() {
-     pythonPathsSeen[$dir]=1
-     # addToSearchPath is defined in stdenv/generic/setup.sh. It will have
-     # the effect of calling `export program_X=$dir/...:$program_X`.
--    addToSearchPath program_PYTHONPATH $dir/lib/@libPrefix@/site-packages
-+    addToSearchPath program_PYTHONPATH $dir/@sitePackages@
-     addToSearchPath program_PATH $dir/bin
- 
-     # Inspect the propagated inputs (if they exist) and recur on them.
-@@ -113,9 +113,9 @@ createBuildInputsPth() {
-             if $(echo -n $x |grep -q python-recursive-pth-loader); then
-                 continue
-             fi
--            if test -d "$x"/lib/@libPrefix@/site-packages; then
--                echo $x/lib/@libPrefix@/site-packages \
--                    >> "$out"/lib/@libPrefix@/site-packages/${name}-nix-python-$category.pth
-+            if test -d "$x"/@sitePackages@; then
-+                echo $x/@sitePackages@ \
-+                    >> "$out"/@sitePackages@/${name}-nix-python-$category.pth
-             fi
-         done
-     fi
+       serviceConfig = {
+         Type="simple";
+-        Environment="PYTHONPATH=${glusterfs}/usr/lib/python2.7/site-packages";
+         PIDFile="/run/glustereventsd.pid";
+         ExecStart="${glusterfs}/sbin/glustereventsd --pid-file /run/glustereventsd.pid";
+         ExecReload="/bin/kill -SIGUSR2 $MAINPID";
