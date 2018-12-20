@@ -1,36 +1,39 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox: 63.0.3 -> 64.0
-Date: Thu, 20 Dec 2018 23:22:18 +0000
-Message-ID: <52598.patch.232f20d50331@nixpkgs.nixlore.dev>
-In-Reply-To: <52598@nixpkgs.nixlore.dev>
-References: <52598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpfm: use placeholder for PREFIX
+Date: Thu, 20 Dec 2018 23:22:33 +0000
+Message-ID: <52599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52598/commits/232f20d5033159ddaeed0d209b9cd56f9538eb49
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52599
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8cde6882cd91fd4e1743b52cbb3c7cf58b87213)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index c9ae934390c4..891a1ba49098 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -20,10 +20,10 @@ rec {
- 
-   firefox = common rec {
-     pname = "firefox";
--    version = "63.0.3";
-+    version = "64.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "319bdkvk1r53i8l9ilz9ffllp2yxn02glhjsf26bqchw0c4ym8y6d62j1g7s55lddzqka3kcsmzba0k8wna1aw3pydf7v84nyhaw1bc";
-+      sha512 = "10zbzwpdadj3ap2z66d0bz8l11qkgzlzd22nj7n3k2bzy7rd0m6cfznd9d4mgyl4ivxjv6wz8pasvacrala2dr0m78ysxiz2fpvrahs";
-     };
- 
-     patches = nixpkgsPatches ++ [
+Enables cross-compilation of libpfm.
+
+###### Things done
+
+libpfm has its own `ARCH` strings, which are detailed in [config.mk](https://sourceforge.net/p/perfmon2/libpfm4/ci/master/tree/config.mk#l33). This PR generates the correct string from the `hostPlatform`.
+
+I tested cross builds for armv6l, armv7l and aarch64 as well as a native build on x86_64.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52599
+base-commit: b4c56f90ac259afb2e77784485308629438f1118
