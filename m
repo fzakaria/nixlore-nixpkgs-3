@@ -1,33 +1,72 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openspades: Fix Darwin build, for 18.09
-Date: Thu, 20 Dec 2018 09:40:29 +0000
-Message-ID: <52559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openspades: Fix Darwin build
+Date: Thu, 20 Dec 2018 09:40:30 +0000
+Message-ID: <52559.patch.d5fe4665667c@nixpkgs.nixlore.dev>
+In-Reply-To: <52559@nixpkgs.nixlore.dev>
+References: <52559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52559/commits/d5fe4665667c730204c0276b2db176cfb21faf55
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/openspades/default.nix | 15 +++++++++++++--
+ pkgs/top-level/all-packages.nix   |  4 +++-
+ 2 files changed, 16 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52559
-base-commit: be9872621cd7856c53e64f0b98592c0ce87514d5
+diff --git a/pkgs/games/openspades/default.nix b/pkgs/games/openspades/default.nix
+index b47572655559..f218ba762ca9 100644
+--- a/pkgs/games/openspades/default.nix
++++ b/pkgs/games/openspades/default.nix
+@@ -1,6 +1,7 @@
+-{ stdenv, fetchurl, fetchFromGitHub, cmake, unzip, zip, file
++{ stdenv, fetchurl, fetchFromGitHub, fetchpatch, cmake, unzip, zip, file
+ , curl, glew , libGL, SDL2, SDL2_image, zlib, freetype, imagemagick
+ , openal , opusfile, libogg
++, Cocoa
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -19,6 +20,16 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     freetype SDL2 SDL2_image libGL zlib curl glew opusfile openal libogg
++  ] ++ stdenv.lib.optionals stdenv.hostPlatform.isDarwin [
++    Cocoa
++  ];
++
++  patches = [
++    # https://github.com/yvt/openspades/pull/793 fix Darwin build
++    (fetchpatch {
++      url = "https://github.com/yvt/openspades/commit/2d13704fefc475b279337e89057b117f711a35d4.diff";
++      sha256 = "1i7rcpjzkjhbv5pp6byzrxv7sb1iamqq5k1vyqlvkbr38k2dz0rv";
++    })
+   ];
+ 
+   cmakeFlags = [
+@@ -43,6 +54,6 @@ stdenv.mkDerivation rec {
+     description = "A compatible client of Ace of Spades 0.75";
+     homepage    = "https://github.com/yvt/openspades/";
+     license     = licenses.gpl3;
+-    platforms   = platforms.linux;
++    platforms   = platforms.all;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fd7559ead149..190176c0b040 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20034,7 +20034,9 @@ with pkgs;
+ 
+   openrw = callPackage ../games/openrw { };
+ 
+-  openspades = callPackage ../games/openspades { };
++  openspades = callPackage ../games/openspades {
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++  };
+ 
+   openttd = callPackage ../games/openttd {
+     zlib = zlibStatic;
