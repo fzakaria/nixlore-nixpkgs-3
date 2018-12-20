@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: don't use uname to detect system features
-Date: Wed, 19 Dec 2018 21:58:04 +0000
-Message-ID: <51515.c448758454@nixpkgs.nixlore.dev>
-In-Reply-To: <51515@nixpkgs.nixlore.dev>
-References: <51515@nixpkgs.nixlore.dev>
+Subject: Re: Cannot run x86 binaries on x86_64 (Exec format error)
+Date: Thu, 20 Dec 2018 00:18:50 +0000
+Message-ID: <51097.c448802888@nixpkgs.nixlore.dev>
+In-Reply-To: <51097@nixpkgs.nixlore.dev>
+References: <51097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51515#issuecomment-448758454
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51097#issuecomment-448802888
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gmp
+Maybe the hardened kernel shouldn't set `IA32_EMULATION n` when NixOS' `bootstrap-tools/bin/bash` is an `ELF 32-bit LSB executable`?
