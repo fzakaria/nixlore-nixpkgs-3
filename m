@@ -1,27 +1,17 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshift: migrate to using buildGoPackage
-Date: Thu, 20 Dec 2018 17:38:45 +0000
-Message-ID: <52572.rc243358393@nixpkgs.nixlore.dev>
-In-Reply-To: <52572.rc243358035@nixpkgs.nixlore.dev>
-References: <52572@nixpkgs.nixlore.dev> <52572.rc243358035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcompris: 0.91 -> 0.95
+Date: Thu, 20 Dec 2018 17:39:52 +0000
+Message-ID: <52567.c449078392@nixpkgs.nixlore.dev>
+In-Reply-To: <52567@nixpkgs.nixlore.dev>
+References: <52567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52572#discussion_r243358393
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52567#issuecomment-449078392
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-> @@ -71,16 +74,12 @@ in stdenv.mkDerivation rec {
-> [...]
->  
->    installPhase = ''
-> -    mkdir -p "$out/bin"
-> -    cp -a "_output/local/bin/$(go env GOOS)/$(go env GOARCH)/"* "$out/bin/"
-> +    mkdir -p $bin/bin $out
-> +    cp -a "_output/local/bin/$(go env GOOS)/$(go env GOARCH)/"* "$bin/bin/"
->      install -D -t "$out/etc/bash_completion.d" contrib/completions/bash/*
->      install -D -t "$out/share/zsh/site-functions" contrib/completions/zsh/*
+When I build and start `gcompris`, I get a screen with the following message:
 
-ok :+1:
+![Error for gcompris](https://i.imgur.com/flrWIuq.gif)
