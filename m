@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcompris: 0.91 -> 0.95
-Date: Thu, 20 Dec 2018 19:09:06 +0000
-Message-ID: <52567.c449104056@nixpkgs.nixlore.dev>
-In-Reply-To: <52567@nixpkgs.nixlore.dev>
-References: <52567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.14.52 -> 0.14.54
+Date: Thu, 20 Dec 2018 19:17:41 +0000
+Message-ID: <52585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52567#issuecomment-449104056
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52585
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 was faster, but I can confirm that it works fine when testing this with `nix run` :)
+###### Motivation for this change
+
+Update
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52585
+base-commit: f7daa8ec48100ddcecbdb54514b72749a4553525
