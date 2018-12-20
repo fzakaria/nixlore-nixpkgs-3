@@ -1,28 +1,27 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liquibase fails: NoClassDefFoundError
-Date: Thu, 20 Dec 2018 11:11:05 +0000
-Message-ID: <52561.c448960402@nixpkgs.nixlore.dev>
-In-Reply-To: <52561@nixpkgs.nixlore.dev>
-References: <52561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: migrate to using buildGoPackage
+Date: Thu, 20 Dec 2018 11:36:20 +0000
+Message-ID: <52563.rc243241170@nixpkgs.nixlore.dev>
+In-Reply-To: <52563.rc243231902@nixpkgs.nixlore.dev>
+References: <52563@nixpkgs.nixlore.dev> <52563.rc243231902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52561#issuecomment-448960402
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52563#discussion_r243241170
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fixed in:
+> diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+> @@ -14,34 +13,37 @@ stdenv.mkDerivation rec {
+> [...]
+> +    make man
+> +    manRoot="$man/share/man"
+> +    mkdir -p "$manRoot"
+> +    for manFile in man/*; do
+> +      manName="$(basename "$manFile")" # "docker-build.1"
+> +      number="$(echo $manName | rev | cut -d'.' -f1 | rev)"
+> +      mkdir -p "$manRoot/man$number"
+> +      gzip -c "$manFile" > "$manRoot/man$number/$manName.gz"
 
-https://github.com/liquibase/liquibase/pull/842
-
-So the next release should have this. Alternatives seem to be:
-
-- Manually download the slf4j jar file and include it in the classpath
-- Use an older version (3.5.* seems to work)
-- Include the PR in the derivation. This would mean building liquibase from source.
-- Keep it broken until it's released.
-
-I'm a little baffled that nobody actually tried to execute liquibase apparently.
-
-@NeQuissimus What do you suggest? I made a preliminiary PR that fixes the problem.
+oh :thinking: then there is some other packages that should change too
