@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "samdroid-apps" <samdroid-apps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ssh client: remove DSA key support
-Date: Sun, 09 Dec 2018 12:45:57 +0000
-Message-ID: <33381.closed.1544359557@nixpkgs.nixlore.dev>
-In-Reply-To: <33381@nixpkgs.nixlore.dev>
-References: <33381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werkzeug: patch reloader to find nix wrapped python scripts
+Date: Thu, 20 Dec 2018 03:44:20 +0000
+Message-ID: <33094.closed.1545277460@nixpkgs.nixlore.dev>
+In-Reply-To: <33094@nixpkgs.nixlore.dev>
+References: <33094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/33381
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/33094
+X-GitHub-Login: samdroid-apps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
