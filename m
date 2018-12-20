@@ -1,27 +1,27 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Flexget: 2.17.14 -> 2.17.20 & Python: 2.7 -> 3.6
-Date: Thu, 20 Dec 2018 15:04:37 +0000
-Message-ID: <52529.rc243303250@nixpkgs.nixlore.dev>
-In-Reply-To: <52529.rc242973402@nixpkgs.nixlore.dev>
-References: <52529@nixpkgs.nixlore.dev> <52529.rc242973402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/release-combined: adds aarch64-linux as supported
+Date: Thu, 20 Dec 2018 15:27:01 +0000
+Message-ID: <52534.rc243311780@nixpkgs.nixlore.dev>
+In-Reply-To: <52534.patch.42e7e39cd3f3@nixpkgs.nixlore.dev>
+References: <52534@nixpkgs.nixlore.dev> <52534.patch.42e7e39cd3f3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52529#discussion_r243303250
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52534#discussion_r243311780
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-> @@ -36,22 +36,25 @@ with python'.pkgs;
+> diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+> @@ -63,24 +65,24 @@ in rec {
 > [...]
-> +    sed -i -e 's/py27/py36/g' setup.cfg
->    '';
->  
->    # ~400 failures
->    doCheck = false;
->  
->    propagatedBuildInputs = [
-> +    python27
+> +        (except ["aarch64-linux"] nixos.tests.installer.swraid)
+> +        (except ["aarch64-linux"] nixos.tests.installer.btrfsSimple)
+> +        (except ["aarch64-linux"] nixos.tests.installer.btrfsSubvols)
+> +        (except ["aarch64-linux"] nixos.tests.installer.btrfsSubvolDefault)
+> +        (except ["aarch64-linux"] nixos.tests.boot.biosCdrom)
+> +        #(except ["aarch64-linux"] nixos.tests.boot.biosUsb) # disabled due to issue #15690
+> +        (except ["aarch64-linux"] nixos.tests.boot.uefiCdrom)
+> +        (except ["aarch64-linux"] nixos.tests.boot.uefiUsb)
 
-try to build it without. Then try to build it with it. I don't speak python. I'm just a user of flexget.
+:/ bummer to see all these excepted. What's the scoop?
