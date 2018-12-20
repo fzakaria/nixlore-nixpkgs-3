@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
-Date: Thu, 20 Dec 2018 15:55:46 +0000
-Message-ID: <52523.rc243323015@nixpkgs.nixlore.dev>
-In-Reply-To: <52523.rc242923651@nixpkgs.nixlore.dev>
-References: <52523@nixpkgs.nixlore.dev> <52523.rc242923651@nixpkgs.nixlore.dev>
+Date: Thu, 20 Dec 2018 15:56:31 +0000
+Message-ID: <52523.rc243323277@nixpkgs.nixlore.dev>
+In-Reply-To: <52523.rc242944649@nixpkgs.nixlore.dev>
+References: <52523@nixpkgs.nixlore.dev> <52523.rc242944649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#discussion_r243323015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#discussion_r243323277
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/graphviz/default.nix b/pkgs/development/python-modules/graphviz/default.nix
-> @@ -14,7 +18,20 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/pydot/default.nix b/pkgs/development/python-modules/pydot/default.nix
+> @@ -1,23 +1,38 @@
 > [...]
-> -  propagatedBuildInputs = [ pkgs.graphviz ];
+>      inherit pname version;
+> -    sha256 = "02yp2k7p1kh0azwd932jhvfc3nxxdv9dimh7hdgwdnmp05yms6cq";
+> +    sha256 = "d49c9d4dd1913beec2a997f831543c8cbd53e535b1a739e921642fe416235f01";
+>    };
+> +
 > +  postPatch = ''
-> +    substituteInPlace graphviz/backend.py \
-> +      --replace "cmd = [" "cmd = ['${graphviz}/bin/' + "
-> +    substituteInPlace tests/test_backend.py \
-> +      --replace "assert_called_once_with(['dot'" "assert_called_once_with(['${graphviz}/bin/dot'" \
-> +      --replace "@pytest.mark.usefixtures('empty_path')" "@pytest.mark.skip(reason='empty $PATH has no effect')" \
-> +      --replace "assert capsys.readouterr() == (''', ''')" "" # Fontconfig error: cannot load default config file
+> +    substituteInPlace pydot.py \
+> +      --replace "program_with_args = [program" "program_with_args = ['${graphviz}/bin/' + program" \
 
-Patches are typically better because they clearly fail in case of changes. Aside from that, I suppose this is fine as well.
+From this line it's hard to see what's happening or how it should look like. Considering we don't support Windows, I don't think it matters much.
