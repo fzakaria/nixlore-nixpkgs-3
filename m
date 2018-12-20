@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brlaser: fix install dir
-Date: Wed, 19 Dec 2018 10:04:07 +0000
-Message-ID: <49180.c448538755@nixpkgs.nixlore.dev>
-In-Reply-To: <49180@nixpkgs.nixlore.dev>
-References: <49180@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 18.09 htop incompatible with NixOS 18.03
+Date: Thu, 20 Dec 2018 09:04:58 +0000
+Message-ID: <49279.c448924689@nixpkgs.nixlore.dev>
+In-Reply-To: <49279@nixpkgs.nixlore.dev>
+References: <49279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49180#issuecomment-448538755
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49279#issuecomment-448924689
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 18.09 in de20e95222579412f18496dacf6032b51a7d9a2b.
+I'm experiencing the same problem after an upgrade from 18.03 to 18.09 (7e88992a8c7) with mercurial and vim.
