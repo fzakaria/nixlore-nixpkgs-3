@@ -1,34 +1,37 @@
-From: "Jeremy Apthorp" <nornagon@nornagon.net>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shairport-sync: don't daemonize
-Date: Thu, 20 Dec 2018 06:40:13 +0000
-Message-ID: <52554.patch.654c3124b267@nixpkgs.nixlore.dev>
-In-Reply-To: <52554@nixpkgs.nixlore.dev>
-References: <52554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cni: migrate to using buildGoPackage
+Date: Thu, 20 Dec 2018 07:24:46 +0000
+Message-ID: <52555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52554/commits/654c3124b267bb39c23c4c4aedeffe97809afffe
-X-GitHub-Login: nornagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52555
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This flag causes the shairport-sync server to attempt to daemonize, but it looks like systemd is already handling that. With the `-d` argument, shairport-sync immediately exits—it seems that something (systemd I'm guessing?) is sending it SIGINT or SIGTERM.
+###### Motivation for this change
 
-The [upstream systemd unit](https://github.com/mikebrady/shairport-sync/blob/master/scripts/shairport-sync.service.in#L10) doesn't pass `-d`.
+Part of #52469, make the `cni` derivation using `buildGoPackage` :angel:
+
+cc @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/shairport-sync.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
-index 36ecb74ffc95..90c0689dc7bf 100644
---- a/nixos/modules/services/networking/shairport-sync.nix
-+++ b/nixos/modules/services/networking/shairport-sync.nix
-@@ -27,7 +27,7 @@ in
-       };
- 
-       arguments = mkOption {
--        default = "-v -d pulse";
-+        default = "-v pulse";
-         description = ''
-           Arguments to pass to the daemon. Defaults to a local pulseaudio
-           server.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52555
+base-commit: 25eb8419d9d36dcb53f8ff1f3199bd35289ad482
