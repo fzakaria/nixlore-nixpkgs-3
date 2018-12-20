@@ -1,90 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "Amar1729" <Amar1729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fffuu: init at unstable-2018-05-26
-Date: Thu, 20 Dec 2018 19:47:57 +0000
-Message-ID: <52588.patch.a460545927f5@nixpkgs.nixlore.dev>
-In-Reply-To: <52588@nixpkgs.nixlore.dev>
-References: <52588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argp-standalone: add x86_64-linux support
+Date: Thu, 20 Dec 2018 19:50:14 +0000
+Message-ID: <52589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52588/commits/a460545927f52a44efc8a99b3b0dc8d7f1d5d8d7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52589
+X-GitHub-Login: Amar1729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fffuu/default.nix | 51 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/tools/misc/fffuu/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fffuu/default.nix b/pkgs/tools/misc/fffuu/default.nix
-new file mode 100644
-index 000000000000..7b275220c197
---- /dev/null
-+++ b/pkgs/tools/misc/fffuu/default.nix
-@@ -0,0 +1,51 @@
-+{ mkDerivation, haskellPackages, fetchFromGitHub, lib }:
-+
-+mkDerivation rec {
-+  pname = "fffuu";
-+  version = "unstable-2018-05-26";
-+
-+  src = fetchFromGitHub {
-+    owner = "diekmann";
-+    repo = "Iptables_Semantics";
-+    rev = "e0a2516bd885708fce875023b474ae341cbdee29";
-+    sha256 = "1qc7p44dqja6qrjbjdc2xn7n9v41j5v59sgjnxjj5k0mxp58y1ch";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace haskell_tool/fffuu.cabal \
-+      --replace "containers >=0.5 && <0.6" "containers >= 0.6" \
-+      --replace "optparse-generic >= 1.2.3 && < 1.3" "optparse-generic >= 1.2.3"
-+  '';
-+
-+  preCompileBuildDriver = ''
-+    cd haskell_tool
-+  '';
-+
-+  isLibrary = false;
-+
-+  isExecutable = true;
-+
-+  # fails with sandbox
-+  doCheck = false;
-+
-+  libraryHaskellDepends = with haskellPackages; [
-+    base
-+    containers
-+    split
-+    parsec
-+    optparse-generic
-+  ];
-+
-+  executableHaskellDepends = with haskellPackages; [ base ];
-+
-+  testHaskellDepends = with haskellPackages; [
-+    tasty
-+    tasty-hunit
-+    tasty-golden
-+  ];
-+
-+  description = "Fancy Formal Firewall Universal Understander";
-+  homepage = https://github.com/diekmann/Iptables_Semantics/tree/master/haskell_tool;
-+  license = lib.licenses.bsd2;
-+  maintainers = [ lib.maintainers.marsam ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aa4cbe824c81..bf87bebecfa4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9389,6 +9389,8 @@ in
- 
-   flootty = callPackage ../development/tools/flootty { };
- 
-+  fffuu = haskell.lib.justStaticExecutables (haskellPackages.callPackage ../tools/misc/fffuu { });
-+
-   flow = callPackage ../development/tools/analysis/flow {
-     inherit (darwin.apple_sdk.frameworks) CoreServices;
-   };
+I submitted this package a while ago for macOS; this PR adds linux (testing on Ubuntu 18) functionality. Only testing with nix on Ubuntu and macOS so far but I think it should work on other linux flavors.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52589
+base-commit: 11a6d01db6685344d1ef6d1363e2437be3a60614
