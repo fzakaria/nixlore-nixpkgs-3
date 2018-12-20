@@ -1,51 +1,51 @@
 From: "Guillaume Bouchard" <guillaume.bouchard@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gcompris: 0.91 -> 0.95
-Date: Thu, 20 Dec 2018 13:50:02 +0000
-Message-ID: <52567.patch.2141b4add142@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qml-box2d: 2018-03-16 -> 2018-04-06
+Date: Thu, 20 Dec 2018 13:50:03 +0000
+Message-ID: <52567.patch.4043e157f5b2@nixpkgs.nixlore.dev>
 In-Reply-To: <52567@nixpkgs.nixlore.dev>
 References: <52567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52567/commits/2141b4add142866c07e06a54de27b8916e92166f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52567/commits/4043e157f5b200df6096851b22315ff8b05864ef
 X-GitHub-Login: guibou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/gcompris/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/qmlbox2d/default.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/gcompris/default.nix b/pkgs/games/gcompris/default.nix
-index e4f8c4fd8b3c..52d0bf778f94 100644
---- a/pkgs/games/gcompris/default.nix
-+++ b/pkgs/games/gcompris/default.nix
-@@ -2,12 +2,12 @@
-   gst_all_1, ninja
- }:
+diff --git a/pkgs/development/libraries/qmlbox2d/default.nix b/pkgs/development/libraries/qmlbox2d/default.nix
+index 630f606c2e54..083e0a51b813 100644
+--- a/pkgs/development/libraries/qmlbox2d/default.nix
++++ b/pkgs/development/libraries/qmlbox2d/default.nix
+@@ -1,11 +1,11 @@
+ {stdenv, qtdeclarative, fetchFromGitHub, qmake }:
  stdenv.mkDerivation rec {
--  version = "0.91";
-+  version = "0.95";
-   name = "gcompris-${version}";
- 
-   src = fetchurl {
-     url = "http://gcompris.net/download/qt/src/gcompris-qt-${version}.tar.xz";
--    sha256 = "09h098w9q79hnzla1pcpqlnnr6dbafm4q6zmdp7wlk11ym8n9kvg";
-+    sha256 = "1aaijjx2b7k1cyx59jhs64hlp1sppw1faa81qxl5lxc79vifrlrl";
+-  name = "qml-box2d-2018-03-16";
++  name = "qml-box2d-2018-04-06";
+   src = fetchFromGitHub {
+     owner = "qml-box2d";
+     repo = "qml-box2d";
+-    sha256 = "1fbsvv28b4r0szcv8bk5gxpf8v534jp2axyfp438384sy757wsq2";
+-    rev = "21e57f1";
++    sha256 = "0gb8limy6ck23z3k0k2j7c4c4s95p40f6lbzk4szq7fjnnw22kb7";
++    rev = "b7212d5640701f93f0cd88fbd3a32c619030ae62";
    };
  
-   cmakeFlags = "-DQML_BOX2D_LIBRARY=${qmlbox2d}/${qtbase.qtQmlPrefix}/Box2D.2.0";
+   enableParallelBuilding = true;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fccd863b9c7a..fff6328ab398 100644
+index fff6328ab398..cf2fe0e37bdd 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20613,7 +20613,7 @@ in
+@@ -12243,7 +12243,7 @@ in
+     qmltermwidget = callPackage ../development/libraries/qmltermwidget {
+       inherit (darwin.apple_sdk.libs) utmp;
+     };
+-    qmlbox2d = libsForQt59.callPackage ../development/libraries/qmlbox2d { };
++    qmlbox2d = libsForQt5.callPackage ../development/libraries/qmlbox2d { };
  
-   gcs = callPackage ../games/gcs { };
- 
--  gcompris = libsForQt59.callPackage ../games/gcompris { };
-+  gcompris = libsForQt5.callPackage ../games/gcompris { };
- 
-   gemrb = callPackage ../games/gemrb { };
- 
+     qscintilla = callPackage ../development/libraries/qscintilla {
+       withQt5 = true;
