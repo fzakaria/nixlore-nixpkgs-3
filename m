@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: package request: hyperledger-fabric
+Subject: Re: [PATCH 0/1] hyperledger-fabric: init at 1.3.0
 Date: Thu, 20 Dec 2018 20:16:24 +0000
-Message-ID: <52542.closed.1545336984@nixpkgs.nixlore.dev>
-In-Reply-To: <52542@nixpkgs.nixlore.dev>
-References: <52542@nixpkgs.nixlore.dev>
+Message-ID: <52551.merged.1545336984@nixpkgs.nixlore.dev>
+In-Reply-To: <52551@nixpkgs.nixlore.dev>
+References: <52551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52551
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0410537561decd5fc2751bb675a2e10bb931bd6c.
