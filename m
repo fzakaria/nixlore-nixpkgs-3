@@ -1,41 +1,37 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnused: 4.5 -> 4.6
-Date: Thu, 20 Dec 2018 17:23:03 +0000
-Message-ID: <52576.patch.81b785ceae5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnused: 4.6 -> 4.7
+Date: Thu, 20 Dec 2018 17:23:04 +0000
+Message-ID: <52576.patch.96524cd90348@nixpkgs.nixlore.dev>
 In-Reply-To: <52576@nixpkgs.nixlore.dev>
 References: <52576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52576/commits/81b785ceae5e18332f9265634db28d562b4f4cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52576/commits/96524cd90348d6a54f843b2eda0a2c147a613fda
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/forum/forum.php?forum_id=9331
-
-Mirrors didn't seem to have it, hash obtained via
-
-$ nix-prefetch-url https://ftp.gnu.org/gnu/sed/sed-4.6.tar.xz
+https://lists.gnu.org/archive/html/sed-devel/2018-12/msg00028.html
 ---
  pkgs/tools/text/gnused/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index 4fa1a44f4ae8..c87ed762640f 100644
+index c87ed762640f..8a44e434d4c1 100644
 --- a/pkgs/tools/text/gnused/default.nix
 +++ b/pkgs/tools/text/gnused/default.nix
 @@ -2,11 +2,11 @@
  
  stdenv.mkDerivation rec {
    name = "gnused-${version}";
--  version = "4.5";
-+  version = "4.6";
+-  version = "4.6";
++  version = "4.7";
  
    src = fetchurl {
      url = "mirror://gnu/sed/sed-${version}.tar.xz";
--    sha256 = "0h3b2jfj57wmz680vkbyavlsrkak556qhvs7m7fdlawwhg477bbs";
-+    sha256 = "17mv15mmjbqmfp6x600ypp9jyvkh9sk47l8l4xrcqf3q3k7nmzxy";
+-    sha256 = "17mv15mmjbqmfp6x600ypp9jyvkh9sk47l8l4xrcqf3q3k7nmzxy";
++    sha256 = "0smxcx66vx29djzb542nxcynl7qnzxqa5032ibazi7x2s267d198";
    };
  
    outputs = [ "out" "info" ];
