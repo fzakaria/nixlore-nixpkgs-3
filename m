@@ -1,22 +1,22 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "goertzenator" <goertzenator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: init easywatch and staticjinja
-Date: Fri, 21 Dec 2018 18:42:58 +0000
-Message-ID: <52637.rc243661120@nixpkgs.nixlore.dev>
-In-Reply-To: <52637.patch.7f950224a6a2@nixpkgs.nixlore.dev>
-References: <52637@nixpkgs.nixlore.dev> <52637.patch.7f950224a6a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add generic x86_32 support
+Date: Fri, 21 Dec 2018 18:46:15 +0000
+Message-ID: <52634.rc243661939@nixpkgs.nixlore.dev>
+In-Reply-To: <52634.rc243656594@nixpkgs.nixlore.dev>
+References: <52634@nixpkgs.nixlore.dev> <52634.rc243656594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52637#discussion_r243661120
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#discussion_r243661939
+X-GitHub-Login: goertzenator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5111,6 +5111,10 @@ in {
+> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+> @@ -8,8 +8,12 @@ let abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) abis
 >  
->    importlib-resources = callPackage ../development/python-modules/importlib-resources {};
->  
-> +  easywatch = callPackage ../development/python-modules/easywatch { };
+>  rec {
+>    patterns = rec {
+> +    isi386         = { cpu = cpuTypes.i386; };
 
-These should sorta be alphabetically sorted throughout.
+I don't.  I put them in to be symmetric with `isi686`.
