@@ -1,27 +1,37 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecs-cli: init at 1.12.1
-Date: Fri, 21 Dec 2018 05:19:33 +0000
-Message-ID: <52605.rc243489980@nixpkgs.nixlore.dev>
-In-Reply-To: <52605.rc243481440@nixpkgs.nixlore.dev>
-References: <52605@nixpkgs.nixlore.dev> <52605.rc243481440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dtc: 1.4.5 -> 1.4.7
+Date: Fri, 21 Dec 2018 05:19:58 +0000
+Message-ID: <52608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52605#discussion_r243489980
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52608
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/amazon-ecs-cli/default.nix b/pkgs/tools/virtualization/amazon-ecs-cli/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_CLI.html;
-> +    description = "The Amazon ECS command line interface";
-> +    longDescription = "The Amazon Elastic Container Service (Amazon ECS) command line interface (CLI) provides high-level commands to simplify creating, updating, and monitoring clusters and tasks from a local development environment.";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ Scriptkiddi ];
-> +    platforms = platforms.unix;
+###### Motivation for this change
 
-thanks, done
+Updates dtc from 1.4.5 to 1.4.7.
+
+###### Things done
+
+One of the patches is no longer needed because it was applied upstream.
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52608
+base-commit: b3ad548f0b0e10ba9969e40962ad9839ba404fa5
