@@ -1,17 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liquibase: fix missing dependencies
-Date: Fri, 21 Dec 2018 01:22:26 +0000
-Message-ID: <52587.c449202052@nixpkgs.nixlore.dev>
-In-Reply-To: <52587@nixpkgs.nixlore.dev>
-References: <52587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs/firecracker: init at 0.12.0
+Date: Fri, 21 Dec 2018 01:22:47 +0000
+Message-ID: <52603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52587#issuecomment-449202052
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52603
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported as 948c9f4b3c07706cdd60e739ff21761fabda6027.
+This currently uses a binary-only package, since building
+jailer/firecracker all on their own is somewhat complex from my
+attempts.
 
-Thanks a lot for fixing! As soon as there's a proper fix we can still cleanup the expression IMHO :)
+This will later be changed into a source-only build, ideally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52603
+base-commit: a2389cc3185ac81d0ed7bffc2d3ff6e48eb4ccf4
