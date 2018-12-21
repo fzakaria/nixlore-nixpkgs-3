@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs/firecracker: init at 0.12.0
-Date: Fri, 21 Dec 2018 01:23:08 +0000
-Message-ID: <52603.c449202250@nixpkgs.nixlore.dev>
-In-Reply-To: <52603@nixpkgs.nixlore.dev>
-References: <52603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: correct sysconfdir
+Date: Fri, 21 Dec 2018 01:58:02 +0000
+Message-ID: <52592.c449213121@nixpkgs.nixlore.dev>
+In-Reply-To: <52592@nixpkgs.nixlore.dev>
+References: <52592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52603#issuecomment-449202250
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52592#issuecomment-449213121
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build firecracker
+Even if the NixOS module does not support configuration, users should still be able to use `environment.etc.[…]` option. Since patching it like fwupd is quite simple, I suggest we do that instead.
