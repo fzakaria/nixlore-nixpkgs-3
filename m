@@ -1,26 +1,34 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfjs doesn't work in qutebrowser
-Date: Fri, 21 Dec 2018 13:30:27 +0000
-Message-ID: <52615.c449388953@nixpkgs.nixlore.dev>
-In-Reply-To: <52615@nixpkgs.nixlore.dev>
-References: <52615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyre: fix watchman references
+Date: Fri, 21 Dec 2018 13:31:07 +0000
+Message-ID: <52625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52615#issuecomment-449388953
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52625
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for investigating, this bugged me for quite a while.
+###### Motivation for this change
+Otherwise it will throw `/bin/sh: watchman: command not found` on `pyre start`
 
-With #52623 I still can't view PDFs in qutebrowser, but at least it is mentioned in `:version`:
-```
-...
-pdf.js: 1.10.100 (/nix/store/y9g1nxinxlmwckaicm4vh2wi1qmmyk3l-pdfjs-1.10.100/build/pdf.js)
-...
-```
+###### Things done
 
-When enabling pdf.js support in the browser with `:set content.pdfjs true`, I get the warning `The content.pdfjs setting is not available with the QtWebEngine backend!`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-When starting qutebrowser with `--backend webkit` and `content.pdfjs` enabled, I can open PDF files, but it is shown totally broken (no CSS).
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52625
+base-commit: 195f8ac5ac62c7d11fe43bb077b91c184df931a5
