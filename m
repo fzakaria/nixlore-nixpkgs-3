@@ -1,35 +1,31 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libcollectdclient: fix evaluation
-Date: Fri, 21 Dec 2018 12:44:36 +0000
-Message-ID: <52620.patch.652248e0e5b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] collectd: add comment regarding propagated libraries
+Date: Fri, 21 Dec 2018 12:44:37 +0000
+Message-ID: <52620.patch.ce2cea80bfbe@nixpkgs.nixlore.dev>
 In-Reply-To: <52620@nixpkgs.nixlore.dev>
 References: <52620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52620/commits/652248e0e5b0a6e04693e8b6604547a7a682350e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52620/commits/ce2cea80bfbe7bb9b17a3ada61dc77b26c440795
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libcollectdclient/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/tools/system/collectd/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/libcollectdclient/default.nix b/pkgs/development/libraries/libcollectdclient/default.nix
-index 4f4007649d04..0f1cbeb2f96f 100644
---- a/pkgs/development/libraries/libcollectdclient/default.nix
-+++ b/pkgs/development/libraries/libcollectdclient/default.nix
-@@ -5,11 +5,7 @@ collectd.overrideAttrs (oldAttrs: {
-   name = "libcollectdclient-${collectd.version}";
-   buildInputs = [ ];
- 
--  NIX_CFLAGS_COMPILE = oldAttrs.NIX_CFLAGS_COMPILE ++ [
--    "-Wno-error=unused-function"
--  ];
--
--  configureFlags = oldAttrs.configureFlags ++ [
-+  configureFlags = (oldAttrs.configureFlags or []) ++ [
-     "--disable-daemon"
-     "--disable-all-plugins"
-   ];
+diff --git a/pkgs/tools/system/collectd/default.nix b/pkgs/tools/system/collectd/default.nix
+index 781a813c095f..3fdc87808881 100644
+--- a/pkgs/tools/system/collectd/default.nix
++++ b/pkgs/tools/system/collectd/default.nix
+@@ -67,6 +67,8 @@ stdenv.mkDerivation rec {
+   ] ++ stdenv.lib.optionals stdenv.isLinux [
+     iptables libatasmart libcredis libmodbus libsigrok
+     lm_sensors lvm2 rabbitmq-c udev net_snmp libmnl
++    # those might be no longer required when https://github.com/NixOS/nixpkgs/pull/51767
++    # is merged
+     libapparmor numactl libcap_ng
+   ] ++ stdenv.lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.IOKit
