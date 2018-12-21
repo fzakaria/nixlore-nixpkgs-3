@@ -1,24 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: matrix-synapse wants prometheus-client < 0.4.0, we have 0.4.2 on master branch
-Date: Fri, 21 Dec 2018 13:04:38 +0000
-Message-ID: <52621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyqt5: fix sip dependency
+Date: Fri, 21 Dec 2018 13:08:54 +0000
+Message-ID: <52613.c449384138@nixpkgs.nixlore.dev>
+In-Reply-To: <52613@nixpkgs.nixlore.dev>
+References: <52613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52621
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52613#issuecomment-449384138
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Sorry I had to rewrite it a bit. I first tried to skip the module rename by only linking to the library but this wasn't enough.
 
-The freshest currently released upstream Matrix Synapse version is 0.34.0 (we have 0.33.9), and it still wants `prometheus-client` with version `<0.4.0`. We currently have exactly one version of `pythonPackages.prometheus_client`, and it is `0.4.2`. What would be the best way for updating `matrix-synapse`? A privately cloned `prometheus-client` expression (which will probably then fall even more out of date than needed, but Matrix seems to still support quite old versions anyway)? Or should I try to remove the constraint and see if something clearly breaks?
-
-@FRidh I am not fully sure from reading NixOS/RFCs#24 which option is better.
-
-### Steps to reproduce
-
-`nix build matrix-synapse`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52621
+I didn't try to find side effects of this name changing though
