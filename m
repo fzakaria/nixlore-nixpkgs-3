@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyqt5: fix sip dependency
-Date: Fri, 21 Dec 2018 13:08:54 +0000
-Message-ID: <52613.c449384138@nixpkgs.nixlore.dev>
-In-Reply-To: <52613@nixpkgs.nixlore.dev>
-References: <52613@nixpkgs.nixlore.dev>
+Subject: Re: matrix-synapse wants prometheus-client < 0.4.0, we have 0.4.2 on master branch
+Date: Fri, 21 Dec 2018 13:15:19 +0000
+Message-ID: <52621.c449385587@nixpkgs.nixlore.dev>
+In-Reply-To: <52621@nixpkgs.nixlore.dev>
+References: <52621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52613#issuecomment-449384138
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52621#issuecomment-449385587
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I had to rewrite it a bit. I first tried to skip the module rename by only linking to the library but this wasn't enough.
-
-I didn't try to find side effects of this name changing though
+There is already in issue on the synapse repository https://github.com/matrix-org/synapse/issues/4221
