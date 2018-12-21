@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] security.pam: make pam_unix.so required, not sufficient
-Date: Fri, 21 Dec 2018 17:03:47 +0000
-Message-ID: <52488.rc243638438@nixpkgs.nixlore.dev>
+Date: Fri, 21 Dec 2018 17:12:57 +0000
+Message-ID: <52488.rc243640455@nixpkgs.nixlore.dev>
 In-Reply-To: <52488.rc243635812@nixpkgs.nixlore.dev>
 References: <52488@nixpkgs.nixlore.dev> <52488.rc243635812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52488#discussion_r243638438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52488#discussion_r243640455
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     get back the old behaviour by manually setting
 > +     <literal><![CDATA[security.pam.services.<name?>.text]]></literal>.
 
-depends on the module configuration - basically looking at `/etc/pam.d/<name>`, and replacing `required` with `sufficient`.
+As explained in the PR and commit messages, I don't expect this to break things , and if it does, we should fix it.
