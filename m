@@ -1,37 +1,43 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.behave: fix build on Python 2.7
-Date: Fri, 21 Dec 2018 05:24:02 +0000
-Message-ID: <52609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.behave: fix build on Python 2.7
+Date: Fri, 21 Dec 2018 05:24:03 +0000
+Message-ID: <52609.patch.c15ffc3add98@nixpkgs.nixlore.dev>
+In-Reply-To: <52609@nixpkgs.nixlore.dev>
+References: <52609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52609/commits/c15ffc3add980345c611c72d1766cc52835490d4
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-behave does not currently build on Python 2.7.15.
-
-###### Things done
-
-Applied an upstream patch to fix compatibility with Python 2.7.15.
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/behave/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52609
-base-commit: b3ad548f0b0e10ba9969e40962ad9839ba404fa5
+diff --git a/pkgs/development/python-modules/behave/default.nix b/pkgs/development/python-modules/behave/default.nix
+index 6fc3f16b3ad2..7ad3489553c2 100644
+--- a/pkgs/development/python-modules/behave/default.nix
++++ b/pkgs/development/python-modules/behave/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchPypi
++{ stdenv, fetchPypi, fetchpatch
+ , buildPythonApplication, python, pythonOlder
+ , mock, nose, pathpy, pyhamcrest, pytest
+ , glibcLocales, parse, parse-type, six
+@@ -13,6 +13,14 @@ buildPythonApplication rec {
+     sha256 = "11hsz365qglvpp1m1w16239c3kiw15lw7adha49lqaakm8kj6rmr";
+   };
+ 
++  patches = [
++    # Fix tests on Python 2.7
++    (fetchpatch {
++      url = https://github.com/behave/behave/commit/0a9430a94881cd18437deb03d2ae23afea0f009c.patch;
++      sha256 = "1nrh9ii6ik6gw2kjh8a6jk4mg5yqw3jfjfllbyxardclsab62ydy";
++    })
++  ];
++
+   checkInputs = [ mock nose pathpy pyhamcrest pytest ];
+   buildInputs = [ glibcLocales ];
+   propagatedBuildInputs = [ parse parse-type six ] ++ stdenv.lib.optional (pythonOlder "3.0") traceback2;
