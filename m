@@ -1,31 +1,62 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.uritemplate_py: remove
-Date: Fri, 21 Dec 2018 19:59:36 +0000
-Message-ID: <52641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.uritemplate_py: remove
+Date: Fri, 21 Dec 2018 19:59:37 +0000
+Message-ID: <52641.patch.26869e7b31ef@nixpkgs.nixlore.dev>
+In-Reply-To: <52641@nixpkgs.nixlore.dev>
+References: <52641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52641/commits/26869e7b31efdd046a3e63819e42413b175950fa
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`uritemplate.py` was renamed to `uritemplate` upstream, but we ended up with separate packages in nixpkgs. The [homepage](https://github.com/uri-templates/uritemplate-py) for `uritemplate_py` is now archived. The only user of the package that I can find was `github3_py`, which [recently switched to `uritemplate`](https://github.com/NixOS/nixpkgs/commit/c631b307a025cd3300703a1088f0bd13ef2e2c73#diff-151aaaa0a50bb64218616834ee40675a). We could add an alias, but I doubt there are any users outside of nixpkgs.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This package is the same as uritemplate.
 ---
+ .../python-modules/uritemplate_py/default.nix | 22 -------------------
+ pkgs/top-level/python-packages.nix            |  2 --
+ 2 files changed, 24 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/uritemplate_py/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52641
-base-commit: 435ba2ba3ae8d5e5e967f84c7f228fa4927de319
+diff --git a/pkgs/development/python-modules/uritemplate_py/default.nix b/pkgs/development/python-modules/uritemplate_py/default.nix
+deleted file mode 100644
+index 6aff82c57110..000000000000
+--- a/pkgs/development/python-modules/uritemplate_py/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchPypi
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "uritemplate.py";
+-  version = "3.0.2";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "e0cdeb0f55ec18e1580974e8017cd188549aacc2aba664ae756adb390b9d45b4";
+-  };
+-
+-  meta = with stdenv.lib; {
+-    homepage = https://github.com/uri-templates/uritemplate-py;
+-    description = "Python implementation of URI Template";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ pSub ];
+-  };
+-
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3f5ae962697b..6b4b39a6371b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4373,8 +4373,6 @@ in {
+ 
+   unittest-xml-reporting = callPackage ../development/python-modules/unittest-xml-reporting { };
+ 
+-  uritemplate_py = callPackage ../development/python-modules/uritemplate_py { };
+-
+   traceback2 = callPackage ../development/python-modules/traceback2 { };
+ 
+   linecache2 = callPackage ../development/python-modules/linecache2 { };
