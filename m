@@ -1,35 +1,31 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] icu: 59.1 -> 63.1
-Date: Fri, 21 Dec 2018 16:15:55 +0000
-Message-ID: <52632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] icu: 59.1 -> 63.1
+Date: Fri, 21 Dec 2018 16:15:56 +0000
+Message-ID: <52632.patch.981644d47765@nixpkgs.nixlore.dev>
+In-Reply-To: <52632@nixpkgs.nixlore.dev>
+References: <52632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52632/commits/981644d47765c601aac5f65e46eaa6fe242c106d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This cherry-picks #52416 to staging, and then updates the `icu` package to point to the latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52632
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eeab1784f999..48e2521735d5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10412,7 +10412,7 @@ in
+       stdenv = overrideCC stdenv gcc6; # with gcc-7: undefined reference to `__divmoddi4'
+     }));
+ 
+-  icu = icu59;
++  icu = icu63;
+ 
+   id3lib = callPackage ../development/libraries/id3lib { };
+ 
