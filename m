@@ -1,28 +1,26 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add generic x86_32 support
-Date: Fri, 21 Dec 2018 18:22:21 +0000
-Message-ID: <52634.rc243656594@nixpkgs.nixlore.dev>
-In-Reply-To: <52634.patch.33f4c983ed88@nixpkgs.nixlore.dev>
-References: <52634@nixpkgs.nixlore.dev> <52634.patch.33f4c983ed88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: Enable the --ignore-case patch
+Date: Fri, 21 Dec 2018 18:29:56 +0000
+Message-ID: <52630.rc243658323@nixpkgs.nixlore.dev>
+In-Reply-To: <52630.patch.30dd61691c65@nixpkgs.nixlore.dev>
+References: <52630@nixpkgs.nixlore.dev> <52630.patch.30dd61691c65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#discussion_r243656594
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52630#discussion_r243658323
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-> @@ -8,8 +8,12 @@ let abis = lib.mapAttrs (_: abi: builtins.removeAttrs abi [ "assertions" ]) abis
+> diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
+> @@ -15,8 +16,9 @@ stdenv.mkDerivation rec {
 >  
->  rec {
->    patterns = rec {
-> +    isi386         = { cpu = cpuTypes.i386; };
+>    patchesSrc = base.upstreamPatchTarball;
+>  
+> -  srcs = [mainSrc] ++ stdenv.lib.optional enableCopyDevicesPatch patchesSrc;
+> -  patches = stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
+> +  srcs = [mainSrc patchesSrc];
+> +  patches = stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff"
+> +    ++ stdenv.lib.optional enableIgnoreCasePatch "./patches/ignore-case.diff";
 
-Do you expect needing these? My thinking would be we would just use x86_32 as much as possible. We are doing a similar thing with isAarch32 as well. Even without these you can always do:
-
-```
-stdenv.hostPlatform.parsed.cpu.name == "i386"
-```
-
-if you really need a condition on a certain micro architecture.
+Did you forgot to add the patch itself?
