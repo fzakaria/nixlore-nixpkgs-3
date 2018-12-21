@@ -1,15 +1,33 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matrix-synapse wants prometheus-client < 0.4.0, we have 0.4.2 on master branch
-Date: Fri, 21 Dec 2018 13:15:19 +0000
-Message-ID: <52621.c449385587@nixpkgs.nixlore.dev>
-In-Reply-To: <52621@nixpkgs.nixlore.dev>
-References: <52621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dive: init at 0.5.0
+Date: Fri, 21 Dec 2018 13:17:03 +0000
+Message-ID: <52622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52621#issuecomment-449385587
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52622
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already in issue on the synapse repository https://github.com/matrix-org/synapse/issues/4221
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52622
+base-commit: 195f8ac5ac62c7d11fe43bb077b91c184df931a5
