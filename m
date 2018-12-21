@@ -1,36 +1,15 @@
-From: "blargg" <tomjankauski@gmail.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yadm: install bash and zsh completions
-Date: Fri, 21 Dec 2018 23:01:29 +0000
-Message-ID: <52650.patch.37b1a8eea8e0@nixpkgs.nixlore.dev>
-In-Reply-To: <52650@nixpkgs.nixlore.dev>
-References: <52650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sh: fix tests on Python 3.7
+Date: Fri, 21 Dec 2018 23:01:45 +0000
+Message-ID: <52607.c449519337@nixpkgs.nixlore.dev>
+In-Reply-To: <52607@nixpkgs.nixlore.dev>
+References: <52607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52650/commits/37b1a8eea8e06c33bee1a650d97d3f225ee0673a
-X-GitHub-Login: blargg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52607#issuecomment-449519337
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/yadm/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/applications/version-management/yadm/default.nix b/pkgs/applications/version-management/yadm/default.nix
-index 0553b60fde71..6baeb5279c26 100644
---- a/pkgs/applications/version-management/yadm/default.nix
-+++ b/pkgs/applications/version-management/yadm/default.nix
-@@ -14,9 +14,13 @@ stdenv.mkDerivation {
-   buildCommand = ''
-     mkdir -p $out/bin
-     mkdir -p $out/share/man/man1
-+    mkdir -p $out/share/zsh/site-functions
-+    mkdir -p $out/share/bash-completion/completions
-     sed -e 's:/bin/bash:/usr/bin/env bash:' $src/yadm > $out/bin/yadm
-     chmod 755 $out/bin/yadm
-     install -m 644 $src/yadm.1 $out/share/man/man1/yadm.1
-+    install -m644 $src/completion/yadm.zsh_completion $out/share/zsh/site-functions/_yadm
-+    install -m644 $src/completion/yadm.bash_completion $out/share/bash-completion/completions/yadm.bash
-   '';
- 
-   meta = {
+I added a patch that skips the failing tests on macOS.
