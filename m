@@ -1,35 +1,31 @@
-From: "basile-henry" <basile-henry@users.noreply.github.com>
+From: "Basile Henry" <bjm.henry@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-prelude: Disable test
-Date: Fri, 21 Dec 2018 14:20:35 +0000
-Message-ID: <52626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-prelude: Disable test
+Date: Fri, 21 Dec 2018 14:20:36 +0000
+Message-ID: <52626.patch.081e9c2b8e34@nixpkgs.nixlore.dev>
+In-Reply-To: <52626@nixpkgs.nixlore.dev>
+References: <52626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52626/commits/081e9c2b8e34cf74ca7233c8f51abb93dc6fde5b
 X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `clash-prelude` `doctest` tests fail due to a missing import
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The doctest tests fail due to a missing import
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52626
-base-commit: 8eccf9e28400ae67a55fb1f9ec67a5c8b2df6cc5
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 10c11415d8b0..04cc3e51c40d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -272,6 +272,7 @@ self: super: {
+   cabal-meta = dontCheck super.cabal-meta;              # http://hydra.cryp.to/build/497892/log/raw
+   camfort = dontCheck super.camfort;
+   cjk = dontCheck super.cjk;
++  clash-prelude = dontCheck super.clash-prelude;        # Issue with doctest imports
+   CLI = dontCheck super.CLI;                            # Upstream has no issue tracker.
+   command-qq = dontCheck super.command-qq;              # http://hydra.cryp.to/build/499042/log/raw
+   conduit-connection = dontCheck super.conduit-connection;
