@@ -1,15 +1,35 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "basile-henry" <basile-henry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: matrix-synapse wants prometheus-client < 0.4.0, we have 0.4.2 on master branch
-Date: Fri, 21 Dec 2018 14:15:34 +0000
-Message-ID: <52621.c449399346@nixpkgs.nixlore.dev>
-In-Reply-To: <52621@nixpkgs.nixlore.dev>
-References: <52621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-prelude: Disable test
+Date: Fri, 21 Dec 2018 14:20:35 +0000
+Message-ID: <52626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52621#issuecomment-449399346
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52626
+X-GitHub-Login: basile-henry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Will you come up with a PR to fix this issue?
+###### Motivation for this change
+
+The `clash-prelude` `doctest` tests fail due to a missing import
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52626
+base-commit: 8eccf9e28400ae67a55fb1f9ec67a5c8b2df6cc5
