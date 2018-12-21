@@ -1,18 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenses.nasa13: mark as free
-Date: Fri, 21 Dec 2018 17:34:46 +0000
-Message-ID: <52629.c449450528@nixpkgs.nixlore.dev>
-In-Reply-To: <52629@nixpkgs.nixlore.dev>
-References: <52629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add generic x86_32 support
+Date: Fri, 21 Dec 2018 17:41:13 +0000
+Message-ID: <52634.rc243647214@nixpkgs.nixlore.dev>
+In-Reply-To: <52634.patch.33f4c983ed88@nixpkgs.nixlore.dev>
+References: <52634@nixpkgs.nixlore.dev> <52634.patch.33f4c983ed88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52629#issuecomment-449450528
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#discussion_r243647214
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think "free" in licenses.nix means "redistributable" (specifically "Hydra can redistribute") and is not strictly equivalent to "free" of the FSF definition. See https://github.com/NixOS/nixpkgs/issues/18557 https://github.com/NixOS/nixpkgs/issues/20256
+> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+> @@ -12,11 +12,14 @@ let
+>      "mipsel-linux"
+>  
+>      "i686-cygwin" "i686-freebsd" "i686-linux" "i686-netbsd" "i686-openbsd"
+> +    "i586-cygwin" "i586-freebsd" "i586-linux" "i586-netbsd" "i586-openbsd"
+> +    "i486-cygwin" "i486-freebsd" "i486-linux" "i486-netbsd" "i486-openbsd"
+> +    "i386-cygwin" "i386-freebsd" "i386-linux" "i386-netbsd" "i386-openbsd"
 
-> Unfree package that cannot be redistributed. You can build it yourself, but you cannot redistribute the output of the derivation. Thus it cannot be included in the Nixpkgs channel. 
-> https://nixos.org/nixpkgs/manual/#sec-meta-license
+i386 doesn't work with latest glibc - better leave it off
