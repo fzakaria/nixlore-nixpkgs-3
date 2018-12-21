@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] security.pam: make pam_unix.so required, not sufficient
-Date: Fri, 21 Dec 2018 16:49:20 +0000
-Message-ID: <52488.merged.1545410960@nixpkgs.nixlore.dev>
-In-Reply-To: <52488@nixpkgs.nixlore.dev>
-References: <52488@nixpkgs.nixlore.dev>
+Date: Fri, 21 Dec 2018 16:53:00 +0000
+Message-ID: <52488.rc243635812@nixpkgs.nixlore.dev>
+In-Reply-To: <52488.patch.d180bf3862e7@nixpkgs.nixlore.dev>
+References: <52488@nixpkgs.nixlore.dev> <52488.patch.d180bf3862e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52488
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52488#discussion_r243635812
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c86e8faf54f0f6352a46d6569bd2e788c79d48a.
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -318,6 +318,22 @@
+> [...]
+> +     Previously, the whole account module verification was exited prematurely
+> +     in case a nss module provided the account name to
+> +     <literal>pam_unix</literal>.
+> +     The LDAP and SSSD NixOS modules already add their NSS modules when
+> +     enabled. In case your setup breaks due to some later pam account module
+> +     previosuly shadowed, or failing NSS lookups, please file a bug. You can
+> +     get back the old behaviour by manually setting
+> +     <literal><![CDATA[security.pam.services.<name?>.text]]></literal>.
+
+manually setting this to what?
