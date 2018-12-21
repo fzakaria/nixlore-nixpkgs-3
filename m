@@ -1,26 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault when launching gnome-boxes
-Date: Fri, 21 Dec 2018 13:00:20 +0000
-Message-ID: <52611.c449382441@nixpkgs.nixlore.dev>
-In-Reply-To: <52611@nixpkgs.nixlore.dev>
-References: <52611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] collectd: fix build (take 2)
+Date: Fri, 21 Dec 2018 13:02:23 +0000
+Message-ID: <52620.merged.1545397343@nixpkgs.nixlore.dev>
+In-Reply-To: <52620@nixpkgs.nixlore.dev>
+References: <52620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52611#issuecomment-449382441
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52620
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unable to reproduce this on b0ccd8be8e4. Ran a nix-diff and got these changes:
-```
-    - freerdp-2.0.0-rc3
-    - libvirt-4.7.0
-    - qemu-3.0.0
-    - webkitgtk-2.22.4
-    + freerdp-2.0.0-rc4
-    + libvirt-4.10.0
-    + qemu-3.1.0
-    + webkitgtk-2.22.5
-```
-So one of these probably fixed the issue.
+Merged into master as a647b1218bd1616007fd4b0e668b665d0559d286.
