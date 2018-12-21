@@ -1,24 +1,54 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] licenses.nasa13: mark as free
-Date: Fri, 21 Dec 2018 23:26:57 +0000
-Message-ID: <52629.c449522677@nixpkgs.nixlore.dev>
-In-Reply-To: <52629@nixpkgs.nixlore.dev>
-References: <52629@nixpkgs.nixlore.dev>
+Subject: stack2nix build fails
+Date: Fri, 21 Dec 2018 23:59:01 +0000
+Message-ID: <52652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52629#issuecomment-449522677
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52652
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In cases where we have access to the source code, but the software isn’t available under a free license, what we have been doing so far (as far as I can tell), is to mark that software as unfree.
+## Issue description
+Installing stack2nix fails with:
+```
+Warning:
+    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.                               
+      package stack2nix (stack2nix-0.2.1) requires Cabal-2.2.0.1
+      package language-nix (language-nix-2.1.0.1-Fhaml652p36Hk98k4yVvR0) requires Cabal-2.2.0.1                                                             
+      package hpack (hpack-0.31.1-FwtPWGLJYG35eHuNIDICoo) requires Cabal-2.2.0.1                                                                            
+      package hackage-db (hackage-db-2.0.1-8mzQrsZ6MDG2ZFV1iclHVt) requires Cabal-2.2.0.1                                                                   
+      package distribution-nixpkgs (distribution-nixpkgs-1.1.1-1kJsUjs8DkT4FSbw7MHb5F) requires Cabal-2.2.0.1                                               
+      package cabal2nix (cabal2nix-2.12-2XrT0qUegZmHdGr9OtBcvq) requires Cabal-2.2.0.1                                                                      
+      package stack (stack-1.9.3-4NDIGGLEoqMFQsSlmBrj8G) requires Cabal-2.4.1.0-ALhzvdqe44A7vLWPOxSupv                                                      
+      package hpack (hpack-0.31.1-6ammXyn014q9enYCGqDtho) requires Cabal-2.4.1.0-ALhzvdqe44A7vLWPOxSupv                                                     
+      package hackage-security (hackage-security-0.5.3.0-DBWIzjVF6KIGjAvUcFnx2b) requires Cabal-2.4.1.0-ALhzvdqe44A7vLWPOxSupv                              
+      package stack (stack-1.9.3-4NDIGGLEoqMFQsSlmBrj8G) requires hpack-0.31.1-6ammXyn014q9enYCGqDtho                                                       
+      package cabal2nix (cabal2nix-2.12-2XrT0qUegZmHdGr9OtBcvq) requires hpack-0.31.1-FwtPWGLJYG35eHuNIDICoo     
+```
+and then
+```
+*** abort because of serious configure-time warning from Cabal
+builder for '/nix/store/nz2i2kc91wb7mq4n981s5mza2wxniirq-stack2nix-0.2.1.drv' failed with exit code 1                                                       
+error: build of '/nix/store/nz2i2kc91wb7mq4n981s5mza2wxniirq-stack2nix-0.2.1.drv' failed        
+```
 
-Examples:
--  https://github.com/NixOS/nixpkgs/blob/46dc76b60b2c2736920fd05b8c6069629a302e41/pkgs/applications/networking/cloudflared/default.nix
--  https://github.com/NixOS/nixpkgs/blob/78bc2f9800db2036471963702e038b4f9371593d/pkgs/applications/editors/aseprite/default.nix
--  https://github.com/NixOS/nixpkgs/blob/92a047a6c4d46a222e9c323ea85882d0a7a13af8/pkgs/applications/editors/bonzomatic/default.nix
-- https://github.com/NixOS/nixpkgs/blob/5051c68c73d6f0fefd0fee25573dbb6c88696e37/pkgs/development/ocaml-modules/cpdf/default.nix
-- https://github.com/NixOS/nixpkgs/blob/76c7a8bac083522ea10ba43f699421ca64007708/pkgs/games/xsnow/default.nix
+### Steps to reproduce
+```
+nix-env -iA nixpkgs.haskellPackages.stack2nix
+```
 
-The last ~3 are particularly relevant because they are examples of software where redistribution is explicitly allowed, but the software is still not available under a free license, and so is therefore marked as unfree.
+
+## Technical details
+```                           
+ - system: `"x86_64-linux"`
+ - host os: `Linux 3.10.0-693.33.1.el7.x86_64, Red Hat Enterprise Linux Server, 7.4 (Maipo)`                                                                
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.1.2`
+ - channels(alex): `"nixpkgs-19.03pre161900.61c3169a0e1"`
+ - nixpkgs: `/u/alex/.nix-defexpr/channels_alex/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52652
