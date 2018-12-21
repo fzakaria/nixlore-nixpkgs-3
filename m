@@ -1,27 +1,49 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: init easywatch and staticjinja
-Date: Fri, 21 Dec 2018 18:58:01 +0000
-Message-ID: <52637.rc243664790@nixpkgs.nixlore.dev>
-In-Reply-To: <52637.patch.7f950224a6a2@nixpkgs.nixlore.dev>
-References: <52637@nixpkgs.nixlore.dev> <52637.patch.7f950224a6a2@nixpkgs.nixlore.dev>
+Subject: Vulkan setup instructions
+Date: Fri, 21 Dec 2018 19:00:38 +0000
+Message-ID: <52639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52637#discussion_r243664790
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52639
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    inherit pname version;
-> +    sha256 = "1mxv7yy35657mfxx9xhbzihh10m5lb29fmscfh9q455zd4ikr032";
-> +  };
-> +
-> +  propagatedBuildInputs = [ jinja2 docopt easywatch ];
-> +
-> +  meta = with lib; {
-> +    description = "A library and cli tool that makes it easy to build static sites using Jinja2";
+## Issue description
+I have been trying to setup vulkan for a while as there are no instruction in the manual.
+It seems the following packages are needed (besides mesa or another driver): 
 
-Would there ever be a case where people would only be interested in the cli tool exclusively?
+  * vulkan-loader
+  * vulkan-validation-layers
+  * vulkan-tools
+
+After installing these vulkaninfo still doesn't find the ICD
+file though. Running an strace I noticed it looked for these directories:
+```
+/etc/xdg/vulkan/icd.d
+/etc/vulkan/icd.d
+/etc/profiles/per-user/$USER/share/vulkan/icd.d
+/etc/profiles/per-user/$USER/etc/xdg/vulkan/icd.d
+/nix/var/nix/profiles/default/etc/xdg/vulkan/icd.d
+/nix/var/nix/profiles/default/share/vulkan/icd.d
+/run/current-system/sw/share/vulkan/icd.d
+/run/current-system/sw/etc/xdg/vulkan/icd.d
+$HOME/.local/share/vulkan/icd.d
+$HOME/.nix-profile/share/vulkan/icd.d
+$HOME/.nix-profile/etc/xdg/vulkan/icd.d
+```
+none of which exist on my machine. 
+I figured it was XDG_DATA_DIRS so I fixed by setting
+
+```
+environment.variables = {
+  XDG_DATA_DIRS = lib.mkForce "/run/opengl-driver/share:$XDG_DATA_DIRS";
+};
+```
+Now everything seems to work as expected.
+
+I think this operation could be automated in a configuration option or at least some informationin the manual on vulkan is in order. What do you think?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52639
