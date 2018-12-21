@@ -1,17 +1,16 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Deprecate packageOverrides?
-Date: Fri, 21 Dec 2018 09:11:30 +0000
-Message-ID: <43266.c449323655@nixpkgs.nixlore.dev>
+Date: Fri, 21 Dec 2018 19:33:47 +0000
+Message-ID: <43266.c449479033@nixpkgs.nixlore.dev>
 In-Reply-To: <43266@nixpkgs.nixlore.dev>
 References: <43266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-449323655
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43266#issuecomment-449479033
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I currently use `packageOverrides` to declare a set of packages in my `~/.config/nixpkgs/config.nix` (explained [here](https://nixos.org/nixpkgs/manual/#sec-declarative-package-management)).
-
-How would I do that - declaratively - with overlays? i.e. I don't want to have to run `nix-env` for each package in the overlay, but rather have a "meta-package" of sorts that bundles all the packages I want.
+@asymmetric As documented in the warning in my PR https://github.com/NixOS/nixpkgs/pull/43560/files#diff-69df24a05ec3d577cb638113e9837ae1R119 :
+take only the value of packageOverrides, and replace `pkgs: with pkgs;` with `self: super: with self;`, then put it in a .nix file in `~/.config/nixpkgs/overlays`.
