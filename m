@@ -1,33 +1,39 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ledger: Include info files
-Date: Fri, 21 Dec 2018 20:38:58 +0000
-Message-ID: <52643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ledger: Include info files
+Date: Fri, 21 Dec 2018 20:38:59 +0000
+Message-ID: <52643.patch.c9a228c20dd7@nixpkgs.nixlore.dev>
+In-Reply-To: <52643@nixpkgs.nixlore.dev>
+References: <52643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52643/commits/c9a228c20dd76c4e955c230bfaee837aa38ddf59
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently the ledger info file isn't built/installed. This change builds and installs it.
-
-###### Things done
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/ledger/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52643
-base-commit: c0611717dcab06f6ebf4732d5fe1af53d71ee7a2
+diff --git a/pkgs/applications/office/ledger/default.nix b/pkgs/applications/office/ledger/default.nix
+index 387a71aa04ee..5c37a38f1d39 100644
+--- a/pkgs/applications/office/ledger/default.nix
++++ b/pkgs/applications/office/ledger/default.nix
+@@ -22,7 +22,15 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
+-  cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" (stdenv.lib.optionalString usePython "-DUSE_PYTHON=true") ];
++  cmakeFlags = [
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DBUILD_DOCS:BOOL=ON"
++    (stdenv.lib.optionalString usePython "-DUSE_PYTHON=true")
++   ];
++
++  postBuild = ''
++    make doc
++  '';
+ 
+   # Skip byte-compiling of emacs-lisp files because this is currently
+   # broken in ledger...
