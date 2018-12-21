@@ -1,48 +1,35 @@
-From: "Daniel Frank" <git@danielfrank.net>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "linux-firmware: 2018-08-25 -> 2018-10-17"
-Date: Fri, 21 Dec 2018 22:10:04 +0000
-Message-ID: <52645.patch.4c7e55376ac1@nixpkgs.nixlore.dev>
-In-Reply-To: <52645@nixpkgs.nixlore.dev>
-References: <52645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitea: 1.6.0 -> 1.6.2
+Date: Fri, 21 Dec 2018 22:14:17 +0000
+Message-ID: <52646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52645/commits/4c7e55376ac181892f773f483aef75948d6aca33
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52646
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7cf770ca93cad1b3c3bb464fd4e58db79419ac25.
----
- .../linux/firmware/firmware-linux-nonfree/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.6.1
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.6.2
 
-diff --git a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-index 43747aeaf0d0..82978d3e3ca9 100644
---- a/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-+++ b/pkgs/os-specific/linux/firmware/firmware-linux-nonfree/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "firmware-linux-nonfree-${version}";
--  version = "2018-10-17";
-+  version = "2018-08-25";
- 
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git";
--    rev = "de9cefa74bba6fce3834144460868a468b8818f2";
--    sha256 = "101j4jk3ixl8r3mxbkcrr5ybhb44ij3l52js4dqfxpylpiaw2cgk";
-+    rev = "fea76a04f25fd0a217c0d566ff5ff8f23ad3e648";
-+    sha256 = "1xy1s9vd7jny4hf4f1hzhlbnm0l4pnw7xycky0v6kfwlg5nnjii5";
-   };
- 
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "1ndwp9yhpmx0kzayddy9i93mpv3d8gxypqm85069ic13lrjz1gdf";
-+  outputHash = "1p1dkzclj718w7di81s6486dn5zw77c4i2qn63bvp9q4vid452hn";
- 
-   meta = with stdenv.lib; {
-     description = "Binary firmware collection packaged by kernel.org";
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52646
+base-commit: 284df609869c295e4226ce534fffb5cf323ac3b8
