@@ -1,21 +1,37 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdfjs doesn't work in qutebrowser
-Date: Fri, 21 Dec 2018 15:04:35 +0000
-Message-ID: <52615.c449411383@nixpkgs.nixlore.dev>
-In-Reply-To: <52615@nixpkgs.nixlore.dev>
-References: <52615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] licenses.nasa13: mark as free
+Date: Fri, 21 Dec 2018 15:10:21 +0000
+Message-ID: <52629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52615#issuecomment-449411383
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52629
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When enabling pdf.js support in the browser with :set content.pdfjs true, I get the warning The content.pdfjs setting is not available with the QtWebEngine backend!.
+###### Motivation for this change
 
-I also have qutebrowser 1.5.2 installed on Arch and pdfjs works with webengine without additional settings.
+NASA-1.3 allows distribution
 
-Which qutebrowser version do you use?
+https://opensource.org/licenses/NASA-1.3
 
-And thanks for the fix!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52629
+base-commit: 594fd0ff6e0b729130f2cbe02ab2cb35144e8c5b
