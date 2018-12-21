@@ -1,24 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sh: fix tests on Python 3.7
-Date: Fri, 21 Dec 2018 20:29:19 +0000
-Message-ID: <52607.rc243685268@nixpkgs.nixlore.dev>
-In-Reply-To: <52607.patch.d08254f7ffc7@nixpkgs.nixlore.dev>
-References: <52607@nixpkgs.nixlore.dev> <52607.patch.d08254f7ffc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ledger: Include info files
+Date: Fri, 21 Dec 2018 20:38:58 +0000
+Message-ID: <52643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52607#discussion_r243685268
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52643
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sh/default.nix b/pkgs/development/python-modules/sh/default.nix
-> @@ -9,10 +9,15 @@ buildPythonPackage rec {
->      sha256 = "1z2hx357xp3v4cv44xmqp7lli3frndqpyfmpbxf7n76h7s1zaaxm";
->    };
->  
-> -  checkInputs = [ coverage ];
-> +  postPatch = ''
-> +    sed -i 's#/usr/bin/env python#${python.interpreter}#' test.py
+###### Motivation for this change
+Currently the ledger info file isn't built/installed. This change builds and installs it.
 
-`patchShebangs test.py` would do the the same.
+###### Things done
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52643
+base-commit: c0611717dcab06f6ebf4732d5fe1af53d71ee7a2
