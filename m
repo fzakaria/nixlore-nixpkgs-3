@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: Enable the --ignore-case patch
-Date: Fri, 21 Dec 2018 18:29:56 +0000
-Message-ID: <52630.rc243658323@nixpkgs.nixlore.dev>
-In-Reply-To: <52630.patch.30dd61691c65@nixpkgs.nixlore.dev>
-References: <52630@nixpkgs.nixlore.dev> <52630.patch.30dd61691c65@nixpkgs.nixlore.dev>
+Date: Fri, 21 Dec 2018 18:31:08 +0000
+Message-ID: <52630.rc243658600@nixpkgs.nixlore.dev>
+In-Reply-To: <52630.rc243658323@nixpkgs.nixlore.dev>
+References: <52630@nixpkgs.nixlore.dev> <52630.rc243658323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52630#discussion_r243658323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52630#discussion_r243658600
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff"
 > +    ++ stdenv.lib.optional enableIgnoreCasePatch "./patches/ignore-case.diff";
 
-Did you forgot to add the patch itself?
+ah, it is part of rsync.
