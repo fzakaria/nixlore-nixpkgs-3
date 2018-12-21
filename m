@@ -1,40 +1,44 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strongswan: ad-hoc fix build
-Date: Fri, 21 Dec 2018 11:28:34 +0000
-Message-ID: <52618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: ad-hoc fix build
+Date: Fri, 21 Dec 2018 11:28:35 +0000
+Message-ID: <52618.patch.ba055b698b94@nixpkgs.nixlore.dev>
+In-Reply-To: <52618@nixpkgs.nixlore.dev>
+References: <52618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52618/commits/ba055b698b94664117d3d4724a787acfd643d1ce
 X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Simply add libpcap to buildInputs until iptables with pruned libtool files lands
 in master.
-
-This should hopefully get us some fresh channel updates for christmas :)
-
-closes #52552
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/strongswan/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52618
-base-commit: f2d19d6d7af4b2ac12601f08ceda5e165dbd6b7e
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index eac1ccb253fc..c0ec4eb9b95d 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -6,6 +6,7 @@
+ , curl
+ , enableTNC            ? false, trousers, sqlite, libxml2
+ , enableNetworkManager ? false, networkmanager
++, libpcap
+ }:
+ 
+ # Note on curl support: If curl is built with gnutls as its backend, the
+@@ -30,7 +31,10 @@ stdenv.mkDerivation rec {
+     [ curl gmp python iptables ldns unbound openssl pcsclite ]
+     ++ optionals enableTNC [ trousers sqlite libxml2 ]
+     ++ optionals stdenv.isLinux [ systemd.dev pam ]
+-    ++ optionals enableNetworkManager [ networkmanager ];
++    ++ optionals enableNetworkManager [ networkmanager ]
++    # ad-hoc fix for https://github.com/NixOS/nixpkgs/pull/51787
++    # Remove when the above PR lands in master
++    ++ [ libpcap ];
+ 
+   patches = [
+     ./ext_auth-path.patch
