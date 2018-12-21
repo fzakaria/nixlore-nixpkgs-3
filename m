@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error building xmonad-extras after 4e7fdb3fa6c
-Date: Fri, 21 Dec 2018 13:06:32 +0000
-Message-ID: <52516.closed.1545397592@nixpkgs.nixlore.dev>
-In-Reply-To: <52516@nixpkgs.nixlore.dev>
-References: <52516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] security.pam: make pam_unix.so required, not sufficient
+Date: Fri, 21 Dec 2018 14:31:29 +0000
+Message-ID: <52488.c449403033@nixpkgs.nixlore.dev>
+In-Reply-To: <52488@nixpkgs.nixlore.dev>
+References: <52488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52516
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52488#issuecomment-449403033
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased on master.
+
+Now that `nss-pam-ldapd` was [fixed](https://github.com/NixOS/nixpkgs/commit/679e8fa932c497eca8163dd4275010e9c4a61bc7) in unstable (thanks @Mic92 :heart: ), I gave `nixosTests.ldap` a go, and it also did went through. So I'd say this is good to merge.
