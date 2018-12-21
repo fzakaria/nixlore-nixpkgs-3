@@ -1,30 +1,33 @@
-From: "nyanloutre" <paul@nyanlout.re>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.pyqt5: link sip module
-Date: Fri, 21 Dec 2018 10:24:29 +0000
-Message-ID: <52613.patch.05cf0e1107ab@nixpkgs.nixlore.dev>
-In-Reply-To: <52613@nixpkgs.nixlore.dev>
-References: <52613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] collectd: fix build with lm_sensors
+Date: Fri, 21 Dec 2018 10:27:53 +0000
+Message-ID: <52614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52613/commits/05cf0e1107abd25eeebbaeb71ef0cdaad1f12077
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52614
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/5.x.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
-index 0e033a9e45d0..7c08b9f45d1c 100644
---- a/pkgs/development/python-modules/pyqt/5.x.nix
-+++ b/pkgs/development/python-modules/pyqt/5.x.nix
-@@ -65,6 +65,7 @@ in buildPythonPackage {
-   '';
- 
-   postInstall = ''
-+    ln -s ${sip}/${python.sitePackages}/PyQt5/* $out/${python.sitePackages}/PyQt5
-     for i in $out/bin/*; do
-       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
-     done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52614
+base-commit: 469a36cdb9a4c5616a119a44b4f4ed2baaa63705
