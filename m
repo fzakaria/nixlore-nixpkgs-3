@@ -1,26 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nornagon" <nornagon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: Enable the --ignore-case patch
-Date: Fri, 21 Dec 2018 18:31:08 +0000
-Message-ID: <52630.rc243658600@nixpkgs.nixlore.dev>
-In-Reply-To: <52630.rc243658323@nixpkgs.nixlore.dev>
-References: <52630@nixpkgs.nixlore.dev> <52630.rc243658323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniflux: add service
+Date: Fri, 21 Dec 2018 18:41:07 +0000
+Message-ID: <52638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52630#discussion_r243658600
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52638
+X-GitHub-Login: nornagon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sync/rsync/default.nix b/pkgs/applications/networking/sync/rsync/default.nix
-> @@ -15,8 +16,9 @@ stdenv.mkDerivation rec {
->  
->    patchesSrc = base.upstreamPatchTarball;
->  
-> -  srcs = [mainSrc] ++ stdenv.lib.optional enableCopyDevicesPatch patchesSrc;
-> -  patches = stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff";
-> +  srcs = [mainSrc patchesSrc];
-> +  patches = stdenv.lib.optional enableCopyDevicesPatch "./patches/copy-devices.diff"
-> +    ++ stdenv.lib.optional enableIgnoreCasePatch "./patches/ignore-case.diff";
+###### Motivation for this change
 
-ah, it is part of rsync.
+miniflux package already exists, this adds a service
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'm new at this! Please let me know if I've done something silly :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52638
+base-commit: 814319f1ae7665590e120db268e2aefe9f82458d
