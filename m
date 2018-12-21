@@ -1,29 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "blargg" <blargg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ivan: 054 -> 055
-Date: Fri, 21 Dec 2018 22:59:11 +0000
-Message-ID: <52642.rc243709697@nixpkgs.nixlore.dev>
-In-Reply-To: <52642.rc243684321@nixpkgs.nixlore.dev>
-References: <52642@nixpkgs.nixlore.dev> <52642.rc243684321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yadm: install bash and zsh completions
+Date: Fri, 21 Dec 2018 23:01:28 +0000
+Message-ID: <52650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52642#discussion_r243709697
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52650
+X-GitHub-Login: blargg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/ivan/default.nix b/pkgs/games/ivan/default.nix
-> @@ -18,11 +18,8 @@ stdenv.mkDerivation rec {
->  
->    hardeningDisable = ["all"];
->  
-> -  # To store bone and high score files in ~/.ivan of the current user
-> -  patches = [./new.patch];
-> -
->    # Enable wizard mode
-> -  cmakeFlags = ["-DCMAKE_CXX_FLAGS=-DWIZARD" "-DFORCE_HOME_AS_STATE_DIR=ON"];
+###### Motivation for this change
+Updates yadm to install it's existing bash and zsh completions.
 
-I actually [created this option](https://github.com/Attnam/ivan/pull/490), but now it's useless.
-Because after some discussions ([#488](https://github.com/Attnam/ivan/issues/488), [#493](https://github.com/Attnam/ivan/issues/493)) it was decided to store all the data (including save, bone, highscore, config and temporary files) in the current user's `.ivan` directory. 
-So I created new [PR](https://github.com/Attnam/ivan/pull/495), but IVAN devs created [their own](https://github.com/Attnam/ivan/pull/496). 
-So the option still exists now, but it doesn't affect anything. Everything is already stored in the current user's `.ivan` directory by default.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+(I expect no documentation change)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52650
+base-commit: 62aea9510c81ca85a500b1814e7f978c3285fb7f
