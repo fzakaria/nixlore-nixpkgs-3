@@ -1,35 +1,67 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python: init easywatch and staticjinja
-Date: Fri, 21 Dec 2018 17:28:05 +0000
-Message-ID: <52637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.easywatch: init at 0.0.5
+Date: Fri, 21 Dec 2018 17:28:06 +0000
+Message-ID: <52637.patch.81b5576ee7f4@nixpkgs.nixlore.dev>
+In-Reply-To: <52637@nixpkgs.nixlore.dev>
+References: <52637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52637/commits/81b5576ee7f4e07f89f51c94f088111501f5a17c
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/easywatch/default.nix      | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/easywatch/default.nix
 
-Tested with both python 2 and 3
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52637
-base-commit: df834ee56d8c2ba5f75eae872e4dedc037874a61
+diff --git a/pkgs/development/python-modules/easywatch/default.nix b/pkgs/development/python-modules/easywatch/default.nix
+new file mode 100644
+index 000000000000..96301996fe8d
+--- /dev/null
++++ b/pkgs/development/python-modules/easywatch/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, watchdog
++}:
++
++buildPythonPackage rec {
++  pname = "easywatch";
++  version = "0.0.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1b40cjigv7s9qj8hxxy6yhwv0320z7qywrigwgkasgh80q0xgphc";
++  };
++
++  propagatedBuildInputs = [ watchdog ];
++
++  # There are no tests
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Dead-simple way to watch a directory";
++    homepage = https://github.com/Ceasar/easywatch;
++    license = licenses.mit;
++    maintainers = with maintainers; [ fgaz ];
++  };
++}
++
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 665c0a59f7cd..a89201921cf2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2295,6 +2295,8 @@ in {
+ 
+   dtopt = callPackage ../development/python-modules/dtopt { };
+ 
++  easywatch = callPackage ../development/python-modules/easywatch { };
++
+   ecdsa = callPackage ../development/python-modules/ecdsa { };
+ 
+   effect = callPackage ../development/python-modules/effect {};
