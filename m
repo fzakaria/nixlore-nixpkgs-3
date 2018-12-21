@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy3: remove runtime-wrapper
-Date: Fri, 21 Dec 2018 16:59:20 +0000
-Message-ID: <52635.c449441722@nixpkgs.nixlore.dev>
-In-Reply-To: <52635@nixpkgs.nixlore.dev>
-References: <52635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add generic x86_32 support
+Date: Fri, 21 Dec 2018 17:14:14 +0000
+Message-ID: <52634.c449445418@nixpkgs.nixlore.dev>
+In-Reply-To: <52634@nixpkgs.nixlore.dev>
+References: <52634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52635#issuecomment-449441722
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#issuecomment-449445418
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed on a different machine, that I am missing something. Stay tuned.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/i586-cross-compiling-ambiguous-i686-use/1482/8
