@@ -1,19 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia: expose nvidia_x11_legacy390
-Date: Sat, 22 Dec 2018 21:49:08 +0000
-Message-ID: <51294.r187603740@nixpkgs.nixlore.dev>
-In-Reply-To: <51294@nixpkgs.nixlore.dev>
-References: <51294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
+Date: Sat, 22 Dec 2018 22:03:47 +0000
+Message-ID: <51122.c449600244@nixpkgs.nixlore.dev>
+In-Reply-To: <51122@nixpkgs.nixlore.dev>
+References: <51122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51294#pullrequestreview-187603740
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122#issuecomment-449600244
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+The new fix-paths.patch and the fetchpatch conflict; I think we can just use the local one.  Not sure why borg isn't seeing a build failure as a result?
