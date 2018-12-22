@@ -1,21 +1,22 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
-Date: Sat, 22 Dec 2018 09:41:39 +0000
-Message-ID: <52647.rc243731949@nixpkgs.nixlore.dev>
-In-Reply-To: <52647.patch.709c6c46b933@nixpkgs.nixlore.dev>
-References: <52647@nixpkgs.nixlore.dev> <52647.patch.709c6c46b933@nixpkgs.nixlore.dev>
+Date: Sat, 22 Dec 2018 09:42:44 +0000
+Message-ID: <52647.rc243731971@nixpkgs.nixlore.dev>
+In-Reply-To: <52647.patch.14840a99b14f@nixpkgs.nixlore.dev>
+References: <52647@nixpkgs.nixlore.dev> <52647.patch.14840a99b14f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#discussion_r243731949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#discussion_r243731971
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pipreqs/default.nix b/pkgs/tools/misc/pipreqs/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, pythonPackages }:
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -744,6 +744,8 @@ in {
+>  
+>    webapp2 = callPackage ../development/python-modules/webapp2 { };
+>  
+> +  yarg = callPackage ../development/python-modules/yarg { };
 
-```suggestion
- { lib, pythonPackages }:
-```
+This needs to be moved down. I think `pyunbound` is just at the wrong place.
