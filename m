@@ -1,29 +1,17 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: blender fails to build on master
-Date: Sat, 22 Dec 2018 06:09:53 +0000
-Message-ID: <52659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3: remove runtime-wrapper
+Date: Sat, 22 Dec 2018 06:18:01 +0000
+Message-ID: <52635.c449548724@nixpkgs.nixlore.dev>
+In-Reply-To: <52635@nixpkgs.nixlore.dev>
+References: <52635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52659
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52635#issuecomment-449548724
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Blender has been broken on master by https://github.com/NixOS/nixpkgs/commit/bf53bea9e492cc995b0f3c2ea3405f5aa558f1e9.
+Why pypy3 and not pypy2?
 
-## Solutions
-There's [patches](https://developer.blender.org/T58568) upstream to fix this, but we can't keep blender at a stable release to apply them.
-
-So we could build blender at a more unstable version and apply them.
-This is a thing [Arch Linux](https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/blender#n5) has to do regularly because of their rolling dependencies.
-
-Or we could revert  https://github.com/NixOS/nixpkgs/commit/bf53bea9e492cc995b0f3c2ea3405f5aa558f1e9 which would be easy.
-
-### Steps to reproduce
-1. Try to build blender
-2. Be sad because it's broken :cry:
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52659
+Removing the runtime wrapper seems like generally a good idea, but I don’t see what the path changes have to do with that, and disabling all the tests is disappointing—can we just set `LD_LIBRARY_PATH` while running the tests?
