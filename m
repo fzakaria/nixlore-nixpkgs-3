@@ -1,17 +1,15 @@
-From: "ljdwigney" <ljdwigney@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segmentation fault when launching gnome-boxes
-Date: Sat, 22 Dec 2018 03:13:05 +0000
-Message-ID: <52611.c449541028@nixpkgs.nixlore.dev>
-In-Reply-To: <52611@nixpkgs.nixlore.dev>
-References: <52611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fix pdfjs
+Date: Sat, 22 Dec 2018 03:18:48 +0000
+Message-ID: <52623.merged.1545448728@nixpkgs.nixlore.dev>
+In-Reply-To: <52623@nixpkgs.nixlore.dev>
+References: <52623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52611#issuecomment-449541028
-X-GitHub-Login: ljdwigney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52623
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sweet thanks, unstable's a week behind at the moment and that commit is 4 days old so hopefully when it updates I'll get the fix! I'd test it by compiling nixpkgs but this machine only has 2gb of ram so it'd take way to long.
-
-Should I close this and just wait until I can test/the fix comes? Or leave it open until then? I'm not quite sure the etiquette.
+Merged into master as 0d7546c0c23b38e1fc81f8041895158dff55e513.
