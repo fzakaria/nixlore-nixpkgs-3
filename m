@@ -1,39 +1,44 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.fzf-vim: automatically add fzfWrapper
-Date: Sat, 22 Dec 2018 15:55:31 +0000
-Message-ID: <52685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.fzf-vim: add fzfWrapper dependency
+Date: Sat, 22 Dec 2018 15:55:32 +0000
+Message-ID: <52685.patch.d55e92dd2e8f@nixpkgs.nixlore.dev>
+In-Reply-To: <52685@nixpkgs.nixlore.dev>
+References: <52685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685/commits/d55e92dd2e8fe0e1bc7ffe9cd1a6abc2034d3b6b
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-fzf-vim doesn't work without "regular" fzf. Currently that makes it necessary to manually add both `fzf-vim` and `fzfWrapper`.
-
-I don't think the `symlinkJoin` approach is ideal, but it is the best I could come up with (not being very familiar with the vim plugin infrastructure). Just adding `"fzfWrapper"` to the dependencies of `fzf-vim` didn't work.
-
-CC @andsild
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+fzfWrapper is needed for fzf-vim to work.
 ---
+ pkgs/misc/vim-plugins/overrides.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52685
-base-commit: 718a82b108a465a7eef9ce56d77b67571d2015ba
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index 8b7789cf6226..0753e8c35667 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -27,6 +27,9 @@ self: super: {
+     dependencies = with super; [ vim-addon-manager ];
+   };
+ 
++  # Mainly used as a dependency for fzf-vim. Wraps the fzf program as a vim
++  # plugin, since part of the fzf vim plugin is included in the main fzf
++  # program.
+   fzfWrapper = buildVimPluginFrom2Nix {
+     pname = "fzf";
+     version = fzf.version;
+@@ -173,6 +176,10 @@ self: super: {
+     dependencies = with super; [ ultisnips ];
+   });
+ 
++  fzf-vim = super.fzf-vim.overrideAttrs(old: {
++    dependencies = [ self.fzfWrapper ];
++  });
++
+   sved = let
+     # we put the script in its own derivation to benefit the magic of wrapGAppsHook
+     svedbackend = stdenv.mkDerivation {
