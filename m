@@ -1,35 +1,37 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.manhole: disable tests
-Date: Sat, 22 Dec 2018 09:32:38 +0000
-Message-ID: <52666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.manhole: disable tests
+Date: Sat, 22 Dec 2018 09:32:39 +0000
+Message-ID: <52666.patch.a05fc0f9de39@nixpkgs.nixlore.dev>
+In-Reply-To: <52666@nixpkgs.nixlore.dev>
+References: <52666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52666/commits/a05fc0f9de3986425cdbbb8214345cf039ef59af
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-nixpkgs 5ab476f186028493f1b4922b26d46408599eb616 `python: process-tests: 1.2.1 -> 2.0.0`  included the change https://github.com/ionelmc/python-process-tests/commit/e6d4f4db27f61ebeb9dc451c12b8fb846d0f3728 which removed `setup_coverage` and thus [broke manhole's tests](https://github.com/ionelmc/python-manhole/issues/54).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`python: process-tests: 1.2.1 -> 2.0.0` included the change
+https://github.com/ionelmc/python-process-tests/commit/e6d4f4db27f61ebeb9dc451c12b8fb846d0f3728
+which removed setup_coverage and thus broke manhole's tests.
 ---
+ pkgs/development/python-modules/manhole/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52666
-base-commit: 2088ae10a312bd53cb6343e391dcf7368732c3af
+diff --git a/pkgs/development/python-modules/manhole/default.nix b/pkgs/development/python-modules/manhole/default.nix
+index 8c8c6bf35018..1dc90e66683b 100644
+--- a/pkgs/development/python-modules/manhole/default.nix
++++ b/pkgs/development/python-modules/manhole/default.nix
+@@ -19,7 +19,10 @@ buildPythonPackage rec {
+   #
+   # {test_locals,test_socket_path} fail to remove /tmp/manhole-socket
+   # on the x86_64-darwin builder.
+-  doCheck = stdenv.isLinux;
++  #
++  # TODO: change this back to `doCheck = stdenv.isLinux` after
++  # https://github.com/ionelmc/python-manhole/issues/54 is fixed
++  doCheck = false;
+ 
+   checkInputs = [ pytest requests process-tests ];
+   checkPhase = ''
