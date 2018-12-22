@@ -1,27 +1,19 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python: init easywatch and staticjinja
-Date: Sat, 22 Dec 2018 09:38:09 +0000
-Message-ID: <52637.rc243731874@nixpkgs.nixlore.dev>
-In-Reply-To: <52637.rc243664569@nixpkgs.nixlore.dev>
-References: <52637@nixpkgs.nixlore.dev> <52637.rc243664569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
+Date: Sat, 22 Dec 2018 09:40:46 +0000
+Message-ID: <52647.rc243731911@nixpkgs.nixlore.dev>
+In-Reply-To: <52647.patch.709c6c46b933@nixpkgs.nixlore.dev>
+References: <52647@nixpkgs.nixlore.dev> <52647.patch.709c6c46b933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52637#discussion_r243731874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#discussion_r243731911
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pname = "staticjinja";
-> +  version = "0.3.4";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "1mxv7yy35657mfxx9xhbzihh10m5lb29fmscfh9q455zd4ikr032";
-> +  };
-> +
+> diff --git a/pkgs/tools/misc/pipreqs/default.nix b/pkgs/tools/misc/pipreqs/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, pythonPackages }:
 
-And add a comment with the reason.
+Can we use `python3Packages`?
