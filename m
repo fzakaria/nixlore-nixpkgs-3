@@ -1,31 +1,33 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "stephengroat" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] duperemove: Do not abuse DESTDIR
-Date: Sat, 22 Dec 2018 20:35:31 +0000
-Message-ID: <52702.patch.8d42600921ad@nixpkgs.nixlore.dev>
-In-Reply-To: <52702@nixpkgs.nixlore.dev>
-References: <52702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.17.3 -> 0.17.4
+Date: Sat, 22 Dec 2018 20:38:03 +0000
+Message-ID: <52703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52702/commits/8d42600921ad778150b49611a5b9a44aed605d1e
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52703
+X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/duperemove/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/filesystems/duperemove/default.nix b/pkgs/tools/filesystems/duperemove/default.nix
-index 4e71d910a5d6..254649e39c5c 100644
---- a/pkgs/tools/filesystems/duperemove/default.nix
-+++ b/pkgs/tools/filesystems/duperemove/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libgcrypt glib linuxHeaders sqlite ];
- 
--  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
- 
-   meta = with stdenv.lib; {
-     description = "A simple tool for finding duplicated extents and submitting them for deduplication";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52703
+base-commit: a42d5f0dab49a40a1feb24a0c9610eceebdd47e0
