@@ -1,15 +1,40 @@
-From: "tokudan" <tokudan@users.noreply.github.com>
+From: "tg-x" <tg-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ath10k WLAN broken on 18.09 between Dec 17 and Dec 21
-Date: Sat, 22 Dec 2018 00:41:51 +0000
-Message-ID: <52644.c449531231@nixpkgs.nixlore.dev>
-In-Reply-To: <52644@nixpkgs.nixlore.dev>
-References: <52644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fix firefox sync-server
+Date: Sat, 22 Dec 2018 00:51:31 +0000
+Message-ID: <52654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52644#issuecomment-449531231
-X-GitHub-Login: tokudan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52654
+X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill No hard feelings from me, updating things in general is good and NixOS allows a quick and reliable undo :)
+###### Motivation for this change
+
+`pythonPackages.serversyncstorage` has been broken,
+this PR fixes it by disabling tests and removing a conflicting WSGIProxy dependency only used by tests
+
+tested running `services.firefox.syncserver`, the service starts and shows the 'it works' status page
+
+fixes #38830
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52654
+base-commit: 3c67a29608d8375983c856d6042e2c9719357a2b
