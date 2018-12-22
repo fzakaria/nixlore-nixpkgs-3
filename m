@@ -1,38 +1,16 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/displayManager: only install wayland sessions if they exist in extraSessionFilePackages
-Date: Sat, 22 Dec 2018 06:22:26 +0000
-Message-ID: <52660.patch.94af8ebde202@nixpkgs.nixlore.dev>
-In-Reply-To: <52660@nixpkgs.nixlore.dev>
-References: <52660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy3: remove runtime-wrapper
+Date: Sat, 22 Dec 2018 06:29:18 +0000
+Message-ID: <52635.c449549429@nixpkgs.nixlore.dev>
+In-Reply-To: <52635@nixpkgs.nixlore.dev>
+References: <52635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52660/commits/94af8ebde202bf2f0117cf4d5a1d78f75032448a
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52635#issuecomment-449549429
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not everyone is using wayland just yet.
----
- nixos/modules/services/x11/display-managers/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index 035029150c81..047321bd9495 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -194,9 +194,12 @@ let
-         ${xorg.lndir}/bin/lndir ${pkg}/share/xsessions $out/share/xsessions
-       '') cfg.displayManager.extraSessionFilePackages}
- 
--      mkdir -p "$out/share/wayland-sessions"
-+      
-       ${concatMapStrings (pkg: ''
--        ${xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
-+        if test -d ${pkg}/share/wayland-sessions; then
-+          mkdir -p "$out/share/wayland-sessions"
-+          ${xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
-+        fi
-       '') cfg.displayManager.extraSessionFilePackages}
-     '';
- 
+We already set LD_LIBRARY_PATH during the build. However the way it is currently build one cannot run the tests because the build is not configured for an in-tree build.
+Supporting tests would mean compiling pypy twice, which is not meaningful however because one would not test the final binary that goes into production. Before It would set the sys.prefix equal to the build directory even after the installation, which is horrible broken. I started with pypy3 because I need it for my work. I can later look at the other legacy variant too.
