@@ -1,44 +1,31 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.fzf-vim: add fzfWrapper dependency
-Date: Sat, 22 Dec 2018 15:55:32 +0000
-Message-ID: <52685.patch.d55e92dd2e8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins: fix vam dependency handling
+Date: Sat, 22 Dec 2018 15:55:33 +0000
+Message-ID: <52685.patch.15bb6289d990@nixpkgs.nixlore.dev>
 In-Reply-To: <52685@nixpkgs.nixlore.dev>
 References: <52685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685/commits/d55e92dd2e8fe0e1bc7ffe9cd1a6abc2034d3b6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685/commits/15bb6289d9900383b930672f473219f1e0344c36
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fzfWrapper is needed for fzf-vim to work.
 ---
- pkgs/misc/vim-plugins/overrides.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/misc/vim-plugins/vim-utils.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index 8b7789cf6226..0753e8c35667 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -27,6 +27,9 @@ self: super: {
-     dependencies = with super; [ vim-addon-manager ];
-   };
+diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+index 2a758aa98433..a6802a100bf5 100644
+--- a/pkgs/misc/vim-plugins/vim-utils.nix
++++ b/pkgs/misc/vim-plugins/vim-utils.nix
+@@ -291,7 +291,7 @@ let
  
-+  # Mainly used as a dependency for fzf-vim. Wraps the fzf program as a vim
-+  # plugin, since part of the fzf vim plugin is included in the main fzf
-+  # program.
-   fzfWrapper = buildVimPluginFrom2Nix {
-     pname = "fzf";
-     version = fzf.version;
-@@ -173,6 +176,10 @@ self: super: {
-     dependencies = with super; [ ultisnips ];
-   });
+         " tell vam about which plugins to load when:
+         let l = []
+-        ${lib.concatMapStrings (p: "call add(l, ${toNix p})\n") vam.pluginDictionaries}
++        ${lib.concatMapStrings (p: "call add(l, {'name': '${p.pname}'})\n") plugins}
+         call vam#Scripts(l, {})
+       '');
  
-+  fzf-vim = super.fzf-vim.overrideAttrs(old: {
-+    dependencies = [ self.fzfWrapper ];
-+  });
-+
-   sved = let
-     # we put the script in its own derivation to benefit the magic of wrapGAppsHook
-     svedbackend = stdenv.mkDerivation {
