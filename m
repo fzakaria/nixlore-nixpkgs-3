@@ -1,64 +1,91 @@
 From: =?utf-8?q?TG_=E2=8A=97_=CE=98?= <*@tg-x.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.syncserver: 1.6.0 -> 1.8.0
-Date: Sat, 22 Dec 2018 00:51:33 +0000
-Message-ID: <52654.patch.289188bf5591@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.serversyncstorage: 1.6.11 -> 1.6.14
+Date: Sat, 22 Dec 2018 00:51:34 +0000
+Message-ID: <52654.patch.36b9c57d7178@nixpkgs.nixlore.dev>
 In-Reply-To: <52654@nixpkgs.nixlore.dev>
 References: <52654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52654/commits/289188bf5591c88007ffdbd35f84b200b5b168cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52654/commits/36b9c57d71781c872fbc3aedb5767571eb0a0fe7
 X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/syncserver/default.nix     | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+ .../serversyncstorage/default.nix             | 44 +++++++++++++------
+ 1 file changed, 30 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/syncserver/default.nix b/pkgs/development/python-modules/syncserver/default.nix
-index 7a93d64a89f5..95dd6cbd012f 100644
---- a/pkgs/development/python-modules/syncserver/default.nix
-+++ b/pkgs/development/python-modules/syncserver/default.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/development/python-modules/serversyncstorage/default.nix b/pkgs/development/python-modules/serversyncstorage/default.nix
+index 0e4b6cfa1e47..0217e9bdff45 100644
+--- a/pkgs/development/python-modules/serversyncstorage/default.nix
++++ b/pkgs/development/python-modules/serversyncstorage/default.nix
+@@ -1,8 +1,7 @@
 -{ buildPythonPackage
 -, fetchgit
 +{ stdenv
 +, buildPythonPackage
 +, fetchFromGitHub
  , isPy27
- , unittest2
- , cornice
-@@ -16,18 +17,26 @@
+-, testfixtures
+-, unittest2
+ , webtest
+ , pyramid
+ , sqlalchemy
+@@ -13,29 +12,46 @@
+ , pymysql
+ , pymysqlsa
+ , umemcache
+-, WSGIProxy
+ , requests
+ , pybrowserid
+ }:
  
  buildPythonPackage rec {
-   pname = "syncserver";
--  version = "1.6.0";
-+  version = "1.8.0";
-   disabled = ! isPy27;
+   pname = "serversyncstorage";
+-  version = "1.6.11";
++  version = "1.6.14";
+   disabled = !isPy27;
  
 -  src = fetchgit {
--    url = https://github.com/mozilla-services/syncserver.git;
+-    url = https://github.com/mozilla-services/server-syncstorage.git;
 -    rev = "refs/tags/${version}";
--    sha256 = "1fsiwihgq3z5b5kmssxxil5g2abfvsf6wfikzyvi4sy8hnym77mb";
+-    sha256 = "197gj2jfs2c6nzs20j37kqxwi91wabavxnfm4rqmrjwhgqjwhnm0";
 +  src = fetchFromGitHub {
 +    owner = "mozilla-services";
-+    repo = "syncserver";
++    repo = "server-syncstorage";
 +    rev = version;
-+    sha256 = "0hxjns9hz7a8r87iqr1yfvny4vwj1rlhwcf8bh7j6lsf92mkmgy8";
++    sha256 = "08xclxj38rav8yay9cijiavv35jbyf6a9jzr24vgcna8pjjnbbmh";
    };
  
--  buildInputs = [ unittest2 ];
-+  checkInputs = [ unittest2 ];
+-  checkInputs = [ testfixtures unittest2 webtest ];
    propagatedBuildInputs = [
-     cornice gunicorn pyramid requests simplejson sqlalchemy mozsvc tokenserver
-     serversyncstorage configparser
+     pyramid sqlalchemy simplejson mozsvc cornice pyramid_hawkauth pymysql
+-    pymysqlsa umemcache WSGIProxy requests pybrowserid
++    pymysqlsa umemcache requests pybrowserid
++    webtest
    ];
+ 
+-  meta = {
+-    broken = true; # 2018-11-04
++  postPatch = ''
++    # conflict between WSGIProxy & WSGIProxy2 required by webtest
++    # (which is required by pyramid_hawkauth)
++    sed -i "s/WSGIProxy.*//" requirements.txt
++    sed -i "s/'wsgiproxy',//" setup.py
++
++    # since we disabled tests (which would need WSGIProxy)
++    # lets get rid of the rest of the test dependencies as well:
++    sed -i "s/unittest2.*//; s/webtest.*//; s/testfixtures.*//" requirements.txt
++    sed -i "s/'unittest2',//; s/'webtest',//; s/, 'testfixtures'//" setup.py
++  '';
++
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    description = "Run-Your-Own Firefox Sync Server";
-+    homepage = "https://github.com/mozilla-services/syncserver";
++    description = "The SyncServer server software, as used by Firefox Sync";
++    homepage = "https://github.com/mozilla-services/server-syncstorage";
 +    platforms = platforms.unix;
 +    license = licenses.mpl20;
-+  };
+   };
  }
