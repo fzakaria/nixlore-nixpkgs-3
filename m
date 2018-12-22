@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/displayManager:_only_install_wayland_sess?= =?utf-8?q?ions_if_they_exist_in_=E2=80=A6?=
-Date: Sat, 22 Dec 2018 13:41:00 +0000
-Message-ID: <52660.merged.1545486060@nixpkgs.nixlore.dev>
-In-Reply-To: <52660@nixpkgs.nixlore.dev>
-References: <52660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django_1_11: 1.11.16 -> 1.11.17
+Date: Sat, 22 Dec 2018 13:54:55 +0000
+Message-ID: <52636.c449571998@nixpkgs.nixlore.dev>
+In-Reply-To: <52636@nixpkgs.nixlore.dev>
+References: <52636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52660
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52636#issuecomment-449571998
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0fddd0948e0dc07dc9e343bbd92591124c9553c.
+Sure! updated
