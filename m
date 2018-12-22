@@ -1,13 +1,13 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Initial VDR integration
-Date: Sat, 22 Dec 2018 09:07:17 +0000
-Message-ID: <32050.rc243731197@nixpkgs.nixlore.dev>
+Date: Sat, 22 Dec 2018 09:41:54 +0000
+Message-ID: <32050.rc243731952@nixpkgs.nixlore.dev>
 In-Reply-To: <32050.rc243577114@nixpkgs.nixlore.dev>
 References: <32050@nixpkgs.nixlore.dev> <32050.rc243577114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050#discussion_r243731197
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/32050#discussion_r243731952
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    propagatedBuildInputs = [ pkgconfig gettext ];
 
-Every vdr plugin need to have the same build tools than vdr itself. If will you propagatedNavtiveBuildInputs. If you want the plugin descriptions more explicit I can change it to no propagated.
+The problem is that it also propagate to every other package that uses vdr somehow, which can be surprising at times. You can abstract it way in a variable or so or use `vdr.propagatedBuildInputs` explicit.
