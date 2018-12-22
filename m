@@ -1,36 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pidgin-msn-pecan: do not abuse DESTDIR
-Date: Sat, 22 Dec 2018 20:35:23 +0000
-Message-ID: <52702.patch.6a6c28c40d8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pidgin-mra: Do not abuse DESTDIR
+Date: Sat, 22 Dec 2018 20:35:24 +0000
+Message-ID: <52702.patch.578003af409a@nixpkgs.nixlore.dev>
 In-Reply-To: <52702@nixpkgs.nixlore.dev>
 References: <52702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52702/commits/6a6c28c40d8c03d9efffc458f401ef4a9e96cc07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52702/commits/578003af409a21c21eaddfbb2bf8339927060129
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pidgin-plugins/msn-pecan/default.nix                   | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../pidgin-plugins/pidgin-mra/default.nix             | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
-index 3b8cdd7a8cc5..452149443096 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/msn-pecan/default.nix
-@@ -13,9 +13,10 @@ stdenv.mkDerivation {
-     platforms = stdenv.lib.platforms.linux;
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-mra/default.nix b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-mra/default.nix
+index 574c01c2cded..18bf89a5f2ed 100644
+--- a/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-mra/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pidgin-plugins/pidgin-mra/default.nix
+@@ -15,13 +15,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ pidgin ];
  
--  makeFlags = "PURPLE_LIBDIR=lib PURPLE_DATADIR=share/data DESTDIR=$$out";
--  preInstall = "mkdir -p \$out/share";
--  postInstall = "ln -s \$out/lib/purple-2 \$out/share/pidgin-msn-pecan";
+-  preConfigure = ''
++  postPatch = ''
+     sed -i 's|-I/usr/include/libpurple|$(shell pkg-config --cflags purple)|' Makefile
+-    export DESTDIR=$out
+-    export LIBDIR=/lib
+-    export DATADIR=/share
+   '';
+ 
 +  makeFlags = [
-+    "PURPLE_LIBDIR=${placeholder "out"}/lib"
-+    "PURPLE_DATADIR=${placeholder "out"}/share/data"
++    "DESTDIR=/"
++    "LIBDIR=${placeholder "out"}/lib"
++    "DATADIR=${placeholder "out"}/share"
 +  ];
- 
-   buildInputs = [pidgin];
- }
++
+   meta = {
+     homepage = https://github.com/dreadatour/pidgin-mra;
+     description = "Mail.ru Agent plugin for Pidgin / libpurple";
