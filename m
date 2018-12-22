@@ -1,22 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Django 1.8 is EOL
-Date: Sat, 22 Dec 2018 14:20:32 +0000
-Message-ID: <52679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django_1_11: 1.11.16 -> 1.11.17
+Date: Sat, 22 Dec 2018 14:30:11 +0000
+Message-ID: <52636.merged.1545489011@nixpkgs.nixlore.dev>
+In-Reply-To: <52636@nixpkgs.nixlore.dev>
+References: <52636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52679
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52636
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Django version 1.8 has reached EOL in april 1, 2018 https://www.djangoproject.com/download/
-
-modules affected:
-+ graphite
-https://github.com/nixos/nixpkgs/blob/d60f6d2d5d2c6f4774a4558221da6ba93bb37956/nixos/modules/services/monitoring/graphite.nix#L463-L468
-graphite-web already supports django_2_0 https://github.com/graphite-project/graphite-web/pull/2278
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52679
+Merged into master as ddd91fcfabbcfb2439bd4107d1efc01346dfb5aa.
