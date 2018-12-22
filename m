@@ -1,33 +1,40 @@
-From: "stephengroat" <stephengroat@users.noreply.github.com>
+From: "Stephen" <stephengroat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terragrunt: 0.17.3 -> 0.17.4
-Date: Sat, 22 Dec 2018 20:38:03 +0000
-Message-ID: <52703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terragrunt: 0.17.3 -> 0.17.4
+Date: Sat, 22 Dec 2018 20:38:04 +0000
+Message-ID: <52703.patch.f58c31ead0a2@nixpkgs.nixlore.dev>
+In-Reply-To: <52703@nixpkgs.nixlore.dev>
+References: <52703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52703/commits/f58c31ead0a29d29a0d7750028a4548bdde20fb3
 X-GitHub-Login: stephengroat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52703
-base-commit: a42d5f0dab49a40a1feb24a0c9610eceebdd47e0
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index ab884a1b97c8..56c30df37c5b 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "terragrunt-${version}";
+-  version = "0.17.3";
++  version = "0.17.4";
+ 
+   goPackagePath = "github.com/gruntwork-io/terragrunt";
+ 
+@@ -10,7 +10,7 @@ buildGoPackage rec {
+     owner  = "gruntwork-io";
+     repo   = "terragrunt";
+     rev    = "v${version}";
+-    sha256 = "1b0fwql9nr00qpvcbsbdymxf1wrgr590gkms7yz3yirb4xfl3gl3";
++    sha256 = "13hlv0ydmv8gpzgg6bfr7rp89xfw1bkgd0j684armw8zq29cmv3a";
+   };
+ 
+   goDeps = ./deps.nix;
