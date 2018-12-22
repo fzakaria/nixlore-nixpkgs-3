@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wt: 4.0.4 -> 4.0.5
-Date: Sat, 22 Dec 2018 19:54:50 +0000
-Message-ID: <52668.c449594202@nixpkgs.nixlore.dev>
-In-Reply-To: <52668@nixpkgs.nixlore.dev>
-References: <52668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 2.17.14 -> 2.17.20
+Date: Sat, 22 Dec 2018 19:58:21 +0000
+Message-ID: <52681.c449594385@nixpkgs.nixlore.dev>
+In-Reply-To: <52681@nixpkgs.nixlore.dev>
+References: <52681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52668#issuecomment-449594202
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52681#issuecomment-449594385
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build wt4
+This works for me.
