@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmrt, vaapi-intel-hybrid, vaapiIntel: init at 1.0.6, init at 1.0.2, add enableHybridCodec option
-Date: Tue, 11 Dec 2018 21:20:43 +0000
-Message-ID: <42673.c446366224@nixpkgs.nixlore.dev>
-In-Reply-To: <42673@nixpkgs.nixlore.dev>
-References: <42673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use a NixOS module for generating the gdk-pixbuf loaders cache.
+Date: Sat, 22 Dec 2018 13:29:19 +0000
+Message-ID: <42562.c449570293@nixpkgs.nixlore.dev>
+In-Reply-To: <42562@nixpkgs.nixlore.dev>
+References: <42562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42673#issuecomment-446366224
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/42562#issuecomment-449570293
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any performance disadvantage for newer CPUs if we enable this everywhere?
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/curious-gtk-issue-with-anydesk-svg-pixbuf-loader/1736/2
