@@ -1,63 +1,64 @@
 From: =?utf-8?q?TG_=E2=8A=97_=CE=98?= <*@tg-x.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.mozsvc: 0.8 -> 0.10
-Date: Sat, 22 Dec 2018 00:51:32 +0000
-Message-ID: <52654.patch.684f926f6dee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.syncserver: 1.6.0 -> 1.8.0
+Date: Sat, 22 Dec 2018 00:51:33 +0000
+Message-ID: <52654.patch.289188bf5591@nixpkgs.nixlore.dev>
 In-Reply-To: <52654@nixpkgs.nixlore.dev>
 References: <52654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52654/commits/684f926f6dee92faa9d8960d21e7a8eadae3af3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52654/commits/289188bf5591c88007ffdbd35f84b200b5b168cf
 X-GitHub-Login: tg-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mozsvc/default.nix         | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../python-modules/syncserver/default.nix     | 25 +++++++++++++------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mozsvc/default.nix b/pkgs/development/python-modules/mozsvc/default.nix
-index b7fed9e6ad98..444cb8c83b8d 100644
---- a/pkgs/development/python-modules/mozsvc/default.nix
-+++ b/pkgs/development/python-modules/mozsvc/default.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/syncserver/default.nix b/pkgs/development/python-modules/syncserver/default.nix
+index 7a93d64a89f5..95dd6cbd012f 100644
+--- a/pkgs/development/python-modules/syncserver/default.nix
++++ b/pkgs/development/python-modules/syncserver/default.nix
+@@ -1,5 +1,6 @@
+-{ buildPythonPackage
 -, fetchgit
--, fetchurl
++{ stdenv
++, buildPythonPackage
 +, fetchFromGitHub
- , pyramid
- , simplejson
- , konfig
-@@ -9,24 +8,20 @@
+ , isPy27
+ , unittest2
+ , cornice
+@@ -16,18 +17,26 @@
  
  buildPythonPackage rec {
-   pname = "mozsvc";
--  version = "0.8";
-+  version = "0.10";
+   pname = "syncserver";
+-  version = "1.6.0";
++  version = "1.8.0";
+   disabled = ! isPy27;
  
 -  src = fetchgit {
--    url = https://github.com/mozilla-services/mozservices.git;
+-    url = https://github.com/mozilla-services/syncserver.git;
 -    rev = "refs/tags/${version}";
--    sha256 = "1zci2ikk83mf7va88c83dr6snfh4ddjqw0lsg3y29qk5nxf80vx2";
+-    sha256 = "1fsiwihgq3z5b5kmssxxil5g2abfvsf6wfikzyvi4sy8hnym77mb";
 +  src = fetchFromGitHub {
 +    owner = "mozilla-services";
-+    repo = "mozservices";
++    repo = "syncserver";
 +    rev = version;
-+    sha256 = "0a0558g8j55pd1nnhnnf3k377jv6cah8lxb24v98rq8kxr5960cg";
++    sha256 = "0hxjns9hz7a8r87iqr1yfvny4vwj1rlhwcf8bh7j6lsf92mkmgy8";
    };
  
--  patches = stdenv.lib.singleton (fetchurl {
--    url = https://github.com/nbp/mozservices/commit/f86c0b0b870cd8f80ce90accde9e16ecb2e88863.diff;
--    sha256 = "1lnghx821f6dqp3pa382ka07cncdz7hq0mkrh44d0q3grvrlrp9n";
--  });
--
-   doCheck = false; # lazy packager
-   propagatedBuildInputs = [ pyramid simplejson konfig ];
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/mozilla-services/mozservices;
-+    homepage = "https://github.com/mozilla-services/mozservices";
-     description = "Various utilities for Mozilla apps";
-     license = licenses.mpl20;
-   };
+-  buildInputs = [ unittest2 ];
++  checkInputs = [ unittest2 ];
+   propagatedBuildInputs = [
+     cornice gunicorn pyramid requests simplejson sqlalchemy mozsvc tokenserver
+     serversyncstorage configparser
+   ];
++
++  meta = with stdenv.lib; {
++    description = "Run-Your-Own Firefox Sync Server";
++    homepage = "https://github.com/mozilla-services/syncserver";
++    platforms = platforms.unix;
++    license = licenses.mpl20;
++  };
+ }
