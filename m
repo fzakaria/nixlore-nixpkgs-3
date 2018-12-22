@@ -1,15 +1,39 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kodi 18.09 aarch
-Date: Sat, 22 Dec 2018 15:37:54 +0000
-Message-ID: <52667.merged.1545493074@nixpkgs.nixlore.dev>
-In-Reply-To: <52667@nixpkgs.nixlore.dev>
-References: <52667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vimPlugins.fzf-vim: automatically add fzfWrapper
+Date: Sat, 22 Dec 2018 15:55:31 +0000
+Message-ID: <52685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52667
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52685
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as b9fa31cea0e119ecf1867af4944ddc2f7633aacd.
+###### Motivation for this change
+
+fzf-vim doesn't work without "regular" fzf. Currently that makes it necessary to manually add both `fzf-vim` and `fzfWrapper`.
+
+I don't think the `symlinkJoin` approach is ideal, but it is the best I could come up with (not being very familiar with the vim plugin infrastructure). Just adding `"fzfWrapper"` to the dependencies of `fzf-vim` didn't work.
+
+CC @andsild
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52685
+base-commit: 718a82b108a465a7eef9ce56d77b67571d2015ba
