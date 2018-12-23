@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Liquidwar6
-Date: Sun, 23 Dec 2018 17:36:30 +0000
-Message-ID: <52732.c449652411@nixpkgs.nixlore.dev>
-In-Reply-To: <52732@nixpkgs.nixlore.dev>
-References: <52732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.nose-randomly: add checkPhase
+Date: Sun, 23 Dec 2018 17:40:51 +0000
+Message-ID: <52628.merged.1545586851@nixpkgs.nixlore.dev>
+In-Reply-To: <52628@nixpkgs.nixlore.dev>
+References: <52628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52732#issuecomment-449652411
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52628
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build liquidwar6
+Merged into master as ff004d0b14afd86987f7674ea82b07b11f77648d.
