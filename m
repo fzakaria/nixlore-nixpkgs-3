@@ -1,84 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.scrapy: fix build on Python 3.7
-Date: Sun, 23 Dec 2018 03:27:28 +0000
-Message-ID: <52719.patch.706aa7127efe@nixpkgs.nixlore.dev>
-In-Reply-To: <52719@nixpkgs.nixlore.dev>
-References: <52719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gauche: 0.9.6 -> 0.9.7
+Date: Sun, 23 Dec 2018 03:43:26 +0000
+Message-ID: <52720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52719/commits/706aa7127efe3f47068dfad29b90b9b6d87a5abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52720
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/scrapy/default.nix         | 34 +++++++++++++------
- 1 file changed, 24 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-index fcac013b6de3..8bb332fa9da5 100644
---- a/pkgs/development/python-modules/scrapy/default.nix
-+++ b/pkgs/development/python-modules/scrapy/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, buildPythonPackage, fetchPypi, glibcLocales, mock, pytest, botocore,
-   testfixtures, pillow, six, twisted, w3lib, lxml, queuelib, pyopenssl,
--  service-identity, parsel, pydispatcher, cssselect, lib }:
-+  service-identity, parsel, pydispatcher, cssselect, lib, fetchpatch }:
- buildPythonPackage rec {
-   version = "1.5.1";
-   pname = "Scrapy";
-@@ -10,18 +10,26 @@ buildPythonPackage rec {
-     six twisted w3lib lxml cssselect queuelib pyopenssl service-identity parsel pydispatcher
-   ];
- 
--  # Scrapy is usually installed via pip where copying all
--  # permissions makes sense. In Nix the files copied are owned by
--  # root and readonly. As a consequence scrapy can't edit the
--  # project templates.
--  patches = [ ./permissions-fix.patch ];
-+  patches = [
-+    # Scrapy is usually installed via pip where copying all
-+    # permissions makes sense. In Nix the files copied are owned by
-+    # root and readonly. As a consequence scrapy can't edit the
-+    # project templates.
-+    ./permissions-fix.patch
-+    # fix python37 issues. Remove with the next release
-+    (fetchpatch {
-+      url = https://github.com/scrapy/scrapy/commit/f4f39057cbbfa4daf66f82061e57101b88d88d05.patch;
-+      sha256 = "1f761qkji362i20i5bzcxz44sihvl29prm02i5l2xyhgl1hp91hv";
-+    })
-+  ];
- 
-   LC_ALL="en_US.UTF-8";
- 
-+  # Ignore proxy tests because requires mitmproxy
-+  # Ignore test_retry_dns_error because tries to resolve an invalid dns and weirdly fails with "Reactor was unclean"
-+  # Ignore xml encoding test on darwin because lxml can't find encodings https://bugs.launchpad.net/lxml/+bug/707396
-   checkPhase = ''
--    py.test --ignore=tests/test_linkextractors_deprecated.py --ignore=tests/test_proxy_connect.py ${lib.optionalString stdenv.isDarwin "--ignore=tests/test_utils_iterators.py"}
--    # The ignored tests require mitmproxy, which depends on protobuf, but it's disabled on Python3
--    # Ignore iteration test, because lxml can't find encodings on darwin https://bugs.launchpad.net/lxml/+bug/707396
-+    pytest --ignore=tests/test_linkextractors_deprecated.py --ignore=tests/test_proxy_connect.py --deselect tests/test_crawl.py::CrawlTestCase::test_retry_dns_error ${lib.optionalString stdenv.isDarwin "--deselect tests/test_utils_iterators.py::LxmlXmliterTestCase::test_xmliter_encoding"}
-   '';
- 
-   src = fetchPypi {
-@@ -29,11 +37,17 @@ buildPythonPackage rec {
-     sha256 = "5a398bf6818f87dcc817c919408a195f19ba46414ae12f259119336cfa862bb6";
-   };
- 
-+  postInstall = ''
-+    install -m 644 -D extras/scrapy.1 $out/share/man/man1/scrapy.1
-+    install -m 644 -D extras/scrapy_bash_completion $out/share/bash-completion/completions/scrapy
-+    install -m 644 -D extras/scrapy_zsh_completion $out/share/zsh/site-functions/_scrapy
-+  '';
-+
-   meta = with lib; {
-     description = "A fast high-level web crawling and web scraping framework, used to crawl websites and extract structured data from their pages";
-     homepage = https://scrapy.org/;
-     license = licenses.bsd3;
--    maintainers = with maintainers; [ drewkett ];
-+    maintainers = with maintainers; [ drewkett marsam ];
-     platforms = platforms.unix;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52720
+base-commit: 3f9ffdde5a37956f35f5a058cfc9138c071c731a
