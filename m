@@ -1,48 +1,63 @@
 From: "obadz" <obadz-git@obadz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mono: delete two unused files
-Date: Sun, 23 Dec 2018 00:24:52 +0000
-Message-ID: <52712.patch.57754ca28aeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mono: renamed generic-cmake.nix -> generic.nix
+Date: Sun, 23 Dec 2018 00:24:53 +0000
+Message-ID: <52712.patch.1be47a2c001b@nixpkgs.nixlore.dev>
 In-Reply-To: <52712@nixpkgs.nixlore.dev>
 References: <52712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52712/commits/57754ca28aeb261b7d442c36bd69b755415a97ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52712/commits/1be47a2c001b16d1333016ad4e0e0504b0b9c7b5
 X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deleted: generic.nix
-deleted: pkgconfig-before-gac-5x.patch
 ---
- pkgs/development/compilers/mono/generic.nix   | 97 -------------------
- .../mono/pkgconfig-before-gac-5x.patch        | 65 -------------
- 2 files changed, 162 deletions(-)
- delete mode 100644 pkgs/development/compilers/mono/generic.nix
- delete mode 100644 pkgs/development/compilers/mono/pkgconfig-before-gac-5x.patch
+ pkgs/development/compilers/mono/4.nix         |  2 +-
+ pkgs/development/compilers/mono/5.nix         |  2 +-
+ .../compilers/mono/generic-cmake.nix          | 90 -------------------
+ pkgs/development/compilers/mono/generic.nix   | 90 +++++++++++++++++++
+ 4 files changed, 92 insertions(+), 92 deletions(-)
+ delete mode 100644 pkgs/development/compilers/mono/generic-cmake.nix
+ create mode 100644 pkgs/development/compilers/mono/generic.nix
 
-diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+diff --git a/pkgs/development/compilers/mono/4.nix b/pkgs/development/compilers/mono/4.nix
+index f445127c0da8..3c748e2dff7d 100644
+--- a/pkgs/development/compilers/mono/4.nix
++++ b/pkgs/development/compilers/mono/4.nix
+@@ -1,6 +1,6 @@
+ { callPackage, Foundation, libobjc }:
+ 
+-callPackage ./generic-cmake.nix (rec {
++callPackage ./generic.nix (rec {
+   inherit Foundation libobjc;
+   version = "4.8.1.0";
+   sha256 = "1vyvp2g28ihcgxgxr8nhzyzdmzicsh5djzk8dk1hj5p5f2k3ijqq";
+diff --git a/pkgs/development/compilers/mono/5.nix b/pkgs/development/compilers/mono/5.nix
+index ec7ad749d3bb..2b987b08364c 100644
+--- a/pkgs/development/compilers/mono/5.nix
++++ b/pkgs/development/compilers/mono/5.nix
+@@ -1,6 +1,6 @@
+ { callPackage, Foundation, libobjc }:
+ 
+-callPackage ./generic-cmake.nix (rec {
++callPackage ./generic.nix (rec {
+   inherit Foundation libobjc;
+   version = "5.16.0.220";
+   sha256 = "1qwdmxssplfdb5rq86f1j8lskvr9dfk5c8hqz9ic09ml69r8c87l";
+diff --git a/pkgs/development/compilers/mono/generic-cmake.nix b/pkgs/development/compilers/mono/generic-cmake.nix
 deleted file mode 100644
-index 06dcfb8b3933..000000000000
---- a/pkgs/development/compilers/mono/generic.nix
+index 12f833f55255..000000000000
+--- a/pkgs/development/compilers/mono/generic-cmake.nix
 +++ /dev/null
-@@ -1,97 +0,0 @@
--{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11
--, callPackage, ncurses, zlib
--, cacert, Foundation, libobjc, python
--
--, version, sha256
--, withLLVM ? false
--, enableParallelBuilding ? true
--, meta ? {}
--}:
+@@ -1,90 +0,0 @@
+-{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which, enableParallelBuilding ? true }:
 -
 -let
 -  llvm     = callPackage ./llvm.nix { };
--  name = "mono-${version}";
 -in
--stdenv.mkDerivation {
--  inherit name;
+-stdenv.mkDerivation rec {
+-  name = "mono-${version}";
 -
 -  src = fetchurl {
 -    inherit sha256;
@@ -50,7 +65,7 @@ index 06dcfb8b3933..000000000000
 -  };
 -
 -  buildInputs =
--    [ bison pkgconfig glib gettext perl libgdiplus libX11 ncurses zlib python
+-    [ bison pkgconfig glib gettext perl libgdiplus libX11 ncurses zlib python autoconf libtool automake cmake which
 -    ]
 -    ++ (stdenv.lib.optionals stdenv.isDarwin [ Foundation libobjc ]);
 -
@@ -61,8 +76,6 @@ index 06dcfb8b3933..000000000000
 -  # To overcome the bug https://bugzilla.novell.com/show_bug.cgi?id=644723
 -  dontDisableStatic = true;
 -
--  # In fact I think this line does not help at all to what I
--  # wanted to achieve: have mono to find libgdiplus automatically
 -  configureFlags = [
 -    "--x-includes=${libX11.dev}/include"
 -    "--x-libraries=${libX11.out}/lib"
@@ -73,6 +86,11 @@ index 06dcfb8b3933..000000000000
 -    "--enable-llvmloaded"
 -    "--with-llvm=${llvm}"
 -  ];
+-
+-  configurePhase = ''
+-    patchShebangs ./
+-    ./autogen.sh --prefix $out $configureFlags
+-  '';
 -
 -  # Attempt to fix this error when running "mcs --version":
 -  # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
@@ -86,19 +104,18 @@ index 06dcfb8b3933..000000000000
 -  # LLVM path to point into the Mono LLVM build, since it's private anyway.
 -  preBuild = ''
 -    makeFlagsArray=(INSTALL=`type -tp install`)
--    patchShebangs ./
 -    substituteInPlace mcs/class/corlib/System/Environment.cs --replace /usr/share "$out/share"
 -  '' + stdenv.lib.optionalString withLLVM ''
 -    substituteInPlace mono/mini/aot-compiler.c --replace "llvm_path = g_strdup (\"\")" "llvm_path = g_strdup (\"${llvm}/bin/\")"
 -  '';
 -
--  # Fix mono DLLMap so it can find libX11 and gdiplus to run winforms apps
+-  # Fix mono DLLMap so it can find libX11 to run winforms apps
+-  # libgdiplus is correctly handled by the --with-libgdiplus configure flag
 -  # Other items in the DLLMap may need to be pointed to their store locations, I don't think this is exhaustive
 -  # http://www.mono-project.com/Config_DllMap
 -  postBuild = ''
 -    find . -name 'config' -type f | xargs \
--    sed -i -e "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g" \
--           -e "s@/.*libgdiplus.so@${libgdiplus}/lib/libgdiplus.so@g" \
+-    sed -i -e "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g"
 -  '';
 -
 -  # Without this, any Mono application attempting to open an SSL connection will throw with
@@ -116,82 +133,107 @@ index 06dcfb8b3933..000000000000
 -
 -  inherit enableParallelBuilding;
 -
--  meta = {
+-  meta = with stdenv.lib; {
 -    homepage = http://mono-project.com/;
 -    description = "Cross platform, open source .NET development framework";
--    platforms = stdenv.lib.platforms.x86;
--    maintainers = with stdenv.lib.maintainers; [ thoughtpolice obadz vrthra ];
--    license = stdenv.lib.licenses.free; # Combination of LGPL/X11/GPL ?
--  } // meta;
+-    platforms = with platforms; darwin ++ linux;
+-    maintainers = with maintainers; [ thoughtpolice obadz vrthra ];
+-    license = licenses.free; # Combination of LGPL/X11/GPL ?
+-  };
 -}
-diff --git a/pkgs/development/compilers/mono/pkgconfig-before-gac-5x.patch b/pkgs/development/compilers/mono/pkgconfig-before-gac-5x.patch
-deleted file mode 100644
-index 1b9c59402bff..000000000000
---- a/pkgs/development/compilers/mono/pkgconfig-before-gac-5x.patch
-+++ /dev/null
-@@ -1,65 +0,0 @@
--diff -Naur mono-5.0.0/mcs/tools/xbuild/data/3.5/Microsoft.Common.targets.old mono-5.0.0/mcs/tools/xbuild/data/3.5/Microsoft.Common.targets
----- mono-5.0.0/mcs/tools/xbuild/data/3.5/Microsoft.Common.targets.old	2017-04-24 23:45:18.348116305 +0200
--+++ mono-5.0.0/mcs/tools/xbuild/data/3.5/Microsoft.Common.targets	2017-04-24 23:45:11.407051755 +0200
--@@ -167,8 +167,8 @@
-- 			$(ReferencePath);
-- 			@(AdditionalReferencePath);
-- 			{HintPathFromItem};
---			{TargetFrameworkDirectory};
-- 			{PkgConfig};
--+			{TargetFrameworkDirectory};
-- 			{GAC};
-- 			{RawFileName};
-- 			$(OutDir)
--diff -Naur mono-5.0.0/mcs/tools/xbuild/data/4.0/Microsoft.Common.targets.old mono-5.0.0/mcs/tools/xbuild/data/4.0/Microsoft.Common.targets
----- mono-5.0.0/mcs/tools/xbuild/data/4.0/Microsoft.Common.targets.old	2017-04-24 23:49:53.019616196 +0200
--+++ mono-5.0.0/mcs/tools/xbuild/data/4.0/Microsoft.Common.targets	2017-04-24 23:50:05.709729585 +0200
--@@ -232,8 +232,8 @@
-- 			$(ReferencePath);
-- 			@(AdditionalReferencePath);
-- 			{HintPathFromItem};
---			{TargetFrameworkDirectory};
-- 			{PkgConfig};
--+			{TargetFrameworkDirectory};
-- 			{GAC};
-- 			{RawFileName};
-- 			$(OutDir)
--diff -Naur mono-5.0.0/mcs/tools/xbuild/data/2.0/Microsoft.Common.targets.old mono-5.0.0/mcs/tools/xbuild/data/2.0/Microsoft.Common.targets
----- mono-5.0.0/mcs/tools/xbuild/data/2.0/Microsoft.Common.targets.old	2017-04-24 23:52:33.200037047 +0200
--+++ mono-5.0.0/mcs/tools/xbuild/data/2.0/Microsoft.Common.targets	2017-04-24 23:52:43.281125802 +0200
--@@ -139,8 +139,8 @@
-- 			$(ReferencePath);
-- 			@(AdditionalReferencePath);
-- 			{HintPathFromItem};
---			{TargetFrameworkDirectory};
-- 			{PkgConfig};
--+			{TargetFrameworkDirectory};
-- 			{GAC};
-- 			{RawFileName};
-- 			$(OutDir)
--diff -Naur mono-5.0.0/mcs/tools/xbuild/data/14.0/Microsoft.Common.targets.old mono-5.0.0/mcs/tools/xbuild/data/14.0/Microsoft.Common.targets
----- mono-5.0.0/mcs/tools/xbuild/data/14.0/Microsoft.Common.targets.old	2017-04-24 23:54:02.585821594 +0200
--+++ mono-5.0.0/mcs/tools/xbuild/data/14.0/Microsoft.Common.targets	2017-04-24 23:54:09.313880438 +0200
--@@ -234,8 +234,8 @@
-- 			$(ReferencePath);
-- 			@(AdditionalReferencePath);
-- 			{HintPathFromItem};
---			{TargetFrameworkDirectory};
-- 			{PkgConfig};
--+			{TargetFrameworkDirectory};
-- 			{GAC};
-- 			{RawFileName};
-- 			$(OutDir)
--diff -Naur mono-5.0.0/mcs/tools/xbuild/data/12.0/Microsoft.Common.targets.old mono-5.0.0/mcs/tools/xbuild/data/12.0/Microsoft.Common.targets
----- mono-5.0.0/mcs/tools/xbuild/data/12.0/Microsoft.Common.targets.old	2017-04-24 23:55:46.244895155 +0200
--+++ mono-5.0.0/mcs/tools/xbuild/data/12.0/Microsoft.Common.targets	2017-04-24 23:55:51.998961342 +0200
--@@ -232,8 +232,8 @@
-- 			$(ReferencePath);
-- 			@(AdditionalReferencePath);
-- 			{HintPathFromItem};
---			{TargetFrameworkDirectory};
-- 			{PkgConfig};
--+			{TargetFrameworkDirectory};
-- 			{GAC};
-- 			{RawFileName};
-- 			$(OutDir)
+diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+new file mode 100644
+index 000000000000..12f833f55255
+--- /dev/null
++++ b/pkgs/development/compilers/mono/generic.nix
+@@ -0,0 +1,90 @@
++{ stdenv, fetchurl, bison, pkgconfig, glib, gettext, perl, libgdiplus, libX11, callPackage, ncurses, zlib, withLLVM ? false, cacert, Foundation, libobjc, python, version, sha256, autoconf, libtool, automake, cmake, which, enableParallelBuilding ? true }:
++
++let
++  llvm     = callPackage ./llvm.nix { };
++in
++stdenv.mkDerivation rec {
++  name = "mono-${version}";
++
++  src = fetchurl {
++    inherit sha256;
++    url = "https://download.mono-project.com/sources/mono/${name}.tar.bz2";
++  };
++
++  buildInputs =
++    [ bison pkgconfig glib gettext perl libgdiplus libX11 ncurses zlib python autoconf libtool automake cmake which
++    ]
++    ++ (stdenv.lib.optionals stdenv.isDarwin [ Foundation libobjc ]);
++
++  propagatedBuildInputs = [glib];
++
++  NIX_LDFLAGS = if stdenv.isDarwin then "" else "-lgcc_s" ;
++
++  # To overcome the bug https://bugzilla.novell.com/show_bug.cgi?id=644723
++  dontDisableStatic = true;
++
++  configureFlags = [
++    "--x-includes=${libX11.dev}/include"
++    "--x-libraries=${libX11.out}/lib"
++    "--with-libgdiplus=${libgdiplus}/lib/libgdiplus.so"
++  ]
++  ++ stdenv.lib.optionals withLLVM [
++    "--enable-llvm"
++    "--enable-llvmloaded"
++    "--with-llvm=${llvm}"
++  ];
++
++  configurePhase = ''
++    patchShebangs ./
++    ./autogen.sh --prefix $out $configureFlags
++  '';
++
++  # Attempt to fix this error when running "mcs --version":
++  # The file /nix/store/xxx-mono-2.4.2.1/lib/mscorlib.dll is an invalid CIL image
++  dontStrip = true;
++
++  # We want pkg-config to take priority over the dlls in the Mono framework and the GAC
++  # because we control pkg-config
++  patches = [ ./pkgconfig-before-gac.patch ];
++
++  # Patch all the necessary scripts. Also, if we're using LLVM, we fix the default
++  # LLVM path to point into the Mono LLVM build, since it's private anyway.
++  preBuild = ''
++    makeFlagsArray=(INSTALL=`type -tp install`)
++    substituteInPlace mcs/class/corlib/System/Environment.cs --replace /usr/share "$out/share"
++  '' + stdenv.lib.optionalString withLLVM ''
++    substituteInPlace mono/mini/aot-compiler.c --replace "llvm_path = g_strdup (\"\")" "llvm_path = g_strdup (\"${llvm}/bin/\")"
++  '';
++
++  # Fix mono DLLMap so it can find libX11 to run winforms apps
++  # libgdiplus is correctly handled by the --with-libgdiplus configure flag
++  # Other items in the DLLMap may need to be pointed to their store locations, I don't think this is exhaustive
++  # http://www.mono-project.com/Config_DllMap
++  postBuild = ''
++    find . -name 'config' -type f | xargs \
++    sed -i -e "s@libX11.so.6@${libX11.out}/lib/libX11.so.6@g"
++  '';
++
++  # Without this, any Mono application attempting to open an SSL connection will throw with
++  # The authentication or decryption has failed.
++  # ---> Mono.Security.Protocol.Tls.TlsException: Invalid certificate received from server.
++  postInstall = ''
++    echo "Updating Mono key store"
++    $out/bin/cert-sync ${cacert}/etc/ssl/certs/ca-bundle.crt
++  ''
++  # According to [1], gmcs is just mcs
++  # [1] https://github.com/mono/mono/blob/master/scripts/gmcs.in
++  + ''
++    ln -s $out/bin/mcs $out/bin/gmcs
++  '';
++
++  inherit enableParallelBuilding;
++
++  meta = with stdenv.lib; {
++    homepage = http://mono-project.com/;
++    description = "Cross platform, open source .NET development framework";
++    platforms = with platforms; darwin ++ linux;
++    maintainers = with maintainers; [ thoughtpolice obadz vrthra ];
++    license = licenses.free; # Combination of LGPL/X11/GPL ?
++  };
++}
