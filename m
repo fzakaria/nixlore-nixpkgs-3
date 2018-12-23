@@ -1,15 +1,27 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra: 20180923->20181215
-Date: Sun, 23 Dec 2018 20:55:25 +0000
-Message-ID: <52531.c449662696@nixpkgs.nixlore.dev>
-In-Reply-To: <52531@nixpkgs.nixlore.dev>
-References: <52531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: fix rpath for native modules
+Date: Sun, 23 Dec 2018 21:07:29 +0000
+Message-ID: <52419.rc243775832@nixpkgs.nixlore.dev>
+In-Reply-To: <52419.rc243774897@nixpkgs.nixlore.dev>
+References: <52419@nixpkgs.nixlore.dev> <52419.rc243774897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52531#issuecomment-449662696
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52419#discussion_r243775832
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for taking so long, seems fine to me ( but I didn't test multiplayer either).
+> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+> @@ -79,19 +73,8 @@ in
+> [...]
+> -        $out/lib/vscode/resources/app/node_modules.asar.unpacked/keytar/build/Release/keytar.node
+> -
+> -      patchelf \
+> -        --set-rpath "${rpath}" \
+> -        "$out/lib/vscode/resources/app/node_modules.asar.unpacked/native-keymap/build/Release/\
+> -      keymapping.node"
+> +      wrapProgram $out/lib/vscode/${executableName} \
+> +        --prefix LD_LIBRARY_PATH : ${atomEnv.libPath}
+
+Are those libraries loaded via `dlopen`?
