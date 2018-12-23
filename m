@@ -1,27 +1,23 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "memberbetty" <memberbetty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.connexion
-Date: Sun, 23 Dec 2018 21:26:47 +0000
-Message-ID: <52580.rc243776295@nixpkgs.nixlore.dev>
-In-Reply-To: <52580.rc243742678@nixpkgs.nixlore.dev>
-References: <52580@nixpkgs.nixlore.dev> <52580.rc243742678@nixpkgs.nixlore.dev>
+Subject: plasma5: quick launch cannot execute anything
+Date: Sun, 23 Dec 2018 21:28:29 +0000
+Message-ID: <52739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52580#discussion_r243776295
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52739
+X-GitHub-Login: memberbetty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openapi-spec-validator/default.nix b/pkgs/development/python-modules/openapi-spec-validator/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    pytest
-> +  '';
-> +
-> +  # tests fail because of unresolvable network requests
-> +  doCheck = false;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "OpenAPI Spec validator";
+## Issue description
+Open quicklaunch and typing e.g. firefox or even a complete path to a binary and pressing enter does not result in a program being started. This is not specific to firefox. 
 
-done
+### Steps to reproduce
+On the system of a colleague it doesn't happen, so I don't know.
+
+## Technical details
+NixOS running nixpkgs nixos-18.09 release channel.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52739
