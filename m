@@ -1,17 +1,20 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Application no longer in PATH, worked previously though?
-Date: Sun, 23 Dec 2018 19:42:19 +0000
-Message-ID: <52731.c449659367@nixpkgs.nixlore.dev>
-In-Reply-To: <52731@nixpkgs.nixlore.dev>
-References: <52731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git: 2.19.2 -> 2.20.1
+Date: Sun, 23 Dec 2018 20:04:50 +0000
+Message-ID: <52575.c449660395@nixpkgs.nixlore.dev>
+In-Reply-To: <52575@nixpkgs.nixlore.dev>
+References: <52575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52731#issuecomment-449659367
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52575#issuecomment-449660395
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah the actual issue was I installed a package that  resulted in  `nixos-rebuild switch` failing, which in turn resulted in missing executable in the PATH somehow. Not sure if this is expected behavior? But none the less easy enough to resolve by removing the package I added and rebuilding.
+I made an upgrade to an older version (2.20.0, #51806), encountered 2 test errors,
 
-Thanks for the notice about 18.03 - I'll look into this.
+1. t0205-gettext-poison.sh
+2. t5801-remote-helpers.sh
+
+@dtzWill 	did all the tests pass on your machine?
