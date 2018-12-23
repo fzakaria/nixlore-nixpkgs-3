@@ -1,15 +1,15 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "tkonolige" <tkonolige@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra: 20180923->20181215
-Date: Sun, 23 Dec 2018 21:54:13 +0000
-Message-ID: <52531.c449665443@nixpkgs.nixlore.dev>
-In-Reply-To: <52531@nixpkgs.nixlore.dev>
-References: <52531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: Fix darwin support
+Date: Sun, 23 Dec 2018 23:25:59 +0000
+Message-ID: <52508.c449669468@nixpkgs.nixlore.dev>
+In-Reply-To: <52508@nixpkgs.nixlore.dev>
+References: <52508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52531#issuecomment-449665443
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52508#issuecomment-449669468
+X-GitHub-Login: tkonolige
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, well all checks have passed, so whom wishes to give their tick of approval and perhaps even merge this PR?
+I don't really know how old versions of packages work in nixpkgs. How can I check if this needs to be backported?
