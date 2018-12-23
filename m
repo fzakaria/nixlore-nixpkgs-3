@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_cron: 1.1.2 -> 1.1.3
-Date: Fri, 21 Dec 2018 00:14:43 +0000
-Message-ID: <52139.c449184350@nixpkgs.nixlore.dev>
-In-Reply-To: <52139@nixpkgs.nixlore.dev>
-References: <52139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.mysqlclient: 1.3.13 -> 1.3.14
+Date: Sun, 23 Dec 2018 10:03:50 +0000
+Message-ID: <52091.c449626123@nixpkgs.nixlore.dev>
+In-Reply-To: <52091@nixpkgs.nixlore.dev>
+References: <52091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52139#issuecomment-449184350
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52091#issuecomment-449626123
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thoughtpolice I tried to get it working locally, but I didn't manage to get a properly working environment for postgres. As I've seen that you've been working quite much on this it would be awesome if you could test this :)
+No feedback so going ahead with merging.
