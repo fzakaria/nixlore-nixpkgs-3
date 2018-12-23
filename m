@@ -1,47 +1,25 @@
-From: "chrissound" <chrissound@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Application no longer in PATH, worked previously though?
-Date: Sun, 23 Dec 2018 17:06:13 +0000
-Message-ID: <52731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: fix unprivileged sandbox build
+Date: Sun, 23 Dec 2018 17:07:49 +0000
+Message-ID: <52672.c449650753@nixpkgs.nixlore.dev>
+In-Reply-To: <52672@nixpkgs.nixlore.dev>
+References: <52672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52731
-X-GitHub-Login: chrissound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52672#issuecomment-449650753
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+On Sun, 23 Dec 2018 01:50:47 -0800, Jörg Thalheim <notifications@github.com> wrote:
+> I updated the test list. Now it is only 5 out of 600 tests for coreutils that are disabled and are all related to `chgrp`, where the problem is that only one of the two groups in the sandbox are usable by the build user and 3 tests in gnulib, also related to ownership. If we would ever have a problem with those very basic commands, where are likely to catch this in other packages/nixos tests.
+>
+> Does this sound acceptable?
 
-command not found but it worked previously?
+Yes, thank you!
 
-### Steps to reproduce
-Addition of `sox` to `environment.systemPackages`.
-
-```
-sox
-zsh: command not found: sox
-```
-
-## Technical details
-
-- system: `"x86_64-linux"`
- - host os: `Linux 4.14.83, NixOS, 18.03.133381.a18112a7e8f (Impala)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.0.4`
- - channels(chris): `"unstable-19.03pre161545.7c73f53d836"`
- - channels(root): `"nixos-18.03.133381.a18112a7e8f, unstable-19.03pre161545.7c73f53d836"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-
-```
-echo $PATH
-/home/chris/.local/bin/:/home/chris/bin:/run/wrappers/bin:/etc/profiles/per-user/chris/bin:/home/chris/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-```
-
-```
-nix-store --query --requisites /run/current-system | rg sox              
-/nix/store/c22asc0mi514idn5g66bgnzl9krd6wjf-soxr-0.1.2
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52731
+> --
+> You are receiving this because your review was requested.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/52672#issuecomment-449625510Non-text part: text/html
