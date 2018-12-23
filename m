@@ -1,35 +1,38 @@
 From: "Ricardo Ardissone" <ricardo.ardissone@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] liquidwar6: fix double definition of GL_GLEXT_VERSION
-Date: Sun, 23 Dec 2018 17:32:07 +0000
-Message-ID: <52732.patch.e8a79999c0f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] liquidwar6: remove unneeded dependency on libGLU_combined
+Date: Sun, 23 Dec 2018 17:32:08 +0000
+Message-ID: <52732.patch.cb24feaa7253@nixpkgs.nixlore.dev>
 In-Reply-To: <52732@nixpkgs.nixlore.dev>
 References: <52732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52732/commits/e8a79999c0f6379be8a088807040f7e4c3221517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52732/commits/cb24feaa7253010d528e4b82644282f1bd7c5a16
 X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/liquidwar/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/games/liquidwar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
-index 9a6ff4e0ae84..6f0475209be8 100644
+index 6f0475209be8..303855fb348e 100644
 --- a/pkgs/games/liquidwar/default.nix
 +++ b/pkgs/games/liquidwar/default.nix
-@@ -27,7 +27,11 @@ stdenv.mkDerivation rec {
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, xproto, libX11, libXrender
+-, gmp, libGLU_combined, libjpeg, libpng
++, gmp, libjpeg, libpng
+ , expat, gettext, perl, guile
+ , SDL, SDL_image, SDL_mixer, SDL_ttf
+ , curl, sqlite, libtool, readline
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
  
-   hardeningDisable = [ "format" ];
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+  NIX_CFLAGS_COMPILE =
-+    "-Wno-error=deprecated-declarations" +
-+    # Avoid GL_GLEXT_VERSION double definition
-+    " -DNO_SDL_GLEXT"
-+  ;
- 
-   # To avoid problems finding SDL_types.h.
-   configureFlags = [ "CFLAGS=-I${SDL.dev}/include/SDL" ];
+   buildInputs = [
+     xproto libX11 gmp guile
+-    libGLU_combined libjpeg libpng
++    libjpeg libpng
+     expat gettext perl
+     SDL SDL_image SDL_mixer SDL_ttf
+     curl sqlite
