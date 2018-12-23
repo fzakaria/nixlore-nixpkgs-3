@@ -1,40 +1,38 @@
-From: "stites" <stites@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tinc on 19.03pre162671 fails to start sub-system-net-devices-tinc.<netname>.device on boot, takes 1m30s to cancel
-Date: Sun, 23 Dec 2018 03:01:52 +0000
-Message-ID: <52717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh: fix zprofile configure flag
+Date: Sun, 23 Dec 2018 03:05:48 +0000
+Message-ID: <52718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52717
-X-GitHub-Login: stites
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52718
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Tinc on NixOS with the unstable channel fails to start the `sub-system-net-devices-tinc.<netname>.device` on boot, which adds an extra 1m30s to startup. Tinc still works correctly, though: I have a `tinc.<netname>` in `ifconfig`, and I can log in to my remote server.
+    This doesn't work on distros like Gentoo that put zprofile under
+    /etc/zsh. We have overrideAttrs now, too, so the obvious solution would
+    be overriding configureFlags, but then preConfigure would override on top
+    of that…
 
-Switching back to nixos-18.09 fixes this problem -- maybe this is just a situation where provisioning the device doesn't need to happen anymore? I'm wondering if someone could help propose a workaround for my particular case since I need to track unstable, but adding an extra 1m30s to each startup can get... frustrating : (
+###### Motivation for this change
 
-I'm not sure if this is https://github.com/NixOS/nixpkgs/issues/27070 -- provisioning the device always times out, but never fails. Everything is also very consistent. I'm not particularly affluent with network devices, but can try to debug, fix, or verify a fix if given some pointers.
+###### Things done
 
-### Steps to reproduce
-Upgrade nixos channel to track unstable, reboot.
-
-## Technical details
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.9, NixOS, 19.03pre162671.44b02b52ea6 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre162671.44b02b52ea6, nixos-unstable-19.03pre162671.44b02b52ea6, nixpkgs-18.09-18.09.1763.fbb7dbdb95d, nixpkgs-unstable-19.03pre161900.61c3169a0e1"`
- - channels(stites): `"nixpkgs-19.03pre161810.70488665fae, nixpkgs-18.09-18.09.1651.4f3446f2991, nixpkgs-unstable, nixos-18.09-18.09.1446.db561c90ef3"`
- - nixpkgs: `/home/stites/.nix-defexpr/channels/nixpkgs`
-
-Extra details:
- - tinc version: `1.1pre17`
-
---
-As with https://github.com/NixOS/nixpkgs/issues/27070, CCing the tinc mainainers and tinc service file commiters: @wkennington @ericsagnes @fadenb @joachifm @tg-x @nh2 @fpletz
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52717
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52718
+base-commit: 772759173d362a557a78ad58605579b417a9b08c
