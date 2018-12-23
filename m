@@ -1,29 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim ftplugins like vimtex not working with "native" plugin manager
-Date: Sun, 23 Dec 2018 09:43:34 +0000
-Message-ID: <52722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coreutils: fix unprivileged sandbox build
+Date: Sun, 23 Dec 2018 09:50:44 +0000
+Message-ID: <52672.c449625510@nixpkgs.nixlore.dev>
+In-Reply-To: <52672@nixpkgs.nixlore.dev>
+References: <52672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52722
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52672#issuecomment-449625510
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I updated the test list. Now it is only 5 out of 600 tests for coreutils that are disabled and are all related to `chgrp`, where the problem is that only one of the two groups in the sandbox are usable by the build user and 3 tests in gnulib, also related to ownership. If we would ever have a problem with those very basic commands, where are likely to catch this in other packages/nixos tests.
 
-There is some weirdness going on that causes the plugins loaded by the native pluginmanager to be loaded after the default filetype plugins. Other package managers will load it before that. Because of that, vimtex won't work (https://github.com/lervag/vimtex/issues/586).
-
-I've created an upstream issue for this: https://github.com/neovim/neovim/issues/9390
-
-### Steps to reproduce
-
-Try to install vimtex with the native plugin manager, open a `.tex` file and observe that none of the vimtex commands are loaded and `:scriptnames` shows vimtex being loaded after the default `tex.vim`.
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52722
+Does this sound acceptable?
