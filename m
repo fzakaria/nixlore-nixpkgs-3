@@ -1,171 +1,48 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] glom: init at unstable-2018-12-16
-Date: Sun, 23 Dec 2018 18:29:40 +0000
-Message-ID: <52735.patch.2b9283afc5bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glom: init at 1.31.6
+Date: Sun, 23 Dec 2018 18:31:16 +0000
+Message-ID: <52735.c449655451@nixpkgs.nixlore.dev>
 In-Reply-To: <52735@nixpkgs.nixlore.dev>
 References: <52735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/2b9283afc5bccdd06f60720064e492f076ee9a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735#issuecomment-449655451
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/glom/default.nix | 132 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |   2 +
- 2 files changed, 134 insertions(+)
- create mode 100644 pkgs/applications/misc/glom/default.nix
+This does not start at the moment:
+```
+void Glom::libglom_init(): PyDateTime_IMPORT (a python module import) failed.
+ImportError: PyCapsule_Import could not import module "datetime"
 
-diff --git a/pkgs/applications/misc/glom/default.nix b/pkgs/applications/misc/glom/default.nix
-new file mode 100644
-index 000000000000..9e71837c0f5d
---- /dev/null
-+++ b/pkgs/applications/misc/glom/default.nix
-@@ -0,0 +1,132 @@
-+{ stdenv
-+, fetchFromGitLab
-+, pkgconfig
-+, autoconf
-+, automake
-+, libtool
-+, mm-common
-+, intltool
-+, itstool
-+, doxygen
-+, graphviz
-+, makeFontsConf
-+, freefont_ttf
-+, boost
-+, libxmlxx3
-+, libxslt
-+, libgdamm
-+, libarchive
-+, libepc
-+, python3
-+, ncurses
-+, glibmm
-+, gtk3
-+, openssl
-+, gtkmm3
-+, goocanvasmm2
-+, evince
-+, isocodes
-+, gtksourceviewmm4
-+, postgresql
-+, gnome3
-+, gobject-introspection
-+, wrapGAppsHook
-+}:
-+
-+let
-+  gda = libgdamm.override {
-+    mysqlSupport = true;
-+    postgresSupport = true;
-+  };
-+  python = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
-+  sphinx-build = python3.pkgs.sphinx.overrideAttrs (super: {
-+    postFixup = super.postFixup or "" + ''
-+      # Do not propagate Python
-+      rm $out/nix-support/propagated-build-inputs
-+    '';
-+  });
-+  boost_python = boost.override { enablePython = true; inherit python; };
-+in stdenv.mkDerivation rec {
-+  pname = "glom";
-+  version = "unstable-2018-12-16";
-+
-+  outputs = [ "out" "lib" "dev" "doc" "devdoc" ];
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.gnome.org";
-+    owner = "GNOME";
-+    repo = pname;
-+    rev = "fa5ff04f209f35bf3e97bc1c3eb1d1138d6172ce";
-+    sha256 = "145hnk96xa4v35i3a3mbf3fnx4nlk8cksc0qhm7nrh8cnnrbdfgn";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+    autoconf
-+    automake
-+    libtool
-+    mm-common
-+    intltool
-+    gnome3.yelp-tools
-+    itstool
-+    doxygen
-+    graphviz
-+    sphinx-build
-+    wrapGAppsHook
-+    gobject-introspection # for setup hook
-+  ];
-+
-+  buildInputs = [
-+    boost_python
-+    glibmm
-+    gtk3
-+    openssl
-+    libxmlxx3
-+    libxslt
-+    gda
-+    libarchive
-+    libepc
-+    python
-+    ncurses # for python
-+    gtkmm3
-+    goocanvasmm2
-+    evince
-+    isocodes
-+    python3.pkgs.pygobject3
-+    gtksourceviewmm4
-+    postgresql # for pg_config
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+
-+  configureFlags = [
-+    "--with-boost-python=boost_python${stdenv.lib.versions.major python3.version}${stdenv.lib.versions.minor python3.version}"
-+  ];
-+
-+  makeFlags = [
-+    "libdocdir=${placeholder "doc"}/share/doc/$(book_name)"
-+    "devhelpdir=${placeholder "devdoc"}/share/devhelp/books/$(book_name)"
-+  ];
-+
-+  # Fontconfig error: Cannot load default config file
-+  FONTCONFIG_FILE = makeFontsConf {
-+    fontDirectories = [ freefont_ttf ];
-+  };
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "${placeholder "out"}/${python3.sitePackages}"
-+      --set PYTHONHOME "${python}"
-+    )
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "An easy-to-use database designer and user interface";
-+    homepage = http://www.glom.org/;
-+    license = [ licenses.lgpl2 licenses.gpl2 ];
-+    maintainers = gnome3.maintainers;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9216cd180738..99d4a241262f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21760,6 +21760,8 @@ in
- 
-   ginac = callPackage ../applications/science/math/ginac { };
- 
-+  glom = callPackage ../applications/misc/glom { };
-+
-   glucose = callPackage ../applications/science/logic/glucose { };
-   glucose-syrup = callPackage ../applications/science/logic/glucose/syrup.nix { };
- 
+(glom:31538): glibmm-CRITICAL **: 19:24:37.368: Class::register_derived_type(): base_query.type_name is NULL.
+boost::python::api::object Glom::import_module(const char*): boost::python::import() failed while importing module: gi.repository.Gda
+void Glom::ShowTrace(): Glom: Python Error:
+Traceback (most recent call last):
+  File "/nix/store/m0c8x0f8rx0ndd3vkgvdha03mx7aw7ar-python3-3.7.1-env/lib/python3.7/site-packages/gi/importer.py", line 145, in load_module
+    importlib.import_module('gi.repository.' + dep.split("-")[0])
+  File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/nix/store/m0c8x0f8rx0ndd3vkgvdha03mx7aw7ar-python3-3.7.1-env/lib/python3.7/site-packages/gi/importer.py", line 145, in load_module
+    importlib.import_module('gi.repository.' + dep.split("-")[0])
+  File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/nix/store/m0c8x0f8rx0ndd3vkgvdha03mx7aw7ar-python3-3.7.1-env/lib/python3.7/site-packages/gi/importer.py", line 146, in load_module
+    dynamic_module = load_overrides(introspection_module)
+  File "/nix/store/m0c8x0f8rx0ndd3vkgvdha03mx7aw7ar-python3-3.7.1-env/lib/python3.7/site-packages/gi/overrides/__init__.py", line 125, in load_overrides
+    override_mod = importlib.import_module(override_package_name)
+  File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "/nix/store/m0c8x0f8rx0ndd3vkgvdha03mx7aw7ar-python3-3.7.1-env/lib/python3.7/site-packages/gi/overrides/GLib.py", line 24, in <module>
+    import socket
+  File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/socket.py", line 49, in <module>
+    import _socket
+ModuleNotFoundError: No module named '_socket'
+
+boost::python::api::object Glom::import_module(const char*): Glom: A python import of a module failed: gi.repository.Gda
+Your installation of Glom is not complete, because the gi.repository.Gda python module is not available on your system.
+
+Please report this bug to your vendor, or your system administrator so it can be corrected.
+```
