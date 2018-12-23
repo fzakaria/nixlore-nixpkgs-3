@@ -1,41 +1,23 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harfbuzz: 2.2.0 -> 2.3.0
-Date: Sun, 23 Dec 2018 18:04:31 +0000
-Message-ID: <52734.patch.cbce67fd0a01@nixpkgs.nixlore.dev>
-In-Reply-To: <52734@nixpkgs.nixlore.dev>
-References: <52734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mono: drop minor versions and upgrade to 5.16.0.220
+Date: Sun, 23 Dec 2018 18:04:48 +0000
+Message-ID: <52712.c449653980@nixpkgs.nixlore.dev>
+In-Reply-To: <52712@nixpkgs.nixlore.dev>
+References: <52712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52734/commits/cbce67fd0a01b84e8d1014c4065ee665b639130f
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52712#issuecomment-449653980
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/2.3.0
----
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Does anyone know how to track down this Debian patch from @abbradar's commit?
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 2bd757786fdc..198e26b39dd6 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  version = "2.2.0";
-+  version = "2.3.0";
-   inherit (stdenv.lib) optional optionals optionalString;
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
--    sha256 = "047q63jr513azf3g1y7f5xn60b4jdjs9zsmrx04sfw5rasyzrk5p";
-+    sha256 = "0r37z5cn04ig0q47y8c26gvadz15z9jj8c8q3r41j7d4anv4sc9v";
-   };
- 
-   postPatch = ''
+```nix
+    # Use built frameworks instead of pre-built reference assemblies.
+    (fetchpatch {
+      url = "https://anonscm.debian.org/cgit/pkg-mono/packages/mono.git/patch/?id=3cfd6a21f889eebe24e124c1e96d6d05ed722142";
+      sha256 = "1y4y6sks7magxqm34m8ywi6yrgan037nzgkwhrq620sfkddialr4";
+    })
+```
