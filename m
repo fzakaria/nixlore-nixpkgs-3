@@ -1,41 +1,27 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boehmgc: 8.0.0 -> 8.0.2
-Date: Sun, 23 Dec 2018 23:05:01 +0000
-Message-ID: <52745.patch.0d208d923d03@nixpkgs.nixlore.dev>
-In-Reply-To: <52745@nixpkgs.nixlore.dev>
-References: <52745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osquery: fix build
+Date: Sun, 23 Dec 2018 23:28:04 +0000
+Message-ID: <52744.rc243778748@nixpkgs.nixlore.dev>
+In-Reply-To: <52744.patch.8934dae2c39a@nixpkgs.nixlore.dev>
+References: <52744@nixpkgs.nixlore.dev> <52744.patch.8934dae2c39a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52745/commits/0d208d923d03f2b27a20d261a0f2a8b5c51e0676
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52744#discussion_r243778748
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ivmai/bdwgc/releases/tag/v8.0.2
----
- pkgs/development/libraries/boehm-gc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -43,6 +43,19 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+> +    # use older `lvm2` source for osquery, the 2.03 sourcetree
+> +    # will break osquery due to the lacking header `lvm2app.h`.
+> +    #
+> +    # https://github.com/NixOS/nixpkgs/pull/51756#issuecomment-446035295
+> +    lvm2' = lvm2.overrideAttrs (old: rec {
+> +      name = "lvm2-${version}";
+> +      version = "2.02.177";
 
-diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
-index ad7aff6b5407..5c57f21a2286 100644
---- a/pkgs/development/libraries/boehm-gc/default.nix
-+++ b/pkgs/development/libraries/boehm-gc/default.nix
-@@ -4,14 +4,14 @@
- 
- stdenv.mkDerivation rec {
-   name = "boehm-gc-${version}";
--  version = "8.0.0";
-+  version = "8.0.2";
- 
-   src = fetchurl {
-     urls = [
--      "http://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
-       "https://github.com/ivmai/bdwgc/releases/download/v${version}/gc-${version}.tar.gz"
-+      "http://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
-     ];
--    sha256 = "014gjv3f1qycsv5yh3fyhvrvsig60yc288pipzr0ml4312igj8wg";
-+    sha256 = "1jsixcpdwy5cgq5s9fi3bdlid9zh46vakymf3nbjffianyss932f";
-   };
- 
-   buildInputs = [ libatomic_ops ];
+There should also be `2.02.183`, which might be compatible with `osquery`.
