@@ -1,15 +1,35 @@
-From: "DevElCuy" <DevElCuy@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] Merge remote-tracking branch 'upstream/master' into palemoon-bin-28.2.2
-Date: Sun, 23 Dec 2018 16:11:25 +0000
-Message-ID: <52728.patch.a5157d7622a4@nixpkgs.nixlore.dev>
-In-Reply-To: <52728@nixpkgs.nixlore.dev>
-References: <52728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] datamash: 1.3 -> 1.4
+Date: Sun, 23 Dec 2018 17:00:48 +0000
+Message-ID: <52729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52728/commits/a5157d7622a42349ca36344103d6d7e7eb1db52b
-X-GitHub-Login: DevElCuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52729
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a5157d7622a42349ca36344103d6d7e7eb1db52b is a merge and has no patch of its own.]
+https://lists.gnu.org/archive/html/info-gnu/2018-12/msg00014.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52729
+base-commit: 0b517e33de99323ac991e528d63318f97bdac29e
