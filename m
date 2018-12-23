@@ -1,35 +1,45 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "Sean Haugh" <sean@lfo.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gogs, gitea: add PAM support
-Date: Sun, 23 Dec 2018 00:59:00 +0000
-Message-ID: <52714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitea: add PAM support
+Date: Sun, 23 Dec 2018 00:59:01 +0000
+Message-ID: <52714.patch.9406f240a7b5@nixpkgs.nixlore.dev>
+In-Reply-To: <52714@nixpkgs.nixlore.dev>
+References: <52714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52714/commits/9406f240a7b5ed68e8e633b8c764cfd69c470696
 X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PR adds the "pam" tag to gitea and gogs go builds.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/version-management/gitea/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52714
-base-commit: 98625b2bee4cd36f01de370b5a7af0b8121f4e78
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index eca07b81bacc..61655eff775a 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, buildGoPackage, fetchFromGitHub, makeWrapper
+-, git, bash, gzip, openssh
++, git, bash, gzip, openssh, pam
+ , sqliteSupport ? true
++, pamSupport ? true
+ }:
+ 
+ with stdenv.lib;
+@@ -31,9 +32,11 @@ buildGoPackage rec {
+     substituteInPlace modules/setting/setting.go --subst-var data
+   '';
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [ makeWrapper ]
++    ++ optional pamSupport pam;
+ 
+-  buildFlags = optional sqliteSupport "-tags sqlite";
++  buildFlags = optional sqliteSupport "-tags sqlite"
++    ++ optional pamSupport "-tags pam";
+   buildFlagsArray = ''
+     -ldflags=
+       -X=main.Version=${version}
