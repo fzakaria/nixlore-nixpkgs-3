@@ -1,19 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Application no longer in PATH, worked previously though?
-Date: Sun, 23 Dec 2018 18:39:43 +0000
-Message-ID: <52731.c449655934@nixpkgs.nixlore.dev>
-In-Reply-To: <52731@nixpkgs.nixlore.dev>
-References: <52731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdr: revisited version of https://github.com/NixOS/nixpkgs/pull/32050
+Date: Sun, 23 Dec 2018 19:20:40 +0000
+Message-ID: <52686.c449658245@nixpkgs.nixlore.dev>
+In-Reply-To: <52686@nixpkgs.nixlore.dev>
+References: <52686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52731#issuecomment-449655934
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52686#issuecomment-449658245
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should work. Apologies for the maybe silly questions, but did you maybe put soxr in systemPackages instead of sox?
-
-For your nix-env issue — you must have removed ~/.nix-profile at some point. Run `ln -s /nix/var/nix/profiles/per-user/$(whoami)/profile ~/.nix-profile` to fix that.
-
-And finally, your system is on 18.03 which is no longer updated. I strongly recommend upgrading to 18.09.
+Thanks for the fast fix. Now I understand the 0. ... I hope I can recover my recordings. Nevertheless thanks a lot for bringing the PR into Nixpkgs.
