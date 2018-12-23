@@ -1,41 +1,47 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdb: 8.2 -> 8.2.1
-Date: Sun, 23 Dec 2018 17:02:53 +0000
-Message-ID: <52730.patch.617ac0403c0b@nixpkgs.nixlore.dev>
-In-Reply-To: <52730@nixpkgs.nixlore.dev>
-References: <52730@nixpkgs.nixlore.dev>
+Subject: Application no longer in PATH, worked previously though?
+Date: Sun, 23 Dec 2018 17:06:13 +0000
+Message-ID: <52731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52730/commits/617ac0403c0b519148cbf4265ac358fafe2a2b04
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52731
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/info-gnu/2018-12/msg00013.html
----
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 29942bb2fc4d..21d0b3d215f0 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -13,7 +13,7 @@
- 
- let
-   basename = "gdb-${version}";
--  version = "8.2";
-+  version = "8.2.1";
- in
- 
- assert pythonSupport -> python3 != null;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
--    sha256 = "0fbw6j4z7kmvywwgavn7w3knp860i5i9qnjffc5p52bwkji43963";
-+    sha256 = "00i27xqawjv282a07i73lp1l02n0a3ywzhykma75qg500wll6sha";
-   };
- 
-   patches = [
+command not found but it worked previously?
+
+### Steps to reproduce
+Addition of `sox` to `environment.systemPackages`.
+
+```
+sox
+zsh: command not found: sox
+```
+
+## Technical details
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 4.14.83, NixOS, 18.03.133381.a18112a7e8f (Impala)`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.0.4`
+ - channels(chris): `"unstable-19.03pre161545.7c73f53d836"`
+ - channels(root): `"nixos-18.03.133381.a18112a7e8f, unstable-19.03pre161545.7c73f53d836"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
+
+```
+echo $PATH
+/home/chris/.local/bin/:/home/chris/bin:/run/wrappers/bin:/etc/profiles/per-user/chris/bin:/home/chris/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+```
+
+```
+nix-store --query --requisites /run/current-system | rg sox              
+/nix/store/c22asc0mi514idn5g66bgnzl9krd6wjf-soxr-0.1.2
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52731
