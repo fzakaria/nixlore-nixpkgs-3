@@ -1,66 +1,46 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: disable parallel building
-Date: Sun, 23 Dec 2018 00:15:41 +0000
-Message-ID: <52597.c449605561@nixpkgs.nixlore.dev>
-In-Reply-To: <52597@nixpkgs.nixlore.dev>
-References: <52597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] mono: drop minor versions and upgrade to 5.16.0.220
+Date: Sun, 23 Dec 2018 00:24:47 +0000
+Message-ID: <52712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52597#issuecomment-449605561
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52712
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably the wrong values, honestly O:).
+###### Motivation for this change
 
-On the machine itself, `nix show-config` reports:
-```
-cores = 0
-max-jobs = 20
-```
-However it almost exclusively is used for remote builds,
-which for whatever reason I have set to use `maxJobs = 16`.
+Mono versions have proliferated in nixpkgs. I'm proposing to drop:
+* 4.6 - Only used by fsharp 4.1 had known CVE
+* 5.0 - Unused
+* 5.4 - Only used by keepass but keypass seems to build fine against 5.16
+* 5.8 - Only referred to by foundationdb but that also seems to build fine against 5.14
+* 5.14 - Upgrade to 5.16
 
-I'm not sure what settings end up getting used, to be honest.
-Happily they're fairly close anyway :).
+Cc @jraygauthier who pointed pythonnet to refer to Mono 4.6 (was there a reason?).
 
-These settings / machine are especially bad for GHC builds
-(as built by nixpkgs anyway), but were set when I mostly built
-LLVM repeatedly (all-in-one).  I suspect often jobs ends up producing ~ 32x32
-processes stomping on each other's caches-- IIRC we ask make
-to use system load to avoid this sort of thing, but I don't know
-a)how well that works and
-b)if other non-make-based builds are similarly configured or can be
+Cc mono peeps @kuznero @Mic92 @thoughtpolice @vrthra
 
-Oh well, without measurements it's hard to say and this is
-geared for quicker/full utilization on short focused build stacks
-(where I'm more likely waiting on result) potentially
-at cost of longer overall build times for huge rebuilds
-that take a day or more anyway.
+Going forward, I propose that we only maintain the major versions (mono4 & mono5 at this time) to avoid loading hydra with useless builds and have packages randomly pointing to stale versions of mono when they probably don't need to.
 
-FWIW it's 4-socket NUMA-- frankly I'm not entirely sure what sort
-of scheduling/page-migration/whatever is done, relevant, etc.
-but would certainly be interested in anyone's experience with
-such.  It works well enough but in presence of many parallel
-builds seems to do worse than it should.
+###### Things done
 
-Anyway, hope that answers your question.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Laptop build that seems to work is 4 cores/8 threads;
-if a build dependency is missing the raw job count
-can make the difference... it can take N+1 jobs
-to observe a problem that will near-never trigger
-with N jobs...
+---
 
-All that aside, disabling parallelism seems good here
-if multiple folks are seeing issues that aren't seen
-without it! :)
-
-On Fri, 21 Dec 2018 03:26:06 -0800, markuskowa <notifications@github.com> wrote:
-> @dtzWill what settings do you use for `maxJobs` and `buildCores` on your 32 core builder?
->
-> --
-> You are receiving this because you were mentioned.
-> Reply to this email directly or view it on GitHub:
-> https://github.com/NixOS/nixpkgs/pull/52597#issuecomment-449363941Non-text part: text/html
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52712
+base-commit: 98625b2bee4cd36f01de370b5a7af0b8121f4e78
