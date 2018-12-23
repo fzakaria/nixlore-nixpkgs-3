@@ -1,31 +1,15 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh: fix zprofile configure flag
-Date: Sun, 23 Dec 2018 15:12:20 +0000
-Message-ID: <52718.c449642827@nixpkgs.nixlore.dev>
-In-Reply-To: <52718@nixpkgs.nixlore.dev>
-References: <52718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdr: revisited version of https://github.com/NixOS/nixpkgs/pull/32050
+Date: Sun, 23 Dec 2018 15:19:28 +0000
+Message-ID: <52686.merged.1545578368@nixpkgs.nixlore.dev>
+In-Reply-To: <52686@nixpkgs.nixlore.dev>
+References: <52686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52718#issuecomment-449642827
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52686
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the problem is `configureFlags` not being overridable, not the shim. This is probably much better dealt with like this:
-```diff
-modified   pkgs/shells/zsh/default.nix
-@@ -34,10 +34,8 @@ stdenv.mkDerivation {
-     "--enable-multibyte"
-     "--with-tcsetpgrp"
-     "--enable-pcre"
-+    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
-   ];
--  preConfigure = ''
--    configureFlagsArray+=(--enable-zprofile=$out/etc/zprofile)
--  '';
- 
-   # the zsh/zpty module is not available on hydra
-   # so skip groups Y Z
-
-```
+Merged into master as 633bc1d09b5ac464b2ae037bcc59167b4e31a7b1.
