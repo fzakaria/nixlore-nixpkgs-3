@@ -1,38 +1,34 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "Sean Haugh" <sean@lfo.team>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh: fix zprofile configure flag
-Date: Sun, 23 Dec 2018 03:05:48 +0000
-Message-ID: <52718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh: move --enable-zprofile into configureFlags
+Date: Sun, 23 Dec 2018 03:05:49 +0000
+Message-ID: <52718.patch.c79ea4c5ba3a@nixpkgs.nixlore.dev>
+In-Reply-To: <52718@nixpkgs.nixlore.dev>
+References: <52718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52718/commits/c79ea4c5ba3a1e3827facd90877a3ca60c150dd3
 X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    This doesn't work on distros like Gentoo that put zprofile under
-    /etc/zsh. We have overrideAttrs now, too, so the obvious solution would
-    be overriding configureFlags, but then preConfigure would override on top
-    of that…
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52718
-base-commit: 772759173d362a557a78ad58605579b417a9b08c
+diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
+index 472b78c4a6d0..bebf219d9b25 100644
+--- a/pkgs/shells/zsh/default.nix
++++ b/pkgs/shells/zsh/default.nix
+@@ -34,10 +34,8 @@ stdenv.mkDerivation {
+     "--enable-multibyte"
+     "--with-tcsetpgrp"
+     "--enable-pcre"
++    "--enable-zprofile=${placeholder "out"}/etc/zprofile"
+   ];
+-  preConfigure = ''
+-    configureFlagsArray+=(--enable-zprofile=$out/etc/zprofile)
+-  '';
+ 
+   # the zsh/zpty module is not available on hydra
+   # so skip groups Y Z
