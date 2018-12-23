@@ -1,46 +1,86 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] avahi: add gtk support
-Date: Sun, 23 Dec 2018 18:29:33 +0000
-Message-ID: <52735.patch.994a63a91d1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] libepc: init at 0.4.6
+Date: Sun, 23 Dec 2018 18:29:34 +0000
+Message-ID: <52735.patch.130c1411540d@nixpkgs.nixlore.dev>
 In-Reply-To: <52735@nixpkgs.nixlore.dev>
 References: <52735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/994a63a91d1ccae905055f65599685a125fea1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/130c1411540d7dc123bac1655887edac869c3c0a
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/avahi/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libepc/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/libraries/libepc/default.nix
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 971637bc7870..fc67035ce204 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -1,5 +1,6 @@
- { fetchurl, stdenv, pkgconfig, libdaemon, dbus, perlPackages
- , expat, gettext, intltool, glib, libiconv
-+, gtk3Support ? false, gtk3 ? null
- , qt4 ? null
- , qt4Support ? false
- , withLibdnssdCompat ? false }:
-@@ -19,13 +20,15 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/libepc/default.nix b/pkgs/development/libraries/libepc/default.nix
+new file mode 100644
+index 000000000000..59780699fd13
+--- /dev/null
++++ b/pkgs/development/libraries/libepc/default.nix
+@@ -0,0 +1,47 @@
++{ stdenv, fetchurl, pkgconfig, intltool, gtk-doc, glib, avahi, gnutls, libuuid, libsoup, gtk3, gnome3 }:
++
++let
++  avahiWithGtk = avahi.override { gtk3Support = true; };
++in stdenv.mkDerivation rec {
++  pname = "libepc";
++  version = "0.4.6";
++
++  outputs = [ "out" "dev" "devdoc" ];
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    sha256 = "1s3svb2slqjsrqfv50c2ymnqcijcxb5gnx6bfibwh9l5ga290n91";
++  };
++
++  nativeBuildInputs = [
++    pkgconfig
++    intltool
++    gtk-doc
++  ];
++  buildInputs = [
++    glib
++    libuuid
++    gtk3
++  ];
++  propagatedBuildInputs = [
++    avahiWithGtk
++    gnutls
++    libsoup
++  ];
++
++  enableParallelBuilding = true;
++
++  passthru = {
++    updateScript = gnome3.updateScript {
++      packageName = pname;
++    };
++  };
++
++  meta = with stdenv.lib; {
++    description = "Easy Publish and Consume Library";
++    homepage = https://wiki.gnome.org/Projects/libepc;
++    license = licenses.lgpl21Plus;
++    maintainers = gnome3.maintainers;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 732b552a37be..86261f7d419a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3932,6 +3932,8 @@ in
  
-   buildInputs = [ libdaemon dbus glib expat libiconv ]
-     ++ (with perlPackages; [ perl XMLParser ])
-+    ++ (stdenv.lib.optional gtk3Support gtk3)
-     ++ (stdenv.lib.optional qt4Support qt4);
+   libee = callPackage ../development/libraries/libee { };
  
-   nativeBuildInputs = [ pkgconfig gettext intltool glib ];
++  libepc = callPackage ../development/libraries/libepc { };
++
+   libestr = callPackage ../development/libraries/libestr { };
  
-   configureFlags =
-     [ "--disable-qt3" "--disable-gdbm" "--disable-mono"
--      "--disable-gtk" "--disable-gtk3"
-+      "--disable-gtk"
-+      (stdenv.lib.enableFeature gtk3Support "gtk3")
-       "--${if qt4Support then "enable" else "disable"}-qt4"
-       "--disable-python" "--localstatedir=/var" "--with-distro=none"
-       # A systemd unit is provided by the avahi-daemon NixOS module
+   libevdev = callPackage ../development/libraries/libevdev { };
