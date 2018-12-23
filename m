@@ -1,26 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.connexion
-Date: Sun, 23 Dec 2018 22:14:33 +0000
-Message-ID: <52580.rc243777344@nixpkgs.nixlore.dev>
-In-Reply-To: <52580.patch.ea70d67235ce@nixpkgs.nixlore.dev>
-References: <52580@nixpkgs.nixlore.dev> <52580.patch.ea70d67235ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyaxmlparser: fix build
+Date: Sun, 23 Dec 2018 22:14:40 +0000
+Message-ID: <52742.rc243777348@nixpkgs.nixlore.dev>
+In-Reply-To: <52742.patch.30c6234e1549@nixpkgs.nixlore.dev>
+References: <52742@nixpkgs.nixlore.dev> <52742.patch.30c6234e1549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52580#discussion_r243777344
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52742#discussion_r243777348
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clickclick/default.nix b/pkgs/development/python-modules/clickclick/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, buildPythonPackage, fetchFromGitHub, flake8, click, pyyaml, six, pytest }:
-> +
-> +buildPythonPackage rec {
-> +  pname = "clickclick";
-> +  version = "1.2.2";
-> +
-> +  src = fetchFromGitHub {
+> diff --git a/pkgs/development/python-modules/pyaxmlparser/default.nix b/pkgs/development/python-modules/pyaxmlparser/default.nix
+> @@ -1,16 +1,31 @@
+> [...]
+> +    owner = "appknox";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0jfjhxc6b57npsidknxmhj1x813scg47aaw90ybyr90fpdz5rlwk";
+>    };
+>  
+> +  # runtime fails with `TypeError: AXMLParser object is not an iterator`
+> +  disabled = !isPy3k;
 
-Can you add a comment that we're using `fetchFromGitHub` because tests weren't distributed on PyPi?
-Also do that everywhere else where this is done.
+The project page also states that this is a python3 project: https://github.com/appknox/pyaxmlparser
