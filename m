@@ -1,38 +1,38 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] mm-common: init 0.9.12
-Date: Sun, 23 Dec 2018 18:29:36 +0000
-Message-ID: <52735.patch.5fc2a47e7eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] gtksourceviewmm4: init at 3.91.1
+Date: Sun, 23 Dec 2018 18:29:37 +0000
+Message-ID: <52735.patch.53f04caad2a8@nixpkgs.nixlore.dev>
 In-Reply-To: <52735@nixpkgs.nixlore.dev>
 References: <52735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/5fc2a47e7eebf120b1a3518f4329596ede16391a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/53f04caad2a84ee1dd3c289e6cef089308d0ae91
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/mm-common/default.nix           | 33 +++++++++++++++++++
+ .../libraries/gtksourceviewmm/4.x.nix         | 30 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/libraries/mm-common/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/gtksourceviewmm/4.x.nix
 
-diff --git a/pkgs/development/libraries/mm-common/default.nix b/pkgs/development/libraries/mm-common/default.nix
+diff --git a/pkgs/development/libraries/gtksourceviewmm/4.x.nix b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
 new file mode 100644
-index 000000000000..78ae8875fcf3
+index 000000000000..d60bb29c47ae
 --- /dev/null
-+++ b/pkgs/development/libraries/mm-common/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, fetchurl, gnome3 }:
++++ b/pkgs/development/libraries/gtksourceviewmm/4.x.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, pkgconfig, gtkmm3, glibmm, gtksourceview4, gnome3 }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "mm-common";
-+  version = "0.9.12";
++  pname = "gtksourceviewmm";
++  version = "3.91.1";
 +
 +  src = fetchurl {
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "02vwgv404b56wxy0gnm9xq9fvzgn9dhfqcy2hhl78ljv3v7drzyf";
++    sha256 = "088p2ch1b4fvzl9416nw3waj0pqgp31cd5zj4lx5hzzrq2afgapy";
 +  };
 +
 +  passthru = {
@@ -42,31 +42,28 @@ index 000000000000..78ae8875fcf3
 +    };
 +  };
 +
++  nativeBuildInputs = [ pkgconfig ];
++  propagatedBuildInputs = [ glibmm gtkmm3 gtksourceview4 ];
++
 +  meta = with stdenv.lib; {
-+    description = "Common build files of GLib/GTK+ C++ bindings";
-+    longDescription = ''
-+      The mm-common module provides the build infrastructure and utilities
-+      shared among the GNOME C++ binding libraries. It is only a required
-+      dependency for building the C++ bindings from the gnome.org version
-+      control repository. An installation of mm-common is not required for
-+      building tarball releases, unless configured to use maintainer-mode.
-+    '';
-+    homepage = http://www.gtkmm.org;
-+    license = licenses.gpl2Plus;
-+    maintainers = gnome3.maintainers;
 +    platforms = platforms.linux;
++    homepage = https://developer.gnome.org/gtksourceviewmm/;
++    description = "C++ wrapper for gtksourceview";
++    license = licenses.lgpl2;
++    maintainers = gnome3.maintainers;
 +  };
 +}
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e929e4d14926..df3e23f3d66c 100644
+index df3e23f3d66c..9216cd180738 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18285,6 +18285,8 @@ in
+@@ -10248,6 +10248,8 @@ in
  
-   mm = callPackage ../applications/networking/instant-messengers/mm { };
+   gtksourceviewmm = callPackage ../development/libraries/gtksourceviewmm { };
  
-+  mm-common = callPackage ../development/libraries/mm-common { };
++  gtksourceviewmm4 = callPackage ../development/libraries/gtksourceviewmm/4.x.nix { };
 +
-   matrique = libsForQt5.callPackage ../applications/networking/instant-messengers/matrique { };
+   gtkspell2 = callPackage ../development/libraries/gtkspell { };
  
-   mpc-qt = libsForQt5.callPackage ../applications/video/mpc-qt { };
+   gtkspell3 = callPackage ../development/libraries/gtkspell/3.nix { };
