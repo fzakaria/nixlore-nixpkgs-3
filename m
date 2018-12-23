@@ -1,50 +1,38 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fixes eval issues in hydra by setting AArch64 as limited support
-Date: Sun, 23 Dec 2018 04:58:40 +0000
-Message-ID: <52721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/release-combined.nix: Adds missing aarch64 constituents
+Date: Sun, 23 Dec 2018 04:58:41 +0000
+Message-ID: <52721.patch.16316a12880b@nixpkgs.nixlore.dev>
+In-Reply-To: <52721@nixpkgs.nixlore.dev>
+References: <52721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52721/commits/16316a12880b16cd86f73eb9376b4d806bbcdd44
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation for this change
-
- **nixos/release-combined.nix: Adds missing aarch64 constituents**
-
 This will block channel advancing, even if it is limited support.
-
-**nixos/release-combined.nix: makes aarch64-linux limited support**
-
-This is because it will not eval properly with `hydra-eval-jobs`.
-```
-$ ...hydra/result/bin/hydra-eval-jobs \
-    --arg nixpkgs '{ outPath = ./.; revCount = 123; shortRev = "4567"; }' \
-    -I "$PWD" \
-    nixos/release-combined.nix
-```
-It fails with:
-```
-Too many heap sections: Increase MAXHINCR or MAX_HEAP_SECTS
-```
-### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/release-combined.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52721
-base-commit: 3f9ffdde5a37956f35f5a058cfc9138c071c731a
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 429afe2b145e..13f6e65b36d4 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -54,10 +54,12 @@ in rec {
+         (all nixos.dummy)
+         (all nixos.manual)
+ 
+-        nixos.iso_minimal.x86_64-linux or []
+-        nixos.iso_minimal.i686-linux or []
+         nixos.iso_graphical.x86_64-linux or []
++        nixos.iso_minimal.aarch64-linux or []
++        nixos.iso_minimal.i686-linux or []
++        nixos.iso_minimal.x86_64-linux or []
+         nixos.ova.x86_64-linux or []
++        nixos.sd_image.aarch64-linux or []
+ 
+         #(all nixos.tests.containers)
+         (all nixos.tests.containers-imperative)
