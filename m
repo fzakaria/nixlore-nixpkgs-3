@@ -1,78 +1,46 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] libgdamm: init at 4.99.11
-Date: Sun, 23 Dec 2018 18:29:32 +0000
-Message-ID: <52735.patch.3ec683c85e62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] avahi: add gtk support
+Date: Sun, 23 Dec 2018 18:29:33 +0000
+Message-ID: <52735.patch.994a63a91d1c@nixpkgs.nixlore.dev>
 In-Reply-To: <52735@nixpkgs.nixlore.dev>
 References: <52735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/3ec683c85e62d640230eea8f910a767d31697677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52735/commits/994a63a91d1ccae905055f65599685a125fea1de
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/libgdamm/default.nix            | 39 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/libraries/libgdamm/default.nix
+ pkgs/development/libraries/avahi/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libgdamm/default.nix b/pkgs/development/libraries/libgdamm/default.nix
-new file mode 100644
-index 000000000000..012400a49abc
---- /dev/null
-+++ b/pkgs/development/libraries/libgdamm/default.nix
-@@ -0,0 +1,39 @@
-+{ stdenv, fetchurl, pkgconfig, glibmm, libgda, libxml2, gnome3
-+, mysqlSupport ? false, mysql ? null
-+, postgresSupport ? false, postgresql ? null }:
-+
-+let
-+  gda = libgda.override {
-+    inherit mysqlSupport postgresSupport;
-+  };
-+in stdenv.mkDerivation rec {
-+  pname = "libgdamm";
-+  version = "4.99.11";
-+
-+  outputs = [ "out" "dev" ];
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "1fyh15b3f8hmwbswalxk1g4l04yvvybksn5nm7gznn5jl5q010p9";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ glibmm libxml2 ];
-+  propagatedBuildInputs = [ gda ];
-+
-+  enableParallelBuilding = true;
-+
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "C++ bindings for libgda";
-+    homepage = http://www.gnome-db.org/;
-+    license = licenses.lgpl21Plus;
-+    maintainers = gnome3.maintainers;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70b223cb83eb..732b552a37be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10813,6 +10813,8 @@ in
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index 971637bc7870..fc67035ce204 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -1,5 +1,6 @@
+ { fetchurl, stdenv, pkgconfig, libdaemon, dbus, perlPackages
+ , expat, gettext, intltool, glib, libiconv
++, gtk3Support ? false, gtk3 ? null
+ , qt4 ? null
+ , qt4Support ? false
+ , withLibdnssdCompat ? false }:
+@@ -19,13 +20,15 @@ stdenv.mkDerivation rec {
  
-   libgda = callPackage ../development/libraries/libgda { };
+   buildInputs = [ libdaemon dbus glib expat libiconv ]
+     ++ (with perlPackages; [ perl XMLParser ])
++    ++ (stdenv.lib.optional gtk3Support gtk3)
+     ++ (stdenv.lib.optional qt4Support qt4);
  
-+  libgdamm = callPackage ../development/libraries/libgdamm { };
-+
-   libgdata = gnome3.libgdata;
+   nativeBuildInputs = [ pkgconfig gettext intltool glib ];
  
-   libgig = callPackage ../development/libraries/libgig { };
+   configureFlags =
+     [ "--disable-qt3" "--disable-gdbm" "--disable-mono"
+-      "--disable-gtk" "--disable-gtk3"
++      "--disable-gtk"
++      (stdenv.lib.enableFeature gtk3Support "gtk3")
+       "--${if qt4Support then "enable" else "disable"}-qt4"
+       "--disable-python" "--localstatedir=/var" "--with-distro=none"
+       # A systemd unit is provided by the avahi-daemon NixOS module
