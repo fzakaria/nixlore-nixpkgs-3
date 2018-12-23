@@ -1,61 +1,47 @@
 From: "Fernando Paredes Garcia" <fernando@develcuy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] #52728 palemoon-bin: split outputs to avoid reference cycles
-Date: Sun, 23 Dec 2018 16:11:15 +0000
-Message-ID: <52728.patch.869201046b36@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] #52728 palemoon-bin: better fit contributing guidelines
+Date: Sun, 23 Dec 2018 16:11:16 +0000
+Message-ID: <52728.patch.3529e4f486a4@nixpkgs.nixlore.dev>
 In-Reply-To: <52728@nixpkgs.nixlore.dev>
 References: <52728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52728/commits/869201046b36bbd8ea20f87ce98fb6f1830ca35a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52728/commits/3529e4f486a4653a6eb6536db8f100e2da1bf410
 X-GitHub-Login: DevElCuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/palemoon-bin/default.nix    | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../networking/browsers/palemoon-bin/default.nix      | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/palemoon-bin/default.nix b/pkgs/applications/networking/browsers/palemoon-bin/default.nix
-index 2d16d4e732ee..2a56cfa6d051 100644
+index 2a56cfa6d051..7f69c09b8636 100644
 --- a/pkgs/applications/networking/browsers/palemoon-bin/default.nix
 +++ b/pkgs/applications/networking/browsers/palemoon-bin/default.nix
-@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
-     url = "https://linux.palemoon.org/datastore/release/palemoon-${version}.${arch}.tar.bz2";
-     sha256 = "f1a6a54238a658d645149736e21074c51a1c770ad0b084500b8489f807eb700d";
+@@ -61,7 +61,7 @@ StartupNotify=true"
+   #'';
+ 
+   meta = with stdenv.lib; {
+-    description = "Palemoon, Goanna-based web browser";
++    description = "Goanna-based web browser";
+     longDescription = ''
+       Pale Moon is an Open Source, Goanna-based web browser focusing on
+       efficiency and customization.
+@@ -73,9 +73,12 @@ StartupNotify=true"
+       experience, while offering full customization and a growing collection of
+       extensions and themes to make the browser truly your own.
+     '';
+-    homepage    = https://www.palemoon.org/;
+-    license     = http://www.palemoon.org/licensing.shtml;
++    homepage = https://www.palemoon.org/;
++    license = {
++      free = false;
++      url = https://www.palemoon.org/licensing.shtml;
++    };
+     maintainers = with maintainers; [ rnhmjoj AndersonTorres ];
+-    platforms   = platforms.linux;
++    platforms = platforms.linux;
    };
-+  outputs = [ "out" "orig" ];
-   sourceRoot = ".";
-   unpackCmd = ''
-     cat "$src" | tar xj
-@@ -26,15 +27,15 @@ stdenv.mkDerivation rec {
-   buildPhase = ":";   # nothing to build
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp -R palemoon/* $out/
--    ln -s $out/palemoon $out/bin/palemoon
-+    mkdir -p $out/bin $orig
-+    cp -R palemoon/* $orig/
-+    ln -s $orig/palemoon $out/bin/palemoon
-     __desktop_icon="[Desktop Entry]
- Version=1.0
- Name=Pale Moon Web Browser
- Comment=Browse the World Wide Web
- Keywords=Internet;WWW;Browser;Web;Explorer
--Exec=$out/bin/palemoon %u
-+Exec=$orig/palemoon %u
- Terminal=false
- X-MultipleArgs=false
- Type=Application
-@@ -42,8 +43,8 @@ Icon=palemoon
- Categories=Network;WebBrowser;Internet
- MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;x-scheme-handler/chrome;video/webm;application/x-xpinstall;
- StartupNotify=true"
--    echo "$__desktop_icon" > $out/palemoon.desktop
--    chmod a+x $out/palemoon.desktop
-+    echo "$__desktop_icon" > $orig/palemoon.desktop
-+    chmod a+x $orig/palemoon.desktop
-   '';
- 
-   #preFixup = let
+ }
