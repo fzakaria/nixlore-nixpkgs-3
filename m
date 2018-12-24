@@ -1,43 +1,35 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pg8000: fix build
-Date: Mon, 24 Dec 2018 09:07:46 +0000
-Message-ID: <52759.patch.5948a5a3b0e7@nixpkgs.nixlore.dev>
-In-Reply-To: <52759@nixpkgs.nixlore.dev>
-References: <52759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/make-ext4-fs: more efficient store maker
+Date: Mon, 24 Dec 2018 09:24:38 +0000
+Message-ID: <52760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52759/commits/5948a5a3b0e7b67b3d1b8907dc1e883a42098bc6
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52760
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pg8000/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 175e64b8d72d..f5828bebbb37 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -2,6 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pytz
-+, six
- }:
- 
- buildPythonPackage rec {
-@@ -13,10 +14,10 @@ buildPythonPackage rec {
-     sha256 = "18192d90409a3037619ef17f1924e3fd9c7169c9c1b3277cec1982116ec2b6de";
-   };
- 
--  propagatedBuildInputs = [ pytz ];
-+  propagatedBuildInputs = [ pytz six ];
- 
-   meta = with stdenv.lib; {
--    homepage = https://github.com/realazthat/aiopg8000;
-+    homepage = https://github.com/mfenniak/pg8000;
-     description = "PostgreSQL interface library, for asyncio";
-     maintainers = with maintainers; [ garbas domenkozar ];
-     platforms = platforms.linux;
+Currently making ext4 for sd_image is too slowly and breaks at paths with spaces. In this proposal I use lkl tool `cptofs` for ext4 content population.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52760
+base-commit: aac3ae3be619c0622e6df4ed6b58231ec4abfe4f
