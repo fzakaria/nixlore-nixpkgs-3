@@ -1,12 +1,12 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] gitlab-ce: 11.5.5 -> 11.6.0
-Date: Mon, 24 Dec 2018 02:55:44 +0000
-Message-ID: <52750.patch.7ea6bde0ae96@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] gitlab-ee: 11.5.5 -> 11.6.0
+Date: Mon, 24 Dec 2018 02:55:45 +0000
+Message-ID: <52750.patch.4d7ce7a60588@nixpkgs.nixlore.dev>
 In-Reply-To: <52750@nixpkgs.nixlore.dev>
 References: <52750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52750/commits/7ea6bde0ae961d91634f00d8a2f462a157d634b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52750/commits/4d7ce7a60588ca77d1c9edbaa536cad913e63950
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,30 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../version-management/gitlab/data.json       |  16 +-
- .../gitlab/rubyEnv-ce/Gemfile                 |  61 ++--
- .../gitlab/rubyEnv-ce/Gemfile.lock            | 258 +++++++-------
- .../gitlab/rubyEnv-ce/gemset.nix              | 315 +++++++++++-------
+ .../gitlab/rubyEnv-ee/Gemfile                 |  61 ++--
+ .../gitlab/rubyEnv-ee/Gemfile.lock            | 258 +++++++-------
+ .../gitlab/rubyEnv-ee/gemset.nix              | 315 +++++++++++-------
  4 files changed, 377 insertions(+), 273 deletions(-)
 
 diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 1e0d5de0847e..e7cb8e2b2673 100644
+index e7cb8e2b2673..37925b3be10f 100644
 --- a/pkgs/applications/version-management/gitlab/data.json
 +++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,17 +1,17 @@
- {
-   "ce": {
+@@ -15,18 +15,18 @@
+     }
+   },
+   "ee": {
 -    "version": "11.5.5",
--    "repo_hash": "1dxky06im18s4kxbb33qwm22pkkhgvyjggx31164iy71zcxxj1jr",
--    "deb_hash": "0wnyfl1bb5wb8kdyarjk9y4ydla84f3alnk3m3zwmdqfg9jsqgb8",
--    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.5.5-ce.0_amd64.deb/download.deb",
+-    "repo_hash": "1j5g0x7rxrdb39b12psjirsa3s0lhqgnxh0q3r22cgzgxv0332b8",
+-    "deb_hash": "193s1f7w9lcamqnmrc7c3klmybqqra7yr16x6ay0cznwcdgirisp",
+-    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.5.5-ee.0_amd64.deb/download.deb",
 +    "version": "11.6.0",
-+    "repo_hash": "1b3vn1s07c5j6cl9javdlixv3583vx54ag4rlalrj0z35a0zggkd",
-+    "deb_hash": "00lb3c41agcdqrdad77dw361y65kwzrfmjzcplzmpi3ign8wa2h4",
-+    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/stretch/gitlab-ce_11.6.0-ce.0_amd64.deb/download.deb",
++    "repo_hash": "0zaif61qf7y0r7sh3vdmxacvzw8hcgj8xhj69iy0jcxf508wbysh",
++    "deb_hash": "1ksdnfzfdb2qcvq60dhhxi5iab8bjvddfnjbs6zaw0m0ymdrnsxb",
++    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.6.0-ee.0_amd64.deb/download.deb",
      "owner": "gitlab-org",
-     "repo": "gitlab-ce",
--    "rev": "v11.5.5",
-+    "rev": "v11.6.0",
+     "repo": "gitlab-ee",
+-    "rev": "v11.5.5-ee",
++    "rev": "v11.6.0-ee",
      "passthru": {
 -      "GITALY_SERVER_VERSION": "0.129.0",
 +      "GITALY_SERVER_VERSION": "1.7.1",
@@ -47,12 +48,13 @@ index 1e0d5de0847e..e7cb8e2b2673 100644
 +      "GITLAB_SHELL_VERSION": "8.4.3",
 +      "GITLAB_WORKHORSE_VERSION": "7.6.0"
      }
-   },
-   "ee": {
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-index c7efa790cfd8..3d25195f9650 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile
+   }
+ }
+\ No newline at end of file
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
+index fc31db6278df..3e8c5112a39b 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile
 @@ -1,13 +1,17 @@
  # --- Special code for migrating to Rails 5.0 ---
  def rails5?
@@ -98,7 +100,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # Supported DBs
  gem 'mysql2', '~> 0.4.10', group: :mysql
-@@ -71,7 +82,7 @@ gem 'validates_hostname', '~> 1.0.6'
+@@ -74,7 +85,7 @@ gem 'validates_hostname', '~> 1.0.6'
  gem 'browser', '~> 2.5'
  
  # GPG
@@ -107,7 +109,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # LDAP Auth
  # GitLab fork with several improvements to original library. For full list of changes
-@@ -80,7 +91,7 @@ gem 'gitlab_omniauth-ldap', '~> 2.0.4', require: 'omniauth-ldap'
+@@ -83,7 +94,7 @@ gem 'gitlab_omniauth-ldap', '~> 2.0.4', require: 'omniauth-ldap'
  gem 'net-ldap'
  
  # API
@@ -116,7 +118,7 @@ index c7efa790cfd8..3d25195f9650 100644
  gem 'grape-entity', '~> 0.7.1'
  gem 'rack-cors', '~> 1.0.0', require: 'rack/cors'
  
-@@ -124,7 +135,7 @@ gem 'seed-fu', '~> 2.3.7'
+@@ -134,7 +145,7 @@ gem 'faraday_middleware-aws-signers-v4'
  # Markdown and HTML processing
  gem 'html-pipeline', '~> 2.8'
  gem 'deckar01-task_list', '2.0.0'
@@ -125,7 +127,7 @@ index c7efa790cfd8..3d25195f9650 100644
  gem 'github-markup', '~> 1.7.0', require: 'github/markup'
  gem 'redcarpet', '~> 3.4'
  gem 'commonmarker', '~> 0.17'
-@@ -133,7 +144,7 @@ gem 'rdoc', '~> 6.0'
+@@ -143,7 +154,7 @@ gem 'rdoc', '~> 6.0'
  gem 'org-ruby', '~> 0.9.12'
  gem 'creole', '~> 0.5.0'
  gem 'wikicloth', '0.8.1'
@@ -134,7 +136,7 @@ index c7efa790cfd8..3d25195f9650 100644
  gem 'asciidoctor-plantuml', '0.0.8'
  gem 'rouge', '~> 3.1'
  gem 'truncato', '~> 0.7.9'
-@@ -148,6 +159,8 @@ gem 'icalendar'
+@@ -158,6 +169,8 @@ gem 'icalendar'
  gem 'diffy', '~> 3.1.0'
  
  # Application server
@@ -143,7 +145,7 @@ index c7efa790cfd8..3d25195f9650 100644
  group :unicorn do
    gem 'unicorn', '~> 5.1.0'
    gem 'unicorn-worker-killer', '~> 0.4.4'
-@@ -168,6 +181,7 @@ gem 'acts-as-taggable-on', '~> 5.0'
+@@ -178,6 +191,7 @@ gem 'acts-as-taggable-on', '~> 5.0'
  gem 'sidekiq', '~> 5.2.1'
  gem 'sidekiq-cron', '~> 0.6.0'
  gem 'redis-namespace', '~> 1.6.0'
@@ -151,7 +153,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # Cron Parser
  gem 'rufus-scheduler', '~> 3.4'
-@@ -204,6 +218,9 @@ gem 'redis-rails', '~> 5.0.2'
+@@ -214,6 +228,9 @@ gem 'redis-rails', '~> 5.0.2'
  gem 'redis', '~> 3.2'
  gem 'connection_pool', '~> 2.0'
  
@@ -161,7 +163,7 @@ index c7efa790cfd8..3d25195f9650 100644
  # HipChat integration
  gem 'hipchat', '~> 1.5.0'
  
-@@ -220,13 +237,13 @@ gem 'slack-notifier', '~> 1.5.1'
+@@ -230,13 +247,13 @@ gem 'slack-notifier', '~> 1.5.1'
  gem 'hangouts-chat', '~> 0.0.5'
  
  # Asana integration
@@ -177,7 +179,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # Sanitize user input
  gem 'sanitize', '~> 4.6'
-@@ -247,6 +264,9 @@ gem 'ace-rails-ap', '~> 4.1.0'
+@@ -257,6 +274,9 @@ gem 'ace-rails-ap', '~> 4.1.0'
  # Detect and convert string character encoding
  gem 'charlock_holmes', '~> 0.7.5'
  
@@ -187,7 +189,7 @@ index c7efa790cfd8..3d25195f9650 100644
  # Faster blank
  gem 'fast_blank'
  
-@@ -282,7 +302,7 @@ gem 'gettext_i18n_rails', '~> 1.8.0'
+@@ -294,7 +314,7 @@ gem 'gettext_i18n_rails', '~> 1.8.0'
  gem 'gettext_i18n_rails_js', '~> 1.3'
  gem 'gettext', '~> 3.2.2', require: false, group: :development
  
@@ -196,7 +198,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # Perf bar
  gem 'peek', '~> 1.0.1'
-@@ -291,7 +311,6 @@ gem 'peek-mysql2', '~> 1.1.0', group: :mysql
+@@ -303,7 +323,6 @@ gem 'peek-mysql2', '~> 1.1.0', group: :mysql
  gem 'peek-pg', '~> 1.3.0', group: :postgres
  gem 'peek-rblineprof', '~> 0.2.0'
  gem 'peek-redis', '~> 1.2.0'
@@ -204,7 +206,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
  # Metrics
  group :metrics do
-@@ -311,8 +330,8 @@ group :development do
+@@ -323,8 +342,8 @@ group :development do
    gem 'rblineprof', '~> 0.3.6', platform: :mri, require: false
  
    # Better errors handler
@@ -215,7 +217,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
    # thin instead webrick
    gem 'thin', '~> 1.7.0'
-@@ -339,7 +358,7 @@ group :development, :test do
+@@ -351,7 +370,7 @@ group :development, :test do
    gem 'minitest', '~> 5.7.0'
  
    # Generate Fake data
@@ -224,7 +226,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
    gem 'capybara', '~> 2.15'
    gem 'capybara-screenshot', '~> 1.0.0'
-@@ -354,14 +373,14 @@ group :development, :test do
+@@ -366,14 +385,14 @@ group :development, :test do
    gem 'rubocop-rspec', '~> 1.22.1'
  
    gem 'scss_lint', '~> 0.56.0', require: false
@@ -241,7 +243,7 @@ index c7efa790cfd8..3d25195f9650 100644
  
    gem 'activerecord_sane_schema_dumper', gem_versions['activerecord_sane_schema_dumper']
  
-@@ -380,7 +399,7 @@ group :test do
+@@ -392,7 +411,7 @@ group :test do
    gem 'rails-controller-testing' if rails5? # Rails5 only gem.
    gem 'test_after_commit', '~> 1.1' unless rails5? # Remove this gem when migrated to rails 5.0. It's been integrated to rails 5.0.
    gem 'sham_rack', '~> 1.3.6'
@@ -250,7 +252,7 @@ index c7efa790cfd8..3d25195f9650 100644
    gem 'test-prof', '~> 0.2.5'
    gem 'rspec_junit_formatter'
  end
-@@ -416,7 +435,7 @@ group :ed25519 do
+@@ -431,7 +450,7 @@ group :ed25519 do
  end
  
  # Gitaly GRPC client
@@ -259,10 +261,10 @@ index c7efa790cfd8..3d25195f9650 100644
  gem 'grpc', '~> 1.15.0'
  
  gem 'google-protobuf', '~> 3.6'
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-index 50e3ddef1e1d..7bc8fdbcb09b 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/Gemfile.lock
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
+index 42b6f0cbc48e..f6ced99bece5 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/Gemfile.lock
 @@ -4,41 +4,44 @@ GEM
      RedCloth (4.3.2)
      abstract_type (0.0.7)
@@ -354,7 +356,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      asciidoctor-plantuml (0.0.8)
        asciidoctor (~> 1.5)
      ast (2.4.0)
-@@ -70,16 +73,17 @@ GEM
+@@ -78,16 +81,17 @@ GEM
        thread_safe (~> 0.3, >= 0.3.1)
      babosa (1.0.2)
      base32 (0.3.2)
@@ -376,7 +378,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        debug_inspector (>= 0.0.1)
      bootsnap (1.3.2)
        msgpack (~> 1.0)
-@@ -125,9 +129,9 @@ GEM
+@@ -133,9 +137,9 @@ GEM
      concord (0.1.5)
        adamantium (~> 0.2.0)
        equalizer (~> 0.0.9)
@@ -389,7 +391,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      connection_pool (2.2.2)
      crack (0.4.3)
        safe_yaml (~> 1.0.0)
-@@ -137,14 +141,12 @@ GEM
+@@ -145,14 +149,12 @@ GEM
        addressable
      daemons (1.2.6)
      database_cleaner (1.5.3)
@@ -405,7 +407,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      descendants_tracker (0.0.4)
        thread_safe (~> 0.3, >= 0.3.1)
      device_detector (1.0.0)
-@@ -162,6 +164,8 @@ GEM
+@@ -170,6 +172,8 @@ GEM
        rotp (~> 2.0)
      diff-lcs (1.3)
      diffy (3.1.0)
@@ -414,7 +416,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      docile (1.1.5)
      domain_name (0.5.20180417)
        unf (>= 0.0.5, < 1.0.0)
-@@ -178,8 +182,9 @@ GEM
+@@ -199,8 +203,9 @@ GEM
        mail (~> 2.7)
      encryptor (3.0.0)
      equalizer (0.0.11)
@@ -425,7 +427,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      et-orbi (1.0.3)
        tzinfo
      eventmachine (1.2.7)
-@@ -200,7 +205,7 @@ GEM
+@@ -224,7 +229,7 @@ GEM
        multi_json
      fast_blank (1.0.0)
      fast_gettext (1.6.0)
@@ -434,7 +436,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      ffi (1.9.25)
      flipper (0.13.0)
      flipper-active_record (0.13.0)
-@@ -269,11 +274,13 @@ GEM
+@@ -293,12 +298,14 @@ GEM
        gettext_i18n_rails (>= 0.7.1)
        po_to_json (>= 1.0.0)
        rails (>= 3.2.0)
@@ -442,16 +444,17 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
 +    gitaly-proto (1.3.0)
        grpc (~> 1.0)
      github-markup (1.7.0)
--    gitlab-markup (1.6.4)
--    gitlab-sidekiq-fetcher (0.3.0)
 +    gitlab-default_value_for (3.1.1)
 +      activerecord (>= 3.2.0, < 6.0)
+     gitlab-license (1.0.0)
+-    gitlab-markup (1.6.4)
+-    gitlab-sidekiq-fetcher (0.3.0)
 +    gitlab-markup (1.6.5)
 +    gitlab-sidekiq-fetcher (0.1.0)
        sidekiq (~> 5)
      gitlab-styles (2.4.1)
        rubocop (~> 0.54.0)
-@@ -307,8 +314,8 @@ GEM
+@@ -332,8 +339,8 @@ GEM
        multi_json (~> 1.11)
        os (>= 0.9, < 2.0)
        signet (~> 0.7)
@@ -462,7 +465,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      grape (1.1.0)
        activesupport
        builder
-@@ -335,11 +342,11 @@ GEM
+@@ -362,11 +369,11 @@ GEM
      haml (5.0.4)
        temple (>= 0.8.0)
        tilt
@@ -476,7 +479,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        sysexits (~> 1.1)
      hamlit (2.8.8)
        temple (>= 0.8.0)
-@@ -361,20 +368,20 @@ GEM
+@@ -388,20 +395,20 @@ GEM
      html2text (0.2.0)
        nokogiri (~> 1.6)
      htmlentities (4.3.4)
@@ -501,7 +504,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        concurrent-ruby (~> 1.0)
      icalendar (2.4.1)
      ice_nine (0.11.2)
-@@ -410,10 +417,10 @@ GEM
+@@ -438,10 +445,10 @@ GEM
        kaminari-core (= 1.0.1)
      kaminari-core (1.0.1)
      kgio (2.10.0)
@@ -515,7 +518,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        recursive-open-struct (~> 1.0, >= 1.0.4)
        rest-client (~> 2.0)
      launchy (2.4.3)
-@@ -439,7 +446,7 @@ GEM
+@@ -467,7 +474,7 @@ GEM
        activesupport (>= 4)
        railties (>= 4)
        request_store (~> 1.0)
@@ -524,7 +527,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        crass (~> 1.0.2)
        nokogiri (>= 1.5.9)
      mail (2.7.0)
-@@ -448,11 +455,11 @@ GEM
+@@ -476,11 +483,11 @@ GEM
      memoist (0.16.0)
      memoizable (0.4.2)
        thread_safe (~> 0.3, >= 0.3.1)
@@ -540,12 +543,13 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      mini_magick (4.8.0)
      mini_mime (1.0.1)
      mini_portile2 (2.3.0)
-@@ -465,10 +472,12 @@ GEM
+@@ -493,11 +500,13 @@ GEM
      mustermann-grape (1.0.0)
        mustermann (~> 1.0.0)
      mysql2 (0.4.10)
 +    nakayoshi_fork (0.0.4)
      net-ldap (0.16.0)
+     net-ntp (2.1.3)
      net-ssh (5.0.1)
      netrc (0.11.0)
 -    nokogiri (1.8.4)
@@ -554,7 +558,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        mini_portile2 (~> 2.3.0)
      nokogumbo (1.5.0)
        nokogiri
-@@ -596,7 +605,7 @@ GEM
+@@ -625,7 +634,7 @@ GEM
        get_process_mem (~> 0.2)
        puma (>= 2.7, < 4)
      pyu-ruby-sasl (0.0.3.3)
@@ -563,7 +567,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      rack-accept (0.4.5)
        rack (>= 0.4)
      rack-attack (4.4.1)
-@@ -608,37 +617,42 @@ GEM
+@@ -637,37 +646,42 @@ GEM
        httpclient (>= 2.4)
        multi_json (>= 1.3.6)
        rack (>= 1.1)
@@ -628,7 +632,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        rake (>= 0.8.7)
        thor (>= 0.18.1, < 2.0)
      rainbow (3.0.0)
-@@ -676,7 +690,7 @@ GEM
+@@ -705,7 +719,7 @@ GEM
        redis-actionpack (>= 5.0, < 6)
        redis-activesupport (>= 5.0, < 6)
        redis-store (>= 1.2, < 2)
@@ -637,7 +641,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        redis (>= 2.2, < 5)
      regexp_parser (0.5.0)
      representable (3.0.4)
-@@ -711,8 +725,8 @@ GEM
+@@ -740,8 +754,8 @@ GEM
      rspec-mocks (3.7.0)
        diff-lcs (>= 1.2.0, < 2.0)
        rspec-support (~> 3.7.0)
@@ -648,7 +652,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        parser
        proc_to_ast
        rspec (>= 2.13, < 4)
-@@ -729,8 +743,7 @@ GEM
+@@ -758,8 +772,7 @@ GEM
        rspec-core
      rspec-set (0.1.3)
      rspec-support (3.7.1)
@@ -658,7 +662,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        rspec-core (>= 2, < 4, != 2.12.0)
      rspec_profiling (0.0.5)
        activerecord
-@@ -756,8 +769,8 @@ GEM
+@@ -785,8 +798,8 @@ GEM
      ruby-progressbar (1.9.0)
      ruby-saml (1.7.2)
        nokogiri (>= 1.5.10)
@@ -669,7 +673,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      rubyntlm (0.6.2)
      rubypants (0.2.0)
      rubyzip (1.2.2)
-@@ -794,15 +807,15 @@ GEM
+@@ -823,15 +836,15 @@ GEM
      selenium-webdriver (3.12.0)
        childprocess (~> 0.5)
        rubyzip (~> 1.2)
@@ -688,7 +692,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        connection_pool (~> 2.2, >= 2.2.2)
        rack-protection (>= 1.5.0)
        redis (>= 3.3.5, < 5)
-@@ -847,8 +860,6 @@ GEM
+@@ -876,8 +889,6 @@ GEM
      sysexits (1.2.0)
      temple (0.8.0)
      test-prof (0.2.5)
@@ -697,7 +701,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      text (1.3.1)
      thin (1.7.2)
        daemons (~> 1.0, >= 1.0.9)
-@@ -885,7 +896,7 @@ GEM
+@@ -914,7 +925,7 @@ GEM
        get_process_mem (~> 0)
        unicorn (>= 4, < 6)
      uniform_notifier (1.10.0)
@@ -706,7 +710,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
        abstract_type (~> 0.0.7)
        adamantium (~> 0.2.0)
        concord (~> 0.1.5)
-@@ -911,6 +922,9 @@ GEM
+@@ -940,6 +951,9 @@ GEM
        hashdiff
      webpack-rails (0.9.11)
        railties (>= 3.2.0)
@@ -716,7 +720,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
      wikicloth (0.8.1)
        builder
        expression_parser
-@@ -926,22 +940,22 @@ PLATFORMS
+@@ -955,23 +969,23 @@ PLATFORMS
  DEPENDENCIES
    RedCloth (~> 4.3.2)
    ace-rails-ap (~> 4.1.0)
@@ -732,6 +736,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    asciidoctor-plantuml (= 0.0.8)
    attr_encrypted (~> 3.1.0)
    awesome_print
+   aws-sdk
    babosa (~> 1.0.2)
    base32 (~> 0.3.0)
 -  batch-loader (~> 1.2.1)
@@ -745,7 +750,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    bootsnap (~> 1.3)
    bootstrap_form (~> 2.7.0)
    brakeman (~> 4.2)
-@@ -955,16 +969,16 @@ DEPENDENCIES
+@@ -985,16 +999,16 @@ DEPENDENCIES
    chronic (~> 0.10.2)
    chronic_duration (~> 0.10.6)
    commonmarker (~> 0.17)
@@ -764,25 +769,26 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    doorkeeper (~> 4.3)
    doorkeeper-openid_connect (~> 1.5)
    ed25519 (~> 1.2)
-@@ -974,7 +988,7 @@ DEPENDENCIES
-   factory_bot_rails (~> 4.8.2)
+@@ -1008,7 +1022,7 @@ DEPENDENCIES
    faraday (~> 0.12)
+   faraday_middleware-aws-signers-v4
    fast_blank
 -  ffaker (~> 2.4)
 +  ffaker (~> 2.10)
    flipper (~> 0.13.0)
    flipper-active_record (~> 0.13.0)
    flipper-active_support_cache_store (~> 0.13.0)
-@@ -993,24 +1007,25 @@ DEPENDENCIES
+@@ -1027,18 +1041,19 @@ DEPENDENCIES
    gettext (~> 3.2.2)
    gettext_i18n_rails (~> 1.8.0)
    gettext_i18n_rails_js (~> 1.3)
 -  gitaly-proto (~> 0.123.0)
 +  gitaly-proto (~> 1.3.0)
    github-markup (~> 1.7.0)
++  gitlab-default_value_for (~> 3.1.1)
+   gitlab-license (~> 1.0)
 -  gitlab-markup (~> 1.6.4)
 -  gitlab-sidekiq-fetcher
-+  gitlab-default_value_for (~> 3.1.1)
 +  gitlab-markup (~> 1.6.5)
 +  gitlab-sidekiq-fetcher (~> 0.1.0)
    gitlab-styles (~> 2.4)
@@ -797,15 +803,16 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    grape-entity (~> 0.7.1)
    grape-path-helpers (~> 1.0)
    grape_logging (~> 1.7)
-   graphiql-rails (~> 1.4.10)
+@@ -1046,7 +1061,7 @@ DEPENDENCIES
    graphql (~> 1.8.0)
    grpc (~> 1.15.0)
+   gssapi
 -  haml_lint (~> 0.26.0)
 +  haml_lint (~> 0.28.0)
    hamlit (~> 2.8.8)
    hangouts-chat (~> 0.0.5)
    hashie-forbidden_attributes
-@@ -1027,8 +1042,8 @@ DEPENDENCIES
+@@ -1063,8 +1078,8 @@ DEPENDENCIES
    json-schema (~> 2.8.0)
    jwt (~> 1.5.6)
    kaminari (~> 1.0)
@@ -816,7 +823,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    letter_opener_web (~> 1.3.0)
    license_finder (~> 5.4)
    licensee (~> 8.9)
-@@ -1036,9 +1051,11 @@ DEPENDENCIES
+@@ -1072,9 +1087,11 @@ DEPENDENCIES
    loofah (~> 2.2)
    mail_room (~> 0.9.1)
    method_source (~> 0.8)
@@ -826,9 +833,9 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    mysql2 (~> 0.4.10)
 +  nakayoshi_fork (~> 0.0.4)
    net-ldap
+   net-ntp
    net-ssh (~> 5.0)
-   nokogiri (~> 1.8.2)
-@@ -1073,13 +1090,15 @@ DEPENDENCIES
+@@ -1110,13 +1127,15 @@ DEPENDENCIES
    pry-rails (~> 0.3.4)
    puma (~> 3.12)
    puma_worker_killer
@@ -846,7 +853,7 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    rainbow (~> 3.0)
    raindrops (~> 0.18)
    rblineprof (~> 0.3.6)
-@@ -1132,7 +1151,6 @@ DEPENDENCIES
+@@ -1169,7 +1188,6 @@ DEPENDENCIES
    state_machines-activerecord (~> 0.5.1)
    sys-filesystem (~> 1.1.6)
    test-prof (~> 0.2.5)
@@ -854,10 +861,10 @@ index 50e3ddef1e1d..7bc8fdbcb09b 100644
    thin (~> 1.7.0)
    timecop (~> 0.8.0)
    toml-rb (~> 1.0.0)
-diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-index 9a3944d6feab..fc40ae8cb27c 100644
---- a/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
-+++ b/pkgs/applications/version-management/gitlab/rubyEnv-ce/gemset.nix
+diff --git a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
+index 460698bbb44a..f85528bb52e7 100644
+--- a/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
++++ b/pkgs/applications/version-management/gitlab/rubyEnv-ee/gemset.nix
 @@ -15,77 +15,86 @@
      };
      version = "4.1.2";
@@ -997,7 +1004,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    asciidoctor-plantuml = {
      dependencies = ["asciidoctor"];
-@@ -233,10 +242,10 @@
+@@ -268,10 +277,10 @@
    batch-loader = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1010,7 +1017,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    bcrypt = {
      source = {
-@@ -263,13 +272,13 @@
+@@ -298,13 +307,13 @@
      version = "2.3.0";
    };
    better_errors = {
@@ -1027,7 +1034,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    bindata = {
      source = {
-@@ -279,14 +288,22 @@
+@@ -314,14 +323,22 @@
      };
      version = "2.4.3";
    };
@@ -1052,7 +1059,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    bootsnap = {
      dependencies = ["msgpack"];
-@@ -478,19 +495,19 @@
+@@ -513,19 +530,19 @@
    concurrent-ruby = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1076,7 +1083,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    connection_pool = {
      source = {
-@@ -553,10 +570,10 @@
+@@ -588,10 +605,10 @@
    debug_inspector = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1089,7 +1096,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    debugger-ruby_core_source = {
      source = {
-@@ -591,15 +608,6 @@
+@@ -626,15 +643,6 @@
      };
      version = "0.1.0";
    };
@@ -1105,7 +1112,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    descendants_tracker = {
      dependencies = ["thread_safe"];
      source = {
-@@ -651,6 +659,15 @@
+@@ -686,6 +694,15 @@
      };
      version = "3.1.0";
    };
@@ -1121,7 +1128,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    docile = {
      source = {
        remotes = ["https://rubygems.org"];
-@@ -727,6 +744,14 @@
+@@ -806,6 +823,14 @@
      };
      version = "0.0.11";
    };
@@ -1136,7 +1143,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    erubis = {
      source = {
        remotes = ["https://rubygems.org"];
-@@ -738,10 +763,10 @@
+@@ -817,10 +842,10 @@
    escape_utils = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1149,7 +1156,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    et-orbi = {
      dependencies = ["tzinfo"];
-@@ -848,10 +873,10 @@
+@@ -936,10 +961,10 @@
    ffaker = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1162,7 +1169,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    ffi = {
      source = {
-@@ -1060,10 +1085,10 @@
+@@ -1148,10 +1173,10 @@
      dependencies = ["grpc"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1175,7 +1182,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    github-markup = {
      source = {
-@@ -1073,22 +1098,31 @@
+@@ -1161,6 +1186,15 @@
      };
      version = "1.7.0";
    };
@@ -1188,6 +1195,10 @@ index 9a3944d6feab..fc40ae8cb27c 100644
 +    };
 +    version = "3.1.1";
 +  };
+   gitlab-license = {
+     source = {
+       remotes = ["https://rubygems.org"];
+@@ -1172,19 +1206,19 @@
    gitlab-markup = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1211,7 +1222,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    gitlab-styles = {
      dependencies = ["rubocop" "rubocop-gitlab-security" "rubocop-rspec"];
-@@ -1165,10 +1199,10 @@
+@@ -1261,10 +1295,10 @@
      dependencies = ["mini_portile2"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1224,7 +1235,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    grape = {
      dependencies = ["activesupport" "builder" "mustermann-grape" "rack" "rack-accept" "virtus"];
-@@ -1245,10 +1279,10 @@
+@@ -1350,10 +1384,10 @@
      dependencies = ["haml" "rainbow" "rake" "rubocop" "sysexits"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1237,7 +1248,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    hamlit = {
      dependencies = ["temple" "thor" "tilt"];
-@@ -1340,10 +1374,10 @@
+@@ -1445,10 +1479,10 @@
      dependencies = ["addressable" "http-cookie" "http-form_data" "http_parser.rb"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1250,7 +1261,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    http-cookie = {
      dependencies = ["domain_name"];
-@@ -1357,10 +1391,10 @@
+@@ -1462,10 +1496,10 @@
    http-form_data = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1263,7 +1274,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    "http_parser.rb" = {
      source = {
-@@ -1391,10 +1425,10 @@
+@@ -1496,10 +1530,10 @@
      dependencies = ["concurrent-ruby"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1276,7 +1287,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    icalendar = {
      source = {
-@@ -1536,19 +1570,19 @@
+@@ -1649,19 +1683,19 @@
      dependencies = ["rake"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1300,7 +1311,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    launchy = {
      dependencies = ["addressable"];
-@@ -1616,10 +1650,10 @@
+@@ -1729,10 +1763,10 @@
      dependencies = ["crass" "nokogiri"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1313,7 +1324,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    mail = {
      dependencies = ["mini_mime"];
-@@ -1658,35 +1692,35 @@
+@@ -1771,35 +1805,35 @@
    method_source = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1357,7 +1368,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    mini_magick = {
      source = {
-@@ -1777,6 +1811,14 @@
+@@ -1890,6 +1924,14 @@
      };
      version = "0.4.10";
    };
@@ -1372,7 +1383,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    net-ldap = {
      source = {
        remotes = ["https://rubygems.org"];
-@@ -1801,14 +1843,22 @@
+@@ -1922,14 +1964,22 @@
      };
      version = "0.11.0";
    };
@@ -1397,7 +1408,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    nokogumbo = {
      dependencies = ["nokogiri"];
-@@ -2250,10 +2300,10 @@
+@@ -2371,10 +2421,10 @@
    rack = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1410,7 +1421,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rack-accept = {
      dependencies = ["rack"];
-@@ -2294,10 +2344,10 @@
+@@ -2415,10 +2465,10 @@
      dependencies = ["rack"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1423,7 +1434,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rack-proxy = {
      dependencies = ["rack"];
-@@ -2318,13 +2368,22 @@
+@@ -2439,13 +2489,22 @@
      version = "0.6.3";
    };
    rails = {
@@ -1449,7 +1460,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rails-deprecated_sanitizer = {
      dependencies = ["activesupport"];
-@@ -2336,13 +2395,13 @@
+@@ -2457,13 +2516,13 @@
      version = "1.0.3";
    };
    rails-dom-testing = {
@@ -1466,7 +1477,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rails-html-sanitizer = {
      dependencies = ["loofah"];
-@@ -2357,19 +2416,19 @@
+@@ -2478,19 +2537,19 @@
      dependencies = ["i18n" "railties"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1491,7 +1502,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rainbow = {
      source = {
-@@ -2536,10 +2595,10 @@
+@@ -2657,10 +2716,10 @@
      dependencies = ["redis"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1504,7 +1515,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    regexp_parser = {
      source = {
-@@ -2671,13 +2730,13 @@
+@@ -2792,13 +2851,13 @@
      version = "3.7.0";
    };
    rspec-parameterized = {
@@ -1521,7 +1532,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rspec-rails = {
      dependencies = ["actionpack" "activesupport" "railties" "rspec-core" "rspec-expectations" "rspec-mocks" "rspec-support"];
-@@ -2714,13 +2773,13 @@
+@@ -2835,13 +2894,13 @@
      version = "3.7.1";
    };
    rspec_junit_formatter = {
@@ -1538,7 +1549,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rspec_profiling = {
      dependencies = ["activerecord" "pg" "rails" "sqlite3"];
-@@ -2805,10 +2864,10 @@
+@@ -2926,10 +2985,10 @@
      dependencies = ["sexp_processor"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1551,7 +1562,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    rubyntlm = {
      source = {
-@@ -2944,10 +3003,10 @@
+@@ -3065,10 +3124,10 @@
      dependencies = ["faraday"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1564,7 +1575,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    settingslogic = {
      source = {
-@@ -2960,10 +3019,10 @@
+@@ -3081,10 +3140,10 @@
    sexp_processor = {
      source = {
        remotes = ["https://rubygems.org"];
@@ -1577,7 +1588,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    sham_rack = {
      dependencies = ["rack"];
-@@ -2987,10 +3046,10 @@
+@@ -3108,10 +3167,10 @@
      dependencies = ["connection_pool" "rack-protection" "redis"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1590,7 +1601,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    sidekiq-cron = {
      dependencies = ["rufus-scheduler" "sidekiq"];
-@@ -3162,15 +3221,6 @@
+@@ -3283,15 +3342,6 @@
      };
      version = "0.2.5";
    };
@@ -1606,7 +1617,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    text = {
      source = {
        remotes = ["https://rubygems.org"];
-@@ -3352,10 +3402,10 @@
+@@ -3473,10 +3523,10 @@
      dependencies = ["abstract_type" "adamantium" "concord" "diff-lcs" "equalizer" "parser" "procto"];
      source = {
        remotes = ["https://rubygems.org"];
@@ -1619,7 +1630,7 @@ index 9a3944d6feab..fc40ae8cb27c 100644
    };
    validates_hostname = {
      dependencies = ["activerecord" "activesupport"];
-@@ -3418,6 +3468,23 @@
+@@ -3539,6 +3589,23 @@
      };
      version = "0.9.11";
    };
