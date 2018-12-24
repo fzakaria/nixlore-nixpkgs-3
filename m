@@ -1,89 +1,279 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] graphite-web: use django-2.0
-Date: Mon, 24 Dec 2018 23:36:50 +0000
-Message-ID: <52799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] graphite-web: use django-2.0
+Date: Mon, 24 Dec 2018 23:36:51 +0000
+Message-ID: <52799.patch.3d146016c18d@nixpkgs.nixlore.dev>
+In-Reply-To: <52799@nixpkgs.nixlore.dev>
+References: <52799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52799/commits/3d146016c18d63a84c8747896882c3ab5f7069f0
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Don't merge yet, this is WIP!**
-
-###### Motivation for this change
-
-`graphite-web` uses `django-1.8` which is EOL (see: https://github.com/NixOS/nixpkgs/issues/52679). This PR is WIP on upgrading `graphite-web` to `django-2.0`.
-
-###### Things done
-
-The graphite test still fails with the following errors:
-```
-$ nix-build nixos/release.nix -A tests.graphite.x86_64-linux
-...
-one# [    6.895737] waitress-serve[833]: Fatal Python error: initsite: Failed to import the site module
-one# [    6.905333] waitress-serve[833]: Traceback (most recent call last):
-one# [    6.906536] waitress-serve[833]:   File "/nix/store/xayy7lwmdzw6n3mc77gmzna0kjy9ijih-python-2.7.15-env/lib/python2.7/site-packages/site.py", line 73, in <module>
-one# [    6.912432] waitress-serve[833]:     __boot()
-one# [    6.920091] waitress-serve[833]:   File "/nix/store/xayy7lwmdzw6n3mc77gmzna0kjy9ijih-python-2.7.15-env/lib/python2.7/site-packages/site.py", line 26, in __boot
-one# [    6.926912] waitress-serve[833]:     import imp  # Avoid import loop in Python 3
-one# [    6.930116] waitress-serve[833]:   File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/imp.py", line 27, in <module>
-one# [    6.933937] waitress-serve[833]:     import tokenize
-one# [    6.936721] waitress-serve[833]:   File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/tokenize.py", line 33, in <module>
-one# [    6.939588] waitress-serve[833]:     import re
-one# [    6.941482] waitress-serve[833]:   File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/re.py", line 143, in <module>
-one# [    6.944112] waitress-serve[833]:     class RegexFlag(enum.IntFlag):
-one# [    6.946966] waitress-serve[833]: AttributeError: module 'enum' has no attribute 'IntFlag'
-...
-one# [    8.431924] twistd[824]: /nix/store/vg1295z6rm414zs82w43kbn7j1w7x7ky-python2.7-Twisted-18.9.0/bin/twistd: Unknown command: carbon-cache
-...
-one# [    8.841970] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]: Could not import  graphite_local_settings, using defaults!
-...
-one# [   14.738893] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]: Copying '/nix/store/10d3rlsfjqd9wfr3pzy76yb9a9pmbh58-python3.7-graphite-web-1.1.5/webapp/content/css/dashboard-white.css'
-one# [   14.751132] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]: Traceback (most recent call last):
-one# [   14.752829] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/zq1b8rsi84zvqdb4hz55fcd6998v4c16-python3.7-Django-2.0.9/bin/..django-admin.py-wrapped-wrapped", line 7, in <module>
-one# [   14.760313] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     management.execute_from_command_line()
-one# [   14.762681] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/management/__init__.py", line 371, in execute_from_command_line
-one# [   14.767967] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     utility.execute()
-one# [   14.776164] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/management/__init__.py", line 365, in execute
-one# [   14.784284] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     self.fetch_command(subcommand).run_from_argv(self.argv)
-one# [   14.786918] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/management/base.py", line 288, in run_from_argv
-one# [   14.794391] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     self.execute(*args, **cmd_options)
-one# [   14.798830] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/management/base.py", line 335, in execute
-one# [   14.803147] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     output = self.handle(*args, **options)
-one# [   14.812308] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/contrib/staticfiles/management/commands/collectstatic.py", line 189, in handle
-one# [   14.821309] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     collected = self.collect()
-one# [   14.824616] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/contrib/staticfiles/management/commands/collectstatic.py", line 114, in collect
-one# [   14.832197] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     handler(path, prefixed_path, storage)
-one# [   14.837422] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/contrib/staticfiles/management/commands/collectstatic.py", line 354, in copy_file
-one# [   14.843898] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     self.storage.save(prefixed_path, source_file)
-one# [   14.848272] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/files/storage.py", line 49, in save
-one# [   14.858343] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     return self._save(name, content)
-one# [   14.860681] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/django/core/files/storage.py", line 236, in _save
-one# [   14.870400] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     os.makedirs(directory)
-one# [   14.872156] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/os.py", line 211, in makedirs
-one# [   14.876310] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     makedirs(head, exist_ok=exist_ok)
-one# [   14.882180] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:   File "/nix/store/9vcy8i7mcwmcp486krc22v7851spcdqj-python3-3.7.1/lib/python3.7/os.py", line 221, in makedirs
-one# [   14.886159] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]:     mkdir(name, mode)
-one# [   14.889284] z6glijz8wpf06x1s040gx4zaljprdbzc-unit-script-graphiteWeb-pre-start[806]: OSError: [Errno 30] Read-only file system: '/nix/store/yy16rzxsmp6bzmc16n00ksqfndpcm5hn-python3-3.7.1-env/lib/python3.7/site-packages/opt/graphite/static'
-...
-error: unit ‘graphiteWeb.service’ reached state ‘failed’
-```
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../modules/services/monitoring/graphite.nix  | 32 +++++++++----------
+ .../python-modules/carbon/default.nix         |  6 ++--
+ .../development/python-modules/django/1_8.nix | 30 -----------------
+ .../python-modules/graphite-web/default.nix   | 17 ++++++----
+ .../waitress-django/default.nix               |  4 +--
+ pkgs/top-level/python-packages.nix            | 12 +++----
+ 6 files changed, 35 insertions(+), 66 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django/1_8.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52799
-base-commit: 18a5e8c36b2681f5fc4aecd79f4cc723365d2d94
+diff --git a/nixos/modules/services/monitoring/graphite.nix b/nixos/modules/services/monitoring/graphite.nix
+index cdc98b407e90..4551a86bc73d 100644
+--- a/nixos/modules/services/monitoring/graphite.nix
++++ b/nixos/modules/services/monitoring/graphite.nix
+@@ -60,7 +60,7 @@ let
+   carbonEnv = {
+     PYTHONPATH = let
+       cenv = pkgs.python.buildEnv.override {
+-        extraLibs = [ pkgs.python27Packages.carbon ];
++        extraLibs = [ pkgs.python3Packages.carbon ];
+       };
+       cenvPack =  "${cenv}/${pkgs.python.sitePackages}";
+     # opt/graphite/lib contains twisted.plugins.carbon-cache
+@@ -130,7 +130,7 @@ in {
+       finders = mkOption {
+         description = "List of finder plugins to load.";
+         default = [];
+-        example = literalExample "[ pkgs.python27Packages.influxgraph ]";
++        example = literalExample "[ pkgs.python3Packages.influxgraph ]";
+         type = types.listOf types.package;
+       };
+ 
+@@ -157,8 +157,8 @@ in {
+ 
+       package = mkOption {
+         description = "Package to use for graphite api.";
+-        default = pkgs.python27Packages.graphite_api;
+-        defaultText = "pkgs.python27Packages.graphite_api";
++        default = pkgs.python3Packages.graphite_api;
++        defaultText = "pkgs.python3Packages.graphite_api";
+         type = types.package;
+       };
+ 
+@@ -460,13 +460,13 @@ in {
+     })
+ 
+     (mkIf cfg.web.enable (let
+-      python27' = pkgs.python27.override {
++      python3' = pkgs.python3.override {
+         packageOverrides = self: super: {
+-          django = self.django_1_8;
+-          django_tagging = self.django_tagging_0_4_3;
++          django = self.django_2_0;
++          django_tagging = self.django_tagging_0_4_6;
+         };
+       };
+-      pythonPackages = python27'.pkgs;
++      pythonPackages = python3'.pkgs;
+     in {
+       systemd.services.graphiteWeb = {
+         description = "Graphite Web Interface";
+@@ -475,19 +475,19 @@ in {
+         path = [ pkgs.perl ];
+         environment = {
+           PYTHONPATH = let
+-              penv = pkgs.python.buildEnv.override {
++              penv = python3'.buildEnv.override {
+                 extraLibs = [
+                   pythonPackages.graphite-web
+-                  pythonPackages.pysqlite
++                  # TODO: do we need this? pythonPackages.pysqlite
+                 ];
+               };
+-              penvPack = "${penv}/${pkgs.python.sitePackages}";
++              penvPack = "${penv}/${python3'.sitePackages}";
+             in concatStringsSep ":" [
+                  "${graphiteLocalSettingsDir}"
+                  "${penvPack}/opt/graphite/webapp"
+                  "${penvPack}"
+                  # explicitly adding pycairo in path because it cannot be imported via buildEnv
+-                 "${pkgs.pythonPackages.pycairo}/${pkgs.python.sitePackages}"
++                 "${pythonPackages.pycairo}/${python3'.sitePackages}"
+                ];
+           DJANGO_SETTINGS_MODULE = "graphite.settings";
+           GRAPHITE_CONF_DIR = configDir;
+@@ -496,7 +496,7 @@ in {
+         };
+         serviceConfig = {
+           ExecStart = ''
+-            ${pkgs.python27Packages.waitress-django}/bin/waitress-serve-django \
++            ${pythonPackages.waitress-django}/bin/waitress-serve-django \
+               --host=${cfg.web.listenAddress} --port=${toString cfg.web.port}
+           '';
+           User = "graphite";
+@@ -508,7 +508,7 @@ in {
+             mkdir -p ${dataDir}/{whisper/,log/webapp/}
+             chmod 0700 ${dataDir}/{whisper/,log/webapp/}
+ 
+-            ${pkgs.pythonPackages.django_1_8}/bin/django-admin.py migrate --noinput
++            ${pythonPackages.django_2_0}/bin/django-admin.py migrate --noinput
+ 
+             chown -R graphite:graphite ${dataDir}
+ 
+@@ -518,7 +518,7 @@ in {
+           # Only collect static files when graphite_web changes.
+           if ! [ "${dataDir}/current_graphite_web" -ef "${pythonPackages.graphite-web}" ]; then
+             mkdir -p ${staticDir}
+-            ${pkgs.pythonPackages.django_1_8}/bin/django-admin.py collectstatic  --noinput --clear
++            ${pythonPackages.django_2_0}/bin/django-admin.py collectstatic  --noinput --clear
+             chown -R graphite:graphite ${staticDir}
+             ln -sfT "${pythonPackages.graphite-web}" "${dataDir}/current_graphite_web"
+           fi
+@@ -544,7 +544,7 @@ in {
+         };
+         serviceConfig = {
+           ExecStart = ''
+-            ${pkgs.python27Packages.waitress}/bin/waitress-serve \
++            ${pkgs.python3Packages.waitress}/bin/waitress-serve \
+             --host=${cfg.api.listenAddress} --port=${toString cfg.api.port} \
+             graphite_api.app:app
+           '';
+diff --git a/pkgs/development/python-modules/carbon/default.nix b/pkgs/development/python-modules/carbon/default.nix
+index 0398782900d5..d5c754a4a0f1 100644
+--- a/pkgs/development/python-modules/carbon/default.nix
++++ b/pkgs/development/python-modules/carbon/default.nix
+@@ -4,13 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "carbon";
+-  version = "1.1.4";
+-
+-  disabled = isPy3k;
++  version = "1.1.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1b70e34ac0f0bd32a03ee14eaf1ed2c857e208984fc9761f59a95c21c5264513";
++    sha256 = "0nyg9xmqbnyr35c1x0fcic2pwr9sv273ansbnzyji9ly79ar10x8";
+   };
+ 
+   propagatedBuildInputs = [ twisted whisper txamqp cachetools urllib3 ];
+diff --git a/pkgs/development/python-modules/django/1_8.nix b/pkgs/development/python-modules/django/1_8.nix
+deleted file mode 100644
+index 30d75e73c68d..000000000000
+--- a/pkgs/development/python-modules/django/1_8.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ stdenv
+-, buildPythonPackage
+-, fetchurl
+-, pythonOlder
+-}:
+-
+-buildPythonPackage rec {
+-  name = "Django-${version}";
+-  version = "1.8.19";
+-
+-  src = fetchurl {
+-    url = "http://www.djangoproject.com/m/releases/1.8/${name}.tar.gz";
+-    sha256 = "0iy0ni9j1rnx9b06ycgbg2dkrf3qid3y2jipk9x28cykz5f4mm1k";
+-  };
+-
+-  # too complicated to setup
+-  doCheck = false;
+-
+-  # patch only $out/bin to avoid problems with starter templates (see #3134)
+-  postFixup = ''
+-    wrapPythonProgramsIn $out/bin "$out $pythonPath"
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "A high-level Python Web framework";
+-    homepage = https://www.djangoproject.com/;
+-    license = licenses.bsd0;
+-  };
+-
+-}
+diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+index 229e35b6ca47..327b72c3a548 100644
+--- a/pkgs/development/python-modules/graphite-web/default.nix
++++ b/pkgs/development/python-modules/graphite-web/default.nix
+@@ -1,20 +1,23 @@
+ { stdenv, buildPythonPackage, fetchPypi, isPy3k, which
+ , django, django_tagging, whisper, pycairo, cairocffi, ldap, memcached, pytz, urllib3, scandir
+ }:
+-if django.version != "1.8.19"
+-|| django_tagging.version != "0.4.3"
+-then throw "graphite-web should be build with django_1_8 and django_tagging_0_4_3"
++if django.version != "2.0.9"
++|| django_tagging.version != "0.4.6"
++then throw "graphite-web should be build with django_2_0 and django_tagging_0_4_6"
+ else buildPythonPackage rec {
+   pname = "graphite-web";
+-  version = "1.1.4";
+-
+-  disabled = isPy3k;
++  version = "1.1.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "4430929f954998d77aa0a61246c62d64a00a2f9464320f9a462294dd3448e522";
++    sha256 = "17drhc445by2fb6m0gsrvj9mwsfk3fdcwsmaip8sdczjj38laffl";
+   };
+ 
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace "django-tagging==0.4.3" "django-tagging==0.4.6"
++  '';
++
+   propagatedBuildInputs = [
+     django django_tagging whisper pycairo cairocffi
+     ldap memcached pytz urllib3 scandir
+diff --git a/pkgs/development/python-modules/waitress-django/default.nix b/pkgs/development/python-modules/waitress-django/default.nix
+index c230cd9cfa6e..2e9adfc9e3f9 100644
+--- a/pkgs/development/python-modules/waitress-django/default.nix
++++ b/pkgs/development/python-modules/waitress-django/default.nix
+@@ -1,11 +1,11 @@
+-{ buildPythonPackage, django_1_8, waitress }:
++{ buildPythonPackage, django_2_0, waitress }:
+ 
+ buildPythonPackage rec {
+   pname = "waitress-django";
+   version = "0.0.0";
+ 
+   src = ./.;
+-  pythonPath = [ django_1_8 waitress ];
++  pythonPath = [ django_2_0 waitress ];
+   doCheck = false;
+   meta.description = "A waitress WSGI server serving django";
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b8fbcaa194c1..b95de000415c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2166,8 +2166,6 @@ in {
+     gdal = self.gdal;
+   };
+ 
+-  django_1_8 = callPackage ../development/python-modules/django/1_8.nix { };
+-
+   django-allauth = callPackage ../development/python-modules/django-allauth { };
+ 
+   django_appconf = callPackage ../development/python-modules/django_appconf { };
+@@ -2214,16 +2212,16 @@ in {
+ 
+   django_tagging = callPackage ../development/python-modules/django_tagging { };
+ 
+-  django_tagging_0_4_3 = if
+-       self.django.version != "1.8.19"
+-  then throw "django_tagging_0_4_3 should be build with django_1_8"
++  django_tagging_0_4_6 = if
++       self.django.version != "2.0.9"
++  then throw "django_tagging_0_4_6 should be build with django_2_0"
+   else (callPackage ../development/python-modules/django_tagging {}).overrideAttrs (attrs: rec {
+     pname = "django-tagging";
+-    version = "0.4.3";
++    version = "0.4.6";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "0617azpmp6jpg3d88v2ir97qrc9aqcs2s9gyvv9bgf2cp55khxhs";
++      sha256 = "0s7b4v45j783yaxs7rni10k24san0ya77nqz4s7zdf3jhfpk42r1";
+     };
+     propagatedBuildInputs = with self; [ django ];
+   });
