@@ -1,27 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode: fix rpath for native modules
-Date: Mon, 24 Dec 2018 15:43:19 +0000
-Message-ID: <52419.rc243840526@nixpkgs.nixlore.dev>
-In-Reply-To: <52419.rc243774897@nixpkgs.nixlore.dev>
-References: <52419@nixpkgs.nixlore.dev> <52419.rc243774897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdfmod module
+Date: Mon, 24 Dec 2018 16:21:03 +0000
+Message-ID: <52484.c449751626@nixpkgs.nixlore.dev>
+In-Reply-To: <52484@nixpkgs.nixlore.dev>
+References: <52484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52419#discussion_r243840526
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52484#issuecomment-449751626
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-> @@ -79,19 +73,8 @@ in
-> [...]
-> -        $out/lib/vscode/resources/app/node_modules.asar.unpacked/keytar/build/Release/keytar.node
-> -
-> -      patchelf \
-> -        --set-rpath "${rpath}" \
-> -        "$out/lib/vscode/resources/app/node_modules.asar.unpacked/native-keymap/build/Release/\
-> -      keymapping.node"
-> +      wrapProgram $out/lib/vscode/${executableName} \
-> +        --prefix LD_LIBRARY_PATH : ${atomEnv.libPath}
-
-Actually I think `$out/lib/vscode/${executableName}` is just a renaming of the `electron` executable so it might be better to link the one generated from `electron`?
+Could you please merge with #52712 ?
