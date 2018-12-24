@@ -1,27 +1,28 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] flatpak: 1.0.5 -> 1.1.2
-Date: Mon, 24 Dec 2018 19:55:20 +0000
-Message-ID: <52754.rc243855643@nixpkgs.nixlore.dev>
-In-Reply-To: <52754.patch.a17933be4de6@nixpkgs.nixlore.dev>
-References: <52754@nixpkgs.nixlore.dev> <52754.patch.a17933be4de6@nixpkgs.nixlore.dev>
+Date: Mon, 24 Dec 2018 20:00:35 +0000
+Message-ID: <52754.rc243855845@nixpkgs.nixlore.dev>
+In-Reply-To: <52754.patch.ac91818071a0@nixpkgs.nixlore.dev>
+References: <52754@nixpkgs.nixlore.dev> <52754.patch.ac91818071a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52754#discussion_r243855643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52754#discussion_r243855845
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
-> @@ -11,20 +11,22 @@ in stdenv.mkDerivation rec {
-> [...]
->      rev = version;
-> -    sha256 = "113k5sr4l58rm8sgp4qbjrhyjg37c5ad54i58njsm98knb5r2ppv";
-> +    sha256 = "10dv628gci6vcs0rbyp4wb6yvigw2i1jj9x7ii6ckxjir5rff5dx";
->    };
+> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
+> @@ -1,15 +1,15 @@
+>  { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libxml2, xdg-desktop-portal, gtk3, glib }:
 >  
->    patches = [
->      ./respect-path-env-var.patch
-> +    ./0001-test-doc-portal-Skip-all-tests-if-FUSE-isn-t-support.patch
+>  let
+> -  version = "1.0.2";
+> +  version = "1.1.0";
+>  in stdenv.mkDerivation rec {
 
-Please add a link to the source.
+The lockdown will require `gsettings-desktop-schemas`.
+
+https://github.com/flatpak/xdg-desktop-portal-gtk/blob/14c62ab18b49e67324b9a75e3627b075c5a6067d/src/lockdown.c#L48
+
+For an example how to do it see https://github.com/NixOS/nixpkgs/pull/42177/files#diff-81007e7b56315f92406c1cf3d7ee1d47R16
