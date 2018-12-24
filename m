@@ -1,27 +1,29 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Fix vim-plugin dependencies
-Date: Mon, 24 Dec 2018 12:58:04 +0000
-Message-ID: <52767.rc243825300@nixpkgs.nixlore.dev>
-In-Reply-To: <52767.patch.58b4351b38b3@nixpkgs.nixlore.dev>
-References: <52767@nixpkgs.nixlore.dev> <52767.patch.58b4351b38b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skopeo: 0.1.32 -> 0.1.34
+Date: Mon, 24 Dec 2018 13:03:41 +0000
+Message-ID: <52769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52767#discussion_r243825300
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52769
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-> @@ -25,14 +25,31 @@ in
-> [...]
-> -{
-> +rec {
-> +
-> +  # list of plugins that are needed as dependencies somewhere
-> +  # This is necessary (as opposed to `with generated;`) because
-> +  # there would otherwise be conflicts with `rec`. `rec` is necessary
-> +  # however to make sure overriden plugins can be used as dependencies.
-> +  # This should use a proper package set with fixed-points instead.
+###### Motivation for this change
 
-@FRidh would it be relatively simple to do that here? Basically `generated.nix` should generate a package set and this should be an overlay to that package set.
+Update skopeo from 0.1.32 to 0.1.34
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52769
+base-commit: d3733053dd7f5870ef14827a22f80a864bf7ebe2
