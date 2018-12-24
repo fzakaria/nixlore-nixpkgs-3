@@ -1,18 +1,27 @@
-From: "ivan-timokhin" <ivan-timokhin@users.noreply.github.com>
+From: "akru" <akru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update calibre to 3.36
-Date: Mon, 24 Dec 2018 20:18:09 +0000
-Message-ID: <52788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/make-ext4-fs: more efficient store maker
+Date: Mon, 24 Dec 2018 20:22:00 +0000
+Message-ID: <52760.rc243856569@nixpkgs.nixlore.dev>
+In-Reply-To: <52760.rc243849180@nixpkgs.nixlore.dev>
+References: <52760@nixpkgs.nixlore.dev> <52760.rc243849180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52788
-X-GitHub-Login: ivan-timokhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52760#discussion_r243856569
+X-GitHub-Login: akru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
+> @@ -38,47 +39,11 @@ pkgs.stdenv.mkDerivation {
+> [...]
+> -      # filesystem first. Likewise the intermediate directories must already exist (using `find`
+> -      # handles that for us). And when setting the file's permissions, the inode type flags (__S_IFDIR,
+> -      # __S_IFREG) need to be set as well.
+>        (
+>          echo write nix-path-registration nix-path-registration
+>          echo mkdir nix
+>          echo cd /nix
+>          echo mkdir store
 
-The current version of calibre on the [site](https://calibre-ebook.com/whats-new) is 3.36, while the unstable channel has only 3.31.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52788
+Yes, was do it.
