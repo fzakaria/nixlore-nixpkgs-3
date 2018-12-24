@@ -1,21 +1,17 @@
-From: "petersjt014" <petersjt014@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use F2FS instead of ext4 in SD card images
-Date: Mon, 24 Dec 2018 00:59:45 +0000
-Message-ID: <42242.c449673364@nixpkgs.nixlore.dev>
-In-Reply-To: <42242@nixpkgs.nixlore.dev>
-References: <42242@nixpkgs.nixlore.dev>
+Subject: Re: NixOS setuid wrapper prevent running sudo in user namespace
+Date: Mon, 24 Dec 2018 14:49:42 +0000
+Message-ID: <42117.c449742541@nixpkgs.nixlore.dev>
+In-Reply-To: <42117@nixpkgs.nixlore.dev>
+References: <42117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42242#issuecomment-449673364
-X-GitHub-Login: petersjt014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/42117#issuecomment-449742541
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's [a nixfile](https://gist.github.com/petersjt014/121250e4eb99c0f5ef8b2094cac76795) I wrote with @samueldr 's help that uses f2fs as the root filesystem. I ignored the resizing stuff and the [extra drivers](https://nixos.wiki/wiki/NixOS_on_ARM/Raspberry_Pi) for now. I haven't written it to a card for a live test yet but it **does** fully eval and build the image.
+Sorry for the very late reply, the original Github issue email message must have got lost in my inbox :-/
 
-Edit: did live test, it bootloops. Gonna need some help with that one.
-
-Also, just remembered that F2FS can't be shrunk, so expanding by default wouldn't leave room for swap etc. Maybe expanding to a fixed size/fraction of available size would be better?
-
-There are some other flash friendly filesystems worth looking at too, including Nilfs and Bcachefs.
+It has been a while since I've looked at the wrapper code so I will need to familiarize myself first before I can provide an answer to the question asking if it is safe to relax the assertion. I'll see if I can spend some time doing that later today.
