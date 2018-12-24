@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osquery: fix build
-Date: Mon, 24 Dec 2018 14:17:59 +0000
-Message-ID: <52744.c449739372@nixpkgs.nixlore.dev>
-In-Reply-To: <52744@nixpkgs.nixlore.dev>
-References: <52744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guff: init at 0.1.0
+Date: Mon, 24 Dec 2018 14:26:42 +0000
+Message-ID: <52747.merged.1545661602@nixpkgs.nixlore.dev>
+In-Reply-To: <52747@nixpkgs.nixlore.dev>
+References: <52747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52744#issuecomment-449739372
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52747
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the quick response! I'm now using a newer 2.02 version as suggested by @markuskowa. I'll wait for ofBorg to finish and merge then :)
+Merged into master as badc0a05f91c4d9b6534f253c3e436a594394cdc.
