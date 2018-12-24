@@ -1,15 +1,15 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra-ura: init at 407
-Date: Sun, 23 Dec 2018 23:23:41 +0000
-Message-ID: <51530.c449669371@nixpkgs.nixlore.dev>
-In-Reply-To: <51530@nixpkgs.nixlore.dev>
-References: <51530@nixpkgs.nixlore.dev>
+Subject: Re: nixos: sshd - pressing backspace produces a space
+Date: Mon, 24 Dec 2018 08:34:04 +0000
+Message-ID: <51283.c449702864@nixpkgs.nixlore.dev>
+In-Reply-To: <51283@nixpkgs.nixlore.dev>
+References: <51283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51530#issuecomment-449669371
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51283#issuecomment-449702864
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One small issue, this package is rather out of date now, the latest uRA is commit no 431 (hash [128dc53741fae923f4af556f2293ceaa0cf571f0](https://github.com/RAUnplugged/uRA/commit/128dc53741fae923f4af556f2293ceaa0cf571f0)).
+You have to add `rxvt_unicode.terminfo` to the server's `environment.systemPackages`. This will add urxvt to the terminfo DB.
