@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa_noglu: fix build
-Date: Mon, 24 Dec 2018 21:53:59 +0000
-Message-ID: <52772.rc243859680@nixpkgs.nixlore.dev>
+Date: Mon, 24 Dec 2018 21:55:09 +0000
+Message-ID: <52772.rc243859719@nixpkgs.nixlore.dev>
 In-Reply-To: <52772.rc243846894@nixpkgs.nixlore.dev>
 References: <52772@nixpkgs.nixlore.dev> <52772.rc243846894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243859680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243859719
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      else ["intel"] ++ lib.optional enableRadv "radeon");
 > +  llvm = llvmPackages.llvm.override {
 
-in `pkgs/development/compilers/llvm/7/llvm.nix` I would add ` enableTargets ? [ stdenv.hostPlatform stdenv.targetPlatform "AMDGPU" ]`
+Ideally with a comment why.
