@@ -1,56 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_6/6]_atkmm:_2.24.2_=E2=86=92_2.28.0?=
-Date: Mon, 24 Dec 2018 02:54:44 +0000
-Message-ID: <52749.patch.1feaf340784c@nixpkgs.nixlore.dev>
-In-Reply-To: <52749@nixpkgs.nixlore.dev>
-References: <52749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] gitlab: 11.5.5 -> 11.6.3
+Date: Mon, 24 Dec 2018 02:55:42 +0000
+Message-ID: <52750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52749/commits/1feaf340784cd401105a2b5a085e0a55f7a7452a
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52750
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/atkmm/default.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+###### Motivation for this change
+This bumps gitlab from 11.5.5 -> 11.6.0.
 
-diff --git a/pkgs/development/libraries/atkmm/default.nix b/pkgs/development/libraries/atkmm/default.nix
-index 9ec9e6284f83..5338aa683a7c 100644
---- a/pkgs/development/libraries/atkmm/default.nix
-+++ b/pkgs/development/libraries/atkmm/default.nix
-@@ -1,14 +1,12 @@
--{ stdenv, fetchurl, atk, glibmm, pkgconfig }:
--let
--  ver_maj = "2.24";
--  ver_min = "2";
--in
-+{ stdenv, fetchurl, atk, glibmm, pkgconfig, gnome3 }:
-+
- stdenv.mkDerivation rec {
--  name = "atkmm-${ver_maj}.${ver_min}";
-+  pname = "atkmm";
-+  version = "2.28.0";
- 
-   src = fetchurl {
--    url = "mirror://gnome/sources/atkmm/${ver_maj}/${name}.tar.xz";
--    sha256 = "ff95385759e2af23828d4056356f25376cfabc41e690ac1df055371537e458bd";
-+    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "0fnxrspxkhhbrjphqrpvl3zjm66n50s4cywrrrwkhbflgy8zqk2c";
-   };
- 
-   outputs = [ "out" "dev" ];
-@@ -19,6 +17,12 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  passthru = {
-+    updateScript = gnome3.updateScript {
-+      packageName = pname;
-+    };
-+  };
-+
-   meta = {
-     description = "C++ wrappers for ATK accessibility toolkit";
-     license = stdenv.lib.licenses.lgpl21Plus;
+Should be backported to 18.09.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52750
+base-commit: 747fd9fb00c44c7a36e89c10be210fd2f81dade9
