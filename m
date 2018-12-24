@@ -1,22 +1,15 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Declarative cups configuration
-Date: Mon, 24 Dec 2018 15:21:05 +0000
-Message-ID: <52776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnused: 4.5 -> 4.7
+Date: Mon, 24 Dec 2018 15:45:04 +0000
+Message-ID: <52775.c449748182@nixpkgs.nixlore.dev>
+In-Reply-To: <52775@nixpkgs.nixlore.dev>
+References: <52775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52776
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52775#issuecomment-449748182
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Allow configuration of a cups printer by pointing at a ppd file and specifying a single URL in configuration.nix.
-
-Currently, such configuration requires clicking through a web-interface.
-
-## Technical details
-18.09
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52776
+Duplicate of https://github.com/NixOS/nixpkgs/pull/52576
