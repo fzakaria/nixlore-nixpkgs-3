@@ -1,23 +1,35 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: 3.0.5 -> 4.0.0
-Date: Mon, 24 Dec 2018 16:01:21 +0000
-Message-ID: <52770.rc243841919@nixpkgs.nixlore.dev>
-In-Reply-To: <52770.rc243841353@nixpkgs.nixlore.dev>
-References: <52770@nixpkgs.nixlore.dev> <52770.rc243841353@nixpkgs.nixlore.dev>
+Subject: virt-manager needs dconf as runtime dependencie to store settings
+Date: Mon, 24 Dec 2018 16:23:48 +0000
+Message-ID: <52777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52770#discussion_r243841919
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52777
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-> @@ -47,7 +47,7 @@ let
->  
->        patchelf \
->          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-> -        --set-rpath "${atomEnv.libPath}:${gtk2}/lib:${at-spi2-atk}/lib:$out/lib/electron" \
-> +        --set-rpath "${atomEnv.libPath}:${stdenv.lib.makeLibraryPath [ gtk2 libuuid at-spi2-atk ]}:$out/lib/electron" \
+## Issue description
+As the title states, `virtmanager` needs `dconf`. Otherwise, a lot of quirks appear, as `virtmanager` heavily relies on `dconf` to store settings (like default connection to libvirt, vmviewer specific things like autoresize and so on).
 
-Don't see it being listed in the dependencies anymore so I guess not.
+### Steps to reproduce
+
++ run an window manager / desktop environment which does not provide `dconf`
++ start `virtmanager`
++ add a default connection
++ restart `virtmanager`, see how the connection disappeared
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.90, NixOS, 18.09.1799.b9fa31cea0e (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1799.b9fa31cea0e"`
+ - channels(wucke13): `"nixpkgs-unstable-19.03pre161900.61c3169a0e1, nixos-unstable-small-19.03pre161392.50bb0afa7ce, nixos-unstable-18.09pre150708.083220867c7"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52777
