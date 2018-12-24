@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix infinite recursion caused by the unnecessary inspection of options
-Date: Mon, 24 Dec 2018 13:05:56 +0000
-Message-ID: <51541.merged.1545656756@nixpkgs.nixlore.dev>
-In-Reply-To: <51541@nixpkgs.nixlore.dev>
-References: <51541@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of bootstrap-tools for compatible architectures
+Date: Mon, 24 Dec 2018 14:31:17 +0000
+Message-ID: <51185.c449740716@nixpkgs.nixlore.dev>
+In-Reply-To: <51185@nixpkgs.nixlore.dev>
+References: <51185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51541
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51185#issuecomment-449740716
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d217ede58386b96bcf561c313c12b170c975440.
+> Do we really need bootstrap-tools (with all its packing and unpacking code on busybox shell) since it is possible to dump the required tools into .nar ...
+
+Probably not! I think this is a legacy thing where you couldn't always unpack with plain old Nix expressions before 2.0. There may be some small optimizations done in bootstrap-tools to make things a little bit smaller though.
