@@ -1,26 +1,30 @@
 From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pytorch: 0.4.1 -> 1.0.0
-Date: Mon, 24 Dec 2018 09:17:09 +0000
-Message-ID: <52437.c449707546@nixpkgs.nixlore.dev>
+Date: Mon, 24 Dec 2018 10:47:05 +0000
+Message-ID: <52437.c449718038@nixpkgs.nixlore.dev>
 In-Reply-To: <52437@nixpkgs.nixlore.dev>
 References: <52437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52437#issuecomment-449707546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52437#issuecomment-449718038
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One small issue:
+Another, slightly subtle issue is this:
+
 ```
-$ /nix/store/7rpmkhnqiqgbnhc1n9bp5xyh5x879n53-python3.7-pytorch-1.0.0/bin/convert-onnx-to-caffe2 
-Traceback (most recent call last):
-  File "/nix/store/7rpmkhnqiqgbnhc1n9bp5xyh5x879n53-python3.7-pytorch-1.0.0/bin/.convert-onnx-to-caffe2-wrapped", line 8, in <module>
-    from caffe2.python.onnx.bin.conversion import onnx_to_caffe2
-  File "/nix/store/7rpmkhnqiqgbnhc1n9bp5xyh5x879n53-python3.7-pytorch-1.0.0/lib/python3.7/site-packages/caffe2/python/__init__.py", line 2, in <module>
-    from caffe2.proto import caffe2_pb2
-  File "/nix/store/7rpmkhnqiqgbnhc1n9bp5xyh5x879n53-python3.7-pytorch-1.0.0/lib/python3.7/site-packages/caffe2/proto/caffe2_pb2.py", line 6, in <module>
-    from google.protobuf.internal import enum_type_wrapper
-ModuleNotFoundError: No module named 'google'
+$ NIX_PATH=nixpkgs=$pwd nix-shell -p python3Packages.pytorch
+$ python
+Python 3.7.1 (default, Oct 20 2018, 06:25:16) 
+[GCC 7.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import torch
+>>> torch.__version__
+'1.0.0a0'
 ```
+
+i.e. the version is `1.0.0a0` for some reason. As a consequence e.g. pyro-ppl doesn't pick this up as `>=1.0.0`
+
+This seems to come from here: https://github.com/pytorch/pytorch/blob/v1.0.0/setup.py#L267 - so I suspect we need to override `PYTORCH_BUILD_VERSION` here?
