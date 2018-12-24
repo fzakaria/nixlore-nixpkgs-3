@@ -1,22 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa_noglu: fix build
-Date: Mon, 24 Dec 2018 22:22:57 +0000
-Message-ID: <52772.rc243860571@nixpkgs.nixlore.dev>
-In-Reply-To: <52772.rc243846894@nixpkgs.nixlore.dev>
-References: <52772@nixpkgs.nixlore.dev> <52772.rc243846894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Fix vim-plugin dependencies
+Date: Mon, 24 Dec 2018 22:30:32 +0000
+Message-ID: <52767.rc243860750@nixpkgs.nixlore.dev>
+In-Reply-To: <52767.rc243860059@nixpkgs.nixlore.dev>
+References: <52767@nixpkgs.nixlore.dev> <52767.rc243860059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243860571
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52767#discussion_r243860750
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -46,6 +46,13 @@ let
->      optionals stdenv.isLinux (if (stdenv.isAarch32 || stdenv.isAarch64)
->      then []
->      else ["intel"] ++ lib.optional enableRadv "radeon");
-> +  llvm = llvmPackages.llvm.override {
+> diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
+> @@ -183,11 +195,11 @@ let
+>        (let
+>          knownPlugins = pathogen.knownPlugins or vimPlugins;
+>  
+> -        plugins = map (name: knownPlugins.${name}) (findDependenciesRecursively { inherit knownPlugins; names = pathogen.pluginNames; });
 
-Should I add it to both, or switch mesa to LLVM 7?
+ok then. I did only read the complete implementation.
