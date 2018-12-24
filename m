@@ -1,33 +1,46 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polybar: 3.2.1 -> 3.3.0
-Date: Mon, 24 Dec 2018 03:19:13 +0000
-Message-ID: <52751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polybar: 3.2.1 -> 3.3.0
+Date: Mon, 24 Dec 2018 03:19:14 +0000
+Message-ID: <52751.patch.4833732f4e05@nixpkgs.nixlore.dev>
+In-Reply-To: <52751@nixpkgs.nixlore.dev>
+References: <52751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52751/commits/4833732f4e0578637acd298fde02add2cf544719
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/polybar/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52751
-base-commit: d06f798ce7849da521d21c1138af3a9885fb9013
+diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
+index 0310b1a2f748..9e2beb5b07cf 100644
+--- a/pkgs/applications/misc/polybar/default.nix
++++ b/pkgs/applications/misc/polybar/default.nix
+@@ -1,4 +1,4 @@
+-{ cairo, cmake, fetchgit, libXdmcp, libpthreadstubs, libxcb, pcre, pkgconfig
++{ cairo, cmake, fetchFromGitHub, libXdmcp, libpthreadstubs, libxcb, pcre, pkgconfig
+ , python2, stdenv, xcbproto, xcbutil, xcbutilcursor, xcbutilimage
+ , xcbutilrenderutil, xcbutilwm, xcbutilxrm, makeWrapper
+ 
+@@ -26,11 +26,13 @@ assert i3GapsSupport -> ! i3Support     && jsoncpp != null && i3-gaps != null;
+ 
+ stdenv.mkDerivation rec {
+     name = "polybar-${version}";
+-    version = "3.2.1";
+-    src = fetchgit {
+-      url = "https://github.com/jaagr/polybar";
++    version = "3.3.0";
++    src = fetchFromGitHub {
++      owner = "jaagr";
++      repo = "polybar";
+       rev = version;
+-      sha256 = "1z45swj2l0h8x8li7prl963cgl6zm3birsswpij8qwcmjaj5l8vz";
++      sha256 = "18hrsbq62na2i4rlwbs2ih7v9shnayg76nw14i6az28wpf8kx4rr";
++      fetchSubmodules = true;
+     };
+ 
+     meta = with stdenv.lib; {
