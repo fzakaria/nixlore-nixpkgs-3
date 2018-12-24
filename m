@@ -1,17 +1,27 @@
-From: "memberbetty" <memberbetty@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AWS ARM A1 instances
-Date: Mon, 24 Dec 2018 17:00:04 +0000
-Message-ID: <52779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa_noglu: fix build
+Date: Mon, 24 Dec 2018 17:03:19 +0000
+Message-ID: <52772.rc243846894@nixpkgs.nixlore.dev>
+In-Reply-To: <52772@nixpkgs.nixlore.dev>
+References: <52772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52779
-X-GitHub-Login: memberbetty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243846894
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Amazon supports ARM now (https://aws.amazon.com/ec2/instance-types/a1/). Is it possible already to use nixops to deploy to arm today with just modifying a tiny part of the declaration?
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -46,6 +46,13 @@ let
+>      optionals stdenv.isLinux (if (stdenv.isAarch32 || stdenv.isAarch64)
+>      then []
+>      else ["intel"] ++ lib.optional enableRadv "radeon");
+> +  llvm = llvmPackages.llvm.override {
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52779
+You can do
+```nix
+llvm.override (old: {
+  enableTargets = old.enableTargets ++ [ "AMDGPU" ]; 
+})
+```
