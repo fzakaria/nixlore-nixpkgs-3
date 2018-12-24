@@ -1,42 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab-ee: 11.5.4 -> 11.5.5
-Date: Mon, 24 Dec 2018 02:52:21 +0000
-Message-ID: <52748.patch.236cb269542d@nixpkgs.nixlore.dev>
-In-Reply-To: <52748@nixpkgs.nixlore.dev>
-References: <52748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] GTK+ updates
+Date: Mon, 24 Dec 2018 02:54:38 +0000
+Message-ID: <52749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52748/commits/236cb269542d4f98e8b879bcda49170cade7bfd9
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52749
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2018-20229, https://about.gitlab.com/2018/12/20/critical-security-release-gitlab-11-dot-5-dot-5-released/
----
- pkgs/applications/version-management/gitlab/data.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index 6ac6c6d9ad83..1e0d5de0847e 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -15,13 +15,13 @@
-     }
-   },
-   "ee": {
--    "version": "11.5.4",
--    "repo_hash": "1rpj34wblhk6yirix16grrlhg4dfna3mjvhn8bz82m94dkhx06lc",
--    "deb_hash": "05lizhf45xv4j0y0yafrpcrqmav1xmncxxgsm97s2mlhdwn5rfnd",
--    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.5.4-ee.0_amd64.deb/download.deb",
-+    "version": "11.5.5",
-+    "repo_hash": "1j5g0x7rxrdb39b12psjirsa3s0lhqgnxh0q3r22cgzgxv0332b8",
-+    "deb_hash": "193s1f7w9lcamqnmrc7c3klmybqqra7yr16x6ay0cznwcdgirisp",
-+    "deb_url": "https://packages.gitlab.com/gitlab/gitlab-ee/packages/debian/stretch/gitlab-ee_11.5.5-ee.0_amd64.deb/download.deb",
-     "owner": "gitlab-org",
-     "repo": "gitlab-ee",
--    "rev": "v11.5.4-ee",
-+    "rev": "v11.5.5-ee",
-     "passthru": {
-       "GITALY_SERVER_VERSION": "0.129.0",
-       "GITLAB_PAGES_VERSION": "1.3.1",
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52749
+base-commit: 7c094545c551ea3ee30b466771bd6a72875d2748
