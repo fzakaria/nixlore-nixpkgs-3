@@ -1,22 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa_noglu: fix build
-Date: Mon, 24 Dec 2018 22:37:31 +0000
-Message-ID: <52772.rc243860939@nixpkgs.nixlore.dev>
-In-Reply-To: <52772.rc243846894@nixpkgs.nixlore.dev>
-References: <52772@nixpkgs.nixlore.dev> <52772.rc243846894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv4: opencv_contrib: 4.0.0 -> 4.0.1
+Date: Mon, 24 Dec 2018 22:39:57 +0000
+Message-ID: <52794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243860939
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52794
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -46,6 +46,13 @@ let
->      optionals stdenv.isLinux (if (stdenv.isAarch32 || stdenv.isAarch64)
->      then []
->      else ["intel"] ++ lib.optional enableRadv "radeon");
-> +  llvm = llvmPackages.llvm.override {
+###### Motivation for this change
 
-For the next release we could look in to making llvm7 the new default since we depend on llvm7 with rustc anyway.
+https://github.com/opencv/opencv_contrib/releases/tag/4.0.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52794
+base-commit: 8b145277bf4c7fd5db04903ce92f4d16d0b3f705
