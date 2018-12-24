@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mesa_noglu: fix build
-Date: Mon, 24 Dec 2018 17:03:19 +0000
-Message-ID: <52772.rc243846894@nixpkgs.nixlore.dev>
-In-Reply-To: <52772@nixpkgs.nixlore.dev>
-References: <52772@nixpkgs.nixlore.dev>
+Date: Mon, 24 Dec 2018 17:19:00 +0000
+Message-ID: <52772.rc243847870@nixpkgs.nixlore.dev>
+In-Reply-To: <52772.rc243846894@nixpkgs.nixlore.dev>
+References: <52772@nixpkgs.nixlore.dev> <52772.rc243846894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243846894
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52772#discussion_r243847870
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,9 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      else ["intel"] ++ lib.optional enableRadv "radeon");
 > +  llvm = llvmPackages.llvm.override {
 
-You can do
-```nix
-llvm.override (old: {
-  enableTargets = old.enableTargets ++ [ "AMDGPU" ]; 
-})
-```
+That does not seem to work for me: attribute 'enableTargets' missing
