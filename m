@@ -1,61 +1,50 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/6]_glibmm:_2.56.0_=E2=86=92_2.58.0?=
-Date: Mon, 24 Dec 2018 02:54:41 +0000
-Message-ID: <52749.patch.d1e5f0060c5c@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/6]_pangomm:_2.40.1_=E2=86=92_2.42.0?=
+Date: Mon, 24 Dec 2018 02:54:42 +0000
+Message-ID: <52749.patch.426e6ee1836a@nixpkgs.nixlore.dev>
 In-Reply-To: <52749@nixpkgs.nixlore.dev>
 References: <52749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52749/commits/d1e5f0060c5c857664ba6ca5e5804bf9f62de7e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52749/commits/426e6ee1836a89c51d7278cb5f31344ac476891c
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibmm/default.nix | 27 ++++++++-----------
- 1 file changed, 11 insertions(+), 16 deletions(-)
+ .../development/libraries/pangomm/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
-index ee77f4b498e4..10d5ee275006 100644
---- a/pkgs/development/libraries/glibmm/default.nix
-+++ b/pkgs/development/libraries/glibmm/default.nix
-@@ -1,27 +1,16 @@
--{ stdenv, fetchurl, fetchpatch, pkgconfig, gnum4, glib, libsigcxx }:
-+{ stdenv, fetchurl, pkgconfig, gnum4, glib, libsigcxx, gnome3 }:
+diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
+index 93c2501a6203..064ebf71cc32 100644
+--- a/pkgs/development/libraries/pangomm/default.nix
++++ b/pkgs/development/libraries/pangomm/default.nix
+@@ -1,16 +1,13 @@
+-{ stdenv, fetchurl, pkgconfig, pango, glibmm, cairomm
++{ stdenv, fetchurl, pkgconfig, pango, glibmm, cairomm, gnome3
+ , ApplicationServices }:
  
 -let
--  ver_maj = "2.56";
--  ver_min = "0";
+-  ver_maj = "2.40";
+-  ver_min = "1";
 -in
  stdenv.mkDerivation rec {
--  name = "glibmm-${ver_maj}.${ver_min}";
-+  pname = "glibmm";
-+  version = "2.58.0";
+-  name = "pangomm-${ver_maj}.${ver_min}";
++  pname = "pangomm";
++  version= "2.42.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/glibmm/${ver_maj}/${name}.tar.xz";
--    sha256 = "1abrkqhca5p8n6ly3vp1232rny03s7lrd8f8iz2m2m141nxgqx3f";
+-    url = "mirror://gnome/sources/pangomm/${ver_maj}/${name}.tar.xz";
+-    sha256 = "9762ee2a2d5781be6797448d4dd2383ce14907159b30bc12bf6b08e7227be3af";
 +    url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
-+    sha256 = "0idnaii4h3mdym2a55gkavipyxigwvbgfmzmwql85s4rgciqjhfk";
++    sha256 = "0mmzxp3wniaafkxr30sb22mq9x44xckb5d60h1bl99lkzxks0vfa";
    };
  
    outputs = [ "out" "dev" ];
+@@ -22,6 +19,12 @@ stdenv.mkDerivation rec {
  
--  patchFlags = "-p0";
--  patches = [
--    (fetchpatch {
--      url = "https://raw.githubusercontent.com/macports/macports-ports/e864b2340be9ef003d8ff4aef92e7151d06287dd/devel/glibmm/files/0001-ustring-Fix-wchar-conversion-on-macOS-with-libc.patch";
--      sha256 = "02qvnailw1i59cjbj3cy7y02kfcivsvkdjrf4njkp4plarayyqp9";
--    })
--  ];
--
-   nativeBuildInputs = [ pkgconfig gnum4 ];
-   propagatedBuildInputs = [ glib libsigcxx ];
- 
-@@ -29,6 +18,12 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails. one test needs the net, another /etc/fstab
+   doCheck = true;
  
 +  passthru = {
 +    updateScript = gnome3.updateScript {
@@ -64,5 +53,5 @@ index ee77f4b498e4..10d5ee275006 100644
 +  };
 +
    meta = with stdenv.lib; {
-     description = "C++ interface to the GLib library";
- 
+     description = "C++ interface to the Pango text rendering library";
+     homepage    = https://www.pango.org/;
