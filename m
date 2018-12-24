@@ -1,62 +1,43 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam-hardware: fix uinput udev rule
-Date: Mon, 24 Dec 2018 05:52:53 +0000
-Message-ID: <50901.c449689515@nixpkgs.nixlore.dev>
-In-Reply-To: <50901@nixpkgs.nixlore.dev>
-References: <50901@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ulauncher
+Date: Mon, 24 Dec 2018 07:19:47 +0000
+Message-ID: <51049.c449696171@nixpkgs.nixlore.dev>
+In-Reply-To: <51049@nixpkgs.nixlore.dev>
+References: <51049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50901#issuecomment-449689515
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51049#issuecomment-449696171
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~I have confirmed this udev setting works.~~
-
-I was trying to use a PS3 controller with steam (to play a windows-only game with Proton) and it wasn't working because steam couldn't read /dev/uinput.
-
-After adding this udev rule, ~~it started working~~.
-
-~~+1 from me for merging this in~~.
-
----------------------------------------------------------------------------------
-
-*edit*: oops, looks like I spoke too soon.  With the udev rule proposed in this PR, a windows-only game with Proton (Overcooked) is only able to see *one* controller, not multiple controllers.
-
-I still end up getting these messages in `steam`'s stdout:
-
+More specifically, the first error I run into halts with the following stack trace:
 ```
-Couldn't initialize virtual gamepad: Couldn't open /dev/uinput for writing
+Copying ulauncher.egg-info to build/bdist.linux-x86_64/wheel/ulauncher-_VERSION_-py2.7.egg-info
+adding license file "LICENSE" (matched pattern "LICEN[CS]E*")
+adding license file "AUTHORS" (matched pattern "AUTHORS*")
+creating build/bdist.linux-x86_64/wheel/ulauncher-_VERSION_.dist-info/WHEEL
+Traceback (most recent call last):
+  File "nix_run_setup", line 8, in <module>
+    exec(compile(getattr(tokenize, 'open', open)(__file__).read().replace('\\r\\n', '\\n'), __file__, 'exec'))
+  File "setup.py", line 243, in <module>
+    main()
+  File "setup.py", line 235, in main
+    cmdclass={'install': InstallAndUpdateDataDirectory}
+  File "/nix/store/7gw78g26sz38kvwahbaba1x0ya426aa5-python2.7-distutils-extra-2.39/lib/python2.7/site-packages/DistUtilsExtra/auto.py", line 100, in setup
+    distutils.core.setup(**attrs)
+  File "/nix/store/5qm63py6n4bqhfmyb5nbvzf545arymwz-python-2.7.15/lib/python2.7/distutils/core.py", line 151, in setup
+    dist.run_commands()
+  File "/nix/store/5qm63py6n4bqhfmyb5nbvzf545arymwz-python-2.7.15/lib/python2.7/distutils/dist.py", line 953, in run_commands
+    self.run_command(cmd)
+  File "/nix/store/5qm63py6n4bqhfmyb5nbvzf545arymwz-python-2.7.15/lib/python2.7/distutils/dist.py", line 972, in run_command
+    cmd_obj.run()
+  File "/nix/store/hm8pfhfx85crksv99slgam8imvmh2pgg-python2.7-bootstrapped-pip-18.1/lib/python2.7/site-packages/wheel/bdist_wheel.py", line 246, in run
+    with WheelFile(wheel_path, 'w') as wf:
+  File "/nix/store/hm8pfhfx85crksv99slgam8imvmh2pgg-python2.7-bootstrapped-pip-18.1/lib/python2.7/site-packages/wheel/wheelfile.py", line 40, in __init__
+    raise WheelError("Bad wheel filename {!r}".format(basename))
+wheel.cli.WheelError: Bad wheel filename 'ulauncher-_VERSION_-py2-none-any.whl'
+builder for '/nix/store/07dd78v31ndz0mnj0g2z76lz5xhrfh8c-ulauncher-4.3.1.r4.drv' failed with exit code 1
 ```
-
-This is strange, since my user should have permission to write to `/dev/uinput`:
-
-```
-$ getfacl /dev/uinput 
-getfacl: Removing leading '/' from absolute path names
-# file: dev/uinput
-# owner: root
-# group: root
-user::rw-
-user:illabout:rw-               #effective:---
-group::---
-mask::---
-other::---
-```
-
-Maybe this is caused from the chroot environment steam is running in (actually I haven't looked into this at all, so I don't really know what I'm talking about here)?
-
-If I manually run `chmod o+rw /dev/uinput`, then Overcooked can see both controllers I have.
-
-Also, what is strange is that `steam` itself can see all my controllers, it is just Overcooked that is not able to.
-
-As a work-around, I'm using the following setting:
-
-```nix
-services.udev.extraRules = ''
-  KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess", OPTIONS+="static_node=uinput", GROUP="input", MODE="0660"
-'';
-```
-
-This sets `/dev/uinput` to have a group of `input` and be readable/writable by this group.  This appears to work.  With this udev rule, I'm able to use multiple controllers in a game using Proton.
+Any ideas for workarounds?
