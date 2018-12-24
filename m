@@ -1,15 +1,37 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv4: opencv_contrib: 4.0.0 -> 4.0.1
-Date: Mon, 24 Dec 2018 22:56:39 +0000
-Message-ID: <52794.merged.1545692199@nixpkgs.nixlore.dev>
-In-Reply-To: <52794@nixpkgs.nixlore.dev>
-References: <52794@nixpkgs.nixlore.dev>
+Subject: Re: idris on mac needs some additions in the wrapper
+Date: Mon, 24 Dec 2018 23:17:36 +0000
+Message-ID: <52796.c449777556@nixpkgs.nixlore.dev>
+In-Reply-To: <52796@nixpkgs.nixlore.dev>
+References: <52796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52794
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52796#issuecomment-449777556
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b033e3e492c1d05a7f54d3fe7157a6c33f3abed.
+can you try the following?
+```diff
+diff --git i/pkgs/development/idris-modules/idris-wrapper.nix w/pkgs/development/idris-modules/idris-wrapper.nix
+index f395bcd95d7..761cfb4ffcf 100644
+--- i/pkgs/development/idris-modules/idris-wrapper.nix
++++ w/pkgs/development/idris-modules/idris-wrapper.nix
+@@ -1,4 +1,4 @@
+-{ lib, symlinkJoin, makeWrapper, idris-no-deps, gcc, gmp }:
++{ stdenv, lib, symlinkJoin, makeWrapper, idris-no-deps, gmp }:
+ 
+ symlinkJoin {
+   inherit (idris-no-deps) name src meta;
+@@ -6,7 +6,7 @@ symlinkJoin {
+   buildInputs = [ makeWrapper ];
+   postBuild = ''
+     wrapProgram $out/bin/idris \
+-      --run 'export IDRIS_CC=''${IDRIS_CC:-${lib.getBin gcc}/bin/gcc}' \
+-      --suffix LIBRARY_PATH : ${lib.makeLibraryPath [ gmp ]}
++      --run 'export IDRIS_CC=''${IDRIS_CC:-${stdenv.cc}/bin/cc}' \
++      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gmp ]}
+   '';
+ }
+```
