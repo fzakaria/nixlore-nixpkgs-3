@@ -1,62 +1,60 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.od: init at 1.0
-Date: Mon, 24 Dec 2018 18:34:26 +0000
-Message-ID: <52782.patch.23fac40454f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.clize: fix build
+Date: Mon, 24 Dec 2018 18:34:27 +0000
+Message-ID: <52782.patch.260785641b0f@nixpkgs.nixlore.dev>
 In-Reply-To: <52782@nixpkgs.nixlore.dev>
 References: <52782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52782/commits/23fac40454f1d83a2bc12097b5d9b12d96134749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52782/commits/260785641b0f23d4eda2d60f9f5b8237210c0240
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+We just needed to add some deps.
 ---
- .../development/python-modules/od/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/od/default.nix
+ .../python-modules/clize/default.nix          | 23 +++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/od/default.nix b/pkgs/development/python-modules/od/default.nix
-new file mode 100644
-index 000000000000..0aaa40e17582
---- /dev/null
-+++ b/pkgs/development/python-modules/od/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, unittest2, repeated_test }:
-+
-+buildPythonPackage rec {
-+  pname = "od";
-+  version = "1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1az30snc3w6s4k1pi7mspcv8y0kp3ihf3ly44z517nszmz9lrjfi";
-+  };
-+
-+  checkInputs = [
+diff --git a/pkgs/development/python-modules/clize/default.nix b/pkgs/development/python-modules/clize/default.nix
+index d2eac77a14bd..ef7047afe7dd 100644
+--- a/pkgs/development/python-modules/clize/default.nix
++++ b/pkgs/development/python-modules/clize/default.nix
+@@ -3,6 +3,13 @@
+ , fetchPypi
+ , dateutil
+ , sigtools
++, six
++, attrs
++, od
++, docutils
++, repeated_test
++, unittest2
++, pygments
+ }:
+ 
+ buildPythonPackage rec {
+@@ -14,8 +21,20 @@ buildPythonPackage rec {
+     sha256 = "dbcfba5571dc30aaf90dc98fc279e2aab69d0f8f3665fc0394fbc10a87a2be60";
+   };
+ 
+-  buildInputs = [ dateutil ];
+-  propagatedBuildInputs = [ sigtools ];
++  checkInputs = [ 
++    dateutil
++    pygments
 +    repeated_test
 +    unittest2
 +  ];
-+
-+  meta = with lib; {
-+    description = "Shorthand syntax for building OrderedDicts";
-+    homepage = https://github.com/epsy/od;
-+    license = licenses.mit;
-+  };
-+
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ec86a570c7cb..b6aef4d43e18 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3226,6 +3226,8 @@ in {
++  
++  propagatedBuildInputs = [ 
++    attrs
++    docutils
++    od
++    sigtools
++    six
++  ];
  
-   ordereddict = callPackage ../development/python-modules/ordereddict { };
- 
-+  od = callPackage ../development/python-modules/od { };
-+
-   orderedset = callPackage ../development/python-modules/orderedset { };
- 
-   python-otr = callPackage ../development/python-modules/python-otr { };
+   meta = with stdenv.lib; {
+     description = "Command-line argument parsing for Python";
