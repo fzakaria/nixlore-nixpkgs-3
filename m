@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 11.5.0 -> 11.6.0
-Date: Tue, 25 Dec 2018 14:36:46 +0000
-Message-ID: <52763.c449854852@nixpkgs.nixlore.dev>
-In-Reply-To: <52763@nixpkgs.nixlore.dev>
-References: <52763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pywb: init at 2.1.0; init pythonPackages.{warcio, surt, portalocker, certauth, wsgiprox, py3amf, redis_2, lupa, fakeredis}
+Date: Tue, 25 Dec 2018 14:37:16 +0000
+Message-ID: <52814.c449854885@nixpkgs.nixlore.dev>
+In-Reply-To: <52814@nixpkgs.nixlore.dev>
+References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52763#issuecomment-449854852
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814#issuecomment-449854885
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to 18.09 in 81d1a315f79059971a1206a996b4e07e6dbd6261
+Thanks for the review and the patch, updated to remove `redis_2`.
