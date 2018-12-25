@@ -1,59 +1,44 @@
 From: "Andrey Komarov" <taukus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.jsonmerge: init at 1.5.2
-Date: Tue, 25 Dec 2018 23:29:55 +0000
-Message-ID: <52878.patch.161056da244e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.intelhex: 2.1 -> 2.2.1
+Date: Tue, 25 Dec 2018 23:29:56 +0000
+Message-ID: <52878.patch.8ba5974f47ca@nixpkgs.nixlore.dev>
 In-Reply-To: <52878@nixpkgs.nixlore.dev>
 References: <52878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878/commits/161056da244e1b4746dc6b9018c754fef4937965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878/commits/8ba5974f47ca347d878c1fc5e56f70cbf7881c9a
 X-GitHub-Login: andrey-komarov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jsonmerge/default.nix      | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonmerge/default.nix
+ pkgs/development/python-modules/intelhex/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonmerge/default.nix b/pkgs/development/python-modules/jsonmerge/default.nix
-new file mode 100644
-index 000000000000..f8bdb7659ceb
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonmerge/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, jsonschema }:
-+
-+buildPythonPackage rec {
-+  pname = "jsonmerge";
-+  version = "1.5.2";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "c05229545d55c1bbfdb3fa11c7f8a1c9868c713af209059ac48e7d86fa9c6a1f";
-+  };
-+
-+  propagatedBuildInputs = [ jsonschema ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Merge a series of JSON documents";
-+    homepage = "https://github.com/avian2/jsonmerge";
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a64ce4e869c1..78142a573d87 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2757,6 +2757,8 @@ in {
+diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
+index 82b5880f4658..6e18dcf37210 100644
+--- a/pkgs/development/python-modules/intelhex/default.nix
++++ b/pkgs/development/python-modules/intelhex/default.nix
+@@ -6,17 +6,17 @@
  
-   jsondiff = callPackage ../development/python-modules/jsondiff { };
+ buildPythonPackage rec {
+   pname = "intelhex";
+-  version = "2.1";
++  version = "2.2.1";
  
-+  jsonmerge = callPackage ../development/python-modules/jsonmerge { };
-+
-   jsonnet = buildPythonPackage {
-     inherit (pkgs.jsonnet) name src;
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0k5l1mn3gv1vb0jd24ygxksx8xqr57y1ivgyj37jsrwpzrp167kw";
++    sha256 = "009d8511e0d50639230c39af9607deee771cf026f67ef7507a8c3fd4fa927832";
    };
+ 
+   patches = [
+     (fetchurl {
+-      url = https://github.com/bialix/intelhex/commit/f251aef214daa2116e15ff7f7dcec1639eb12d5b.patch;
+-      sha256 = "02i15qjmcz7mwbwvyj3agl5y7098rag2iwypdilkaadhbslsl9b9";
++      url = https://github.com/bialix/intelhex/commit/1597874d2bce3e5cefa1c0bf10cf2e98b6181337.patch;
++      sha256 = "19a5b535brgpsm1y9b37i4465k0z7skxijw44ykv7kpirh8mzxaq";
+     })
+   ];
+ 
