@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.cypari2: 1.3.1 -> 2.0.1
-Date: Tue, 25 Dec 2018 20:27:30 +0000
-Message-ID: <52805.r187806867@nixpkgs.nixlore.dev>
-In-Reply-To: <52805@nixpkgs.nixlore.dev>
-References: <52805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Switch default linux package to the new LTS, 4.19
+Date: Tue, 25 Dec 2018 20:27:50 +0000
+Message-ID: <52863.c449872122@nixpkgs.nixlore.dev>
+In-Reply-To: <52863@nixpkgs.nixlore.dev>
+References: <52863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52805#pullrequestreview-187806867
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52863#issuecomment-449872122
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Do not merge before https://trac.sagemath.org/ticket/26442 is resolved.
+@GrahamcOfBorg build linuxPackages_4_4.ena linuxPackages_4_4.ndiswrapper linuxPackages_4_9.ena linuxPackages_4_9.ndiswrapper linuxPackages_4_14.ena linuxPackages_4_14.ndiswrapper linuxPackages_4_19.ena linuxPackages_4_19.ndiswrapper linuxPackages_4_20.ena linuxPackages_4_20.ndiswrapper
