@@ -1,44 +1,72 @@
 From: "Andrey Komarov" <taukus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.intelhex: 2.1 -> 2.2.1
-Date: Tue, 25 Dec 2018 23:29:56 +0000
-Message-ID: <52878.patch.8ba5974f47ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.tinyprog: init at 1.0.21
+Date: Tue, 25 Dec 2018 23:29:57 +0000
+Message-ID: <52878.patch.c9191fe5a6fe@nixpkgs.nixlore.dev>
 In-Reply-To: <52878@nixpkgs.nixlore.dev>
 References: <52878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878/commits/8ba5974f47ca347d878c1fc5e56f70cbf7881c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52878/commits/c9191fe5a6fe834af5fa23832d4fccb4872094b3
 X-GitHub-Login: andrey-komarov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/intelhex/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/tinyprog/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinyprog/default.nix
 
-diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
-index 82b5880f4658..6e18dcf37210 100644
---- a/pkgs/development/python-modules/intelhex/default.nix
-+++ b/pkgs/development/python-modules/intelhex/default.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/development/python-modules/tinyprog/default.nix b/pkgs/development/python-modules/tinyprog/default.nix
+new file mode 100644
+index 000000000000..6cf3c0f2fff6
+--- /dev/null
++++ b/pkgs/development/python-modules/tinyprog/default.nix
+@@ -0,0 +1,33 @@
++{ stdenv, buildPythonPackage, fetchPypi, isPy3k
++, intelhex
++, jsonmerge
++, packaging  
++, pyserial
++, pyusb
++, six
++, tqdm
++}:
++
++buildPythonPackage rec {
++  pname = "tinyprog";
++  version = "1.0.21";
++  format = "wheel";
++
++  src = fetchPypi ({
++    inherit pname version format;
++  } // (if isPy3k then {
++    python = "py3";
++    sha256 = "f347e97a0f2cd67b6cc0331f6b64b284c45e644e12cd4183fa84919c1ea0e151";
++  } else {
++    python = "py2";
++    sha256 = "1987dffe4d17e9bdb03db17e70a0a0e713b2b8c3a523b57ecc8b1bd5e9091a68";  
++  }));
++
++  propagatedBuildInputs = [ pyusb tqdm six jsonmerge pyserial intelhex packaging ];
++
++  meta = with stdenv.lib; {
++    description = "Programmer for FPGA boards using the TinyFPGA USB Bootloader";
++    homepage = "https://github.com/tinyfpga/TinyFPGA-Bootloader/";
++    license = licenses.gpl3;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 78142a573d87..cc6e637256f2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4010,6 +4010,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "intelhex";
--  version = "2.1";
-+  version = "2.2.1";
+   texttable = callPackage ../development/python-modules/texttable { };
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0k5l1mn3gv1vb0jd24ygxksx8xqr57y1ivgyj37jsrwpzrp167kw";
-+    sha256 = "009d8511e0d50639230c39af9607deee771cf026f67ef7507a8c3fd4fa927832";
-   };
++  tinyprog = callPackage ../development/python-modules/tinyprog {};
++
+   tiros = callPackage ../development/python-modules/tiros { };
  
-   patches = [
-     (fetchurl {
--      url = https://github.com/bialix/intelhex/commit/f251aef214daa2116e15ff7f7dcec1639eb12d5b.patch;
--      sha256 = "02i15qjmcz7mwbwvyj3agl5y7098rag2iwypdilkaadhbslsl9b9";
-+      url = https://github.com/bialix/intelhex/commit/1597874d2bce3e5cefa1c0bf10cf2e98b6181337.patch;
-+      sha256 = "19a5b535brgpsm1y9b37i4465k0z7skxijw44ykv7kpirh8mzxaq";
-     })
-   ];
- 
+   tifffile = callPackage ../development/python-modules/tifffile { };
