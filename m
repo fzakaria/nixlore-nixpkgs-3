@@ -1,13 +1,13 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pytorch: 0.4.1 -> 1.0.0
-Date: Tue, 25 Dec 2018 16:55:36 +0000
-Message-ID: <52437.closed.1545756936@nixpkgs.nixlore.dev>
-In-Reply-To: <52437@nixpkgs.nixlore.dev>
-References: <52437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Pdfmod module
+Date: Tue, 25 Dec 2018 17:26:49 +0000
+Message-ID: <52484.closed.1545758809@nixpkgs.nixlore.dev>
+In-Reply-To: <52484@nixpkgs.nixlore.dev>
+References: <52484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52437
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52484
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
