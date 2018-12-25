@@ -1,82 +1,130 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] pythonPackages.fakeredis: init at 0.16.0
-Date: Tue, 25 Dec 2018 07:05:23 +0000
-Message-ID: <52814.patch.ca1a76260556@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] pywb: init at 2.1.0
+Date: Tue, 25 Dec 2018 07:05:24 +0000
+Message-ID: <52814.patch.acde7403eb74@nixpkgs.nixlore.dev>
 In-Reply-To: <52814@nixpkgs.nixlore.dev>
 References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/ca1a762605564e18362d88ec816e08413137f70e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/acde7403eb744b2374c132145ce6b1950e059946
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fakeredis/default.nix      | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/fakeredis/default.nix
+ pkgs/tools/backup/pywb/default.nix | 91 ++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 +
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/tools/backup/pywb/default.nix
 
-diff --git a/pkgs/development/python-modules/fakeredis/default.nix b/pkgs/development/python-modules/fakeredis/default.nix
+diff --git a/pkgs/tools/backup/pywb/default.nix b/pkgs/tools/backup/pywb/default.nix
 new file mode 100644
-index 000000000000..5be787f2d304
+index 000000000000..8cf21b68aa5f
 --- /dev/null
-+++ b/pkgs/development/python-modules/fakeredis/default.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, lupa
-+, pytest
-+, redis
-+, nose
-+}:
++++ b/pkgs/tools/backup/pywb/default.nix
+@@ -0,0 +1,91 @@
++{ lib, python3Packages, fetchFromGitHub }:
 +
-+buildPythonPackage rec {
-+  pname = "fakeredis";
-+  version = "0.16.0";
++with lib;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "005gnzj8lffz6hv5ii980gv8ffsiilqijdifyrz7lnms0c1852ms";
++let
++  disabledTests = [
++    # `AssertionError` due to trailing comma in tuple representation
++    "test_another_remote_not_found"
++    "test_file_not_found"
++    "test_mem_agg_index_1"
++    "test_mem_agg_index_2"
++    "test_mem_agg_index_5"
++    "test_mem_agg_index_5_inverse_preset"
++    "test_mem_agg_not_found"
++    "test_agg_select_local"
++    "test_agg_select_local_postreq"
++
++    # `RuntimeError('generator raised StopIteration')`
++    "test_zipnum"
++
++    # Failures in sandbox due to lack of network access
++    "test_replay"
++    "test_record_skip_http_only_cookies_header"
++    "test_loaders"
++    "test_remote_loader"
++    "test_remote_closest_loader"
++    "test_remote_closest_wb_memnto_loader"
++    "test_all_not_found"
++    "test_agg_select_mem_1"
++    "test_agg_select_mem_2"
++    "test_agg_select_mem_unrewrite_headers"
++    "test_agg_select_live"
++    "test_force_https_root_replay_1"
++    "test_live_fallback"
++    "test_live_live_1"
++    "test_proxy_record_keep_percent"
++    "test_live_no_redir"
++    "test_root_replay_ts"
++    "test_root_replay_no_ts"
++    "test_root_replay_redir"
++
++    # `AssertionError: assert 3 == 4` due to another test being skipped
++    "test_cdx_all_coll"
++
++    # `AppError: Bad response: 404 Not Found` when using Python 2 on Linux
++    # or Python 3 on macOS, may fail in other cases
++    "test_timemap_all_coll"
++  ];
++
++  # Compose the final string expression, including the "-k" and the single quotes.
++  testExpression = optionalString (disabledTests != [])
++    "-k 'not ${concatStringsSep " and not " disabledTests}'";
++
++in
++
++python3Packages.buildPythonApplication rec {
++  name = "pywb-${version}";
++  version = "2.1.0";
++
++  # Fetch from GitHub because the PyPi tarball is missing requirements.txt
++  src = fetchFromGitHub {
++    owner = "webrecorder";
++    repo = "pywb";
++    # 2.1.0 was not tagged but pywb-2.1.0.tar.gz in PyPi was based on this commit
++    rev = "1b151b74bfee5bd465ccc70cc04a8d2b2e090db4";
++    sha256 = "0ahsk8fhrz0gdiq4i6b3m4jvhxbdsaz1mkdgvy26vb3r4ph24dfa";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py --replace "redis<3" "redis"
-+  '';
++  propagatedBuildInputs = with python3Packages; [
++    brotlipy chardet gevent jinja2 portalocker py3amf pytest pyyaml redis
++    requests six surt warcio webassets webencodings werkzeug wsgiprox
++  ];
 +
-+  propagatedBuildInputs = [ lupa redis ];
-+
-+  checkInputs = [ pytest nose ];
-+
-+  # test_pubsub_run_in_thread sometimes fails with
-+  # `RuntimeError: dictionary changed size during iteration`
-+  # https://github.com/jamesls/fakeredis/issues/230
-+  #
-+  # test_pipeline_as_context_manager fails with redis-py 3
-+  # `AttributeError: module 'redis.client' has no attribute 'BasePipeline'`
++  checkInputs = with python3Packages; [
++    fakeredis httpbin mock pytest ujson urllib3 webtest
++  ];
 +  checkPhase = ''
-+    py.test -v -k "not test_pubsub_run_in_thread and not test_pipeline_as_context_manager"
++    # Based on https://github.com/webrecorder/pywb/blob/master/setup.py
++    py.test -v --doctest-module ./pywb/ tests/ ${testExpression}
 +  '';
 +
-+  meta = with lib; {
-+    description = "Fake implementation of redis API (redis-py) for testing purposes";
-+    homepage = https://github.com/jamesls/fakeredis;
-+    license = licenses.bsd3;
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Web archiving toolkit for creating or replaying web archives";
++    homepage = https://github.com/webrecorder/pywb;
++    license = licenses.gpl3;
 +    maintainers = with maintainers; [ ivan ];
++    platforms = platforms.all;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eeb5886a634a..136e1f93f724 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1771,6 +1771,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 821f9c7cb139..ea526f44c485 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5016,6 +5016,8 @@ in
  
-   faker = callPackage ../development/python-modules/faker { };
+   pywal = with python3Packages; toPythonApplication pywal;
  
-+  fakeredis = callPackage ../development/python-modules/fakeredis { };
++  pywb = callPackage ../tools/backup/pywb { };
 +
-   fake_factory = callPackage ../development/python-modules/fake_factory { };
+   remarshal = callPackage ../development/tools/remarshal { };
  
-   factory_boy = callPackage ../development/python-modules/factory_boy { };
+   rig = callPackage ../tools/misc/rig { };
