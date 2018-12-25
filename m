@@ -1,73 +1,67 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pythonPackages.surt: init at 0.3.0
-Date: Tue, 25 Dec 2018 07:05:17 +0000
-Message-ID: <52814.patch.6688b6344e0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pythonPackages.portalocker: init at 1.3.0
+Date: Tue, 25 Dec 2018 07:05:18 +0000
+Message-ID: <52814.patch.333a58e7f6ed@nixpkgs.nixlore.dev>
 In-Reply-To: <52814@nixpkgs.nixlore.dev>
 References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/6688b6344e0bd3d24848bbf0c833f56d3558e928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/333a58e7f6edda997d9fe0b4a462f15d09311a12
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/surt/default.nix           | 34 +++++++++++++++++++
+ .../python-modules/portalocker/default.nix    | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/surt/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/portalocker/default.nix
 
-diff --git a/pkgs/development/python-modules/surt/default.nix b/pkgs/development/python-modules/surt/default.nix
+diff --git a/pkgs/development/python-modules/portalocker/default.nix b/pkgs/development/python-modules/portalocker/default.nix
 new file mode 100644
-index 000000000000..0223b108578a
+index 000000000000..1d5fd45a5583
 --- /dev/null
-+++ b/pkgs/development/python-modules/surt/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/portalocker/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, six
-+, tldextract
++, fetchPypi
 +, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "surt";
-+  version = "0.3.0";
++  pname = "portalocker";
++  version = "1.3.0";
 +
-+  # Fetch from GitHub because the PyPI tarball does not include tests/
-+  src = fetchFromGitHub {
-+    owner = "internetarchive";
-+    repo = "surt";
-+    rev = version;
-+    sha256 = "10l8zz9ps31rqhawdbzrcnfq9rkzmaaqrkq6i5c35386h0i22c3g";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1832pnpb2c5basg47ks7ipfvvwflcm7s4r8whkir607mwjn75fmm";
 +  };
-+
-+  propagatedBuildInputs = [ six tldextract ];
 +
 +  checkInputs = [ pytest ];
 +  checkPhase = ''
-+    py.test
++    # Based on https://github.com/WoLpH/portalocker/blob/master/pytest.ini
++    py.test tests/*.py --doctest-modules
 +  '';
 +
 +  meta = with lib; {
-+    description = "Sort-friendly URI Reordering Transform (SURT)";
-+    homepage = https://github.com/internetarchive/surt;
-+    license = licenses.agpl3;
++    description = "Easy API to file locking";
++    homepage = https://github.com/WoLpH/portalocker;
++    license = licenses.psfl;
 +    maintainers = with maintainers; [ ivan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 26ce4a4377be..2d37e487022d 100644
+index 2d37e487022d..d416a7591046 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4481,6 +4481,8 @@ in {
+@@ -1457,6 +1457,8 @@ in {
  
-   sure = callPackage ../development/python-modules/sure { };
+   parsy = callPackage ../development/python-modules/parsy { };
  
-+  surt = callPackage ../development/python-modules/surt { };
++  portalocker = callPackage ../development/python-modules/portalocker { };
 +
-   svgwrite = callPackage ../development/python-modules/svgwrite { };
+   portpicker = callPackage ../development/python-modules/portpicker { };
  
-   freezegun = callPackage ../development/python-modules/freezegun { };
+   pkginfo = callPackage ../development/python-modules/pkginfo { };
