@@ -1,69 +1,79 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] pythonPackages.certauth: init at 1.2.1
-Date: Tue, 25 Dec 2018 07:05:19 +0000
-Message-ID: <52814.patch.8efde845ae24@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] pythonPackages.wsgiprox: init at 1.5.1
+Date: Tue, 25 Dec 2018 07:05:20 +0000
+Message-ID: <52814.patch.967e8cdde5a2@nixpkgs.nixlore.dev>
 In-Reply-To: <52814@nixpkgs.nixlore.dev>
 References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/8efde845ae241ac181121132c115d2aa2fdde536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/967e8cdde5a2e03d7de3edc236032179d4222781
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/certauth/default.nix       | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/certauth/default.nix
+ .../python-modules/wsgiprox/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/wsgiprox/default.nix
 
-diff --git a/pkgs/development/python-modules/certauth/default.nix b/pkgs/development/python-modules/certauth/default.nix
+diff --git a/pkgs/development/python-modules/wsgiprox/default.nix b/pkgs/development/python-modules/wsgiprox/default.nix
 new file mode 100644
-index 000000000000..c2ec67ea5e00
+index 000000000000..295fd1456a81
 --- /dev/null
-+++ b/pkgs/development/python-modules/certauth/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/wsgiprox/default.nix
+@@ -0,0 +1,40 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, pyopenssl
++, certauth
++, gevent
++, mock
 +, pytest
++, requests
++, six
++, websocket_client
++, waitress
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "certauth";
-+  version = "1.2.1";
++  pname = "wsgiprox";
++  version = "1.5.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1lgsl053bbf1xjvwv7q8rhccg1jxzkya222pgkxdcjaa471s9l27";
++    sha256 = "1d0x0ihms5sv9v8nrb65wlih6zcdh0644q6nawkzylmvfpwp2k2c";
 +  };
 +
-+  propagatedBuildInputs = [ pyopenssl ];
++  propagatedBuildInputs = [ certauth six ];
 +
-+  checkInputs = [ pytest ];
++  # Don't provide uwsgi to skip tests that would hang on network access.
++  checkInputs = [ gevent mock pytest requests websocket_client waitress ];
 +  checkPhase = ''
-+    py.test
++    # Based on https://github.com/webrecorder/wsgiprox/blob/master/setup.py
++    py.test --doctest-module ./wsgiprox wsgiprox -v test/
 +  '';
 +
++  __darwinAllowLocalNetworking = true;
++
 +  meta = with lib; {
-+    description = "Certificate authority library for dynamically generating host certs";
-+    homepage = https://github.com/ikreymer/certauth;
-+    license = licenses.mit;
++    description = "Middleware for adding HTTP/S proxy support to WSGI applications";
++    homepage = https://github.com/webrecorder/wsgiprox;
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ ivan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d416a7591046..f79303479e31 100644
+index f79303479e31..bdf29c3a8eb5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1293,6 +1293,8 @@ in {
+@@ -4583,6 +4583,8 @@ in {
  
-   cerberus = callPackage ../development/python-modules/cerberus { };
+   webtest = callPackage ../development/python-modules/webtest { };
  
-+  certauth = callPackage ../development/python-modules/certauth { };
++  wsgiprox = callPackage ../development/python-modules/wsgiprox { };
 +
-   certifi = callPackage ../development/python-modules/certifi { };
+   wsgiproxy2 = callPackage ../development/python-modules/wsgiproxy2 { };
  
-   characteristic = callPackage ../development/python-modules/characteristic { };
+   xcaplib = callPackage ../development/python-modules/xcaplib { };
