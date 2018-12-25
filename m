@@ -1,47 +1,67 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] pywb: init at 2.1.0; init pythonPackages.{warcio, surt, portalocker, certauth, wsgiprox, py3amf, redis_2, lupa, fakeredis}
-Date: Tue, 25 Dec 2018 07:05:15 +0000
-Message-ID: <52814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] pythonPackages.warcio: init at 1.6.3
+Date: Tue, 25 Dec 2018 07:05:16 +0000
+Message-ID: <52814.patch.f99bf9ba1fc8@nixpkgs.nixlore.dev>
+In-Reply-To: <52814@nixpkgs.nixlore.dev>
+References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/f99bf9ba1fc8e4272fc724dc37c4efcef0d96ac5
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Init [pywb](https://github.com/webrecorder/pywb) and its dependencies and subdependencies. pywb is one of the few tools for browsing the contents of [WARC](https://en.wikipedia.org/wiki/Web_ARChive) web archives.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/warcio/default.nix         | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/warcio/default.nix
 
-I verified on Linux and macOS that the WARC viewer works by following the instructions on https://pywb.readthedocs.io/en/latest/manual/usage.html#getting-started
-```
-wb-manager init my-archive
-wb-manager add my-archive WARC_GZ_FILE
-wayback -p 8081
-```
-Visit http://localhost:8081/my-archive/
-
-Paste in a URL or domain present in the WARC file
-
-Click a few times to navigate to the snapshot
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52814
-base-commit: 563b491ce89bafaa928beba19a37f6381bfc60d0
+diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
+new file mode 100644
+index 000000000000..df16f514869b
+--- /dev/null
++++ b/pkgs/development/python-modules/warcio/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "warcio";
++  version = "1.6.3";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1nyhghbag1chh5fml848x799mwgkgmz3l3ipv7lr6p0lj1jq8i1r";
++  };
++
++  propagatedBuildInputs = [ six ];
++
++  # Test suite makes DNS lookups and HTTP requests to example.com
++  # Most tests fail with OSError: [Errno 9] Bad file descriptor
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Streaming WARC/ARC library for fast web archive IO";
++    homepage = https://github.com/webrecorder/warcio;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ ivan ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33b9645a8a12..26ce4a4377be 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4230,6 +4230,8 @@ in {
+ 
+   virtualenv = callPackage ../development/python-modules/virtualenv { };
+ 
++  warcio = callPackage ../development/python-modules/warcio { };
++
+   webassets = callPackage ../development/python-modules/webassets { };
+ 
+   webcolors = callPackage ../development/python-modules/webcolors { };
