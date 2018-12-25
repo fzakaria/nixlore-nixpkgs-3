@@ -1,18 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift, localtime can't talk to geoclue
-Date: Mon, 24 Dec 2018 13:53:32 +0000
-Message-ID: <44725.c449736965@nixpkgs.nixlore.dev>
-In-Reply-To: <44725@nixpkgs.nixlore.dev>
-References: <44725@nixpkgs.nixlore.dev>
+Subject: Re: brightnessctl: udev process failed with exit code 1
+Date: Tue, 25 Dec 2018 11:45:47 +0000
+Message-ID: <44975.c449843589@nixpkgs.nixlore.dev>
+In-Reply-To: <44975@nixpkgs.nixlore.dev>
+References: <44975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44725#issuecomment-449736965
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/44975#issuecomment-449843589
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) this commit didn't make it in last release 
-and could be potentially an issue https://gitlab.freedesktop.org/geoclue/geoclue/commit/c9f4dc72ccbc6cb18ab348f6a1a3f7937c4bc58f
+As far as I can tell the chgrp target is not expanded by udev, while it is in a shell. Removing the wildcard substitute reverts it to `%k` and that makes it work for me.
 
-2) I'm testing now backporting meson bump to 18.09 as it's required by latest geoclue2
+```diff
+diff --git a/pkgs/misc/brightnessctl/default.nix b/pkgs/misc/brightnessctl/default.nix
+index b8821d335b2..091ad602d6c 100644
+--- a/pkgs/misc/brightnessctl/default.nix
++++ b/pkgs/misc/brightnessctl/default.nix
+@@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace 90-brightnessctl.rules --replace /bin/ ${coreutils}/bin/
+-    substituteInPlace 90-brightnessctl.rules --replace %k '*'
+   '';
+ 
+   meta = {
+
+```
