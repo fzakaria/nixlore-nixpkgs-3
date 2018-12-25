@@ -1,25 +1,23 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Move some gnome libs to toplevel
-Date: Tue, 25 Dec 2018 23:38:38 +0000
-Message-ID: <52879.rc243926758@nixpkgs.nixlore.dev>
-In-Reply-To: <52879.patch.634eaf80b22e@nixpkgs.nixlore.dev>
-References: <52879@nixpkgs.nixlore.dev> <52879.patch.634eaf80b22e@nixpkgs.nixlore.dev>
+Date: Tue, 25 Dec 2018 23:40:35 +0000
+Message-ID: <52879.rc243926777@nixpkgs.nixlore.dev>
+In-Reply-To: <52879.patch.51088d7d96cb@nixpkgs.nixlore.dev>
+References: <52879@nixpkgs.nixlore.dev> <52879.patch.51088d7d96cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52879#discussion_r243926758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52879#discussion_r243926777
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-> @@ -33,19 +32,14 @@ in stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4834,7 +4834,7 @@ in
+>    };
 >  
->    passthru = {
->      updateScript = gnome3.updateScript {
-> -      packageName = "folks";
-> -      attrPath = "gnome3.folks";
-> -      versionPolicy = "none";
-> +      packageName = pname;
+>    pinentry_gnome = res.pinentry.override {
+> -    gcr = gnome3.gcr;
+> +    gcr = gcr;
 
-We should keep the version policy (we are using what seems to be unstable versions according to GNOME versioning).
+Can be changed to `inherit gcr`
