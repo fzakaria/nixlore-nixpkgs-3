@@ -1,67 +1,73 @@
 From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] pythonPackages.warcio: init at 1.6.3
-Date: Tue, 25 Dec 2018 07:05:16 +0000
-Message-ID: <52814.patch.f99bf9ba1fc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] pythonPackages.surt: init at 0.3.0
+Date: Tue, 25 Dec 2018 07:05:17 +0000
+Message-ID: <52814.patch.6688b6344e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <52814@nixpkgs.nixlore.dev>
 References: <52814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/f99bf9ba1fc8e4272fc724dc37c4efcef0d96ac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52814/commits/6688b6344e0bd3d24848bbf0c833f56d3558e928
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/warcio/default.nix         | 28 +++++++++++++++++++
+ .../python-modules/surt/default.nix           | 34 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/warcio/default.nix
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/surt/default.nix
 
-diff --git a/pkgs/development/python-modules/warcio/default.nix b/pkgs/development/python-modules/warcio/default.nix
+diff --git a/pkgs/development/python-modules/surt/default.nix b/pkgs/development/python-modules/surt/default.nix
 new file mode 100644
-index 000000000000..df16f514869b
+index 000000000000..0223b108578a
 --- /dev/null
-+++ b/pkgs/development/python-modules/warcio/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/surt/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, six
++, tldextract
++, pytest
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "warcio";
-+  version = "1.6.3";
++  pname = "surt";
++  version = "0.3.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1nyhghbag1chh5fml848x799mwgkgmz3l3ipv7lr6p0lj1jq8i1r";
++  # Fetch from GitHub because the PyPI tarball does not include tests/
++  src = fetchFromGitHub {
++    owner = "internetarchive";
++    repo = "surt";
++    rev = version;
++    sha256 = "10l8zz9ps31rqhawdbzrcnfq9rkzmaaqrkq6i5c35386h0i22c3g";
 +  };
 +
-+  propagatedBuildInputs = [ six ];
++  propagatedBuildInputs = [ six tldextract ];
 +
-+  # Test suite makes DNS lookups and HTTP requests to example.com
-+  # Most tests fail with OSError: [Errno 9] Bad file descriptor
-+  doCheck = false;
++  checkInputs = [ pytest ];
++  checkPhase = ''
++    py.test
++  '';
 +
 +  meta = with lib; {
-+    description = "Streaming WARC/ARC library for fast web archive IO";
-+    homepage = https://github.com/webrecorder/warcio;
-+    license = licenses.asl20;
++    description = "Sort-friendly URI Reordering Transform (SURT)";
++    homepage = https://github.com/internetarchive/surt;
++    license = licenses.agpl3;
 +    maintainers = with maintainers; [ ivan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33b9645a8a12..26ce4a4377be 100644
+index 26ce4a4377be..2d37e487022d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4230,6 +4230,8 @@ in {
+@@ -4481,6 +4481,8 @@ in {
  
-   virtualenv = callPackage ../development/python-modules/virtualenv { };
+   sure = callPackage ../development/python-modules/sure { };
  
-+  warcio = callPackage ../development/python-modules/warcio { };
++  surt = callPackage ../development/python-modules/surt { };
 +
-   webassets = callPackage ../development/python-modules/webassets { };
+   svgwrite = callPackage ../development/python-modules/svgwrite { };
  
-   webcolors = callPackage ../development/python-modules/webcolors { };
+   freezegun = callPackage ../development/python-modules/freezegun { };
