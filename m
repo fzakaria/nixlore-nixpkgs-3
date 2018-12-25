@@ -1,50 +1,35 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: use multiple outputs for GNUInstallDirs
-Date: Tue, 25 Dec 2018 19:40:04 +0000
-Message-ID: <52859.patch.c0d2f9245909@nixpkgs.nixlore.dev>
-In-Reply-To: <52859@nixpkgs.nixlore.dev>
-References: <52859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruby_2_6: init at 2.6.0
+Date: Tue, 25 Dec 2018 19:43:25 +0000
+Message-ID: <52860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52859/commits/c0d2f924590918b0176aaf1f84ccf372ce4f13c4
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52860
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CMake contains a module for more granular installation directories:
+###### Motivation for this change
 
-https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
+https://www.ruby-lang.org/en/news/2018/12/25/ruby-2-6-0-released/
 
-Let’s set the paths so that projects using the module can be more
-easily split into multiple outputs.
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../tools/build-managers/cmake/setup-hook.sh       | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/cmake/setup-hook.sh b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-index f095103ee044..0df64bc34c89 100755
---- a/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-+++ b/pkgs/development/tools/build-managers/cmake/setup-hook.sh
-@@ -68,8 +68,20 @@ cmakeConfigurePhase() {
-     # executable. This flag makes the shared library accessible from its
-     # nix/store directory.
-     cmakeFlags="-DCMAKE_INSTALL_NAME_DIR=${!outputLib}/lib $cmakeFlags"
-+
-+    # This ensures correct paths with multiple output derivations
-+    # It requires the project to use variables from GNUInstallDirs module
-+    # https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html
-+    cmakeFlags="-DCMAKE_INSTALL_BINDIR=${!outputBin}/bin $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_SBINDIR=${!outputBin}/sbin $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_INCLUDEDIR=${!outputInclude}/include $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_OLDINCLUDEDIR=${!outputInclude}/include $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_MANDIR=${!outputMan}/share/man $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_INFODIR=${!outputInfo}/share/info $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_DOCDIR=${!outputDoc}/share/doc/${shareDocName} $cmakeFlags"
-     cmakeFlags="-DCMAKE_INSTALL_LIBDIR=${!outputLib}/lib $cmakeFlags"
--    cmakeFlags="-DCMAKE_INSTALL_INCLUDEDIR=${!outputDev}/include $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_LIBEXECDIR=${!outputLib}/libexec $cmakeFlags"
-+    cmakeFlags="-DCMAKE_INSTALL_LOCALEDIR=${!outputLib}/share/locale $cmakeFlags"
- 
-     # Avoid cmake resetting the rpath of binaries, on make install
-     # And build always Release, to ensure optimisation flags
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52860
+base-commit: cb5bc310d36e80a4f5be28c9b7da573b6da86959
