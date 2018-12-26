@@ -1,15 +1,19 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: allow to pass extraCommands, uid and gid to buildLayered image
-Date: Wed, 26 Dec 2018 10:39:48 +0000
-Message-ID: <52870.c449947523@nixpkgs.nixlore.dev>
-In-Reply-To: <52870@nixpkgs.nixlore.dev>
-References: <52870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minishift: 1.27.0 -> 1.29.0
+Date: Wed, 26 Dec 2018 10:44:24 +0000
+Message-ID: <52761.r187874408@nixpkgs.nixlore.dev>
+In-Reply-To: <52761@nixpkgs.nixlore.dev>
+References: <52761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52870#issuecomment-449947523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52761#pullrequestreview-187874408
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker Could you add a test in `docker-tools`? For instance, load your example and check permissions are correct on Docker run.
+Approved.
+
+@GrahamcOfBorg build minishift
+
+Reviewed-by: nlewo <nlewo@users.noreply.github.com>
