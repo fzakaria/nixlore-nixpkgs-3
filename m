@@ -1,24 +1,17 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Hollow Knight freezes
-Date: Tue, 27 Nov 2018 18:32:10 +0000
-Message-ID: <35453.c442167142@nixpkgs.nixlore.dev>
-In-Reply-To: <35453@nixpkgs.nixlore.dev>
-References: <35453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openvswitch : upgrade 2.5.4 -> 2.9.2 and vlans
+Date: Wed, 26 Dec 2018 09:44:30 +0000
+Message-ID: <35127.c449940151@nixpkgs.nixlore.dev>
+In-Reply-To: <35127@nixpkgs.nixlore.dev>
+References: <35127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/35453#issuecomment-442167142
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/35127#issuecomment-449940151
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hollow knight just works under linux steam for me, but does suffer from the occasional freezing problem
-```
-[clever@amd-nixos:~]$ type steam
-steam is /run/current-system/sw/bin/steam
+@netixx hey, could you split your PR into two? One for the LTS version and package updates and another for the service improvement.
 
-[clever@amd-nixos:~]$ realpath  /run/current-system/sw/bin/steam
-/nix/store/spqbkjhwz3vykp1calqyk09g1rd0k1cv-steam/bin/steam
-[clever@amd-nixos:~]$ nixos-version 
-19.03pre158041.179b8146e66 (Koi)
-```
+I could do it if you want me to. I would like to eventually use the latest OVS with your declarative configuration.
