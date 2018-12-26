@@ -1,33 +1,38 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arrow-cpp: fix build by using internal gtest
-Date: Wed, 26 Dec 2018 14:29:11 +0000
-Message-ID: <52928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arrow-cpp: fix build by using internal gtest
+Date: Wed, 26 Dec 2018 14:29:12 +0000
+Message-ID: <52928.patch.ba08788fe919@nixpkgs.nixlore.dev>
+In-Reply-To: <52928@nixpkgs.nixlore.dev>
+References: <52928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52928/commits/ba08788fe919ff8c5ef1dea5f6c4d0a1e7c09228
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1f6b0950614594557d121f4cfbe75f382961b2ff has switched gtest to split shared build, but arrow-cpp assumes that headers are near the static libraries.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+1f6b0950614594557d121f4cfbe75f382961b2ff has switched gtest to split shared
+build, but arrow-cpp assumes that headers are near the static libraries.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/52928
-base-commit: cb5bc310d36e80a4f5be28c9b7da573b6da86959
+ pkgs/development/libraries/arrow-cpp/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+index 96259dc66948..1ba4497f209d 100644
+--- a/pkgs/development/libraries/arrow-cpp/default.nix
++++ b/pkgs/development/libraries/arrow-cpp/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, symlinkJoin, fetchurl, fetchFromGitHub, boost, brotli, cmake, double-conversion, flatbuffers, gflags, glog, gtest, lz4, perl, python, rapidjson, snappy, thrift, which, zlib, zstd }:
++{ stdenv, symlinkJoin, fetchurl, fetchFromGitHub, boost, brotli, cmake, double-conversion, flatbuffers, gflags, glog, lz4, perl, python, rapidjson, snappy, thrift, which, zlib, zstd }:
+ 
+ let
+   parquet-testing = fetchFromGitHub {
+@@ -49,7 +49,6 @@ stdenv.mkDerivation rec {
+   FLATBUFFERS_HOME = flatbuffers;
+   GFLAGS_HOME = gflags;
+   GLOG_HOME = glog;
+-  GTEST_HOME = gtest;
+   LZ4_HOME = symlinkJoin { name="lz4-wrap"; paths = [ lz4 lz4.dev ]; };
+   RAPIDJSON_HOME = rapidjson;
+   SNAPPY_HOME = symlinkJoin { name="snappy-wrap"; paths = [ snappy snappy.dev ]; };
