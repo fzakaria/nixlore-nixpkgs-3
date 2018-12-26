@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pdfmod module
-Date: Tue, 25 Dec 2018 17:26:49 +0000
-Message-ID: <52484.closed.1545758809@nixpkgs.nixlore.dev>
-In-Reply-To: <52484@nixpkgs.nixlore.dev>
-References: <52484@nixpkgs.nixlore.dev>
+Subject: Re: geoclue fails to start "Failed to load configuration file 'etc/geoclue/geoclue.conf'"
+Date: Wed, 26 Dec 2018 00:03:23 +0000
+Message-ID: <52512.closed.1545782603@nixpkgs.nixlore.dev>
+In-Reply-To: <52512@nixpkgs.nixlore.dev>
+References: <52512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52484
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52512
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
