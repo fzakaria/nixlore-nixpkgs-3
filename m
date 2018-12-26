@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whipper: 0.7.0 -> 0.7.2
-Date: Tue, 25 Dec 2018 22:36:36 +0000
-Message-ID: <51302.c449877262@nixpkgs.nixlore.dev>
-In-Reply-To: <51302@nixpkgs.nixlore.dev>
-References: <51302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix broken Gmane URLs
+Date: Wed, 26 Dec 2018 04:25:12 +0000
+Message-ID: <51260.c449901175@nixpkgs.nixlore.dev>
+In-Reply-To: <51260@nixpkgs.nixlore.dev>
+References: <51260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51302#issuecomment-449877262
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51260#issuecomment-449901175
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **Nix community**. There might be relevant details there:
-
-https://discourse.nixos.org/t/discourse-github-integration/1438/6
+Thanks! Committed: https://github.com/NixOS/nixpkgs/commit/8b12b17df3a8b5141e7a848641933cec28818ffa https://github.com/NixOS/nixpkgs/commit/4543559aead7172e6da78325bb1b760ddb729df2
