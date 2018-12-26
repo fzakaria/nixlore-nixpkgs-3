@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] net_snmp: 5.7.3 -> 5.8
-Date: Wed, 26 Dec 2018 04:38:36 +0000
-Message-ID: <51683.c449902238@nixpkgs.nixlore.dev>
-In-Reply-To: <51683@nixpkgs.nixlore.dev>
-References: <51683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pyqt5: make qtwebkit optional, disable by default
+Date: Wed, 26 Dec 2018 05:55:21 +0000
+Message-ID: <51846.r187832397@nixpkgs.nixlore.dev>
+In-Reply-To: <51846@nixpkgs.nixlore.dev>
+References: <51846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51683#issuecomment-449902238
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51846#pullrequestreview-187832397
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cyounkins, really appreciate the PR but haven't had the time to take a look.
+Approved.
+
+Reviewed-by: orivej <orivej@users.noreply.github.com>
