@@ -1,15 +1,15 @@
 From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 3.31.0 -> 3.36.0
-Date: Wed, 26 Dec 2018 08:30:42 +0000
-Message-ID: <52822.merged.1545813042@nixpkgs.nixlore.dev>
-In-Reply-To: <52822@nixpkgs.nixlore.dev>
-References: <52822@nixpkgs.nixlore.dev>
+Subject: Re: Update calibre to 3.36
+Date: Wed, 26 Dec 2018 08:32:09 +0000
+Message-ID: <52788.c449929256@nixpkgs.nixlore.dev>
+In-Reply-To: <52788@nixpkgs.nixlore.dev>
+References: <52788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52788#issuecomment-449929256
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebf55b6f1f948bb5ddb025b0678519754a6f1d28.
+Package updated in #52822.
