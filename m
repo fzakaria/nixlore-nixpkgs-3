@@ -1,17 +1,17 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "djahandarie" <djahandarie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxkit: 2017-07-08 -> v0.6
-Date: Wed, 26 Dec 2018 11:29:06 +0000
-Message-ID: <52059.r187880625@nixpkgs.nixlore.dev>
-In-Reply-To: <52059@nixpkgs.nixlore.dev>
-References: <52059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools.buildImage: fix two bugs introduced in c88337c9aca9d91804da7d1d05960c88e17455c9
+Date: Wed, 26 Dec 2018 20:23:41 +0000
+Message-ID: <52109.c450020664@nixpkgs.nixlore.dev>
+In-Reply-To: <52109@nixpkgs.nixlore.dev>
+References: <52109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52059#pullrequestreview-187880625
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52109#issuecomment-450020664
+X-GitHub-Login: djahandarie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @puffnfresh.
 
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+@grahamc Any further thoughts here or is this good to go? `docker.buildImage` is pretty broken without this...
