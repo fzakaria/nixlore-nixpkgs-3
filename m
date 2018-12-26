@@ -1,15 +1,19 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Fix broken Gmane URLs
-Date: Wed, 26 Dec 2018 03:55:04 +0000
-Message-ID: <52896.merged.1545796504@nixpkgs.nixlore.dev>
-In-Reply-To: <52896@nixpkgs.nixlore.dev>
-References: <52896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] net-snmp: Fix broken Gmane URL
+Date: Wed, 26 Dec 2018 04:00:17 +0000
+Message-ID: <52898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52898
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7f26a34e8a1be0e1ab573870ab00966e7562252.
+Final part of #51260 to go to staging.
+
+Fixes: #51260
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52898
+base-commit: e5271b72cc80539f2c57404541cb186ccd2cd507
