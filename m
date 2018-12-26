@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pantheon: init at 5.0
-Date: Wed, 26 Dec 2018 13:42:10 +0000
-Message-ID: <48637.c449968410@nixpkgs.nixlore.dev>
-In-Reply-To: <48637@nixpkgs.nixlore.dev>
-References: <48637@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernel 4.19
+Date: Wed, 26 Dec 2018 17:36:16 +0000
+Message-ID: <48828.c449998773@nixpkgs.nixlore.dev>
+In-Reply-To: <48828@nixpkgs.nixlore.dev>
+References: <48828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48637#issuecomment-449968410
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48828#issuecomment-449998773
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not see any other option than moving it to Granite or something like `elementary-desktop-schemas`.
+4.19 was set as default in master, but we've missed the patch. @samueldr is investigating.
