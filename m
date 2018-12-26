@@ -1,34 +1,39 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "ash lea" <ashlea@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dolphinEmuMaster: 2018-09-24 -> 2018-12-25
-Date: Wed, 26 Dec 2018 09:34:43 +0000
-Message-ID: <52917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dolphinEmuMaster: 2018-09-24 -> 2018-12-25
+Date: Wed, 26 Dec 2018 09:34:44 +0000
+Message-ID: <52917.patch.6d0eb834523c@nixpkgs.nixlore.dev>
+In-Reply-To: <52917@nixpkgs.nixlore.dev>
+References: <52917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52917/commits/6d0eb834523cb25be9e26a77ce1b804d0008432c
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/dolphin-emu/master.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52917
-base-commit: 567b3093da723e70468d76e4e831402cf89da206
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index 68176ff427e3..b720bf142d4a 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -20,13 +20,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   name = "dolphin-emu-${version}";
+-  version = "2018-09-24";
++  version = "2018-12-25";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "97b1a9bb2a0c29f0f68963483156d5285e1fb1d5";
+-    sha256 = "0dwc4l7a7r1f65gh1rhxa854xsknrgp62rr3a0y67lk3xf5y38d7";
++    rev = "ca2a2c98f252d21dc609d26f4264a43ed091b8fe";
++    sha256 = "0903hp7fkh08ggjx8zrsvwhh1x8bprv3lh2d8yci09al1cqqj5cb";
+   };
+ 
+   enableParallelBuilding = true;
