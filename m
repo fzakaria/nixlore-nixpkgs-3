@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libev: 4.24 -> 4.25
-Date: Wed, 26 Dec 2018 14:09:26 +0000
-Message-ID: <52854.c449971623@nixpkgs.nixlore.dev>
-In-Reply-To: <52854@nixpkgs.nixlore.dev>
-References: <52854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: 4.0.22 -> 4.0.23
+Date: Wed, 26 Dec 2018 14:18:38 +0000
+Message-ID: <52826.merged.1545833918@nixpkgs.nixlore.dev>
+In-Reply-To: <52826@nixpkgs.nixlore.dev>
+References: <52826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52854#issuecomment-449971623
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52826
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build links2 i3
+Merged into master as d66f37e813163200641cd37d7328bf534d3b146e.
