@@ -1,23 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Move some gnome libs to toplevel
-Date: Wed, 26 Dec 2018 00:06:47 +0000
-Message-ID: <52879.rc243927121@nixpkgs.nixlore.dev>
-In-Reply-To: <52879.patch.51088d7d96cb@nixpkgs.nixlore.dev>
-References: <52879@nixpkgs.nixlore.dev> <52879.patch.51088d7d96cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: use multiple outputs for GNUInstallDirs
+Date: Wed, 26 Dec 2018 00:18:06 +0000
+Message-ID: <52859.c449880909@nixpkgs.nixlore.dev>
+In-Reply-To: <52859@nixpkgs.nixlore.dev>
+References: <52859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52879#discussion_r243927121
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52859#issuecomment-449880909
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pmenu/default.nix b/pkgs/applications/misc/pmenu/default.nix
-> @@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ python2Packages.wrapPython ];
->  
-> -  buildInputs = [ python2Packages.pygtk gnome3.gnome-menus ];
-> +  buildInputs = [ python2Packages.pygtk ];
+OK, perhaps `libexec` should be left with `lib`.
 
-`gnome-menus`
+> It can serve as a reminder to pester upstream about it.
+
+These warnings can hardly serve that purpose: before this discussion I had no idea that `CMAKE_INSTALL_LIBDIR` might indicate an omission upstream rather than, say, the fact that a package does not install libraries.
