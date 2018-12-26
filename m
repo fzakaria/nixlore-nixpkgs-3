@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Switch default linux package to the new LTS, 4.19
-Date: Wed, 26 Dec 2018 14:59:00 +0000
-Message-ID: <52863.c449977793@nixpkgs.nixlore.dev>
-In-Reply-To: <52863@nixpkgs.nixlore.dev>
-References: <52863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrow-cpp: fix build by using internal gtest
+Date: Wed, 26 Dec 2018 15:02:00 +0000
+Message-ID: <52928.c449978208@nixpkgs.nixlore.dev>
+In-Reply-To: <52928@nixpkgs.nixlore.dev>
+References: <52928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52863#issuecomment-449977793
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52928#issuecomment-449978208
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TL; DR: I believe the kernel headers should be kept rather fresh, i.e. 4.19 or 4.20 ATM.
+`arrow-cpp` has a custom FindGTest, it ignores cmake modules provided by gtest: https://github.com/apache/arrow/blob/apache-arrow-0.11.1/cpp/cmake_modules/FindGTest.cmake
 
-IMO reasonable SW does _not_ count on run-time kernel providing all the features that are visible in the headers during build time.  (Except for kernel modules, but those surely don't use the common `linuxHeaders`.)  It should still watch for `ENOSYS` and have fallback code &ndash; at least that's how _I_ write C.  Otherwise you couldn't use binary packages independently or the kernel you choose.
-
-BTW, I've been using 4.19 for months, but I don't really utilize anything special around the kernel.
+I have just noticed that now `gtest` installs `libgtest_main.so` which can't be used as a `main`: gtest is right to assume that `libgtest_main` is static. EDIT: or may `main` of the program be defined in a shared library? EDIT2: it may.
