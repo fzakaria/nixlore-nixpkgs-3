@@ -1,25 +1,15 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Patches can be made broken right before application
-Date: Wed, 26 Dec 2018 10:14:40 +0000
-Message-ID: <52919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminology: 1.3.0 -> 1.3.2
+Date: Wed, 26 Dec 2018 10:22:08 +0000
+Message-ID: <52792.merged.1545819728@nixpkgs.nixlore.dev>
+In-Reply-To: <52792@nixpkgs.nixlore.dev>
+References: <52792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52919
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52792
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See some log:
-```
-Replace Cabal file with edited version from http://hackage.haskell.org/package/compact-0.1.0.1/revision/1.cabal.
-applying patch /nix/store/ja6kpwj6m64gydsxhi2b0w7np5nfr55j-compact_deps.patch                                      
-(Stripping trailing CRs from patch; use --binary to disable.)                                             
-patching file compact.cabal                                                                                      
-Hunk #1 FAILED at 28 (different line endings).                                                        
-1 out of 1 hunk FAILED -- saving rejects to file compact.cabal.rej 
-```
-`compact.cabal` has CR/LF line ending (DOS), the patch originally had LF (Unix) line ending, was updated to CR/LF to be compatible with `compact.cabal`, but `patch` ruined my dream :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52919
+Merged into master as 3970c9799dff70e82160b90adce0e01dcee0bcf2.
