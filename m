@@ -1,15 +1,15 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] [WIP] X11 updates and refactor
-Date: Wed, 26 Dec 2018 17:52:42 +0000
-Message-ID: <48549.c450000802@nixpkgs.nixlore.dev>
+Date: Wed, 26 Dec 2018 18:34:08 +0000
+Message-ID: <48549.c450006150@nixpkgs.nixlore.dev>
 In-Reply-To: <48549@nixpkgs.nixlore.dev>
 References: <48549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549#issuecomment-450000802
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48549#issuecomment-450006150
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should be good to go, but not yet tested as my computer still compiles.
+This should target, and thus be rebased on, staging.
