@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "cyounkins" <cyounkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: games cannot find `libsteam_api.so` in root of game folder
-Date: Sun, 23 Dec 2018 10:28:07 +0000
-Message-ID: <40209.c449627254@nixpkgs.nixlore.dev>
-In-Reply-To: <40209@nixpkgs.nixlore.dev>
-References: <40209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] mongodb: 3.4.10 -> 4.0.12
+Date: Wed, 26 Dec 2018 03:34:55 +0000
+Message-ID: <40082.c449896955@nixpkgs.nixlore.dev>
+In-Reply-To: <40082@nixpkgs.nixlore.dev>
+References: <40082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/40209#issuecomment-449627254
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40082#issuecomment-449896955
+X-GitHub-Login: cyounkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-non-Nix users also encounter the issue https://github.com/ValveSoftware/steam-for-linux/issues/5283 and https://github.com/ValveSoftware/steam-for-linux/issues/3470
+It appears the 32-bit issue remains in your most recent push - We need to disable building on 32-bit systems as it isn't supported and in my testing has failed. This is the error that occurs: https://jira.mongodb.org/browse/SERVER-22810
+
+Could you please set `meta.platforms` to `stdenv.lib.subtractLists platforms.doubles.i686 platforms.doubles.unix;` ? Thanks!
