@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.breathe: 4.11.0 -> 4.11.1
-Date: Wed, 26 Dec 2018 08:51:33 +0000
-Message-ID: <52808.merged.1545814293@nixpkgs.nixlore.dev>
-In-Reply-To: <52808@nixpkgs.nixlore.dev>
-References: <52808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.2.3 -> 0.2.4
+Date: Wed, 26 Dec 2018 08:51:53 +0000
+Message-ID: <52881.merged.1545814313@nixpkgs.nixlore.dev>
+In-Reply-To: <52881@nixpkgs.nixlore.dev>
+References: <52881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52808
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52881
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04b54453417945bd20a57a28aeaa35d28315b8fe.
+Merged into master as aac952c48a2a827240f19ed190f668b2e407de55.
