@@ -1,17 +1,42 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mightybyte" <mightybyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrow-cpp: fix build by using internal gtest
-Date: Wed, 26 Dec 2018 15:02:00 +0000
-Message-ID: <52928.c449978208@nixpkgs.nixlore.dev>
-In-Reply-To: <52928@nixpkgs.nixlore.dev>
-References: <52928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add a callHackage variant that doesn't require all-cabal-hashes
+Date: Wed, 26 Dec 2018 15:02:20 +0000
+Message-ID: <52848.rc244006741@nixpkgs.nixlore.dev>
+In-Reply-To: <52848.rc243947461@nixpkgs.nixlore.dev>
+References: <52848@nixpkgs.nixlore.dev> <52848.rc243947461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52928#issuecomment-449978208
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52848#discussion_r244006741
+X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`arrow-cpp` has a custom FindGTest, it ignores cmake modules provided by gtest: https://github.com/apache/arrow/blob/apache-arrow-0.11.1/cpp/cmake_modules/FindGTest.cmake
+> diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+> @@ -176,6 +176,17 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+> [...]
+>  
+> +    # This function does not depend on all-cabal-hashes and therefore will work
+> +    # for any version that has been released on hackage as opposed to only
+> +    # versions released before whatever version of all-cabal-hashes you happen
+> +    # to be currently using.
+> +    callHackageDirect = {pkg, ver, sha256}@args:
+> +      let pkgver = "${pkg}-${ver}";
+> +      in self.callCabal2nix pkg (pkgs.fetchzip {
 
-I have just noticed that now `gtest` installs `libgtest_main.so` which can't be used as a `main`: gtest is right to assume that `libgtest_main` is static. EDIT: or may `main` of the program be defined in a shared library? EDIT2: it may.
+When I change it to the following:
+
+```
+    callHackageDirect = {pkg, ver, sha256}@args:
+      let pkgver = "${pkg}-${ver}";
+      in callPackageKeepDeriver (pkgs.fetchzip {
+           url = "http://hackage.haskell.org/package/${pkgver}/${pkgver}.tar.gz";
+           inherit sha256;
+         }) {};
+```
+
+I get this error:
+
+```
+error: opening file '/nix/store/3vlj5ajyc56hishmz7qna2n8mmpr24h1-source/default.nix': No such file or directory
+```
