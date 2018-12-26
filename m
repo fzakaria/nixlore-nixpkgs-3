@@ -1,26 +1,26 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Pyro
-Date: Wed, 26 Dec 2018 18:37:42 +0000
-Message-ID: <52936.rc244033026@nixpkgs.nixlore.dev>
-In-Reply-To: <52936.patch.4411b2906563@nixpkgs.nixlore.dev>
-References: <52936@nixpkgs.nixlore.dev> <52936.patch.4411b2906563@nixpkgs.nixlore.dev>
+Date: Wed, 26 Dec 2018 18:37:59 +0000
+Message-ID: <52936.rc244033054@nixpkgs.nixlore.dev>
+In-Reply-To: <52936.patch.da01f2a74510@nixpkgs.nixlore.dev>
+References: <52936@nixpkgs.nixlore.dev> <52936.patch.da01f2a74510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52936#discussion_r244033026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52936#discussion_r244033054
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/opt-einsum/default.nix b/pkgs/development/python-modules/opt-einsum/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/development/python-modules/pyro-ppl/default.nix b/pkgs/development/python-modules/pyro-ppl/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    numpy
-> +  ];
+> +    python -c "import pyro.optim"
+> +  '';
 > +
 > +  meta = {
-> +    description = "Optimizing NumPy's einsum function with order optimization and GPU support.";
-> +    homepage = http://optimized-einsum.readthedocs.io;
+> +    description = "A Python library for probabilistic modeling and inference";
+> +    homepage = http://pyro.ai;
 > +    license = lib.licenses.mit;
 > +    platforms = lib.platforms.linux;
 
