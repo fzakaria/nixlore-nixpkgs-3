@@ -1,65 +1,27 @@
-From: "marler8997" <marler8997@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot install packages with non-root user
-Date: Wed, 26 Dec 2018 19:06:30 +0000
-Message-ID: <52938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] added pythonPackages.tensorboardX
+Date: Wed, 26 Dec 2018 19:07:24 +0000
+Message-ID: <52939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52938
-X-GitHub-Login: marler8997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52939
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-On NixOS, cannot install packages with non-root user.  After boot, I logged in with my user which has this configuration:
-```nix
-{ config, pkgs, ... }:
+Added an expression for tensorboardX, a standalone library for logging data for subsequent visualization by tensorboard.
 
-{
-  #
-  # [snip]...
-  #
-  users.users.someUser = {
-    isNormalUser = true;
-    home = "/home/someUser";
-    createHome = true;
-    extraGroups = ["wheel" "networkmanager"];
-  };
-  #
-  # [snip]...
-  #
-}
-```
-Then I run this:
-```bash
-$ nix-env -i hello
-installing 'hello-2.10'
-these paths will be fetched...
-...
-error: opening lock file '/nix/var/nix/profiles/default.lock': Permission denied
-```
+###### Things done
 
-I also tried
-```
-source /etc/profile
-```
-And still get the same error.
-
-
-### Steps to reproduce
-
-Install NixOS on a VirtualBox VM.  Add the user using config above.  Reboot, login with new user and run `nix-env -i hello`.
-
-## Technical details
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.90, NixOS, 18.09.1799.b9fa31cea0e (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+   - [ X] NixOS
+   - [X ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/52938
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52939
+base-commit: 595a3d14b7bf11049087d3cd5b9153548b8133c2
