@@ -1,51 +1,33 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] wayland: fix cross-build
-Date: Thu, 27 Dec 2018 17:13:13 +0000
-Message-ID: <52983.patch.fbb114107d7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] xcbuild: set -Wno-error
+Date: Thu, 27 Dec 2018 17:13:14 +0000
+Message-ID: <52983.patch.73d537672db0@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/fbb114107d7fae6c0488cc7cc30d4786fc1dd9c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/73d537672db04cb0273842f8adf9164a73450f57
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+gcc doesn’t know all of the specific flags here. It is easier to just
+set -Wno-error.
 ---
- pkgs/development/libraries/wayland/default.nix | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/tools/xcbuild/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 866b1232aef5..c694cc7b4452 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkgconfig
--, libffi, libxml2
-+, libffi, libxml2, wayland
- , expat ? null # Build wayland-scanner (currently cannot be disabled as of 1.7.0)
- }:
+diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+index e71375402c70..29325fad7243 100644
+--- a/pkgs/development/tools/xcbuild/default.nix
++++ b/pkgs/development/tools/xcbuild/default.nix
+@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
+     rmdir $out/usr
+   '';
  
-@@ -15,9 +15,18 @@ stdenv.mkDerivation rec {
-     sha256 = "1xajhxad43izq9f7sbww1hlg42nayijy8xnp21kgpk09c6sw4wjf";
-   };
+-  NIX_CFLAGS_COMPILE = "-Wno-error=strict-aliasing";
++  NIX_CFLAGS_COMPILE = "-Wno-error";
  
--  configureFlags = [ "--with-scanner" "--disable-documentation" ];
--
--  nativeBuildInputs = [ pkgconfig ];
-+  configureFlags = [
-+    "--disable-documentation"
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "--with-host-scanner"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkgconfig
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    # for wayland-scanner during build
-+    wayland
-+  ];
- 
-   buildInputs = [ libffi /* docbook_xsl doxygen graphviz libxslt xmlto */ expat libxml2 ];
+   cmakeFlags = [ "-GNinja" ];
  
