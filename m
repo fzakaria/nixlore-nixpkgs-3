@@ -1,22 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detect-secrets: init at 0.11.0
-Date: Thu, 27 Dec 2018 04:51:45 +0000
-Message-ID: <52876.rc244082440@nixpkgs.nixlore.dev>
-In-Reply-To: <52876.patch.3258b00009e2@nixpkgs.nixlore.dev>
-References: <52876@nixpkgs.nixlore.dev> <52876.patch.3258b00009e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sip: make sip-module name overridable
+Date: Thu, 27 Dec 2018 04:53:18 +0000
+Message-ID: <52956.c450073967@nixpkgs.nixlore.dev>
+In-Reply-To: <52956@nixpkgs.nixlore.dev>
+References: <52956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52876#discussion_r244082440
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52956#issuecomment-450073967
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -700,6 +700,8 @@ in
->  
->    deskew = callPackage ../applications/graphics/deskew { };
->  
-> +  detect-secrets = pythonPackages.callPackage ../development/tools/detect-secrets { };
-
-Why not `python3Packages`?
+@GrahamcOfBorg build python2Packages.sip python2Packages.pyqt5 python3Packages.sip python3Packages.pyqt5
