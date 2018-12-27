@@ -1,27 +1,27 @@
-From: "Gerschtli" <Gerschtli@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwm-status: 1.5.0 -> 1.6.0
-Date: Thu, 27 Dec 2018 17:54:11 +0000
-Message-ID: <52982.rc244198362@nixpkgs.nixlore.dev>
-In-Reply-To: <52982.rc244197629@nixpkgs.nixlore.dev>
-References: <52982@nixpkgs.nixlore.dev> <52982.rc244197629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sip: do not build tools for non-default sip module
+Date: Thu, 27 Dec 2018 17:58:37 +0000
+Message-ID: <52968.rc244199085@nixpkgs.nixlore.dev>
+In-Reply-To: <52968.rc244193324@nixpkgs.nixlore.dev>
+References: <52968@nixpkgs.nixlore.dev> <52968.rc244193324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52982#discussion_r244198362
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52968#discussion_r244199085
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/dwm/dwm-status.nix b/pkgs/applications/window-managers/dwm/dwm-status.nix
-> @@ -1,31 +1,42 @@
+> diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+> @@ -12,12 +16,23 @@ buildPythonPackage rec {
 > [...]
-> +, enableAlsaUtils ? true, alsaUtils, coreutils
-> +, enableNetwork ? true, dnsutils, iproute, wirelesstools }:
->  
->  let
-> -  binPath = stdenv.lib.makeBinPath [
-> -    alsaUtils bash coreutils
-> -  ];
-> +  bins =
+> +  nativeBuildInputs = [ python ];
+> +
+> +  configureScript = "python configure.py";
+> +
+> +  configureFlags = (
+> +    if (!withModule) then [ "--no-module" ] else [
+> +      "--sip-module" sipModule
+> +      "-d" "${placeholder "out"}/lib/${python.libPrefix}/site-packages"
 
-I will check it
+fixed
