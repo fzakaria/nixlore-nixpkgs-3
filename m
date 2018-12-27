@@ -1,23 +1,35 @@
-From: "shmish111" <shmish111@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idris on mac needs some additions in the wrapper
-Date: Thu, 27 Dec 2018 02:29:41 +0000
-Message-ID: <52796.c450058558@nixpkgs.nixlore.dev>
-In-Reply-To: <52796@nixpkgs.nixlore.dev>
-References: <52796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pdf2image: 1.0.0 -> 1.3.1
+Date: Thu, 27 Dec 2018 02:33:10 +0000
+Message-ID: <52951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52796#issuecomment-450058558
-X-GitHub-Login: shmish111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52951
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just confirming, the following doesn't work unless I also `export NIX_x86_64_apple_darwin_CFLAGS_LINK="-L/nix/store/ac3ldds9ph2wka4lbwcb1q1glfcxx7sh-gmp-6.1.2/lib"`
+###### Motivation for this change
 
-```
-[nix-shell:~/personal/idris/tdd]$ cat /nix/store/48kz7kcz04rbraqzmd90fyk2k81i5j4x-idris-1.3.1/bin/.idris-wrapped_
-#! /nix/store/d17wv4vygfh3rxlwz44cybjbl1yhbcy1-bash-4.4-p23/bin/bash -e
-export IDRIS_CC=${IDRIS_CC:-/nix/store/vcgm727r50w7mwy7fxmswhq4ffj2qqf0-clang-wrapper-5.0.2/bin/cc}
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH${LD_LIBRARY_PATH:+':'}'/nix/store/ac3ldds9ph2wka4lbwcb1q1glfcxx7sh-gmp-6.1.2/lib'
-exec -a "$0" "/nix/store/yfk8bc2znd4p3pz4jxs1gs2mvgkrc81k-idris-1.3.1/bin/.idris-wrapped"  "${extraFlagsArray[@]}" "$@"
-```
+Update package.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52951
+base-commit: c620278b63b502492a5c6e5ae303988fd97a4da8
