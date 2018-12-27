@@ -1,27 +1,27 @@
-From: "PsyanticY" <PsyanticY@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
-Date: Thu, 27 Dec 2018 17:17:40 +0000
-Message-ID: <52647.rc244192892@nixpkgs.nixlore.dev>
-In-Reply-To: <52647.rc244172833@nixpkgs.nixlore.dev>
-References: <52647@nixpkgs.nixlore.dev> <52647.rc244172833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.sip: do not build tools for non-default sip module
+Date: Thu, 27 Dec 2018 17:20:33 +0000
+Message-ID: <52968.rc244193324@nixpkgs.nixlore.dev>
+In-Reply-To: <52968.patch.943343650653@nixpkgs.nixlore.dev>
+References: <52968@nixpkgs.nixlore.dev> <52968.patch.943343650653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#discussion_r244192892
-X-GitHub-Login: PsyanticY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52968#discussion_r244193324
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yarg/default.nix b/pkgs/development/python-modules/yarg/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+> @@ -12,12 +16,23 @@ buildPythonPackage rec {
 > [...]
+> +  nativeBuildInputs = [ python ];
 > +
-> +  propagatedBuildInputs = [ requests ];
+> +  configureScript = "python configure.py";
 > +
-> +  # tests requires tox / requires sysctl commands
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "A semi hard Cornish cheese, also queries PyPI";
+> +  configureFlags = (
+> +    if (!withModule) then [ "--no-module" ] else [
+> +      "--sip-module" sipModule
+> +      "-d" "${placeholder "out"}/lib/${python.libPrefix}/site-packages"
 
-Thats upstream description : https://github.com/kura/yarg
+python.sitePackages
