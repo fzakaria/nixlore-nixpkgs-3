@@ -1,27 +1,34 @@
-From: "Ameliorate" <Ameliorate@users.noreply.github.com>
+From: "agracie" <agracie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmfd: init at 1.1.3
-Date: Thu, 27 Dec 2018 01:42:34 +0000
-Message-ID: <52948.rc244069034@nixpkgs.nixlore.dev>
-In-Reply-To: <52948.rc244068729@nixpkgs.nixlore.dev>
-References: <52948@nixpkgs.nixlore.dev> <52948.rc244068729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkl: fix hash on Darwin
+Date: Thu, 27 Dec 2018 01:59:27 +0000
+Message-ID: <52950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52948#discussion_r244069034
-X-GitHub-Login: Ameliorate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52950
+X-GitHub-Login: agracie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nmfd/default.nix b/pkgs/tools/misc/nmfd/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Ameliorate";
-> +    repo = "nmfd";
-> +    rev = "v${version}";
-> +    sha256 = "1gk3kz9m8547yn9w7cr4a3nlg5pq7z86mksv2ayrmvcicm6m0ifc";
-> +  };
-> +
-> +  makeFlags = [ "INSTALL_PATH=$(out)/bin/" "MANUAL_PATH=$(out)" ];
+###### Motivation for this change
+Follow up to https://github.com/NixOS/nixpkgs/pull/52543
 
-Thanks, I couldn't figure out how to make manfiles work.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52950
+base-commit: 9b3204d41b212587a6370ce25fad1b2f4d2389f7
