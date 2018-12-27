@@ -1,21 +1,21 @@
-From: "griff" <griff@users.noreply.github.com>
+From: "justinwoo" <justinwoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: open-vm-tools: Shared folders not working
-Date: Thu, 27 Dec 2018 20:24:15 +0000
-Message-ID: <46529.c450224885@nixpkgs.nixlore.dev>
-In-Reply-To: <46529@nixpkgs.nixlore.dev>
-References: <46529@nixpkgs.nixlore.dev>
+Subject: Re: Provide builder or tool for Electron
+Date: Thu, 27 Dec 2018 23:25:17 +0000
+Message-ID: <46382.c450251972@nixpkgs.nixlore.dev>
+In-Reply-To: <46382@nixpkgs.nixlore.dev>
+References: <46382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46529#issuecomment-450224885
-X-GitHub-Login: griff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46382#issuecomment-450251972
+X-GitHub-Login: justinwoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnAZoidberg To get around the `/bin/sh: vmhgfs-fuse: command not found` problem you can specify the full path to the vmhgfs-fuse binary. So instead of:
-```
-.host:/ /mnt fuse.vmhgfs-fuse allow_other,uid=1000,gid=1000,auto_unmount,defaults 0 0
-```
-It needs to be:
-```
-.host:/ /mnt fuse./run/current-system/sw/bin/vmhgfs-fuse allow_other,uid=1000,gid=1000,auto_unmount,defaults 0 0
+I came to this issue from Google looking for ways to wrap Electron apps also, and it seems like a standard that has emerged is to borrow from the libPath in atomEnv: https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/atom/env.nix
+
+Such that one example of getting the rpath for applying patchelf on a given binary of a electron app could be done like so:
+
+https://github.com/justinwoo/azuredatastudio-nix/blob/25fc74f75ac07a21613adcbaffb2af267da4a969/default.nix#L20-L31
+
+Hopefully this helps the next person searching for this.
