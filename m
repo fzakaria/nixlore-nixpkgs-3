@@ -1,31 +1,43 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] libXinerama: fix cross-compilation
-Date: Thu, 27 Dec 2018 17:14:26 +0000
-Message-ID: <52983.patch.048c48f40598@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] pythonPackages.certifi: 2018.10.15 -> 2018.11.29
+Date: Thu, 27 Dec 2018 17:14:27 +0000
+Message-ID: <52983.patch.1ce2cc47fc61@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/048c48f405980b8ecad27150a9430ae035760601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/1ce2cc47fc61c5d3fc3e8a6285f373cc9732803c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/overrides.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/certifi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index faabd30fa08c..95e427cf96b8 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -214,6 +214,8 @@ self: super:
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index ef8d1e52fe07..8ccfd2e9efb7 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -5,11 +5,11 @@
  
-   libXinerama = super.libXinerama.overrideAttrs (attrs: {
-     outputs = [ "out" "dev" ];
-+    configureFlags = attrs.configureFlags or []
-+      ++ malloc0ReturnsNullCrossFlag;
-   });
+ buildPythonPackage rec {
+   pname = "certifi";
+-  version = "2018.10.15";
++  version = "2018.11.29";
  
-   libXmu = super.libXmu.overrideAttrs (attrs: {
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6d58c986d22b038c8c0df30d639f23a3e6d172a05c3583e766f4c0b785c0986a";
++    sha256 = "1dvccavd2fzq4j37w0sznylp92ps14zi6gvlxzm23in0yhzciya7";
+   };
+ 
+   meta = {
+@@ -18,4 +18,4 @@ buildPythonPackage rec {
+     license = lib.licenses.isc;
+     maintainers = with lib.maintainers; [ koral ];
+   };
+-}
+\ No newline at end of file
++}
