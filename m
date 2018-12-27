@@ -1,44 +1,29 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-packages.nix: remove obsolete comments
-Date: Thu, 27 Dec 2018 01:28:55 +0000
-Message-ID: <52949.patch.78c56d758d72@nixpkgs.nixlore.dev>
-In-Reply-To: <52949@nixpkgs.nixlore.dev>
-References: <52949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmfd: init at 1.1.3
+Date: Thu, 27 Dec 2018 01:37:46 +0000
+Message-ID: <52948.rc244068729@nixpkgs.nixlore.dev>
+In-Reply-To: <52948.patch.c0217d79fbac@nixpkgs.nixlore.dev>
+References: <52948@nixpkgs.nixlore.dev> <52948.patch.c0217d79fbac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52949/commits/78c56d758d721f74b484d896cc65c0ba85c63794
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52948#discussion_r244068729
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cgroup2 cpu controller support was merged into Linux 4.15:
-https://github.com/torvalds/linux/commit/22714a2ba4b55737cd7d5299db7aaf1fa8287354
----
- pkgs/top-level/all-packages.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/tools/misc/nmfd/default.nix b/pkgs/tools/misc/nmfd/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Ameliorate";
+> +    repo = "nmfd";
+> +    rev = "v${version}";
+> +    sha256 = "1gk3kz9m8547yn9w7cr4a3nlg5pq7z86mksv2ayrmvcicm6m0ifc";
+> +  };
+> +
+> +  makeFlags = [ "INSTALL_PATH=$(out)/bin/" "MANUAL_PATH=$(out)" ];
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eba2c979b42f..bda7c48682f4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14558,9 +14558,6 @@ in
-   linux_4_19 = callPackage ../os-specific/linux/kernel/linux-4.19.nix {
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
--        # See pkgs/os-specific/linux/kernel/cpu-cgroup-v2-patches/README.md
--        # when adding a new linux version
--        # kernelPatches.cpu-cgroup-v2."4.11"
-         kernelPatches.modinst_arg_list_too_long
-         kernelPatches.revert-vfs-dont-open-real
-       ];
-@@ -14569,9 +14566,6 @@ in
-   linux_4_20 = callPackage ../os-specific/linux/kernel/linux-4.20.nix {
-     kernelPatches =
-       [ kernelPatches.bridge_stp_helper
--        # See pkgs/os-specific/linux/kernel/cpu-cgroup-v2-patches/README.md
--        # when adding a new linux version
--        # kernelPatches.cpu-cgroup-v2."4.11"
-         kernelPatches.modinst_arg_list_too_long
-         kernelPatches.revert-vfs-dont-open-real
-       ];
+```suggestion
+  makeFlags = [ "INSTALL_PATH=$(out)/bin/" "MANUAL_PATH=$(out)/share/man/man1" ];
+```
