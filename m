@@ -1,23 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
-Date: Thu, 27 Dec 2018 23:46:52 +0000
-Message-ID: <52852.rc244241711@nixpkgs.nixlore.dev>
-In-Reply-To: <52852.rc244190139@nixpkgs.nixlore.dev>
-References: <52852@nixpkgs.nixlore.dev> <52852.rc244190139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: use multiple outputs for GNUInstallDirs
+Date: Thu, 27 Dec 2018 23:47:45 +0000
+Message-ID: <52859.r188195605@nixpkgs.nixlore.dev>
+In-Reply-To: <52859@nixpkgs.nixlore.dev>
+References: <52859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#discussion_r244241711
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52859#pullrequestreview-188195605
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -120,9 +120,9 @@ in {
->        allowedUDPPorts = [ 21027 ];
->      };
->  
-> -    systemd.packages = [ pkgs.syncthing ];
-> +    systemd.packages = [ pkgs.syncthing.out pkgs.syncthing.bin ];
+Approved.
 
-In what way does putting it in `systemd.packages` make it get installed? It shouldn't. If by "install" you mean having it accessible in `$PATH`, then `environment.systemPackages` is what you want (and I suspect you do). In NixOS it doesn't make sense to "install" something just to have it be built. Either it's needed (and then you refer to it where you need it and it gets available like this), or it's not needed (so you don't refer to it and it won't be available). There's no notion of installing it just to have it installed.
+Looks good to me! It looks like CMake is getting quite a lot of flags though. Would it make sense to put these in pkgs/build-support/setup-hooks/multiple-outputs.sh instead? It's a little bit confusing where the right place to include these kinds of things is & okay to leave here for now.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
