@@ -1,24 +1,35 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qogir-theme: init at 2018-11-12
-Date: Thu, 27 Dec 2018 22:28:32 +0000
-Message-ID: <52918.rc244234943@nixpkgs.nixlore.dev>
-In-Reply-To: <52918.patch.3718e3782093@nixpkgs.nixlore.dev>
-References: <52918@nixpkgs.nixlore.dev> <52918.patch.3718e3782093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade Anydesk package to version 4.0.1
+Date: Thu, 27 Dec 2018 22:33:38 +0000
+Message-ID: <52992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52918#discussion_r244234943
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52992
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchFromGitHub, gdk_pixbuf, librsvg, gtk-engine-murrine }:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "qogir";
+###### Motivation for this change
 
-```suggestion
-  pname = "qogir-theme";
-```
+Upgrade the package to latest release
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52992
+base-commit: 43d4f07bf1144d6eb20975c956c7cc7bc643ea6e
