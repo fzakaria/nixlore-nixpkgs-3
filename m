@@ -1,15 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "wirtoo" <wirtoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Munin: ability to use plugins from munin-contrib
-Date: Fri, 14 Dec 2018 03:02:45 +0000
-Message-ID: <17895.c447197681@nixpkgs.nixlore.dev>
-In-Reply-To: <17895@nixpkgs.nixlore.dev>
-References: <17895@nixpkgs.nixlore.dev>
+Subject: Re: Running pkexec without a graphical agent fails even with falling back onto pkttyagent - polkit-agent-helper-1: error response to PolicyKit daemon: GDBus.Error:org.freedesktop.PolicyKit1.Error.Failed: No session for cookie
+Date: Thu, 27 Dec 2018 15:06:35 +0000
+Message-ID: <18012.c450167380@nixpkgs.nixlore.dev>
+In-Reply-To: <18012@nixpkgs.nixlore.dev>
+References: <18012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17895#issuecomment-447197681
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18012#issuecomment-450167380
+X-GitHub-Login: wirtoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob #51980
+@EstalillaJ  Thank you very much!
