@@ -1,47 +1,30 @@
-From: "Kai Wohlfahrt" <kai.scorpio@gmail.com>
+From: "Kai Wohlfahrt" <kai.wohlfahrt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] kerberos: move user binaries to default output
-Date: Thu, 27 Dec 2018 17:13:53 +0000
-Message-ID: <52983.patch.ade842f51a70@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] kerberos: Add tests/kerberos to release.nix
+Date: Thu, 27 Dec 2018 17:13:54 +0000
+Message-ID: <52983.patch.337bc20e5f00@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/ade842f51a709e542872dce24fcbe20aa993dff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/337bc20e5f00113329940da0fb5516f58e73ab3b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The intention of the previous change was to move krb5-config to .dev (it
-gives the locations of headers), but it grabbed all of the user-facing
-binaries too. This puts them back.
 ---
- nixos/tests/kerberos/mit.nix                 | 1 -
- pkgs/development/libraries/kerberos/krb5.nix | 2 +-
- 2 files changed, 1 insertion(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/kerberos/mit.nix b/nixos/tests/kerberos/mit.nix
-index df13992a8360..6da3a384aa99 100644
---- a/nixos/tests/kerberos/mit.nix
-+++ b/nixos/tests/kerberos/mit.nix
-@@ -21,7 +21,6 @@ import ../make-test.nix ({pkgs, ...}: {
-       };
-     };
-     users.extraUsers.alice = { isNormalUser = true; };
--    environment.systemPackages = [ pkgs.krb5Full.dev ];
-   };
- 
-   testScript = ''
-diff --git a/pkgs/development/libraries/kerberos/krb5.nix b/pkgs/development/libraries/kerberos/krb5.nix
-index 165f9139ff1f..50a669b053f9 100644
---- a/pkgs/development/libraries/kerberos/krb5.nix
-+++ b/pkgs/development/libraries/kerberos/krb5.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
- 
-   # not via outputBin, due to reference from libkrb5.so
-   postInstall = ''
--    moveToOutput bin "$dev"
-+    moveToOutput bin/krb5-config "$dev"
-   '';
- 
-   enableParallelBuilding = true;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index feffdb97c18f..eddd6496bf47 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -107,6 +107,7 @@ in
+   ipv6 = handleTest ./ipv6.nix {};
+   jenkins = handleTest ./jenkins.nix {};
+   kafka = handleTest ./kafka.nix {};
++  kerberos = handleTest tests/kerberos/default.nix {};
+   kernel-latest = handleTest ./kernel-latest.nix {};
+   kernel-lts = handleTest ./kernel-lts.nix {};
+   keymap = handleTest ./keymap.nix {};
