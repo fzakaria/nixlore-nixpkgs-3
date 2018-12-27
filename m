@@ -1,30 +1,35 @@
-From: "Pierre Bourdon" <delroth@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: --disable-xattr to work around CVE-2018-20483
-Date: Thu, 27 Dec 2018 16:03:45 +0000
-Message-ID: <52979.patch.b2b5da8ead95@nixpkgs.nixlore.dev>
-In-Reply-To: <52979@nixpkgs.nixlore.dev>
-References: <52979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] why3: 1.1.0 -> 1.1.1
+Date: Thu, 27 Dec 2018 16:38:37 +0000
+Message-ID: <52980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52979/commits/b2b5da8ead9508cb91f82a8c14d664569c4060f9
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52980
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wget/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index 0bd99c635961..da655f1dbaa0 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -35,6 +35,7 @@ stdenv.mkDerivation rec {
-     ++ stdenv.lib.optional stdenv.isDarwin perl;
- 
-   configureFlags = [
-+    (stdenv.lib.enableFeature false "xattr")  # CVE-2018-20483 fixed in 1.20.1
-     (stdenv.lib.withFeatureAs (openssl != null) "ssl" "openssl")
-   ];
- 
+[Bugfix release](https://lists.gforge.inria.fr/pipermail/why3-club/2018-December/001825.html)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/52980
+base-commit: 364c59dd9435ab9aedb79282568b0eeb5b0cbcc0
