@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable channels have not been updated in over 10 days
-Date: Thu, 27 Dec 2018 15:29:57 +0000
-Message-ID: <52929.c450172379@nixpkgs.nixlore.dev>
-In-Reply-To: <52929@nixpkgs.nixlore.dev>
-References: <52929@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 57: libsndfile-1.0.28: 4 advisories
+Date: Thu, 27 Dec 2018 15:30:30 +0000
+Message-ID: <52974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52929#issuecomment-450172379
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52974
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because the things got restarted and succeeded at the second time.  Neither nix nor hydra have a concept of storing multiple logs for the same derivation (unfortunately!), so the logs just get overwritten.
+[search](https://search.nix.gsc.io/?q=libsndfile&i=fosho&repos=nixos-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=libsndfile+in%3Apath&type=Code)
 
-Usually one can simply restart the combined jobs, but sometimes for me it happens that restarting a job only transitions it into "user cancelled" state and I can't do anything about it (that one is mystery for me).
+* [ ] [CVE-2018-19432](https://nvd.nist.gov/vuln/detail/CVE-2018-19432) (nixos-unstable, nixos-18.09)
+* [ ] [CVE-2018-19661](https://nvd.nist.gov/vuln/detail/CVE-2018-19661) (nixos-unstable, nixos-18.09)
+* [ ] [CVE-2018-19662](https://nvd.nist.gov/vuln/detail/CVE-2018-19662) (nixos-unstable, nixos-18.09)
+* [ ] [CVE-2018-19758](https://nvd.nist.gov/vuln/detail/CVE-2018-19758) (nixos-unstable, nixos-18.09)
+
+Scanned versions: nixos-unstable: 44b02b52ea6; nixos-18.09: c840631fe20. May contain false positives.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/52974
