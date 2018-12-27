@@ -1,25 +1,27 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
-Date: Thu, 27 Dec 2018 18:34:50 +0000
-Message-ID: <52852.rc244204676@nixpkgs.nixlore.dev>
-In-Reply-To: <52852.rc244190139@nixpkgs.nixlore.dev>
-References: <52852@nixpkgs.nixlore.dev> <52852.rc244190139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-bind-exporter: add module
+Date: Thu, 27 Dec 2018 18:35:04 +0000
+Message-ID: <52726.rc244204777@nixpkgs.nixlore.dev>
+In-Reply-To: <52726.rc243779008@nixpkgs.nixlore.dev>
+References: <52726@nixpkgs.nixlore.dev> <52726.rc243779008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#discussion_r244204676
-X-GitHub-Login: jokogr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52726#discussion_r244204777
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -120,9 +120,9 @@ in {
->        allowedUDPPorts = [ 21027 ];
->      };
->  
-> -    systemd.packages = [ pkgs.syncthing ];
-> +    systemd.packages = [ pkgs.syncthing.out pkgs.syncthing.bin ];
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/bind.nix b/nixos/modules/services/monitoring/prometheus/exporters/bind.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +        Timeout for trying to get stats from Bind.
+> +      '';
+> +    };
+> +    bindPidFile = mkOption {
+> +      type = types.path;
+> +      default = "/run/named/named.pid";
+> +      description = ''
+> +        Path to Bind's pid file to export process information.
 
-Fair question, initially it was `pkgs.syncthing` which meant `pkgs.syncthing.bin`. This was a problem, since the `bin` output does not have the systemd service files.
-
-By using  `pkgs.syncthing.out` the reference to the binaries got lost, so I thought to include `bin` as a systemd.package.
+I'm not convinced, this options seems like an implementation detail nobody really needs in their nixos config. If somebody needs it they can pass it with `extraFlags`
