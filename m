@@ -1,81 +1,48 @@
 From: "Kai Wohlfahrt" <kjw53@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] kerberos-server: cleanup of kerberos.nix
-Date: Thu, 27 Dec 2018 17:13:47 +0000
-Message-ID: <52983.patch.4f9af77287b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] kerberos-server: switch to ExecStart
+Date: Thu, 27 Dec 2018 17:13:48 +0000
+Message-ID: <52983.patch.fe8f2b8813e7@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/4f9af77287b518831ad1267228382705537bb39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/fe8f2b8813e75ab8b20e133b60afaac6e955bca7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-General cleanup before adding more options.
+script causes problems for forking services like MIT Kerberos.
 ---
- nixos/modules/services/system/kerberos.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+ nixos/modules/services/system/kerberos.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/system/kerberos.nix b/nixos/modules/services/system/kerberos.nix
-index 5647281db983..950756aa8369 100644
+index 950756aa8369..694dee8c2313 100644
 --- a/nixos/modules/services/system/kerberos.nix
 +++ b/nixos/modules/services/system/kerberos.nix
-@@ -1,22 +1,15 @@
- {pkgs, config, lib, ...}:
- 
- let
--
-   inherit (lib) mkOption mkIf;
--
--  inherit (pkgs) heimdalFull;
--
-+  cfg = config.services.kerberos_server;
-   stateDir = "/var/heimdal";
- in
- 
- {
--
-   ###### interface
--
-   options = {
--
-     services.kerberos_server = {
--
-       enable = mkOption {
-         default = false;
-         description = ''
-@@ -25,15 +18,13 @@ in
-       };
- 
-     };
--
-   };
- 
- 
-   ###### implementation
- 
--  config = mkIf config.services.kerberos_server.enable {
--
--    environment.systemPackages = [ heimdalFull ];
-+  config = mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.heimdalFull ];
+@@ -27,7 +27,7 @@ in
+     environment.systemPackages = [ pkgs.heimdalFull ];
      systemd.services.kadmind = {
        description = "Kerberos Administration Daemon";
-       script = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
-@@ -45,13 +36,13 @@ in
+-      script = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
++      serviceConfig.ExecStart = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
+     };
+ 
+     systemd.services.kdc = {
+@@ -36,13 +36,13 @@ in
        preStart = ''
          mkdir -m 0755 -p ${stateDir}
        '';
--      script = "${heimdalFull}/libexec/heimdal/kdc";
-+      script = "${pkgs.heimdalFull}/libexec/heimdal/kdc";
+-      script = "${pkgs.heimdalFull}/libexec/heimdal/kdc";
++      serviceConfig.ExecStart = "${pkgs.heimdalFull}/libexec/heimdal/kdc";
      };
  
      systemd.services.kpasswdd = {
        description = "Kerberos Password Changing daemon";
        wantedBy = [ "multi-user.target" ];
--      script = "${heimdalFull}/libexec/heimdal/kpasswdd";
-+      script = "${pkgs.heimdalFull}/libexec/heimdal/kpasswdd";
+-      script = "${pkgs.heimdalFull}/libexec/heimdal/kpasswdd";
++      serviceConfig.ExecStart = "${pkgs.heimdalFull}/libexec/heimdal/kpasswdd";
      };
    };
  }
