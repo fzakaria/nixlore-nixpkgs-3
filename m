@@ -1,43 +1,56 @@
 From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] pythonPackages.certifi: 2018.10.15 -> 2018.11.29
-Date: Thu, 27 Dec 2018 17:14:27 +0000
-Message-ID: <52983.patch.1ce2cc47fc61@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] pythonPackages.elasticsearch-curator: 5.5.4 -> 5.6.0
+Date: Thu, 27 Dec 2018 17:14:28 +0000
+Message-ID: <52983.patch.5d970e740eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/1ce2cc47fc61c5d3fc3e8a6285f373cc9732803c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/5d970e740eb03c4cbb237e0ea3d8b5083ad0e707
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/certifi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/search/elasticsearch-curator.nix      | 5 +++--
+ .../python-modules/elasticsearch-curator/default.nix         | 4 ++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index ef8d1e52fe07..8ccfd2e9efb7 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/nixos/modules/services/search/elasticsearch-curator.nix b/nixos/modules/services/search/elasticsearch-curator.nix
+index 43785c392fee..8cb1275284a3 100644
+--- a/nixos/modules/services/search/elasticsearch-curator.nix
++++ b/nixos/modules/services/search/elasticsearch-curator.nix
+@@ -82,11 +82,12 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-
+     systemd.services.elasticsearch-curator = {
+       startAt = cfg.interval;
+       serviceConfig = {
+-        ExecStart = ''${pkgs.python36Packages.elasticsearch-curator}/bin/curator --config ${curatorConfig} ${curatorAction}'';
++        ExecStart =
++          "${pkgs.python3Packages.elasticsearch-curator}/bin/curator" +
++          " --config ${curatorConfig} ${curatorAction}";
+       };
+     };
+   };
+diff --git a/pkgs/development/python-modules/elasticsearch-curator/default.nix b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+index 1ea6e4cabad8..66c124d65a78 100644
+--- a/pkgs/development/python-modules/elasticsearch-curator/default.nix
++++ b/pkgs/development/python-modules/elasticsearch-curator/default.nix
+@@ -17,11 +17,11 @@
  
  buildPythonPackage rec {
-   pname = "certifi";
--  version = "2018.10.15";
-+  version = "2018.11.29";
+   pname   = "elasticsearch-curator";
+-  version = "5.5.4";
++  version = "5.6.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6d58c986d22b038c8c0df30d639f23a3e6d172a05c3583e766f4c0b785c0986a";
-+    sha256 = "1dvccavd2fzq4j37w0sznylp92ps14zi6gvlxzm23in0yhzciya7";
+-    sha256 = "e75abeb7f7be939b1c64c071898760dc10ab5f08307c253fc074abf8a41a76f0";
++    sha256 = "0r4p229233ivprxnvp33hilkgczijmyvi33wivxhhj6q3kkywpyq";
    };
  
-   meta = {
-@@ -18,4 +18,4 @@ buildPythonPackage rec {
-     license = lib.licenses.isc;
-     maintainers = with lib.maintainers; [ koral ];
-   };
--}
-\ No newline at end of file
-+}
+   # The test hangs so we disable it.
