@@ -1,33 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Thu, 27 Dec 2018 17:13:10 +0000
-Message-ID: <52983@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libpfm: fix cross compilation
+Date: Thu, 27 Dec 2018 17:13:11 +0000
+Message-ID: <52983.patch.4b6bdc29b0b7@nixpkgs.nixlore.dev>
+In-Reply-To: <52983@nixpkgs.nixlore.dev>
+References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/4b6bdc29b0b7f1c3cc2b4952c2774a8baccd45a8
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpfm/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52983
-base-commit: 7d864c6bd6391baa516118051ec5fb7e9836280e
+diff --git a/pkgs/development/libraries/libpfm/default.nix b/pkgs/development/libraries/libpfm/default.nix
+index ffd195b6462d..36e99c8cd911 100644
+--- a/pkgs/development/libraries/libpfm/default.nix
++++ b/pkgs/development/libraries/libpfm/default.nix
+@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = "DESTDIR=\${out} PREFIX= LDCONFIG=true";
+ 
++  makeFlags = [
++    "ARCH=${stdenv.targetPlatform.uname.processor}"
++    "SYS=${stdenv.targetPlatform.uname.system}"
++  ];
++
+   NIX_CFLAGS_COMPILE = [ "-Wno-error" ];
+ 
+   meta = with stdenv.lib; {
