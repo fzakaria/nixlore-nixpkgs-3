@@ -1,33 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] check-esxi-hardware: 20161013 -> 20181001
-Date: Thu, 27 Dec 2018 07:12:36 +0000
-Message-ID: <52957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] check-esxi-hardware: 20161013 -> 20181001
+Date: Thu, 27 Dec 2018 07:12:37 +0000
+Message-ID: <52957.patch.010502472fb2@nixpkgs.nixlore.dev>
+In-Reply-To: <52957@nixpkgs.nixlore.dev>
+References: <52957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52957/commits/010502472fb23a8794824a4b987e8335aec14549
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/plugins/esxi.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/52957
-base-commit: 3cf8821ce3030a95845e7990c957393adf7c2f8c
+diff --git a/pkgs/servers/monitoring/plugins/esxi.nix b/pkgs/servers/monitoring/plugins/esxi.nix
+index e458e130ba49..888cef61fcb6 100644
+--- a/pkgs/servers/monitoring/plugins/esxi.nix
++++ b/pkgs/servers/monitoring/plugins/esxi.nix
+@@ -6,13 +6,13 @@ let
+ 
+ in python2Packages.buildPythonApplication rec {
+   name = "${pName}-${version}";
+-  version = "20161013";
++  version = "20181001";
+ 
+   src = fetchFromGitHub {
+     owner  = "Napsty";
+     repo   = bName;
+     rev    = version;
+-    sha256 = "19zybcg62dqcinixnp1p8zw916x3w7xvy6dlsmn347iigfa5s55s";
++    sha256 = "0azfacxcnnxxfqzrhh29k8cnjyr88gz35bi6h8fq931fl3plv10l";
+   };
+ 
+   dontBuild = true;
