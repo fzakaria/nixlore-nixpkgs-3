@@ -1,88 +1,31 @@
-From: "John Ericson" <git@JohnEricson.me>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] llvm 7: Allow for specifying an arbitrary list of backends to build
-Date: Thu, 27 Dec 2018 17:14:25 +0000
-Message-ID: <52983.patch.4b7a6158998b@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] libXinerama: fix cross-compilation
+Date: Thu, 27 Dec 2018 17:14:26 +0000
+Message-ID: <52983.patch.048c48f40598@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/4b7a6158998bb3f8a62896be22ad597b7cceba9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/048c48f405980b8ecad27150a9430ae035760601
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/7/llvm.nix | 19 ++++++-------------
- pkgs/development/compilers/llvm/common.nix | 18 ++++++++++++++++++
- 2 files changed, 24 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/common.nix
+ pkgs/servers/x11/xorg/overrides.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/7/llvm.nix b/pkgs/development/compilers/llvm/7/llvm.nix
-index 06024856356f..6fcdc394bed4 100644
---- a/pkgs/development/compilers/llvm/7/llvm.nix
-+++ b/pkgs/development/compilers/llvm/7/llvm.nix
-@@ -13,7 +13,8 @@
- , debugVersion ? false
- , enableManpages ? false
- , enableSharedLibraries ? true
--, enableWasm ? true
-+, targets ? [ stdenv.hostPlatform stdenv.targetPlatform ]
-+, enableWasm ? true # TODO fold this into `targets` somehow
- , enablePFM ? !stdenv.isDarwin
- }:
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index faabd30fa08c..95e427cf96b8 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -214,6 +214,8 @@ self: super:
  
-@@ -24,17 +25,9 @@ let
-   shortVersion = with stdenv.lib;
-     concatStringsSep "." (take 1 (splitString "." release_version));
+   libXinerama = super.libXinerama.overrideAttrs (attrs: {
+     outputs = [ "out" "dev" ];
++    configureFlags = attrs.configureFlags or []
++      ++ malloc0ReturnsNullCrossFlag;
+   });
  
--  llvmTarget = platform:
--    if platform.parsed.cpu.family == "x86" then
--      "X86"
--    else if platform.parsed.cpu.name == "aarch64" then
--      "AArch64"
--    else if platform.parsed.cpu.family == "arm" then
--      "ARM"
--    else if platform.parsed.cpu.family == "mips" then
--      "Mips"
--    else
--      throw "Unsupported system";
-+  inherit
-+    (import ../common.nix { inherit (stdenv) lib; })
-+    llvmBackendList;
- in stdenv.mkDerivation (rec {
-   name = "llvm-${version}";
- 
-@@ -92,7 +85,7 @@ in stdenv.mkDerivation (rec {
-     "-DLLVM_ENABLE_RTTI=ON"
-     "-DLLVM_HOST_TRIPLE=${stdenv.hostPlatform.config}"
-     "-DLLVM_DEFAULT_TARGET_TRIPLE=${stdenv.targetPlatform.config}"
--    "-DLLVM_TARGETS_TO_BUILD=${llvmTarget stdenv.hostPlatform};${llvmTarget stdenv.targetPlatform}"
-+    "-DLLVM_TARGETS_TO_BUILD=${llvmBackendList targets}"
- 
-     "-DLLVM_ENABLE_DUMP=ON"
-   ]
-diff --git a/pkgs/development/compilers/llvm/common.nix b/pkgs/development/compilers/llvm/common.nix
-new file mode 100644
-index 000000000000..e4f55963a6fb
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/common.nix
-@@ -0,0 +1,18 @@
-+{ lib }:
-+
-+rec {
-+  llvmBackend = platform:
-+    if platform.parsed.cpu.family == "x86" then
-+      "X86"
-+    else if platform.parsed.cpu.name == "aarch64" then
-+      "AArch64"
-+    else if platform.parsed.cpu.family == "arm" then
-+      "ARM"
-+    else if platform.parsed.cpu.family == "mips" then
-+      "Mips"
-+    else
-+      throw "Unsupported system";
-+
-+  llvmBackendList = platforms:
-+    lib.concatStringsSep ";" (map llvmBackend platforms);
-+}
+   libXmu = super.libXmu.overrideAttrs (attrs: {
