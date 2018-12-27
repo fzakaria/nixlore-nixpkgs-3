@@ -1,43 +1,45 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] [cpan2nix] perlPackages.TestHarness: removed built-in
-Date: Thu, 27 Dec 2018 17:14:43 +0000
-Message-ID: <52983.patch.6f4c9b145b79@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] [cpan2nix] perlPackages.Socket: removed built-in
+Date: Thu, 27 Dec 2018 17:14:44 +0000
+Message-ID: <52983.patch.2b6efa66cb03@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/6f4c9b145b79b8e2439a5cf2bcedf48bb2a1cafa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/2b6efa66cb03382f0b817f3d8f402e1c4064ba09
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 +-------------
- 1 file changed, 1 insertion(+), 13 deletions(-)
+ pkgs/top-level/perl-packages.nix | 16 +---------------
+ 1 file changed, 1 insertion(+), 15 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index ff8cd940e116..1a83bbeb1231 100644
+index 1a83bbeb1231..4ee3cd814818 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15182,19 +15182,7 @@ let
-     };
+@@ -13573,21 +13573,7 @@ let
+     buildInputs = [ TestWarn XMLParserLite ];
    };
  
--  TestHarness = buildPerlPackage {
--    name = "Test-Harness-3.42";
+-  Socket = buildPerlPackage {
+-    name = "Socket-2.027";
 -    src = fetchurl {
--      url = mirror://cpan/authors/id/L/LE/LEONT/Test-Harness-3.42.tar.gz;
--      sha256 = "0fd90d4efea82d6e262e6933759e85d27cbcfa4091b14bf4042ae20bab528e53";
+-      url = mirror://cpan/authors/id/P/PE/PEVANS/Socket-2.027.tar.gz;
+-      sha256 = "1a725fbqx6bjzjf63bgs5wvzd20kffz1f94pbmv1670p9m4i270l";
 -    };
--    doCheck = false; # makes assumptions about path to Perl
+-    postPatch = ''
+-      # requires network access
+-      rm t/getnameinfo.t t/getaddrinfo.t
+-    '';
 -    meta = {
--      homepage = http://testanything.org/;
--      description = "Run Perl standard test scripts with statistics";
+-      description = "Networking constants and support functions";
 -      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 -    };
 -  };
-+  TestHarness = null; # part of Perl 5.28
++  Socket = null; # part of Perl 5.28
  
-   TestHarnessStraps = buildPerlModule {
-     name = "Test-Harness-Straps-0.30";
+   Socket6 = buildPerlPackage rec {
+     name = "Socket6-0.29";
