@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.sip: make sip-module name overridable
-Date: Thu, 27 Dec 2018 12:10:35 +0000
-Message-ID: <52956.c450139516@nixpkgs.nixlore.dev>
-In-Reply-To: <52956@nixpkgs.nixlore.dev>
-References: <52956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl: fix hash on Darwin
+Date: Thu, 27 Dec 2018 13:02:38 +0000
+Message-ID: <52950.merged.1545915758@nixpkgs.nixlore.dev>
+In-Reply-To: <52950@nixpkgs.nixlore.dev>
+References: <52950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52956#issuecomment-450139516
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52950
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What happens when I get two versions with different names in the same closure? I'm pretty sure we get a conflict then.
+Merged into master as d12025627f82fd6bf55ca0fd9b6e69e642dbc057.
