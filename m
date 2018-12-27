@@ -1,33 +1,31 @@
-From: "volth" <volth@webmaster.ms>
+From: "eburimu" <urusan80@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] perl526: 5.26.2 -> 5.26.3
-Date: Thu, 27 Dec 2018 17:13:17 +0000
-Message-ID: <52983.patch.03b9bc9e6642@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] extlinux-conf: fix cross compilation
+Date: Thu, 27 Dec 2018 17:13:18 +0000
+Message-ID: <52983.patch.f17dd04f12a6@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/03b9bc9e66423113f31f2836bac027c8e4e924b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/f17dd04f12a6eccdf613968efca38cfd0edfd2c0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/perl/default.nix | 4 ++--
+ .../generic-extlinux-compatible/extlinux-conf-builder.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
-index 1eb3487166bd..d3927fdee1d3 100644
---- a/pkgs/development/interpreters/perl/default.nix
-+++ b/pkgs/development/interpreters/perl/default.nix
-@@ -174,8 +174,8 @@ let
-   });
- in rec {
-   perl526 = common {
--    version = "5.26.2";
--    sha256 = "03gpnxx1g6hvlh0v4aqx00580h787sfywp1vlvw64q2xcbm9qbsp";
-+    version = "5.26.3";
-+    sha256 = "14y46c1cnrfnd1k5nk6fj5w5vxna5xav6pmk44qaabr9x06y8nmp";
-   };
- 
-   # the latest Maint version
+diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
+index 576a07c1d272..9ac6b6b12242 100644
+--- a/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
++++ b/nixos/modules/system/boot/loader/generic-extlinux-compatible/extlinux-conf-builder.nix
+@@ -3,6 +3,6 @@
+ pkgs.substituteAll {
+   src = ./extlinux-conf-builder.sh;
+   isExecutable = true;
+-  path = [pkgs.coreutils pkgs.gnused pkgs.gnugrep];
+-  inherit (pkgs) bash;
++  path = [pkgs.buildPackages.coreutils pkgs.buildPackages.gnused pkgs.buildPackages.gnugrep];
++  inherit (pkgs.buildPackages) bash;
+ }
