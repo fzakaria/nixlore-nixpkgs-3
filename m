@@ -1,15 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update macOS frameworks to 10.12
-Date: Thu, 20 Dec 2018 18:35:34 +0000
-Message-ID: <47678.c449094386@nixpkgs.nixlore.dev>
-In-Reply-To: <47678@nixpkgs.nixlore.dev>
-References: <47678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Minor initrd improvements
+Date: Thu, 27 Dec 2018 11:44:43 +0000
+Message-ID: <47665.c450135965@nixpkgs.nixlore.dev>
+In-Reply-To: <47665@nixpkgs.nixlore.dev>
+References: <47665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47678#issuecomment-449094386
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47665#issuecomment-450135965
+X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The VM was installed with 10.12.2, looks like it's much better after updating which is a bit unfortunate but not as bad as I thought. Can you look into the binutils issue? I'll start another eval when that's fixed to see what remains.
+I've removed the extra `initrdAvailableKernelModules` entry and filed https://github.com/NixOS/nixpkgs/issues/52962 instead.
+The remaining changes should be uncontroversial.
