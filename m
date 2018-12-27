@@ -1,54 +1,28 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmrconfig: 1.0 -> 1.1
-Date: Thu, 27 Dec 2018 11:26:53 +0000
-Message-ID: <52961.patch.9d691df1ae24@nixpkgs.nixlore.dev>
-In-Reply-To: <52961@nixpkgs.nixlore.dev>
-References: <52961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: disable parallel building
+Date: Thu, 27 Dec 2018 11:28:28 +0000
+Message-ID: <52597.c450133764@nixpkgs.nixlore.dev>
+In-Reply-To: <52597@nixpkgs.nixlore.dev>
+References: <52597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52961/commits/9d691df1ae24d5cc2264c05e970de63c81880def
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52597#issuecomment-450133764
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/sergev/dmrconfig/releases/tag/1.1
----
- pkgs/applications/misc/dmrconfig/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+I repeatedly saw the same failure on x86_64 after #51756 was merged.
 
-diff --git a/pkgs/applications/misc/dmrconfig/default.nix b/pkgs/applications/misc/dmrconfig/default.nix
-index 7e20b87eb983..7125e37f7f95 100644
---- a/pkgs/applications/misc/dmrconfig/default.nix
-+++ b/pkgs/applications/misc/dmrconfig/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "dmrconfig-${version}";
--  version = "1.0";
-+  version = "1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sergev";
-     repo = "dmrconfig";
-     rev = version;
--    sha256 = "1bb3hahfdb5phxyzp1m5ibqwz3mcqplzaibb1aq7w273xcfrd9l9";
-+    sha256 = "1qwix75z749628w583fwp7m7kxbj0k3g159sxb7vgqxbadqqz1ab";
-   };
- 
-   buildInputs = [
-@@ -18,11 +18,11 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     substituteInPlace Makefile \
--      --replace /usr/local/bin/dmrconfig $out/bin/dmrconfig \
--      --replace "\$(shell git describe --tags --abbrev=0)" ${version} \
--      --replace "\$(shell git rev-list HEAD --count)" 0
-+      --replace /usr/local/bin/dmrconfig $out/bin/dmrconfig
-   '';
- 
-+  makeFlags = "VERSION=${version} GITCOUNT=0";
-+
-   installPhase = ''
-     mkdir -p $out/bin $out/lib/udev/rules.d
-     make install
+```
+        [LN] libdevmapper-event.so.1.02
+    gcc -O2  -fPIC -L.  -L../../lib -L../../libdaemon/client -L../../daemons/dmeventd -Wl,-z,relro,-z,now -pie -fPIE -Wl,--export-dynamic dmeventd.o \
+            -o dmeventd -ldl -ldevmapper-event ../../device_mapper/libdevice-mapper.a ../../base/libbase.a   -L/nix/store/7dji5f2fw6pac65xh9phsx4kx8mc514x-systemd-239-lib/lib -ludev -L/nix/store/36hhdwcs76jlaqgr2qdddsnwlbfh11l7-util-linux-2.33/lib -lblkid  -lm -lpthread -lm
+    gcc: error: ../../device_mapper/libdevice-mapper.a: No such file or directory
+    make[2]: *** [Makefile:63: dmeventd] Error 1
+    make[2]: Leaving directory '/build/lvm2/daemons/dmeventd'
+    make[1]: *** [../make.tmpl:363: dmeventd.device-mapper] Error 2
+    make[1]: Leaving directory '/build/lvm2/daemons'
+    make: *** [make.tmpl:363: daemons.device-mapper] Error 2
+    builder for '/nix/store/4cp2767c3m2w8j8l5ndv71irj5xkg9mz-lvm2-2.03.01.drv' failed with exit code 2
+```
