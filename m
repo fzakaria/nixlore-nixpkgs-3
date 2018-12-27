@@ -1,154 +1,44 @@
-From: "Kai Wohlfahrt" <kjw53@cam.ac.uk>
+From: "Kai Wohlfahrt" <kai.scorpio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] kerberos_server: Keep ACL file in store
-Date: Thu, 27 Dec 2018 17:13:50 +0000
-Message-ID: <52983.patch.4e4a599e7e20@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] kerberos_server: ensure only one realm configured
+Date: Thu, 27 Dec 2018 17:13:51 +0000
+Message-ID: <52983.patch.f5b4918de429@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/4e4a599e7e20cf04b6dd8dbb10173cea742085c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/f5b4918de42917469d359d3f2e019a7d174e9c1e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could also move kdc.conf, but this makes it inconvenient to use command line
-utilities with heimdal, as it would require specifying --config-file with every
-command.
+Leave options for multiple realms for similarity to krb5, and future
+expansion. Currently not tested because I can't make it work and don't need
+it.
 ---
- .../services/system/kerberos/heimdal.nix      | 32 ++++++++-----------
- .../modules/services/system/kerberos/mit.nix  | 30 +++++++----------
- 2 files changed, 25 insertions(+), 37 deletions(-)
+ nixos/modules/services/system/kerberos/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/system/kerberos/heimdal.nix b/nixos/modules/services/system/kerberos/heimdal.nix
-index 554b1580810a..d0f470f836ed 100644
---- a/nixos/modules/services/system/kerberos/heimdal.nix
-+++ b/nixos/modules/services/system/kerberos/heimdal.nix
-@@ -1,25 +1,23 @@
- { pkgs, config, lib, ... } :
+diff --git a/nixos/modules/services/system/kerberos/default.nix b/nixos/modules/services/system/kerberos/default.nix
+index 90be7e8d551a..26ac85de402f 100644
+--- a/nixos/modules/services/system/kerberos/default.nix
++++ b/nixos/modules/services/system/kerberos/default.nix
+@@ -1,7 +1,7 @@
+ {pkgs, config, lib, ...}:
  
  let
--  inherit (lib) mkIf concatStringsSep concatMapStrings toList mapAttrs'
--    nameValuePair attrNames attrValues;
-+  inherit (lib) mkIf concatStringsSep concatMapStrings toList mapAttrs
-+    mapAttrsToList attrValues;
+-  inherit (lib) mkOption mkIf types;
++  inherit (lib) mkOption mkIf types length attrNames;
    cfg = config.services.kerberos_server;
    kerberos = config.krb5.kerberos;
-   stateDir = "/var/heimdal";
--  aclFiles = mapAttrs'
--    (name: {acl, ...}: nameValuePair "${name}.acl" (
--      pkgs.writeText "${name}.acl" (concatMapStrings ((
--        {principal, access, target, ...} :
--        "${principal}\t${concatStringsSep "," (toList access)}\t${target}\n"
--      )) acl)
--    )) cfg.realms;
-+  aclFiles = mapAttrs
-+    (name: {acl, ...}: pkgs.writeText "${name}.acl" (concatMapStrings ((
-+      {principal, access, target, ...} :
-+      "${principal}\t${concatStringsSep "," (toList access)}\t${target}\n"
-+    )) acl)) cfg.realms;
  
--  kdcConfigs = map (name: ''
-+  kdcConfigs = mapAttrsToList (name: value: ''
-     database = {
-       dbname = ${stateDir}/heimdal
--      acl_file = /etc/heimdal-kdc/${name}.acl
-+      acl_file = ${value}
-     }
--  '') (attrNames cfg.realms);
-+  '') aclFiles;
-   kdcConfFile = pkgs.writeText "kdc.conf" ''
-     [kdc]
-     ${concatStringsSep "\n" kdcConfigs}
-@@ -38,7 +36,7 @@ in
-       '';
-       serviceConfig.ExecStart =
-         "${kerberos}/libexec/heimdal/kadmind --config-file=/etc/heimdal-kdc/kdc.conf";
--      restartTriggers = [ kdcConfFile ] ++ (attrValues aclFiles);
-+      restartTriggers = [ kdcConfFile ];
-     };
+@@ -72,5 +72,9 @@ in
  
-     systemd.services.kdc = {
-@@ -59,16 +57,12 @@ in
-         mkdir -m 0755 -p ${stateDir}
-       '';
-       serviceConfig.ExecStart = "${kerberos}/libexec/heimdal/kpasswdd";
--      restartTriggers = [ kdcConfFile ] ++ (attrValues aclFiles);
-+      restartTriggers = [ kdcConfFile ];
-     };
- 
-     environment.etc = {
-       # Can be set via the --config-file option to KDC
-       "heimdal-kdc/kdc.conf".source = kdcConfFile;
--    } // (
--      mapAttrs'
--      (name: value: nameValuePair "heimdal-kdc/${name}" {source = value;})
--      aclFiles
--    );
-+    };
-   };
- }
-diff --git a/nixos/modules/services/system/kerberos/mit.nix b/nixos/modules/services/system/kerberos/mit.nix
-index 9ff67f647284..a53d9dd0c6b5 100644
---- a/nixos/modules/services/system/kerberos/mit.nix
-+++ b/nixos/modules/services/system/kerberos/mit.nix
-@@ -2,7 +2,7 @@
- 
- let
-   inherit (lib) mkIf concatStrings concatStringsSep concatMapStrings toList
--    mapAttrs' nameValuePair attrNames attrValues;
-+    mapAttrs mapAttrsToList attrValues;
-   cfg = config.services.kerberos_server;
-   kerberos = config.krb5.kerberos;
-   stateDir = "/var/lib/krb5kdc";
-@@ -11,19 +11,17 @@ let
-     add = "a"; cpw = "c"; delete = "d"; get = "i"; list = "l"; modify = "m";
-     all = "*";
-   };
--  aclFiles = mapAttrs'
--    (name: {acl, ...}: nameValuePair "${name}.acl" (
--      pkgs.writeText "${name}.acl" (concatMapStrings (
--        {principal, access, target, ...} :
--        let access_code = map (a: aclMap.${a}) (toList access); in
--        "${principal} ${concatStrings access_code} ${target}\n"
--      ) acl)
--    )) cfg.realms;
--  kdcConfigs = map (name: ''
-+  aclFiles = mapAttrs
-+    (name: {acl, ...}: (pkgs.writeText "${name}.acl" (concatMapStrings (
-+      {principal, access, target, ...} :
-+      let access_code = map (a: aclMap.${a}) (toList access); in
-+      "${principal} ${concatStrings access_code} ${target}\n"
-+    ) acl))) cfg.realms;
-+  kdcConfigs = mapAttrsToList (name: value: ''
-     ${name} = {
--      acl_file = /etc/krb5kdc/${name}.acl
-+      acl_file = ${value}
-     }
--  '') (attrNames cfg.realms);
-+  '') aclFiles;
-   kdcConfFile = pkgs.writeText "kdc.conf" ''
-     [realms]
-     ${concatStringsSep "\n" kdcConfigs}
-@@ -43,7 +41,7 @@ in
-         mkdir -m 0755 -p ${stateDir}
-       '';
-       serviceConfig.ExecStart = "${kerberos}/bin/kadmind -nofork";
--      restartTriggers = [ kdcConfFile ] ++ (attrValues aclFiles);
-+      restartTriggers = [ kdcConfFile ];
-       environment = env;
-     };
- 
-@@ -64,11 +62,7 @@ in
- 
-     environment.etc = {
-       "krb5kdc/kdc.conf".source = kdcConfFile;
--    } // (
--      mapAttrs'
--      (name: value: nameValuePair "krb5kdc/${name}" {source = value;})
--      aclFiles
--    );
-+    };
-     environment.variables = env;
+   config = mkIf cfg.enable {
+     environment.systemPackages = [ kerberos ];
++    assertions = [{
++      assertion = length (attrNames cfg.realms) <= 1;
++      message = "Only one realm per server is currently supported.";
++    }];
    };
  }
