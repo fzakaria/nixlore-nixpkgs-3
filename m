@@ -1,45 +1,23 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pacman: failed to initialize alpm library
-Date: Thu, 27 Dec 2018 16:51:11 +0000
-Message-ID: <52981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
+Date: Thu, 27 Dec 2018 17:00:25 +0000
+Message-ID: <52852.rc244190139@nixpkgs.nixlore.dev>
+In-Reply-To: <52852.patch.6642f3f213a0@nixpkgs.nixlore.dev>
+References: <52852@nixpkgs.nixlore.dev> <52852.patch.6642f3f213a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52981
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#discussion_r244190139
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Installing and running `pacman` yields
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -120,9 +120,9 @@ in {
+>        allowedUDPPorts = [ 21027 ];
+>      };
+>  
+> -    systemd.packages = [ pkgs.syncthing ];
+> +    systemd.packages = [ pkgs.syncthing.out pkgs.syncthing.bin ];
 
-```
-$ pacman
-error: failed to initialize alpm library
-(could not create database: /nix/store/67p566hmlawhmdvf44hssznnhcvhbr9n-pacman-5.1.1/var/lib/pacman/)
-```
-
-The same error is printed when `makepkg` is run with a valid `PKGBUILD`.
-
-### Steps to reproduce
-1. Add `pacman` to your system's `environment.systemPackages`.
-2. Switch to the new system.
-3. Run `pacman`.
-
-
-## Technical details
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.87, NixOS, 18.09.1228.a4c4cbb613c (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1228.a4c4cbb613c"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-`pacman` is installed from `nixos-unstable` 44b02b52ea6a49674f124f50009299f192ed78bb.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/52981
+What's the problem if `pkgs.syncthing.bin` isn't included here?
