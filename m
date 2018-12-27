@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] granite: 5.2.1 -> 5.2.2
-Date: Thu, 27 Dec 2018 07:32:58 +0000
-Message-ID: <52954.merged.1545895978@nixpkgs.nixlore.dev>
-In-Reply-To: <52954@nixpkgs.nixlore.dev>
-References: <52954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] global: 6.6.2 -> 6.6.3
+Date: Thu, 27 Dec 2018 07:44:37 +0000
+Message-ID: <52877.merged.1545896677@nixpkgs.nixlore.dev>
+In-Reply-To: <52877@nixpkgs.nixlore.dev>
+References: <52877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52877
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3d4c91a976835db444fc2415d366967b7977c14.
+Merged into master as 9ddad11c164fc78d040ffdabba1b21eb8a7964a1.
