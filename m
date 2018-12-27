@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] granite: 5.2.1 -> 5.2.2
-Date: Thu, 27 Dec 2018 07:22:21 +0000
-Message-ID: <52954.rc244096055@nixpkgs.nixlore.dev>
+Date: Thu, 27 Dec 2018 07:26:05 +0000
+Message-ID: <52954.rc244096507@nixpkgs.nixlore.dev>
 In-Reply-To: <52954.rc244094748@nixpkgs.nixlore.dev>
 References: <52954@nixpkgs.nixlore.dev> <52954.rc244094748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#discussion_r244096055
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#discussion_r244096507
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Resolve the circular dependency between granite and the datetime wingpanel indicator
 > +    ./02-datetime-clock-format-gsettings.patch
 
-I would have used `fetchpatch` at https://src.fedoraproject.org/rpms/granite/blob/88405bc33cb50f58cc12f2183fca64f4c2eab5f7/f/02-datetime-clock-format-gsettings.patch but there was an issue with the spelling of `schema_dir` in the post_install script.
+Just a comment linking to https://github.com/elementary/granite/pull/242 should add enough context.
