@@ -1,20 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zafiro-icons: 0.7.7 -> 0.7.9
-Date: Thu, 27 Dec 2018 11:46:16 +0000
-Message-ID: <52789.rc244137944@nixpkgs.nixlore.dev>
-In-Reply-To: <52789.rc244082890@nixpkgs.nixlore.dev>
-References: <52789@nixpkgs.nixlore.dev> <52789.rc244082890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Fix vim-plugin dependencies
+Date: Thu, 27 Dec 2018 11:57:54 +0000
+Message-ID: <52767.c450137740@nixpkgs.nixlore.dev>
+In-Reply-To: <52767@nixpkgs.nixlore.dev>
+References: <52767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52789#discussion_r244137944
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52767#issuecomment-450137740
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/zafiro-icons/default.nix b/pkgs/data/icons/zafiro-icons/default.nix
-> @@ -3,13 +3,13 @@
->  stdenv.mkDerivation rec {
->    name = "${pname}-${version}";
+@timokau I use the following `pre-commit` hook:
+```sh
+#!/bin/sh
 
-Fixed.
+echo "Checking evaluation before committing";
+exec nix-env -f . -qaP --meta --json --drv-path --show-trace >/dev/null
+```
