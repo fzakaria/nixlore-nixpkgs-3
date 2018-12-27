@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] granite: 5.2.1 -> 5.2.2
-Date: Thu, 27 Dec 2018 07:26:35 +0000
-Message-ID: <52954.rc244096578@nixpkgs.nixlore.dev>
+Date: Thu, 27 Dec 2018 07:28:47 +0000
+Message-ID: <52954.rc244096847@nixpkgs.nixlore.dev>
 In-Reply-To: <52954.rc244094748@nixpkgs.nixlore.dev>
 References: <52954@nixpkgs.nixlore.dev> <52954.rc244094748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#discussion_r244096578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#discussion_r244096847
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # Resolve the circular dependency between granite and the datetime wingpanel indicator
 > +    ./02-datetime-clock-format-gsettings.patch
 
-Added the link with a comment that there's a correction.
+> Just a comment linking to [elementary/granite#242](https://github.com/elementary/granite/pull/242) should add enough context.
+
+Did that :+1:
