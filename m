@@ -1,22 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] detect-secrets: init at 0.11.0
-Date: Thu, 27 Dec 2018 06:49:54 +0000
-Message-ID: <52876.rc244092410@nixpkgs.nixlore.dev>
-In-Reply-To: <52876.rc244082440@nixpkgs.nixlore.dev>
-References: <52876@nixpkgs.nixlore.dev> <52876.rc244082440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] granite: 5.2.1 -> 5.2.2
+Date: Thu, 27 Dec 2018 07:09:54 +0000
+Message-ID: <52954.rc244094543@nixpkgs.nixlore.dev>
+In-Reply-To: <52954.patch.ea331218a01d@nixpkgs.nixlore.dev>
+References: <52954@nixpkgs.nixlore.dev> <52954.patch.ea331218a01d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52876#discussion_r244092410
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#discussion_r244094543
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -700,6 +700,8 @@ in
+> diff --git a/pkgs/development/libraries/granite/default.nix b/pkgs/development/libraries/granite/default.nix
+> @@ -1,38 +1,53 @@
+> [...]
+>    ];
 >  
->    deskew = callPackage ../applications/graphics/deskew { };
->  
-> +  detect-secrets = pythonPackages.callPackage ../development/tools/detect-secrets { };
+>    buildInputs = [
+>      glib
+> -    gnome3.libgee
+>      gtk3
+> +    hicolor-icon-theme
+> +    gnome3.libgee
 
-I think it's preferred to use python3 when it's an application.
+Can be just `libgee` now.
