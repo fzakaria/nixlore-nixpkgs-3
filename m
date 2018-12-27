@@ -1,15 +1,28 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaom: create shared libraries, fix version reported in aom.pc
-Date: Thu, 27 Dec 2018 03:57:41 +0000
-Message-ID: <52443.c450068387@nixpkgs.nixlore.dev>
-In-Reply-To: <52443@nixpkgs.nixlore.dev>
-References: <52443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Gif for cli
+Date: Thu, 27 Dec 2018 15:12:21 +0000
+Message-ID: <52201.rc244170659@nixpkgs.nixlore.dev>
+In-Reply-To: <52201.rc242530674@nixpkgs.nixlore.dev>
+References: <52201@nixpkgs.nixlore.dev> <52201.rc242530674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52443#issuecomment-450068387
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52201#discussion_r244170659
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, been running this commit along with the ffmpeg 4.1 update for a few days, I haven't seen any issues (on NixOS, can't speak for Darwin)
+> diff --git a/pkgs/development/python-modules/x256/default.nix b/pkgs/development/python-modules/x256/default.nix
+> @@ -0,0 +1,21 @@
+> [...]
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Find the nearest xterm 256 color index for an RGB";
+> +    homepage = https://github.com/magarcia/python-x256;
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ Scriptkiddi ];
+> +    platforms = platforms.unix;
+
+```suggestion
+```
