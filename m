@@ -1,41 +1,37 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] [cpan2nix] perlPackages.UnicodeCollate: removed built-in
-Date: Thu, 27 Dec 2018 17:14:41 +0000
-Message-ID: <52983.patch.9b4c9e9c7bf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] [cpan2nix] perlPackages.TimeHiRes: removed built-in
+Date: Thu, 27 Dec 2018 17:14:42 +0000
+Message-ID: <52983.patch.a004f7e6702c@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/9b4c9e9c7bf07b36e33dfacbc0d41185c861a5c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/a004f7e6702c31c991a3b4f2ce77556b6db162e4
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4b5ce4f813e1..2dde8457dc18 100644
+index 2dde8457dc18..ff8cd940e116 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17004,17 +17004,7 @@ let
+@@ -16808,13 +16808,7 @@ let
      };
    };
  
--  UnicodeCollate = buildPerlPackage rec {
--    name = "Unicode-Collate-1.25";
+-  TimeHiRes = buildPerlPackage rec {
+-    name = "Time-HiRes-1.9758";
 -    src = fetchurl {
--      url = "mirror://cpan/authors/id/S/SA/SADAHIRO/${name}.tar.gz";
--      sha256 = "1dpvck4saah8hqb9c82i25yimy9x2hkr1k3a2f1ly0k0ifhbiyyx";
--    };
--    meta = {
--      description = "Unicode Collation Algorithm";
--      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+-      url = mirror://cpan/authors/id/J/JH/JHI/Time-HiRes-1.9758.tar.gz;
+-      sha256 = "07jbydcdzpjm6i4nidci0rlklx4kla210fsl6zishw0yq5di9yjv";
 -    };
 -  };
-+  UnicodeCollate = null; # part of Perl 5.28
++  TimeHiRes = null; # part of Perl 5.28
  
-   UnicodeLineBreak = buildPerlPackage rec {
-     name = "Unicode-LineBreak-2018.003";
+   TimeLocal = buildPerlPackage {
+     name = "Time-Local-1.28";
