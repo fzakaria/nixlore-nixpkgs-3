@@ -1,15 +1,22 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Fix vim-plugin dependencies
-Date: Thu, 27 Dec 2018 11:32:56 +0000
-Message-ID: <52767.c450134388@nixpkgs.nixlore.dev>
-In-Reply-To: <52767@nixpkgs.nixlore.dev>
-References: <52767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qogir-theme: init at 2018-11-12
+Date: Thu, 27 Dec 2018 11:41:14 +0000
+Message-ID: <52918.rc244137235@nixpkgs.nixlore.dev>
+In-Reply-To: <52918.rc244081530@nixpkgs.nixlore.dev>
+References: <52918@nixpkgs.nixlore.dev> <52918.rc244081530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52767#issuecomment-450134388
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52918#discussion_r244137235
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for all the force-pushes, I don't know how to test eval locally so I'm dependent on ofBorg for that. Should be good to go now.
+> diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, gdk_pixbuf, librsvg, gtk-engine-murrine }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "qogir-${version}";
+
+Done.
