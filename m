@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "gabesoft" <gabesoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Rust] How to package crate without Cargo.lock
-Date: Thu, 13 Dec 2018 22:23:17 +0000
-Message-ID: <29981.closed.1544739797@nixpkgs.nixlore.dev>
-In-Reply-To: <29981@nixpkgs.nixlore.dev>
-References: <29981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Bcolz init at 1.1.2
+Date: Thu, 27 Dec 2018 07:40:05 +0000
+Message-ID: <29627.closed.1545896405@nixpkgs.nixlore.dev>
+In-Reply-To: <29627@nixpkgs.nixlore.dev>
+References: <29627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/29981
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/29627
+X-GitHub-Login: gabesoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
