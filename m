@@ -1,15 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] granite: 5.2.1 -> 5.2.2
-Date: Thu, 27 Dec 2018 03:23:44 +0000
-Message-ID: <52954.c450064849@nixpkgs.nixlore.dev>
-In-Reply-To: <52954@nixpkgs.nixlore.dev>
-References: <52954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.sip: make sip-module name overridable
+Date: Thu, 27 Dec 2018 03:32:26 +0000
+Message-ID: <52956.rc244077129@nixpkgs.nixlore.dev>
+In-Reply-To: <52956.patch.4ec84c297cb0@nixpkgs.nixlore.dev>
+References: <52956@nixpkgs.nixlore.dev> <52956.patch.4ec84c297cb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52954#issuecomment-450064849
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52956#discussion_r244077129
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build regextester notejot taxi hashit spice-up bookworm tootle transporter aesop deepin-wm vocal quilter nasc sequeler
+> diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+> @@ -65,7 +67,7 @@ in buildPythonPackage {
+>    '';
+>  
+>    postInstall = ''
+> -    ln -s ${sip}/${python.sitePackages}/PyQt5/* $out/${python.sitePackages}/PyQt5
+> +    ln -s ${sip}/${python.sitePackages}/PyQt5/sip.* $out/${python.sitePackages}/PyQt5/
+
+This change is based on the contents of the package at https://pypi.org/project/PyQt5-sip/ : it has only `PyQt5/sip.so` (and metadata files).
