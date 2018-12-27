@@ -1,27 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
-Date: Thu, 27 Dec 2018 18:49:38 +0000
-Message-ID: <52852.rc244207111@nixpkgs.nixlore.dev>
-In-Reply-To: <52852.rc244190139@nixpkgs.nixlore.dev>
-References: <52852@nixpkgs.nixlore.dev> <52852.rc244190139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwm-status: 1.5.0 -> 1.6.0
+Date: Thu, 27 Dec 2018 18:58:28 +0000
+Message-ID: <52982.r188155601@nixpkgs.nixlore.dev>
+In-Reply-To: <52982@nixpkgs.nixlore.dev>
+References: <52982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#discussion_r244207111
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52982#pullrequestreview-188155601
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -120,9 +120,9 @@ in {
->        allowedUDPPorts = [ 21027 ];
->      };
->  
-> -    systemd.packages = [ pkgs.syncthing ];
-> +    systemd.packages = [ pkgs.syncthing.out pkgs.syncthing.bin ];
+Approved.
 
-Looked it up, `systemd.packages` (as I thought) only uses `$out/etc/systemd` of the packages, it only adds systemd units defined in them:
-
-https://github.com/NixOS/nixpkgs/blob/830599debecac99f0215029c922879af84be386e/nixos/modules/system/boot/systemd-lib.nix#L150-L152
-
-So there won't be any problems with removing that (and `pkgs.syncthing.out = pkgs.syncthing`)
+Reviewed-by: timokau <timokau@users.noreply.github.com>
