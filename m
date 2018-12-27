@@ -1,49 +1,56 @@
 From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.sip: make sip-module name overridable
-Date: Thu, 27 Dec 2018 03:10:31 +0000
-Message-ID: <52956.patch.bf1a563af0aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pyqt5: import sip as PyQt5.sip
+Date: Thu, 27 Dec 2018 03:10:32 +0000
+Message-ID: <52956.patch.4ec84c297cb0@nixpkgs.nixlore.dev>
 In-Reply-To: <52956@nixpkgs.nixlore.dev>
 References: <52956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52956/commits/bf1a563af0aab7e3057eb7f0f20b6c26ce0ee7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52956/commits/4ec84c297cb0adfadcc8290a2395031581e8d640
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The author of sip wants it to be a private dependency of other packages by
-making it importable under different names.
+pyqt5 5.11 has switched from sip to PyQt5.sip.
 ---
- pkgs/development/python-modules/sip/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/pyqt/5.x.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
-index ee8a1ffbafc6..b0ba377d628f 100644
---- a/pkgs/development/python-modules/sip/default.nix
-+++ b/pkgs/development/python-modules/sip/default.nix
-@@ -1,20 +1,20 @@
--{ lib, fetchurl, buildPythonPackage, python, isPyPy }:
-+{ lib, fetchurl, buildPythonPackage, python, isPyPy, sip-module ? "sip" }:
+diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+index 7c08b9f45d1c..14d7bddbb709 100644
+--- a/pkgs/development/python-modules/pyqt/5.x.nix
++++ b/pkgs/development/python-modules/pyqt/5.x.nix
+@@ -8,7 +8,9 @@ let
+   pname = "PyQt";
+   version = "5.11.3";
  
- buildPythonPackage rec {
--  pname = "sip";
-+  pname = sip-module;
-   version = "4.19.13";
-   format = "other";
+-  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python sip enum34;
++  inherit (pythonPackages) buildPythonPackage python isPy3k dbus-python enum34;
++
++  sip = pythonPackages.sip.override { sip-module = "PyQt5.sip"; };
  
-   disabled = isPyPy;
+ in buildPythonPackage {
+   pname = pname;
+@@ -32,10 +34,10 @@ in buildPythonPackage {
  
-   src = fetchurl {
--    url = "mirror://sourceforge/pyqt/sip/${pname}-${version}/${pname}-${version}.tar.gz";
-+    url = "mirror://sourceforge/pyqt/sip/sip-${version}/sip-${version}.tar.gz";
-     sha256 = "0pniq03jk1n5bs90yjihw3s3rsmjd8m89y9zbnymzgwrcl2sflz3";
-   };
+   nativeBuildInputs = [ pkgconfig qmake lndir ];
+ 
+-  buildInputs = [ dbus ];
++  buildInputs = [ dbus sip ];
+ 
+   propagatedBuildInputs = [
+-    sip qtbase qtsvg qtwebkit qtwebengine
++    qtbase qtsvg qtwebkit qtwebengine
+   ] ++ lib.optional (!isPy3k) enum34 ++ lib.optional withWebSockets qtwebsockets ++ lib.optional withConnectivity qtconnectivity;
  
    configurePhase = ''
-     ${python.executable} ./configure.py \
--      --sip-module PyQt5.sip \
-+      --sip-module ${sip-module} \
-       -d $out/lib/${python.libPrefix}/site-packages \
-       -b $out/bin -e $out/include
+@@ -65,7 +67,7 @@ in buildPythonPackage {
    '';
+ 
+   postInstall = ''
+-    ln -s ${sip}/${python.sitePackages}/PyQt5/* $out/${python.sitePackages}/PyQt5
++    ln -s ${sip}/${python.sitePackages}/PyQt5/sip.* $out/${python.sitePackages}/PyQt5/
+     for i in $out/bin/*; do
+       wrapProgram $i --prefix PYTHONPATH : "$PYTHONPATH"
+     done
