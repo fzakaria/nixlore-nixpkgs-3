@@ -1,44 +1,81 @@
 From: "Kai Wohlfahrt" <kjw53@cam.ac.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] kerberos-server: move kadmind to systemd
-Date: Thu, 27 Dec 2018 17:13:46 +0000
-Message-ID: <52983.patch.ee3bd730d472@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] kerberos-server: cleanup of kerberos.nix
+Date: Thu, 27 Dec 2018 17:13:47 +0000
+Message-ID: <52983.patch.4f9af77287b5@nixpkgs.nixlore.dev>
 In-Reply-To: <52983@nixpkgs.nixlore.dev>
 References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/ee3bd730d472b36bf620b0001519c5aab2073f09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983/commits/4f9af77287b518831ad1267228382705537bb39e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't use socket activation, as inetd is discouraged by heimdal documentation.
+General cleanup before adding more options.
 ---
- nixos/modules/services/system/kerberos.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ nixos/modules/services/system/kerberos.nix | 19 +++++--------------
+ 1 file changed, 5 insertions(+), 14 deletions(-)
 
 diff --git a/nixos/modules/services/system/kerberos.nix b/nixos/modules/services/system/kerberos.nix
-index e6cfd0a8289c..5647281db983 100644
+index 5647281db983..950756aa8369 100644
 --- a/nixos/modules/services/system/kerberos.nix
 +++ b/nixos/modules/services/system/kerberos.nix
-@@ -34,16 +34,10 @@ in
-   config = mkIf config.services.kerberos_server.enable {
+@@ -1,22 +1,15 @@
+ {pkgs, config, lib, ...}:
  
-     environment.systemPackages = [ heimdalFull ];
+ let
 -
--    services.xinetd.enable = true;
--    services.xinetd.services = lib.singleton
--      { name = "kerberos-adm";
--        flags = "REUSE NAMEINARGS";
--        protocol = "tcp";
--        user = "root";
--        server = "${pkgs.tcp_wrappers}/bin/tcpd";
--        serverArgs = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
--      };
-+    systemd.services.kadmind = {
-+      description = "Kerberos Administration Daemon";
-+      script = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
-+    };
+   inherit (lib) mkOption mkIf;
+-
+-  inherit (pkgs) heimdalFull;
+-
++  cfg = config.services.kerberos_server;
+   stateDir = "/var/heimdal";
+ in
  
-     systemd.services.kdc = {
-       description = "Key Distribution Center daemon";
+ {
+-
+   ###### interface
+-
+   options = {
+-
+     services.kerberos_server = {
+-
+       enable = mkOption {
+         default = false;
+         description = ''
+@@ -25,15 +18,13 @@ in
+       };
+ 
+     };
+-
+   };
+ 
+ 
+   ###### implementation
+ 
+-  config = mkIf config.services.kerberos_server.enable {
+-
+-    environment.systemPackages = [ heimdalFull ];
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.heimdalFull ];
+     systemd.services.kadmind = {
+       description = "Kerberos Administration Daemon";
+       script = "${pkgs.heimdalFull}/libexec/heimdal/kadmind";
+@@ -45,13 +36,13 @@ in
+       preStart = ''
+         mkdir -m 0755 -p ${stateDir}
+       '';
+-      script = "${heimdalFull}/libexec/heimdal/kdc";
++      script = "${pkgs.heimdalFull}/libexec/heimdal/kdc";
+     };
+ 
+     systemd.services.kpasswdd = {
+       description = "Kerberos Password Changing daemon";
+       wantedBy = [ "multi-user.target" ];
+-      script = "${heimdalFull}/libexec/heimdal/kpasswdd";
++      script = "${pkgs.heimdalFull}/libexec/heimdal/kpasswdd";
+     };
+   };
+ }
