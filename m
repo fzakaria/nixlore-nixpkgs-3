@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Gerschtli" <Gerschtli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python.pkgs.pyqt5: 5.10.1 -> 5.11.3
-Date: Sat, 22 Dec 2018 11:03:34 +0000
-Message-ID: <49400.closed.1545476614@nixpkgs.nixlore.dev>
-In-Reply-To: <49400@nixpkgs.nixlore.dev>
-References: <49400@nixpkgs.nixlore.dev>
+Subject: Re: systemd: Interactions of `restartIfChanged, reloadIfChanged, stopIfChanged` is fragile
+Date: Thu, 27 Dec 2018 18:17:00 +0000
+Message-ID: <49528.c450203818@nixpkgs.nixlore.dev>
+In-Reply-To: <49528@nixpkgs.nixlore.dev>
+References: <49528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49400
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/49528#issuecomment-450203818
+X-GitHub-Login: Gerschtli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Any comments of the maintainer? I would love to have this fixed
