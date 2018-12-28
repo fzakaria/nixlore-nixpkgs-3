@@ -1,27 +1,15 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-ecs-cli: init at 1.12.1
-Date: Fri, 28 Dec 2018 00:33:03 +0000
-Message-ID: <52605.rc244244992@nixpkgs.nixlore.dev>
-In-Reply-To: <52605.rc243734217@nixpkgs.nixlore.dev>
-References: <52605@nixpkgs.nixlore.dev> <52605.rc243734217@nixpkgs.nixlore.dev>
+Subject: Re: Pandoc fails to build, citing missing dependency `tasty`
+Date: Fri, 28 Dec 2018 00:46:35 +0000
+Message-ID: <52995.c450263895@nixpkgs.nixlore.dev>
+In-Reply-To: <52995@nixpkgs.nixlore.dev>
+References: <52995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52605#discussion_r244244992
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52995#issuecomment-450263895
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/amazon-ecs-cli/default.nix b/pkgs/tools/virtualization/amazon-ecs-cli/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "1.12.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://s3.amazonaws.com/amazon-ecs-cli/ecs-cli-linux-amd64-v${version}";
-> +    sha256 = "100iv4cchnxl1s02higga5v3hvawi4c7sqva97x34qigr4r7fxwm";
-> +  };
-> +
-> +  unpackCmd = "mkdir bin; cp $src ./bin/ecs-cli";
-
-like this?
+`nixos-unstable` can advance even when the package set is pretty broken… (Related: #52929. AFAIK `nixpkgs-unstable` would not advance without `pandoc`.) `pandoc` has been fixed later, in 2534dddaa96af8faa442ba7ac360966c7990e773.
