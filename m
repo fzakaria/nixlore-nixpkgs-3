@@ -1,35 +1,22 @@
-From: "Anton-Latukha" <anton.latukha@gmail.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libogg: add description & longDescription
-Date: Fri, 28 Dec 2018 14:46:36 +0000
-Message-ID: <53012.patch.0ad3f6e23d2a@nixpkgs.nixlore.dev>
-In-Reply-To: <53012@nixpkgs.nixlore.dev>
-References: <53012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Couple of media conteiner descriptions
+Date: Fri, 28 Dec 2018 14:50:33 +0000
+Message-ID: <53012.rc244337183@nixpkgs.nixlore.dev>
+In-Reply-To: <53012.patch.9ea4552babd9@nixpkgs.nixlore.dev>
+References: <53012@nixpkgs.nixlore.dev> <53012.patch.9ea4552babd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012/commits/0ad3f6e23d2a74de93b8ffb17a8d4bb863a163a9
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244337183
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libogg/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/development/libraries/libmkv/default.nix b/pkgs/development/libraries/libmkv/default.nix
+> @@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+>    preConfigure = "sh bootstrap.sh";
+>  
+>    meta = {
+> +    description = "A stalled alternative lightweight Matroska muxer written for HandBrake";
 
-diff --git a/pkgs/development/libraries/libogg/default.nix b/pkgs/development/libraries/libogg/default.nix
-index 8bf62890fac4..71a8e528771b 100644
---- a/pkgs/development/libraries/libogg/default.nix
-+++ b/pkgs/development/libraries/libogg/default.nix
-@@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "doc" ];
- 
-   meta = with stdenv.lib; {
-+    description = "Media container library to manipulate Ogg files";
-+    longDescription = ''
-+      Library to work with Ogg multimedia container format.
-+      Ogg is flexible file storage and streaming format that supports
-+      plethora of codecs. Open format free for anyone to use.
-+    '';
-     homepage = https://xiph.org/ogg/;
-     license = licenses.bsd3;
-     maintainers = [ maintainers.ehmry ];
+What does "stalled" mean in this context? No longer maintained (last commit 7 years old)?
