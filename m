@@ -1,22 +1,31 @@
-From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
+From: "eonpatapon" <eonpatapon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qogir-theme: init at 2018-11-12
-Date: Fri, 28 Dec 2018 09:35:41 +0000
-Message-ID: <52918.rc244289891@nixpkgs.nixlore.dev>
-In-Reply-To: <52918.rc244081530@nixpkgs.nixlore.dev>
-References: <52918@nixpkgs.nixlore.dev> <52918.rc244081530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-bind-exporter: add module
+Date: Fri, 28 Dec 2018 09:46:27 +0000
+Message-ID: <52726.rc244291308@nixpkgs.nixlore.dev>
+In-Reply-To: <52726.rc243779008@nixpkgs.nixlore.dev>
+References: <52726@nixpkgs.nixlore.dev> <52726.rc243779008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52918#discussion_r244289891
-X-GitHub-Login: JohnAZoidberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52726#discussion_r244291308
+X-GitHub-Login: eonpatapon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchFromGitHub, gdk_pixbuf, librsvg, gtk-engine-murrine }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "qogir-${version}";
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/bind.nix b/nixos/modules/services/monitoring/prometheus/exporters/bind.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +        Timeout for trying to get stats from Bind.
+> +      '';
+> +    };
+> +    bindPidFile = mkOption {
+> +      type = types.path;
+> +      default = "/run/named/named.pid";
+> +      description = ''
+> +        Path to Bind's pid file to export process information.
 
-Question: Is `pname` and version automatically combined into the name with version? I've only ever seen `pname` in Python packages.
+This option is used by the exporter to collect some information about the process: https://github.com/digitalocean/bind_exporter/blob/master/bind_exporter.go#L463
+
+https://github.com/prometheus/client_golang/commit/dbd48d666b7cab8fdc1c5fea89ad1db67f79ad03
+
+So you think this option should be hardcoded in the module implementation ? Or not used at all ? And in the last case the user should pass it to `extraFlags` ?
