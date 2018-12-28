@@ -1,25 +1,30 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: use multiple outputs for GNUInstallDirs
-Date: Fri, 28 Dec 2018 01:30:59 +0000
-Message-ID: <52859.c450268512@nixpkgs.nixlore.dev>
-In-Reply-To: <52859@nixpkgs.nixlore.dev>
-References: <52859@nixpkgs.nixlore.dev>
+Subject: Re: virt-manager needs dconf as runtime dependencie to store settings
+Date: Fri, 28 Dec 2018 01:39:38 +0000
+Message-ID: <52777.c450269577@nixpkgs.nixlore.dev>
+In-Reply-To: <52777@nixpkgs.nixlore.dev>
+References: <52777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52859#issuecomment-450268512
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52777#issuecomment-450269577
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should make these conditional on `$outputs != "out"`?
+Please explain this:
+```
+$ nixos-option programs.dconf.enable
+Value:
+true
 
-That's an interesting idea! For the purpose of preventing breakage of packages that expect these variables to contain relative paths, it might be even better to individually compare them to `$out` to avoid setting them even in some multiple output derivations:
+Default:
+false
 ```
-if [ "${!outputBin}" != "$out" ]; then
-    …-DCMAKE_INSTALL_BINDIR=…
-    …-DCMAKE_INSTALL_SBINDIR=…
-fi
-if [ "${!outputInclude} != $out" ]; …
+
 ```
-For the purpose of preventing useless CMake warnings, it is better to save them to a CMake cache file rather than to pass them on the command line.
+$virt-manager
+[...]
+(virt-manager:28463): dconf-WARNING **: 02:35:33.888: failed to commit changes to dconf: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name ca.desrt.dconf was not provided by any .service files
+```
+Your suggestion of using `programs.dconf.enable = true` **does not** work, adding dconf to the system environment **does**. I'm confused.
