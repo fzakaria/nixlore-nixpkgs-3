@@ -1,20 +1,35 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dpkg complains about rm missing from path
-Date: Fri, 28 Dec 2018 19:06:35 +0000
-Message-ID: <52987.c450411117@nixpkgs.nixlore.dev>
-In-Reply-To: <52987@nixpkgs.nixlore.dev>
-References: <52987@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] strace: 4.25 -> 4.26
+Date: Fri, 28 Dec 2018 19:11:26 +0000
+Message-ID: <53017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52987#issuecomment-450411117
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53017
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion -- that does actually seem helpful.
-As this particular package is proprietary, I feared making a native package would be a problem.
-Now that you mention it though, it does seem like [other](https://github.com/NixOS/nixpkgs/blob/72128fcd9dc01b06b1acac4aecdded7a773c55f8/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix#L58) [packages](https://github.com/NixOS/nixpkgs/blob/a0dc4854af454e8d16912d1ed0ac6586c2a8c265/pkgs/games/steam/build-runtime.py#L23) pulled this off as well.
-I'll look into this route. Thank you!
+###### Motivation for this change
 
-(If any Chinese NixOS users are reading this and have suggestions on how to deal with Chinese IMEs in NixOS, I'd love to hear them!)
+https://github.com/strace/strace/releases/tag/v4.26
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53017
+base-commit: 19894adb7703cb5bdacdcdfdac49ea0837814a05
