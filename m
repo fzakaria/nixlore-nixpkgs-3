@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pandoc fails to build, citing missing dependency `tasty`
-Date: Fri, 28 Dec 2018 00:46:35 +0000
-Message-ID: <52995.c450263895@nixpkgs.nixlore.dev>
-In-Reply-To: <52995@nixpkgs.nixlore.dev>
-References: <52995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zramSwap: allow configure compression algorithm + cleanups
+Date: Fri, 28 Dec 2018 00:51:49 +0000
+Message-ID: <52991.c450264367@nixpkgs.nixlore.dev>
+In-Reply-To: <52991@nixpkgs.nixlore.dev>
+References: <52991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52995#issuecomment-450263895
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52991#issuecomment-450264367
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos-unstable` can advance even when the package set is pretty broken… (Related: #52929. AFAIK `nixpkgs-unstable` would not advance without `pandoc`.) `pandoc` has been fixed later, in 2534dddaa96af8faa442ba7ac360966c7990e773.
+@worldofpeace yeah, according to gist https://gist.github.com/asssaf/f9bef956a755e67ed742e3265765e48d it is possible to do only with udev. However I'm not sure udev solution will apply required changes when options are changed. For example, when you change compressor and rebuild system, does it rebuild zram devices with new algo?
