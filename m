@@ -1,34 +1,42 @@
 From: "wucke13" <wucke13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Update pkgs/applications/science/robotics/betaflight-configurator/default.nix
-Date: Fri, 28 Dec 2018 15:40:54 +0000
-Message-ID: <53013.patch.db3a1d8adbd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Added makeWrapper suggestion
+Date: Fri, 28 Dec 2018 15:40:55 +0000
+Message-ID: <53013.patch.fd121cdd8806@nixpkgs.nixlore.dev>
 In-Reply-To: <53013@nixpkgs.nixlore.dev>
 References: <53013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013/commits/db3a1d8adbd1476b3a04c6c8abe3e1275f8d6541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013/commits/fd121cdd8806d7ed25c1b689ad63eea0ff71e139
 X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Paul TREHIOU <paul@nyanlout.re>
 ---
- .../science/robotics/betaflight-configurator/default.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../science/robotics/betaflight-configurator/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-index bc907bedb9c0..6220206b1a37 100644
+index 6220206b1a37..2cedb7aeca4b 100644
 --- a/pkgs/applications/science/robotics/betaflight-configurator/default.nix
 +++ b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-@@ -19,7 +19,9 @@ stdenv.mkDerivation rec {
-     sha256 = "1l4blqgaqfrnydk05q6pwdqdhcly2f8nwzrv0749cqmfiinh8ygc";
-   };
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, unzip, runtimeShell, makeDesktopItem, nwjs, wrapGAppsHook, gsettings-desktop-schemas, gtk3 }:
++{stdenv, fetchurl, unzip, runtimeShell, makeDesktopItem, makeWrapper, nwjs, wrapGAppsHook, gsettings-desktop-schemas, gtk3 }:
  
--  buildInputs = [ unzip ];
-+  nativeBuildInputs = [ wrapGAppsHook ];
-+  
-+  buildInputs = [ unzip gsettings-desktop-schemas gtk3 ];
-   
-   installPhase = ''
-     mkdir -p $out/bin \
+ let
+   strippedName = "betaflight-configurator";
+@@ -32,12 +32,7 @@ stdenv.mkDerivation rec {
+     cp icon/*_icon_128.png $out/share/icons/${strippedName}-icon.png
+     cp -r ${desktopItem}/share/applications $out/share/
+ 
+-    cat >$out/bin/${strippedName}<<EOL
+-    #!${runtimeShell}
+-
+-    ${nwjs}/bin/nw $out/opt/${strippedName} 
+-    EOL
+-    chmod +x $out/bin/${strippedName}
++    makeWrapper ${nwjs}/bin/nw $out/bin/${strippedName} --add-flags $out/opt/${strippedName}
+   '';
+ 
+   meta = with stdenv.lib; {
