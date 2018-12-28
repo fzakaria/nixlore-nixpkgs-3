@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable channels have not been updated in over 10 days
-Date: Fri, 28 Dec 2018 09:49:03 +0000
-Message-ID: <52929.c450330020@nixpkgs.nixlore.dev>
-In-Reply-To: <52929@nixpkgs.nixlore.dev>
-References: <52929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
+Date: Fri, 28 Dec 2018 10:12:15 +0000
+Message-ID: <52647.rc244294947@nixpkgs.nixlore.dev>
+In-Reply-To: <52647.patch.14840a99b14f@nixpkgs.nixlore.dev>
+References: <52647@nixpkgs.nixlore.dev> <52647.patch.14840a99b14f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52929#issuecomment-450330020
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#discussion_r244294947
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we'd better add a threshold on percentage o failures, assuming that's also easy to add.  EDIT: well, the tested job is easy enough to control from nixpkgs already, that's an advantage.
+> diff --git a/pkgs/development/python-modules/yarg/default.nix b/pkgs/development/python-modules/yarg/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +buildPythonPackage rec {
+> +  pname = "yarg";
+> +  version = "0.1.9";
+> +
+> +  src = fetchFromGitHub  {
+> +    owner = "kura";
+> +    repo = pname;
+> +    rev = "${version}";
+
+```suggestion
+    rev = version;
+```
