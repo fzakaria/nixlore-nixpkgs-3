@@ -1,15 +1,15 @@
 From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libaom: create shared libraries, fix version reported in aom.pc
-Date: Fri, 28 Dec 2018 19:04:45 +0000
-Message-ID: <52443.merged.1546023885@nixpkgs.nixlore.dev>
-In-Reply-To: <52443@nixpkgs.nixlore.dev>
-References: <52443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ffmpeg{_3_4,_4,-full}: updates
+Date: Fri, 28 Dec 2018 19:07:05 +0000
+Message-ID: <52444.c450411178@nixpkgs.nixlore.dev>
+In-Reply-To: <52444@nixpkgs.nixlore.dev>
+References: <52444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444#issuecomment-450411178
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19894adb7703cb5bdacdcdfdac49ea0837814a05.
+@GrahamcOfBorg build ffmpeg
