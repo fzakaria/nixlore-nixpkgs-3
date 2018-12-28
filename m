@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pipreqs: init at 0.4.9 | pythonPackage.yarg: init at 0.1.9
-Date: Fri, 28 Dec 2018 10:19:47 +0000
-Message-ID: <52647.r188260031@nixpkgs.nixlore.dev>
-In-Reply-To: <52647@nixpkgs.nixlore.dev>
-References: <52647@nixpkgs.nixlore.dev>
+Subject: Re: Linking errors on `staging-next`, missing flags
+Date: Fri, 28 Dec 2018 10:30:18 +0000
+Message-ID: <53001.c450337531@nixpkgs.nixlore.dev>
+In-Reply-To: <53001@nixpkgs.nixlore.dev>
+References: <53001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52647#pullrequestreview-188260031
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53001#issuecomment-450337531
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+These errors say which library was missing on the command line, e.g. that `tangogps` is missing `-lm`.
