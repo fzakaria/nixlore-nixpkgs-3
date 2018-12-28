@@ -1,36 +1,35 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zstd: 1.3.7 -> 1.3.8
-Date: Fri, 28 Dec 2018 19:15:37 +0000
-Message-ID: <53018.patch.2aaabb02bf9d@nixpkgs.nixlore.dev>
-In-Reply-To: <53018@nixpkgs.nixlore.dev>
-References: <53018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wget: 1.20 -> 1.20.1
+Date: Fri, 28 Dec 2018 19:18:41 +0000
+Message-ID: <53019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53018/commits/2aaabb02bf9dc834e1c2b1b553b3c6635ccf324c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53019
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/facebook/zstd/releases/tag/v1.3.8
----
- pkgs/tools/compression/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 85b2c280b8f7..815236466590 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -5,10 +5,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "zstd-${version}";
--  version = "1.3.7";
-+  version = "1.3.8";
- 
-   src = fetchFromGitHub {
--    sha256 = "04pdim2bgbbryalim6y8fflm9njpbzxh7148hi4pa828rn9p0jim";
-+    sha256 = "03jfbjzgqy5gvpym28r2phphdn536zvwfc6cw58ffk5ssm6blnqd";
-     rev = "v${version}";
-     repo = "zstd";
-     owner = "facebook";
+https://lists.gnu.org/archive/html/bug-wget/2018-12/msg00020.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53019
+base-commit: 10afccf1455167972b559f32b3b1495a07593cf1
