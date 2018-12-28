@@ -1,32 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Fri, 28 Dec 2018 20:13:37 +0000
-Message-ID: <53000.c450420243@nixpkgs.nixlore.dev>
-In-Reply-To: <53000@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev>
+Subject: winemaker (part of wine) references /usr/bin/perl
+Date: Fri, 28 Dec 2018 20:15:22 +0000
+Message-ID: <53020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-450420243
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53020
+X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase onto some old commit that is both on staging and master, then force
-push, then change base.
+## Issue description
 
-On Fri, 28 Dec 2018, 21:04 Andrew Dunham <notifications@github.com wrote:
+```
+/nix/store/kvjkhj38wgb4gv1k0vdjzsv869lmkm7p-wine-3.0.2/bin/winemaker: /usr/bin/perl: bad interpreter: No such file or directory
+```
+### Steps to reproduce
 
-> Oh, and one more question: this PR looks like it should go to staging;
-> does anyone know the right way to do this? Last time that I changed the
-> PR's base branch, I ended up ccing like 15 people as reviewers because this
-> PR suddenly had a bunch of commits in it.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-450419128>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AArCY6AKT1bszSvYdj_I3pLYGYucv-ppks5u9nllgaJpZM4ZjjDG>
-> .
->
+`nix-shell -p wine --command winemaker`
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.90, NixOS, 18.09.1810.c840631fe20 (Jellyfish)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-18.09.1819.76aafbf4bf4"`
+ - channels(tdeo): `"nixos-18.09.1819.76aafbf4bf4"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53020
