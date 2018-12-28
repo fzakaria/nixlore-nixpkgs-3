@@ -1,68 +1,96 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nginx-sso: init at 0.15.1
-Date: Fri, 28 Dec 2018 10:45:59 +0000
-Message-ID: <53002.patch.aa000aa3a0d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos: add nginx-sso service
+Date: Fri, 28 Dec 2018 10:46:00 +0000
+Message-ID: <53002.patch.43fcfc274d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <53002@nixpkgs.nixlore.dev>
 References: <53002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53002/commits/aa000aa3a0d06054a96f5fe78e0b05129d03d22f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53002/commits/43fcfc274d5b6ba11839ce780c09fc53cde7380b
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nginx-sso/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/servers/nginx-sso/default.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/services/security/nginx-sso.nix | 58 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 nixos/modules/services/security/nginx-sso.nix
 
-diff --git a/pkgs/servers/nginx-sso/default.nix b/pkgs/servers/nginx-sso/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1a8bd9cccb18..3ee242ab2226 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -681,6 +681,7 @@
+   ./services/security/hologram-server.nix
+   ./services/security/hologram-agent.nix
+   ./services/security/munge.nix
++  ./services/security/nginx-sso.nix
+   ./services/security/oauth2_proxy.nix
+   ./services/security/oauth2_proxy_nginx.nix
+   ./services/security/physlock.nix
+diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
 new file mode 100644
-index 000000000000..a25eff5b05c9
+index 000000000000..d792f90abe64
 --- /dev/null
-+++ b/pkgs/servers/nginx-sso/default.nix
-@@ -0,0 +1,29 @@
-+{ buildGoPackage, fetchFromGitHub, stdenv }:
++++ b/nixos/modules/services/security/nginx-sso.nix
+@@ -0,0 +1,58 @@
++{ config, lib, pkgs, ... }:
 +
-+buildGoPackage rec {
-+  name = "nginx-sso-${version}";
-+  version = "0.15.1";
-+  rev = "v${version}";
++with lib;
 +
-+  goPackagePath = "github.com/Luzifer/nginx-sso";
++let
++  cfg = config.services.nginx.sso;
++  pkg = getBin pkgs.nginx-sso;
++  configYml = pkgs.writeText "nginx-sso.yml" (builtins.toJSON cfg.configuration);
++in {
++  options.services.nginx.sso = {
++    enable = mkEnableOption "nginx-sso service";
 +
-+  src = fetchFromGitHub {
-+    inherit rev;
-+    owner = "Luzifer";
-+    repo = "nginx-sso";
-+    sha256 = "0mm6yhm22wf32yl9wvl8fy9m5jjd491khyy4cl73fn381h3n5qi2";
++    configuration = mkOption {
++      type = types.attrsOf types.unspecified;
++      default = {};
++      example = literalExample ''
++        {
++          listen = { addr = "127.0.0.1"; port = 8080; };
++
++          providers.token.tokens = {
++            myuser = "MyToken";
++          };
++
++          acl = {
++            rule_sets = [
++              {
++                rules = [ { field = "x-application"; equals = "MyApp"; } ];
++                allow = [ "myuser" ];
++              }
++            ];
++          };
++        }
++      '';
++      description = ''
++        nginx-sso configuration
++        (<link xlink:href="https://github.com/Luzifer/nginx-sso/wiki/Main-Configuration">documentation</link>)
++        as a Nix attribute set.
++      '';
++    };
 +  };
 +
-+  postInstall = ''
-+    mkdir -p $bin/share
-+    cp -R $src/frontend $bin/share
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "SSO authentication provider for the auth_request nginx module";
-+    homepage = https://github.com/Luzifer/nginx-sso;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ delroth ];
-+    platforms = platforms.unix;
++  config = mkIf cfg.enable {
++    systemd.services.nginx-sso = {
++      description = "Nginx SSO Backend";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = ''
++          ${pkg}/bin/nginx-sso \
++            --config ${configYml} \
++            --frontend-dir ${pkg}/share/frontend
++        '';
++        Restart = "always";
++        DynamicUser = true;
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ba59be8201fe..9621ca428aa6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13742,6 +13742,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
-+  nginx-sso = callPackage ../servers/nginx-sso { };
-+
-   percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
-   percona-server = percona-server56;
- 
