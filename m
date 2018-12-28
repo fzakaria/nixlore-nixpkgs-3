@@ -1,15 +1,27 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Switch default linux package to the new LTS, 4.19
-Date: Fri, 28 Dec 2018 15:09:16 +0000
-Message-ID: <52863.c450373818@nixpkgs.nixlore.dev>
-In-Reply-To: <52863@nixpkgs.nixlore.dev>
-References: <52863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Couple of media conteiner descriptions
+Date: Fri, 28 Dec 2018 15:09:52 +0000
+Message-ID: <53012.rc244341115@nixpkgs.nixlore.dev>
+In-Reply-To: <53012.patch.b86a583592b0@nixpkgs.nixlore.dev>
+References: <53012@nixpkgs.nixlore.dev> <53012.patch.b86a583592b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52863#issuecomment-450373818
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244341115
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This (b861ebb4c634cd474a1c688b61ab16c9c7eb7257) [broke](https://hydra.nixos.org/build/86449641) the `nixos.tests.nat.firewall-conntrack` test.
+> diff --git a/pkgs/development/libraries/mp4v2/default.nix b/pkgs/development/libraries/mp4v2/default.nix
+> @@ -25,8 +25,14 @@ stdenv.mkDerivation rec {
+> [...]
+> +    longDescription = ''
+> +      MP4v2 library provides an API to work with mp4 files
+> +      as defined by ISO-IEC:14496-1:2001 MPEG-4 Systems.
+> +      This container format is derived from Apple's QuickTime format.
+> +    '';
+>      homepage = https://code.google.com/archive/p/mp4v2/;
+> -    maintainers = [ ];
+> +    maintainers = [ Anton-Latukha ];
+
+Need to refer to `lib.maintainers` or somesuch here, otherwise this is an eval error.
