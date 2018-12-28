@@ -1,12 +1,12 @@
 From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Couple of media conteiner descriptions
-Date: Fri, 28 Dec 2018 14:59:13 +0000
-Message-ID: <53012.rc244338931@nixpkgs.nixlore.dev>
+Date: Fri, 28 Dec 2018 15:02:31 +0000
+Message-ID: <53012.rc244339590@nixpkgs.nixlore.dev>
 In-Reply-To: <53012.rc244337183@nixpkgs.nixlore.dev>
 References: <53012@nixpkgs.nixlore.dev> <53012.rc244337183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244338931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244339590
 X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,6 @@ Content-Transfer-Encoding: 8bit
 >    meta = {
 > +    description = "A stalled alternative lightweight Matroska muxer written for HandBrake";
 
-What a better word to use, or use "no longer maintained"?
+Fossilized seems too hard in this context, since libraries are still in use by several projects.
+
+I am not a native English speaker, so maybe there is a better suggestion.
