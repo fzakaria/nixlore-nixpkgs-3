@@ -1,23 +1,17 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iverilog: 2017.08.12 -> 2018.12.15
-Date: Fri, 28 Dec 2018 06:20:04 +0000
-Message-ID: <52994.rc244268965@nixpkgs.nixlore.dev>
-In-Reply-To: <52994.rc244262987@nixpkgs.nixlore.dev>
-References: <52994@nixpkgs.nixlore.dev> <52994.rc244262987@nixpkgs.nixlore.dev>
+Subject: Re: dpkg complains about rm missing from path
+Date: Fri, 28 Dec 2018 06:40:25 +0000
+Message-ID: <52987.c450300726@nixpkgs.nixlore.dev>
+In-Reply-To: <52987@nixpkgs.nixlore.dev>
+References: <52987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52994#discussion_r244268965
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52987#issuecomment-450300726
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/verilog/default.nix b/pkgs/applications/science/electronics/verilog/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    name = "iverilog-${version}";
-> -  version = "2017.08.12";
-> +  version = "2018.12.15";
+It's probably not what you want to hear, but if I were you I would write a proper derivation for this package and then use ```dpkg -x``` to unpack it and shift the various parts into place.
 
-(And it kind of renames an existing package, if not its attribute name?..)
+It does look like ```dpkg``` in nix is broken - you do have a valid point, but I doubt this particular use case sees a lot of real life action so it is unlikely to be well maintained.
