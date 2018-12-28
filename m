@@ -1,27 +1,23 @@
 From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] paperless: add package and service
-Date: Fri, 28 Dec 2018 22:21:52 +0000
-Message-ID: <44086.rc244418871@nixpkgs.nixlore.dev>
-In-Reply-To: <44086.rc244169033@nixpkgs.nixlore.dev>
-References: <44086@nixpkgs.nixlore.dev> <44086.rc244169033@nixpkgs.nixlore.dev>
+Date: Fri, 28 Dec 2018 22:26:08 +0000
+Message-ID: <44086.c450437045@nixpkgs.nixlore.dev>
+In-Reply-To: <44086@nixpkgs.nixlore.dev>
+References: <44086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#discussion_r244418871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44086#issuecomment-450437045
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless/default.nix b/pkgs/applications/office/paperless/default.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +# paperless.withConfig is a convenience function to setup a
-> +# configured Paperless instance. (See ./withConfig.nix)
-> +
-> +# For WSGI with gunicorn, use a shell script like this:
-> +#   source ${paperless}/share/paperless/setup-env.sh
-> +#   PYTHONPATH=$paperlessSrc gunicorn paperless.wsgi
-> +
-> +with lib;
+> I'm confident this will be my last review
 
-Fixed these 3 items. (Can't directly reply to the other 2 comments above.)
+I appreciate all your feedback! So keep it comin', even if related to minor or cosmetic stuff.
+
+https://github.com/NixOS/nixpkgs/pull/44086/commits/e15727162ee3347d9099ed933c590c9de19991, (fixedup by https://github.com/NixOS/nixpkgs/pull/44086/commits/96c817e6204e10e9091fd025934b6017ff4124fa) is a requisite of `django_extensions`. If patching Django globally is too intrusive, I'll apply the patches locally for Paperless.
+
+I've removed the `autoSetupDB` option and moved its description to `enable`: https://github.com/NixOS/nixpkgs/pull/44086/commits/ff00d1123bf62547073141af77fc8368359ad9b5.
+
+@GrahamcOfBorg test paperless
