@@ -1,51 +1,50 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virtmanager-qt: 0.60.88 -> 0.70.91
-Date: Fri, 28 Dec 2018 06:48:06 +0000
-Message-ID: <52999.patch.778ebcd1b0a8@nixpkgs.nixlore.dev>
-In-Reply-To: <52999@nixpkgs.nixlore.dev>
-References: <52999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
+Date: Fri, 28 Dec 2018 07:23:23 +0000
+Message-ID: <53000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52999/commits/778ebcd1b0a814712839538999ad92d1faf1465f
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/virt-manager/qt.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+This allows building Vala without support for Graphviz; useful for more minimal installs where we don't want to pull it (and transitively, pango, gd, etc.) in as a dependency.
 
-diff --git a/pkgs/applications/virtualization/virt-manager/qt.nix b/pkgs/applications/virtualization/virt-manager/qt.nix
-index c8af6a1ccf55..c1dbad94250a 100644
---- a/pkgs/applications/virtualization/virt-manager/qt.nix
-+++ b/pkgs/applications/virtualization/virt-manager/qt.nix
-@@ -1,17 +1,18 @@
- { mkDerivation, lib, fetchFromGitHub, cmake, pkgconfig
- , qtbase, qtmultimedia, qtsvg, qttools, krdc
- , libvncserver, libvirt, pcre, pixman, qtermwidget, spice-gtk, spice-protocol
-+, libselinux, libsepol, utillinux
- }:
- 
- mkDerivation rec {
-   name = "virt-manager-qt-${version}";
--  version = "0.60.88";
-+  version = "0.70.91";
- 
-   src = fetchFromGitHub {
-     owner  = "F1ash";
-     repo   = "qt-virt-manager";
-     rev    = "${version}";
--    sha256 = "0hd5d8zdghc5clv8pa4h9zigshdrarfpmzyvrq56rjkm13lrdz52";
-+    sha256 = "1z2kq88lljvr24z1kizvg3h7ckf545h4kjhhrjggkr0w4wjjwr43";
-   };
- 
-   cmakeFlags = [
-@@ -22,6 +23,7 @@ mkDerivation rec {
-   buildInputs = [
-     qtbase qtmultimedia qtsvg krdc
-     libvirt libvncserver pcre pixman qtermwidget spice-gtk spice-protocol
-+    libselinux libsepol utillinux
-   ];
- 
-   nativeBuildInputs = [ cmake pkgconfig qttools ];
+As an example with vala 0.38:
+```
+# with Graphviz
+$ nix path-info -S /nix/store/wy3ajrqhplx7lnh4gnqv2pwd6w7insml-vala-0.38.9
+/nix/store/wy3ajrqhplx7lnh4gnqv2pwd6w7insml-vala-0.38.9	  195998064
+
+# without
+$ nix path-info -S /nix/store/1nalx8vpq6hzsp40x83wwqqaw8aa3di7-vala-0.38.9   
+/nix/store/1nalx8vpq6hzsp40x83wwqqaw8aa3di7-vala-0.38.9	   55116152
+```
+Or, from ~187MiB to ~53MiB! TBD on whether we want to enable this by default; I've left it as-is for now, and will defer on whether to enable this in more places, or create `valaMinimal`, etc. to any reviewers.  At the very least, we probably want to use this for `libsecret`, which is how I originally noticed this; building libsecret from scratch required building all of X11, since there was the following chain of dependencies:
+
+`vala` :arrow_right: `graphviz` :arrow_right: `libXpm` :arrow_right: `xproto` :arrow_right: `libX11`
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+r? @antono @jtojnar @lethalman @peterhoeg (maintainers)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53000
+base-commit: f094f1d07a2199ab90fd44d468fdfe846d2d5c6d
