@@ -1,22 +1,22 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dropbox requires firefox in nixpkgs
-Date: Fri, 28 Dec 2018 11:45:02 +0000
-Message-ID: <53004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qogir-theme: init at 2018-11-12
+Date: Fri, 28 Dec 2018 12:15:33 +0000
+Message-ID: <52918.rc244310190@nixpkgs.nixlore.dev>
+In-Reply-To: <52918.rc244081530@nixpkgs.nixlore.dev>
+References: <52918@nixpkgs.nixlore.dev> <52918.rc244081530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53004
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52918#discussion_r244310190
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/data/themes/qogir/default.nix b/pkgs/data/themes/qogir/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, gdk_pixbuf, librsvg, gtk-engine-murrine }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "qogir-${version}";
 
-Nixpkgs dropbox and dropbox-cli require firefox for installation (and use it as default browser for some reason). I'm using chromium and don't like having firefox in my system. Is there any way to get rid of this useless dependency? I think it should be quite easy to just drop Firefox from buildinputs and don't export BROWSER variable.
-
-### Steps to reproduce
-
-`nix run nixpkgs.dropbox`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53004
+Yes, with `buildGoPackage`, `stdenv.mkDerivation` and Python packages.
