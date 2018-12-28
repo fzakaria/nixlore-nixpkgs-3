@@ -1,42 +1,36 @@
-From: "CrazedProgrammer" <crazedprogrammer@gmail.com>
+From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urn: 0.7.1 -> 0.7.2
-Date: Fri, 28 Dec 2018 15:52:07 +0000
-Message-ID: <53015.patch.f3af4a6abca1@nixpkgs.nixlore.dev>
-In-Reply-To: <53015@nixpkgs.nixlore.dev>
-References: <53015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Couple of media conteiner descriptions
+Date: Fri, 28 Dec 2018 15:52:32 +0000
+Message-ID: <53012.rc244349876@nixpkgs.nixlore.dev>
+In-Reply-To: <53012.rc244337183@nixpkgs.nixlore.dev>
+References: <53012@nixpkgs.nixlore.dev> <53012.rc244337183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53015/commits/f3af4a6abca1203641deaf784bc69c57a20455c3
-X-GitHub-Login: CrazedProgrammer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244349876
+X-GitHub-Login: Anton-Latukha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc2573028b3f3e1983f8dbf224f50ef024d46bae)
-Reason: Bugfix update.
----
- pkgs/development/compilers/urn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libmkv/default.nix b/pkgs/development/libraries/libmkv/default.nix
+> @@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
+>    preConfigure = "sh bootstrap.sh";
+>  
+>    meta = {
+> +    description = "A stalled alternative lightweight Matroska muxer written for HandBrake";
 
-diff --git a/pkgs/development/compilers/urn/default.nix b/pkgs/development/compilers/urn/default.nix
-index 5add2ae4cc55..d5f0dcbec29f 100644
---- a/pkgs/development/compilers/urn/default.nix
-+++ b/pkgs/development/compilers/urn/default.nix
-@@ -4,7 +4,7 @@
- }:
- 
- let
--  version = "0.7.1";
-+  version = "0.7.2";
-   # Build a sort of "union package" with all the native dependencies we
-   # have: Lua (or LuaJIT), readline, etc. Then, we can depend on this
-   # and refer to ${urn-rt} instead of ${lua}, ${readline}, etc.
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "urn";
-     repo = "urn";
-     rev = "v${version}";
--    sha256 = "1vw0sljrczbwl7fl5d3frbpklb0larzyp7s7mwwprkb07b027sd5";
-+    sha256 = "0nclr3d8ap0y5cg36i7g4ggdqci6m5q27y9f26b57km8p266kcpy";
-   };
- 
-   buildInputs = [ makeWrapper ];
+I am trying to determine term once and for all.
+
+Since we maintain unmaintained library, and this is the main chunk of work NixOS does - this term seems misleading.
+"Unmaintained library, provides functions to read, create, and modify mp4 files"
+Strange use of words. After all it was maintained in the main project, and it is maintained here.
+
+"No longer maintained library...".
+"Library no longer maintained upstream" points to the right direction.
+"No longer developed" seems to point to the state more directly.
+Well, "fossilized" may be right after all.
+"Abandoned" seems like the most versatile scary term.
+Also probably word "project" would direct to the central point.
+"Abandonware" is the right term, but its meaning is grabbed to relate to proprietary software. If abandonware is GPL, that also means no one can press charges.
+
+I would probably settle for "Adandoned", but I myself would start to use term "Abandonware" for all licenses, and propose to anyone to use this term.
