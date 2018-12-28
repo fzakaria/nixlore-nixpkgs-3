@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytest doesn't find xdist
-Date: Thu, 27 Dec 2018 14:34:40 +0000
-Message-ID: <45060.c450161244@nixpkgs.nixlore.dev>
-In-Reply-To: <45060@nixpkgs.nixlore.dev>
-References: <45060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix hostapd's place in systemd dependency tree.
+Date: Fri, 28 Dec 2018 23:27:12 +0000
+Message-ID: <45464.c450442717@nixpkgs.nixlore.dev>
+In-Reply-To: <45464@nixpkgs.nixlore.dev>
+References: <45464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/45060#issuecomment-450161244
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/45464#issuecomment-450442717
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cherry-picked to 18.09 as 76aafbf4bf4992c82da41ccefd8c6d481744524c
+This broke hostapd when using systemd-networkd, because `network-link-${cfg.interface}.service` does not exist, so the hostapd never starts.
