@@ -1,19 +1,22 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: add patch for CVE-2018-14647
-Date: Fri, 28 Dec 2018 11:42:11 +0000
-Message-ID: <52996.c450346608@nixpkgs.nixlore.dev>
-In-Reply-To: <52996@nixpkgs.nixlore.dev>
-References: <52996@nixpkgs.nixlore.dev>
+Subject: Dropbox requires firefox in nixpkgs
+Date: Fri, 28 Dec 2018 11:45:02 +0000
+Message-ID: <53004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52996#issuecomment-450346608
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53004
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We need to add (version of) this patch to all interpreter versions.
+## Issue description
 
-python2.7 is the only affected.
-- python 3.6.8 (already in unstable) includes https://github.com/python/cpython/commit/f7666e828cc3d5873136473ea36ba2013d624fa1
-- python 3.7.2 (already in unstable) includes https://github.com/python/cpython/commit/18b20bad75b4ff0486940fba4ec680e96e70f3a2
+Nixpkgs dropbox and dropbox-cli require firefox for installation (and use it as default browser for some reason). I'm using chromium and don't like having firefox in my system. Is there any way to get rid of this useless dependency? I think it should be quite easy to just drop Firefox from buildinputs and don't export BROWSER variable.
+
+### Steps to reproduce
+
+`nix run nixpkgs.dropbox`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53004
