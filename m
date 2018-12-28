@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflas-ffpack: add patch to fix flaky test
-Date: Fri, 28 Dec 2018 12:48:57 +0000
-Message-ID: <53006.merged.1546001337@nixpkgs.nixlore.dev>
-In-Reply-To: <53006@nixpkgs.nixlore.dev>
-References: <53006@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 57: mupdf-1.14.0: 1 advisory
+Date: Fri, 28 Dec 2018 12:51:54 +0000
+Message-ID: <52976.c450354709@nixpkgs.nixlore.dev>
+In-Reply-To: <52976@nixpkgs.nixlore.dev>
+References: <52976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53006
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52976#issuecomment-450354709
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 7dae9a4ddd256379bc2f0f7175c92cd885029833.
+There is currently no patch commited: https://bugs.ghostscript.com/show_bug.cgi?id=700301
