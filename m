@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Fri, 28 Dec 2018 07:58:51 +0000
-Message-ID: <53000.c450312250@nixpkgs.nixlore.dev>
-In-Reply-To: <53000@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python27: add patch for CVE-2018-14647
+Date: Fri, 28 Dec 2018 08:01:10 +0000
+Message-ID: <52996.rc244278292@nixpkgs.nixlore.dev>
+In-Reply-To: <52996.patch.ed99794fc102@nixpkgs.nixlore.dev>
+References: <52996@nixpkgs.nixlore.dev> <52996.patch.ed99794fc102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-450312250
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52996#discussion_r244278292
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If https://gitlab.gnome.org/GNOME/gitg/merge_requests/16#note_345578 is correct and gitg is the only program using valadoc, we should be able to disable it outright, since we do not build gitg docs.
+> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+> @@ -80,6 +80,11 @@ let
+>          url = "https://github.com/python/cpython/pull/8985.patch";
+>          sha256 = "1c8nq2c9sjqa8ipl62hiandg6a7lzrwwfhi3ky6jd3pxgyalrh97";
+>        })
+> +      # CVE-2018-14647. See https://bugs.python.org/issue34623
+> +      (fetchpatch {
+> +        url = "https://github.com/python/cpython/commit/18b20bad75b4ff0486940fba4ec680e96e70f3a2.patch";
+
+https://github.com/python/cpython/commit/10be1d3f802b874914b2a13eb41407c7a582d9b3.patch is the patch that's merged in the 2.7 branch.
