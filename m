@@ -1,13 +1,13 @@
-From: "Anton-Latukha" <Anton-Latukha@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Couple of media conteiner descriptions
-Date: Fri, 28 Dec 2018 15:18:13 +0000
-Message-ID: <53012.rc244342738@nixpkgs.nixlore.dev>
+Date: Fri, 28 Dec 2018 15:21:09 +0000
+Message-ID: <53012.rc244343303@nixpkgs.nixlore.dev>
 In-Reply-To: <53012.rc244341115@nixpkgs.nixlore.dev>
 References: <53012@nixpkgs.nixlore.dev> <53012.rc244341115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244342738
-X-GitHub-Login: Anton-Latukha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53012#discussion_r244343303
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = [ ];
 > +    maintainers = [ Anton-Latukha ];
 
-Yep. Such a maintainer.
-I ran nox-review before adding maintainer field.
+What I mean is, there is no such binding in scope here, so eval'ing `meta` will fail.
