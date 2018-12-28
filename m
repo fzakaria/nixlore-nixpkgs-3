@@ -1,42 +1,34 @@
-From: "wucke13" <wucke13@gmail.com>
+From: "CrazedProgrammer" <CrazedProgrammer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Added makeWrapper suggestion
-Date: Fri, 28 Dec 2018 15:40:55 +0000
-Message-ID: <53013.patch.fd121cdd8806@nixpkgs.nixlore.dev>
-In-Reply-To: <53013@nixpkgs.nixlore.dev>
-References: <53013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] urn: 0.7.1 -> 0.7.2
+Date: Fri, 28 Dec 2018 15:45:50 +0000
+Message-ID: <53014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53013/commits/fd121cdd8806d7ed25c1b689ad63eea0ff71e139
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53014
+X-GitHub-Login: CrazedProgrammer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/robotics/betaflight-configurator/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Update to version [0.7.2](https://github.com/SquidDev/urn/releases/tag/v0.7.2)
 
-diff --git a/pkgs/applications/science/robotics/betaflight-configurator/default.nix b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-index 6220206b1a37..2cedb7aeca4b 100644
---- a/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-+++ b/pkgs/applications/science/robotics/betaflight-configurator/default.nix
-@@ -1,4 +1,4 @@
--{stdenv, fetchurl, unzip, runtimeShell, makeDesktopItem, nwjs, wrapGAppsHook, gsettings-desktop-schemas, gtk3 }:
-+{stdenv, fetchurl, unzip, runtimeShell, makeDesktopItem, makeWrapper, nwjs, wrapGAppsHook, gsettings-desktop-schemas, gtk3 }:
- 
- let
-   strippedName = "betaflight-configurator";
-@@ -32,12 +32,7 @@ stdenv.mkDerivation rec {
-     cp icon/*_icon_128.png $out/share/icons/${strippedName}-icon.png
-     cp -r ${desktopItem}/share/applications $out/share/
- 
--    cat >$out/bin/${strippedName}<<EOL
--    #!${runtimeShell}
--
--    ${nwjs}/bin/nw $out/opt/${strippedName} 
--    EOL
--    chmod +x $out/bin/${strippedName}
-+    makeWrapper ${nwjs}/bin/nw $out/bin/${strippedName} --add-flags $out/opt/${strippedName}
-   '';
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53014
+base-commit: f2c99c61cffee84aa51d3bd4d0ccea0893fb5057
