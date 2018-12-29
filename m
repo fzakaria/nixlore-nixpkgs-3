@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: inkscape: openclipart integration is broken
-Date: Sat, 29 Dec 2018 12:45:18 +0000
-Message-ID: <52963.c450490541@nixpkgs.nixlore.dev>
-In-Reply-To: <52963@nixpkgs.nixlore.dev>
-References: <52963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 2.7.1 -> 3.0.0
+Date: Sat, 29 Dec 2018 13:21:15 +0000
+Message-ID: <53022.merged.1546089675@nixpkgs.nixlore.dev>
+In-Reply-To: <53022@nixpkgs.nixlore.dev>
+References: <53022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52963#issuecomment-450490541
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53022
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar: Thank you!
+Merged into master as b783cc72275cc273a7d6fb595b8d341d81f39be6.
