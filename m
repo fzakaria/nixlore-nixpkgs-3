@@ -1,17 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-design-icons: init at 3.2.89
-Date: Sat, 29 Dec 2018 20:04:00 +0000
-Message-ID: <52969.c450516559@nixpkgs.nixlore.dev>
-In-Reply-To: <52969@nixpkgs.nixlore.dev>
-References: <52969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.1.0 -> 1.1.1
+Date: Sat, 29 Dec 2018 20:05:24 +0000
+Message-ID: <52980.merged.1546113924@nixpkgs.nixlore.dev>
+In-Reply-To: <52980@nixpkgs.nixlore.dev>
+References: <52980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52969#issuecomment-450516559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52980
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice to see a new face/username! :)
-
-What is the usecase for this? Why would someone need to install material design icons?
+Merged into master as ea92816c745052663ea8fe04d3fbbb9549f25e17.
