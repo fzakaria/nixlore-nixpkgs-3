@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.shippai: 0.2.4 -> 0.3.0
+Subject: Re: [PATCH 0/1] capstone: 3.0.5 -> 4.0
 Date: Sat, 29 Dec 2018 15:07:01 +0000
-Message-ID: <52780.reopened.1546096021@nixpkgs.nixlore.dev>
-In-Reply-To: <52780@nixpkgs.nixlore.dev>
-References: <52780@nixpkgs.nixlore.dev>
+Message-ID: <52916.merged.1546096021@nixpkgs.nixlore.dev>
+In-Reply-To: <52916@nixpkgs.nixlore.dev>
+References: <52916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52780
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52916
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 1438b2fcc6d3aaac2bd76bde2ff64d20c3f7f191.
