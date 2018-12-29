@@ -1,27 +1,21 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-design-icons: init at 3.2.89
-Date: Sat, 29 Dec 2018 22:32:19 +0000
-Message-ID: <52969.rc244515621@nixpkgs.nixlore.dev>
-In-Reply-To: <52969.patch.f031085957f9@nixpkgs.nixlore.dev>
-References: <52969@nixpkgs.nixlore.dev> <52969.patch.f031085957f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gitlab-runner: Allow reload instead of restart on configuration change
+Date: Sat, 29 Dec 2018 22:49:36 +0000
+Message-ID: <53048.c450526094@nixpkgs.nixlore.dev>
+In-Reply-To: <53048@nixpkgs.nixlore.dev>
+References: <53048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52969#discussion_r244515621
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53048#issuecomment-450526094
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/material-design-icons/default.nix b/pkgs/data/fonts/material-design-icons/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    description = "3200+ Material Design Icons from the Community";
-> +    longDescription = ''
-> +      Material Design Icons' growing icon collection allows designers and
-> +      developers targeting various platforms to download icons in the format,
-> +      color and size they need for any project.
-> +    '';
-> +    homepage = https://materialdesignicons.com;
-> +    license = licenses.ofl;
+I'm not sure if this will work - given how the config file currently is being used, both from NixOS and gitlab-runner for some internal state- detailed explanation [here](https://gitlab.com/arianvp/nixos-gitlab-runner).
 
-Probably best to be save and list both licenses (https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).
+I guess this change will simply overwrite state set by gitlab-runner, like the runner token derived from the registration token.
+
+Maybe we should complete [gitlab-runner.nix](https://gitlab.com/arianvp/nixos-gitlab-runner/blob/master/gitlab-runner.nix) w.r.t. plain docker builds and multiple runners, while deciding on how to continue with backwards compatibility.
+
+cc @arianvp
