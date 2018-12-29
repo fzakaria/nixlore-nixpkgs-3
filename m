@@ -1,17 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Declarative wrappers
-Date: Sat, 29 Dec 2018 22:01:34 +0000
-Message-ID: <53046.c450523208@nixpkgs.nixlore.dev>
-In-Reply-To: <53046@nixpkgs.nixlore.dev>
-References: <53046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dzen2: 0.9.5 -> 1379930259.488ab66
+Date: Sat, 29 Dec 2018 22:30:07 +0000
+Message-ID: <52900.c450524917@nixpkgs.nixlore.dev>
+In-Reply-To: <52900@nixpkgs.nixlore.dev>
+References: <52900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53046#issuecomment-450523208
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52900#issuecomment-450524917
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The code written here to manage merging and other such logic seems entirely redundant when `evalModules` already exists. I worry that this is vastly overengineered.
-
-That said, I do like the idea of doing more in Nix and less in bash :)
+Alright, I reported an issue at repology.
