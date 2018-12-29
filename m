@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherrytree: 0.38.6 -> 0.38.7
-Date: Sat, 29 Dec 2018 19:27:02 +0000
-Message-ID: <52903.merged.1546111622@nixpkgs.nixlore.dev>
-In-Reply-To: <52903@nixpkgs.nixlore.dev>
-References: <52903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdb: 8.2 -> 8.2.1
+Date: Sat, 29 Dec 2018 19:27:35 +0000
+Message-ID: <52885.closed.1546111655@nixpkgs.nixlore.dev>
+In-Reply-To: <52885@nixpkgs.nixlore.dev>
+References: <52885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52903
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52885
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4a7c2bc0081cbcaa7a071c2f45b7534fb66a0f7.
+Closed without merging.
