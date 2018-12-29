@@ -1,17 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Backport python 3.6.8 and 3.7.2 to 18.09
-Date: Sat, 29 Dec 2018 09:01:50 +0000
-Message-ID: <52821.c450477538@nixpkgs.nixlore.dev>
-In-Reply-To: <52821@nixpkgs.nixlore.dev>
-References: <52821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthing: Fix systemd service
+Date: Sat, 29 Dec 2018 09:25:08 +0000
+Message-ID: <52852.rc244472100@nixpkgs.nixlore.dev>
+In-Reply-To: <52852.rc244190139@nixpkgs.nixlore.dev>
+References: <52852@nixpkgs.nixlore.dev> <52852.rc244190139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52821#issuecomment-450477538
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52852#discussion_r244472100
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's annoying not being able to test
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -120,9 +120,9 @@ in {
+>        allowedUDPPorts = [ 21027 ];
+>      };
+>  
+> -    systemd.packages = [ pkgs.syncthing ];
+> +    systemd.packages = [ pkgs.syncthing.out pkgs.syncthing.bin ];
 
-As member you should be able to trigger darwin builds from @GrahamcOfBorg (appearing in the checks tab now).  It's not much testing usually and it won't manage most staging stuff, but it's something at least.
+syncthing provides systemd user units not system-wide ones.
