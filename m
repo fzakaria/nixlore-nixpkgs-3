@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ddclient service broken in unstable
-Date: Sat, 29 Dec 2018 15:57:57 +0000
-Message-ID: <53035.closed.1546099077@nixpkgs.nixlore.dev>
-In-Reply-To: <53035@nixpkgs.nixlore.dev>
-References: <53035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: Declarative wrappers
+Date: Sat, 29 Dec 2018 15:58:13 +0000
+Message-ID: <53046.c450502145@nixpkgs.nixlore.dev>
+In-Reply-To: <53046@nixpkgs.nixlore.dev>
+References: <53046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53035
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53046#issuecomment-450502145
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
+
+https://discourse.nixos.org/t/declarative-wrappers/1775/6
