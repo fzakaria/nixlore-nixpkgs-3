@@ -1,23 +1,57 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Move go & ruby dependencies into go-packages.nix & ruby-packages.nix
-Date: Sat, 29 Dec 2018 12:25:06 +0000
-Message-ID: <52595.c450489376@nixpkgs.nixlore.dev>
-In-Reply-To: <52595@nixpkgs.nixlore.dev>
-References: <52595@nixpkgs.nixlore.dev>
+Subject: nixos/ddclient service broken in unstable
+Date: Sat, 29 Dec 2018 12:42:23 +0000
+Message-ID: <53035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52595#issuecomment-450489376
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53035
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As with the packaging of most languages, a package lists it's abstract dependencies, and a resolver is used to generate a set of concrete dependencies. With this approach, it's quite common applications may use different versions of dependencies. While we can handle one part easily with our store paths, the question is how to store the names, versions, urls and hashes of these packages.
+## Issue description
 
-With the lock file approach, one typically generates an expression containing all dependencies, per package. Now, we could have an index listing all combinations of names and versions, but these tend to get way too big. Therefore, I think we need to find a generic way to generate sets per package, **and then be able to join them** in order to reduce maintenance in case patches are needed.
+ddclient no longer starts after #48844 was merged cc @Infinisil @c0bw3b
 
-For that to happen, packages that require these types of dependencies, should declare so. We could then have an update script that, e.g., finds all Go applications, generates their dependency sets, and merges them.
+```
+Dec 29 23:05:46 silverspark ddclient[15004]: stat() on closed filehandle FD at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1067.
+Dec 29 23:05:46 silverspark ddclient[15004]: Use of uninitialized value $mode in bitwise and (&) at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1068.
+Dec 29 23:05:46 silverspark ddclient[15004]: readline() on closed filehandle FD at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1080.
+Dec 29 23:05:46 silverspark ddclient[15004]: stat() on closed filehandle FD at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1067.
+Dec 29 23:05:46 silverspark ddclient[15004]: Use of uninitialized value $mode in bitwise and (&) at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1068.
+Dec 29 23:05:46 silverspark ddclient[15004]: readline() on closed filehandle FD at /nix/store/b88bxc048az5hr8ndhvk4a9b728k5hl5-perl5.28.0-ddclient-3.8.3/bin/ddclient line 1080.
+Dec 29 23:05:46 silverspark ddclient[15004]: WARNING:  file /run/ddclient/ddclient.conf: Cannot open file '/run/ddclient/ddclient.conf'. (Permission denied)
+Dec 29 23:05:46 silverspark systemd[1]: ddclient.service: Main process exited, code=exited, status=1/FAILURE
+Dec 29 23:05:46 silverspark systemd[1]: ddclient.service: Failed with result 'exit-code'.
+Dec 29 23:05:46 silverspark systemd[1]: Failed to start Dynamic DNS Client.
+```
 
-I think it makes sense to generate a Nix expression for every application, however, we should have a way of *joining* expressions.
+The service uses `DynamicUser = true` and chmodding the ddclient configuration file to `660` only makes it accessible to root which led to this new issue. 
 
-Related thread on generated data in Nixpkgs: https://github.com/NixOS/nixpkgs/issues/15480
+I've commented DynamicUser on my local nixpkgs as a workaround for now but at the cost of running the service as root (we used to have dedicated uid/gids for ddclient) .
+
+I've also tried adding `--owner=ddclient` to the `ExecStartPre` but the user doesn't seem to be available when it executes. Does anyone know of a way to set the file ownership with `DynamicUser`?
+
+### Steps to reproduce
+
+enable ddclient service on nixos-unstable
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.4, NixOS, 19.03.git.fe551d1 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(kranium): `"nixos"`
+ - channels(root): `"nixos-18.09pre140682.5da85431fb1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53035
