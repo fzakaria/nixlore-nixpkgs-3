@@ -1,36 +1,42 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sshd: Add restartTrigger for sshd_config
-Date: Sat, 29 Dec 2018 17:39:46 +0000
-Message-ID: <53050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sshd: Add restartTrigger for sshd_config
+Date: Sat, 29 Dec 2018 17:39:47 +0000
+Message-ID: <53050.patch.325e314aaeb1@nixpkgs.nixlore.dev>
+In-Reply-To: <53050@nixpkgs.nixlore.dev>
+References: <53050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53050/commits/325e314aaeb1c78a96288cf331b517397a1fa52b
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Changing sshd options (e.g. via extraConfig) does not restart the ssh service, currently.
-
-IMO this is expected behaviour, which this fixes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-Authored-By: Franz Pletz <fpletz@fnordicwalking.de>
 ---
+ nixos/modules/services/networking/ssh/sshd.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53050
-base-commit: 7db540633fc83af2cae5c4bc744e4e20b9de8fe7
+diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
+index 5fab79f1b3d7..90d08ca31316 100644
+--- a/nixos/modules/services/networking/ssh/sshd.nix
++++ b/nixos/modules/services/networking/ssh/sshd.nix
+@@ -352,6 +352,10 @@ in
+             path = [ cfgc.package pkgs.gawk ];
+             environment.LD_LIBRARY_PATH = nssModulesPath;
+ 
++            restartTriggers = optionals (!cfg.startWhenNeeded) [
++              config.environment.etc."ssh/sshd_config".source
++            ];
++
+             preStart =
+               ''
+                 # Make sure we don't write to stdout, since in case of
+@@ -387,6 +391,7 @@ in
+                 Restart = "always";
+                 Type = "simple";
+               });
++
+           };
+       in
+ 
