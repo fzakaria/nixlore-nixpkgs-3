@@ -1,32 +1,37 @@
-From: "John Q Crosscompiler" <john.q.crosscompiler@example.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc-4.8: fixup cross compilation after merging #15867
-Date: Sat, 29 Dec 2018 08:21:24 +0000
-Message-ID: <53028.patch.e2279f8b143a@nixpkgs.nixlore.dev>
-In-Reply-To: <53028@nixpkgs.nixlore.dev>
-References: <53028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib: Fix Mingw on 32-bit ARM
+Date: Sat, 29 Dec 2018 08:26:48 +0000
+Message-ID: <53029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53028/commits/e2279f8b143a476c83f3359d8a6b9174d7a53fff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53029
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken from https://pastebin.com/my8gcybx given to me on IRC.
----
- pkgs/development/compilers/gcc/4.8/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 60db368c403a..922dc9d4f129 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -362,7 +362,7 @@ stdenv.mkDerivation ({
-   EXTRA_TARGET_FLAGS = optionals
-     (targetPlatform != hostPlatform && libcCross != null)
-     ([
--      "-idirafter ${libcCross.dev}/include"
-+      "-idirafter ${getDev libcCross}/include"
-     ] ++ optionals (! crossStageStatic) [
-       "-B${libcCross.out}/lib"
-     ]);
+Cannot use "gnu" abi but must use "gnueabi*". This just lets the ABI be
+inferred. If/when we support MSVC, and that becomes the default ABI on
+windows, we, will need to do this a different way.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53029
+base-commit: 1a7d28e31f3f66f5806b9b150b978aef9b5fbe7e
