@@ -1,19 +1,23 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Loads qt plugin paths as registered...
-Date: Sat, 22 Dec 2018 23:06:32 +0000
-Message-ID: <44047.c449603022@nixpkgs.nixlore.dev>
-In-Reply-To: <44047@nixpkgs.nixlore.dev>
-References: <44047@nixpkgs.nixlore.dev>
+Subject: Re: Prebuilt lxc/lxd images of nixos?
+Date: Sat, 29 Dec 2018 00:55:38 +0000
+Message-ID: <43781.c450449889@nixpkgs.nixlore.dev>
+In-Reply-To: <43781@nixpkgs.nixlore.dev>
+References: <43781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/44047#issuecomment-449603022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/43781#issuecomment-450449889
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel the status of this is as previous: in need of a review of something more knowledgeable in C/C++, and with Qt, so probably you!
+Hi, #9735 has some discussion as to the past situation of LXC images of nixos.
 
-It also needs a review about the use of the `nix-support` directory and the setup hooks. I think those are mostly fine, but at the time I wrote this, I definitely wasn't confident on what I wrote. There's a FIXME in the setup hook, but as I wrote in the comment in there, I'm not sure that adding a derivation's own plugin prefix to its plugin path is even required.
+Earlier this year I wrote [this hacky walkthrough](https://nixos.wiki/wiki/Proxmox_Linux_Container) to get an LXC container of NixOS going in Proxmox.
 
-I'd say: review it, ask any questions you have, criticize as much as you like. It's been a while since I wrote this, I have to re-familiarize myself with the actual changes I wrote.
+As far as support? I don't know if the issues I had with `nixos-rebuild` were specific to how Proxmox works, but it works, if one were to disregard the warnings and errors on rebuild.
+
+I don't know what differences Promox has with other LXC solutions, so I can't really say how much of it applies.
+
+And as far as distributing images *elsewhere*, it's kind of a hassle, just as our iso images aren't distributed and mirrored at many locations. This is because every time the nixos release updates, a new iso image (and container images) have been built for that new update. It would need a constant feed of not-that-long-lived images.
