@@ -1,37 +1,39 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Ben Gamari" <ben@smart-cactus.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: gitlab-runner: Allow reload instead of restart on configuration change
-Date: Sat, 29 Dec 2018 16:35:23 +0000
-Message-ID: <53048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: Allow reload instead of restart on configuration change
+Date: Sat, 29 Dec 2018 16:35:24 +0000
+Message-ID: <53048.patch.510631bafd30@nixpkgs.nixlore.dev>
+In-Reply-To: <53048@nixpkgs.nixlore.dev>
+References: <53048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53048/commits/510631bafd30ffd423df84fa59d8763cf51ddfdd
 X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow modification of `gitlab-runner` configuration without losing in-flight jobs due to restart.
-
-We place the configuration in the service's state directory to allow reloading. `gitlab-runner` monitors this file and reloads when it is changed.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We place the configuration in the service's state directory to allow reloading.
 ---
+ .../services/continuous-integration/gitlab-runner.nix       | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53048
-base-commit: 6b1a429df33617bb99797bfbe00e13e5bce1e9ad
+diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+index a0aff1b8b5b9..649a45381d62 100644
+--- a/nixos/modules/services/continuous-integration/gitlab-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+@@ -116,10 +116,14 @@ in
+         ++ optional hasDocker "docker.service";
+       requires = optional hasDocker "docker.service";
+       wantedBy = [ "multi-user.target" ];
++      preStart = "cp ${configFile} /var/lib/gitlab-runner/config.toml";
++      reload = "cp ${configFile} /var/lib/gitlab-runner/config.toml";
++      reloadIfChanged = true;
+       serviceConfig = {
++        StateDirectory = "gitlab-runner";
+         ExecStart = ''${cfg.package.bin}/bin/gitlab-runner run \
+           --working-directory ${cfg.workDir} \
+-          --config ${configFile} \
++          --config /var/lib/gitlab-runner/config.toml \
+           --service gitlab-runner \
+           --user gitlab-runner \
+         '';
