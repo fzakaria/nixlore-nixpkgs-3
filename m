@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm7: 7.0.0 -> 7.0.1
-Date: Sat, 29 Dec 2018 19:33:54 +0000
-Message-ID: <52584.merged.1546112034@nixpkgs.nixlore.dev>
-In-Reply-To: <52584@nixpkgs.nixlore.dev>
-References: <52584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polybar: 3.2.1 -> 3.3.0
+Date: Sat, 29 Dec 2018 19:34:10 +0000
+Message-ID: <53052.c450514941@nixpkgs.nixlore.dev>
+In-Reply-To: <53052@nixpkgs.nixlore.dev>
+References: <53052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52584
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53052#issuecomment-450514941
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0e393d0da133e805c90950535c2f21b04a6f75de.
+@Infinisil ooops - sorry and thanks for closing this one.
