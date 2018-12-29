@@ -1,15 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-bt 2018-06-04 -> 2018-10-17
-Date: Sat, 29 Dec 2018 14:57:37 +0000
-Message-ID: <53030.c450498381@nixpkgs.nixlore.dev>
-In-Reply-To: <53030@nixpkgs.nixlore.dev>
-References: <53030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gap: 4r8p10 -> 4.10.0
+Date: Sat, 29 Dec 2018 15:05:57 +0000
+Message-ID: <53037.merged.1546095957@nixpkgs.nixlore.dev>
+In-Reply-To: <53037@nixpkgs.nixlore.dev>
+References: <53037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53030#issuecomment-450498381
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53037
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build synapse-bt
+Merged into master as 8cd7b5aab37a745664723f10df6e2797f8ec6b12.
