@@ -1,19 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Applespi: Package and Nixos flag
-Date: Thu, 27 Dec 2018 17:16:05 +0000
-Message-ID: <51539.r188137422@nixpkgs.nixlore.dev>
-In-Reply-To: <51539@nixpkgs.nixlore.dev>
-References: <51539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libpng: 1.6.35 -> 1.6.36, license v2
+Date: Sat, 29 Dec 2018 20:20:16 +0000
+Message-ID: <51447.rc244507822@nixpkgs.nixlore.dev>
+In-Reply-To: <51447.rc238263492@nixpkgs.nixlore.dev>
+References: <51447@nixpkgs.nixlore.dev> <51447.rc238263492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51539#pullrequestreview-188137422
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51447#discussion_r244507822
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -442,6 +442,11 @@ lib.mapAttrs (n: v: v // { shortName = n; }) rec {
+>      fullName = "libpng License";
+>    };
+>  
+> +  libpng2 = {
+> +    fullName = "libpng License v2"; # 1.6.36+
+> +    inherit (libpng) url;
 
-LGTM, just need to fix the conflict and I'll merge it
+Well the SPDX page itself links to http://www.libpng.org/pub/png/src/libpng-LICENSE.txt , but you're right the libpng spdx identifier as-is seems incorrect for now.  Bah.
 
-Reviewed-by: infinisil <infinisil@users.noreply.github.com>
+I'll bump to point to the license directly? Coming shortly...
