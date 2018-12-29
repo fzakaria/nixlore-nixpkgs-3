@@ -1,23 +1,41 @@
-From: "BenBals" <BenBals@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udev rules to support U2F security keys
-Date: Sat, 29 Dec 2018 16:04:21 +0000
-Message-ID: <53036.c450502540@nixpkgs.nixlore.dev>
-In-Reply-To: <53036@nixpkgs.nixlore.dev>
-References: <53036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
+Date: Sat, 29 Dec 2018 16:09:10 +0000
+Message-ID: <53041.rc244499585@nixpkgs.nixlore.dev>
+In-Reply-To: <53041.patch.b0f10d2d531e@nixpkgs.nixlore.dev>
+References: <53041@nixpkgs.nixlore.dev> <53041.patch.b0f10d2d531e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53036#issuecomment-450502540
-X-GitHub-Login: BenBals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#discussion_r244499585
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right! I have gotten my YubiKey for Christmas and spent the last few days trying to set it up. I only figured it out today.
+> diff --git a/nixos/modules/tasks/cpu-freq.nix b/nixos/modules/tasks/cpu-freq.nix
+> @@ -28,25 +49,37 @@ in
+> [...]
+> +        unitConfig.ConditionVirtualization = false;
+> +        serviceConfig = {
+> +          Type = "oneshot";
+> +          RemainAfterExit = "yes";
+> +          ExecStart =
+> +            optional governorSet "${cpupower}/bin/cpupower frequency-set --governor ${cfg.governor}" ++
+> +            optional maxSet "${cpupower}/bin/cpupower frequency-set --max ${toString cfg.max}" ++
+> +            optional minSet "${cpupower}/bin/cpupower frequency-set --min ${toString cfg.min}";
 
-While the other package offers the functionality, I have not been able to find it. I have looked at it now and its description is focused on the C library in whose repo the rules happen to live.
-
-So I suggest we have to separate packages dealing with the different responsibilities or we ought to improve the visibility of the other one for users like me who want to use a security key, not write applications supporting it.
-
-I have made a point in including all supported keys in the long description of the package, so that any search for either one of them will bring up the package. I also believe the name `u2f-udev-rules` describes what the package does really well and it should be easy to search for.
-
-Either solution would be fine for me, but improving the ease of setup for these devices on nixos is something that matters in my opinion.
+Do something like this instead:
+```nix
+let
+  enable = cfg.governor != null;
+  # ...
+in {
+  # ...
+  config = mkIf enable {
+    # ...
+    ExecStart = "${cpupower}/bin/cpupower frequency-set --governor ${governor}"
+    + optionalString (cfg.min != null) " frequency-set --min ${toString cfg.min}"
+    + optionalString (cfg.max != null) " frequency-set --max ${toString cfg.max}";
+  };
+}
+```
