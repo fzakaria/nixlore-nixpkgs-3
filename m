@@ -1,37 +1,36 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vdirsyncer: 0.17.0a3 -> 2018-08-05
-Date: Sat, 29 Dec 2018 15:36:59 +0000
-Message-ID: <53040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.shippai: 0.3.0 -> 0.3.2
+Date: Sat, 29 Dec 2018 15:37:00 +0000
+Message-ID: <53040.patch.0063acf4dff8@nixpkgs.nixlore.dev>
+In-Reply-To: <53040@nixpkgs.nixlore.dev>
+References: <53040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53040/commits/0063acf4dff8a53cb889b788d594d1acd09f602d
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Use the git version of vdirsyncer which works with the latest `shippai` version.  See #52780.
-
-cc @jgeerds @FRidh
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/shippai/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53040
-base-commit: d5dbfad91add6a0e51fd7619322b5382b8ad7074
+diff --git a/pkgs/development/python-modules/shippai/default.nix b/pkgs/development/python-modules/shippai/default.nix
+index ffb221ffdc51..7682d2086034 100644
+--- a/pkgs/development/python-modules/shippai/default.nix
++++ b/pkgs/development/python-modules/shippai/default.nix
+@@ -3,11 +3,11 @@
+ buildPythonPackage rec {
+   pname = "shippai";
+   # Please make sure that vdirsyncer still builds if you update this package.
+-  version = "0.2.4";
++  version = "0.3.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "87cc9899212d917031853becd7cb14808181289c3c329b1418e9b4b6aae93c80";
++    sha256 = "0r6iwvmay8ygn2m15pyjrk9am4mfpk7rkf0lcbcb15pnabixlyzj";
+   };
+ 
+   meta = with stdenv.lib; {
