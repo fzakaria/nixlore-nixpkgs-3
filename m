@@ -1,40 +1,23 @@
-From: "Andrey Pavlov" <couchemar@yandex.ru>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitAndTools.hub: 2.6.1 -> 2.7.0
-Date: Sat, 29 Dec 2018 12:21:05 +0000
-Message-ID: <53034.patch.de3af6d0807d@nixpkgs.nixlore.dev>
-In-Reply-To: <53034@nixpkgs.nixlore.dev>
-References: <53034@nixpkgs.nixlore.dev>
+Subject: Re: Move go & ruby dependencies into go-packages.nix & ruby-packages.nix
+Date: Sat, 29 Dec 2018 12:25:06 +0000
+Message-ID: <52595.c450489376@nixpkgs.nixlore.dev>
+In-Reply-To: <52595@nixpkgs.nixlore.dev>
+References: <52595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53034/commits/de3af6d0807debccd4b5d809d33a530fa71a10d5
-X-GitHub-Login: couchemar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52595#issuecomment-450489376
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/hub/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As with the packaging of most languages, a package lists it's abstract dependencies, and a resolver is used to generate a set of concrete dependencies. With this approach, it's quite common applications may use different versions of dependencies. While we can handle one part easily with our store paths, the question is how to store the names, versions, urls and hashes of these packages.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/hub/default.nix b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-index acb82253406b..cae1174bb82e 100644
---- a/pkgs/applications/version-management/git-and-tools/hub/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/hub/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "hub-${version}";
--  version = "2.6.1";
-+  version = "2.7.0";
- 
-   goPackagePath = "github.com/github/hub";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "github";
-     repo = "hub";
-     rev = "v${version}";
--    sha256 = "1gq8nmzdsqicjgam3h48l0dad46dn9mx9blr1413rc2cp9qmg7d4";
-+    sha256 = "1p90m1xp3jahs5y0lp0qfmfa7wqn7gxyygn7x45a6cbf2zzlb86l";
-   };
- 
-   nativeBuildInputs = [ groff ronn utillinux ];
+With the lock file approach, one typically generates an expression containing all dependencies, per package. Now, we could have an index listing all combinations of names and versions, but these tend to get way too big. Therefore, I think we need to find a generic way to generate sets per package, **and then be able to join them** in order to reduce maintenance in case patches are needed.
+
+For that to happen, packages that require these types of dependencies, should declare so. We could then have an update script that, e.g., finds all Go applications, generates their dependency sets, and merges them.
+
+I think it makes sense to generate a Nix expression for every application, however, we should have a way of *joining* expressions.
+
+Related thread on generated data in Nixpkgs: https://github.com/NixOS/nixpkgs/issues/15480
