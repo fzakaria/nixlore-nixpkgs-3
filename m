@@ -1,15 +1,15 @@
 From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bison: 3.2.2 -> 3.2.3
-Date: Sat, 29 Dec 2018 19:24:11 +0000
-Message-ID: <52920.merged.1546111451@nixpkgs.nixlore.dev>
-In-Reply-To: <52920@nixpkgs.nixlore.dev>
-References: <52920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] looking-glass-client: a11 -> a12
+Date: Sat, 29 Dec 2018 19:26:14 +0000
+Message-ID: <52905.c450514503@nixpkgs.nixlore.dev>
+In-Reply-To: <52905@nixpkgs.nixlore.dev>
+References: <52905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52905#issuecomment-450514503
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c859f30143db0e164fb67ef0aa60a52a19e64764.
+@GrahamcOfBorg build looking-glass-client
