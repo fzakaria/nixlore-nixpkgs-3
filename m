@@ -1,49 +1,32 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gzip: 1.9 -> 1.10
-Date: Sun, 30 Dec 2018 23:09:23 +0000
-Message-ID: <53091.patch.06dc418292f6@nixpkgs.nixlore.dev>
-In-Reply-To: <53091@nixpkgs.nixlore.dev>
-References: <53091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Remove huge packages
+Date: Sun, 30 Dec 2018 23:11:22 +0000
+Message-ID: <53092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53091/commits/06dc418292f692c0ebbad390021a55a8bc86e506
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53092
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/forum/forum.php?forum_id=9339
----
- pkgs/tools/compression/gzip/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
-index 09065ede6827..bd4d85e90e36 100644
---- a/pkgs/tools/compression/gzip/default.nix
-+++ b/pkgs/tools/compression/gzip/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gzip-${version}";
--  version = "1.9";
-+  version = "1.10";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gzip/${name}.tar.xz";
--    sha256 = "16h8g4acy7fgfxcjacr3wijjsnixwsfd2jhz3zwdi2qrzi262l5f";
-+    sha256 = "1h6p374d3j8d4cdfydzls021xa2yby8myc0h8d6m8bc7k6ncq9c4";
-   };
- 
-   outputs = [ "out" "man" "info" ];
-@@ -15,10 +15,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ xz.bin ];
- 
--  # In stdenv-linux, prevent a dependency on bootstrap-tools.
--  makeFlags = "SHELL=/bin/sh GREP=grep";
--
--  doCheck = false; # fails
-+  makeFlags = [ "SHELL=/bin/sh" "GREP=grep" ];
- 
-   meta = {
-     homepage = https://www.gnu.org/software/gzip/;
+I'm going through some of the larger files in the Nixpkgs repo. Some of these may still be used by people, but their data files are taking up a lot of space.
+
+Removes:
+
+- codimd (680K)
+- remarkjs (broken, 116K)
+- ue4 (unfree, broken, 468K)
+
+Also:
+
+- Gets rid of herqq's gcc6.patch (unused, 56K)
+- Remove data files from pharo vm (72K)
+
+Let me know if anyone is relying on these to work. This gets about 1.5M from the nixpkgs which is a about 1% of total repo space.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53092
+base-commit: 15681afe9caa3b54d14f2392c817bf657c0aa4be
