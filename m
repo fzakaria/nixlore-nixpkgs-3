@@ -1,32 +1,33 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] ue4: remove
-Date: Sun, 30 Dec 2018 23:11:27 +0000
-Message-ID: <53092.patch.fb82968d4aa6@nixpkgs.nixlore.dev>
-In-Reply-To: <53092@nixpkgs.nixlore.dev>
-References: <53092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bloop: 1.1.2 -> 1.2.1
+Date: Sun, 30 Dec 2018 23:19:21 +0000
+Message-ID: <53093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53092/commits/fb82968d4aa62484c454c66ee7976b093175965c
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53093
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/games/ue4/cdn-deps.nix              | 7028 ----------------------
- pkgs/games/ue4/default.nix               |   83 -
- pkgs/games/ue4/generate-expr-from-cdn.sh |   37 -
- pkgs/top-level/all-packages.nix          |    2 -
- 4 files changed, 7150 deletions(-)
- delete mode 100644 pkgs/games/ue4/cdn-deps.nix
- delete mode 100644 pkgs/games/ue4/default.nix
- delete mode 100644 pkgs/games/ue4/generate-expr-from-cdn.sh
 
-[nixlore: this patch is 479166 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/games/ue4/cdn-deps.nix b/pkgs/games/ue4/cdn-deps.nix
-diff --git a/pkgs/games/ue4/default.nix b/pkgs/games/ue4/default.nix
-diff --git a/pkgs/games/ue4/generate-expr-from-cdn.sh b/pkgs/games/ue4/generate-expr-from-cdn.sh
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/fb82968d4aa62484c454c66ee7976b093175965c.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53093
+base-commit: df834ee56d8c2ba5f75eae872e4dedc037874a61
