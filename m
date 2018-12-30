@@ -1,23 +1,40 @@
 From: "Jaanus Torp" <jaanus@saun.ee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] serverlessrepo: init at 0.1.6
-Date: Sun, 30 Dec 2018 23:47:45 +0000
-Message-ID: <53095.patch.e9347027927b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] serverlessrepo: init at 0.1.6
+Date: Sun, 30 Dec 2018 23:47:46 +0000
+Message-ID: <53095.patch.6707b7df700b@nixpkgs.nixlore.dev>
 In-Reply-To: <53095@nixpkgs.nixlore.dev>
 References: <53095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53095/commits/e9347027927b5815ba1df49edc59fe65e2be7b84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53095/commits/6707b7df700b621531c07b25ff900583218263d2
 X-GitHub-Login: jnsaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
+ maintainers/maintainer-list.nix               |  5 +++
  .../python-modules/serverlessrepo/default.nix | 31 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
+ 3 files changed, 38 insertions(+)
  create mode 100644 pkgs/development/python-modules/serverlessrepo/default.nix
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 48474b21235d..7985916f9e35 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2087,6 +2087,11 @@
+     github = "jmettes";
+     name = "Jonathan Mettes";
+   };
++  jnsaff = {
++    email = "jaanus@saun.ee";
++    github = "jnsaff";
++    name = "Jaanus Torp";
++  };
+   Jo = {
+     email = "0x4A6F@shackspace.de";
+     name = "Joachim Ernst";
 diff --git a/pkgs/development/python-modules/serverlessrepo/default.nix b/pkgs/development/python-modules/serverlessrepo/default.nix
 new file mode 100644
 index 000000000000..be27a6d6d437
