@@ -1,15 +1,33 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: do not use internal wcwidth
-Date: Sun, 30 Dec 2018 12:41:27 +0000
-Message-ID: <53069.c450558191@nixpkgs.nixlore.dev>
-In-Reply-To: <53069@nixpkgs.nixlore.dev>
-References: <53069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zafiro-icons: 0.7.9 -> 0.8
+Date: Sun, 30 Dec 2018 13:08:26 +0000
+Message-ID: <53077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53069#issuecomment-450558191
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53077
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build fish
+###### Motivation for this change
+
+Update to version [0.8](https://github.com/zayronxio/Zafiro-icons/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53077
+base-commit: c6e043d57c2cc69a1068a5e6e34b385942876d0e
