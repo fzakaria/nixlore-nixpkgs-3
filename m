@@ -1,41 +1,29 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: 7.3 -> 7.4
-Date: Sun, 30 Dec 2018 00:44:33 +0000
-Message-ID: <53057.patch.ee25d916eef4@nixpkgs.nixlore.dev>
-In-Reply-To: <53057@nixpkgs.nixlore.dev>
-References: <53057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hub: 2.6.1 -> 2.7.0
+Date: Sun, 30 Dec 2018 01:32:05 +0000
+Message-ID: <53058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53057/commits/ee25d916eef4b393fc8db6584d6af66f5f793b18
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53058
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/gcc-7/changes.html
----
- pkgs/development/compilers/gcc/7/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [.] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [.] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [.] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [.] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [.] Assured whether relevant documentation is up to date
+- [.] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index d790246717d9..41af804e551f 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -37,7 +37,7 @@ assert langGo -> langCC;
- with stdenv.lib;
- with builtins;
- 
--let version = "7.3.0";
-+let version = "7.4.0";
- 
-     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -138,7 +138,7 @@ stdenv.mkDerivation ({
- 
-   src = fetchurl {
-     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = "0p71bij6bfhzyrs8676a8jmpjsfz392s2rg862sdnsk30jpacb43";
-+    sha256 = "0lgy170b0pp60j9cczqkmaqyjjb584vfamj4c30swd7k0j6y5pgd";
-   };
- 
-   inherit patches;
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53058
+base-commit: 201d739b0ffbebceb444864d1856babcd1a666a8
