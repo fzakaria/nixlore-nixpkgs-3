@@ -1,45 +1,31 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] WIP: edk2: fixes native inputs
-Date: Sun, 30 Dec 2018 05:50:16 +0000
-Message-ID: <53064.patch.b7f175451581@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] WIP: wording fixes
+Date: Sun, 30 Dec 2018 05:50:17 +0000
+Message-ID: <53064.patch.bc24fd2ad9f3@nixpkgs.nixlore.dev>
 In-Reply-To: <53064@nixpkgs.nixlore.dev>
 References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/b7f1754515818b62008bb96a1eb9c4ed056b4967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/bc24fd2ad9f3463dc2c40d3d8f947666328f65df
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/edk2/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/edk2/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index e09d2541aa73..23b023be8c77 100644
+index 23b023be8c77..656efe649f0e 100644
 --- a/pkgs/development/compilers/edk2/default.nix
 +++ b/pkgs/development/compilers/edk2/default.nix
-@@ -72,11 +72,8 @@ edk2 = stdenv.mkDerivation {
-   passthru = {
-     inherit targetArch hostArch;
-     setup = projectDscPath: attrs: {
--      buildInputs = stdenv.lib.optionals (attrs ? buildInputs) attrs.buildInputs;
--      nativeBuildInputs = [ buildPythonEnv ] ++
--        stdenv.lib.optionals (attrs ? nativeBuildInputs) attrs.nativeBuildInputs;
--
--      depsBuildBuild = [ buildPackages.iasl ];
-+      buildInputs = [] ++ attrs.buildInputs or [];
-+      nativeBuildInputs = [ buildPythonEnv buildPackages.iasl ] ++ attrs.nativeBuildInputs or [];
+@@ -1,7 +1,7 @@
+ { stdenv, buildPackages, targetPlatform, buildPlatform, fetchFromGitHub, fetchpatch, libuuid, python2 }:
  
-       configurePhase = ''
-         mkdir -v Conf
-@@ -108,7 +105,7 @@ edk2 = stdenv.mkDerivation {
-       ";
- 
-       installPhase = "mv -v Build/*/* $out";
--    } // (removeAttrs attrs [ "buildInputs" ] );
-+    } // (removeAttrs attrs [ "buildInputs" "nativeBuildInputs" ] );
-   };
- };
- 
+ let
+-# Given a stdenv, returns the edk2-valid arch.
++# Given a platform, returns the edk2-valid arch.
+ envToArch = env:
+   if env.isi686 then
+     "IA32"
