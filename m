@@ -1,34 +1,21 @@
-From: "pmiddend" <pmiddend@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.multistate fails because of missing dependencies
-Date: Sun, 30 Dec 2018 17:38:30 +0000
-Message-ID: <53082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: 7.3 -> 7.4
+Date: Sun, 30 Dec 2018 18:15:26 +0000
+Message-ID: <53057.c450577680@nixpkgs.nixlore.dev>
+In-Reply-To: <53057@nixpkgs.nixlore.dev>
+References: <53057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53082
-X-GitHub-Login: pmiddend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53057#issuecomment-450577680
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-Setup: Encountered missing dependencies:
-hspec >=2 && <2.6
-```
-### Steps to reproduce
+Current system built and booted with this, FWIW, haven't seen any new failures in deployments (but haven't done the heavier testing that might be warranted).
 
-`nix-build -A haskellPackages.multistate`
+In an attempt to investigate the ICE w/LLVM previously encountered (reliably, on multiple machines), I rebuilt everything entirely from bootstrap binaries...  and have yet to see the error.  This is great except this was using the revision that was causing problems before-- so I'm not quite sure what to conclude. "yet" :).
 
-## Technical details
+@vcunat the build you linked is green-- presumably it failed previously but succeeded when a rebuild was attempted?
 
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.12, NixOS, 19.03pre164581.ae002fe44e9 (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(philipp): `""`
- - channels(root): `"nixos-19.03pre164715.201d739b0ff"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53082
+AFAIK our current gcc 7.3 does not randomly ICE, so sorting this out seems like a blocker (certainly without a better reason than "latest greatest" for moving to 7.4 :smile_cat: ).  Hopefully a minor issue that stems from a common source (wishful thinking perhaps, but here's hoping!).  I'll go find the exact error I ran into, do you have the one for go (linked hydra build) or others?
