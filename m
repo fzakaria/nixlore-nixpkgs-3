@@ -1,36 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.scat: fix build
-Date: Sun, 30 Dec 2018 10:02:51 +0000
-Message-ID: <53070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.scat: fix build
+Date: Sun, 30 Dec 2018 10:02:52 +0000
+Message-ID: <53070.patch.287d1de51a82@nixpkgs.nixlore.dev>
+In-Reply-To: <53070@nixpkgs.nixlore.dev>
+References: <53070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53070/commits/287d1de51a8270994c316f94dad4a1089ed88b51
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The package stopped building when `base` has been update to 4.11, since 18.09.
-Since the maintainer is not responding I'd like to apply the patch here. I also have a backport to
-the stable branch ready.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/haskell-modules/configuration-common.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53070
-base-commit: 3fa313d46d05da87d10722817ea5f2a29989fc82
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index c5ddd18ff49b..e60a05b1f70f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1203,4 +1203,13 @@ self: super: {
+     sha256 = "0lrcmcrxp9imj9rfaq7mb0fn9mxms4gq4sz95n4san3dpd0qmj9x";
+     stripLen = 1;
+     });
++
++  # Fix for base >= 4.11
++  scat = overrideCabal super.scat (drv: {
++    patches = [(pkgs.fetchpatch {
++      url    = "https://github.com/redelmann/scat/pull/6.diff";
++      sha256 = "07nj2p0kg05livhgp1hkkdph0j0a6lb216f8x348qjasy0lzbfhl";
++    })];
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
