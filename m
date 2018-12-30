@@ -1,20 +1,27 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovim: generate remote plugin manifest
-Date: Sun, 30 Dec 2018 20:59:45 +0000
-Message-ID: <53084.r188450369@nixpkgs.nixlore.dev>
-In-Reply-To: <53084@nixpkgs.nixlore.dev>
-References: <53084@nixpkgs.nixlore.dev>
+Date: Sun, 30 Dec 2018 21:09:46 +0000
+Message-ID: <53084.rc244545262@nixpkgs.nixlore.dev>
+In-Reply-To: <53084.rc244544930@nixpkgs.nixlore.dev>
+References: <53084@nixpkgs.nixlore.dev> <53084.rc244544930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53084#pullrequestreview-188450369
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53084#discussion_r244545262
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -83,18 +82,29 @@ let
+> [...]
+> +        export NVIM_RPLUGIN_MANIFEST=$out/rplugin.vim
+> +        if ! $out/bin/nvim -N -u ${vimUtils.vimrcFile (configure // { customRC = ""; })} -i NONE -n -E -s +UpdateRemotePlugins +quit!; then
+> +          echo "Generating rplugin.vim failed!"
+> +          exit 1
+> +        fi
+> +        unset NVIM_RPLUGIN_MANIFEST
+> +
+> +        # this relys on a patched neovim, see
 
-Pure awesomeness - great work!
-I haven't tested it yet, but I can't come up with a reason why it would not work
-
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+I meant to say relies, always get confused with the ie. Fixed :)
