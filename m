@@ -1,35 +1,48 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] digikam: switch from QtWebKit to QtWebEngine
-Date: Sun, 30 Dec 2018 19:01:29 +0000
-Message-ID: <53083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] digikam: switch from QtWebKit to QtWebEngine
+Date: Sun, 30 Dec 2018 19:01:30 +0000
+Message-ID: <53083.patch.3060c0b6adcc@nixpkgs.nixlore.dev>
+In-Reply-To: <53083@nixpkgs.nixlore.dev>
+References: <53083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53083/commits/3060c0b6adccda23de04cf1c6990127bef7f26e3
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-QtWebKit is deprecated since Qt 5.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/digikam/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53083
-base-commit: 7394efb23e0ffd0fbf7426e8c82eecec9be010b5
+diff --git a/pkgs/applications/graphics/digikam/default.nix b/pkgs/applications/graphics/digikam/default.nix
+index fb99d3e38322..e7621414b06f 100644
+--- a/pkgs/applications/graphics/digikam/default.nix
++++ b/pkgs/applications/graphics/digikam/default.nix
+@@ -6,7 +6,7 @@
+ , qtbase
+ , qtxmlpatterns
+ , qtsvg
+-, qtwebkit
++, qtwebengine
+ 
+ , kcalcore
+ , kconfigwidgets
+@@ -84,7 +84,7 @@ mkDerivation rec {
+     qtbase
+     qtxmlpatterns
+     qtsvg
+-    qtwebkit
++    qtwebengine
+ 
+     kcalcore
+     kconfigwidgets
+@@ -105,6 +105,7 @@ mkDerivation rec {
+     "-DENABLE_MYSQLSUPPORT=1"
+     "-DENABLE_INTERNALMYSQL=1"
+     "-DENABLE_MEDIAPLAYER=1"
++    "-DENABLE_QWEBENGINE=on"
+   ];
+ 
+   preFixup = ''
