@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
-Date: Sun, 30 Dec 2018 06:12:12 +0000
-Message-ID: <53064.rc244524897@nixpkgs.nixlore.dev>
-In-Reply-To: <53064.patch.e70532c32801@nixpkgs.nixlore.dev>
-References: <53064@nixpkgs.nixlore.dev> <53064.patch.e70532c32801@nixpkgs.nixlore.dev>
+Date: Sun, 30 Dec 2018 06:15:04 +0000
+Message-ID: <53064.rc244524924@nixpkgs.nixlore.dev>
+In-Reply-To: <53064.rc244524897@nixpkgs.nixlore.dev>
+References: <53064@nixpkgs.nixlore.dev> <53064.rc244524897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244524897
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244524924
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,19 @@ Content-Transfer-Encoding: 8bit
 > +  if env.isi686 then
 > +    "IA32"
 
-These keep showing up. We probably should put them in lib/systems/ as ```uefiShortName``` or something to avoid the duplication.
+They do come often in similar sounding names, but all-caps they're pretty much the only instances :/. These ones, though, seem to be really specific to their build system.
+
+`iso-image.nix` has those, which are not entirely equivalent, even ignoring case.
+
+```
+363   # Name used by UEFI for architectures.
+364   targetArch =
+365     if pkgs.stdenv.isi686 then
+366       "ia32"
+367     else if pkgs.stdenv.isx86_64 then
+368       "x64"
+369     else if pkgs.stdenv.isAarch64 then
+370       "aa64"
+371     else
+372       throw "Unsupported architecture";
+```
