@@ -1,27 +1,18 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovim: generate remote plugin manifest
-Date: Sun, 30 Dec 2018 21:09:46 +0000
-Message-ID: <53084.rc244545262@nixpkgs.nixlore.dev>
-In-Reply-To: <53084.rc244544930@nixpkgs.nixlore.dev>
-References: <53084@nixpkgs.nixlore.dev> <53084.rc244544930@nixpkgs.nixlore.dev>
+Subject: File-roller: make the `nautilus` dependency optional
+Date: Sun, 30 Dec 2018 21:49:01 +0000
+Message-ID: <53086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53084#discussion_r244545262
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53086
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -83,18 +82,29 @@ let
-> [...]
-> +        export NVIM_RPLUGIN_MANIFEST=$out/rplugin.vim
-> +        if ! $out/bin/nvim -N -u ${vimUtils.vimrcFile (configure // { customRC = ""; })} -i NONE -n -E -s +UpdateRemotePlugins +quit!; then
-> +          echo "Generating rplugin.vim failed!"
-> +          exit 1
-> +        fi
-> +        unset NVIM_RPLUGIN_MANIFEST
-> +
-> +        # this relys on a patched neovim, see
+I don't want GNOME in my system, I want just an archiver.
 
-I meant to say relies, always get confused with the ie. Fixed :)
+@jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53086
