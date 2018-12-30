@@ -1,15 +1,16 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install --max-jobs 16 --cores 16 downloads sequentially
-Date: Mon, 17 Dec 2018 12:57:55 +0000
-Message-ID: <27400.closed.1545051475@nixpkgs.nixlore.dev>
-In-Reply-To: <27400@nixpkgs.nixlore.dev>
-References: <27400@nixpkgs.nixlore.dev>
+Subject: Re: Package QtWebKit-NG
+Date: Sun, 30 Dec 2018 16:03:15 +0000
+Message-ID: <27337.c450569989@nixpkgs.nixlore.dev>
+In-Reply-To: <27337@nixpkgs.nixlore.dev>
+References: <27337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27400
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27337#issuecomment-450569989
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Was fixed in b785d4813e5d0f428b9563b3cea7cc6953fc24db
+qutebrowser moved to QtWebEngine since then
