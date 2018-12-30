@@ -1,37 +1,42 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doctl: 1.8.0 -> 1.12.2
-Date: Sun, 30 Dec 2018 12:19:49 +0000
-Message-ID: <53075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doctl: 1.8.0 -> 1.12.2
+Date: Sun, 30 Dec 2018 12:19:50 +0000
+Message-ID: <53075.patch.45b62b494990@nixpkgs.nixlore.dev>
+In-Reply-To: <53075@nixpkgs.nixlore.dev>
+References: <53075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53075/commits/45b62b4949902bbb897320d14e77363d64b5af67
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-https://github.com/digitalocean/doctl/blob/master/CHANGELOG.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS - could not test because of macOS 10.14 sandbox problems https://github.com/NixOS/nix/issues/2467
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/doctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53075
-base-commit: 30ff3e0f398ef1481f4a5f1b1bef730f0d71f712
+diff --git a/pkgs/development/tools/doctl/default.nix b/pkgs/development/tools/doctl/default.nix
+index be852066bfcc..6acc977247c7 100644
+--- a/pkgs/development/tools/doctl/default.nix
++++ b/pkgs/development/tools/doctl/default.nix
+@@ -4,8 +4,8 @@ buildGoPackage rec {
+   name = "doctl-${version}";
+   version = "${major}.${minor}.${patch}";
+   major = "1";
+-  minor = "8";
+-  patch = "0";
++  minor = "12";
++  patch = "2";
+   goPackagePath = "github.com/digitalocean/doctl";
+ 
+   excludedPackages = ''\(doctl-gen-doc\|install-doctl\|release-doctl\)'';
+@@ -21,7 +21,7 @@ buildGoPackage rec {
+     owner = "digitalocean";
+     repo   = "doctl";
+     rev    = "v${version}";
+-    sha256 = "1h94qagbni8cvzdparmgx3m9qcnbwbk0kjlvy9jzxfd3vcpbg38j";
++    sha256 = "01li9ywzvmzmhqgk9a5li2wkqmdn7jl8pqz2rn7dnay4fr2259fv";
+   };
+ 
+   meta = {
