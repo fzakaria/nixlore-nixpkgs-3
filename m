@@ -1,75 +1,54 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] WIP: fixes build inputs for OVMF and reduces dead code.
-Date: Sun, 30 Dec 2018 05:50:23 +0000
-Message-ID: <53064.patch.5cd8d8e71dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] WIP: resolves nativeBuildInputs issues.
+Date: Sun, 30 Dec 2018 05:50:24 +0000
+Message-ID: <53064.patch.e70532c32801@nixpkgs.nixlore.dev>
 In-Reply-To: <53064@nixpkgs.nixlore.dev>
 References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/5cd8d8e71dc318c95a79cad2c34cfc3efee6ffa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/e70532c32801d6e399abf8fd6fe80e9afc81df77
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/OVMF/default.nix |  6 ++++--
- pkgs/development/compilers/edk2/default.nix       | 11 ++---------
- 2 files changed, 6 insertions(+), 11 deletions(-)
+ pkgs/applications/virtualization/OVMF/default.nix | 4 ++--
+ pkgs/development/compilers/edk2/default.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 5f9ce3fee158..46ee7529e770 100644
+index 46ee7529e770..61ff45f8aa83 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, lib, buildPackages, edk2, nasm, iasl, seabios, openssl, secureBoot ? false }:
-+{ stdenv, lib, buildPackages, edk2, seabios, openssl, secureBoot ? false }:
+-{ stdenv, lib, buildPackages, edk2, seabios, openssl, secureBoot ? false }:
++{ stdenv, lib, buildPackages, edk2, seabios, openssl, iasl, nasm, secureBoot ? false }:
  
  let
    projectDscPath = if stdenv.isi686 then
-@@ -28,7 +28,9 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
-   outputs = [ "out" "fd" ];
- 
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
    # TODO: properly include openssl for secureBoot
--  buildInputs = [nasm iasl] ++ stdenv.lib.optionals (secureBoot == true) [ openssl ];
-+  buildInputs = [ ] ++ stdenv.lib.optionals (secureBoot == true) [ openssl ];
-+
-+  nativeBuildInputs = [ buildPackages.iasl ];
+   buildInputs = [ ] ++ stdenv.lib.optionals (secureBoot == true) [ openssl ];
+ 
+-  nativeBuildInputs = [ buildPackages.iasl ];
++  nativeBuildInputs = [ iasl nasm ];
  
    hardeningDisable = [ "stackprotector" "pic" "fortify" ];
  
 diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
-index 82b9d2e9782f..c43146924d11 100644
+index c43146924d11..de7829ec90e7 100644
 --- a/pkgs/development/compilers/edk2/default.nix
 +++ b/pkgs/development/compilers/edk2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildPackages, targetPlatform, buildPlatform, fetchFromGitHub, fetchpatch, libuuid, python2 }:
-+{ stdenv, buildPackages, targetPlatform, hostPlatform, fetchFromGitHub, fetchpatch, libuuid, python2 }:
+@@ -39,9 +39,9 @@ edk2 = stdenv.mkDerivation {
+     })
+   ];
  
- let
- # Given a platform, returns the edk2-valid arch.
-@@ -72,7 +72,6 @@ edk2 = stdenv.mkDerivation {
-   passthru = {
-     inherit targetArch hostArch;
-     setup = projectDscPath: attrs: {
--      nativeBuildInputs = [ buildPythonEnv buildPackages.iasl ] ++ attrs.nativeBuildInputs or [];
-       nativeBuildInputs = [ buildPythonEnv ] ++ attrs.nativeBuildInputs or [];
+-  buildInputs = [ libuuid ];
++  nativeBuildInputs = [ libuuid buildPythonEnv ];
  
-       configurePhase = ''
-@@ -81,15 +80,9 @@ edk2 = stdenv.mkDerivation {
-         cp ${edk2}/BaseTools/Conf/target.template Conf/target.txt
-         sed -i Conf/target.txt \
-           -e 's|Nt32Pkg/Nt32Pkg.dsc|${projectDscPath}|' \
--          -e 's|MYTOOLS|GCC49|' \
--          -e 's|IA32|${targetArch}|' \
--          -e 's|DEBUG|RELEASE|'\
-+          -e 's|DEBUG|RELEASE|'
+-  depsBuildBuild = [ buildPackages.stdenv.cc buildPackages.libuuid buildPythonEnv ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
  
-         cp ${edk2}/BaseTools/Conf/tools_def.template Conf/tools_def.txt
--        sed -i Conf/tools_def.txt \
--          -e 's|DEFINE GCC48_IA32_PREFIX       = /usr/bin/|DEFINE GCC48_IA32_PREFIX       = ""|' \
--          -e 's|DEFINE GCC48_X64_PREFIX        = /usr/bin/|DEFINE GCC48_X64_PREFIX        = ""|' \
--          -e 's|DEFINE UNIX_IASL_BIN           = /usr/bin/iasl|DEFINE UNIX_IASL_BIN           = ${buildPackages.iasl}/bin/iasl|'
- 
-         export WORKSPACE="$PWD"
-         export EFI_SOURCE="$PWD/EdkCompatibilityPkg"
+   makeFlags = [
+     "-C" "BaseTools"
