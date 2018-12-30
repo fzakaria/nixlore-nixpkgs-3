@@ -1,38 +1,33 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kcharselect: initial packaging
-Date: Sun, 30 Dec 2018 02:17:57 +0000
-Message-ID: <53059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add myself to maintainers list
+Date: Sun, 30 Dec 2018 02:17:58 +0000
+Message-ID: <53059.patch.4fb9712a8365@nixpkgs.nixlore.dev>
+In-Reply-To: <53059@nixpkgs.nixlore.dev>
+References: <53059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53059/commits/4fb9712a83656f0d6d35260052734f155131df8d
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The util `kcharselect` is a very useful helper for inserting special characters.
-
-###### Things done
-
-- packaged kcharselect
-- added myself to maintainers list
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53059
-base-commit: 38ca0c674d4135a7ecb6e40202b8284bb69350c8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 48474b21235d..dd5ff76d2d1e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3906,6 +3906,10 @@
+     github = "fkz";
+     name = "Fabian Schmitthenner";
+   };
++  schmittlauch = {
++    email = "t.schmittlauch+nixos@orlives.de";
++    github = "schmittlauch";
++  };
+   schneefux = {
+     email = "schneefux+nixos_pkg@schneefux.xyz";
+     github = "schneefux";
