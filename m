@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.4.5 -> 0.4.6
-Date: Sun, 30 Dec 2018 09:07:57 +0000
-Message-ID: <52670.c450547858@nixpkgs.nixlore.dev>
-In-Reply-To: <52670@nixpkgs.nixlore.dev>
-References: <52670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vdirsyncer: 0.17.0a3 -> 2018-08-05
+Date: Sun, 30 Dec 2018 09:08:06 +0000
+Message-ID: <53040.merged.1546160886@nixpkgs.nixlore.dev>
+In-Reply-To: <53040@nixpkgs.nixlore.dev>
+References: <53040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52670#issuecomment-450547858
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53040
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bit late but everything works as expected with this version.
+Merged into master as a4e098519b33c1cdda41d55fc30d9a0a7782bf0d.
