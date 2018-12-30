@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Lucus16" <Lucus16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peru: 1.1.4 -> 1.2.0
-Date: Sun, 30 Dec 2018 16:09:25 +0000
-Message-ID: <52812.merged.1546186165@nixpkgs.nixlore.dev>
-In-Reply-To: <52812@nixpkgs.nixlore.dev>
-References: <52812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel: 0.12.5 -> 0.13.0
+Date: Sun, 30 Dec 2018 16:11:33 +0000
+Message-ID: <53049.c450570512@nixpkgs.nixlore.dev>
+In-Reply-To: <53049@nixpkgs.nixlore.dev>
+References: <53049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52812
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53049#issuecomment-450570512
+X-GitHub-Login: Lucus16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56ccb6fd1b620ecf954dc59ddf7dce52a4823bba.
+I don't mind. I've temporarily given you access to my fork.
