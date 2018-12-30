@@ -1,31 +1,41 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] WIP: prefer using stdenv.cc.targetPrefix.
-Date: Sun, 30 Dec 2018 05:50:20 +0000
-Message-ID: <53064.patch.37c8b5585598@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] WIP: removes useless buildInputs.
+Date: Sun, 30 Dec 2018 05:50:21 +0000
+Message-ID: <53064.patch.1aa499ae6668@nixpkgs.nixlore.dev>
 In-Reply-To: <53064@nixpkgs.nixlore.dev>
 References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/37c8b5585598f6b3d15fff81f5adc21ca2abf811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/1aa499ae6668a174306b607c1b9aed20e04ee789
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/edk2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 0f956694b9ef..5f9ce3fee158 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -67,7 +67,7 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
-     export EDK2_TOOLCHAIN=GCC49
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 656efe649f0e..7623e368e3a0 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -72,8 +72,8 @@ edk2 = stdenv.mkDerivation {
+   passthru = {
+     inherit targetArch hostArch;
+     setup = projectDscPath: attrs: {
+-      buildInputs = [] ++ attrs.buildInputs or [];
+       nativeBuildInputs = [ buildPythonEnv buildPackages.iasl ] ++ attrs.nativeBuildInputs or [];
++      nativeBuildInputs = [ buildPythonEnv ] ++ attrs.nativeBuildInputs or [];
  
-     # Configures for cross-compiling
--    export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.targetPlatform.config}-
-+    export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.cc.targetPrefix}
-     export EDK2_HOST_ARCH=${hostArch}
+       configurePhase = ''
+         mkdir -v Conf
+@@ -105,7 +105,7 @@ edk2 = stdenv.mkDerivation {
+       ";
  
-     build \
+       installPhase = "mv -v Build/*/* $out";
+-    } // (removeAttrs attrs [ "buildInputs" "nativeBuildInputs" ] );
++    } // (removeAttrs attrs [ "nativeBuildInputs" ] );
+   };
+ };
+ 
