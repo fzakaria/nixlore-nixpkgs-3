@@ -1,38 +1,39 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: groff PDF driver is broken
-Date: Sun, 30 Dec 2018 00:34:21 +0000
-Message-ID: <53056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: 7.3 -> 7.4
+Date: Sun, 30 Dec 2018 00:44:32 +0000
+Message-ID: <53057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53056
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53057
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/27305, using the pdf driver broke: 
+https://gcc.gnu.org/gcc-7/changes.html
 
-```
-> nix-shell -p groff.out groff.perl
-[nix-shell:~]$ man --troff-device=pdf man
-groff: can't find `DESC' file
-groff:fatal error: invalid device `pdf'
-/run/current-system/sw/bin/man: command exited with status 3: /nix/store/bdjpyk4h2r9fjj1d8z5c9dfgdr1ydb8k-man-db-2.7.5/libexec/man-db/zsoelim | /nix/store/bdjpyk4h2r9fjj1d8z5c9dfgdr1ydb8k-man-db-2.7.5/libexec/man-db/manconv -f UTF-8:ISO-8859-1 -t UTF-8//IGNORE | preconv -e UTF-8 | tbl | groff -mandoc -Tpdf
-```
+###### Motivation for this change
 
-`strace` tells the reason:
+Revisiting previous update PR, #51633 .  GitHub isn't letting me reopen (since branch was recreated or force-pushed, apparently, which are both true) so making new PR for this.
 
-```
-[nix-shell:~]$ strace -e trace=file groff -T pdf $(man --where man) 2>&1 | grep DESC
-openat(AT_FDCWD, "/nix/store/nsqkggfg6akqpga6im273zdhmisc3pnp-groff-1.22.3/share/groff/site-font/devpdf/DESC", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/nsqkggfg6akqpga6im273zdhmisc3pnp-groff-1.22.3/share/groff/1.22.3/font/devpdf/DESC", O_RDONLY) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/usr/lib/font/devpdf/DESC", O_RDONLY) = -1 ENOENT (No such file or directory)
-groff: can't find `DESC' file
-```
+Previously observed ICE re:LLVM7 no longer occurs as tested by myself and @vcunat (not using this exact commit however).  I'm building system with this-- which has been chugging away all afternoon-- which is only to help ensure not entirely broken ;).  Testing help/jobset/thoughts appreciated :).
 
-The `perl` output is not searched by `groff`.
+###### Things done
 
-cc @therealpxc
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53056
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53057
+base-commit: dcfabd82e233b873325545d781518240c9fae514
