@@ -1,15 +1,34 @@
-From: "justinwoo" <justinwoo@users.noreply.github.com>
+From: "pmiddend" <pmiddend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix fetchFromGitLab to use repository archive downloads
-Date: Sun, 30 Dec 2018 17:20:31 +0000
-Message-ID: <53073.c450574631@nixpkgs.nixlore.dev>
-In-Reply-To: <53073@nixpkgs.nixlore.dev>
-References: <53073@nixpkgs.nixlore.dev>
+Subject: haskellPackages.multistate fails because of missing dependencies
+Date: Sun, 30 Dec 2018 17:38:30 +0000
+Message-ID: <53082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53073#issuecomment-450574631
-X-GitHub-Login: justinwoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53082
+X-GitHub-Login: pmiddend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bug does mean that not only would I have to override melpa packages, but any and all GitLab packages where I run into issues like this one. I don't see the usefulness of using a "guaranteed stable" API where bugs are never fixed.
+## Issue description
+```
+Setup: Encountered missing dependencies:
+hspec >=2 && <2.6
+```
+### Steps to reproduce
+
+`nix-build -A haskellPackages.multistate`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.12, NixOS, 19.03pre164581.ae002fe44e9 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(philipp): `""`
+ - channels(root): `"nixos-19.03pre164715.201d739b0ff"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53082
