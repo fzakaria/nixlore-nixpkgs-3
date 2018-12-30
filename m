@@ -1,43 +1,37 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
-Date: Sun, 30 Dec 2018 05:50:10 +0000
-Message-ID: <53064@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] iasl: fixes for cross compiling
+Date: Sun, 30 Dec 2018 05:50:11 +0000
+Message-ID: <53064.patch.5a3774fe4c2f@nixpkgs.nixlore.dev>
+In-Reply-To: <53064@nixpkgs.nixlore.dev>
+References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/5a3774fe4c2fb18c3d1ae8480376edecf613bc98
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**THIS NEEDS FIXES CURRENTLY IN STAGING TO BUILD**. It is why this is based on staging.
-
-This also needs a good review by the peeps that know more about cross-compilation. Some of the fixes, especially the python-touching fixes, may not be optimal.
-
-###### Motivation for this change
-
-Well, get the OVMF EFI "floppy disks" (that's what .fd stands for?) for aarch64 and armv7l buildable with cross-compilation. Furthermore, get the armv7l build going too.
-
-This is prep work for personal stuff, but hey, nixpkgs gets better here!
-
-This was verified to work using `qemu-system-*` and the x86_64, aarch64 and armv7l NixOS iso. (The NixOS armv7l iso is another WIP thing, but it's really not good now.)
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ⬜ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/iasl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53064
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/compilers/iasl/default.nix b/pkgs/development/compilers/iasl/default.nix
+index 22f80ae559f7..25fbd0517c03 100644
+--- a/pkgs/development/compilers/iasl/default.nix
++++ b/pkgs/development/compilers/iasl/default.nix
+@@ -1,4 +1,4 @@
+-{stdenv, fetchurl, bison, flex}:
++{stdenv, fetchurl, bison, flex, m4}:
+ 
+ stdenv.mkDerivation rec {
+   name = "iasl-${version}";
+@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+ 
+   buildFlags = "iasl";
+ 
+-  buildInputs = [ bison flex ];
++  nativeBuildInputs = [ m4 bison flex ];
+ 
+   installPhase =
+     ''
