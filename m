@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.intervaltree: 2.1.0 -> 3.0.2
-Date: Sun, 30 Dec 2018 15:23:53 +0000
-Message-ID: <52803.c450567590@nixpkgs.nixlore.dev>
-In-Reply-To: <52803@nixpkgs.nixlore.dev>
-References: <52803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python37Packages.zc_lockfile: 1.3.0 -> 1.4
+Date: Sun, 30 Dec 2018 15:25:06 +0000
+Message-ID: <52782.merged.1546183506@nixpkgs.nixlore.dev>
+In-Reply-To: <52782@nixpkgs.nixlore.dev>
+References: <52782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52803#issuecomment-450567590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52782
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.pwntools python27Packages.xml2rfc python27Packages.intervaltree python37Packages.xml2rfc xml2rfc
+Merged into master as 85a603c73878184a659eb41d87fab70de723d167.
