@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lit: 0.6.0 -> 0.7.0
-Date: Sat, 29 Dec 2018 21:16:45 +0000
-Message-ID: <51231.merged.1546118205@nixpkgs.nixlore.dev>
-In-Reply-To: <51231@nixpkgs.nixlore.dev>
-References: <51231@nixpkgs.nixlore.dev>
+Subject: Re: Update sweethome3d to 6.0
+Date: Sun, 30 Dec 2018 01:29:38 +0000
+Message-ID: <51415.closed.1546133378@nixpkgs.nixlore.dev>
+In-Reply-To: <51415@nixpkgs.nixlore.dev>
+References: <51415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51231
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51415
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00ed390fc5f53f43857c39d4f4f4edb7413aa25c.
+Closed.
