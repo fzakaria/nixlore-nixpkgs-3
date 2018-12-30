@@ -1,36 +1,38 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.scat: fix build
-Date: Sun, 30 Dec 2018 10:02:52 +0000
-Message-ID: <53070.patch.287d1de51a82@nixpkgs.nixlore.dev>
-In-Reply-To: <53070@nixpkgs.nixlore.dev>
-References: <53070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimUtils.buildVimPlugin: fix helptag generation
+Date: Sun, 30 Dec 2018 11:03:55 +0000
+Message-ID: <53071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53070/commits/287d1de51a8270994c316f94dad4a1089ed88b51
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53071
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/haskell-modules/configuration-common.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c5ddd18ff49b..e60a05b1f70f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1203,4 +1203,13 @@ self: super: {
-     sha256 = "0lrcmcrxp9imj9rfaq7mb0fn9mxms4gq4sz95n4san3dpd0qmj9x";
-     stripLen = 1;
-     });
-+
-+  # Fix for base >= 4.11
-+  scat = overrideCabal super.scat (drv: {
-+    patches = [(pkgs.fetchpatch {
-+      url    = "https://github.com/redelmann/scat/pull/6.diff";
-+      sha256 = "07nj2p0kg05livhgp1hkkdph0j0a6lb216f8x348qjasy0lzbfhl";
-+    })];
-+  });
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+I messed that up in my refactoring in #52767, since I moved the relevant
+bash code out of a function and failed to adjust the shell variable
+name. Now the plugin build will fail loudly when help tag generation
+fails to make sure this doesn't happen again.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53071
+base-commit: bf7d1b538d0325452a5ae7bd1a8abff1e5c784f1
