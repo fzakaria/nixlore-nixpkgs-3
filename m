@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boohu: 0.11.1 -> 0.12.0
-Date: Sun, 30 Dec 2018 20:09:59 +0000
-Message-ID: <52640.c450583637@nixpkgs.nixlore.dev>
-In-Reply-To: <52640@nixpkgs.nixlore.dev>
-References: <52640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gitlab-runner: Allow reload instead of restart on configuration change
+Date: Sun, 30 Dec 2018 20:37:06 +0000
+Message-ID: <53048.rc244544622@nixpkgs.nixlore.dev>
+In-Reply-To: <53048.rc244516926@nixpkgs.nixlore.dev>
+References: <53048@nixpkgs.nixlore.dev> <53048.rc244516926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52640#issuecomment-450583637
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53048#discussion_r244544622
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! :alien: :+1:
+> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
+> @@ -116,10 +116,14 @@ in
+> [...]
+>        wantedBy = [ "multi-user.target" ];
+> +      preStart = "cp ${configFile} /var/lib/gitlab-runner/config.toml";
+> +      reload = "cp ${configFile} /var/lib/gitlab-runner/config.toml";
+> +      reloadIfChanged = true;
+>        serviceConfig = {
+> +        StateDirectory = "gitlab-runner";
+>          ExecStart = ''${cfg.package.bin}/bin/gitlab-runner run \
+>            --working-directory ${cfg.workDir} \
+
+I think this is mostly relevant if used witth the `shell` executor.
