@@ -1,19 +1,30 @@
-From: "exi" <exi@users.noreply.github.com>
+From: "tazjin" <tazjin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/networking/wg-quick Add wg-quick options support
-Date: Sun, 30 Dec 2018 00:02:56 +0000
-Message-ID: <53043.c450529717@nixpkgs.nixlore.dev>
-In-Reply-To: <53043@nixpkgs.nixlore.dev>
-References: <53043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add automatic generation of library function documentation
+Date: Sun, 30 Dec 2018 00:20:02 +0000
+Message-ID: <53055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53043#issuecomment-450529717
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53055
+X-GitHub-Login: tazjin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zx2c4 I say you doing some similar work only after i opened this PR.
-Any thoughts?
+**Important**: Please also see #49275. Only one of these pull requests should be merged.
 
-I feel like using wg-quick to get the default and safe behaviour around routing/dns/etc. is not a bad approach.
-This should help to avoid "works on my machine" issues between distros.
+cc: @Infinisil @grahamc  
+
+-------
+
+Modifies the build process of the manual to invoke nixdoc
+automatically to generate XML files with function documentation.
+
+Currently documentation is present for five of the files in `lib/`.
+
+To add another file to the generated docs, both
+`doc/functions/library.xml` and `doc/lib-function-docs.nix` must be
+updated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53055
+base-commit: 45c073e4da8ef4234f07f537238b65a31788d99b
