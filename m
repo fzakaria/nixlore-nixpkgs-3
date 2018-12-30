@@ -1,55 +1,54 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] WIP: OVMF: removes confusion with target/host
-Date: Sun, 30 Dec 2018 05:50:18 +0000
-Message-ID: <53064.patch.ec4bbb00296e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] WIP: OVMF: removes cross-compiling conditional.
+Date: Sun, 30 Dec 2018 05:50:19 +0000
+Message-ID: <53064.patch.4c57799295cb@nixpkgs.nixlore.dev>
 In-Reply-To: <53064@nixpkgs.nixlore.dev>
 References: <53064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/ec4bbb00296e4f2c35dd88099a1bdfc2d71375b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064/commits/4c57799295cb897d3221f5faf54d44028d52ef2a
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/virtualization/OVMF/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index d67cbf100cad..5a81d237ae58 100644
+index 5a81d237ae58..0f956694b9ef 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, edk2, nasm, iasl, seabios, openssl, secureBoot ? false }:
-+{ stdenv, lib, buildPackages, edk2, nasm, iasl, seabios, openssl, secureBoot ? false }:
+@@ -10,8 +10,6 @@ let
+   else
+     throw "Unsupported architecture";
  
- let
-   projectDscPath = if stdenv.isi686 then
-@@ -14,7 +14,8 @@ let
- 
+-  crossCompiling = stdenv.buildPlatform != stdenv.hostPlatform;
+-
    version = (builtins.parseDrvName edk2.name).version;
  
--  inherit (edk2) src targetArch;
-+  inherit (edk2) src;
-+  hostArch = buildPackages.edk2.targetArch;
+   inherit (edk2) src;
+@@ -64,19 +62,19 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
+     ''}
+   '';
  
-   buildFlags = if stdenv.isAarch64 then ""
-     else if seabios == null then ''${lib.optionalString secureBoot "-DSECURE_BOOT_ENABLE=TRUE"}''
-@@ -68,13 +69,13 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
+-  buildPhase = lib.optionalString crossCompiling ''
++  buildPhase = ''
+     # This is required, even though it is set in target.txt in edk2/default.nix.
      export EDK2_TOOLCHAIN=GCC49
  
      # Configures for cross-compiling
--    export ''${EDK2_TOOLCHAIN}_${targetArch}_PREFIX=${stdenv.targetPlatform.config}-
--    export EDK2_HOST_ARCH=${targetArch}
-+    export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.targetPlatform.config}-
-+    export EDK2_HOST_ARCH=${hostArch}
-     '' + ''
+     export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.targetPlatform.config}-
+     export EDK2_HOST_ARCH=${hostArch}
+-    '' + ''
++
      build \
        -n $NIX_BUILD_CORES \
        ${buildFlags} \
--      -a ${targetArch} \
-+      -a ${hostArch} \
-       ${lib.optionalString crossCompiling "-t $EDK2_TOOLCHAIN"}
+       -a ${hostArch} \
+-      ${lib.optionalString crossCompiling "-t $EDK2_TOOLCHAIN"}
++      -t $EDK2_TOOLCHAIN
    '';
  
+   postFixup = if stdenv.isAarch64 || stdenv.isAarch32 then ''
