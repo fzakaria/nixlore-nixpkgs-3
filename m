@@ -1,39 +1,37 @@
-From: "sphaugh" <sphaugh@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse: allow user configuration of fuse.conf
-Date: Sun, 30 Dec 2018 19:47:39 +0000
-Message-ID: <53074.c450582403@nixpkgs.nixlore.dev>
-In-Reply-To: <53074@nixpkgs.nixlore.dev>
-References: <53074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] neovim: generate remote plugin manifest
+Date: Sun, 30 Dec 2018 20:09:12 +0000
+Message-ID: <53084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53074#issuecomment-450582403
-X-GitHub-Login: sphaugh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53084
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm really not sure. I don't have an /etc/fuse.conf.
+###### Motivation for this change
 
-```console
-sean@akita ~> fuse-overlayfs -o lowerdir=/lower -o upperdir=/upper -o workdir=/work /merged
-UID=unchanged
-GID=unchanged
-UPPERDIR=/upper
-WORKDIR=/work
-LOWERDIR=/lower
-MOUNTPOINT=/merged
-fusermount3: option allow_other only allowed if 'user_allow_other' is set in /nix/store/mg0gkrvxyl640abb4v961b8ggrzn4vaq-fuse-3.2.6/etc/fuse.conf
-fuse-overlayfs: cannot mount: Operation not permitted
-```
+This makes sure the user doesn't have to call `UpdateRemotePlugins` manually for plugins installed through nix. A minor patch to neovim is necessary, but it should be harmless. See neovim/neovim#9413 for a discussion about the patch.
 
-It would be nice to find out where this fuse.conf is coming from.
+cc @Mic92 @rvolosatovs
 
-```
-       allow_other
-              This option overrides the security measure restricting  file  access  to  the  user
-              mounting the filesystem.  So all users (including root) can access the files.  This
-              option is by default only allowed to root, but this restriction can be removed with
-              a configuration option described in the previous section.
-```
+###### Things done
 
-This could be debated but my thought is that most fuse mounts are done within a directory that restricts read access to the mounting user (namely the user's home directory).
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53084
+base-commit: a26117593dfa034ea444ba9ac7ce38bb1ace4b97
