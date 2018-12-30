@@ -1,47 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: fcitx sogou pinyin
-Date: Sun, 30 Dec 2018 20:49:37 +0000
-Message-ID: <53085.c450585698@nixpkgs.nixlore.dev>
-In-Reply-To: <53085@nixpkgs.nixlore.dev>
-References: <53085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovim: generate remote plugin manifest
+Date: Sun, 30 Dec 2018 20:54:37 +0000
+Message-ID: <53084.rc244544930@nixpkgs.nixlore.dev>
+In-Reply-To: <53084.patch.ab22e8cc9c8f@nixpkgs.nixlore.dev>
+References: <53084@nixpkgs.nixlore.dev> <53084.patch.ab22e8cc9c8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53085#issuecomment-450585698
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53084#discussion_r244544930
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was trying this for a bit, see [here](https://github.com/NixOS/nixpkgs/compare/master...KiaraGrouwstra:sogou):
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -83,18 +82,29 @@ let
+> [...]
+> +        export NVIM_RPLUGIN_MANIFEST=$out/rplugin.vim
+> +        if ! $out/bin/nvim -N -u ${vimUtils.vimrcFile (configure // { customRC = ""; })} -i NONE -n -E -s +UpdateRemotePlugins +quit!; then
+> +          echo "Generating rplugin.vim failed!"
+> +          exit 1
+> +        fi
+> +        unset NVIM_RPLUGIN_MANIFEST
+> +
+> +        # this relys on a patched neovim, see
 
-```bash
-# build
-nix-env -f $NIXPKGS -i fcitx-sogoupinyin
-```
-
-I've managed to get through the install phase, though from there I imagine this should be added thru Nix like any other fcitx engine. In my inexperience with loading local package, I tried that like this:
-
-```nix
-{ config, pkgs, ... }:
-
-let
-  _pkgs = import /home/kiara/Desktop/nixpkgs {
-    config.allowUnfree = true;
-  };
-in
-{
-
-  i18n = {
-    inputMethod = {
-      enabled = "fcitx";
-      fcitx.engines = [
-        _pkgs.fcitx-engines.sogoupinyin
-      ];
-    };
-  };
-
-}
-```
-
-Unfortunately, that didn't work, erroring with:
-> error: The option value `i18n.inputMethod.fcitx.engines.[definition 1-entry 4]' in `/etc/nixos/profiles/os/kiara.nix' is not of type `package'.
+`relays`
