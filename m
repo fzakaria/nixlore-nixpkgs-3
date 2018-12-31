@@ -1,22 +1,15 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wings3d: 1.5.4 -> 2.2.1
-Date: Mon, 31 Dec 2018 01:29:18 +0000
-Message-ID: <53078.rc244550141@nixpkgs.nixlore.dev>
-In-Reply-To: <53078.patch.70a05bcfaab0@nixpkgs.nixlore.dev>
-References: <53078@nixpkgs.nixlore.dev> <53078.patch.70a05bcfaab0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rescuetime: 2.10.0.1322 -> 2.14.2.1
+Date: Mon, 31 Dec 2018 01:31:45 +0000
+Message-ID: <53068.merged.1546219905@nixpkgs.nixlore.dev>
+In-Reply-To: <53068@nixpkgs.nixlore.dev>
+References: <53068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53078#discussion_r244550141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53068
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9649,8 +9649,6 @@ in
->  
->    epoxy = callPackage ../development/libraries/epoxy {};
->  
-> -  esdl = callPackage ../development/libraries/esdl { };
-
-Why did you remove that?
+Merged into master as 35ee5cb001acc1cc98764a20c6681d9996c310df.
