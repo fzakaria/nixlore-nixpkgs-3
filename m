@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] sage: 8.4 -> 8.5
-Date: Sat, 29 Dec 2018 15:15:39 +0000
-Message-ID: <51039.merged.1546096539@nixpkgs.nixlore.dev>
-In-Reply-To: <51039@nixpkgs.nixlore.dev>
-References: <51039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia_x11: 410.78 -> 415.25
+Date: Mon, 31 Dec 2018 18:55:27 +0000
+Message-ID: <50861.c450680138@nixpkgs.nixlore.dev>
+In-Reply-To: <50861@nixpkgs.nixlore.dev>
+References: <50861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51039
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50861#issuecomment-450680138
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7abdacc4f2bef09629b86d2c7023d3b685a96aa5.
+Tested this PR and 4.20 builds now :+1:
