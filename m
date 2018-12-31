@@ -1,66 +1,33 @@
 From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimUtils: fix requiredPlugins
-Date: Mon, 31 Dec 2018 09:25:29 +0000
-Message-ID: <53113.patch.093cfde1e07e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] neovim: mark as broken for aarch64
+Date: Mon, 31 Dec 2018 09:25:30 +0000
+Message-ID: <53113.patch.d9d9ac989ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <53113@nixpkgs.nixlore.dev>
 References: <53113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53113/commits/093cfde1e07ee534456b51c120220d0c48b46e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53113/commits/d9d9ac989ab8a6bf9a89f951857fa83f45956baa
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I broke this in #52767 and didn't notice because I only tested with vim
-and `requiredPlugins` is only used by neovim. This would break setups
-that use string-plugins (like pathogen) with neovim.
+Has always been broken.
 ---
- pkgs/misc/vim-plugins/vim-utils.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ pkgs/applications/editors/neovim/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/misc/vim-plugins/vim-utils.nix b/pkgs/misc/vim-plugins/vim-utils.nix
-index 1d305cd5349f..61e89521c8c9 100644
---- a/pkgs/misc/vim-plugins/vim-utils.nix
-+++ b/pkgs/misc/vim-plugins/vim-utils.nix
-@@ -1,4 +1,4 @@
--{stdenv, vim, vimPlugins, vim_configurable, buildEnv, writeText, writeScriptBin
-+{stdenv, vim, vimPlugins, vim_configurable, neovim, buildEnv, writeText, writeScriptBin
- , nix-prefetch-hg, nix-prefetch-git }:
- 
- /*
-@@ -407,6 +407,7 @@ rec {
- 
-   inherit (import ./build-vim-plugin.nix { inherit stdenv rtpPath vim; }) buildVimPlugin buildVimPluginFrom2Nix;
- 
-+  # used to figure out which python dependencies etc. neovim needs
-   requiredPlugins = {
-     packages ? {},
-     givenKnownPlugins ? null,
-@@ -420,11 +421,11 @@ rec {
-                      if vam != null && vam ? knownPlugins then vam.knownPlugins else
-                      if pathogen != null && pathogen ? knownPlugins then pathogen.knownPlugins else
-                      vimPlugins;
--      pathogenNames = findDependenciesRecursively knownPlugins pathogen.pluginNames;
--      vamNames = findDependenciesRecursively knownPlugins (lib.concatMap vamDictToNames vam.pluginDictionaries);
--      names = (lib.optionals (pathogen != null) pathogenNames) ++
--              (lib.optionals (vam != null) vamNames);
--      nonNativePlugins = map (name: knownPlugins.${name}) names ++ (lib.optionals (plug != null) plug.plugins);
-+      pathogenPlugins = findDependenciesRecursively knownPlugins pathogen.pluginNames;
-+      vamPlugins = findDependenciesRecursively knownPlugins (lib.concatMap vamDictToNames vam.pluginDictionaries);
-+      nonNativePlugins = (lib.optionals (pathogen != null) pathogenPlugins)
-+                      ++ (lib.optionals (vam != null) vamPlugins)
-+                      ++ (lib.optionals (plug != null) plug.plugins);
-       nativePluginsConfigs = lib.attrsets.attrValues packages;
-       nativePlugins = lib.concatMap ({start?[], opt?[], knownPlugins?vimPlugins}: start++opt) nativePluginsConfigs;
-     in
-@@ -451,4 +452,9 @@ rec {
-     name = "vim-with-vim-addon-nix";
-     vimrcConfig.packages.myVimPackage.start = with vimPlugins; [ vim-nix ];
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 6690e4c9c1b9..26fc44cc6b11 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -86,6 +86,9 @@ let
+       license = with licenses; [ asl20 vim ];
+       maintainers = with maintainers; [ manveru garbas rvolosatovs ];
+       platforms   = platforms.unix;
++      # `lua: bad light userdata pointer`
++      # https://nix-cache.s3.amazonaws.com/log/9ahcb52905d9d417zsskjpc331iailpq-neovim-unwrapped-0.2.2.drv
++      broken = stdenv.isAarch64;
+     };
    };
-+
-+  # only neovim makes use of `requiredPlugins`, test this here
-+  test_nvim_with_vim_nix_using_pathogen = neovim.override {
-+    configure.pathogen.pluginNames = [ "vim-nix" ];
-+  };
- }
+ 
