@@ -1,40 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxmlb: 0.1.5 -> 0.1.6
-Date: Mon, 31 Dec 2018 04:17:47 +0000
-Message-ID: <53104.patch.fd42776622df@nixpkgs.nixlore.dev>
-In-Reply-To: <53104@nixpkgs.nixlore.dev>
-References: <53104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gobject-introspection: 1.58.2 -> 1.58.3
+Date: Mon, 31 Dec 2018 04:19:03 +0000
+Message-ID: <53105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53104/commits/fd42776622df0dcc618255584e237531484ec2a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53105
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxmlb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libxmlb/default.nix b/pkgs/development/libraries/libxmlb/default.nix
-index 201940f1705e..cce73ba89bcd 100644
---- a/pkgs/development/libraries/libxmlb/default.nix
-+++ b/pkgs/development/libraries/libxmlb/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   name = "libxmlb-${version}";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   outputs = [ "out" "lib" "dev" "devdoc" ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "hughsie";
-     repo = "libxmlb";
-     rev = version;
--    sha256 = "037j9fwkzsy3765gl2grkrmbxrfs67wlai213qbgsa5xn6fb8y68";
-+    sha256 = "194slg11lp2i8zvc4a3zkzshps7qglzmrabp5k0r92rampx4dbwa";
-   };
- 
-   nativeBuildInputs = [ meson ninja python3 pkgconfig gobject-introspection gtk-doc shared-mime-info docbook_xsl docbook_xml_dtd_43 ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53105
+base-commit: 8318c5d8cd236562c924021a99e3b6643e461765
