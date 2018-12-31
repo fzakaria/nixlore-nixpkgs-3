@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/munin: New options (and some bugfixes) for service configuration
-Date: Mon, 31 Dec 2018 12:36:55 +0000
-Message-ID: <51980.c450641288@nixpkgs.nixlore.dev>
-In-Reply-To: <51980@nixpkgs.nixlore.dev>
-References: <51980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_9_3: drop
+Date: Mon, 31 Dec 2018 14:41:13 +0000
+Message-ID: <52052.r188503015@nixpkgs.nixlore.dev>
+In-Reply-To: <52052@nixpkgs.nixlore.dev>
+References: <52052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51980#issuecomment-450641288
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52052#pullrequestreview-188503015
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.munin
+Approved.
+
+Sorry for missing this. Yes, this looks good to me too! I'll go ahead and rebase this myself.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
