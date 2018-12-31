@@ -1,27 +1,25 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
-Date: Mon, 31 Dec 2018 13:28:46 +0000
-Message-ID: <53123.rc244584773@nixpkgs.nixlore.dev>
-In-Reply-To: <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
-References: <53123@nixpkgs.nixlore.dev> <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
+Date: Mon, 31 Dec 2018 13:29:20 +0000
+Message-ID: <53123.rc244584821@nixpkgs.nixlore.dev>
+In-Reply-To: <53123.patch.f665828fa374@nixpkgs.nixlore.dev>
+References: <53123@nixpkgs.nixlore.dev> <53123.patch.f665828fa374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r244584773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r244584821
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +      suffix = "";
-> +    };
-> +    sha256 = "1fzi9d2gibh0wzwidyckzbywsxcsbckgsl05ryxlifxia77fhgyq";
-> +    inherit (darwin) CF configd;
-> +    inherit passthruFun;
-> +  };
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7951,22 +7951,13 @@ in
+>    python2Packages = python2.pkgs;
+>    python3Packages = python3.pkgs;
+>  
+> +  pythonInterpreters = callPackage ./../development/interpreters/python {};
+> +  inherit (pythonInterpreters) python35 python36 python37;
 > +
-> +#   pypy27 = callPackage ./pypy {
+>    python27 = callPackage ../development/interpreters/python/cpython/2.7 {
 
-pypy 2.7 and 3 are nearly identical so they can also be merged in a single expression
+Not sure yet whether also to merge 2.7 because that one has quite a bit more differences.
