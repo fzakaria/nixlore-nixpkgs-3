@@ -1,51 +1,58 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/70] xorg/xmessage: 1.0.4 -> 1.0.5
-Date: Mon, 31 Dec 2018 15:53:16 +0000
-Message-ID: <53127.patch.5240dd84ba37@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/70] xorg/xfs: 1.1.4 -> 1.2.0
+Date: Mon, 31 Dec 2018 15:53:17 +0000
+Message-ID: <53127.patch.4ce6b6514d53@nixpkgs.nixlore.dev>
 In-Reply-To: <53127@nixpkgs.nixlore.dev>
 References: <53127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/5240dd84ba373f04e668f3e682ba6b6a5cbab316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/4ce6b6514d538690af9ee8c43b33f28bb0085f45
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   | 10 +++++-----
+ pkgs/servers/x11/xorg/tarballs.list |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 4a94f5040dcb..33e08e6a4736 100644
+index 33e08e6a4736..c0ffbcd55592 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2406,11 +2406,11 @@ lib.makeScope newScope (self: with self; {
+@@ -2197,16 +2197,16 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = stdenv.lib.platforms.unix;
    }) {};
  
-   xmessage = callPackage ({ stdenv, pkgconfig, fetchurl, libXaw, libXt }: stdenv.mkDerivation {
--    name = "xmessage-1.0.4";
-+    name = "xmessage-1.0.5";
+-  xfs = callPackage ({ stdenv, pkgconfig, fetchurl, libXfont, xorgproto, xtrans }: stdenv.mkDerivation {
+-    name = "xfs-1.1.4";
++  xfs = callPackage ({ stdenv, pkgconfig, fetchurl, libXfont2, xorgproto, xtrans }: stdenv.mkDerivation {
++    name = "xfs-1.2.0";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/app/xmessage-1.0.4.tar.bz2;
--      sha256 = "0s5bjlpxnmh8sxx6nfg9m0nr32r1sr3irr71wsnv76s33i34ppxw";
-+      url = mirror://xorg/individual/app/xmessage-1.0.5.tar.bz2;
-+      sha256 = "0a90kfm0qz8cn2pbpqfyqrc5s9bfvvy14nj848ynvw56wy0zng9p";
+-      url = mirror://xorg/individual/app/xfs-1.1.4.tar.bz2;
+-      sha256 = "1ylz4r7adf567rnlbb52yi9x3qi4pyv954kkhm7ld4f0fkk7a2x4";
++      url = mirror://xorg/individual/app/xfs-1.2.0.tar.bz2;
++      sha256 = "0q4q4rbzx159sfn2n52y039fki6nc6a39qdfxa78yjc3aw8i48nv";
      };
      hardeningDisable = [ "bindnow" "relro" ];
      nativeBuildInputs = [ pkgconfig ];
+-    buildInputs = [ libXfont xorgproto xtrans ];
++    buildInputs = [ libXfont2 xorgproto xtrans ];
+     meta.platforms = stdenv.lib.platforms.unix;
+   }) {};
+ 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index ae6f601669bf..7a86316e9e40 100644
+index 7a86316e9e40..1e992ad7be24 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -46,7 +46,7 @@ mirror://xorg/individual/app/xlsatoms-1.1.2.tar.bz2
- mirror://xorg/individual/app/xlsclients-1.1.3.tar.bz2
- mirror://xorg/individual/app/xlsfonts-1.0.5.tar.bz2
- mirror://xorg/individual/app/xmag-1.0.6.tar.bz2
--mirror://xorg/individual/app/xmessage-1.0.4.tar.bz2
-+mirror://xorg/individual/app/xmessage-1.0.5.tar.bz2
- mirror://xorg/individual/app/xmodmap-1.0.9.tar.bz2
- mirror://xorg/individual/app/xpr-1.0.4.tar.bz2
- mirror://xorg/individual/app/xprop-1.2.2.tar.bz2
+@@ -31,7 +31,7 @@ mirror://xorg/individual/app/xdpyinfo-1.3.2.tar.bz2
+ mirror://xorg/individual/app/xdriinfo-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xev-1.2.2.tar.bz2
+ mirror://xorg/individual/app/xeyes-1.1.2.tar.bz2
+-mirror://xorg/individual/app/xfs-1.1.4.tar.bz2
++mirror://xorg/individual/app/xfs-1.2.0.tar.bz2
+ mirror://xorg/individual/app/xgamma-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xgc-1.0.5.tar.bz2
+ mirror://xorg/individual/app/xhost-1.0.7.tar.bz2
