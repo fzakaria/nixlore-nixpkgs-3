@@ -1,17 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: 7.3 -> 7.4
-Date: Mon, 31 Dec 2018 12:03:45 +0000
-Message-ID: <53057.c450638320@nixpkgs.nixlore.dev>
-In-Reply-To: <53057@nixpkgs.nixlore.dev>
-References: <53057@nixpkgs.nixlore.dev>
+Subject: haskellPackages.dates missing dependence
+Date: Mon, 31 Dec 2018 12:04:55 +0000
+Message-ID: <53118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53057#issuecomment-450638320
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53118
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the build you linked is green
+## Issue description
+```
+Setup: Encountered missing dependencies:
+base >=4.9 && <4.12
+```
+### Steps to reproduce
+```
+nix-build -A haskellPackages.dates
+```
+## Technical details
 
-Uh, no, I posted a wrong link.  (My clipboard workflow is flaky.)  [This one](https://hydra.nixos.org/build/86525659), also edited above; I did reproduce it reliably.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.20.0, NixOS, 19.03pre164715.201d739b0ff (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre164715.201d739b0ff"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53118
