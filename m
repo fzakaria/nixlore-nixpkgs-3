@@ -1,40 +1,48 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 67/70] edid-decode: 2017-09-18 -> 2018-12-06
-Date: Mon, 31 Dec 2018 15:54:01 +0000
-Message-ID: <53127.patch.efcd0a42d67b@nixpkgs.nixlore.dev>
+Subject: [PATCH 68/70] xorg/xorgserver: 1.19.6 -> 1.20.3
+Date: Mon, 31 Dec 2018 15:54:02 +0000
+Message-ID: <53127.patch.84abaa15fddd@nixpkgs.nixlore.dev>
 In-Reply-To: <53127@nixpkgs.nixlore.dev>
 References: <53127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/efcd0a42d67b3b6d17a5e7f92efc813a1a4e0d85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/84abaa15fdddc309671cbd4999f8437257651929
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/edid-decode/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/edid-decode/default.nix b/pkgs/tools/misc/edid-decode/default.nix
-index 246898a72317..5eb4055d5b96 100644
---- a/pkgs/tools/misc/edid-decode/default.nix
-+++ b/pkgs/tools/misc/edid-decode/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchgit }:
- let
--  version = "2017-09-18";
-+  version = "2018-12-06";
- in stdenv.mkDerivation rec {
-   name = "edid-decode-unstable-${version}";
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 34b34911941c..2f881d7f8f88 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2627,11 +2627,11 @@ lib.makeScope newScope (self: with self; {
+   }) {};
  
-   src = fetchgit {
--    url = "git://anongit.freedesktop.org/xorg/app/edid-decode";
--    rev = "f56f329ed23a25d002352dedba1e8f092a47286f";
--    sha256 = "1qzaq342dsdid0d99y7kj60p6bzgp2zjsmspyckddc68mmz4cs9n";
-+    url = "git://linuxtv.org/edid-decode.git";
-+    rev = "6def7bc83dfb0338632e06a8b14c93faa6af8879";
-+    sha256 = "0v6d6jy309pb02l377l0fpmgfsvcpiqc5bvyrli34v413mhq6p15";
-   };
- 
-   installPhase = ''
+   xorgserver = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, openssl, libX11, libXau, libXaw, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, libXmu, libXpm, libXrender, libXres, libXt }: stdenv.mkDerivation {
+-    name = "xorg-server-1.19.6";
++    name = "xorg-server-1.20.3";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = mirror://xorg/individual/xserver/xorg-server-1.19.6.tar.bz2;
+-      sha256 = "15y13ihgkggmly5s07vzvpn35gzx1w0hrkbnlcvcy05h3lpm0cm7";
++      url = mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2;
++      sha256 = "1ph1j8gy5cazsq05krq9kppjx5v1sl75pbdka8ibxb1cq5kf8g0v";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index f2eaab9c2671..50a250e5ced0 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -212,4 +212,4 @@ mirror://xorg/individual/util/lndir-1.0.3.tar.bz2
+ mirror://xorg/individual/util/makedepend-1.0.5.tar.bz2
+ mirror://xorg/individual/util/util-macros-1.19.2.tar.bz2
+ mirror://xorg/individual/util/xorg-cf-files-1.0.6.tar.bz2
+-mirror://xorg/individual/xserver/xorg-server-1.19.6.tar.bz2
++mirror://xorg/individual/xserver/xorg-server-1.20.3.tar.bz2
