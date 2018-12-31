@@ -1,41 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pysnmp: add missing dep on pycryptodome, fix build
-Date: Mon, 31 Dec 2018 04:15:07 +0000
-Message-ID: <53103.patch.d1d5c3098c34@nixpkgs.nixlore.dev>
-In-Reply-To: <53103@nixpkgs.nixlore.dev>
-References: <53103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxmlb: 0.1.5 -> 0.1.6
+Date: Mon, 31 Dec 2018 04:17:46 +0000
+Message-ID: <53104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53103/commits/d1d5c3098c345540ca7078ff3f3cd18795174cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53104
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pycrypto is no longer needed, so remove.
----
- pkgs/development/python-modules/pysnmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pysnmp/default.nix b/pkgs/development/python-modules/pysnmp/default.nix
-index d2a47cfbca48..d5363a8c4c26 100644
---- a/pkgs/development/python-modules/pysnmp/default.nix
-+++ b/pkgs/development/python-modules/pysnmp/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , pyasn1
--, pycrypto
-+, pycryptodomex
- , pysmi
- }:
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   # NameError: name 'mibBuilder' is not defined
-   doCheck = false;
- 
--  propagatedBuildInputs = [ pyasn1 pycrypto pysmi ];
-+  propagatedBuildInputs = [ pyasn1 pycryptodomex pysmi ];
- 
-   meta = with stdenv.lib; {
-     homepage = http://pysnmp.sf.net;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53104
+base-commit: 9425ac32027e81c390b76f7e99bd11cd027123ca
