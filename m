@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimUtils: fix requiredPlugins
-Date: Mon, 31 Dec 2018 10:45:41 +0000
-Message-ID: <53113.merged.1546253141@nixpkgs.nixlore.dev>
-In-Reply-To: <53113@nixpkgs.nixlore.dev>
-References: <53113@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Tracker: no miners
+Date: Mon, 31 Dec 2018 10:54:03 +0000
+Message-ID: <53110.c450632471@nixpkgs.nixlore.dev>
+In-Reply-To: <53110@nixpkgs.nixlore.dev>
+References: <53110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53113
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53110#issuecomment-450632471
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42575040fc64c1f5560c1cd1d1fdf0fd5e5d4b49.
+IIRC, the miners are picked up from `XDG_DATA_DIRS`, and we cannot add them to tracker because that would cause a dependency cycle. Maybe we could add the miners to pathsToLink in the tracker module.
