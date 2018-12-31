@@ -1,19 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable broken by missing `pname` attribute in vim-plugins
-Date: Mon, 31 Dec 2018 12:00:57 +0000
-Message-ID: <53112.c450638056@nixpkgs.nixlore.dev>
-In-Reply-To: <53112@nixpkgs.nixlore.dev>
-References: <53112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: 7.3 -> 7.4
+Date: Mon, 31 Dec 2018 12:03:45 +0000
+Message-ID: <53057.c450638320@nixpkgs.nixlore.dev>
+In-Reply-To: <53057@nixpkgs.nixlore.dev>
+References: <53057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53112#issuecomment-450638056
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53057#issuecomment-450638320
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I have the same problem, and #53113 did not solve the problem.
+> the build you linked is green
 
-It turns out that I was using `pkgs.vimUtils.buildVimPluginFrom2Nix` to define some custom vim plugins (which nixpkgs don't have). I did not define the `pname` attribute in those plugin's derivation, and at the same time https://github.com/timokau/nixpkgs/blob/d9d9ac989ab8a6bf9a89f951857fa83f45956baa/pkgs/misc/vim-plugins/vim-utils.nix#L172 tries to access the `pname` attribute.
-
-Maybe you should not assume that `pname` is always in plugin derivation's attribute?
+Uh, no, I posted a wrong link.  (My clipboard workflow is flaky.)  [This one](https://hydra.nixos.org/build/86525659), also edited above; I did reproduce it reliably.
