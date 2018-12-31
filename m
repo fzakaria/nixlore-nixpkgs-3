@@ -1,26 +1,19 @@
-From: "tex" <tex@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wings3d: 1.5.4 -> 2.2.1
-Date: Mon, 31 Dec 2018 15:14:01 +0000
-Message-ID: <53078.rc244593160@nixpkgs.nixlore.dev>
-In-Reply-To: <53078.rc244550141@nixpkgs.nixlore.dev>
-References: <53078@nixpkgs.nixlore.dev> <53078.rc244550141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: init at 4.0.0 !
+Date: Mon, 31 Dec 2018 15:17:06 +0000
+Message-ID: <53106.r188506509@nixpkgs.nixlore.dev>
+In-Reply-To: <53106@nixpkgs.nixlore.dev>
+References: <53106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53078#discussion_r244593160
-X-GitHub-Login: tex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53106#pullrequestreview-188506509
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -9649,8 +9649,6 @@ in
->  
->    epoxy = callPackage ../development/libraries/epoxy {};
->  
-> -  esdl = callPackage ../development/libraries/esdl { };
+Approved.
 
-I do not know where to put the throw and what to show as error.
+LGTM, works just fine for me :)
 
-If anyone is refereing to this package then he finds that it was removed and knows he needs to get it from older version. What is generally strategy about removing packages from NixPkgs?
-
-The Esdl has last been touched ~6 years ago... only supports prehistoric version of SDL and Erlang.
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
