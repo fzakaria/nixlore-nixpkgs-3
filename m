@@ -1,38 +1,35 @@
-From: "mrVanDalo" <mrVanDalo@users.noreply.github.com>
+From: "jnsaff" <jnsaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry PI improvments
-Date: Sun, 30 Dec 2018 23:56:21 +0000
-Message-ID: <53096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-lambda-builders: init at 0.0.5
+Date: Mon, 31 Dec 2018 00:04:04 +0000
+Message-ID: <53097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53096
-X-GitHub-Login: mrVanDalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53097
+X-GitHub-Login: jnsaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Idea description
+###### Motivation for this change
 
-On the 35c3 I installed NixOS the first time on a Raspberry PI 3.
-It is quite good documented on the nixos.wiki, but it bothered me
-to need a keyboard + Monitor OR an UART-USB adapter, just to run `nixos-rebuild switch` right after booting the system.
+Add aws-lamda-builders python package that is needed for the upgrade of aws-sam-cli
 
-Ideally I would like to just create a `img` on my NixOS machine,
-`dd` it to a SD-Card and the Raspberry PI starts working right the first time I start the image.
-But this is not possible (yet). 
+###### Things done
 
-A pleasant workaround would be : 
-I `dd` the current image to an SD-Card and mount the root partition right after that, to copy
-my configuration to `/etc/nixos/`. When done and the SD-Card is placed in the Raspberry the first thing the PI is doing is to run `nixos-rebuild switch` by a systemd service (maybe write the logs with a timestamp also to `/etc/nixos` for debugging).
-
-This way we can configure an Image without the hassle of additional gear.
-The first thing most of us after starting the PI is to run `nixos-rebuild switch`, but manually.
-I think that more than 90% us (using a raspberry PI) would benefit from that (small) change.
-
-I choose to use this github Issue because I couldn't figure our which channels are best to reach @dezgeg who seem to our ARM specialist. 
-
-I would create a pull-request (I don't think it is hard to create a `systemd` service which does what I described), but it would be nice to get some feedback first.
-
-Happy New Year.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53096
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53097
+base-commit: c31c0558ddad7161a4025117694197264cda9750
