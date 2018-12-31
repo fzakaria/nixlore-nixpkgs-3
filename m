@@ -1,40 +1,39 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobject-introspection: 1.58.2 -> 1.58.3
-Date: Mon, 31 Dec 2018 04:19:04 +0000
-Message-ID: <53105.patch.21e32e803d88@nixpkgs.nixlore.dev>
-In-Reply-To: <53105@nixpkgs.nixlore.dev>
-References: <53105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fractal: init at 4.0.0 !
+Date: Mon, 31 Dec 2018 04:48:13 +0000
+Message-ID: <53106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53105/commits/21e32e803d88d7cc82471d5dd313d3e1db1a2d1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53106
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gobject-introspection/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Matrix chat app.
 
-diff --git a/pkgs/development/libraries/gobject-introspection/default.nix b/pkgs/development/libraries/gobject-introspection/default.nix
-index e1acf0e5d2cf..c00b5eca300b 100644
---- a/pkgs/development/libraries/gobject-introspection/default.nix
-+++ b/pkgs/development/libraries/gobject-introspection/default.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "gobject-introspection";
--  version = "1.58.2";
-+  version = "1.58.3";
- in
- with stdenv.lib;
- stdenv.mkDerivation rec {
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${stdenv.lib.versions.majorMinor version}/${name}.tar.xz";
--    sha256 = "1a7dw9d4kqi0skyygc2bhdvzipc0kjfy3x5q856cmxws8mlhypia";
-+    sha256 = "1j63rll0s608s0v4kqxkjapkpf46l069mlahzh8wykclplmn6nq2";
-   };
- 
-   outputs = [ "out" "dev" "man" ];
+###### Motivation for this change
+
+Enjoy! My favorite native matrix app by FAR!
+
+Closes #47486.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53106
+base-commit: 9425ac32027e81c390b76f7e99bd11cd027123ca
