@@ -1,430 +1,223 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Python: improve cross-compilation
-Date: Mon, 31 Dec 2018 13:20:49 +0000
-Message-ID: <53123.patch.f665828fa374@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Python: drop `python.majorVersion`
+Date: Mon, 31 Dec 2018 13:20:50 +0000
+Message-ID: <53123.patch.0a2caa41fe0d@nixpkgs.nixlore.dev>
 In-Reply-To: <53123@nixpkgs.nixlore.dev>
 References: <53123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123/commits/f665828fa374580f4b2fd725761d23e18f55e526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123/commits/0a2caa41fe0da9e5c36f47994594650f00e1d111
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changeset allows for cross-compilation of Python packages. Packages
-built with buildPythonPackage are not allowed to refer to the build
-machine. Executables that have shebangs will refer to the host.
----
- .../python/build-python-package-common.nix    |  5 ++--
- .../build-python-package-setuptools.nix       | 11 ++++---
- .../python/build-python-package.nix           |  5 ++--
- .../python/cpython/2.7/default.nix            |  3 ++
- .../interpreters/python/cpython/default.nix   | 29 ++++++++++++++-----
- .../interpreters/python/default.nix           |  7 ++---
- .../python/mk-python-derivation.nix           |  7 +++--
- .../interpreters/python/wrap-python.nix       |  3 +-
- pkgs/development/interpreters/python/wrap.sh  | 12 ++++++--
- .../python-modules/cypari2/default.nix        |  7 ++---
- .../python-modules/pyyaml/default.nix         |  4 ++-
- .../python-modules/setuptools/default.nix     | 11 +++++--
- pkgs/top-level/all-packages.nix               |  3 +-
- pkgs/top-level/python-packages.nix            |  2 --
- 14 files changed, 68 insertions(+), 41 deletions(-)
+Drop `python.majorVersion`. For Python language version, use `python.pythonVersion`.
+For implementation version, use `python.sourceVersion`.
 
-diff --git a/pkgs/development/interpreters/python/build-python-package-common.nix b/pkgs/development/interpreters/python/build-python-package-common.nix
-index 2b383fe985d1..0f8e088d434a 100644
---- a/pkgs/development/interpreters/python/build-python-package-common.nix
-+++ b/pkgs/development/interpreters/python/build-python-package-common.nix
-@@ -1,7 +1,6 @@
- # This function provides generic bits to install a Python wheel.
- 
- { python
--, bootstrapped-pip
- }:
- 
- { buildInputs ? []
-@@ -10,7 +9,7 @@
- , ... } @ attrs:
- 
- attrs // {
--  buildInputs = buildInputs ++ [ bootstrapped-pip ];
-+  buildInputs = buildInputs ++ [ python.pythonForBuild.pkgs.bootstrapped-pip ];
- 
-   configurePhase = attrs.configurePhase or ''
-     runHook preConfigure
-@@ -24,7 +23,7 @@ attrs // {
-     export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
- 
-     pushd dist
--    ${bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags} --build tmpbuild
-+    ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags} --build tmpbuild
-     popd
- 
-     runHook postInstall
-diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-index bc512357acd5..4c66fdec5f6b 100644
---- a/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-+++ b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-@@ -2,7 +2,6 @@
- 
- { lib
- , python
--, bootstrapped-pip
- }:
- 
- {
-@@ -26,13 +25,13 @@ in attrs // {
-   buildPhase = attrs.buildPhase or ''
-     runHook preBuild
-     cp ${setuppy} nix_run_setup
--    ${python.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
-+    ${python.pythonForBuild.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
-     runHook postBuild
+Some expressions were broken. Those that were identified were fixed.
+
+fixup major
+---
+ pkgs/applications/audio/ingen/default.nix              |  2 +-
+ pkgs/applications/misc/blender/default.nix             | 10 +++++-----
+ .../instant-messengers/profanity/default.nix           |  2 +-
+ pkgs/applications/science/misc/golly/beta.nix          |  4 ++--
+ pkgs/applications/science/misc/golly/default.nix       |  5 ++---
+ pkgs/development/interpreters/python/default.nix       |  2 --
+ .../libraries/physics/geant4/g4py/default.nix          |  2 +-
+ pkgs/development/python-modules/tensorflow/bin.nix     |  2 +-
+ pkgs/tools/misc/calamares/default.nix                  |  4 ++--
+ pkgs/tools/networking/unbound/python.nix               |  6 +++---
+ 10 files changed, 18 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/applications/audio/ingen/default.nix b/pkgs/applications/audio/ingen/default.nix
+index e10a25b89174..1e249b51fb76 100644
+--- a/pkgs/applications/audio/ingen/default.nix
++++ b/pkgs/applications/audio/ingen/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation  rec {
+     for program in ingenams ingenish
+     do
+       wrapProgram $out/bin/$program \
+-        --prefix PYTHONPATH : $out/lib/python${python.majorVersion}/site-packages:$PYTHONPATH
++        --prefix PYTHONPATH : $out/${python.sitePackages}:$PYTHONPATH
+     done
    '';
  
-   installCheckPhase = attrs.checkPhase or ''
-     runHook preCheck
--    ${python.interpreter} nix_run_setup test
-+    ${python.pythonForBuild.interpreter} nix_run_setup test
-     runHook postCheck
-   '';
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index b9d4b83e4f1f..340c08a958e1 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -51,10 +51,10 @@ stdenv.mkDerivation rec {
+       "-DWITH_SYSTEM_OPENJPEG=ON"
+       "-DWITH_PLAYER=ON"
+       "-DWITH_OPENSUBDIV=ON"
+-      "-DPYTHON_LIBRARY=python${python.majorVersion}m"
++      "-DPYTHON_LIBRARY=${python.libPrefix}"
+       "-DPYTHON_LIBPATH=${python}/lib"
+-      "-DPYTHON_INCLUDE_DIR=${python}/include/python${python.majorVersion}m"
+-      "-DPYTHON_VERSION=${python.majorVersion}"
++      "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}"
++      "-DPYTHON_VERSION=${python.pythonVersion}"
+       "-DWITH_PYTHON_INSTALL=OFF"
+       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
+     ]
+@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
+       ]
+     ++ optional colladaSupport "-DWITH_OPENCOLLADA=ON";
  
-@@ -47,9 +46,9 @@ in attrs // {
-     if test -e setup.py; then
-       tmp_path=$(mktemp -d)
-       export PATH="$tmp_path/bin:$PATH"
--      export PYTHONPATH="$tmp_path/${python.sitePackages}:$PYTHONPATH"
--      mkdir -p $tmp_path/${python.sitePackages}
--      ${bootstrapped-pip}/bin/pip install -e . --prefix $tmp_path >&2
-+      export PYTHONPATH="$tmp_path/${python.pythonForBuild.sitePackages}:$PYTHONPATH"
-+      mkdir -p $tmp_path/${python.pythonForBuild.sitePackages}
-+      ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install -e . --prefix $tmp_path >&2
-     fi
-     ${postShellHook}
-   '';
-diff --git a/pkgs/development/interpreters/python/build-python-package.nix b/pkgs/development/interpreters/python/build-python-package.nix
-index 391086a662ec..b664cf0b14f4 100644
---- a/pkgs/development/interpreters/python/build-python-package.nix
-+++ b/pkgs/development/interpreters/python/build-python-package.nix
-@@ -10,17 +10,16 @@
- , ensureNewerSourcesForZipFilesHook
- , toPythonModule
- , namePrefix
--, bootstrapped-pip
- , flit
- , writeScript
- , update-python-libraries
+-  NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR -I${python}/include/${python.libPrefix}m";
++  NIX_CFLAGS_COMPILE = "-I${ilmbase.dev}/include/OpenEXR -I${python}/include/${python.libPrefix}";
+ 
+   # Since some dependencies are built with gcc 6, we need gcc 6's
+   # libstdc++ in our RPATH. Sigh.
+@@ -77,7 +77,7 @@ stdenv.mkDerivation rec {
+   postInstall = optionalString enableNumpy
+     ''
+       wrapProgram $out/bin/blender \
+-        --prefix PYTHONPATH : ${pythonPackages.numpy}/lib/python${python.majorVersion}/site-packages
++        --prefix PYTHONPATH : ${pythonPackages.numpy}/${python.sitePackages}
+     '';
+ 
+   meta = with stdenv.lib; {
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+index 327b02b23526..cf852ada369f 100644
+--- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     ++ optionals pythonPluginSupport [ "-I${python}/include/${python.libPrefix}" ];
+ 
+   LDFLAGS = [ ]
+-    ++ optionals pythonPluginSupport [ "-L${python}/lib" "-lpython${python.majorVersion}m" ];
++    ++ optionals pythonPluginSupport [ "-L${python}/lib" "-l${python.libPrefix}" ];
+ 
+   meta = {
+     description = "A console based XMPP client";
+diff --git a/pkgs/applications/science/misc/golly/beta.nix b/pkgs/applications/science/misc/golly/beta.nix
+index 83b9c5a04a19..6f11caf4d9ab 100644
+--- a/pkgs/applications/science/misc/golly/beta.nix
++++ b/pkgs/applications/science/misc/golly/beta.nix
+@@ -4,7 +4,7 @@
  }:
  
- let
--  setuptools-specific = import ./build-python-package-setuptools.nix { inherit lib python bootstrapped-pip; };
-+  setuptools-specific = import ./build-python-package-setuptools.nix { inherit lib python; };
-   flit-specific = import ./build-python-package-flit.nix { inherit python flit; };
-   wheel-specific = import ./build-python-package-wheel.nix { };
--  common = import ./build-python-package-common.nix { inherit python bootstrapped-pip; };
-+  common = import ./build-python-package-common.nix { inherit python; };
-   mkPythonDerivation = import ./mk-python-derivation.nix {
-     inherit lib config python wrapPython setuptools unzip ensureNewerSourcesForZipFilesHook;
-     inherit toPythonModule namePrefix writeScript update-python-libraries;
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 23b88b168b5b..249c4ac9cf79 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -32,6 +32,9 @@ assert x11Support -> tcl != null
- with stdenv.lib;
- 
- let
-+
-+  pythonForBuild = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
-+
-   passthru = passthruFun rec {
-     inherit self sourceVersion packageOverrides;
-     implementation = "cpython";
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 0d1794f04fab..6e738a598dc4 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -21,6 +21,7 @@
- , sourceVersion
- , sha256
- , passthruFun
-+, bash
- }:
- 
- assert x11Support -> tcl != null
-@@ -46,7 +47,8 @@ let
-   nativeBuildInputs = [
-     nukeReferences
-   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--    buildPackages.stdenv.cc crossPython
-+    buildPackages.stdenv.cc
-+    pythonForBuild
+ stdenv.mkDerivation rec {
+-  name = "golly-${version}";
++  pname = "golly";
+   version = "2.8.99.2.20161122";
+   #src = fetchurl {
+   #  url="mirror://sourceforge/project/golly/golly/golly-2.8/golly-2.8-src.tar.gz";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   makeFlags=[
+     "AM_LDFLAGS="
    ];
+-  NIX_LDFLAGS="-lpython${python2.majorVersion} -lperl";
++  NIX_LDFLAGS="-l${python2.libPrefix} -lperl";
+   preConfigure=''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -L$(dirname "$(find ${perl} -name libperl.so)")"
+     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE
+diff --git a/pkgs/applications/science/misc/golly/default.nix b/pkgs/applications/science/misc/golly/default.nix
+index cfa4dca4b0de..74fa4cc02ed5 100644
+--- a/pkgs/applications/science/misc/golly/default.nix
++++ b/pkgs/applications/science/misc/golly/default.nix
+@@ -1,8 +1,7 @@
+ {stdenv, fetchurl, wxGTK, perl, python2, zlib, libGLU_combined, libX11}:
+ stdenv.mkDerivation rec {
+-  baseName="golly";
++  pname = "golly";
+   version = "3.2";
+-  name="${baseName}-${version}";
  
-   buildInputs = filter (p: p != null) [
-@@ -56,11 +58,11 @@ let
- 
-   hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
- 
--  crossPython = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
-+  pythonForBuild = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
- 
--  pythonForBuild = if stdenv.hostPlatform == stdenv.buildPlatform then
-+  pythonForBuildInterpreter = if stdenv.hostPlatform == stdenv.buildPlatform then
-     "$out/bin/python"
--  else crossPython.interpreter;
-+  else pythonForBuild.interpreter;
- 
- in with passthru; stdenv.mkDerivation {
-   pname = "python3";
-@@ -215,14 +217,25 @@ in with passthru; stdenv.mkDerivation {
-     # We rebuild three times, once for each optimization level
-     # Python 3.7 implements PEP 552, introducing support for deterministic bytecode.
-     # This is automatically used when `SOURCE_DATE_EPOCH` is set.
--    find $out -name "*.py" | ${pythonForBuild}     -m compileall -q -f -x "lib2to3" -i -
--    find $out -name "*.py" | ${pythonForBuild} -O  -m compileall -q -f -x "lib2to3" -i -
--    find $out -name "*.py" | ${pythonForBuild} -OO -m compileall -q -f -x "lib2to3" -i -
-+    find $out -name "*.py" | ${pythonForBuildInterpreter}     -m compileall -q -f -x "lib2to3" -i -
-+    find $out -name "*.py" | ${pythonForBuildInterpreter} -O  -m compileall -q -f -x "lib2to3" -i -
-+    find $out -name "*.py" | ${pythonForBuildInterpreter} -OO -m compileall -q -f -x "lib2to3" -i -
-+  '';
-+
-+  preFixup = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-+    # Ensure patch-shebangs uses shebangs of host interpreter.
-+    export PATH=${stdenv.lib.makeBinPath [ "$out" bash ]}:$PATH
-   '';
- 
-   # Enforce that we don't have references to the OpenSSL -dev package, which we
-   # explicitly specify in our configure flags above.
--  disallowedReferences = [ openssl.dev ];
-+  disallowedReferences = [
-+    openssl.dev
-+  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+    # Ensure we don't have references to build-time packages.
-+    # These typically end up in shebangs.
-+    pythonForBuild buildPackages.bash
-+  ];
- 
-   inherit passthru;
- 
+   src = fetchurl {
+     sha256 = "0cg9mbwmf4q6qxhqlnzrxh9y047banxdb8pd3hgj3smmja2zf0jd";
+@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
+   makeFlags=[
+     "AM_LDFLAGS="
+   ];
+-  NIX_LDFLAGS="-lpython${python2.majorVersion} -lperl";
++  NIX_LDFLAGS="-l${python2.libPrefix} -lperl";
+   preConfigure=''
+     export NIX_LDFLAGS="$NIX_LDFLAGS -L$(dirname "$(find ${perl} -name libperl.so)")"
+     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 877bf647d269..786ae76c1dd0 100644
+index 786ae76c1dd0..b45dc55390c9 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -21,7 +21,6 @@ with pkgs;
-         overrides = packageOverrides;
-       };
-     in rec {
--        sitePackages = "lib/${libPrefix}/site-packages";
-         isPy27 = pythonVersion == "2.7";
-         isPy33 = pythonVersion == "3.3"; # TODO: remove
-         isPy34 = pythonVersion == "3.4"; # TODO: remove
-@@ -35,7 +34,7 @@ with pkgs;
-         withPackages = import ./with-packages.nix { inherit buildEnv pythonPackages;};
-         pkgs = pythonPackages;
-         interpreter = "${self}/bin/${executable}";
--        inherit executable implementation libPrefix pythonVersion;
-+        inherit executable implementation libPrefix pythonVersion sitePackages;
-         inherit sourceVersion;
+@@ -39,8 +39,6 @@ with pkgs;
          pythonAtLeast = lib.versionAtLeast pythonVersion;
          pythonOlder = lib.versionOlder pythonVersion;
-@@ -112,8 +111,8 @@ in {
-     inherit passthruFun;
+         inherit pythonForBuild;
+-
+-        majorVersion = pythonVersion; # Backwards compatibility. Should be dropped.
    };
  
--  pypy3 = callPackage ./pypy {
--    self = pypy3;
-+  pypy35 = callPackage ./pypy {
-+    self = pypy35;
-     sourceVersion = {
-       major = "6";
-       minor = "0";
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index b9a6835908f9..7718bdfde5d3 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -77,7 +77,7 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
+ in {
+diff --git a/pkgs/development/libraries/physics/geant4/g4py/default.nix b/pkgs/development/libraries/physics/geant4/g4py/default.nix
+index 551d61af3ada..f28f0fd64203 100644
+--- a/pkgs/development/libraries/physics/geant4/g4py/default.nix
++++ b/pkgs/development/libraries/physics/geant4/g4py/default.nix
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   preConfigure = ''
+     # Fix for boost 1.67+
+     substituteInPlace CMakeLists.txt \
+-    --replace "find_package(Boost)" "find_package(Boost 1.40 REQUIRED COMPONENTS python${builtins.replaceStrings ["."] [""] python.majorVersion})"
++    --replace "find_package(Boost)" "find_package(Boost 1.40 REQUIRED COMPONENTS python${builtins.replaceStrings ["."] [""] python.pythonVersion})"
+     for f in `find . -name CMakeLists.txt`; do
+       substituteInPlace "$f" \
+         --replace "boost_python" "\''${Boost_LIBRARIES}"
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index b925b74e03b5..90f8c9e6e302 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -45,7 +45,7 @@ in buildPythonPackage rec {
+   format = "wheel";
  
-   buildInputs = [ wrapPython ]
-     ++ lib.optional (lib.hasSuffix "zip" (attrs.src.name or "")) unzip
--    ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
-+#     ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
-     ++ buildInputs
-     ++ pythonPath;
+   src = let
+-    pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) "${python.majorVersion}";
++    pyVerNoDot = lib.strings.stringAsChars (x: if x == "." then "" else x) "${python.pythonVersion}";
+     pyver = if stdenv.isDarwin then builtins.substring 0 1 pyVerNoDot else pyVerNoDot;
+     platform = if stdenv.isDarwin then "mac" else "linux";
+     unit = if cudaSupport then "gpu" else "cpu";
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index c799b08bd446..edc6a2e46437 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = false;
  
-@@ -100,9 +100,12 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
-     # Check if we have two packages with the same name in the closure and fail.
-     # If this happens, something went wrong with the dependencies specs.
-     # Intentionally kept in a subdirectory, see catch_conflicts/README.md.
--    ${python.interpreter} ${./catch_conflicts}/catch_conflicts.py
-+    ${python.pythonForBuild.interpreter} ${./catch_conflicts}/catch_conflicts.py
-   '' + attrs.postFixup or '''';
+   cmakeFlags = [
+-    "-DPYTHON_LIBRARY=${python}/lib/libpython${python.majorVersion}m.so"
+-    "-DPYTHON_INCLUDE_DIR=${python}/include/python${python.majorVersion}m"
++    "-DPYTHON_LIBRARY=${python}/lib/lib${python.libPrefix}.so"
++    "-DPYTHON_INCLUDE_DIR=${python}/include/${python.libPrefix}"
+     "-DCMAKE_VERBOSE_MAKEFILE=True"
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DWITH_PYTHONQT:BOOL=ON"
+diff --git a/pkgs/tools/networking/unbound/python.nix b/pkgs/tools/networking/unbound/python.nix
+index 67e6f2e9c43f..c20169d39135 100644
+--- a/pkgs/tools/networking/unbound/python.nix
++++ b/pkgs/tools/networking/unbound/python.nix
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+     --replace "\$(LIBTOOL) --mode=install cp _unbound.la" "cp _unbound.la"
+     '';
  
-+  # Python packages built through cross-compilation are always for the host platform.
-+  disallowedReferences = lib.optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [ python.pythonForBuild ];
-+
-   meta = {
-     # default to python's platforms
-     platforms = python.meta.platforms;
-diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
-index 4ff0a62d7fbd..6a19a2152419 100644
---- a/pkgs/development/interpreters/python/wrap-python.nix
-+++ b/pkgs/development/interpreters/python/wrap-python.nix
-@@ -9,7 +9,8 @@ makeSetupHook {
-       deps = makeWrapper;
-       substitutions.sitePackages = python.sitePackages;
-       substitutions.executable = python.interpreter;
--      substitutions.python = python;
-+      substitutions.python = python.pythonForBuild;
-+      substitutions.pythonHost = python;
-       substitutions.magicalSedExpression = let
-         # Looks weird? Of course, it's between single quoted shell strings.
-         # NOTE: Order DOES matter here, so single character quotes need to be
-diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-index 6fa8c316a17d..b2d65422db45 100644
---- a/pkgs/development/interpreters/python/wrap.sh
-+++ b/pkgs/development/interpreters/python/wrap.sh
-@@ -16,8 +16,8 @@ buildPythonPath() {
-     declare -A pythonPathsSeen=()
-     program_PYTHONPATH=
-     program_PATH=
--    pythonPathsSeen["@python@"]=1
--    addToSearchPath program_PATH @python@/bin
-+    pythonPathsSeen["@pythonHost@"]=1
-+    addToSearchPath program_PATH @pythonHost@/bin
-     for path in $pythonPath; do
-         _addToPythonPath $path
-     done
-@@ -53,7 +53,13 @@ wrapPythonProgramsIn() {
-             # Strip suffix, like "3" or "2.7m" -- we don't have any choice on which
-             # Python to use besides one with this hook anyway.
-             if head -n1 "$f" | grep -q '#!.*/env.*\(python\|pypy\)'; then
--                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#! @executable@^"
-+                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#!@executable@^"
-+            fi
-+
-+            if head -n1 "$f" | grep -q '#!.*'; then
-+                # Cross-compilation hack: ensure shebangs are for the host
-+                echo "Rewriting $(head -n 1 $f) to #!@pythonHost@"
-+                sed -i "$f" -e "1 s^#!@python@^#!@pythonHost@^"
-             fi
+-  preConfigure = "export PYTHON_VERSION=${python.majorVersion}";
++  preConfigure = "export PYTHON_VERSION=${python.pythonVersion}";
  
-             # catch /python and /.python-wrapped
-diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
-index a77e98dae4c8..09326ad1a0bc 100644
---- a/pkgs/development/python-modules/cypari2/default.nix
-+++ b/pkgs/development/python-modules/cypari2/default.nix
-@@ -1,5 +1,4 @@
- { stdenv
--, bootstrapped-pip
- , buildPythonPackage
- , python
- , fetchPypi
-@@ -24,11 +23,11 @@ buildPythonPackage rec {
-   # That is because while the default install phase succeeds to build the package,
-   # it fails to generate the file "auto_paridecl.pxd".
-   installPhase = ''
--    mkdir -p "$out/lib/${python.libPrefix}/site-packages"
--    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
-+    mkdir -p "$out/lib/${python.sitePackages}"
-+    export PYTHONPATH="$out/lib/${python.sitePackages}:$PYTHONPATH"
+   configureFlags = [
+     "--with-ssl=${openssl.dev}"
+@@ -46,13 +46,13 @@ in stdenv.mkDerivation rec {
  
-     # install "." instead of "*.whl"
--    ${bootstrapped-pip}/bin/pip install --no-index --prefix=$out --no-cache --build=tmpdir .
-+    ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install --no-index --prefix=$out --no-cache --build=tmpdir .
-   '';
+   # All we want is the Unbound Python module
+   postInstall = ''
+-    # Generate the built in root anchor and root key and store these in a logical place 
++    # Generate the built in root anchor and root key and store these in a logical place
+     # to be used by tools depending only on the Python module
+     $out/bin/unbound-anchor -l | head -1 > $out/etc/${pname}/root.anchor
+     $out/bin/unbound-anchor -l | tail --lines=+2 - > $out/etc/${pname}/root.key
+     # We don't need anything else
+     rm -fR $out/bin $out/share $out/include $out/etc/unbound
+-    patchelf --replace-needed libunbound.so.2 $out/${python.sitePackages}/libunbound.so.2 $out/${python.sitePackages}/_unbound.so 
++    patchelf --replace-needed libunbound.so.2 $out/${python.sitePackages}/libunbound.so.2 $out/${python.sitePackages}/_unbound.so
+     '';
  
-   buildInputs = [
-diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
-index e66ca0df5b91..b4732e34c4ef 100644
---- a/pkgs/development/python-modules/pyyaml/default.nix
-+++ b/pkgs/development/python-modules/pyyaml/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi, libyaml }:
-+{ lib, buildPythonPackage, fetchPypi, libyaml, buildPackages }:
- 
- buildPythonPackage rec {
-   pname = "PyYAML";
-@@ -9,6 +9,8 @@ buildPythonPackage rec {
-     sha256 = "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf";
-   };
- 
-+  nativeBuildInputs = [ buildPackages.stdenv.cc ];
-+
-   propagatedBuildInputs = [ libyaml ];
- 
-   meta = with lib; {
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 09f848d456b5..2663d6667e5a 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -17,19 +17,24 @@ stdenv.mkDerivation rec {
-     sha256 = "86bb4d8e1b0fabad1f4642b64c335b673e53e7a381de03c9a89fe678152c4c64";
-   };
- 
--  nativeBuildInputs = [ unzip wrapPython ];
--  buildInputs = [ python ];
-+  nativeBuildInputs = [ unzip wrapPython python.pythonForBuild ];
-   doCheck = false;  # requires pytest
-   installPhase = ''
-       dst=$out/${python.sitePackages}
-       mkdir -p $dst
-       export PYTHONPATH="$dst:$PYTHONPATH"
--      ${python.interpreter} setup.py install --prefix=$out
-+      ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
-       wrapPythonPrograms
-   '';
- 
-   pythonPath = [];
- 
-+  dontPatchShebangs = true;
-+
-+  # Python packages built through cross-compilation are always for the host platform.
-+  disallowedReferences = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ python.pythonForBuild ];
-+
-+
    meta = with stdenv.lib; {
-     description = "Utilities to facilitate the installation of Python packages";
-     homepage = https://pypi.python.org/pypi/setuptools;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9b49b4f45e4f..142173d4725d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7937,6 +7937,7 @@ in
-   python3 = python37;
-   pypy = pypy2;
-   pypy2 = pypy27;
-+  pypy3 = pypy35;
- 
-   # Python interpreter that is build with all modules, including tkinter.
-   # These are for compatibility and should not be used inside Nixpkgs.
-@@ -7954,7 +7955,7 @@ in
-   python3Packages = python3.pkgs;
- 
-   pythonInterpreters = callPackage ./../development/interpreters/python {};
--  inherit (pythonInterpreters) python27 python35 python36 python37 pypy27 pypy3;
-+  inherit (pythonInterpreters) python27 python35 python36 python37 pypy27 pypy35;
- 
-   # Python package sets.
-   python27Packages = lib.hiPrioSet (recurseIntoAttrs python27.pkgs);
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e0e45ea9ecd9..d3aa62faadd2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -43,7 +43,6 @@ let
-       else ff;
- 
-   buildPythonPackage = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
--    inherit bootstrapped-pip;
-     flit = self.flit;
-     # We want Python libraries to be named like e.g. "python3.6-${name}"
-     inherit namePrefix;
-@@ -51,7 +50,6 @@ let
-   }));
- 
-   buildPythonApplication = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
--    inherit bootstrapped-pip;
-     flit = self.flit;
-     namePrefix = "";
-     toPythonModule = x: x; # Application does not provide modules.
