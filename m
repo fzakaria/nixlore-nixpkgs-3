@@ -1,18 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] ffmpeg{_3_4,_4,-full}: updates
-Date: Mon, 31 Dec 2018 16:51:33 +0000
-Message-ID: <52444.c450667875@nixpkgs.nixlore.dev>
-In-Reply-To: <52444@nixpkgs.nixlore.dev>
-References: <52444@nixpkgs.nixlore.dev>
+Subject: Re: Support network-namespace based wireguard vpn setup [feature request]
+Date: Mon, 31 Dec 2018 17:23:13 +0000
+Message-ID: <52411.c450671340@nixpkgs.nixlore.dev>
+In-Reply-To: <52411@nixpkgs.nixlore.dev>
+References: <52411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52444#issuecomment-450667875
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52411#issuecomment-450671340
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin failure looks awfully similar to this:
-https://github.com/NixOS/nixpkgs/pull/51027#issuecomment-441632673
+`ip netns exec` does more than switching the network namespace: it also switches the mount namespace and mounts a private `/sys`.
 
-Let's see if the same fix works here? (commit coming soon)
+However, in general, the files in `/sys/class/net` are not indicative of the network namespace you are in, and most programs do not care about them. You can list the network devices in your network namespace with `ip link`. This list is affected by `PrivateNetwork` and `JoinsNamespaceOf` as expected.
