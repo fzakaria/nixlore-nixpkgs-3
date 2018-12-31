@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solarus: 1.5.3 -> 1.6.0
-Date: Mon, 31 Dec 2018 06:54:03 +0000
-Message-ID: <52773.merged.1546239243@nixpkgs.nixlore.dev>
-In-Reply-To: <52773@nixpkgs.nixlore.dev>
-References: <52773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsboat: 2.13 -> 2.14
+Date: Mon, 31 Dec 2018 07:07:07 +0000
+Message-ID: <53054.c450614724@nixpkgs.nixlore.dev>
+In-Reply-To: <53054@nixpkgs.nixlore.dev>
+References: <53054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52773
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53054#issuecomment-450614724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39efe3d97d64f157449b0f8d3d49c469630ac448.
+I don't. Thanks a lot!
