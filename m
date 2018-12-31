@@ -1,12 +1,12 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/70] xorg/xf86-input-evdev: 2.10.5 -> 2.10.6
-Date: Mon, 31 Dec 2018 15:53:20 +0000
-Message-ID: <53127.patch.585019f158dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/70] xorg/xf86-video-fbdev: 0.4.4 -> 0.5.0
+Date: Mon, 31 Dec 2018 15:53:21 +0000
+Message-ID: <53127.patch.6b2e306c79a3@nixpkgs.nixlore.dev>
 In-Reply-To: <53127@nixpkgs.nixlore.dev>
 References: <53127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/585019f158dd86f0e629041f6e71d7fb862400a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/6b2e306c79a325a7e0b8c04b5ad37e4753ec3731
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 71931a2ce187..d9761bf36918 100644
+index d9761bf36918..cab84b30ac80 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1548,11 +1548,11 @@ lib.makeScope newScope (self: with self; {
+@@ -1743,11 +1743,11 @@ lib.makeScope newScope (self: with self; {
    }) {};
  
-   xf86inputevdev = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, udev, xorgserver }: stdenv.mkDerivation {
--    name = "xf86-input-evdev-2.10.5";
-+    name = "xf86-input-evdev-2.10.6";
+   xf86videofbdev = callPackage ({ stdenv, pkgconfig, fetchurl, xorgproto, libpciaccess, xorgserver }: stdenv.mkDerivation {
+-    name = "xf86-video-fbdev-0.4.4";
++    name = "xf86-video-fbdev-0.5.0";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/driver/xf86-input-evdev-2.10.5.tar.bz2;
--      sha256 = "03dphgwjaxxyys8axc1kyysp6xvy9bjxicsdrhi2jvdgbchadnly";
-+      url = mirror://xorg/individual/driver/xf86-input-evdev-2.10.6.tar.bz2;
-+      sha256 = "1h1y0fwnawlp4yc5llr1l7hwfcxxpln2fxhy6arcf6w6h4z0f9l7";
+-      url = mirror://xorg/individual/driver/xf86-video-fbdev-0.4.4.tar.bz2;
+-      sha256 = "06ym7yy017lanj730hfkpfk4znx3dsj8jq3qvyzsn8w294kb7m4x";
++      url = mirror://xorg/individual/driver/xf86-video-fbdev-0.5.0.tar.bz2;
++      sha256 = "16a66zr0l1lmssa07i3rzy07djxnb45c17ks8c71h8l06xgxihyw";
      };
      hardeningDisable = [ "bindnow" "relro" ];
      nativeBuildInputs = [ pkgconfig ];
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 2d79f74e985f..62f712e41f94 100644
+index 62f712e41f94..36798035938a 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -64,7 +64,7 @@ mirror://xorg/individual/data/xcursor-themes-1.0.5.tar.bz2
- mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.24.tar.bz2
- mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.11.tar.bz2
--mirror://xorg/individual/driver/xf86-input-evdev-2.10.5.tar.bz2
-+mirror://xorg/individual/driver/xf86-input-evdev-2.10.6.tar.bz2
- mirror://xorg/individual/driver/xf86-input-joystick-1.6.3.tar.bz2
- mirror://xorg/individual/driver/xf86-input-keyboard-1.9.0.tar.bz2
- mirror://xorg/individual/driver/xf86-input-libinput-0.28.1.tar.bz2
+@@ -79,7 +79,7 @@ mirror://xorg/individual/driver/xf86-video-ati-18.0.1.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-chips-1.3.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-cirrus-1.5.3.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-dummy-0.3.8.tar.bz2
+-mirror://xorg/individual/driver/xf86-video-fbdev-0.4.4.tar.bz2
++mirror://xorg/individual/driver/xf86-video-fbdev-0.5.0.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-geode-2.11.17.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-glide-1.2.2.tar.bz2
+ mirror://xorg/individual/driver/xf86-video-glint-1.2.9.tar.bz2
