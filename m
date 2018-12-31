@@ -1,12 +1,12 @@
 From: "Lengyel Balazs" <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/70] xorg/xset: 1.2.3 -> 1.2.4
-Date: Mon, 31 Dec 2018 15:53:35 +0000
-Message-ID: <53127.patch.8a2a2a0ce82d@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/70] xorg/xwud: 1.0.4 -> 1.0.5
+Date: Mon, 31 Dec 2018 15:53:36 +0000
+Message-ID: <53127.patch.9260cf9193bc@nixpkgs.nixlore.dev>
 In-Reply-To: <53127@nixpkgs.nixlore.dev>
 References: <53127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/8a2a2a0ce82dc9831299d47cbb4ba32f99428f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127/commits/9260cf9193bcfb003506993277a2ee1117a367cf
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,34 +18,34 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index c89f2ce91a67..f7ed6e21307d 100644
+index f7ed6e21307d..fbcd22a45b93 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2562,11 +2562,11 @@ lib.makeScope newScope (self: with self; {
+@@ -2640,11 +2640,11 @@ lib.makeScope newScope (self: with self; {
    }) {};
  
-   xset = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, libXext, libXmu, xorgproto, libXxf86misc }: stdenv.mkDerivation {
--    name = "xset-1.2.3";
-+    name = "xset-1.2.4";
+   xwud = callPackage ({ stdenv, pkgconfig, fetchurl, libX11, xorgproto }: stdenv.mkDerivation {
+-    name = "xwud-1.0.4";
++    name = "xwud-1.0.5";
      builder = ./builder.sh;
      src = fetchurl {
--      url = mirror://xorg/individual/app/xset-1.2.3.tar.bz2;
--      sha256 = "0qw0iic27bz3yz2wynf1gxs70hhkcf9c4jrv7zhlg1mq57xz90j3";
-+      url = mirror://xorg/individual/app/xset-1.2.4.tar.bz2;
-+      sha256 = "0my987wjvra7l92ry6q44ky383yg3phzxhdbn3lqhapm1ll9bzg4";
+-      url = mirror://xorg/individual/app/xwud-1.0.4.tar.bz2;
+-      sha256 = "1ggql6maivah58kwsh3z9x1hvzxm1a8888xx4s78cl77ryfa1cyn";
++      url = mirror://xorg/individual/app/xwud-1.0.5.tar.bz2;
++      sha256 = "1a8hdgy40smvblnh3s9f0vkqckl68nmivx7d48zk34m8z18p16cr";
      };
      hardeningDisable = [ "bindnow" "relro" ];
      nativeBuildInputs = [ pkgconfig ];
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 77a6bb6b2d3f..69053ec084cb 100644
+index 69053ec084cb..0da7a67c0726 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -53,7 +53,7 @@ mirror://xorg/individual/app/xprop-1.2.3.tar.bz2
- mirror://xorg/individual/app/xrandr-1.5.0.tar.bz2
- mirror://xorg/individual/app/xrdb-1.1.1.tar.bz2
- mirror://xorg/individual/app/xrefresh-1.0.5.tar.bz2
--mirror://xorg/individual/app/xset-1.2.3.tar.bz2
-+mirror://xorg/individual/app/xset-1.2.4.tar.bz2
- mirror://xorg/individual/app/xsetroot-1.1.2.tar.bz2
+@@ -58,7 +58,7 @@ mirror://xorg/individual/app/xsetroot-1.1.2.tar.bz2
  mirror://xorg/individual/app/xvinfo-1.1.3.tar.bz2
  mirror://xorg/individual/app/xwd-1.0.6.tar.bz2
+ mirror://xorg/individual/app/xwininfo-1.1.3.tar.bz2
+-mirror://xorg/individual/app/xwud-1.0.4.tar.bz2
++mirror://xorg/individual/app/xwud-1.0.5.tar.bz2
+ mirror://xorg/individual/data/xbitmaps-1.1.2.tar.bz2
+ mirror://xorg/individual/data/xcursor-themes-1.0.5.tar.bz2
+ mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.24.tar.bz2
