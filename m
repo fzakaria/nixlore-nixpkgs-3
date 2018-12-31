@@ -1,37 +1,36 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nasm: 2.14.01 -> 2.14.02
-Date: Mon, 31 Dec 2018 08:07:03 +0000
-Message-ID: <53109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nasm: 2.14.01 -> 2.14.02
+Date: Mon, 31 Dec 2018 08:07:04 +0000
+Message-ID: <53109.patch.da0e569f0b7c@nixpkgs.nixlore.dev>
+In-Reply-To: <53109@nixpkgs.nixlore.dev>
+References: <53109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53109/commits/da0e569f0b7ca84b8539717a0e81a5e5b0e77a67
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nasm.us/doc/nasmdocc.html
-
-###### Motivation for this change
-
-Fixes crash building `pkgsi686Linux.lame`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/nasm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53109
-base-commit: 8318c5d8cd236562c924021a99e3b6643e461765
+diff --git a/pkgs/development/compilers/nasm/default.nix b/pkgs/development/compilers/nasm/default.nix
+index 511565495526..8709c7186491 100644
+--- a/pkgs/development/compilers/nasm/default.nix
++++ b/pkgs/development/compilers/nasm/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "nasm-${version}";
+-  version = "2.14.01";
++  version = "2.14.02";
+ 
+   src = fetchurl {
+     url = "https://www.nasm.us/pub/nasm/releasebuilds/${version}/${name}.tar.bz2";
+-    sha256 = "1v9fazd3in0rphnw5ck58wqnl8dis4dyqpsqgjsm4h9jjj0vylvz";
++    sha256 = "1g409sr1kj7v1089s9kv0i4azvddkcwcypnbakfryyi71b3jdz9l";
+   };
+ 
+   nativeBuildInputs = [ perl ];
