@@ -1,10 +1,10 @@
 From: "bug-buster-yom" <bug-buster-yom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnome Tracker: no miners
-Date: Mon, 31 Dec 2018 08:52:32 +0000
-Message-ID: <53110@nixpkgs.nixlore.dev>
+Subject: Some packages do not use absolute gapplication path in desktop files
+Date: Mon, 31 Dec 2018 09:04:30 +0000
+Message-ID: <53111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111
 X-GitHub-Login: bug-buster-yom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +12,25 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-Installed NixOS 18.09 on several laptops, with Gnome. All Tracker dependant functions won't work (e.g. nothing to show in both Gnome Documents and Gnome Music).
+Icons are missing in the menu for some applications. At least Gnome Maps and Gnome Weather.
 
-Tracker is installed, but there are no miners available:
+Application are installed and can be invoked by command lines. It seems that it is just `.desktop` files that are missing.
 
-`tracker daemon --list-miners-available`
-
-`0 collecteur est installé`
-
-System installed in French, the message means that 0 miners are installed. Still, there IS a message from Tracker, which means that Tracker itself is installed.
 
 ### Steps to reproduce
 
-Install NixOS 18.09 with:
+Install Gnome Maps and/or Gnome Weather. Related icons won't show in the Gnome Menu.
 
-- `services.xserver.displayManager.gnome3.enable = true;`
-- `services.gnome3.tracker.enable = true;`
-- `services.gnome3.tracker-miners.enable = true;`
+This can be worked around by creating `.desktop` files in `~/local/share/applications` for the user.
 
 ## Technical details
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
-- `system: "x86_64-linux"`
-- `host os: Linux 4.14.88, NixOS, 18.09.1676.7e88992a8c7 (Jellyfish)`
-- `multi-user?: yes`
-- `sandbox: yes`
-- `version: nix-env (Nix) 2.1.3`
-- `nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos`
+- system: `"x86_64-linux"`
+- host os: `Linux 4.14.88, NixOS, 18.09.1676.7e88992a8c7 (Jellyfish)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.1.3`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53110
+GitHub: https://github.com/NixOS/nixpkgs/issues/53111
