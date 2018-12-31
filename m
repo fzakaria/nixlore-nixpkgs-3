@@ -1,617 +1,430 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pypy: merge 2.7 and 3.5 into a single expression
-Date: Mon, 31 Dec 2018 13:20:48 +0000
-Message-ID: <53123.patch.613498af978d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Python: improve cross-compilation
+Date: Mon, 31 Dec 2018 13:20:49 +0000
+Message-ID: <53123.patch.f665828fa374@nixpkgs.nixlore.dev>
 In-Reply-To: <53123@nixpkgs.nixlore.dev>
 References: <53123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123/commits/613498af978d65a7497cdd0dfd4f15c834348c61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123/commits/f665828fa374580f4b2fd725761d23e18f55e526
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit merges the two expressions in a single one, using
-the passthru function that is shared with CPython.
+This changeset allows for cross-compilation of Python packages. Packages
+built with buildPythonPackage are not allowed to refer to the build
+machine. Executables that have shebangs will refer to the host.
 ---
- .../interpreters/python/default.nix           |  31 +++-
- .../interpreters/python/pypy/2.7/default.nix  | 136 ---------------
- .../python/pypy/2.7/tk_tcl_paths.patch        |  17 --
- .../interpreters/python/pypy/3/default.nix    | 138 ---------------
- .../python/pypy/3/tk_tcl_paths.patch          |  17 --
- .../interpreters/python/pypy/default.nix      | 157 ++++++++++++++++++
- .../python/pypy/tk_tcl_paths.patch            |  17 ++
- pkgs/top-level/all-packages.nix               |  13 +-
- 8 files changed, 202 insertions(+), 324 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/pypy/2.7/default.nix
- delete mode 100644 pkgs/development/interpreters/python/pypy/2.7/tk_tcl_paths.patch
- delete mode 100644 pkgs/development/interpreters/python/pypy/3/default.nix
- delete mode 100644 pkgs/development/interpreters/python/pypy/3/tk_tcl_paths.patch
- create mode 100644 pkgs/development/interpreters/python/pypy/default.nix
- create mode 100644 pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
+ .../python/build-python-package-common.nix    |  5 ++--
+ .../build-python-package-setuptools.nix       | 11 ++++---
+ .../python/build-python-package.nix           |  5 ++--
+ .../python/cpython/2.7/default.nix            |  3 ++
+ .../interpreters/python/cpython/default.nix   | 29 ++++++++++++++-----
+ .../interpreters/python/default.nix           |  7 ++---
+ .../python/mk-python-derivation.nix           |  7 +++--
+ .../interpreters/python/wrap-python.nix       |  3 +-
+ pkgs/development/interpreters/python/wrap.sh  | 12 ++++++--
+ .../python-modules/cypari2/default.nix        |  7 ++---
+ .../python-modules/pyyaml/default.nix         |  4 ++-
+ .../python-modules/setuptools/default.nix     | 11 +++++--
+ pkgs/top-level/all-packages.nix               |  3 +-
+ pkgs/top-level/python-packages.nix            |  2 --
+ 14 files changed, 68 insertions(+), 41 deletions(-)
 
+diff --git a/pkgs/development/interpreters/python/build-python-package-common.nix b/pkgs/development/interpreters/python/build-python-package-common.nix
+index 2b383fe985d1..0f8e088d434a 100644
+--- a/pkgs/development/interpreters/python/build-python-package-common.nix
++++ b/pkgs/development/interpreters/python/build-python-package-common.nix
+@@ -1,7 +1,6 @@
+ # This function provides generic bits to install a Python wheel.
+ 
+ { python
+-, bootstrapped-pip
+ }:
+ 
+ { buildInputs ? []
+@@ -10,7 +9,7 @@
+ , ... } @ attrs:
+ 
+ attrs // {
+-  buildInputs = buildInputs ++ [ bootstrapped-pip ];
++  buildInputs = buildInputs ++ [ python.pythonForBuild.pkgs.bootstrapped-pip ];
+ 
+   configurePhase = attrs.configurePhase or ''
+     runHook preConfigure
+@@ -24,7 +23,7 @@ attrs // {
+     export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
+ 
+     pushd dist
+-    ${bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags} --build tmpbuild
++    ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install *.whl --no-index --prefix=$out --no-cache ${toString installFlags} --build tmpbuild
+     popd
+ 
+     runHook postInstall
+diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
+index bc512357acd5..4c66fdec5f6b 100644
+--- a/pkgs/development/interpreters/python/build-python-package-setuptools.nix
++++ b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
+@@ -2,7 +2,6 @@
+ 
+ { lib
+ , python
+-, bootstrapped-pip
+ }:
+ 
+ {
+@@ -26,13 +25,13 @@ in attrs // {
+   buildPhase = attrs.buildPhase or ''
+     runHook preBuild
+     cp ${setuppy} nix_run_setup
+-    ${python.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
++    ${python.pythonForBuild.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
+     runHook postBuild
+   '';
+ 
+   installCheckPhase = attrs.checkPhase or ''
+     runHook preCheck
+-    ${python.interpreter} nix_run_setup test
++    ${python.pythonForBuild.interpreter} nix_run_setup test
+     runHook postCheck
+   '';
+ 
+@@ -47,9 +46,9 @@ in attrs // {
+     if test -e setup.py; then
+       tmp_path=$(mktemp -d)
+       export PATH="$tmp_path/bin:$PATH"
+-      export PYTHONPATH="$tmp_path/${python.sitePackages}:$PYTHONPATH"
+-      mkdir -p $tmp_path/${python.sitePackages}
+-      ${bootstrapped-pip}/bin/pip install -e . --prefix $tmp_path >&2
++      export PYTHONPATH="$tmp_path/${python.pythonForBuild.sitePackages}:$PYTHONPATH"
++      mkdir -p $tmp_path/${python.pythonForBuild.sitePackages}
++      ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install -e . --prefix $tmp_path >&2
+     fi
+     ${postShellHook}
+   '';
+diff --git a/pkgs/development/interpreters/python/build-python-package.nix b/pkgs/development/interpreters/python/build-python-package.nix
+index 391086a662ec..b664cf0b14f4 100644
+--- a/pkgs/development/interpreters/python/build-python-package.nix
++++ b/pkgs/development/interpreters/python/build-python-package.nix
+@@ -10,17 +10,16 @@
+ , ensureNewerSourcesForZipFilesHook
+ , toPythonModule
+ , namePrefix
+-, bootstrapped-pip
+ , flit
+ , writeScript
+ , update-python-libraries
+ }:
+ 
+ let
+-  setuptools-specific = import ./build-python-package-setuptools.nix { inherit lib python bootstrapped-pip; };
++  setuptools-specific = import ./build-python-package-setuptools.nix { inherit lib python; };
+   flit-specific = import ./build-python-package-flit.nix { inherit python flit; };
+   wheel-specific = import ./build-python-package-wheel.nix { };
+-  common = import ./build-python-package-common.nix { inherit python bootstrapped-pip; };
++  common = import ./build-python-package-common.nix { inherit python; };
+   mkPythonDerivation = import ./mk-python-derivation.nix {
+     inherit lib config python wrapPython setuptools unzip ensureNewerSourcesForZipFilesHook;
+     inherit toPythonModule namePrefix writeScript update-python-libraries;
+diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+index 23b88b168b5b..249c4ac9cf79 100644
+--- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
++++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+@@ -32,6 +32,9 @@ assert x11Support -> tcl != null
+ with stdenv.lib;
+ 
+ let
++
++  pythonForBuild = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
++
+   passthru = passthruFun rec {
+     inherit self sourceVersion packageOverrides;
+     implementation = "cpython";
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 0d1794f04fab..6e738a598dc4 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -21,6 +21,7 @@
+ , sourceVersion
+ , sha256
+ , passthruFun
++, bash
+ }:
+ 
+ assert x11Support -> tcl != null
+@@ -46,7 +47,8 @@ let
+   nativeBuildInputs = [
+     nukeReferences
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    buildPackages.stdenv.cc crossPython
++    buildPackages.stdenv.cc
++    pythonForBuild
+   ];
+ 
+   buildInputs = filter (p: p != null) [
+@@ -56,11 +58,11 @@ let
+ 
+   hasDistutilsCxxPatch = !(stdenv.cc.isGNU or false);
+ 
+-  crossPython = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
++  pythonForBuild = buildPackages.${"python${sourceVersion.major}${sourceVersion.minor}"};
+ 
+-  pythonForBuild = if stdenv.hostPlatform == stdenv.buildPlatform then
++  pythonForBuildInterpreter = if stdenv.hostPlatform == stdenv.buildPlatform then
+     "$out/bin/python"
+-  else crossPython.interpreter;
++  else pythonForBuild.interpreter;
+ 
+ in with passthru; stdenv.mkDerivation {
+   pname = "python3";
+@@ -215,14 +217,25 @@ in with passthru; stdenv.mkDerivation {
+     # We rebuild three times, once for each optimization level
+     # Python 3.7 implements PEP 552, introducing support for deterministic bytecode.
+     # This is automatically used when `SOURCE_DATE_EPOCH` is set.
+-    find $out -name "*.py" | ${pythonForBuild}     -m compileall -q -f -x "lib2to3" -i -
+-    find $out -name "*.py" | ${pythonForBuild} -O  -m compileall -q -f -x "lib2to3" -i -
+-    find $out -name "*.py" | ${pythonForBuild} -OO -m compileall -q -f -x "lib2to3" -i -
++    find $out -name "*.py" | ${pythonForBuildInterpreter}     -m compileall -q -f -x "lib2to3" -i -
++    find $out -name "*.py" | ${pythonForBuildInterpreter} -O  -m compileall -q -f -x "lib2to3" -i -
++    find $out -name "*.py" | ${pythonForBuildInterpreter} -OO -m compileall -q -f -x "lib2to3" -i -
++  '';
++
++  preFixup = stdenv.lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    # Ensure patch-shebangs uses shebangs of host interpreter.
++    export PATH=${stdenv.lib.makeBinPath [ "$out" bash ]}:$PATH
+   '';
+ 
+   # Enforce that we don't have references to the OpenSSL -dev package, which we
+   # explicitly specify in our configure flags above.
+-  disallowedReferences = [ openssl.dev ];
++  disallowedReferences = [
++    openssl.dev
++  ] ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++    # Ensure we don't have references to build-time packages.
++    # These typically end up in shebangs.
++    pythonForBuild buildPackages.bash
++  ];
+ 
+   inherit passthru;
+ 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 75226ef9a73b..877bf647d269 100644
+index 877bf647d269..786ae76c1dd0 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -98,9 +98,32 @@ in {
+@@ -21,7 +21,6 @@ with pkgs;
+         overrides = packageOverrides;
+       };
+     in rec {
+-        sitePackages = "lib/${libPrefix}/site-packages";
+         isPy27 = pythonVersion == "2.7";
+         isPy33 = pythonVersion == "3.3"; # TODO: remove
+         isPy34 = pythonVersion == "3.4"; # TODO: remove
+@@ -35,7 +34,7 @@ with pkgs;
+         withPackages = import ./with-packages.nix { inherit buildEnv pythonPackages;};
+         pkgs = pythonPackages;
+         interpreter = "${self}/bin/${executable}";
+-        inherit executable implementation libPrefix pythonVersion;
++        inherit executable implementation libPrefix pythonVersion sitePackages;
+         inherit sourceVersion;
+         pythonAtLeast = lib.versionAtLeast pythonVersion;
+         pythonOlder = lib.versionOlder pythonVersion;
+@@ -112,8 +111,8 @@ in {
      inherit passthruFun;
    };
  
--#   pypy27 = callPackage ./pypy {
--#     self = pypy27;
--#     implementation = "pypy";
--#   };
-+  pypy27 = callPackage ./pypy {
-+    self = pypy27;
-+    sourceVersion = {
-+      major = "6";
-+      minor = "0";
-+      patch = "0";
-+    };
-+    sha256 = "1qjwpc8n68sxxlfg36s5vn1h2gdfvvd6lxvr4lzbvfwhzrgqahsw";
-+    pythonVersion = "2.7";
-+    db = db.override { dbmSupport = true; };
-+    python = python27;
-+    inherit passthruFun;
-+  };
-+
-+  pypy3 = callPackage ./pypy {
-+    self = pypy3;
-+    sourceVersion = {
-+      major = "6";
-+      minor = "0";
-+      patch = "0";
-+    };
-+    sha256 = "0lwq8nn0r5yj01bwmkk5p7xvvrp4s550l8184mkmn74d3gphrlwg";
-+    pythonVersion = "3.5";
-+    db = db.override { dbmSupport = true; };
-+    python = python27;
-+    inherit passthruFun;
-+  };
+-  pypy3 = callPackage ./pypy {
+-    self = pypy3;
++  pypy35 = callPackage ./pypy {
++    self = pypy35;
+     sourceVersion = {
+       major = "6";
+       minor = "0";
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index b9a6835908f9..7718bdfde5d3 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -77,7 +77,7 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
  
- })
-\ No newline at end of file
-diff --git a/pkgs/development/interpreters/python/pypy/2.7/default.nix b/pkgs/development/interpreters/python/pypy/2.7/default.nix
-deleted file mode 100644
-index 6f7fa9622960..000000000000
---- a/pkgs/development/interpreters/python/pypy/2.7/default.nix
-+++ /dev/null
-@@ -1,136 +0,0 @@
--{ stdenv, substituteAll, fetchurl
--, zlib ? null, zlibSupport ? true, bzip2, pkgconfig, libffi
--, sqlite, openssl, ncurses, python, expat, tcl, tk, tix, xlibsWrapper, libX11
--, makeWrapper, callPackage, self, gdbm, db
--, python-setup-hook
--# For the Python package set
--, packageOverrides ? (self: super: {})
--}:
--
--assert zlibSupport -> zlib != null;
--
--let
--  version = "6.0.0";
--  pythonVersion = "2.7";
--  libPrefix = "pypy${pythonVersion}";
--  sitePackages = "site-packages";
--
--  pythonForPypy = python.withPackages (ppkgs: [ ppkgs.pycparser ]);
--
--in stdenv.mkDerivation rec {
--  name = "pypy-${version}";
--  inherit version pythonVersion;
--
--  src = fetchurl {
--    url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
--    sha256 = "1qjwpc8n68sxxlfg36s5vn1h2gdfvvd6lxvr4lzbvfwhzrgqahsw";
--  };
--
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
--  buildInputs = [
--    bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
--  ] ++ stdenv.lib.optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc
--    ++ stdenv.lib.optional zlibSupport zlib;
--
--  hardeningDisable = stdenv.lib.optional stdenv.isi686 "pic";
--
--  C_INCLUDE_PATH = stdenv.lib.makeSearchPathOutput "dev" "include" buildInputs;
--  LIBRARY_PATH = stdenv.lib.makeLibraryPath buildInputs;
--  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath (stdenv.lib.filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
--
--  patches = [
--    (substituteAll {
--      src = ./tk_tcl_paths.patch;
--      inherit tk tcl;
--      tk_dev = tk.dev;
--      tcl_dev = tcl;
--      tk_libprefix = tk.libPrefix;
--      tcl_libprefix = tcl.libPrefix;
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace "lib-python/2.7/lib-tk/Tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
--
--    # hint pypy to find nix ncurses
--    substituteInPlace pypy/module/_minimal_curses/fficurses.py \
--      --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--      --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--      --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
--      --replace "libraries=['curses']" "libraries=['ncurses']"
--
--    sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
--  '';
--
--  buildPhase = ''
--    ${pythonForPypy.interpreter} rpython/bin/rpython \
--      --make-jobs="$NIX_BUILD_CORES" \
--      -Ojit \
--      --batch pypy/goal/targetpypystandalone.py
--  '';
--
--  setupHook = python-setup-hook sitePackages;
--
--  doCheck = true;
--  checkPhase = ''
--    export TERMINFO="${ncurses.out}/share/terminfo/";
--    export TERM="xterm";
--    export HOME="$TMPDIR";
--    # disable shutils because it assumes gid 0 exists
--    # disable socket because it has two actual network tests that fail
--    # disable test_urllib2net, test_urllib2_localnet, and test_urllibnet because they require networking (example.com)
--    ./pypy-c ./pypy/test_all.py --pypy=./pypy-c -k 'not ( test_urllib2net or test_urllibnet or test_urllib2_localnet or test_socket or test_shutil )' lib-python
--  '';
--
--  installPhase = ''
--    mkdir -p $out/{bin,include,lib,pypy-c}
--
--    cp -R {include,lib_pypy,lib-python,pypy-c} $out/pypy-c
--    cp libpypy-c.so $out/lib/
--    ln -s $out/pypy-c/pypy-c $out/bin/pypy
--    chmod +x $out/bin/pypy
--
--    # other packages expect to find stuff according to libPrefix
--    ln -s $out/pypy-c/include $out/include/${libPrefix}
--    ln -s $out/pypy-c/lib-python/${pythonVersion} $out/lib/${libPrefix}
--
--    # We must wrap the original, not the symlink.
--    # PyPy uses argv[0] to find its standard library, and while it knows
--    # how to follow symlinks, it doesn't know about wrappers. So, it
--    # will think the wrapper is the original. As long as the wrapper has
--    # the same path as the original, this is OK.
--    wrapProgram "$out/pypy-c/pypy-c" \
--      --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}:$out/lib" \
--      --set LIBRARY_PATH "${LIBRARY_PATH}:$out/lib"
--
--    # verify cffi modules
--    $out/bin/pypy -c "import Tkinter;import sqlite3;import curses"
--
--    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
--    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
--  '';
--
--  passthru = let
--    pythonPackages = callPackage ../../../../../top-level/python-packages.nix {python=self; overrides=packageOverrides;};
--  in rec {
--    inherit zlibSupport libPrefix sitePackages;
--    executable = "pypy";
--    isPypy = true;
--    isPy2 = true;
--    isPy27 = true;
--    buildEnv = callPackage ../../wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
--    interpreter = "${self}/bin/${executable}";
--    withPackages = import ../../with-packages.nix { inherit buildEnv pythonPackages;};
--    pkgs = pythonPackages;
--  };
--
--  enableParallelBuilding = true;  # almost no parallelization without STM
--
--  meta = with stdenv.lib; {
--    homepage = http://pypy.org/;
--    description = "Fast, compliant alternative implementation of the Python language (2.7.13)";
--    license = licenses.mit;
--    platforms = [ "i686-linux" "x86_64-linux" ];
--    maintainers = with maintainers; [ ];
--  };
--}
-diff --git a/pkgs/development/interpreters/python/pypy/2.7/tk_tcl_paths.patch b/pkgs/development/interpreters/python/pypy/2.7/tk_tcl_paths.patch
-deleted file mode 100644
-index 92bbfc557b35..000000000000
---- a/pkgs/development/interpreters/python/pypy/2.7/tk_tcl_paths.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
----- pypy-pypy-84a2f3e6a7f8.org/lib_pypy/_tkinter/tklib_build.py	2017-10-03 11:49:20.000000000 +0100
--+++ pypy-pypy-84a2f3e6a7f8/lib_pypy/_tkinter/tklib_build.py	2017-11-21 13:20:51.398607530 +0000
--@@ -24,11 +24,11 @@
-- else:
--     # On some Linux distributions, the tcl and tk libraries are
--     # stored in /usr/include, so we must check this case also
---    libdirs = []
--+    libdirs = ["@tcl@/lib", "@tk@/lib"]
--     found = False
--     for _ver in ['', '8.6', '8.5']:
---        incdirs = ['/usr/include/tcl' + _ver]
---        linklibs = ['tcl' + _ver, 'tk' + _ver]
--+        incdirs = ['@tcl_dev@/include', '@tk_dev@/include']
--+        linklibs = ['@tcl_libprefix@', '@tk_libprefix@']
--         if os.path.isdir(incdirs[0]):
--             found = True
--             break
-diff --git a/pkgs/development/interpreters/python/pypy/3/default.nix b/pkgs/development/interpreters/python/pypy/3/default.nix
-deleted file mode 100644
-index 23e239d925ba..000000000000
---- a/pkgs/development/interpreters/python/pypy/3/default.nix
-+++ /dev/null
-@@ -1,138 +0,0 @@
--{ stdenv, substituteAll, fetchurl
--, zlib ? null, zlibSupport ? true, bzip2, pkgconfig, libffi
--, sqlite, openssl, ncurses, python, expat, tcl, tk, tix, xlibsWrapper, libX11
--, makeWrapper, callPackage, self, gdbm, db, lzma
--, python-setup-hook
--# For the Python package set
--, packageOverrides ? (self: super: {})
--}:
--
--assert zlibSupport -> zlib != null;
--
--let
--  version = "6.0.0";
--  pythonVersion = "3.5";
--  libPrefix = "pypy${pythonVersion}";
--  sitePackages = "site-packages";
--
--  pythonForPypy = python.withPackages (ppkgs: [ ppkgs.pycparser ]);
--
--in stdenv.mkDerivation rec {
--  name = "pypy3-${version}";
--  inherit version pythonVersion;
--
--  src = fetchurl {
--    url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
--    sha256 = "0lwq8nn0r5yj01bwmkk5p7xvvrp4s550l8184mkmn74d3gphrlwg";
--  };
--
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
--  buildInputs = [
--    bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db lzma
--  ] ++ stdenv.lib.optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc
--    ++ stdenv.lib.optional zlibSupport zlib;
--
--  hardeningDisable = stdenv.lib.optional stdenv.isi686 "pic";
--
--  C_INCLUDE_PATH = stdenv.lib.makeSearchPathOutput "dev" "include" buildInputs;
--  LIBRARY_PATH = stdenv.lib.makeLibraryPath buildInputs;
--  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath (stdenv.lib.filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
--
--  patches = [
--    (substituteAll {
--      src = ./tk_tcl_paths.patch;
--      inherit tk tcl;
--      tk_dev = tk.dev;
--      tcl_dev = tcl;
--      tk_libprefix = tk.libPrefix;
--      tcl_libprefix = tcl.libPrefix;
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace "lib-python/3/tkinter/tix.py" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
--
--    # hint pypy to find nix ncurses
--    substituteInPlace pypy/module/_minimal_curses/fficurses.py \
--      --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--      --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
--      --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
--      --replace "libraries=['curses']" "libraries=['ncurses']"
--
--    sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
--  '';
--
--  buildPhase = ''
--    ${pythonForPypy.interpreter} rpython/bin/rpython \
--      --make-jobs="$NIX_BUILD_CORES" \
--      -Ojit \
--      --batch pypy/goal/targetpypystandalone.py
--  '';
--
--  setupHook = python-setup-hook sitePackages;
--
--  doCheck = true;
--  checkPhase = ''
--    export TERMINFO="${ncurses.out}/share/terminfo/";
--    export TERM="xterm";
--    export HOME="$TMPDIR";
--    # disable asyncio due to https://github.com/NixOS/nix/issues/1238
--    # disable os due to https://github.com/NixOS/nixpkgs/issues/10496
--    # disable pathlib due to https://bitbucket.org/pypy/pypy/pull-requests/594
--    # disable shutils because it assumes gid 0 exists
--    # disable socket because it has two actual network tests that fail
--    # disable tarfile because it assumes gid 0 exists
--    ${pythonForPypy.interpreter} ./pypy/test_all.py --pypy=./pypy3-c -k 'not ( test_asyncio or test_os or test_pathlib or test_shutil or test_socket or test_tarfile )' lib-python
--  '';
--
--  installPhase = ''
--    mkdir -p $out/{bin,include,lib,pypy3-c}
--
--    cp -R {include,lib_pypy,lib-python,pypy3-c} $out/pypy3-c
--    cp libpypy3-c.so $out/lib/
--    ln -s $out/pypy3-c/pypy3-c $out/bin/pypy3
--
--    # other packages expect to find stuff according to libPrefix
--    ln -s $out/pypy3-c/include $out/include/${libPrefix}
--    ln -s $out/pypy3-c/lib-python/3 $out/lib/${libPrefix}
--
--    # We must wrap the original, not the symlink.
--    # PyPy uses argv[0] to find its standard library, and while it knows
--    # how to follow symlinks, it doesn't know about wrappers. So, it
--    # will think the wrapper is the original. As long as the wrapper has
--    # the same path as the original, this is OK.
--    wrapProgram "$out/pypy3-c/pypy3-c" \
--      --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}:$out/lib" \
--      --set LIBRARY_PATH "${LIBRARY_PATH}:$out/lib"
--
--    # verify cffi modules
--    $out/bin/pypy3 -c "import tkinter;import sqlite3;import curses;import lzma"
--
--    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
--    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
--  '';
--
--  passthru = let
--    pythonPackages = callPackage ../../../../../top-level/python-packages.nix {python=self; overrides=packageOverrides;};
--  in rec {
--    inherit zlibSupport libPrefix sitePackages;
--    executable = "pypy3";
--    isPypy = true;
--    isPy3 = true;
--    isPy35 = true;
--    buildEnv = callPackage ../../wrapper.nix { python = self; inherit (pythonPackages) requiredPythonModules; };
--    interpreter = "${self}/bin/${executable}";
--    withPackages = import ../../with-packages.nix { inherit buildEnv pythonPackages;};
--    pkgs = pythonPackages;
--  };
--
--  enableParallelBuilding = true;  # almost no parallelization without STM
--
--  meta = with stdenv.lib; {
--    homepage = http://pypy.org/;
--    description = "Fast, compliant alternative implementation of the Python language (3.5.3)";
--    license = licenses.mit;
--    platforms = [ "i686-linux" "x86_64-linux" ];
--    maintainers = with maintainers; [ andersk ];
--  };
--}
-diff --git a/pkgs/development/interpreters/python/pypy/3/tk_tcl_paths.patch b/pkgs/development/interpreters/python/pypy/3/tk_tcl_paths.patch
-deleted file mode 100644
-index 92bbfc557b35..000000000000
---- a/pkgs/development/interpreters/python/pypy/3/tk_tcl_paths.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
----- pypy-pypy-84a2f3e6a7f8.org/lib_pypy/_tkinter/tklib_build.py	2017-10-03 11:49:20.000000000 +0100
--+++ pypy-pypy-84a2f3e6a7f8/lib_pypy/_tkinter/tklib_build.py	2017-11-21 13:20:51.398607530 +0000
--@@ -24,11 +24,11 @@
-- else:
--     # On some Linux distributions, the tcl and tk libraries are
--     # stored in /usr/include, so we must check this case also
---    libdirs = []
--+    libdirs = ["@tcl@/lib", "@tk@/lib"]
--     found = False
--     for _ver in ['', '8.6', '8.5']:
---        incdirs = ['/usr/include/tcl' + _ver]
---        linklibs = ['tcl' + _ver, 'tk' + _ver]
--+        incdirs = ['@tcl_dev@/include', '@tk_dev@/include']
--+        linklibs = ['@tcl_libprefix@', '@tk_libprefix@']
--         if os.path.isdir(incdirs[0]):
--             found = True
--             break
-diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
-new file mode 100644
-index 000000000000..a7c3d6740c17
---- /dev/null
-+++ b/pkgs/development/interpreters/python/pypy/default.nix
-@@ -0,0 +1,157 @@
-+{ stdenv, substituteAll, fetchurl
-+, zlib ? null, zlibSupport ? true, bzip2, pkgconfig, libffi
-+, sqlite, openssl, ncurses, python, expat, tcl, tk, tix, xlibsWrapper, libX11
-+, makeWrapper, callPackage, self, gdbm, db, lzma
-+, python-setup-hook
-+# For the Python package set
-+, packageOverrides ? (self: super: {})
-+, sourceVersion
-+, pythonVersion
-+, sha256
-+, passthruFun
-+}:
+   buildInputs = [ wrapPython ]
+     ++ lib.optional (lib.hasSuffix "zip" (attrs.src.name or "")) unzip
+-    ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
++#     ++ lib.optional catchConflicts setuptools # If we no longer propagate setuptools
+     ++ buildInputs
+     ++ pythonPath;
+ 
+@@ -100,9 +100,12 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
+     # Check if we have two packages with the same name in the closure and fail.
+     # If this happens, something went wrong with the dependencies specs.
+     # Intentionally kept in a subdirectory, see catch_conflicts/README.md.
+-    ${python.interpreter} ${./catch_conflicts}/catch_conflicts.py
++    ${python.pythonForBuild.interpreter} ${./catch_conflicts}/catch_conflicts.py
+   '' + attrs.postFixup or '''';
+ 
++  # Python packages built through cross-compilation are always for the host platform.
++  disallowedReferences = lib.optionals (python.stdenv.hostPlatform != python.stdenv.buildPlatform) [ python.pythonForBuild ];
 +
-+assert zlibSupport -> zlib != null;
+   meta = {
+     # default to python's platforms
+     platforms = python.meta.platforms;
+diff --git a/pkgs/development/interpreters/python/wrap-python.nix b/pkgs/development/interpreters/python/wrap-python.nix
+index 4ff0a62d7fbd..6a19a2152419 100644
+--- a/pkgs/development/interpreters/python/wrap-python.nix
++++ b/pkgs/development/interpreters/python/wrap-python.nix
+@@ -9,7 +9,8 @@ makeSetupHook {
+       deps = makeWrapper;
+       substitutions.sitePackages = python.sitePackages;
+       substitutions.executable = python.interpreter;
+-      substitutions.python = python;
++      substitutions.python = python.pythonForBuild;
++      substitutions.pythonHost = python;
+       substitutions.magicalSedExpression = let
+         # Looks weird? Of course, it's between single quoted shell strings.
+         # NOTE: Order DOES matter here, so single character quotes need to be
+diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+index 6fa8c316a17d..b2d65422db45 100644
+--- a/pkgs/development/interpreters/python/wrap.sh
++++ b/pkgs/development/interpreters/python/wrap.sh
+@@ -16,8 +16,8 @@ buildPythonPath() {
+     declare -A pythonPathsSeen=()
+     program_PYTHONPATH=
+     program_PATH=
+-    pythonPathsSeen["@python@"]=1
+-    addToSearchPath program_PATH @python@/bin
++    pythonPathsSeen["@pythonHost@"]=1
++    addToSearchPath program_PATH @pythonHost@/bin
+     for path in $pythonPath; do
+         _addToPythonPath $path
+     done
+@@ -53,7 +53,13 @@ wrapPythonProgramsIn() {
+             # Strip suffix, like "3" or "2.7m" -- we don't have any choice on which
+             # Python to use besides one with this hook anyway.
+             if head -n1 "$f" | grep -q '#!.*/env.*\(python\|pypy\)'; then
+-                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#! @executable@^"
++                sed -i "$f" -e "1 s^.*/env[ ]*\(python\|pypy\)[^ ]*^#!@executable@^"
++            fi
 +
-+with stdenv.lib;
++            if head -n1 "$f" | grep -q '#!.*'; then
++                # Cross-compilation hack: ensure shebangs are for the host
++                echo "Rewriting $(head -n 1 $f) to #!@pythonHost@"
++                sed -i "$f" -e "1 s^#!@python@^#!@pythonHost@^"
+             fi
+ 
+             # catch /python and /.python-wrapped
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index a77e98dae4c8..09326ad1a0bc 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -1,5 +1,4 @@
+ { stdenv
+-, bootstrapped-pip
+ , buildPythonPackage
+ , python
+ , fetchPypi
+@@ -24,11 +23,11 @@ buildPythonPackage rec {
+   # That is because while the default install phase succeeds to build the package,
+   # it fails to generate the file "auto_paridecl.pxd".
+   installPhase = ''
+-    mkdir -p "$out/lib/${python.libPrefix}/site-packages"
+-    export PYTHONPATH="$out/lib/${python.libPrefix}/site-packages:$PYTHONPATH"
++    mkdir -p "$out/lib/${python.sitePackages}"
++    export PYTHONPATH="$out/lib/${python.sitePackages}:$PYTHONPATH"
+ 
+     # install "." instead of "*.whl"
+-    ${bootstrapped-pip}/bin/pip install --no-index --prefix=$out --no-cache --build=tmpdir .
++    ${python.pythonForBuild.pkgs.bootstrapped-pip}/bin/pip install --no-index --prefix=$out --no-cache --build=tmpdir .
+   '';
+ 
+   buildInputs = [
+diff --git a/pkgs/development/python-modules/pyyaml/default.nix b/pkgs/development/python-modules/pyyaml/default.nix
+index e66ca0df5b91..b4732e34c4ef 100644
+--- a/pkgs/development/python-modules/pyyaml/default.nix
++++ b/pkgs/development/python-modules/pyyaml/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildPythonPackage, fetchPypi, libyaml }:
++{ lib, buildPythonPackage, fetchPypi, libyaml, buildPackages }:
+ 
+ buildPythonPackage rec {
+   pname = "PyYAML";
+@@ -9,6 +9,8 @@ buildPythonPackage rec {
+     sha256 = "3ef3092145e9b70e3ddd2c7ad59bdd0252a94dfe3949721633e41344de00a6bf";
+   };
+ 
++  nativeBuildInputs = [ buildPackages.stdenv.cc ];
 +
-+let
-+  isPy3k = substring 0 1 pythonVersion == "3";
-+  passthru = passthruFun rec {
-+    inherit self sourceVersion pythonVersion packageOverrides;
-+    implementation = "pypy";
-+    libPrefix = "pypy${pythonVersion}";
-+    executable = "pypy${if isPy3k then "3" else ""}";
-+    pythonForBuild = self; # No cross-compiling for now.
-+    sitePackages = "site-packages";
-+  };
-+  pname = passthru.executable;
-+  version = with sourceVersion; "${major}.${minor}.${patch}";
-+  pythonForPypy = python.withPackages (ppkgs: [ ppkgs.pycparser ]);
+   propagatedBuildInputs = [ libyaml ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 09f848d456b5..2663d6667e5a 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -17,19 +17,24 @@ stdenv.mkDerivation rec {
+     sha256 = "86bb4d8e1b0fabad1f4642b64c335b673e53e7a381de03c9a89fe678152c4c64";
+   };
+ 
+-  nativeBuildInputs = [ unzip wrapPython ];
+-  buildInputs = [ python ];
++  nativeBuildInputs = [ unzip wrapPython python.pythonForBuild ];
+   doCheck = false;  # requires pytest
+   installPhase = ''
+       dst=$out/${python.sitePackages}
+       mkdir -p $dst
+       export PYTHONPATH="$dst:$PYTHONPATH"
+-      ${python.interpreter} setup.py install --prefix=$out
++      ${python.pythonForBuild.interpreter} setup.py install --prefix=$out
+       wrapPythonPrograms
+   '';
+ 
+   pythonPath = [];
+ 
++  dontPatchShebangs = true;
 +
-+in with passthru; stdenv.mkDerivation rec {
-+  inherit pname version;
++  # Python packages built through cross-compilation are always for the host platform.
++  disallowedReferences = stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ python.pythonForBuild ];
 +
-+  src = fetchurl {
-+    url = "https://bitbucket.org/pypy/pypy/get/release-pypy${pythonVersion}-v${version}.tar.bz2";
-+    inherit sha256;
-+  };
 +
-+  nativeBuildInputs = [ pkgconfig makeWrapper ];
-+  buildInputs = [
-+    bzip2 openssl pythonForPypy libffi ncurses expat sqlite tk tcl xlibsWrapper libX11 gdbm db
-+  ]  ++ optionals isPy3k [
-+    lzma
-+  ] ++ optionals (stdenv ? cc && stdenv.cc.libc != null) [
-+    stdenv.cc.libc
-+  ] ++ optionals zlibSupport [
-+    zlib
-+  ];
-+
-+  hardeningDisable = optional stdenv.isi686 "pic";
-+
-+  C_INCLUDE_PATH = makeSearchPathOutput "dev" "include" buildInputs;
-+  LIBRARY_PATH = makeLibraryPath buildInputs;
-+  LD_LIBRARY_PATH = makeLibraryPath (filter (x : x.outPath != stdenv.cc.libc.outPath or "") buildInputs);
-+
-+  patches = [
-+    (substituteAll {
-+      src = ./tk_tcl_paths.patch;
-+      inherit tk tcl;
-+      tk_dev = tk.dev;
-+      tcl_dev = tcl;
-+      tk_libprefix = tk.libPrefix;
-+      tcl_libprefix = tcl.libPrefix;
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace "lib-python/${if isPy3k then "3/tkinter/tix.py" else "2.7/lib-tk/Tix.py"}" --replace "os.environ.get('TIX_LIBRARY')" "os.environ.get('TIX_LIBRARY') or '${tix}/lib'"
-+
-+    # hint pypy to find nix ncurses
-+    substituteInPlace pypy/module/_minimal_curses/fficurses.py \
-+      --replace "/usr/include/ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
-+      --replace "ncurses/curses.h" "${ncurses.dev}/include/curses.h" \
-+      --replace "ncurses/term.h" "${ncurses.dev}/include/term.h" \
-+      --replace "libraries=['curses']" "libraries=['ncurses']"
-+
-+    sed -i "s@libraries=\['sqlite3'\]\$@libraries=['sqlite3'], include_dirs=['${sqlite.dev}/include'], library_dirs=['${sqlite.out}/lib']@" lib_pypy/_sqlite3_build.py
-+  '';
-+
-+  buildPhase = ''
-+    ${pythonForPypy.interpreter} rpython/bin/rpython \
-+      --make-jobs="$NIX_BUILD_CORES" \
-+      -Ojit \
-+      --batch pypy/goal/targetpypystandalone.py
-+  '';
-+
-+  setupHook = python-setup-hook sitePackages;
-+
-+  doCheck = true;
-+  checkPhase = let
-+    disabledTests = [
-+      # disable shutils because it assumes gid 0 exists
-+      "test_shutil"
-+      # disable socket because it has two actual network tests that fail
-+      "test_socket"
-+    ] ++ optionals (!isPy3k) [
-+      # disable test_urllib2net, test_urllib2_localnet, and test_urllibnet because they require networking (example.com)
-+      "test_urllib2net"
-+      "test_urllibnet"
-+      "test_urllib2_localnet"
-+    ] ++ optionals isPy3k [
-+      # disable asyncio due to https://github.com/NixOS/nix/issues/1238
-+      "test_asyncio"
-+      # disable os due to https://github.com/NixOS/nixpkgs/issues/10496
-+      "test_os"
-+      # disable pathlib due to https://bitbucket.org/pypy/pypy/pull-requests/594
-+      "test_pathlib"
-+      # disable tarfile because it assumes gid 0 exists
-+      "test_tarfile"
-+    ];
-+  in ''
-+    export TERMINFO="${ncurses.out}/share/terminfo/";
-+    export TERM="xterm";
-+    export HOME="$TMPDIR";
-+
-+    ${pythonForPypy.interpreter} ./pypy/test_all.py --pypy=./${executable}-c -k 'not (${concatStringsSep " or " disabledTests})' lib-python
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,include,lib,${executable}-c}
-+
-+    cp -R {include,lib_pypy,lib-python,${executable}-c} $out/${executable}-c
-+    cp lib${executable}-c.so $out/lib/
-+    ln -s $out/${executable}-c/${executable}-c $out/bin/${executable}
-+
-+    # other packages expect to find stuff according to libPrefix
-+    ln -s $out/${executable}/include $out/include/${libPrefix}
-+    ln -s $out/${executable}-c/lib-python/${if isPy3k then "3" else pythonVersion} $out/lib/${libPrefix}
-+
-+    # We must wrap the original, not the symlink.
-+    # PyPy uses argv[0] to find its standard library, and while it knows
-+    # how to follow symlinks, it doesn't know about wrappers. So, it
-+    # will think the wrapper is the original. As long as the wrapper has
-+    # the same path as the original, this is OK.
-+    wrapProgram "$out/${executable}-c/${executable}-c" \
-+      --set LD_LIBRARY_PATH "${LD_LIBRARY_PATH}:$out/lib" \
-+      --set LIBRARY_PATH "${LIBRARY_PATH}:$out/lib"
-+
-+    # verify cffi modules
-+    $out/bin/${executable} -c ${if isPy3k then "'import tkinter;import sqlite3;import curses;import lzma'" else "'import Tkinter;import sqlite3;import curses'"}
-+
-+    # Python on Nix is not manylinux1 compatible. https://github.com/NixOS/nixpkgs/issues/18484
-+    echo "manylinux1_compatible=False" >> $out/lib/${libPrefix}/_manylinux.py
-+  '';
-+
-+  inherit passthru;
-+  enableParallelBuilding = true;  # almost no parallelization without STM
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://pypy.org/;
-+    description = "Fast, compliant alternative implementation of the Python language (3.5.3)";
-+    license = licenses.mit;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-+    maintainers = with maintainers; [ andersk ];
-+  };
-+}
-diff --git a/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch b/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
-new file mode 100644
-index 000000000000..92bbfc557b35
---- /dev/null
-+++ b/pkgs/development/interpreters/python/pypy/tk_tcl_paths.patch
-@@ -0,0 +1,17 @@
-+--- pypy-pypy-84a2f3e6a7f8.org/lib_pypy/_tkinter/tklib_build.py	2017-10-03 11:49:20.000000000 +0100
-++++ pypy-pypy-84a2f3e6a7f8/lib_pypy/_tkinter/tklib_build.py	2017-11-21 13:20:51.398607530 +0000
-+@@ -24,11 +24,11 @@
-+ else:
-+     # On some Linux distributions, the tcl and tk libraries are
-+     # stored in /usr/include, so we must check this case also
-+-    libdirs = []
-++    libdirs = ["@tcl@/lib", "@tk@/lib"]
-+     found = False
-+     for _ver in ['', '8.6', '8.5']:
-+-        incdirs = ['/usr/include/tcl' + _ver]
-+-        linklibs = ['tcl' + _ver, 'tk' + _ver]
-++        incdirs = ['@tcl_dev@/include', '@tk_dev@/include']
-++        linklibs = ['@tcl_libprefix@', '@tk_libprefix@']
-+         if os.path.isdir(incdirs[0]):
-+             found = True
-+             break
+   meta = with stdenv.lib; {
+     description = "Utilities to facilitate the installation of Python packages";
+     homepage = https://pypi.python.org/pypi/setuptools;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34507b67b571..9b49b4f45e4f 100644
+index 9b49b4f45e4f..142173d4725d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7954,18 +7954,7 @@ in
+@@ -7937,6 +7937,7 @@ in
+   python3 = python37;
+   pypy = pypy2;
+   pypy2 = pypy27;
++  pypy3 = pypy35;
+ 
+   # Python interpreter that is build with all modules, including tkinter.
+   # These are for compatibility and should not be used inside Nixpkgs.
+@@ -7954,7 +7955,7 @@ in
    python3Packages = python3.pkgs;
  
    pythonInterpreters = callPackage ./../development/interpreters/python {};
--  inherit (pythonInterpreters) python27 python35 python36 python37;
--
--  pypy27 = callPackage ../development/interpreters/python/pypy/2.7 {
--    self = pypy27;
--    python = python27.override{x11Support=true;};
--    db = db.override { dbmSupport = true; };
--  };
--  pypy3 = callPackage ../development/interpreters/python/pypy/3 {
--    self = pypy3;
--    python = python27;
--    db = db.override { dbmSupport = true; };
--  };
-+  inherit (pythonInterpreters) python27 python35 python36 python37 pypy27 pypy3;
+-  inherit (pythonInterpreters) python27 python35 python36 python37 pypy27 pypy3;
++  inherit (pythonInterpreters) python27 python35 python36 python37 pypy27 pypy35;
  
    # Python package sets.
    python27Packages = lib.hiPrioSet (recurseIntoAttrs python27.pkgs);
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e0e45ea9ecd9..d3aa62faadd2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -43,7 +43,6 @@ let
+       else ff;
+ 
+   buildPythonPackage = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
+-    inherit bootstrapped-pip;
+     flit = self.flit;
+     # We want Python libraries to be named like e.g. "python3.6-${name}"
+     inherit namePrefix;
+@@ -51,7 +50,6 @@ let
+   }));
+ 
+   buildPythonApplication = makeOverridablePythonPackage ( makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
+-    inherit bootstrapped-pip;
+     flit = self.flit;
+     namePrefix = "";
+     toPythonModule = x: x; # Application does not provide modules.
