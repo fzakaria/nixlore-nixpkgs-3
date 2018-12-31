@@ -1,15 +1,15 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxmlb: 0.1.5 -> 0.1.6
-Date: Mon, 31 Dec 2018 16:18:58 +0000
-Message-ID: <53104.c450664188@nixpkgs.nixlore.dev>
-In-Reply-To: <53104@nixpkgs.nixlore.dev>
-References: <53104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: 1.58.2 -> 1.58.3
+Date: Mon, 31 Dec 2018 16:20:47 +0000
+Message-ID: <53105.c450664421@nixpkgs.nixlore.dev>
+In-Reply-To: <53105@nixpkgs.nixlore.dev>
+References: <53105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53104#issuecomment-450664188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53105#issuecomment-450664421
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
+https://gitlab.gnome.org/GNOME/gobject-introspection/blob/1.58.3/NEWS
