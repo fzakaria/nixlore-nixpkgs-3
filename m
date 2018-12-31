@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzip: 1.9 -> 1.10
-Date: Mon, 31 Dec 2018 13:37:06 +0000
-Message-ID: <53091.merged.1546263426@nixpkgs.nixlore.dev>
-In-Reply-To: <53091@nixpkgs.nixlore.dev>
-References: <53091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
+Date: Mon, 31 Dec 2018 13:45:21 +0000
+Message-ID: <53123.c450647499@nixpkgs.nixlore.dev>
+In-Reply-To: <53123@nixpkgs.nixlore.dev>
+References: <53123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53091
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#issuecomment-450647499
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 06dc418292f692c0ebbad390021a55a8bc86e506.
+cc @LnL7 for Darwin
+cc @Mic92 for cross
