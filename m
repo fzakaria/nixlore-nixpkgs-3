@@ -1,17 +1,39 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Remove huge packages
-Date: Mon, 31 Dec 2018 09:13:52 +0000
-Message-ID: <53092.c450623323@nixpkgs.nixlore.dev>
-In-Reply-To: <53092@nixpkgs.nixlore.dev>
-References: <53092@nixpkgs.nixlore.dev>
+Subject: nixos-unstable broken by missing `pname` attribute in vim-plugins
+Date: Mon, 31 Dec 2018 09:14:31 +0000
+Message-ID: <53112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53092#issuecomment-450623323
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53112
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @Ma27 on this, having a Nix setup makes it a lot more comfortable to set up and maintain stuff like this.
+## Issue description
 
-As most of codimd's size comes from the generated node dependencies, maybe another approach would be more sensible. Instead of just removing the whole thing, has there ever been any attempt to move out the generated node-packages and then reference them via fetchurl or something similar? I know that this is not the optimal solution but it would certainly reduce the size of nixpkgs :)
+```
+root # nixos-rebuild switch --upgrade
+unpacking channels...
+building Nix...
+building the system configuration...
+error: attribute 'pname' missing, at /nix/var/nix/profiles/per-user/root/channels/nixos/pkgs/misc/vim-plugins/vim-utils.nix:258:41
+(use '--show-trace' to show detailed location information)
+```
+
+### Steps to reproduce
+
+`nixos-rebuild switch --upgrade`
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.14.59, NixOS, 19.03pre162671.44b02b52ea6 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre164715.201d739b0ff"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53112
