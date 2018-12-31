@@ -1,17 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: 5.3.0 -> 5.4.0
-Date: Mon, 31 Dec 2018 17:31:07 +0000
-Message-ID: <53128.c450672193@nixpkgs.nixlore.dev>
-In-Reply-To: <53128@nixpkgs.nixlore.dev>
-References: <53128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/70] [Staging] xorg: updates and cleanup
+Date: Mon, 31 Dec 2018 18:13:40 +0000
+Message-ID: <53127.c450676455@nixpkgs.nixlore.dev>
+In-Reply-To: <53127@nixpkgs.nixlore.dev>
+References: <53127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53128#issuecomment-450672193
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127#issuecomment-450676455
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build suitesparse
+> @MP2E looking into `libXp` now
 
-Looks like it doesn't do that automatically for some reason.
+05a334ee637a1c1706163d12c14278ad73dda0e0 IIRC gets things like that?
