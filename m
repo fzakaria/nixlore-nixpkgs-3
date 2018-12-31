@@ -1,15 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: suitesparse build failed on hydra (transiently)
-Date: Mon, 31 Dec 2018 16:26:09 +0000
-Message-ID: <52709.c450665075@nixpkgs.nixlore.dev>
-In-Reply-To: <52709@nixpkgs.nixlore.dev>
-References: <52709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
+Date: Mon, 31 Dec 2018 16:32:54 +0000
+Message-ID: <53041.c450665889@nixpkgs.nixlore.dev>
+In-Reply-To: <53041@nixpkgs.nixlore.dev>
+References: <53041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52709#issuecomment-450665075
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#issuecomment-450665889
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the builder is running out of memory, but I don't know how we would test that, or what to do about it.
+@Infinisil I've changed the option from a rename to an alias in commit f6873e24132.
+
+This PR should now be ready for a final review and merge.
