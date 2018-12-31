@@ -1,42 +1,29 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solarus: 1.5.3 -> 1.6.0
-Date: Sun, 30 Dec 2018 23:53:26 +0000
-Message-ID: <52773.c450595220@nixpkgs.nixlore.dev>
-In-Reply-To: <52773@nixpkgs.nixlore.dev>
-References: <52773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
+Date: Mon, 31 Dec 2018 00:09:12 +0000
+Message-ID: <53041.rc244548807@nixpkgs.nixlore.dev>
+In-Reply-To: <53041.rc244541536@nixpkgs.nixlore.dev>
+References: <53041@nixpkgs.nixlore.dev> <53041.rc244541536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52773#issuecomment-450595220
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#discussion_r244548807
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@worldofpeace looks like they have a new dependency on `glm`, a geader-only maths lib. Kinda surprised how `solarus` itself doesn't rely on it, but their editor does.
+> diff --git a/nixos/modules/tasks/cpu-freq.nix b/nixos/modules/tasks/cpu-freq.nix
+> @@ -4,22 +4,43 @@ with lib;
+> [...]
+> +      default = null;
+> +      example = 2200000;
+> +      description = ''
+> +        The maximum frequency the CPU will use.  Defaults to the maximum possible.
+> +      '';
+> +    };
+> +
+> +    powerManagement.cpufreq.min = mkOption {
 
-```diff
-diff --git a/pkgs/development/tools/solarus-quest-editor/default.nix b/pkgs/development/tools/solarus-quest-editor/default.nix
-index 5646f9397a4..991edf9b568 100644
---- a/pkgs/development/tools/solarus-quest-editor/default.nix
-+++ b/pkgs/development/tools/solarus-quest-editor/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitLab, cmake, luajit,
-   SDL2, SDL2_image, SDL2_ttf, physfs,
-   openal, libmodplug, libvorbis, solarus,
--  qtbase, qttools, fetchpatch }:
-+  qtbase, qttools, fetchpatch, glm }:
- 
- stdenv.mkDerivation rec {
-   name = "solarus-quest-editor-${version}";
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ cmake luajit SDL2
-     SDL2_image SDL2_ttf physfs
-     openal libmodplug libvorbis
--    solarus qtbase qttools ];
-+    solarus qtbase qttools glm ];
- 
-   meta = with stdenv.lib; {
-     description = "The editor for the Zelda-like ARPG game engine, Solarus";
-```
+Another good suggestion.  This change has been made in commit 383fbfb.
 
-Works on my end with that.
+I think this PR should be ready for a final review (and hopefully merging!).
