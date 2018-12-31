@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysnmp: add missing dep on pycryptodomex
-Date: Mon, 31 Dec 2018 07:13:27 +0000
-Message-ID: <53103.c450615071@nixpkgs.nixlore.dev>
-In-Reply-To: <53103@nixpkgs.nixlore.dev>
-References: <53103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsv: init at 0.9-1
+Date: Mon, 31 Dec 2018 07:18:03 +0000
+Message-ID: <53101.c450615324@nixpkgs.nixlore.dev>
+In-Reply-To: <53101@nixpkgs.nixlore.dev>
+References: <53101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53103#issuecomment-450615071
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53101#issuecomment-450615324
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pycrypto` can be dropped: https://github.com/etingof/pysnmp/blob/v4.4.6/requirements.txt
+Easy but important to fix: meta.platform => meta.platforms
+
+EDIT: omg best program ever thank you ;) :grin:
