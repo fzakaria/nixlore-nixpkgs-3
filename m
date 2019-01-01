@@ -1,15 +1,17 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment.terminology: 1.3.0 -> 1.3.2
-Date: Tue, 01 Jan 2019 18:58:19 +0000
-Message-ID: <52674.closed.1546369099@nixpkgs.nixlore.dev>
-In-Reply-To: <52674@nixpkgs.nixlore.dev>
-References: <52674@nixpkgs.nixlore.dev>
+Subject: Re: suitesparse build failed on hydra (transiently)
+Date: Tue, 01 Jan 2019 18:58:43 +0000
+Message-ID: <52709.c450750068@nixpkgs.nixlore.dev>
+In-Reply-To: <52709@nixpkgs.nixlore.dev>
+References: <52709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52674
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52709#issuecomment-450750068
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The suitesparse build immediately failed again after the update. On the same machine.
+
+https://hydra.nixos.org/build/86610012
