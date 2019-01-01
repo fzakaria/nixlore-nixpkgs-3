@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 55: mupdf-1.14.0: 1 advisory
-Date: Mon, 31 Dec 2018 10:37:31 +0000
-Message-ID: <51740.closed.1546252651@nixpkgs.nixlore.dev>
-In-Reply-To: <51740@nixpkgs.nixlore.dev>
-References: <51740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] configure the evaluation of modules in a modular way
+Date: Tue, 01 Jan 2019 16:51:33 +0000
+Message-ID: <51894.rc244642483@nixpkgs.nixlore.dev>
+In-Reply-To: <51894.patch.699df31575e0@nixpkgs.nixlore.dev>
+References: <51894@nixpkgs.nixlore.dev> <51894.patch.699df31575e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51740
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51894#discussion_r244642483
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/lib/eval-modules.nix b/lib/eval-modules.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +        { _module.args.pkgs = lib.mkIf (pkgs != null) (lib.mkForce pkgs); }
+> +      ];
+> +    };
+> +
+> +  in lib.evalModules' {
+> +    inherit prefix;
+> +    modules = modules ++ [ evalModule ];
+> +    specialArgs = { modulesPath = toString ../nixos/modules; } // specialArgs // { inherit lib; };
+
+The `modulesPath` is NixOS-specific. This might be undesirable if others projects (e.g. home-manager) want to use nixpkgs' module system.
