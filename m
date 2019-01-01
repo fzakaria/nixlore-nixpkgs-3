@@ -1,25 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: Add restartTrigger for sshd_config
-Date: Tue, 01 Jan 2019 20:33:08 +0000
-Message-ID: <53050.rc244646967@nixpkgs.nixlore.dev>
-In-Reply-To: <53050.rc244646533@nixpkgs.nixlore.dev>
-References: <53050@nixpkgs.nixlore.dev> <53050.rc244646533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] frogatto: init at 0.0.2018-12-09
+Date: Tue, 01 Jan 2019 21:22:45 +0000
+Message-ID: <52989.c450757834@nixpkgs.nixlore.dev>
+In-Reply-To: <52989@nixpkgs.nixlore.dev>
+References: <52989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53050#discussion_r244646967
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52989#issuecomment-450757834
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ssh/sshd.nix b/nixos/modules/services/networking/ssh/sshd.nix
-> @@ -387,6 +387,10 @@ in
->                  Restart = "always";
->                  Type = "simple";
->                });
-> +
-> +              restartTriggers = [
+I think this is good :+1: 
 
-You're right, it should probably be and attribute of `service` instead of `serviceConfig`.
+Last comment for improvement would be that the `data` package and the `engine` aren't exposed in `all-packages.nix`. I think we should do this.
 
-How about I close this and someone merges #48658.
+And if you do that be sure to add meta attributes to the `data` derivation. Also specify that it's just data files in the description.
