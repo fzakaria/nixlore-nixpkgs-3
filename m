@@ -1,63 +1,63 @@
 From: "elseym" <elseym@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.pyatv: init at 0.3.12
-Date: Tue, 01 Jan 2019 20:32:16 +0000
-Message-ID: <53152.patch.1bf2801567d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: add apple_tv dependency pyatv
+Date: Tue, 01 Jan 2019 20:32:17 +0000
+Message-ID: <53152.patch.0f12423566e4@nixpkgs.nixlore.dev>
 In-Reply-To: <53152@nixpkgs.nixlore.dev>
 References: <53152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53152/commits/1bf2801567d47a59c8ca59299253b8c21539c6fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53152/commits/0f12423566e41dd94067e08cf2172bc42d475b70
 X-GitHub-Login: elseym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyatv/default.nix          | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyatv/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 6 +++---
+ pkgs/top-level/python-packages.nix                 | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
-new file mode 100644
-index 000000000000..783a36dd2ded
---- /dev/null
-+++ b/pkgs/development/python-modules/pyatv/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi, srptools, aiohttp, zeroconf
-+, ed25519, cryptography, curve25519-donna, pytest, pytestrunner
-+, netifaces, asynctest, virtualenv, toml, filelock, tox }:
-+
-+buildPythonPackage rec {
-+  pname = "pyatv";
-+  version = "0.3.12";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "135xvy1nn0x5knc7l05amfs837xkx2gcg3lpp69ya9kqs8j6brgp";
-+  };
-+
-+  propagatedBuildInputs = [ srptools aiohttp zeroconf ed25519 cryptography curve25519-donna tox ];
-+
-+  checkInputs = [ pytest pytestrunner netifaces asynctest virtualenv toml filelock ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A python client library for the Apple TV";
-+    homepage = https://github.com/postlund/pyatv;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ elseym ];
-+  };
-+}
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index fbea4ceff6ae..53642bdd36d8 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -44,7 +44,7 @@
+     "android_ip_webcam" = ps: with ps; [  ];
+     "apcupsd" = ps: with ps; [  ];
+     "api" = ps: with ps; [ aiohttp-cors ];
+-    "apple_tv" = ps: with ps; [  ];
++    "apple_tv" = ps: with ps; [ pyatv ];
+     "aqualogic" = ps: with ps; [  ];
+     "arduino" = ps: with ps; [  ];
+     "arlo" = ps: with ps; [  ];
+@@ -658,7 +658,7 @@
+     "media_extractor" = ps: with ps; [ aiohttp-cors youtube-dl-light ];
+     "media_player" = ps: with ps; [ aiohttp-cors ];
+     "media_player.anthemav" = ps: with ps; [  ];
+-    "media_player.apple_tv" = ps: with ps; [  ];
++    "media_player.apple_tv" = ps: with ps; [ pyatv ];
+     "media_player.aquostv" = ps: with ps; [  ];
+     "media_player.blackbird" = ps: with ps; [  ];
+     "media_player.bluesound" = ps: with ps; [ xmltodict ];
+@@ -850,7 +850,7 @@
+     "recorder.util" = ps: with ps; [  ];
+     "remember_the_milk" = ps: with ps; [ httplib2 ];
+     "remote" = ps: with ps; [  ];
+-    "remote.apple_tv" = ps: with ps; [  ];
++    "remote.apple_tv" = ps: with ps; [ pyatv ];
+     "remote.demo" = ps: with ps; [  ];
+     "remote.harmony" = ps: with ps; [  ];
+     "remote.itach" = ps: with ps; [  ];
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a9ead916140b..9120d992154e 100644
+index 9120d992154e..29d9c965d88b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5143,6 +5143,8 @@ in {
+@@ -5143,7 +5143,7 @@ in {
  
    curve25519-donna = callPackage ../development/python-modules/curve25519-donna { };
  
-+  pyatv = callPackage ../development/python-modules/curve25519-donna { };
-+
+-  pyatv = callPackage ../development/python-modules/curve25519-donna { };
++  pyatv = callPackage ../development/python-modules/pyatv { };
+ 
  });
  
- in fix' (extends overrides packages)
