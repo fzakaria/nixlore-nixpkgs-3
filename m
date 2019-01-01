@@ -1,38 +1,67 @@
 From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] aspell: use fetchzip instead of fetchTarball to fetch u-deva files
-Date: Tue, 01 Jan 2019 13:37:39 +0000
-Message-ID: <53143.patch.3bcdff95a5f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] Address review comments
+Date: Tue, 01 Jan 2019 13:37:40 +0000
+Message-ID: <53143.patch.16b009d1c053@nixpkgs.nixlore.dev>
 In-Reply-To: <53143@nixpkgs.nixlore.dev>
 References: <53143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143/commits/3bcdff95a5f9304c40756e5ff11d18f2370bbfe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143/commits/16b009d1c053e2da5cba4bf1afa9adf5bac48a4b
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ - Use HTTPS and tighter version regexp to guard against MitM
+ - Use nix-instantiate instead of experimental nix eval
+ - Handle dictionary-specific meta overrides
 ---
- pkgs/development/libraries/aspell/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../libraries/aspell/dictionaries.nix          | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
-index 9ca57a202372..5c3c6272f83d 100644
---- a/pkgs/development/libraries/aspell/default.nix
-+++ b/pkgs/development/libraries/aspell/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, perl
-+{ stdenv, fetchurl, fetchpatch, fetchzip, perl
- , searchNixProfiles ? true
- }:
+diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+index 1a4be2b703f5..172da7e941c8 100644
+--- a/pkgs/development/libraries/aspell/dictionaries.nix
++++ b/pkgs/development/libraries/aspell/dictionaries.nix
+@@ -73,22 +73,26 @@ let
  
-@@ -6,7 +6,8 @@ let
+       passthru.updateScript = writeScript "update-aspellDict-${language}" ''
+         #!/usr/bin/env nix-shell
+-        #!nix-shell -i bash -p nix curl gnused common-updater-scripts
++        #!nix-shell -i bash -p nix lynx gnused common-updater-scripts
+         set -eu -o pipefail
  
-   # Source for u-deva.cmap and u-deva.cset: use the Marathi
-   # dictionary like Debian does.
--  devaMapsSource = fetchTarball {
-+  devaMapsSource = fetchzip {
-+    name = "aspell-u-deva";
-     url = "ftp://ftp.gnu.org/gnu/aspell/dict/mr/aspell6-mr-0.10-0.tar.bz2";
-     sha256 = "1v8cdl8x2j1d4vbvsq1xrqys69bbccd6mi03fywrhkrrljviyri1";
-   };
+-        # List tarballs in the dictionary's subdirectory via FTP.
++        # List tarballs in the dictionary's subdirectory via HTTPS and
++        # the simple list method of Apache's mod_autoindex.
+         #
+         # Catalan dictionary has an exception where an earlier version
+         # compares as newer because the versioning scheme has changed.
+         versions=$(
+             echo '[';
+-            curl -sl ftp://ftp.gnu.org/gnu/aspell/dict/${language}/ | \
+-                sed -r "s/^${filename}-${language}-(.+)\.tar\.bz2$/\"\1\"/;t;d" | \
++            lynx -dump "https://ftp.gnu.org/gnu/aspell/dict/${language}/?F=0" | \
++                sed -r "s/^ +\* \[[0-9]+\]${filename}-${language}-([A-Za-z0-9_+.-]+)\.tar\.bz2$/\"\1\"/;t;d" | \
+                 if [ "${language}" = "ca" ]; then grep -v 20040130-1; else cat; fi; \
+             echo ']')
+ 
+-        # Sort versions in descending order and take the first as the latest.
+-        latestVersion=$(nix eval --raw "(with builtins; head (sort (a: b: compareVersions a b > 0) $versions))")
++        # Sort versions in descending order using Nix's and take the first as the latest.
++        sortVersions="(with builtins; head (sort (a: b: compareVersions a b > 0) $versions))"
++        # nix-instantiate outputs Nix strings (with quotes), so remove them to get
++        # a result similar to `nix eval --raw`.
++        latestVersion=$(nix-instantiate --eval --expr "$sortVersions" | tr -d '"')
+ 
+         update-source-version aspellDicts.${language} "$latestVersion"
+       '';
+@@ -97,7 +101,7 @@ let
+         homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";
+       } // (args.meta or {});
+ 
+-    } // removeAttrs args [ "language" "filename" "sha256" ];
++    } // removeAttrs args [ "language" "filename" "sha256" "meta" ];
+     in buildDict buildArgs;
+ 
+   /* Function to compile txt dict files into Aspell dictionaries. */
