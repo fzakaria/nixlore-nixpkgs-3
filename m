@@ -1,23 +1,31 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qrencode is packaged twice
-Date: Tue, 01 Jan 2019 00:54:35 +0000
-Message-ID: <53133@nixpkgs.nixlore.dev>
+Subject: prosody stores passwords in plain text
+Date: Tue, 01 Jan 2019 01:12:21 +0000
+Message-ID: <53134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53133
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53134
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two different packages build the same source in basically the same way. I think only one of them should exist.
+## Issue description
 
-- libqrencode: `pkgs/development/libraries/libqrencode/`
-- qrencode: `pkgs/tools/graphics/qrencode/`
+The prosody module does not have an option to set the `authentication` config. Prosody stores passwords in plain text by default. 
+An option for the `authentication` config should be added with default value `"internal_hashed"`.
 
-Both packages use `https://fukuchi.org/works/qrencode/qrencode-${version}.tar.gz` as their `src`. `libqrencode` sets `doCheck = true` but otherwise neither package overrides any of the build phases. They have somewhat different `buildInputs` but I'm not sure the differences change the way the package builds.
+To work around this, I added
+```
+extraConfig = ''
+  authentication = "internal_hashed"
+'';
+```
+to my config
 
-I'm not sure which one to suggest keeping but I'm pretty sure these packages should be merged somehow.
+### Steps to reproduce
+
+Set up prosody, register, check the user file in the data path. It will contain the password in plain text.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53133
+GitHub: https://github.com/NixOS/nixpkgs/issues/53134
