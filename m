@@ -1,15 +1,19 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: 5.0.1 -> 5.0.2
-Date: Tue, 01 Jan 2019 19:02:29 +0000
-Message-ID: <52866.merged.1546369349@nixpkgs.nixlore.dev>
-In-Reply-To: <52866@nixpkgs.nixlore.dev>
-References: <52866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
+Date: Tue, 01 Jan 2019 19:34:38 +0000
+Message-ID: <53041.r188565973@nixpkgs.nixlore.dev>
+In-Reply-To: <53041@nixpkgs.nixlore.dev>
+References: <53041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52866
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#pullrequestreview-188565973
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6d8d29f30676d0b0762fbfedbeac1e256ef9477.
+Approved.
+
+LGTM!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>
