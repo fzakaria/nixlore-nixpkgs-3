@@ -1,41 +1,35 @@
-From: "bug-buster-yom" <bug-buster-yom@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages do not use absolute gapplication path in desktop files
-Date: Tue, 01 Jan 2019 21:09:45 +0000
-Message-ID: <53111.c450757079@nixpkgs.nixlore.dev>
-In-Reply-To: <53111@nixpkgs.nixlore.dev>
-References: <53111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki: 2.1.6-beta2 -> 2.1.7
+Date: Tue, 01 Jan 2019 21:13:04 +0000
+Message-ID: <53154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-450757079
-X-GitHub-Login: bug-buster-yom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53154
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some news. I did the test you requested.
+###### Motivation for this change
 
-> Do you mean that if you cp /run/current-system/sw/share/applications/org.gnome.Weather.Application.desktop ~/.local/share/applications and restart GNOME Shell, it will not appear in the menu
+[Changelog](https://apps.ankiweb.net/docs/changes.html#latestv21).
 
-Yes, absolutely.
+###### Things done
 
-> but after you change the Icon to an existing absolute path it will appear?
-
-No (to my surprise). When I worked around the bug, I made a quite minimalist desktop file from scratch. So I tried other changes.
-
-In the copied desktop file, there is:
-
-~~~
-Exec=gapplication launch org.gnome.Weather.Application
-~~~
-
-When I replace it with `Exec=gnome-weather`, I suddenly have the icon showing (without needing to restart). This way, I get the Gnome Weather icon without having to change the `Icon` entry (but I can have another icon with a path to its file).
-
-In the (working from start) Gnome Photos desktop file, there is `Exec=gnome-photos`.
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-~~~
-bash -c 'IFS=:; for d in $XDG_DATA_DIRS; do find "$d" -name org.gnome.Weather.png; done'
-~~~
-
-Icons are found, various sizes (PNG files).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53154
+base-commit: 46e7ce0526f4a956512f8f238eff677f988867b5
