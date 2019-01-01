@@ -1,13 +1,13 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] abduco: 0.6 -> 2018-05-16
-Date: Tue, 01 Jan 2019 16:53:23 +0000
-Message-ID: <53147.rc244642516@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jan 2019 16:55:00 +0000
+Message-ID: <53147.rc244642541@nixpkgs.nixlore.dev>
 In-Reply-To: <53147.rc244642321@nixpkgs.nixlore.dev>
 References: <53147@nixpkgs.nixlore.dev> <53147.rc244642321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53147#discussion_r244642516
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53147#discussion_r244642541
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  installPhase = ''
 > +    make PREFIX=$out install
 
-I just left that as it was before, but it doesn't seem to be necessary at all
+I figure, when refactoring the layout, it is a good opportunity to clean up the code as well.
