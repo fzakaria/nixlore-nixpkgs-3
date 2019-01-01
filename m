@@ -1,17 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqrencode: alias to `pkgs.qrencode`.
-Date: Tue, 01 Jan 2019 16:39:51 +0000
-Message-ID: <53148.c450742158@nixpkgs.nixlore.dev>
-In-Reply-To: <53148@nixpkgs.nixlore.dev>
-References: <53148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abduco: 0.6 -> 2018-05-16
+Date: Tue, 01 Jan 2019 16:44:17 +0000
+Message-ID: <53147.rc244642321@nixpkgs.nixlore.dev>
+In-Reply-To: <53147.patch.2922ae9ee74f@nixpkgs.nixlore.dev>
+References: <53147@nixpkgs.nixlore.dev> <53147.patch.2922ae9ee74f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53148#issuecomment-450742158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53147#discussion_r244642321
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aliases cannot be used in nixpkgs.
+> diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
+> @@ -1,29 +1,31 @@
+> [...]
+> -        sha256 = "1x1m58ckwsprljgmdy93mvgjyg9x3cqrzdf3mysp0mx97zhhj2f9";
+> -    };
+> +  CFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-D_DARWIN_C_SOURCE";
+>  
+> -    configFile = optionalString (conf!=null) (writeText "config.def.h" conf);
+> -    preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
+> +  installPhase = ''
+> +    make PREFIX=$out install
 
-Alternative PR which takes care of this plus some extra bells and whistles: https://github.com/NixOS/nixpkgs/pull/53149
+Please use `installFlags = [ "PREFIX=${placeholder "out"}" ];`
