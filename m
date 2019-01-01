@@ -1,52 +1,34 @@
-From: "Yegor Timoshenko" <yegortimoshenko@riseup.net>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vim-parinfer: init
-Date: Tue, 01 Jan 2019 10:37:49 +0000
-Message-ID: <53140.patch.84e26cf1843b@nixpkgs.nixlore.dev>
-In-Reply-To: <53140@nixpkgs.nixlore.dev>
-References: <53140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackage.psutil: fix disk io counters fails on Linux kernel 4.18+
+Date: Tue, 01 Jan 2019 10:37:52 +0000
+Message-ID: <53141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53140/commits/84e26cf1843bf2f5cdc1099cb227164ce227f785
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53141
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 10 ++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 11 insertions(+)
+###### Motivation for this change
+Fix disk io counters fails on Linux kernel 4.18+
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 3e8c0d715d55..e4bbea2a520b 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -2801,6 +2801,16 @@
-     };
-   };
- 
-+  vim-parinfer = buildVimPluginFrom2Nix {
-+    name = "vim-parinfer-2018-08-31";
-+    src = fetchFromGitHub {
-+      owner = "bhurlow";
-+      repo = "vim-parinfer";
-+      rev = "d599e41dd1b9034059524af8156dcbebe68d96d2";
-+      sha256 = "0h4zw1yfnrbb3w5brcsy2l43jk7569dhslpkahczqxj6wr6hsxcc";
-+    };
-+  };
-+
-   vim-pathogen = buildVimPluginFrom2Nix {
-     name = "vim-pathogen-2018-12-12";
-     src = fetchFromGitHub {
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index e914a3f43233..51bf8bd9ca63 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -16,6 +16,7 @@ bazelbuild/vim-bazel
- bbchung/clighter8
- benekastah/neomake
- benmills/vimux
-+bhurlow/vim-parinfer
- bitc/vim-hdevtools
- bling/vim-bufferline
- bronson/vim-trailing-whitespace
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53141
+base-commit: 9276a2749fbf3809c8310870f179e32e6422fd4f
