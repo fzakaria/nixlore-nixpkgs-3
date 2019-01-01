@@ -1,63 +1,37 @@
-From: "elseym" <elseym@me.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: add apple_tv dependency pyatv
-Date: Tue, 01 Jan 2019 20:32:17 +0000
-Message-ID: <53152.patch.0f12423566e4@nixpkgs.nixlore.dev>
-In-Reply-To: <53152@nixpkgs.nixlore.dev>
-References: <53152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rofi: 1.5.1 -> 1.5.2
+Date: Tue, 01 Jan 2019 20:51:00 +0000
+Message-ID: <53153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53152/commits/0f12423566e41dd94067e08cf2172bc42d475b70
-X-GitHub-Login: elseym
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53153
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 6 +++---
- pkgs/top-level/python-packages.nix                 | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+https://github.com/DaveDavenport/rofi/releases/tag/1.5.2
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index fbea4ceff6ae..53642bdd36d8 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -44,7 +44,7 @@
-     "android_ip_webcam" = ps: with ps; [  ];
-     "apcupsd" = ps: with ps; [  ];
-     "api" = ps: with ps; [ aiohttp-cors ];
--    "apple_tv" = ps: with ps; [  ];
-+    "apple_tv" = ps: with ps; [ pyatv ];
-     "aqualogic" = ps: with ps; [  ];
-     "arduino" = ps: with ps; [  ];
-     "arlo" = ps: with ps; [  ];
-@@ -658,7 +658,7 @@
-     "media_extractor" = ps: with ps; [ aiohttp-cors youtube-dl-light ];
-     "media_player" = ps: with ps; [ aiohttp-cors ];
-     "media_player.anthemav" = ps: with ps; [  ];
--    "media_player.apple_tv" = ps: with ps; [  ];
-+    "media_player.apple_tv" = ps: with ps; [ pyatv ];
-     "media_player.aquostv" = ps: with ps; [  ];
-     "media_player.blackbird" = ps: with ps; [  ];
-     "media_player.bluesound" = ps: with ps; [ xmltodict ];
-@@ -850,7 +850,7 @@
-     "recorder.util" = ps: with ps; [  ];
-     "remember_the_milk" = ps: with ps; [ httplib2 ];
-     "remote" = ps: with ps; [  ];
--    "remote.apple_tv" = ps: with ps; [  ];
-+    "remote.apple_tv" = ps: with ps; [ pyatv ];
-     "remote.demo" = ps: with ps; [  ];
-     "remote.harmony" = ps: with ps; [  ];
-     "remote.itach" = ps: with ps; [  ];
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9120d992154e..29d9c965d88b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5143,7 +5143,7 @@ in {
- 
-   curve25519-donna = callPackage ../development/python-modules/curve25519-donna { };
- 
--  pyatv = callPackage ../development/python-modules/curve25519-donna { };
-+  pyatv = callPackage ../development/python-modules/pyatv { };
- 
- });
- 
+###### Motivation for this change
+
+Mostly bug fixes.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53153
+base-commit: 46e7ce0526f4a956512f8f238eff677f988867b5
