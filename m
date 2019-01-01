@@ -1,12 +1,12 @@
 From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gping: init at 1.1
-Date: Tue, 01 Jan 2019 14:23:40 +0000
-Message-ID: <52864.rc244638929@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jan 2019 14:24:26 +0000
+Message-ID: <52864.rc244638949@nixpkgs.nixlore.dev>
 In-Reply-To: <52864.patch.855d370a2036@nixpkgs.nixlore.dev>
 References: <52864@nixpkgs.nixlore.dev> <52864.patch.855d370a2036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52864#discussion_r244638929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52864#discussion_r244638949
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,5 @@ Content-Transfer-Encoding: 8bit
 > +{ pkgs
 > +, stdenv
 > +, python
-> +, pythonPackages
-> +}:
-> +
-> +pythonPackages.buildPythonApplication rec {
-> +  name = "gping-${version}";
 
-You can use `pname="gping"` instead.
+It seems `python` is not used.
