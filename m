@@ -1,35 +1,33 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime3-dev: 3183 -> 3184
-Date: Tue, 01 Jan 2019 05:11:23 +0000
-Message-ID: <53136.patch.ed7a86d17526@nixpkgs.nixlore.dev>
-In-Reply-To: <53136@nixpkgs.nixlore.dev>
-References: <53136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.djinn: apply patch for GHC 8.4
+Date: Tue, 01 Jan 2019 07:14:06 +0000
+Message-ID: <53137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53136/commits/ed7a86d17526bd77cfabebe22c93f911eb25efea
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53137
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/3/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/sublime/3/packages.nix b/pkgs/applications/editors/sublime/3/packages.nix
-index f9a6f1cb6dc9..2d214f18e9f6 100644
---- a/pkgs/applications/editors/sublime/3/packages.nix
-+++ b/pkgs/applications/editors/sublime/3/packages.nix
-@@ -5,9 +5,9 @@ let
- in
-   rec {
-     sublime3-dev = common {
--      buildVersion = "3183";
--      x32sha256 = "0rgah7iq9y3afbawcb723d2b7m56lz0ji5l8klxvkp59c9rphqxh";
--      x64sha256 = "1n3zarkhs22p2vi32fswb0fvcn9fzivmziw6zcvjy02c0rmxmdkz";
-+      buildVersion = "3184";
-+      x32sha256 = "1b6f1fid75g5z247dbnyyj276lrlv99scrdk1vvfcr6vyws77vzr";
-+      x64sha256 = "03127jhfjr17ai96p3axh5b5940fds8jcw6vkid8y6dmvd2dpylz";
-     } {};
- 
-     sublime3 = common {
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53137
+base-commit: 1bb4e5c8dc25c13a6c4b980a439c053810262007
