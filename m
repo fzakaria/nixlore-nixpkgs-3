@@ -1,12 +1,12 @@
 From: "Austin Seipp" <aseipp@pobox.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.httptools: init at 0.0.11
-Date: Tue, 01 Jan 2019 14:33:18 +0000
-Message-ID: <53144.patch.ff0f03bfa447@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.sanic: init at 18.12.0
+Date: Tue, 01 Jan 2019 14:33:19 +0000
+Message-ID: <53144.patch.f91c0b06b325@nixpkgs.nixlore.dev>
 In-Reply-To: <53144@nixpkgs.nixlore.dev>
 References: <53144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53144/commits/ff0f03bfa44780bc90792002b334c1e00c46bcbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53144/commits/f91c0b06b325eb48b18f51f4dce7bfdd9af2dc8e
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Austin Seipp <aseipp@pobox.com>
 ---
- .../python-modules/httptools/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/httptools/default.nix
+ .../python-modules/sanic/default.nix          | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sanic/default.nix
 
-diff --git a/pkgs/development/python-modules/httptools/default.nix b/pkgs/development/python-modules/httptools/default.nix
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
 new file mode 100644
-index 000000000000..25bc30252a8b
+index 000000000000..b6ca5dd2e7a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/httptools/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, isPy3k
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, aiofiles, websockets, multidict, ujson, uvloop, httptools
 +}:
 +
++let
++  # Ideally, websockets 7.0 will be supported in the future, but
++  # for now, sanic requires 6.x
++  ws = websockets.overrideAttrs (_: {
++    src = fetchPypi {
++      pname   = "websockets";
++      version = "6.0";
++      sha256  = "0v3iqdqizwxajpwasyngkhdfwfqxvh864wl2cch03cy525nrafwg";
++    };
++  });
++in
 +buildPythonPackage rec {
-+  pname   = "httptools";
-+  version = "0.0.11";
++  pname   = "sanic";
++  version = "18.12.0";
 +
-+  disabled = !isPy3k;
++  disabled = pythonOlder "3.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1idps97v4ssk9v10vdza942w5ixqa9rm84cqn0lcms7hpqxp1iq4";
++    sha256 = "1q1z6f5ra5ra194080ps6vld0qyjg2sg982dhkzwlmw5b3czzrac";
 +  };
 +
++  propagatedBuildInputs = [ aiofiles uvloop ujson ws multidict httptools ];
++
++  doCheck = false;
++
 +  meta = with stdenv.lib; {
-+    description = "Fast HTTP Parser";
-+    homepage    = https://github.com/MagicStack/httptools;
++    description = "Fast, asynchronous Python 3 webserver";
++    homepage    = https://sanicframework.org/;
 +    license     = licenses.mit;
 +    maintainers = with maintainers; [ thoughtpolice ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df8ed8491694..0dbbe69561b8 100644
+index 0dbbe69561b8..0d20bf2f1d51 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5141,6 +5141,8 @@ in {
+@@ -5143,6 +5143,8 @@ in {
  
-   uvloop = callPackage ../development/python-modules/uvloop { };
+   httptools = callPackage ../development/python-modules/httptools { };
  
-+  httptools = callPackage ../development/python-modules/httptools { };
++  sanic = callPackage ../development/python-modules/sanic { };
 +
  });
  
