@@ -1,38 +1,35 @@
-From: "wedens" <wedens@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: problems with colorful emoji fonts
-Date: Tue, 01 Jan 2019 09:42:10 +0000
-Message-ID: <53139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-parinfer: init
+Date: Tue, 01 Jan 2019 10:37:48 +0000
+Message-ID: <53140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53139
-X-GitHub-Login: wedens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53140
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I've installed emoji font ([my own](https://gist.github.com/wedens/ed9694027fe143ea4be8b2d159392d3e) twemoji-based derivation, but something like `twemoji-color-font` or `emojione` should also work). Colorful emojis are displayed correctly in termite, firefox, rofi, but they're not displayed in qt-based apps (e.g. qutebrowser, qterminal, otter-browser).
+https://github.com/bhurlow/vim-parinfer
 
-This problem doesn't reproduce in Arch linux. emoji font is correctly displayed in qutebrowser and qterminal, so there must be something specific to how nixos packages qt.
+###### Things done
 
-Note that I've set `fontconfig.penultimate.enable = false;` as it prevents emoji fonts from being used anywhere (which is another issue).
-
-## Steps to reproduce
-
-- make sure colorful emojis  are displayed in non-qt apps ~(e.g. visit https://emojipedia.org/ in firefox)~
-- open https://emojipedia.org/ in qutebrowser. no colorful emojis are being displayed
-- copy/paste some emoji (e.g. 🙁) to qterminal. it won't be displayed
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.90, NixOS, 18.09.1829.0396345b794 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1829.0396345b794, unstable-19.03pre164715.201d739b0ff"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53139
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53140
+base-commit: 9276a2749fbf3809c8310870f179e32e6422fd4f
