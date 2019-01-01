@@ -1,15 +1,27 @@
-From: "ip1981" <ip1981@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Patches can be made broken right before application
-Date: Tue, 01 Jan 2019 08:17:27 +0000
-Message-ID: <52919.closed.1546330647@nixpkgs.nixlore.dev>
-In-Reply-To: <52919@nixpkgs.nixlore.dev>
-References: <52919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
+Date: Tue, 01 Jan 2019 08:42:07 +0000
+Message-ID: <53041.rc244630923@nixpkgs.nixlore.dev>
+In-Reply-To: <53041.patch.b0f10d2d531e@nixpkgs.nixlore.dev>
+References: <53041@nixpkgs.nixlore.dev> <53041.patch.b0f10d2d531e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52919
-X-GitHub-Login: ip1981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#discussion_r244630923
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/doc/manual/release-notes/rl-1903.xml b/nixos/doc/manual/release-notes/rl-1903.xml
+> @@ -408,6 +408,15 @@
+> [...]
+>       </para>
+>     </listitem>
+> +   <listitem>
+> +    <para>
+> +       The <option>powerManagement.cpuFreqGovernor</option> option has been
+> +       aliased to <option>powerManagement.cpufreq.governor</option>.  On laptops,
+> +       <option>powerManagement.cpuFreqGovernor</option> is sometimes set in
+> +       <literal>/etc/nixos/hardware.nix</literal>, so you can rename it to the new
+
+s/hardware.nix/hardware-configuration.nix
