@@ -1,36 +1,80 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pytest: introduce runTests function
-Date: Tue, 01 Jan 2019 12:21:33 +0000
-Message-ID: <53142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pytest: introduce runTests function
+Date: Tue, 01 Jan 2019 12:21:34 +0000
+Message-ID: <53142.patch.1ef164420345@nixpkgs.nixlore.dev>
+In-Reply-To: <53142@nixpkgs.nixlore.dev>
+References: <53142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142/commits/1ef164420345eee74aef121e1e3bde4b9ab06504
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 A simple function that generates a `checkPhase`. It includes a
 `disabledTests` parameter to conveniently disable tests.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytest/default.nix         | 35 +++++++++++++++++--
+ 1 file changed, 32 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53142
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index dc928130cbb1..687ef36d7725 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -3,8 +3,35 @@
+ , atomicwrites, mock, writeText, pathlib2
+ }:
+ 
+-let generic = { version, sha256 }:
+-  buildPythonPackage rec {
++let generic = { version, sha256 }: let
++
++  # runTests is a function that returns a string that can be used as a checkPhase.
++  runTests = with stdenv.lib; {
++    disabledTests ? [],     # Disable tests that match expression.
++    disabledTestIds ? [],   # Disable tests that match given node id's. This is useful in case a test in a specific file needs to be disabled.
++    options ? [],           # py.test options.
++    targets ? [],           # py.test files or folders.
++    variables ? {},         # Environment variables to export.
++  }: let
++    varsString = concatStringsSep " " (mapAttrsToList (var: value: "${var}=${value}") variables);
++    disabledTestsString = optionalString (disabledTests != []) "-k '${concatMapStringsSep " and " (s: "not " + s) disabledTests}'";
++    disabledTestIdsString = optionalString (disabledTestIds != []) "--deselect=$(concatStringsSep ',' disabledTestIds}";
++    invocation = concatStringsSep " " [
++      varsString
++      "py.test"
++      disabledTestsString
++      disabledTestIdsString
++      (concatStringsSep " " options)
++      (concatStringsSep " " targets)
++    ];
++  in ''
++    runHook preCheck
++    echo "Running tests using: ${invocation}"
++    ${invocation}
++    runHook postCheck
++  '';
++
++  pytest = buildPythonPackage rec {
+     pname = "pytest";
+     inherit version;
+ 
+@@ -38,14 +65,16 @@ let generic = { version, sha256 }:
+       preDistPhases+=" pytestcachePhase"
+     '';
+ 
++    passthru.runTests = runTests;
++
+     meta = with stdenv.lib; {
+       homepage = https://docs.pytest.org;
+       description = "Framework for writing tests";
+       maintainers = with maintainers; [ domenkozar lovek323 madjar lsix ];
+       license = licenses.mit;
+-      platforms = platforms.unix;
+     };
+   };
++  in pytest;
+ 
+ in {
+   pytest_39 = generic {
