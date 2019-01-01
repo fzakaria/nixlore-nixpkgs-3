@@ -1,52 +1,38 @@
-From: "bug-buster-yom" <bug-buster-yom@users.noreply.github.com>
+From: "yrashk" <yrashk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages do not use absolute gapplication path in desktop files
-Date: Tue, 01 Jan 2019 17:37:20 +0000
-Message-ID: <53111.c450745482@nixpkgs.nixlore.dev>
-In-Reply-To: <53111@nixpkgs.nixlore.dev>
-References: <53111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eaglemode: 0.86.0 -> 0.94.0
+Date: Tue, 01 Jan 2019 17:49:02 +0000
+Message-ID: <53150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-450745482
-X-GitHub-Login: bug-buster-yom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53150
+X-GitHub-Login: yrashk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, Gnome Maps and Gnome Weather seem to be installed by default with Gnome. I guess `services.xserver.desktopManager.gnome3.enable = true;` in `configuration.nix` is enough to have it installed.
+The build is no longer breaking so this derivation is no longer marked
+broken.
 
-But, to further investigate, I did execute the commands you suggested:
+###### Motivation for this change
 
-- `nix-env -i gnome-weather`
-- `bash -c 'IFS=:; for d in $XDG_DATA_DIRS; do find "$d" -name org.gnome.Weather.Application.desktop; done'`
+Existing version if marked broken and there have been a lot of releases since.
 
-Result:
+###### Things done
 
-~~~
-/home/user/.nix-profile/share/applications/org.gnome.Weather.Application.desktop
-/run/current-system/sw/share/applications/org.gnome.Weather.Application.desktop
-~~~
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So, there actually is a `.desktop` file, for Weather. For Maps, there is also a `.desktop` file:
+---
 
-~~~
-/home/user/.nix-profile/share/applications/org.gnome.Maps.desktop
-/run/current-system/sw/share/applications/org.gnome.Maps.desktop
-~~~
-
-(Notice: it's `Maps.desktop` and not `Maps.Application.desktop`)
-
-On another computer, still in 18.03, with Gnome installed (`services.xserver.desktopManager.gnome3.enable = true;`) and not having run `nix-env`, I only have:
-
-~~~
-/run/current-system/sw/share/applications/org.gnome.Weather.Application.desktop
-~~~
-
-I'm not (yet) super proficient with Nix, but I understand that there is a system wide file installed from `configuration.nix` and a user specific one installed with `nix-env`. Seems good.
-
-For Weather, in both 18.03 system wide desktop file and 18.09 user specific desktop file, we have:
-
-`Icon=org.gnome.Weather`
-
-For the desktop file of Gnome Photos, which is an application showing a proper icon in the menu, I have multiple `Icon` entries, with localizations. E.g. `Icon[fr]=org.gnome.Photos`.
-
-The cause could be either the missing localization of icons in the desktop file; or a failure to link `org.gnome.Weather` with any actual icon file path.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53150
+base-commit: 711a74c65a8c96c39e1f4331349ed60d0a3fdddf
