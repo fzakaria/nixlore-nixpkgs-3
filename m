@@ -1,17 +1,24 @@
-From: "bug-buster-yom" <bug-buster-yom@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some packages do not use absolute gapplication path in desktop files
-Date: Tue, 01 Jan 2019 23:43:56 +0000
-Message-ID: <53111.c450765936@nixpkgs.nixlore.dev>
-In-Reply-To: <53111@nixpkgs.nixlore.dev>
-References: <53111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytest: introduce runTests function
+Date: Tue, 01 Jan 2019 23:50:04 +0000
+Message-ID: <53142.c450766223@nixpkgs.nixlore.dev>
+In-Reply-To: <53142@nixpkgs.nixlore.dev>
+References: <53142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-450765936
-X-GitHub-Login: bug-buster-yom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142#issuecomment-450766223
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, so I added `glib.dev` instead of `glib` in `configuration.nix` and then `nixos-rebuild switch`.
+Ofborg's new maintainer ping algorithm would have requested a review from:
 
-After that, I can see both Gnome Weather and Gnome Maps showing in the menu (with no local `.desktop` workaround).
+ - @nixy for pkgs.python27Packages.astor, pkgs.python37Packages.astor, pkgs.python27Packages.astor, pkgs.python37Packages.astor, pkgs.python27Packages.astor, pkgs.python27Packages.astor, pkgs.python37Packages.astor, pkgs.python37Packages.astor
+ - @knedlsepp for pkgs.python37Packages.pandas, pkgs.python27Packages.pandas, pkgs.python27Packages.pandas, pkgs.python37Packages.pandas, pkgs.python37Packages.pandas, pkgs.python37Packages.pandas, pkgs.python27Packages.pandas, pkgs.python27Packages.pandas
+- @fridh for pkgs.python37Packages.datashape, pkgs.python37Packages.datashape, pkgs.python37Packages.pandas, pkgs.python27Packages.traitlets, pkgs.python37Packages.traitlets, pkgs.python27Packages.pandas, pkgs.python37Packages.traitlets, pkgs.python37Packages.traitlets, pkgs.python27Packages.traitlets, pkgs.python27Packages.pandas, pkgs.python27Packages.datashape, pkgs.python27Packages.traitlets, pkgs.python37Packages.pandas, pkgs.python37Packages.datashape, pkgs.python37Packages.pandas, pkgs.python37Packages.datashape, pkgs.python27Packages.traitlets, pkgs.python37Packages.pandas, pkgs.python27Packages.datashape, pkgs.python27Packages.pandas, pkgs.python27Packages.datashape, pkgs.python37Packages.traitlets, pkgs.python27Packages.pandas, pkgs.python27Packages.datashape
+- @zimbatm for pkgs.python37Packages.pip-tools, pkgs.python27Packages.pip-tools, pkgs.python37Packages.pip-tools, pkgs.python27Packages.pip-tools, pkgs.python37Packages.pip-tools, pkgs.python27Packages.pip-tools, pkgs.python37Packages.pip-tools, pkgs.python27Packages.pip-tools
+- @7c6f434c for pkgs.python37Packages.pandas, pkgs.python27Packages.pandas, pkgs.python27Packages.pandas, pkgs.python37Packages.pandas, pkgs.python37Packages.pandas, pkgs.python37Packages.pandas, pkgs.python27Packages.pandas, pkgs.python27Packages.pandas
+- @catern for pkgs.python37Packages.trio, pkgs.python37Packages.trio, pkgs.python37Packages.trio, pkgs.python37Packages.trio
+
+does this seem reasonable? please discuss on https://github.com/NixOS/ofborg/pull/293
