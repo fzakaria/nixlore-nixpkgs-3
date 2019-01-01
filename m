@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sway: Improve the wrapper
-Date: Tue, 01 Jan 2019 08:23:53 +0000
-Message-ID: <53138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sway: Improve the wrapper
+Date: Tue, 01 Jan 2019 08:23:54 +0000
+Message-ID: <53138.patch.d15425f81653@nixpkgs.nixlore.dev>
+In-Reply-To: <53138@nixpkgs.nixlore.dev>
+References: <53138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53138/commits/d15425f81653e13cae44c259932c10bf34b6708e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,33 @@ Content-Transfer-Encoding: 8bit
 Port a change by @primeos from sway-beta module to sway module.
 
 https://github.com/NixOS/nixpkgs/pull/51316
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/sway.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53138
-base-commit: 1bb4e5c8dc25c13a6c4b980a439c053810262007
+diff --git a/nixos/modules/programs/sway.nix b/nixos/modules/programs/sway.nix
+index 0eaaf6b85b99..b3847db8cd9c 100644
+--- a/nixos/modules/programs/sway.nix
++++ b/nixos/modules/programs/sway.nix
+@@ -7,11 +7,18 @@ let
+   swayPackage = pkgs.sway;
+ 
+   swayWrapped = pkgs.writeShellScriptBin "sway" ''
+-    if [[ "$#" -ge 1 ]]; then
++    set -o errexit
++
++    if [ ! "$_SWAY_WRAPPER_ALREADY_EXECUTED" ]; then
++      export _SWAY_WRAPPER_ALREADY_EXECUTED=1
++      ${cfg.extraSessionCommands}
++    fi
++
++    if [ "$DBUS_SESSION_BUS_ADDRESS" ]; then
++      export DBUS_SESSION_BUS_ADDRESS
+       exec sway-setcap "$@"
+     else
+-      ${cfg.extraSessionCommands}
+-      exec ${pkgs.dbus.dbus-launch} --exit-with-session sway-setcap
++      exec ${pkgs.dbus}/bin/dbus-run-session sway-setcap "$@"
+     fi
+   '';
+   swayJoined = pkgs.symlinkJoin {
