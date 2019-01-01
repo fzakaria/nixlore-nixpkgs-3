@@ -1,68 +1,39 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qolibri: init at 2018-11-14
-Date: Tue, 01 Jan 2019 03:09:27 +0000
-Message-ID: <53135.patch.2a66cb4f4cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <53135@nixpkgs.nixlore.dev>
-References: <53135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sublime3-dev: 3183 -> 3184
+Date: Tue, 01 Jan 2019 05:11:22 +0000
+Message-ID: <53136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53135/commits/2a66cb4f4cc7da7d8a27839237db3ba41484a25a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53136
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qolibri/default.nix | 29 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/applications/misc/qolibri/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/qolibri/default.nix b/pkgs/applications/misc/qolibri/default.nix
-new file mode 100644
-index 000000000000..e395ae9c070d
---- /dev/null
-+++ b/pkgs/applications/misc/qolibri/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, cmake, libeb, lzo, qtbase
-+, qtmultimedia, qttools, qtwebengine }:
-+
-+stdenv.mkDerivation rec {
-+  name = "qolibri-${version}";
-+  version = "2018-11-14";
-+
-+  src = fetchFromGitHub {
-+    owner = "ludios";
-+    repo = "qolibri";
-+    rev = "133a1c33e74d931ad54407f70d84a0016d96981f";
-+    sha256 = "16ifix0q8ww4l3xflgxr9j81c0lzlnkjr8fj961x3nxz7288pdg2";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig cmake ];
-+  buildInputs = [
-+    libeb lzo qtbase qtmultimedia qttools qtwebengine
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/ludios/qolibri;
-+    description = "EPWING reader for viewing Japanese dictionaries";
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ivan ];
-+    license = licenses.gpl2;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34bf096fcd99..6d6a7d47f4d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12102,6 +12102,8 @@ in
- 
-   qoauth = callPackage ../development/libraries/qoauth { };
- 
-+  qolibri = libsForQt5.callPackage ../applications/misc/qolibri { };
-+
-   qt3 = callPackage ../development/libraries/qt-3 {
-     openglSupport = libGLSupported;
-     libpng = libpng12;
+Version bump
+
+http://www.sublimetext.com/3dev
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I tested the 64-bit version on NixOS and Debian 9.6 and it seemed to work fine.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53136
+base-commit: 1bb4e5c8dc25c13a6c4b980a439c053810262007
