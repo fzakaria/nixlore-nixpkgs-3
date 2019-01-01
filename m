@@ -1,116 +1,41 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "bug-buster-yom" <bug-buster-yom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rofi: 1.5.1 -> 1.5.2
-Date: Tue, 01 Jan 2019 20:51:01 +0000
-Message-ID: <53153.patch.e0d8f387d975@nixpkgs.nixlore.dev>
-In-Reply-To: <53153@nixpkgs.nixlore.dev>
-References: <53153@nixpkgs.nixlore.dev>
+Subject: Re: Some packages do not use absolute gapplication path in desktop files
+Date: Tue, 01 Jan 2019 21:09:45 +0000
+Message-ID: <53111.c450757079@nixpkgs.nixlore.dev>
+In-Reply-To: <53111@nixpkgs.nixlore.dev>
+References: <53111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53153/commits/e0d8f387d97580e3e9217c594709fc5dc7cc1fc7
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53111#issuecomment-450757079
+X-GitHub-Login: bug-buster-yom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DaveDavenport/rofi/releases/tag/1.5.2
----
- pkgs/applications/misc/rofi/config.patch | 54 ------------------------
- pkgs/applications/misc/rofi/default.nix  | 12 +-----
- 2 files changed, 2 insertions(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/misc/rofi/config.patch
+Some news. I did the test you requested.
 
-diff --git a/pkgs/applications/misc/rofi/config.patch b/pkgs/applications/misc/rofi/config.patch
-deleted file mode 100644
-index 46982d51e00c..000000000000
---- a/pkgs/applications/misc/rofi/config.patch
-+++ /dev/null
-@@ -1,54 +0,0 @@
--diff --git a/script/rofi-theme-selector b/script/rofi-theme-selector
--index 0646e4bc..f827dbfe 100755
----- a/script/rofi-theme-selector
--+++ b/script/rofi-theme-selector
--@@ -42,34 +42,7 @@ function find_themes()
--     DIRS=${XDG_DATA_DIRS}
--     OLDIFS=${IFS}
--     IFS=:
---    if [ -z "${XDG_DATA_DIRS}" ]
---    then
---        echo "XDG_DATA_DIRS needs to be set for this script to function correctly."
---        echo -n "Using dirs from \$PATH: "
---        DIRS=
---        # Iterate over items in $PATH
---        for p in ${PATH}; do
---            # Remove trailing / if exists.
---            x=${p%/}
---            # remove both /bin and /sbin and /games from end
---            x=${x%/bin}
---            x=${x%/sbin}
---            x=${x%/games}
---            # Add /share
---            x=${x}/share
---            # Check if entry exists Prepend : so :${x}: matches nicely
---            case ":${DIRS}" in
---                *$x:*);;
---                *) DIRS+="$x:";;
---            esac
---        done
---        # Remove trailing :
---        DIRS=${DIRS%:}
---        echo "${DIRS}"
---    fi
---    # Add user dir.
---    DIRS+=":${HOME}/.local/share/"
---    DIRS+=":${HOME}/.config/"
--+    DIRS+=":%ROFIOUT%/"
--     for p in ${DIRS}; do 
--     	p=${p%/}
--         TD=${p}/rofi/themes
--@@ -164,7 +137,12 @@ Current theme: <b>${CUR}</b>"""
-- ###
-- function set_theme()
-- {
---    CDIR="${HOME}/.config/rofi/"
--+    if [ -d "${XDG_CONFIG_HOME}" ]; then
--+      CDIR="${XDG_CONFIG_HOME}/rofi/"
--+    else
--+      CDIR="${HOME}/.config/rofi/"
--+    fi
--+
--     if [ ! -d "${CDIR}" ]
--     then
--         mkdir -p ${CDIR}
-diff --git a/pkgs/applications/misc/rofi/default.nix b/pkgs/applications/misc/rofi/default.nix
-index 63b047976b3d..0edcde12e341 100644
---- a/pkgs/applications/misc/rofi/default.nix
-+++ b/pkgs/applications/misc/rofi/default.nix
-@@ -4,28 +4,20 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "1.5.1";
-+  version = "1.5.2";
-   name = "rofi-unwrapped-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/DaveDavenport/rofi/releases/download/${version}/rofi-${version}.tar.gz";
--    sha256 = "1dc33zf33z38jcxb0lxpyd31waalpf6d4cd9z5f9m5qphdk1g679";
-+    sha256 = "1rczxz6l32vnclarzga1sm1d5iq9rfscb9j7f8ih185n59hf0517";
-   };
- 
--  # config.patch may be removed in the future - https://github.com/DaveDavenport/rofi/pull/781
--  patches = [ ./config.patch ];
--
-   preConfigure = ''
-     patchShebangs "script"
-     # root not present in build /etc/passwd
-     sed -i 's/~root/~nobody/g' test/helper-expand.c
-   '';
- 
--  postFixup = ''
--    substituteInPlace "$out"/bin/rofi-theme-selector \
--        --replace "%ROFIOUT%" "$out/share"
--  '';
--
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-   buildInputs = [ libxkbcommon pango cairo git bison flex librsvg check
-     libstartup_notification libxcb xcbutil xcbutilwm xcbutilxrm which
+> Do you mean that if you cp /run/current-system/sw/share/applications/org.gnome.Weather.Application.desktop ~/.local/share/applications and restart GNOME Shell, it will not appear in the menu
+
+Yes, absolutely.
+
+> but after you change the Icon to an existing absolute path it will appear?
+
+No (to my surprise). When I worked around the bug, I made a quite minimalist desktop file from scratch. So I tried other changes.
+
+In the copied desktop file, there is:
+
+~~~
+Exec=gapplication launch org.gnome.Weather.Application
+~~~
+
+When I replace it with `Exec=gnome-weather`, I suddenly have the icon showing (without needing to restart). This way, I get the Gnome Weather icon without having to change the `Icon` entry (but I can have another icon with a path to its file).
+
+In the (working from start) Gnome Photos desktop file, there is `Exec=gnome-photos`.
+
+---
+
+~~~
+bash -c 'IFS=:; for d in $XDG_DATA_DIRS; do find "$d" -name org.gnome.Weather.png; done'
+~~~
+
+Icons are found, various sizes (PNG files).
