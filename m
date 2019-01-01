@@ -1,31 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: prosody stores passwords in plain text
-Date: Tue, 01 Jan 2019 01:12:21 +0000
-Message-ID: <53134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Remove huge packages
+Date: Tue, 01 Jan 2019 01:16:32 +0000
+Message-ID: <53092.c450703321@nixpkgs.nixlore.dev>
+In-Reply-To: <53092@nixpkgs.nixlore.dev>
+References: <53092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53134
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53092#issuecomment-450703321
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+For large generated package sets that are only used by a few users, or for large proprietary packages that we may not want to dedicate community resources to, something like @Mic92's NUR seems ideal:
+https://discourse.nixos.org/t/introducing-nur-the-nix-user-repostory-share-all-your-nix-expressions/431
 
-The prosody module does not have an option to set the `authentication` config. Prosody stores passwords in plain text by default. 
-An option for the `authentication` config should be added with default value `"internal_hashed"`.
+It lacks some of the convenience and discoverability of having all of the packages right there in NixPkgs, and as @vcunat mentions import-from-derivation brings a host of issues, but I could see this someday providing frequently updated channels for some of the huge, auto-generated package sets, such as the `emacs`, `texlive`, or `nodejs` ones.
 
-To work around this, I added
-```
-extraConfig = ''
-  authentication = "internal_hashed"
-'';
-```
-to my config
-
-### Steps to reproduce
-
-Set up prosody, register, check the user file in the data path. It will contain the password in plain text.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53134
+For instance, `texlive` by itself is 2.1M, nearly all of which gets regenerated when we do an annual update.  `emacs` has 6.1M of `melpa` packages as well, which get updated more frequently than the `texlive` packages.
