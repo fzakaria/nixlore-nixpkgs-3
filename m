@@ -1,128 +1,102 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] mesa: make sure $drivers output gets created
-Date: Wed, 02 Jan 2019 19:43:58 +0000
-Message-ID: <53230.patch.9353179ca467@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] apple-sdk.QuickTime: remove
+Date: Wed, 02 Jan 2019 19:43:59 +0000
+Message-ID: <53230.patch.212156423495@nixpkgs.nixlore.dev>
 In-Reply-To: <53230@nixpkgs.nixlore.dev>
 References: <53230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53230/commits/9353179ca4670f441ca2f0666ef2f790d65ea8d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53230/commits/21215642349581676039b5abba8d3f179fab8315
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macOS, the drivers output will be empty. Perhaps? we should just
-leave it out, but for now it is just an empty directory.
 ---
- .../libraries/mesa/darwin-clock-gettime.patch | 76 -------------------
- pkgs/development/libraries/mesa/default.nix   |  6 +-
- 2 files changed, 4 insertions(+), 78 deletions(-)
- delete mode 100644 pkgs/development/libraries/mesa/darwin-clock-gettime.patch
+ pkgs/development/libraries/wxwidgets/2.9/default.nix | 6 +++---
+ pkgs/os-specific/darwin/apple-sdk/frameworks.nix     | 4 +---
+ pkgs/os-specific/darwin/apple-sdk/impure-deps.nix    | 3 ---
+ pkgs/top-level/all-packages.nix                      | 2 +-
+ 4 files changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/mesa/darwin-clock-gettime.patch b/pkgs/development/libraries/mesa/darwin-clock-gettime.patch
-deleted file mode 100644
-index 94e90a1c5871..000000000000
---- a/pkgs/development/libraries/mesa/darwin-clock-gettime.patch
-+++ /dev/null
-@@ -1,76 +0,0 @@
--diff --git a/include/c11/threads_posix.h b/include/c11/threads_posix.h
--index 45cb6075e6..62937311b9 100644
----- a/include/c11/threads_posix.h
--+++ b/include/c11/threads_posix.h
--@@ -36,6 +36,11 @@
-- #include <sched.h>
-- #include <stdint.h> /* for intptr_t */
-- 
--+#ifdef __MACH__
--+#include <mach/clock.h>
--+#include <mach/mach.h>
--+#endif
--+
-- /*
-- Configuration macro:
-- 
--@@ -383,12 +388,25 @@ tss_set(tss_t key, void *val)
-- /*-------------------- 7.25.7 Time functions --------------------*/
-- // 7.25.6.1
-- #ifndef HAVE_TIMESPEC_GET
--+
-- static inline int
-- timespec_get(struct timespec *ts, int base)
-- {
--     if (!ts) return 0;
--     if (base == TIME_UTC) {
--+#ifdef __MACH__
--+        if (ts != NULL) {
--+            clock_serv_t cclock;
--+            mach_timespec_t mts;
--+            host_get_clock_service(mach_host_self(), CALENDAR_CLOCK, &cclock);
--+            clock_get_time(cclock, &mts);
--+            mach_port_deallocate(mach_task_self(), cclock);
--+            ts->tv_sec = mts.tv_sec;
--+            ts->tv_nsec = mts.tv_nsec;
--+        }
--+#else
--         clock_gettime(CLOCK_REALTIME, ts);
--+#endif
--         return base;
--     }
--     return 0;
--diff --git a/src/egl/drivers/dri2/egl_dri2.c b/src/egl/drivers/dri2/egl_dri2.c
--index 1208ebb315..e1378fb1f0 100644
----- a/src/egl/drivers/dri2/egl_dri2.c
--+++ b/src/egl/drivers/dri2/egl_dri2.c
--@@ -65,6 +65,11 @@
-- #include "util/u_vector.h"
-- #include "mapi/glapi/glapi.h"
-- 
--+#ifdef __MACH__
--+#include <mach/clock.h>
--+#include <mach/mach.h>
--+#endif
--+
-- #define NUM_ATTRIBS 12
-- 
-- static void
--@@ -3092,7 +3097,17 @@ dri2_client_wait_sync(_EGLDriver *drv, _EGLDisplay *dpy, _EGLSync *sync,
-- 
--             /* We override the clock to monotonic when creating the condition
--              * variable. */
--+#ifdef __MACH__
--+            clock_serv_t cclock;
--+            mach_timespec_t mts;
--+            host_get_clock_service(mach_host_self(), CALENDAR_CLOCK, &cclock);
--+            clock_get_time(cclock, &mts);
--+            mach_port_deallocate(mach_task_self(), cclock);
--+            current.tv_sec = mts.tv_sec;
--+            current.tv_nsec = mts.tv_nsec;
--+#else
--             clock_gettime(CLOCK_MONOTONIC, &current);
--+#endif
-- 
--             /* calculating when to expire */
--             expire.tv_nsec = timeout % 1000000000L;
-diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 95baab1627bc..6dabde856236 100644
---- a/pkgs/development/libraries/mesa/default.nix
-+++ b/pkgs/development/libraries/mesa/default.nix
-@@ -93,7 +93,7 @@ let self = stdenv.mkDerivation {
-     ./symlink-drivers.patch
-     ./missing-includes.patch # dev_t needs sys/stat.h, time_t needs time.h, etc.-- fixes build w/musl
-     ./disk_cache-include-dri-driver-path-in-cache-key.patch
--  ] ++ lib.optional stdenv.isDarwin ./darwin-clock-gettime.patch;
-+  ];
+diff --git a/pkgs/development/libraries/wxwidgets/2.9/default.nix b/pkgs/development/libraries/wxwidgets/2.9/default.nix
+index 19c3ca307c5e..2f56a871f72e 100644
+--- a/pkgs/development/libraries/wxwidgets/2.9/default.nix
++++ b/pkgs/development/libraries/wxwidgets/2.9/default.nix
+@@ -2,7 +2,7 @@
+ , gstreamer, gst-plugins-base, GConf, setfile
+ , withMesa ? true, libGLU ? null, libGL ? null
+ , compat24 ? false, compat26 ? true, unicode ? true
+-, Carbon ? null, Cocoa ? null, Kernel ? null, QuickTime ? null, AGL ? null
++, Carbon ? null, Cocoa ? null, Kernel ? null, AGL ? null
+ }:
  
-   outputs = [ "out" "dev" "drivers" ]
-             ++ lib.optional (elem "swrast" galliumDrivers) "osmesa";
-@@ -163,7 +163,9 @@ let self = stdenv.mkDerivation {
+ assert withMesa -> libGLU != null && libGL != null;
+@@ -32,7 +32,7 @@ stdenv.mkDerivation {
+     [ gtk2 libXinerama libSM libXxf86vm xf86vidmodeproto gstreamer
+       gst-plugins-base GConf ]
+     ++ optional withMesa libGLU
+-    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QuickTime ];
++    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+@@ -73,7 +73,7 @@ stdenv.mkDerivation {
+   };
+ 
+   enableParallelBuilding = true;
+-  
++
+   meta = {
+     platforms = with platforms; darwin ++ linux;
+     license = licenses.wxWindows;
+diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+index aab2852c1689..e2c36e0d9ffd 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
+@@ -37,7 +37,7 @@ with frameworks; with libs; {
+   CoreText                = [ CF CoreGraphics ];
+   CoreVideo               = [ ApplicationServices CF CoreGraphics IOSurface OpenGL ];
+   CoreWLAN                = [ SecurityFoundation ];
+-  DVComponentGlue         = [ CoreServices QuickTime ];
++  DVComponentGlue         = [ CoreServices ];
+   DVDPlayback             = [];
+   DirectoryService        = [ CF ];
+   DiscRecording           = [ CF CoreServices IOKit ];
+@@ -82,9 +82,7 @@ with frameworks; with libs; {
+   PCSC                    = [ CoreData ];
+   PreferencePanes         = [];
+   PubSub                  = [];
+-  QTKit                   = [ CoreMediaIO CoreMedia MediaToolbox QuickTime VideoToolbox ];
+   QuickLook               = [ ApplicationServices CF ];
+-  QuickTime               = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
+   SceneKit                = [];
+   ScreenSaver             = [];
+   Scripting               = [];
+diff --git a/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix b/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
+index 94152d1628d8..711cbfccaec1 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
+@@ -32,9 +32,6 @@ rec {
+     "/System/Library/Frameworks/VideoToolbox.framework"
+     "/System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA"
    ];
+-  QuickTime = [
+-    "/System/Library/Frameworks/QuickTime.framework"
+-  ];
+   CoreMedia = [
+     "/System/Library/Frameworks/CoreMedia.framework"
+   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e10613721e88..20b469d7d2ef 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12977,7 +12977,7 @@ in
+   wxGTK29 = callPackage ../development/libraries/wxwidgets/2.9 {
+     inherit (gnome2) GConf;
+     inherit (darwin.stubs) setfile;
+-    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QuickTime;
++    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel;
+     withMesa = lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms;
+   };
  
-   # TODO: probably not all .la files are completely fixed, but it shouldn't matter;
--  postInstall = optionalString (galliumDrivers != []) ''
-+  postInstall = ''
-+    mkdir -p $drivers
-+  '' + optionalString (galliumDrivers != []) ''
-     # move gallium-related stuff to $drivers, so $out doesn't depend on LLVM
-     mv -t "$drivers/lib/"    \
-       $out/lib/libXvMC*      \
