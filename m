@@ -1,15 +1,35 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.multistate fails because of missing dependencies
-Date: Wed, 02 Jan 2019 20:34:48 +0000
-Message-ID: <53082.c450977195@nixpkgs.nixlore.dev>
-In-Reply-To: <53082@nixpkgs.nixlore.dev>
-References: <53082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: 0.14.52 -> 1.0.0
+Date: Wed, 02 Jan 2019 20:41:14 +0000
+Message-ID: <53235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53082#issuecomment-450977195
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53235
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like an upstream problem with https://hackage.haskell.org/package/multistate-0.8.0.1.
+###### Motivation for this change
+Update syncthing (https://github.com/syncthing/syncthing/releases/tag/v1.0.0)
+
+###### Things done
+
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53235
+base-commit: 45779f013c885b5c0da6852c0c01ec1c50670c5b
