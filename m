@@ -1,8 +1,8 @@
 From: "talw" <talw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [18.09] dropbox: 55.4.171 -> 63.4.107
-Date: Wed, 02 Jan 2019 02:05:50 +0000
-Message-ID: <53102.closed.1546394750@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 02:07:27 +0000
+Message-ID: <53102.reopened.1546394847@nixpkgs.nixlore.dev>
 In-Reply-To: <53102@nixpkgs.nixlore.dev>
 References: <53102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
