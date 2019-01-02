@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
-Date: Wed, 02 Jan 2019 12:44:18 +0000
-Message-ID: <53123.c450854603@nixpkgs.nixlore.dev>
-In-Reply-To: <53123@nixpkgs.nixlore.dev>
-References: <53123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pango: 1.42.4 -> 1.43.0
+Date: Wed, 02 Jan 2019 12:44:23 +0000
+Message-ID: <53181.c450854614@nixpkgs.nixlore.dev>
+In-Reply-To: <53181@nixpkgs.nixlore.dev>
+References: <53181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#issuecomment-450854603
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53181#issuecomment-450854614
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 not sure whether to trust this function:
-```
-$(nix-build -A pkgsCross.musl64.python3)/bin/python -c "import platform; print(platform.python_compiler())"
-GCC 7.4.0
-```
+I agree. Sometimes we do use unstable versions – for example, when it brings such important feature as colour emoji and is stable enough. But in this case there are still some bugs from meson translation and no obvious benefit. For instance, it seems pc files’ `Requires` key are different; we might need to re-evaluate `propagatedBuildInputs`.
