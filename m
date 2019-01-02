@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: Make build options configurable
-Date: Wed, 02 Jan 2019 18:53:50 +0000
-Message-ID: <53222.rc244820041@nixpkgs.nixlore.dev>
-In-Reply-To: <53222.patch.fcd9083a4abc@nixpkgs.nixlore.dev>
-References: <53222@nixpkgs.nixlore.dev> <53222.patch.fcd9083a4abc@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 18:55:22 +0000
+Message-ID: <53222.rc244820481@nixpkgs.nixlore.dev>
+In-Reply-To: <53222.rc244820041@nixpkgs.nixlore.dev>
+References: <53222@nixpkgs.nixlore.dev> <53222.rc244820041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53222#discussion_r244820041
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53222#discussion_r244820481
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "-Drootlibdir=$lib/lib"
 > +      "-Drootprefix=$out"
 
-using placeholder of nix2 this could be moved to `mesonFlags` in order to avoid escaping.
+Thanks for reviewing! I don't know what that means though. Can you give an example or point me at the right documentation?
