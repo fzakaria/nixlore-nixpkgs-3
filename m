@@ -1,30 +1,46 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xkb-switch: 1.3.1 -> 1.5.0
-Date: Wed, 02 Jan 2019 21:19:11 +0000
-Message-ID: <53213.rc244857459@nixpkgs.nixlore.dev>
-In-Reply-To: <53213.patch.fd7361d0e8ea@nixpkgs.nixlore.dev>
-References: <53213@nixpkgs.nixlore.dev> <53213.patch.fd7361d0e8ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/native: add missing argument to fix build failure
+Date: Wed, 02 Jan 2019 21:19:16 +0000
+Message-ID: <53219.c450988289@nixpkgs.nixlore.dev>
+In-Reply-To: <53219@nixpkgs.nixlore.dev>
+References: <53219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53213#discussion_r244857459
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53219#issuecomment-450988289
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xkb-switch/default.nix b/pkgs/tools/X11/xkb-switch/default.nix
-> @@ -1,24 +1,24 @@
-> [...]
-> -  src = fetchgit {
-> -    url = https://github.com/ierton/xkb-switch.git;
-> -    rev = "351c84370ad0fa4aaaab9a32817859b1d5fb2a11";
-> -    sha256 = "0ilj3amwidi7imjvi8hr62y7j8zl809r5xhs7kv816773x32gpxq";
-> +  src = fetchFromGitHub {
-> +    owner = "ierton";
-> +    repo = "xkb-switch";
-> +    rev = "da4ef22e362a0939556d20db50053ab631631adc";
+Yeah that sounds like a good idea! Cherry picked in
+eb0480ad6c5f414929a85e92b6ebf5401f44e313.
 
-This repo has tags https://github.com/ierton/xkb-switch/releases/tag/1.5.0
-```suggestion
-    rev = version;
-```
+On Wed, Jan 2, 2019 at 2:52 PM Andrew Dunham <notifications@github.com>
+wrote:
+
+> Thanks @matthewbauer! Might be worth a backport to 18.09?
+>
+> On Wed, Jan 2, 2019 at 2:44 PM Matthew Bauer <notifications@github.com>
+> wrote:
+>
+> > Merged #53219 <https://github.com/NixOS/nixpkgs/pull/53219> into master.
+> >
+> > —
+> > You are receiving this because you authored the thread.
+> > Reply to this email directly, view it on GitHub
+> > <https://github.com/NixOS/nixpkgs/pull/53219#event-2051083753>, or mute
+> > the thread
+> > <
+> https://github.com/notifications/unsubscribe-auth/ABB3hcldjOgIa-sNTgDAax13LCLTDbGvks5u_QwpgaJpZM4Zm9-C
+> >
+> > .
+> >
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/53219#issuecomment-450981449>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AABKXEpPu3VDKyQqGXqAcg_c2CIqhLypks5u_Rv-gaJpZM4Zm9-C>
+> .
+>
