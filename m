@@ -1,29 +1,17 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/native: add missing argument to fix build failure
-Date: Wed, 02 Jan 2019 20:52:10 +0000
-Message-ID: <53219.c450981449@nixpkgs.nixlore.dev>
-In-Reply-To: <53219@nixpkgs.nixlore.dev>
-References: <53219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kcharselect: initial packaging
+Date: Wed, 02 Jan 2019 20:52:55 +0000
+Message-ID: <53059.c450981628@nixpkgs.nixlore.dev>
+In-Reply-To: <53059@nixpkgs.nixlore.dev>
+References: <53059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53219#issuecomment-450981449
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53059#issuecomment-450981628
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @matthewbauer! Might be worth a backport to 18.09?
-
-On Wed, Jan 2, 2019 at 2:44 PM Matthew Bauer <notifications@github.com>
-wrote:
-
-> Merged #53219 <https://github.com/NixOS/nixpkgs/pull/53219> into master.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/53219#event-2051083753>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ABB3hcldjOgIa-sNTgDAax13LCLTDbGvks5u_QwpgaJpZM4Zm9-C>
-> .
->
+@Infinisil Sure, sorry I was busy.
+I don't get any of these warnings in my build, so probably the environment you're running it from is relevant. Are you running it from a GTK session (Gnome, LXDE, …)?
+I myself am running it from a Plasma session.
