@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aws-lambda-builders: init at 0.0.5
-Date: Wed, 02 Jan 2019 07:23:27 +0000
-Message-ID: <53097.rc244672173@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 07:23:48 +0000
+Message-ID: <53097.rc244672201@nixpkgs.nixlore.dev>
 In-Reply-To: <53097.patch.9cf54ae67089@nixpkgs.nixlore.dev>
 References: <53097@nixpkgs.nixlore.dev> <53097.patch.9cf54ae67089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53097#discussion_r244672173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53097#discussion_r244672201
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,33 @@
 > [...]
 > +
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "aws_lambda_builders";
-> +    sha256 = "4380dd8430f443b46867ff2b03c9673ed6042a3ffc6f05c18764d062d04c4049";
+> +  meta = with lib; {
+> +    description = "Python library to compile, build & package AWS Lambda functions for several runtimes & frameworks.";
+> +    homepage = https://github.com/awslabs/aws-lambda-builders;
+> +    license = lib.licenses.asl20;
+> +    maintainers = with maintainers; [ jnsaff ];
 > +  };
-> +
-> +  doCheck = false;
+> +}
 
-Why are tests disabled?
+Missing final newline.
