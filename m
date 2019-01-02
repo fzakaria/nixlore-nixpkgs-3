@@ -1,23 +1,23 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
-Date: Wed, 02 Jan 2019 20:44:27 +0000
-Message-ID: <53123.rc244848921@nixpkgs.nixlore.dev>
-In-Reply-To: <53123.rc244841620@nixpkgs.nixlore.dev>
-References: <53123@nixpkgs.nixlore.dev> <53123.rc244841620@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 20:45:07 +0000
+Message-ID: <53123.rc244849067@nixpkgs.nixlore.dev>
+In-Reply-To: <53123.rc244846036@nixpkgs.nixlore.dev>
+References: <53123@nixpkgs.nixlore.dev> <53123.rc244846036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r244848921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r244849067
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-> @@ -26,13 +26,13 @@ in attrs // {
->    buildPhase = attrs.buildPhase or ''
->      runHook preBuild
->      cp ${setuppy} nix_run_setup
-> -    ${python.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
-> +    ${python.crossPython.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
+> diff --git a/pkgs/development/python-modules/bootstrapped-pip/default.nix b/pkgs/development/python-modules/bootstrapped-pip/default.nix
+> @@ -42,7 +42,7 @@ in stdenv.mkDerivation rec {
+>    installPhase = ''
+>  
+>      # install pip binary
+> -    echo '#!${python.interpreter}' > $out/bin/pip
+> +    echo '#!${python.pythonForBuild.interpreter}' > $out/bin/pip
 
-Yes good catch and good fix. `pythonForBuild` is a perfect name such that I know the intent is correct :).
+Yeah this looks like a mistake. Maybe a this a holdover from `crossPython` being renamed?
