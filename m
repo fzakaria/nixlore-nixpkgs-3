@@ -1,45 +1,47 @@
-From: =?utf-8?q?Tor_Hedin_Br=C3=B8nner?= <torhedinbronner@gmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "strongswan: ad-hoc fix build"
-Date: Wed, 02 Jan 2019 07:46:42 +0000
-Message-ID: <53183.patch.ae2a211116e0@nixpkgs.nixlore.dev>
-In-Reply-To: <53183@nixpkgs.nixlore.dev>
-References: <53183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc: add protobuf for chromecast support!
+Date: Wed, 02 Jan 2019 07:47:35 +0000
+Message-ID: <53184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53183/commits/ae2a211116e055e2f5d8fd751e444fe3a088188a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53184
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ba055b698b94664117d3d4724a787acfd643d1ce.
+###### Motivation for this change
 
-No longer needed as iptables is fixed.
+Easy dependency and now I can use vlc to cast media! \o/
+
+Some caveats:
+
+* Firewall needs ports opened, looks like 8010 was used?
+  but I haven't chased that down re:config or if it varies.
+* May not work without newer gnutls, but I'll check that shortly
+* I didn't get scanning working but maybe I'm doing something wrong.
+  Instead you can specify via argument like so:
+```
+$ cvlc --sout="#chromecast{ip=192.168.XX.YY}"
+```
+(or nvlc or w/e, and actual IP)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/strongswan/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
-index 17ae38075885..50c7cd4ac957 100644
---- a/pkgs/tools/networking/strongswan/default.nix
-+++ b/pkgs/tools/networking/strongswan/default.nix
-@@ -6,7 +6,6 @@
- , curl
- , enableTNC            ? false, trousers, sqlite, libxml2
- , enableNetworkManager ? false, networkmanager
--, libpcap
- }:
- 
- # Note on curl support: If curl is built with gnutls as its backend, the
-@@ -31,10 +30,7 @@ stdenv.mkDerivation rec {
-     [ curl gmp python iptables ldns unbound openssl pcsclite ]
-     ++ optionals enableTNC [ trousers sqlite libxml2 ]
-     ++ optionals stdenv.isLinux [ systemd.dev pam ]
--    ++ optionals enableNetworkManager [ networkmanager ]
--    # ad-hoc fix for https://github.com/NixOS/nixpkgs/pull/51787
--    # Remove when the above PR lands in master
--    ++ [ libpcap ];
-+    ++ optionals enableNetworkManager [ networkmanager ];
- 
-   patches = [
-     ./ext_auth-path.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53184
+base-commit: 0d75d67c3d16a7a2e31ddb6d25df942ba3f3b23e
