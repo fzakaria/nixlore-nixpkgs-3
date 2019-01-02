@@ -1,27 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pytest: introduce runTests function
-Date: Wed, 02 Jan 2019 12:05:40 +0000
-Message-ID: <53142.rc244720450@nixpkgs.nixlore.dev>
-In-Reply-To: <53142.patch.1ef164420345@nixpkgs.nixlore.dev>
-References: <53142@nixpkgs.nixlore.dev> <53142.patch.1ef164420345@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 12:08:46 +0000
+Message-ID: <53142.c450848402@nixpkgs.nixlore.dev>
+In-Reply-To: <53142@nixpkgs.nixlore.dev>
+References: <53142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142#discussion_r244720450
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53142#issuecomment-450848402
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
-> @@ -3,8 +3,35 @@
-> [...]
-> +
-> +  # runTests is a function that returns a string that can be used as a checkPhase.
-> +  runTests = with stdenv.lib; {
-> +    disabledTests ? [],     # Disable tests that match expression.
-> +    disabledTestIds ? [],   # Disable tests that match given node id's. This is useful in case a test in a specific file needs to be disabled.
-> +    options ? [],           # py.test options.
-> +    targets ? [],           # py.test files or folders.
-> +    variables ? {},         # Environment variables to export.
+`runTests` returns a string, and can therefore unfortunately not be overridden. If, instead, `buildPython*` would accept a parameter, say, `checkConfig`, whose value corresponds to an attribute set, then it would be possible to write:
+```
+buildPythonPackage {
+  ...
 
-`variables` is a bit ambiguities. How about `environment` or `environmentVariables`?
+  checkConfig = {
+    runner = pytest;
+    variables.FOO = "bar";
+    disabledTests = [
+      "test_this"
+    ];
+  };
+}
+```
+where the runner gets to decide how to invoke the test.
+I don't want to over-engineer it (mainly just have a solution for `disabledTests`), but considering we have different test runners it may be convenient. At the same time, `nose` is being used fewer and fewer.
