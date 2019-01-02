@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.fido2: 0.4.0 -> 0.5.0
-Date: Wed, 02 Jan 2019 21:54:58 +0000
-Message-ID: <53227.c450997314@nixpkgs.nixlore.dev>
-In-Reply-To: <53227@nixpkgs.nixlore.dev>
-References: <53227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.flask-api: 1.0 -> 1.1
+Date: Wed, 02 Jan 2019 21:55:15 +0000
+Message-ID: <53225.merged.1546466115@nixpkgs.nixlore.dev>
+In-Reply-To: <53225@nixpkgs.nixlore.dev>
+References: <53225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53227#issuecomment-450997314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53225
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gen-oath-safe python27Packages.fido2 yubikey-manager
+Merged into master as b1313ff94e6469132ae44e15e4b884c5c4d3630c.
