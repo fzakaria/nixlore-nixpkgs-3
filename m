@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't compile go project with cgo
-Date: Wed, 02 Jan 2019 09:44:04 +0000
-Message-ID: <52706.c450821015@nixpkgs.nixlore.dev>
-In-Reply-To: <52706@nixpkgs.nixlore.dev>
-References: <52706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] frogatto: init at 0.0.2018-12-09
+Date: Wed, 02 Jan 2019 09:56:31 +0000
+Message-ID: <52989.rc244695006@nixpkgs.nixlore.dev>
+In-Reply-To: <52989.rc244650361@nixpkgs.nixlore.dev>
+References: <52989@nixpkgs.nixlore.dev> <52989.rc244650361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52706#issuecomment-450821015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52989#discussion_r244695006
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that there is not much we can do about that but stop using `-i` in go, which is not useful anymore anyway: https://github.com/golang/go/issues/24674#issuecomment-379919460
+> diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib, buildEnv, stdenv, callPackage, makeWrapper, makeDesktopItem }:
+> +
+> +let
+> +  description = "Action-adventure game, starring a certain quixotic frog";
+> +  engine = callPackage ./engine.nix { };
+> +  data = callPackage ./data.nix { };
+
+Should be ok, as frogatto seems to be its only user.
