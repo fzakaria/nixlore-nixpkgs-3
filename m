@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pango: 1.42.4 -> 1.43.0
-Date: Wed, 02 Jan 2019 12:44:23 +0000
-Message-ID: <53181.c450854614@nixpkgs.nixlore.dev>
-In-Reply-To: <53181@nixpkgs.nixlore.dev>
-References: <53181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.stem: 1.7.0 -> 1.7.1
+Date: Wed, 02 Jan 2019 12:49:39 +0000
+Message-ID: <53189.merged.1546433379@nixpkgs.nixlore.dev>
+In-Reply-To: <53189@nixpkgs.nixlore.dev>
+References: <53189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53181#issuecomment-450854614
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53189
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. Sometimes we do use unstable versions – for example, when it brings such important feature as colour emoji and is stable enough. But in this case there are still some bugs from meson translation and no obvious benefit. For instance, it seems pc files’ `Requires` key are different; we might need to re-evaluate `propagatedBuildInputs`.
+Merged into master as 13e9a017ebfc9cda61a0b796c13e008f8f3cbe4f.
