@@ -1,17 +1,17 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
-Date: Wed, 02 Jan 2019 00:45:13 +0000
-Message-ID: <53041.c450769222@nixpkgs.nixlore.dev>
-In-Reply-To: <53041@nixpkgs.nixlore.dev>
-References: <53041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zramSwap: allow configure compression algorithm + cleanups
+Date: Wed, 02 Jan 2019 00:47:26 +0000
+Message-ID: <52991.c450769343@nixpkgs.nixlore.dev>
+In-Reply-To: <52991@nixpkgs.nixlore.dev>
+References: <52991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#issuecomment-450769222
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52991#issuecomment-450769343
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Infinisil Thanks for working with me on this and giving your approval.
+This pull request has been mentioned on **Nix community**. There might be relevant details there:
 
-Could this be merged into `master`?  I'd like to backport it to 18.09 after it is merged.
+https://discourse.nixos.org/t/install-nixos-on-512-mb-ram/1713/13
