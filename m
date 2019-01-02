@@ -1,50 +1,142 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] backport cpufreq opts to 18.09
-Date: Wed, 02 Jan 2019 08:44:10 +0000
-Message-ID: <53187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpufreq: add option for setting the cpu max and min frequencies
+Date: Wed, 02 Jan 2019 08:44:11 +0000
+Message-ID: <53187.patch.0232f5cb2d62@nixpkgs.nixlore.dev>
+In-Reply-To: <53187@nixpkgs.nixlore.dev>
+References: <53187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53187/commits/0232f5cb2d620bff140096580568d3e72afd1964
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This backports #53041 to 18.09.
-
-Here's the explanation from #53041:
-
-This adds a NixOS option for setting the CPU max and min frequencies with `cpufreq`.  The two options that have been added are:
+This adds a NixOS option for setting the CPU max and min frequencies
+with `cpufreq`.  The two options that have been added are:
 
 - `powerManagement.cpufreq.max`
 - `powerManagement.cpufreq.min`
 
-It also adds an alias to the `powerManagement.cpuFreqGovernor` option as `powerManagement.cpufreq.governor`.
-
 (cherry picked from commit b0f10d2d531ebac8130c8f111570311ac758da8e)
-
-###### Motivation for this change
-
-It is nice to be able to set the cpu min and max frequencies with nixos options.
-
-Ping @Infinisil since he helped me with #53041.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 46ecec8239bb540f9031fde63e475905de77e5a1)
 ---
+ nixos/modules/services/hardware/tlp.nix |  2 +
+ nixos/modules/tasks/cpu-freq.nix        | 72 ++++++++++++++++++-------
+ 2 files changed, 56 insertions(+), 18 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53187
-base-commit: 591da7cb8480907101f4003d01337b21917cae35
+diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+index 68425822a884..b894025c0fd5 100644
+--- a/nixos/modules/services/hardware/tlp.nix
++++ b/nixos/modules/services/hardware/tlp.nix
+@@ -56,6 +56,8 @@ in
+ 
+     powerManagement.scsiLinkPolicy = null;
+     powerManagement.cpuFreqGovernor = null;
++    powerManagement.cpufreq.max = null;
++    powerManagement.cpufreq.min = null;
+ 
+     systemd.sockets."systemd-rfkill".enable = false;
+ 
+diff --git a/nixos/modules/tasks/cpu-freq.nix b/nixos/modules/tasks/cpu-freq.nix
+index 5f8b5df52acf..b64a50fcae0f 100644
+--- a/nixos/modules/tasks/cpu-freq.nix
++++ b/nixos/modules/tasks/cpu-freq.nix
+@@ -10,43 +10,79 @@ in
+ {
+   ###### interface
+ 
+-  options = {
++  options.powerManagement = {
+ 
+-    powerManagement.cpuFreqGovernor = mkOption {
++    cpuFreqGovernor = mkOption {
+       type = types.nullOr types.str;
+       default = null;
+       example = "ondemand";
+       description = ''
+         Configure the governor used to regulate the frequence of the
+         available CPUs. By default, the kernel configures the
+-        performance governor.
++        performance governor, although this may be overwritten in your
++        hardware-configuration.nix file.
++
++        Often used values: "ondemand", "powersave", "performance"
+       '';
+     };
+ 
++    cpufreq = {
++
++      max = mkOption {
++        type = types.nullOr types.ints.unsigned;
++        default = null;
++        example = 2200000;
++        description = ''
++          The maximum frequency the CPU will use.  Defaults to the maximum possible.
++        '';
++      };
++
++      min = mkOption {
++        type = types.nullOr types.ints.unsigned;
++        default = null;
++        example = 800000;
++        description = ''
++          The minimum frequency the CPU will use.
++        '';
++      };
++    };
++
+   };
+ 
+ 
+   ###### implementation
+ 
+-  config = mkIf (!config.boot.isContainer && config.powerManagement.cpuFreqGovernor != null) {
++  config =
++    let
++      governorEnable = cfg.cpuFreqGovernor != null;
++      maxEnable = cfg.cpufreq.max != null;
++      minEnable = cfg.cpufreq.min != null;
++      enable =
++        !config.boot.isContainer &&
++        (governorEnable || maxEnable || minEnable);
++    in
++    mkIf enable {
+ 
+-    boot.kernelModules = [ "cpufreq_${cfg.cpuFreqGovernor}" ];
++      boot.kernelModules = optional governorEnable "cpufreq_${cfg.cpuFreqGovernor}";
+ 
+-    environment.systemPackages = [ cpupower ];
++      environment.systemPackages = [ cpupower ];
+ 
+-    systemd.services.cpufreq = {
+-      description = "CPU Frequency Governor Setup";
+-      after = [ "systemd-modules-load.service" ];
+-      wantedBy = [ "multi-user.target" ];
+-      path = [ cpupower pkgs.kmod ];
+-      unitConfig.ConditionVirtualization = false;
+-      serviceConfig = {
+-        Type = "oneshot";
+-        RemainAfterExit = "yes";
+-        ExecStart = "${cpupower}/bin/cpupower frequency-set -g ${cfg.cpuFreqGovernor}";
+-        SuccessExitStatus = "0 237";
++      systemd.services.cpufreq = {
++        description = "CPU Frequency Setup";
++        after = [ "systemd-modules-load.service" ];
++        wantedBy = [ "multi-user.target" ];
++        path = [ cpupower pkgs.kmod ];
++        unitConfig.ConditionVirtualization = false;
++        serviceConfig = {
++          Type = "oneshot";
++          RemainAfterExit = "yes";
++          ExecStart = "${cpupower}/bin/cpupower frequency-set " +
++            optionalString governorEnable "--governor ${cfg.cpuFreqGovernor} " +
++            optionalString maxEnable "--max ${toString cfg.cpufreq.max} " +
++            optionalString minEnable "--min ${toString cfg.cpufreq.min} ";
++          SuccessExitStatus = "0 237";
++        };
+       };
+-    };
+ 
+   };
+ }
