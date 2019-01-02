@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-13.xfce4-panel: 4.13.3 -> 4.13.4
-Date: Wed, 02 Jan 2019 21:58:23 +0000
-Message-ID: <53209.c450998179@nixpkgs.nixlore.dev>
-In-Reply-To: <53209@nixpkgs.nixlore.dev>
-References: <53209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pylibmc: 1.5.2 -> 1.6.0
+Date: Wed, 02 Jan 2019 22:00:20 +0000
+Message-ID: <53221.merged.1546466420@nixpkgs.nixlore.dev>
+In-Reply-To: <53221@nixpkgs.nixlore.dev>
+References: <53221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53209#issuecomment-450998179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53221
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build xfce4-13.xfce4-panel
+Merged into master as 3d61b5602b4a7c585ba3ae72897d794e2b94b75e.
