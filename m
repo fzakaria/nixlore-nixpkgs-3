@@ -1,37 +1,34 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce4-13.xfce4-panel: 4.13.3 -> 4.13.4
-Date: Wed, 02 Jan 2019 15:44:35 +0000
-Message-ID: <53209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce4-13.xfce4-panel: 4.13.3 -> 4.13.4
+Date: Wed, 02 Jan 2019 15:44:36 +0000
+Message-ID: <53209.patch.df7bdb0c056e@nixpkgs.nixlore.dev>
+In-Reply-To: <53209@nixpkgs.nixlore.dev>
+References: <53209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53209/commits/df7bdb0c056e63519c14da095c0b2609ebe320da
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-4.13.4 unbreaks the very top row of pixels in the Window Buttons plugin: they can now be clicked to switch to that window.
-
-Other changes: https://simon.shimmerproject.org/2019/01/02/new-xfce4-panel-development-release/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/xfce4-13/xfce4-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53209
-base-commit: cea9a2c9dfaf3f9034935a60f9b1bdeb86788501
+diff --git a/pkgs/desktops/xfce4-13/xfce4-panel/default.nix b/pkgs/desktops/xfce4-13/xfce4-panel/default.nix
+index 2b52b515c04e..27c8e1e58c71 100644
+--- a/pkgs/desktops/xfce4-13/xfce4-panel/default.nix
++++ b/pkgs/desktops/xfce4-13/xfce4-panel/default.nix
+@@ -3,9 +3,9 @@
+ mkXfceDerivation rec {
+   category = "xfce";
+   pname = "xfce4-panel";
+-  version = "4.13.3";
++  version = "4.13.4";
+ 
+-  sha256 = "00b2b16wqwzdbh1vsnpl2kasa7f9i1hr1wkkjmvzmy2v7bmkygr0";
++  sha256 = "13hnzh31d2b1331lnsbfaxg4fqhqa7hmdwkiqsl9hyr8pqimjb2g";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+   buildInputs = [ exo garcon gtk2 gtk3 libxfce4ui libxfce4util libwnck3 xfconf ];
