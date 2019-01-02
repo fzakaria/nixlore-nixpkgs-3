@@ -1,34 +1,58 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh.syntaxHighlighting: add option to customize styles
-Date: Wed, 02 Jan 2019 22:08:26 +0000
-Message-ID: <53245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh.syntaxHighlighting: add option to customize styles
+Date: Wed, 02 Jan 2019 22:08:27 +0000
+Message-ID: <53245.patch.420b83b29b34@nixpkgs.nixlore.dev>
+In-Reply-To: <53245@nixpkgs.nixlore.dev>
+References: <53245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53245/commits/420b83b29b3421824cebdd6b9cbe73d5cc27d50f
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add option to customize styles in plugin syntaxHighlighting
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../programs/zsh/zsh-syntax-highlighting.nix  | 22 +++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53245
-base-commit: 928b86424ab25370f4e4f0e8d5f633f346a37e2c
+diff --git a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
+index e7cf17c2c00c..89087a229eb7 100644
+--- a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
++++ b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
+@@ -48,6 +48,23 @@ in
+           https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/pattern.md
+         '';
+       };
++      styles = mkOption {
++        default = {};
++        type = types.attrsOf types.string;
++
++        example = literalExample ''
++          {
++            "alias" = "fg=magenta,bold";
++          }
++        '';
++
++        description = ''
++          Specifies custom styles to be highlighted by zsh-syntax-highlighting.
++
++          Please refer to the docs for more information about the usage:
++          https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
++        '';
++      };
+     };
+   };
+ 
+@@ -73,6 +90,11 @@ in
+             pattern: design:
+             "ZSH_HIGHLIGHT_PATTERNS+=('${pattern}' '${design}')"
+           ) cfg.patterns)
++        ++ optionals (length(attrNames cfg.styles) > 0)
++          (mapAttrsToList (
++            styles: design:
++            "ZSH_HIGHLIGHT_STYLES[${styles}]='${design}'"
++          ) cfg.styles)
+       );
+   };
+ }
