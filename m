@@ -1,35 +1,41 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-command-time: enable work with options customPkgs
-Date: Wed, 02 Jan 2019 14:32:15 +0000
-Message-ID: <53201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-command-time: enable work with options customPkgs
+Date: Wed, 02 Jan 2019 14:32:16 +0000
+Message-ID: <53201.patch.a9c3035bd12e@nixpkgs.nixlore.dev>
+In-Reply-To: <53201@nixpkgs.nixlore.dev>
+References: <53201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53201/commits/a9c3035bd12e27a0e476f0dfb9350f5ed260cde9
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Enable work plugin zsh-command-time with options
-`programs.zsh.ohMyZsh.customPkgs = with pkgs; [ zsh-command-time ];`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/zsh/zsh-command-time/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53201
-base-commit: cea9a2c9dfaf3f9034935a60f9b1bdeb86788501
+diff --git a/pkgs/shells/zsh/zsh-command-time/default.nix b/pkgs/shells/zsh/zsh-command-time/default.nix
+index c82b455200a9..c81c1ea46c5f 100644
+--- a/pkgs/shells/zsh/zsh-command-time/default.nix
++++ b/pkgs/shells/zsh/zsh-command-time/default.nix
+@@ -2,7 +2,8 @@
+ 
+ # To make use of this plugin, need to add
+ #   programs.zsh.interactiveShellInit = ''
+-#     source ${pkgs.zsh-command-time}/share/zsh-command-time/command-time.plugin.zsh
++#     source ${pkgs.zsh-command-time}/share/zsh/plugins/command-time/command-time.plugin.zsh
++#     ZSH_COMMAND_TIME_COLOR="yellow"
+ #     ZSH_COMMAND_TIME_MIN_SECONDS=3
+ #     ZSH_COMMAND_TIME_ECHO=1
+ #   '';
+@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
+   phases = [ "installPhase" ];
+ 
+   installPhase = ''
+-    install -Dm444 $src/command-time.plugin.zsh --target-directory=$out/share/zsh-command-time
++    install -Dm0444 $src/command-time.plugin.zsh --target-directory=$out/share/zsh/plugins/command-time
+   '';
+ 
+   meta = with stdenv.lib; {
