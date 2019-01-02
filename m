@@ -1,35 +1,49 @@
-From: "jabranham" <jabranham@users.noreply.github.com>
+From: "Alex Branham" <alex.branham@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] syncthing: 0.14.52 -> 1.0.0
-Date: Wed, 02 Jan 2019 20:41:14 +0000
-Message-ID: <53235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] * syncthing: 0.14.52 -> 1.0.0
+Date: Wed, 02 Jan 2019 20:41:15 +0000
+Message-ID: <53235.patch.143ce1d1dd56@nixpkgs.nixlore.dev>
+In-Reply-To: <53235@nixpkgs.nixlore.dev>
+References: <53235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53235/commits/143ce1d1dd56b1851c88ec04dd676256727c871c
 X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update syncthing (https://github.com/syncthing/syncthing/releases/tag/v1.0.0)
-
-###### Things done
-
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [X] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/syncthing/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53235
-base-commit: 45779f013c885b5c0da6852c0c01ec1c50670c5b
+diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
+index b084e4af972a..9dfa7f9a0ab0 100644
+--- a/pkgs/applications/networking/syncthing/default.nix
++++ b/pkgs/applications/networking/syncthing/default.nix
+@@ -3,24 +3,20 @@
+ let
+   common = { stname, target, postInstall ? "" }:
+     buildGoPackage rec {
+-      version = "0.14.54";
++      version = "1.0.0";
+       name = "${stname}-${version}";
+ 
+       src = fetchFromGitHub {
+         owner  = "syncthing";
+         repo   = "syncthing";
+         rev    = "v${version}";
+-        sha256 = "0l73ka71l6gxv46wmlyzj8zhfpfj3vf6nv6x3x0z25ymr3wa2fza";
++        sha256 = "1qkjnij9jw3d4pjkdr6npz5ps604qg6g36jnsng0k1r2qnrydnwh";
+       };
+ 
+       goPackagePath = "github.com/syncthing/syncthing";
+ 
+       patches = [
+         ./add-stcli-target.patch
+-        (fetchpatch {
+-          url = "https://github.com/syncthing/syncthing/commit/e7072feeb7669948c3e43f55d21aec15481c33ba.patch";
+-          sha256 = "1pcybww2vdx45zhd1sd53v7fp40vfgkwqgy8flv7hxw2paq8hxd4";
+-        })
+       ];
+       BUILD_USER="nix";
+       BUILD_HOST="nix";
