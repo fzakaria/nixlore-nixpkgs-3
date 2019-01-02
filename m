@@ -1,15 +1,15 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.pgspecial: 1.11.3 -> 1.11.5
-Date: Wed, 02 Jan 2019 22:08:54 +0000
-Message-ID: <53210.c451000697@nixpkgs.nixlore.dev>
-In-Reply-To: <53210@nixpkgs.nixlore.dev>
-References: <53210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.daemonize: 2.4.7 -> 2.5.0
+Date: Wed, 02 Jan 2019 22:12:48 +0000
+Message-ID: <53237.merged.1546467168@nixpkgs.nixlore.dev>
+In-Reply-To: <53237@nixpkgs.nixlore.dev>
+References: <53237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53210#issuecomment-451000697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53237
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build pgcli python27Packages.pgspecial
+Merged into master as 69bd65aca304711aa42e9bc5c6b6e2aae51e3853.
