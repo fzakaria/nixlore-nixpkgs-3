@@ -1,29 +1,24 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jeltsch" <jeltsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
-Date: Wed, 02 Jan 2019 06:24:34 +0000
-Message-ID: <53064.rc244667485@nixpkgs.nixlore.dev>
-In-Reply-To: <53064.rc244664799@nixpkgs.nixlore.dev>
-References: <53064@nixpkgs.nixlore.dev> <53064.rc244664799@nixpkgs.nixlore.dev>
+Subject: nixos-generate-config: Incorrect file system settings when using btrfs subvolumes
+Date: Wed, 02 Jan 2019 06:30:26 +0000
+Message-ID: <53177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244667485
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53177
+X-GitHub-Login: jeltsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -58,15 +62,22 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
-> [...]
-> +
-> +    # Configures for cross-compiling
-> +    export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.targetPlatform.config}-
-> +    export EDK2_HOST_ARCH=${hostArch}
-> +
-> +    build \
-> +      -n $NIX_BUILD_CORES \
-> +      ${buildFlags} \
+I’m trying to install NixOS 18.09 from a rescue system running Debian 9 with the Linux kernel updated to 4.19.4. The rescue system comes with version 4.7.3 of `btrfs-progs`. I’m following the instructions from Subsubsection 2.5.4 of the NixOS 18.09 manual.
 
-I won't right now, I don't think this PR will ever be merged as-is, see the other comment where I explain I'm ending up reworking the `edk2.setup` thing to work better and in a more generic fashion.
+I’ve mounted several subvolumes from a single btrfs partition. The problem is that `nixos-generate-config` generates incorrect file system settings for the subvolumes:
 
-Though, I will on that branch.
+ 1. It sets `device` to the actual devices (like `/dev/sda1`) instead of the UUID-based symlinks, making the settings vulnerable to device name changes.
+
+ 2. It sets `subvol` erroneously to the mount points of the subvolumes instead of the subvolumes (the values of the `subvol` mount option).
+
+No such errors occur when just the full btrfs partition is mounted.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53177
