@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
-Date: Wed, 02 Jan 2019 11:42:10 +0000
-Message-ID: <53064.rc244716597@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 11:46:32 +0000
+Message-ID: <53064.rc244717335@nixpkgs.nixlore.dev>
 In-Reply-To: <53064.rc244657479@nixpkgs.nixlore.dev>
 References: <53064@nixpkgs.nixlore.dev> <53064.rc244657479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244716597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244717335
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      depsBuildBuild = [ buildPackages.iasl ];
 
-Take a look at slide 12: https://docs.google.com/presentation/d/11B3Igxj0KmsxgT_UQvKufd5El_oH-T__Sl3JNCZeOnY/edit#slide=id.g4bf2104f71_0_46
+From understanding this belongs in `nativeBuildInputs` as it is target independent byte-code it produces: https://wiki.osdev.org/AML
