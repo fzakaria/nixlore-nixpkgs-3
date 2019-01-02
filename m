@@ -1,15 +1,41 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse: 5.3.0 -> 5.4.0
-Date: Wed, 02 Jan 2019 15:02:58 +0000
-Message-ID: <53128.c450885987@nixpkgs.nixlore.dev>
-In-Reply-To: <53128@nixpkgs.nixlore.dev>
-References: <53128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libvirt: support proper networking in user session
+Date: Wed, 02 Jan 2019 15:07:00 +0000
+Message-ID: <53204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53128#issuecomment-450885987
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53204
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On master, the default Julia version is 1.0.1 now.
+###### Motivation for this change
+
+With the help of ```qemu-bridge-helper``` it's possible for VMs run under ```qemu:///session``` to have proper network access and not resort to user mode networking.
+
+In my case that means I can dump VirtualBox!
+
+~~I am not sure if ```"QEMU_PR_HELPER=/run/current-system/sw/bin/qemu-pr-helper"``` is really the best way to pass in the path to the PR helper but since the qemu package to use is configurable, we need a global path.~~ We are using ```QEMU_PR_HELPER=/run/libvirt/nix-helpers/qemu-pr-helper``` based on @volth's feedback.
+
+Cc: @fpletz
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53204
+base-commit: 282041fb7b2cc0fcc031cedfd66b2fbf880fa6ee
