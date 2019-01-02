@@ -1,63 +1,40 @@
 From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] rkdeveloptool: init at 1.3
-Date: Wed, 02 Jan 2019 03:34:31 +0000
-Message-ID: <53170.patch.cc35ac70c6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] arm-trusted-firmware: 1.5 -> 2.0
+Date: Wed, 02 Jan 2019 03:34:32 +0000
+Message-ID: <53170.patch.8a816723ce25@nixpkgs.nixlore.dev>
 In-Reply-To: <53170@nixpkgs.nixlore.dev>
 References: <53170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170/commits/cc35ac70c6b43344f639fe01f2bf439f2ce2ff4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170/commits/8a816723ce25a5160f20aeefbd36aead6870a458
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/rkdeveloptool/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix     |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/misc/rkdeveloptool/default.nix
+ pkgs/misc/arm-trusted-firmware/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/rkdeveloptool/default.nix b/pkgs/misc/rkdeveloptool/default.nix
-new file mode 100644
-index 000000000000..e877629bcb03
---- /dev/null
-+++ b/pkgs/misc/rkdeveloptool/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, libusb1 }:
-+
-+stdenv.mkDerivation {
-+  pname = "rkdeveloptool";
-+  version = "1.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "rockchip-linux";
-+    repo = "rkdeveloptool";
-+    rev = "081d237ad5bf8f03170c9d60bd94ceefa0352aaf";
-+    sha256 = "05hh7j3xgb8l1k1v2lis3nvlc0gp87ihzg6jci7m5lkkm5qgv3ji";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook pkgconfig ];
-+
-+  buildInputs = [ libusb1 ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/rockchip-linux/rkdeveloptool;
-+    description = "A tool from Rockchip to communicate with Rockusb devices";
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.lopsided98 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 25c0457c247d..22147e4eb88f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19093,6 +19093,8 @@ in
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index 6bfaa2a2f274..4cb137b8535e 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -6,7 +6,7 @@ let
+             , platform
+             , extraMakeFlags ? []
+             , extraMeta ? {}
+-            , version ? "1.5"
++            , version ? "2.0"
+             , ... } @ args:
+            stdenv.mkDerivation (rec {
  
-   rkt = callPackage ../applications/virtualization/rkt { };
+@@ -17,7 +17,7 @@ let
+       owner = "ARM-software";
+       repo = "arm-trusted-firmware";
+       rev = "refs/tags/v${version}";
+-      sha256 = "1gm0bn2llzfzz9bfsz11fhwxj5lxvyrq7bc13fjj033nljzxn7k8";
++      sha256 = "087pkwa6slxff0aiz3v42gww007nww97bl1p96fvvs7rr1y14gjx";
+     };
  
-+  rkdeveloptool = callPackage ../misc/rkdeveloptool { };
-+
-   rofi-unwrapped = callPackage ../applications/misc/rofi { };
-   rofi = callPackage ../applications/misc/rofi/wrapper.nix { };
- 
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
