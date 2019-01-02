@@ -1,23 +1,28 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
-Date: Wed, 02 Jan 2019 20:29:11 +0000
-Message-ID: <53123.rc244845144@nixpkgs.nixlore.dev>
-In-Reply-To: <53123.rc244841620@nixpkgs.nixlore.dev>
-References: <53123@nixpkgs.nixlore.dev> <53123.rc244841620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pango: 1.42.4 -> 1.43.0
+Date: Wed, 02 Jan 2019 20:29:52 +0000
+Message-ID: <53181.c450975920@nixpkgs.nixlore.dev>
+In-Reply-To: <53181@nixpkgs.nixlore.dev>
+References: <53181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r244845144
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53181#issuecomment-450975920
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/build-python-package-setuptools.nix b/pkgs/development/interpreters/python/build-python-package-setuptools.nix
-> @@ -26,13 +26,13 @@ in attrs // {
->    buildPhase = attrs.buildPhase or ''
->      runHook preBuild
->      cp ${setuppy} nix_run_setup
-> -    ${python.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
-> +    ${python.crossPython.interpreter} nix_run_setup ${lib.optionalString (setupPyBuildFlags != []) ("build_ext " + (lib.concatStringsSep " " setupPyBuildFlags))} bdist_wheel
+Whoops!
+Okay I thought of that but couldn't find a mention of that policy
+in pango's docs, so wasn't sure.
 
-Renamed `crossPython` to `pythonForBuild`
+On the bright side, this might make 1.44 or w/e easier when it comes..
+hehe
+
+On Wed, 02 Jan 2019 04:44:26 -0800, Jan Tojnar <notifications@github.com> wrote:
+> I agree. Sometimes we do use unstable versions – for example, when it brings such important feature as colour emoji and is stable enough. But in this case there are still some bugs from meson translation and no obvious benefit. For instance, it seems pc files’ `Requires` key are different; we might need to re-evaluate `propagatedBuildInputs`.
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/53181#issuecomment-450854614Non-text part: text/html
