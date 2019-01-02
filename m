@@ -1,17 +1,29 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] WIP: EDK2, OVMF.fd: fixes for cross-compilation + dependencies + armv7l
-Date: Wed, 02 Jan 2019 06:17:18 +0000
-Message-ID: <53064.c450792837@nixpkgs.nixlore.dev>
-In-Reply-To: <53064@nixpkgs.nixlore.dev>
-References: <53064@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 06:24:34 +0000
+Message-ID: <53064.rc244667485@nixpkgs.nixlore.dev>
+In-Reply-To: <53064.rc244664799@nixpkgs.nixlore.dev>
+References: <53064@nixpkgs.nixlore.dev> <53064.rc244664799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#issuecomment-450792837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53064#discussion_r244667485
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[In another branch](https://github.com/samueldr/nixpkgs/tree/tianocore/raspberrypi3), building-up from the cross-compilation branch, I'm working on making the EDK2 stuff more re-usable through making use of it to build a Raspberry Pi 3 UEFI implementation. I don't think I'm going as far as you're suggesting, but I think the end-result is better and easier to follow along. Though, this makes fixing things here annoying as some of the things are going to be removed :).
+> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+> @@ -58,15 +62,22 @@ stdenv.mkDerivation (edk2.setup projectDscPath {
+> [...]
+> +
+> +    # Configures for cross-compiling
+> +    export ''${EDK2_TOOLCHAIN}_${hostArch}_PREFIX=${stdenv.targetPlatform.config}-
+> +    export EDK2_HOST_ARCH=${hostArch}
+> +
+> +    build \
+> +      -n $NIX_BUILD_CORES \
+> +      ${buildFlags} \
 
-Thanks for the review, it really helps get those things together.
+I won't right now, I don't think this PR will ever be merged as-is, see the other comment where I explain I'm ending up reworking the `edk2.setup` thing to work better and in a more generic fashion.
+
+Though, I will on that branch.
