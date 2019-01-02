@@ -1,36 +1,23 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] frogatto: init at 0.0.2018-12-09
-Date: Tue, 01 Jan 2019 23:04:29 +0000
-Message-ID: <52989.rc244650361@nixpkgs.nixlore.dev>
-In-Reply-To: <52989.patch.f457bdbfdba8@nixpkgs.nixlore.dev>
-References: <52989@nixpkgs.nixlore.dev> <52989.patch.f457bdbfdba8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zramSwap: allow configure compression algorithm + cleanups
+Date: Wed, 02 Jan 2019 00:36:26 +0000
+Message-ID: <52991.c450768733@nixpkgs.nixlore.dev>
+In-Reply-To: <52991@nixpkgs.nixlore.dev>
+References: <52991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52989#discussion_r244650361
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52991#issuecomment-450768733
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/frogatto/default.nix b/pkgs/games/frogatto/default.nix
-> @@ -0,0 +1,43 @@
-> +{ lib, buildEnv, stdenv, callPackage, makeWrapper, makeDesktopItem }:
-> +
-> +let
-> +  description = "Action-adventure game, starring a certain quixotic frog";
-> +  engine = callPackage ./engine.nix { };
-> +  data = callPackage ./data.nix { };
+Alright, I've fixed things up.
+- one more old race condition hunted!
+- replaced integer math with floating math!
+- introduced `swapDevices`. In general, zram and swap are not same, you can allocate zram device and use it as regular block device, including compressed tmpfs usage. So, one can set 1 device for swap, and 1 for other things. Previously it required lots of hacking.
+- for those who use several zram devices added a warning that this may be misusage. The warning can be disabled by explicitly setting `zramSwap.swapDevices`.
+- documentation, documentation
+- and finally, **zstd is default now**!
 
-> https://github.com/NixOS/nixpkgs/pull/52989#issuecomment-450760496
-
-These attributes are only accessible in this derivation.
-
-You'd need move these to all-packages.nix like
-
-```
-anura-engine = callPackage ../games/frogatto/engine.nix { }; # remember alphabetical
-
- 
-frogatto-data = callPackage ../games/frogatto/data.nix { };
-```
-And then use that attribute in here.
+cc for review @worldofpeace @Infinisil @bjornfor @wmertens @wizeman
