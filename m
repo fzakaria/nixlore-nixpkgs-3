@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electron: 3.0.5 -> 4.0.0
-Date: Wed, 02 Jan 2019 18:13:53 +0000
-Message-ID: <52770.c450939159@nixpkgs.nixlore.dev>
-In-Reply-To: <52770@nixpkgs.nixlore.dev>
-References: <52770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.85-152 -> 4.14.87-153
+Date: Wed, 02 Jan 2019 18:16:48 +0000
+Message-ID: <52606.merged.1546453008@nixpkgs.nixlore.dev>
+In-Reply-To: <52606@nixpkgs.nixlore.dev>
+References: <52606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52770#issuecomment-450939159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52606
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build electron
+Merged into master as 88c516dd55d2be258b415b13eee3f43b3467eabb.
