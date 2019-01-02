@@ -1,102 +1,137 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] apple-sdk.QuickTime: remove
-Date: Wed, 02 Jan 2019 19:43:59 +0000
-Message-ID: <53230.patch.212156423495@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] libdrm: remove darwin patch
+Date: Wed, 02 Jan 2019 19:44:00 +0000
+Message-ID: <53230.patch.349f63b0b946@nixpkgs.nixlore.dev>
 In-Reply-To: <53230@nixpkgs.nixlore.dev>
 References: <53230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53230/commits/21215642349581676039b5abba8d3f179fab8315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53230/commits/349f63b0b946563997a3a491b74f6e17dde44bd2
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Not needed with clock_gettime available to us.
 ---
- pkgs/development/libraries/wxwidgets/2.9/default.nix | 6 +++---
- pkgs/os-specific/darwin/apple-sdk/frameworks.nix     | 4 +---
- pkgs/os-specific/darwin/apple-sdk/impure-deps.nix    | 3 ---
- pkgs/top-level/all-packages.nix                      | 2 +-
- 4 files changed, 5 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/libdrm/default.nix |  5 --
+ .../libraries/libdrm/libdrm-apple.patch       | 88 -------------------
+ 2 files changed, 93 deletions(-)
+ delete mode 100644 pkgs/development/libraries/libdrm/libdrm-apple.patch
 
-diff --git a/pkgs/development/libraries/wxwidgets/2.9/default.nix b/pkgs/development/libraries/wxwidgets/2.9/default.nix
-index 19c3ca307c5e..2f56a871f72e 100644
---- a/pkgs/development/libraries/wxwidgets/2.9/default.nix
-+++ b/pkgs/development/libraries/wxwidgets/2.9/default.nix
-@@ -2,7 +2,7 @@
- , gstreamer, gst-plugins-base, GConf, setfile
- , withMesa ? true, libGLU ? null, libGL ? null
- , compat24 ? false, compat26 ? true, unicode ? true
--, Carbon ? null, Cocoa ? null, Kernel ? null, QuickTime ? null, AGL ? null
-+, Carbon ? null, Cocoa ? null, Kernel ? null, AGL ? null
- }:
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index 3d236ab5851a..1e69a4638b5c 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -14,17 +14,12 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libpthreadstubs libpciaccess valgrind-light ];
+     # libdrm as of 2.4.70 does not actually do anything with udev.
  
- assert withMesa -> libGLU != null && libGL != null;
-@@ -32,7 +32,7 @@ stdenv.mkDerivation {
-     [ gtk2 libXinerama libSM libXxf86vm xf86vidmodeproto gstreamer
-       gst-plugins-base GConf ]
-     ++ optional withMesa libGLU
--    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel QuickTime ];
-+    ++ optionals stdenv.isDarwin [ setfile Carbon Cocoa Kernel ];
+-  patches = stdenv.lib.optional stdenv.isDarwin ./libdrm-apple.patch;
+-
+   postPatch = ''
+     for a in */*-symbol-check ; do
+       patchShebangs $a
+     done
+   '';
  
-   nativeBuildInputs = [ pkgconfig ];
- 
-@@ -73,7 +73,7 @@ stdenv.mkDerivation {
-   };
- 
-   enableParallelBuilding = true;
--  
-+
-   meta = {
-     platforms = with platforms; darwin ++ linux;
-     license = licenses.wxWindows;
-diff --git a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-index aab2852c1689..e2c36e0d9ffd 100644
---- a/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/frameworks.nix
-@@ -37,7 +37,7 @@ with frameworks; with libs; {
-   CoreText                = [ CF CoreGraphics ];
-   CoreVideo               = [ ApplicationServices CF CoreGraphics IOSurface OpenGL ];
-   CoreWLAN                = [ SecurityFoundation ];
--  DVComponentGlue         = [ CoreServices QuickTime ];
-+  DVComponentGlue         = [ CoreServices ];
-   DVDPlayback             = [];
-   DirectoryService        = [ CF ];
-   DiscRecording           = [ CF CoreServices IOKit ];
-@@ -82,9 +82,7 @@ with frameworks; with libs; {
-   PCSC                    = [ CoreData ];
-   PreferencePanes         = [];
-   PubSub                  = [];
--  QTKit                   = [ CoreMediaIO CoreMedia MediaToolbox QuickTime VideoToolbox ];
-   QuickLook               = [ ApplicationServices CF ];
--  QuickTime               = [ ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore ];
-   SceneKit                = [];
-   ScreenSaver             = [];
-   Scripting               = [];
-diff --git a/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix b/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
-index 94152d1628d8..711cbfccaec1 100644
---- a/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/impure-deps.nix
-@@ -32,9 +32,6 @@ rec {
-     "/System/Library/Frameworks/VideoToolbox.framework"
-     "/System/Library/PrivateFrameworks/AppleVA.framework/Versions/A/AppleVA"
-   ];
--  QuickTime = [
--    "/System/Library/Frameworks/QuickTime.framework"
--  ];
-   CoreMedia = [
-     "/System/Library/Frameworks/CoreMedia.framework"
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e10613721e88..20b469d7d2ef 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12977,7 +12977,7 @@ in
-   wxGTK29 = callPackage ../development/libraries/wxwidgets/2.9 {
-     inherit (gnome2) GConf;
-     inherit (darwin.stubs) setfile;
--    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QuickTime;
-+    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel;
-     withMesa = lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms;
-   };
- 
+-  preConfigure = stdenv.lib.optionalString stdenv.isDarwin
+-    "echo : \\\${ac_cv_func_clock_gettime=\'yes\'} > config.cache";
+-
+   configureFlags = [ "--enable-install-test-programs" ]
+     ++ stdenv.lib.optionals (stdenv.isAarch32 || stdenv.isAarch64)
+       [ "--enable-tegra-experimental-api" "--enable-etnaviv-experimental-api" ]
+diff --git a/pkgs/development/libraries/libdrm/libdrm-apple.patch b/pkgs/development/libraries/libdrm/libdrm-apple.patch
+deleted file mode 100644
+index 17b447789c2f..000000000000
+--- a/pkgs/development/libraries/libdrm/libdrm-apple.patch
++++ /dev/null
+@@ -1,88 +0,0 @@
+-diff -Naur libdrm-2.4.26-orig/intel/intel_bufmgr_gem.c libdrm-2.4.26/intel/intel_bufmgr_gem.c
+---- libdrm-2.4.26-orig/intel/intel_bufmgr_gem.c	2011-04-01 10:30:51.000000000 -0400
+-+++ libdrm-2.4.26/intel/intel_bufmgr_gem.c	2011-08-29 02:17:20.000000000 -0400
+-@@ -51,6 +51,7 @@
+- #include <sys/stat.h>
+- #include <sys/types.h>
+- #include <stdbool.h>
+-+#include <sys/time.h>
+- 
+- #include "errno.h"
+- #include "libdrm_lists.h"
+-@@ -987,9 +988,9 @@
+- 	if (atomic_dec_and_test(&bo_gem->refcount)) {
+- 		drm_intel_bufmgr_gem *bufmgr_gem =
+- 		    (drm_intel_bufmgr_gem *) bo->bufmgr;
+--		struct timespec time;
+-+		struct timeval time;
+- 
+--		clock_gettime(CLOCK_MONOTONIC, &time);
+-+		gettimeofday(&time, NULL);
+- 
+- 		pthread_mutex_lock(&bufmgr_gem->lock);
+- 		drm_intel_gem_bo_unreference_final(bo, time.tv_sec);
+-diff -Naur libdrm-2.4.26-orig/xf86drm.c libdrm-2.4.26/xf86drm.c
+---- libdrm-2.4.26-orig/xf86drm.c	2011-03-21 09:39:24.000000000 -0400
+-+++ libdrm-2.4.26/xf86drm.c	2011-08-29 02:17:49.000000000 -0400
+-@@ -51,6 +51,9 @@
+- #include <sys/mman.h>
+- #include <sys/time.h>
+- #include <stdarg.h>
+-+#if defined(__APPLE__) && defined(__MACH__)
+-+#include <mach/mach_time.h>
+-+#endif
+- 
+- /* Not all systems have MAP_FAILED defined */
+- #ifndef MAP_FAILED
+-@@ -1941,20 +1944,43 @@
+-  */
+- int drmWaitVBlank(int fd, drmVBlankPtr vbl)
+- {
+-+#if defined(__APPLE__) && defined(__MACH__)
+-+    uint64_t start, end, elapsed, elapsedNano;
+-+    static const uint64_t maxElapsed = 2000000000;
+-+    static mach_timebase_info_data_t timebaseInfo;
+-+    if ( timebaseInfo.denom == 0 ) {
+-+	(void) mach_timebase_info(&timebaseInfo);
+-+    }
+-+#else
+-     struct timespec timeout, cur;
+-+#endif
+-     int ret;
+- 
+-+#if defined(__APPLE__) && defined(__MACH__)
+-+    start = mach_absolute_time();
+-+#else
+-     ret = clock_gettime(CLOCK_MONOTONIC, &timeout);
+-     if (ret < 0) {
+- 	fprintf(stderr, "clock_gettime failed: %s\n", strerror(ret));
+- 	goto out;
+-     }
+-     timeout.tv_sec++;
+-+#endif
+- 
+-     do {
+-        ret = ioctl(fd, DRM_IOCTL_WAIT_VBLANK, vbl);
+-        vbl->request.type &= ~DRM_VBLANK_RELATIVE;
+-        if (ret && errno == EINTR) {
+-+#if defined(__APPLE__) && defined(__MACH__)
+-+	       end = mach_absolute_time();
+-+	       elapsed = end - start;
+-+	       elapsedNano = elapsed * timebaseInfo.numer / timebaseInfo.denom;
+-+	       if (elapsedNano > maxElapsed) {
+-+		   errno = EBUSY;
+-+		   ret = -1;
+-+		   break;
+-+	       }
+-+#else
+- 	       clock_gettime(CLOCK_MONOTONIC, &cur);
+- 	       /* Timeout after 1s */
+- 	       if (cur.tv_sec > timeout.tv_sec + 1 ||
+-@@ -1964,6 +1990,7 @@
+- 		       ret = -1;
+- 		       break;
+- 	       }
+-+#endif
+-        }
+-     } while (ret && errno == EINTR);
+- 
