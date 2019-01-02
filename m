@@ -1,15 +1,15 @@
-From: "xeji" <xeji@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: conky: 1.11.0 - Fails to build with nvidiaSupport
-Date: Wed, 02 Jan 2019 08:54:23 +0000
-Message-ID: <52797.closed.1546419263@nixpkgs.nixlore.dev>
-In-Reply-To: <52797@nixpkgs.nixlore.dev>
-References: <52797@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 57: libconfuse-3.2.2: 1 advisory
+Date: Wed, 02 Jan 2019 09:04:55 +0000
+Message-ID: <52971.c450813515@nixpkgs.nixlore.dev>
+In-Reply-To: <52971@nixpkgs.nixlore.dev>
+References: <52971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52797
-X-GitHub-Login: xeji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52971#issuecomment-450813515
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Let's concentrate on stuff that matters ;-)
