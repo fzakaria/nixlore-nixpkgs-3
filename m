@@ -1,13 +1,13 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] treewide: Modular setup hooks
-Date: Wed, 02 Jan 2019 16:15:13 +0000
-Message-ID: <40139.rc244779145@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jan 2019 16:34:48 +0000
+Message-ID: <40139.rc244785024@nixpkgs.nixlore.dev>
 In-Reply-To: <40139.rc240144978@nixpkgs.nixlore.dev>
 References: <40139@nixpkgs.nixlore.dev> <40139.rc240144978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#discussion_r244779145
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/40139#discussion_r244785024
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -        content="${content//"$pattern"/$replacement}"
 > +        eval "$var"'=${'"$var"'//"$pattern"/"$replacement"}'
 
-To reproduce it, try changing something in `pkgs/development/tools/build-managers/bazel/default.nix` and then run `nix-build -A bazel /path/to/nixpkgs`.
+It's always been O(size of file * number of @var@ definitions), which is quiet shitty.
 
-You should see that the substitution of every file takes like half a second, which is a lot for a simple text substitution.
-
-See also https://github.com/NixOS/nixpkgs/pull/35304#issuecomment-445550010, cc @mboes
+Just as we did for "expand response params", we should probably rewrite this in C or something.
