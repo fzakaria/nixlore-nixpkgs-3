@@ -1,27 +1,35 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] init openra-mods
-Date: Wed, 02 Jan 2019 14:38:49 +0000
-Message-ID: <53163.rc244751739@nixpkgs.nixlore.dev>
-In-Reply-To: <53163.rc244725461@nixpkgs.nixlore.dev>
-References: <53163@nixpkgs.nixlore.dev> <53163.rc244725461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freerdp: Add support for USB redirection
+Date: Wed, 02 Jan 2019 14:54:13 +0000
+Message-ID: <53202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53163#discussion_r244751739
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53202
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openra-mods/default.nix b/pkgs/games/openra-mods/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +      --prefix LD_LIBRARY_PATH : "${rpath}" \
-> +      --set TERM xterm
-> +
-> +    mkdir -p $out/bin
-> +    makeWrapper $out/lib/openra-${mod.name}/launch-game.sh $out/bin/openra-${mod.name} \
-> +      --run "cd $out/lib/openra-${mod.name}"
-> +
-> +    cp -r ${engine.src.name}/{${concatStringsSep "," [
+###### Motivation for this change
 
-Nice, leveraging the Makefile of the engine, this code is no longer needed.
+I needed USB redirection
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53202
+base-commit: d2499b137fc75540467280b232896a485bea453a
