@@ -1,29 +1,29 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
-Date: Thu, 03 Jan 2019 03:39:31 +0000
-Message-ID: <53261.rc244907991@nixpkgs.nixlore.dev>
-In-Reply-To: <53261@nixpkgs.nixlore.dev>
-References: <53261@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jan 2019 03:40:20 +0000
+Message-ID: <53261.rc244908038@nixpkgs.nixlore.dev>
+In-Reply-To: <53261.patch.92713b448ffb@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev> <53261.patch.92713b448ffb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#discussion_r244907991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#discussion_r244908038
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fuzzywuzzy/default.nix b/pkgs/development/python-modules/fuzzywuzzy/default.nix
-> @@ -0,0 +1,21 @@
+> diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
+> @@ -0,0 +1,22 @@
 > [...]
-> +  propagatedBuildInputs = [ python-Levenshtein ];
+> +  name = "ledger-autosync";
+> +  propagatedBuildInputs = with python3Packages ;
+> +   [ asn1crypto beautifulsoup4 cffi cryptography entrypoints fuzzywuzzy idna jeepney
+> +     keyring lxml mock nose ofxclient ofxhome ofxparse pbr pycparser secretstorage six ];
 > +
-> +  checkInputs = [ pycodestyle hypothesis pytest ];
+> +  doCheck = false; # Checks require ledger as a python package
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Fuzzy string matching for Python";
-> +    homepage = https://github.com/seatgeek/fuzzywuzzy;
-> +    license = license.gpl2;
+> +  meta = {
 
 ```suggestion
-    license = licenses.gpl2;
+  meta = with stdenv.lib; {
 ```
