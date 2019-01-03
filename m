@@ -1,35 +1,39 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxslt: add libgcrypt to buildInputs for cryptoSupport
-Date: Thu, 03 Jan 2019 20:32:59 +0000
-Message-ID: <53346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxslt: add libgcrypt to buildInputs for cryptoSupport
+Date: Thu, 03 Jan 2019 20:33:00 +0000
+Message-ID: <53346.patch.e7f3b4d28442@nixpkgs.nixlore.dev>
+In-Reply-To: <53346@nixpkgs.nixlore.dev>
+References: <53346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53346/commits/e7f3b4d2844263aa0382ffece807a91daca28ebc
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I use the `crypto:sha()` extension function with `xsltproc`. It's not available without libgcrypt. libxslt `configure` even complains about it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libxslt/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53346
-base-commit: 201c4b8a3e3af96a7c1604e9032b1d5beb77b085
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 6dc40bd45a0a..8a847499c3f4 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, libxml2, findXMLCatalogs, python2
++{ stdenv, fetchurl, libxml2, findXMLCatalogs, python2, libgcrypt
+ , cryptoSupport ? false
+ , pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
+ }:
+@@ -28,7 +28,9 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ] ++ stdenv.lib.optional pythonSupport "py";
+ 
+-  buildInputs = [ libxml2.dev ] ++ stdenv.lib.optionals pythonSupport [ libxml2.py python2 ];
++  buildInputs = [ libxml2.dev ]
++    ++ stdenv.lib.optionals pythonSupport [ libxml2.py python2 ]
++    ++ stdenv.lib.optionals cryptoSupport [ libgcrypt ];
+ 
+   propagatedBuildInputs = [ findXMLCatalogs ];
+ 
