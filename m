@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] [cpan2nix] perlPackages.ModuleCoreList: 5.20180920 -> 5.20181218
-Date: Thu, 03 Jan 2019 01:14:53 +0000
-Message-ID: <53256.patch.acfad6d038f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] [cpan2nix] perlPackages.Mojolicious: 8.03 -> 8.10
+Date: Thu, 03 Jan 2019 01:14:54 +0000
+Message-ID: <53256.patch.299244e5abcb@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/acfad6d038f1fb8563694945ebc826401d2c9fbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/299244e5abcbeabd41a0ac364b5bfe8f91bd7799
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b8dd94f55f6d..083de76dceaf 100644
+index 083de76dceaf..f9e52abf35a0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9667,10 +9667,10 @@ let
+@@ -9950,10 +9950,10 @@ let
    };
  
-   ModuleCoreList = buildPerlPackage {
--    name = "Module-CoreList-5.20180920";
-+    name = "Module-CoreList-5.20181218";
+   Mojolicious = buildPerlPackage rec {
+-    name = "Mojolicious-8.03";
++    name = "Mojolicious-8.10";
      src = fetchurl {
--      url = mirror://cpan/authors/id/B/BI/BINGOS/Module-CoreList-5.20180920.tar.gz;
--      sha256 = "00gkfkajvamb207xslqakwpzyjdhbyf14l0bs9ywcw8q44n7ghaf";
-+      url = mirror://cpan/authors/id/B/BI/BINGOS/Module-CoreList-5.20181218.tar.gz;
-+      sha256 = "1rq8i4wsd9k38djv18j6rpyiya7d6z67ac8gwvsp2yqs1hqqvpfi";
+       url = "mirror://cpan/authors/id/S/SR/SRI/${name}.tar.gz";
+-      sha256 = "0jx1zra1c8qlljbihqv9snlr0jz77w7my1hg9qk13kns8by21cpy";
++      sha256 = "0rfzfc2iy42qnxlzv6rndc3vwfm2nlqdipqfmbpjr42wrf4x3g4v";
      };
      meta = {
-       homepage = http://dev.perl.org/;
+       homepage = https://mojolicious.org;
