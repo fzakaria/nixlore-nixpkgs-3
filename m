@@ -1,31 +1,31 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux-rpi: set correct hydraPlatforms
-Date: Thu, 03 Jan 2019 16:34:38 +0000
-Message-ID: <53325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux-rpi: set correct hydraPlatforms
+Date: Thu, 03 Jan 2019 16:34:39 +0000
+Message-ID: <53325.patch.c490375724f3@nixpkgs.nixlore.dev>
+In-Reply-To: <53325@nixpkgs.nixlore.dev>
+References: <53325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53325/commits/c490375724f329d67a73d95a337a58c7b287aa9a
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53325
-base-commit: ac91818071a04167015d2d707900abad0f6105e1
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index 2d0fe730451e..7077a70a7ab0 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -25,7 +25,7 @@ lib.overrideDerivation (buildLinux (args // rec {
+     efiBootStub = false;
+   } // (args.features or {});
+ 
+-  extraMeta.hydraPlatforms = with stdenv.lib.platforms; [ aarch64 ];
++  extraMeta.hydraPlatforms = [ "aarch64-linux" ];
+ })) (oldAttrs: {
+   postConfigure = ''
+     # The v7 defconfig has this set to '-v7' which screws up our modDirVersion.
