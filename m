@@ -1,33 +1,34 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libcdr: disable werror is default
-Date: Thu, 03 Jan 2019 11:22:20 +0000
-Message-ID: <53298.patch.89f5c6693537@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libcdr: drop boost159 compat fix
+Date: Thu, 03 Jan 2019 11:22:21 +0000
+Message-ID: <53298.patch.baa3a9ec4c08@nixpkgs.nixlore.dev>
 In-Reply-To: <53298@nixpkgs.nixlore.dev>
 References: <53298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53298/commits/89f5c66935378352e034011666c057421138db95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53298/commits/baa3a9ec4c08c3bfa0afd266a60c6bceef06a8e1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this optional configure flag is uneeded.
-
-See: https://github.com/LibreOffice/libcdr/blob/10211e95bb95d05c2261819c88b7f48d9db20b32/NEWS#L5
 ---
- pkgs/development/libraries/libcdr/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/libraries/libcdr/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/libcdr/default.nix b/pkgs/development/libraries/libcdr/default.nix
-index 456bd4c67038..4c9877cd5977 100644
+index 4c9877cd5977..f7276d39b14a 100644
 --- a/pkgs/development/libraries/libcdr/default.nix
 +++ b/pkgs/development/libraries/libcdr/default.nix
-@@ -18,8 +18,6 @@ stdenv.mkDerivation rec {
-     sed -i 's,^CPPFLAGS.*,\0 -DBOOST_ERROR_CODE_HEADER_ONLY -DBOOST_SYSTEM_NO_DEPRECATED,' src/lib/Makefile.in
-   '';
+@@ -12,12 +12,6 @@ stdenv.mkDerivation rec {
  
--  configureFlags = stdenv.lib.optional stdenv.cc.isClang "--disable-werror";
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  # Boost 1.59 compatability fix
+-  # Attempt removing when updating
+-  postPatch = ''
+-    sed -i 's,^CPPFLAGS.*,\0 -DBOOST_ERROR_CODE_HEADER_ONLY -DBOOST_SYSTEM_NO_DEPRECATED,' src/lib/Makefile.in
+-  '';
 -
    CXXFLAGS="--std=gnu++0x"; # For c++11 constants in lcms2.h
  
