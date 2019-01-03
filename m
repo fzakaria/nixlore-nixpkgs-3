@@ -1,43 +1,19 @@
-From: "siraben" <bensiraphob@hotmail.co.uk>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix powder toy build breaking and change source repository.
-Date: Thu, 03 Jan 2019 13:00:38 +0000
-Message-ID: <53311.patch.bd3531668163@nixpkgs.nixlore.dev>
-In-Reply-To: <53311@nixpkgs.nixlore.dev>
-References: <53311@nixpkgs.nixlore.dev>
+Subject: Re: systemd fails to cross-compile
+Date: Thu, 03 Jan 2019 13:14:20 +0000
+Message-ID: <53207.c451139366@nixpkgs.nixlore.dev>
+In-Reply-To: <53207@nixpkgs.nixlore.dev>
+References: <53207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53311/commits/bd353166816387d83d8f7cc3cbfa2d8fc67416fd
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53207#issuecomment-451139366
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/the-powder-toy/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Looking more closely, I see a few things of note.
 
-diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
-index d49d4392c4f1..c9637436bcfe 100644
---- a/pkgs/games/the-powder-toy/default.nix
-+++ b/pkgs/games/the-powder-toy/default.nix
-@@ -5,18 +5,12 @@ stdenv.mkDerivation rec {
-   version = "93.3";
- 
-   src = fetchFromGitHub {
--    owner = "simtr";
-+    owner = "ThePowderToy";
-     repo = "The-Powder-Toy";
-     rev = "v${version}";
--    sha256 = "1n15kgl4qnz55b32ddgmhrv64cl3awbds8arycn7mkf7akwdg1g6";
-+    sha256 = "1bg1y13kpqxx4mpncxvmg8w02dyqyd9hl43rwnys3sqrjdm9k02j";
-   };
- 
--  patches = [ ./fix-env.patch ];
--
--  postPatch = ''
--    sed -i 's,lua5.1,lua,g' SConscript
--  '';
--
-   nativeBuildInputs = [ scons pkgconfig ];
- 
-   buildInputs = [ SDL lua fftwFloat zlib bzip2 ];
+First, pkgs/development/tools/build-managers/meson/default.nix compares stdenv.buildPlatform to stdenv.hostPlatform to determine if cross compilation is happening.  However, meson is a build tool.  It drives compilation *on* the host for a *target*.  So shouldn't there be a comparison of hostPlatform against targetPlatform to determine if cross compilation is happening?
+
+Second, when pkgs/development/tools/build-managers/meson/default.nix writes out the cross-file.conf (as it *always* does - it just doesn't always use it) it finds "" as all of the targetPrefixes so the commands it writes out are like "cc", "ar", etc.  I don't understand why the targetPrefix is not set correctly.
