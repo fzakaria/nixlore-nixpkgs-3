@@ -1,31 +1,35 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "jethrokuan" <jethrokuan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nodejs-11_x: 11.5.0 -> 11.6.0
-Date: Thu, 03 Jan 2019 05:09:44 +0000
-Message-ID: <53270.patch.68d8c2e26bc5@nixpkgs.nixlore.dev>
-In-Reply-To: <53270@nixpkgs.nixlore.dev>
-References: <53270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Move aliases in all-packages to aliases.nix
+Date: Thu, 03 Jan 2019 05:09:49 +0000
+Message-ID: <53271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53270/commits/68d8c2e26bc50e2630068f5540c508bb79cc7fd6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53271
+X-GitHub-Login: jethrokuan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/web/nodejs/v11.nix b/pkgs/development/web/nodejs/v11.nix
-index b5ff17a67a10..7378729581fc 100644
---- a/pkgs/development/web/nodejs/v11.nix
-+++ b/pkgs/development/web/nodejs/v11.nix
-@@ -5,6 +5,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "11.5.0";
--    sha256 = "07fdpl8wzkcdd8iyaiwf2ah1rgishk2hrl0g73i8aggwplrl69fx";
-+    version = "11.6.0";
-+    sha256 = "1czrpxmk6calqn0p92rm0bv2vlgbnx6q4z7n2j8r7aw0khwbxwll";
-   }
+Cleaning up after some leftover todos.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53271
+base-commit: b0f40b7851309ed20524f0b05bd4b1dda13d4ea4
