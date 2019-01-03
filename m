@@ -1,41 +1,26 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] gcc: 7.3 -> 7.4
-Date: Thu, 03 Jan 2019 01:16:04 +0000
-Message-ID: <53256.patch.ee25d916eef4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] ktouch: init at 18.12.0
+Date: Thu, 03 Jan 2019 01:16:26 +0000
+Message-ID: <53256.c451033800@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/ee25d916eef4b393fc8db6584d6af66f5f793b18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256#issuecomment-451033800
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/gcc-7/changes.html
----
- pkgs/development/compilers/gcc/7/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ttuegel Do you know whether certain measures need to be taken when packaging QML apps like e.g. changing the QML2_IMPORT_PATH?
+Currently this app fails at runtime not finding the kqtquickcharts QML module:
 
-diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index d790246717d9..41af804e551f 100644
---- a/pkgs/development/compilers/gcc/7/default.nix
-+++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -37,7 +37,7 @@ assert langGo -> langCC;
- with stdenv.lib;
- with builtins;
- 
--let version = "7.3.0";
-+let version = "7.4.0";
- 
-     inherit (stdenv) buildPlatform hostPlatform targetPlatform;
- 
-@@ -138,7 +138,7 @@ stdenv.mkDerivation ({
- 
-   src = fetchurl {
-     url = "mirror://gcc/releases/gcc-${version}/gcc-${version}.tar.xz";
--    sha256 = "0p71bij6bfhzyrs8676a8jmpjsfz392s2rg862sdnsk30jpacb43";
-+    sha256 = "0lgy170b0pp60j9cczqkmaqyjjb584vfamj4c30swd7k0j6y5pgd";
-   };
- 
-   inherit patches;
+```
+$ result/bin/ktouch
+can't find resource: "schemata/data.xsd"
+qCoreApp Application(0x7ffc8c92eac0)
+qrc:/qml/main.qml:129:5: Type HomeScreen unavailable
+qrc:/qml/homescreen/HomeScreen.qml:162:26: Type ProfileSelector unavailable
+qrc:/qml/homescreen/ProfileSelector.qml:92:13: Type ProfileDetailsItem unavailable
+qrc:/qml/homescreen/ProfileDetailsItem.qml:23:1: module "org.kde.charts" is not installed
+```
