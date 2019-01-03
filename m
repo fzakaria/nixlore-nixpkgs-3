@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] [cpan2nix] perlPackages.LocaleCodes: 3.58 -> 3.59
-Date: Thu, 03 Jan 2019 01:14:50 +0000
-Message-ID: <53256.patch.8db487e14f53@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] [cpan2nix] perlPackages.MathBigInt: 1.999814 -> 1.999816
+Date: Thu, 03 Jan 2019 01:14:51 +0000
+Message-ID: <53256.patch.3b220072a521@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/8db487e14f535071f90f1ce48153da13b7441738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/3b220072a52178e74646d9ab450f0a93c0dfc8c7
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7ff4e63c259d..71614d1a1d55 100644
+index 71614d1a1d55..4273837dc6da 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8508,10 +8508,10 @@ let
+@@ -9184,10 +9184,10 @@ let
    };
  
-   LocaleCodes = buildPerlPackage {
--    name = "Locale-Codes-3.58";
-+    name = "Locale-Codes-3.59";
+   MathBigInt = buildPerlPackage rec {
+-    name = "Math-BigInt-1.999814";
++    name = "Math-BigInt-1.999816";
      src = fetchurl {
--      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.58.tar.gz;
--      sha256 = "345c0b0170288d74a147fbe218b7c78147aa2baf4e839fe8680a2b0a2d8e505b";
-+      url = mirror://cpan/authors/id/S/SB/SBECK/Locale-Codes-3.59.tar.gz;
-+      sha256 = "388dea3d088aa0513f21091e0fe4a9c61ab2c173c83052b3120a52b103592c03";
+       url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/${name}.tar.gz";
+-      sha256 = "19fbabee89e4d3a5c4775cc07006b7488ebb4f70ea79d915f1a5f0130e0d3e22";
++      sha256 = "95a5a1f636a23f66d400d40bffb0d24ad50df00e6e3c7359c9e645c375f40a89";
      };
      meta = {
-       description = "A distribution of modules to handle locale codes";
+       description = "Arbitrary size integer/float math package";
