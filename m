@@ -1,37 +1,33 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qrencode: fix darwin build
-Date: Thu, 03 Jan 2019 04:35:43 +0000
-Message-ID: <53266.patch.34ea243e4278@nixpkgs.nixlore.dev>
-In-Reply-To: <53266@nixpkgs.nixlore.dev>
-References: <53266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 1password: 0.5.4 -> 0.5.5
+Date: Thu, 03 Jan 2019 04:48:00 +0000
+Message-ID: <53267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53266/commits/34ea243e4278e0518cb793844b59c54450e95ded
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53267
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qrencode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/qrencode/default.nix b/pkgs/development/libraries/qrencode/default.nix
-index 1cbdf1ffdf8a..9e8d9ce239bf 100644
---- a/pkgs/development/libraries/qrencode/default.nix
-+++ b/pkgs/development/libraries/qrencode/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, SDL2, libpng }:
-+{ stdenv, fetchurl, pkgconfig, SDL2, libpng, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "qrencode";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ SDL2 libpng ];
-+  buildInputs = [ SDL2 libpng ] ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv ];
- 
-   configureFlags = [
-     "--with-tests"
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53267
+base-commit: b0f40b7851309ed20524f0b05bd4b1dda13d4ea4
