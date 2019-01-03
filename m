@@ -1,33 +1,38 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ceph: fix dependencies
-Date: Thu, 03 Jan 2019 21:08:07 +0000
-Message-ID: <53352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python.pkgs.kajiki: fix tests
+Date: Thu, 03 Jan 2019 21:08:08 +0000
+Message-ID: <53352.patch.eea4ff895df6@nixpkgs.nixlore.dev>
+In-Reply-To: <53352@nixpkgs.nixlore.dev>
+References: <53352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53352/commits/eea4ff895df6ec9bb19ba3b283239310771b03f8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/kajiki/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53352
-base-commit: 74312c7ef5506b492e1570dbf0832f736ffd12d6
+diff --git a/pkgs/development/python-modules/kajiki/default.nix b/pkgs/development/python-modules/kajiki/default.nix
+index e9164d8bcf6e..ba71e03ce991 100644
+--- a/pkgs/development/python-modules/kajiki/default.nix
++++ b/pkgs/development/python-modules/kajiki/default.nix
+@@ -4,6 +4,7 @@
+ , Babel
+ , pytz
+ , nine
++, nose
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,6 +17,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ Babel pytz nine ];
++  checkInputs = [ nose ];
+ 
+   meta = with stdenv.lib; {
+     description = "Kajiki provides fast well-formed XML templates";
