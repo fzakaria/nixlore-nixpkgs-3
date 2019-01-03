@@ -1,20 +1,38 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd fails to cross-compile
-Date: Thu, 03 Jan 2019 19:01:57 +0000
-Message-ID: <53207.c451243318@nixpkgs.nixlore.dev>
-In-Reply-To: <53207@nixpkgs.nixlore.dev>
-References: <53207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
+Date: Thu, 03 Jan 2019 19:03:02 +0000
+Message-ID: <53261.rc245099920@nixpkgs.nixlore.dev>
+In-Reply-To: <53261.rc244907294@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev> <53261.rc244907294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53207#issuecomment-451243318
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#discussion_r245099920
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not test on master or any of the channels, but with https://github.com/NixOS/nixpkgs/pull/53123 I was able to cross-compile `systemd`:
+> diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
+> @@ -0,0 +1,22 @@
+> +{ stdenv, lib, python3Packages, fetchurl }:
+> +
+> +python3Packages.buildPythonApplication rec {
+> +  version = "1.0.0";
+> +  src = fetchurl {
+> +    url = "https://github.com/egh/ledger-autosync/archive/v${version}.tar.gz";
+
+> Can you pass a whole file tree to sha256sum? I'm a bit confused still.
+
+The actual tooling you can you to get this hash would be
 ```
-$ nix-build -A pkgsCross.raspberryPi.systemd
-/nix/store/m69vz0zsx9yfqv94l7k8zgsfdwszadc6-systemd-239-armv6l-unknown-linux-gnueabihf
+nix-prefetch-url --unpack https://github.com/egh/ledger-autosync/archive/v1.0.0.tar.gz
 ```
-It also succeeded with `arm64-multiplatform`. Note there are still some remaining references to the build packages.
+
+We do `--unpack` because it's hashed after the content is unpacked.
+
+Though I tend to do the `trust on first use model` thingy, where you make `sha256` a probably wrong value
+```
+0000000000000000000000000000000000000000000000000000
+```
+then we replace it with the hash nix expected after calculating it. 
+(that's in the output when you try to build it btw)
