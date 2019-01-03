@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.nipype: 1.1.5 -> 1.1.7
-Date: Thu, 03 Jan 2019 07:49:01 +0000
-Message-ID: <53254.rc244926871@nixpkgs.nixlore.dev>
-In-Reply-To: <53254.patch.9619e6a7f6cd@nixpkgs.nixlore.dev>
-References: <53254@nixpkgs.nixlore.dev> <53254.patch.9619e6a7f6cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackage.psutil: fix disk io counters fails on Linux kernel 4.18+
+Date: Thu, 03 Jan 2019 07:50:39 +0000
+Message-ID: <53141.c451074021@nixpkgs.nixlore.dev>
+In-Reply-To: <53141@nixpkgs.nixlore.dev>
+References: <53141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53254#discussion_r244926871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53141#issuecomment-451074021
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nipype/default.nix b/pkgs/development/python-modules/nipype/default.nix
-> @@ -66,18 +71,34 @@ buildPythonPackage rec {
-> [...]
->      xvfbwrapper
->    ] ++ stdenv.lib.optional (!isPy3k) [
->      configparser
->      futures
->    ];
->  
-> -  checkInputs = [ pytest mock pytestcov pytest_xdist pytest-forked codecov which glibcLocales ];
-> +  buildInputs = [
-
-These are typically *only* checkInputs
+@GrahamcOfBorg build pythonPackages.psutil python3Packages.psutil
