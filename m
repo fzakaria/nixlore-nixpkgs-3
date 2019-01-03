@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: 2.10.2 -> 2.10.3
-Date: Thu, 03 Jan 2019 20:29:47 +0000
-Message-ID: <53295.c451267589@nixpkgs.nixlore.dev>
-In-Reply-To: <53295@nixpkgs.nixlore.dev>
-References: <53295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jhead: 3.02 -> 3.03
+Date: Thu, 03 Jan 2019 20:31:05 +0000
+Message-ID: <53337.merged.1546547465@nixpkgs.nixlore.dev>
+In-Reply-To: <53337@nixpkgs.nixlore.dev>
+References: <53337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53295#issuecomment-451267589
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53337
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build php71Packages-unit.couchbase php71Packages.couchbase php72Packages-unit.couchbase php72Packages.couchbase php73Packages-unit.couchbase php73Packages.couchbase phpPackages-unit.couchbase phpPackages.couchbase
+Merged into master as 201c4b8a3e3af96a7c1604e9032b1d5beb77b085.
