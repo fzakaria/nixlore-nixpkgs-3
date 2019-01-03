@@ -1,62 +1,41 @@
-From: "chekoopa" <chekoopa@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't run Xorg on Intel-Nvidia laptop
-Date: Thu, 03 Jan 2019 05:07:41 +0000
-Message-ID: <53269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nodejs: 6.15.1 -> 6.16.0, 8.14.1 -> 8.15.0, 10.12.0 -> 10.15.0, 11.5.0 -> 11.6.0
+Date: Thu, 03 Jan 2019 05:09:40 +0000
+Message-ID: <53270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53269
-X-GitHub-Login: chekoopa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53270
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Node 6.16.0: https://nodejs.org/en/blog/release/v6.16.0/
+Node 8.15.0: https://nodejs.org/en/blog/release/v8.15.0/
+Node 10.15.0: https://nodejs.org/en/blog/release/v10.15.0/
+Node 11.6.0: https://nodejs.org/en/blog/release/v11.6.0/
 
-Upgrading to a new laptop, and willing to keep my existing OS I've installed my old drive and tried to regenerate a hardware configuration. Though, I can't even get the X running.
+because some breaking changes in the previous releases, these commits need to be backported to 18.09
 
-It just blinks black three times and gives up.
-Journal has these lines:
+Pointing to staging because requires https://github.com/nixos/nixpkgs/commit/5b9ad12e7be
 
-(UPDATE: here's a log of display-manager from existing configuration. It has (almost, except of /dev/dri/card0) same errors, as in the journal of live run. https://gist.github.com/chekoopa/c129790d596072c9d43a1b4475a52b63)
+###### Things done
 
-``` 
-open /dev/dri/card0: No such file or directory
-...
-modprobe: FATAL: Module fbcon not found in directory [...]
-...
-VESA(0): V_BIOS address 0x0 out of range
-...
-Screen(s) found, but none have a usable configuration.
-Fatal server error:
-no screens found
-```
-
-(had to type by hand, copy-paste is impossible now)
-
-Btw, runs on old drive, but has the same X problem, but with different errors:
-
-```
-LoadModule: "intel"
-Warning: couldn't open module "intel"
-UnloadModule: "intel"
-Failed to open module "intel" (module does not exist, 0)
-
-(ditto with "fbdev" and "vesa")
-```
-
-Old laptop has none of these issues and ran pretty well. The Debian live image runs X perfect with an automatically set resolution.
-
-### Steps to reproduce
-
- - have a laptop with Intel+NVidia graphic cards, such as [Acer Nitro 5 AN515-52-56Z7](https://www.acer.com/datasheets/2018/4876/AN515-52/NH.Q3MER.003.html)
- - run a fresh graphical live image
- - `systemctl start display-manager`
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.91, NixOS, 18.09.1829.0396345b794 (Jellyfish)`
- - ...and else applied to a 18.09 release live image (can't type by hand)
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53269
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53270
+base-commit: 9b0e45bf8bab946085a249d59bdab75762af36bb
