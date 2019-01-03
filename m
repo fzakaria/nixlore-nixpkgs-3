@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucash: 3.3 -> 3.4
-Date: Thu, 03 Jan 2019 21:39:32 +0000
-Message-ID: <53343.merged.1546551572@nixpkgs.nixlore.dev>
-In-Reply-To: <53343@nixpkgs.nixlore.dev>
-References: <53343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-rpi: set correct hydraPlatforms
+Date: Thu, 03 Jan 2019 21:42:15 +0000
+Message-ID: <53325.merged.1546551735@nixpkgs.nixlore.dev>
+In-Reply-To: <53325@nixpkgs.nixlore.dev>
+References: <53325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53343
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53325
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9abdfa1c0e76bde49f9f43d53bed75be2b7dee3f.
+Merged into master as 7817aa364187249029f6ac9e36dfdf25596b933d.
