@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] networkmanager: 1.12.2 -> 1.14.4
-Date: Wed, 02 Jan 2019 21:33:30 +0000
-Message-ID: <51122.merged.1546464810@nixpkgs.nixlore.dev>
-In-Reply-To: <51122@nixpkgs.nixlore.dev>
-References: <51122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
+Date: Thu, 03 Jan 2019 00:34:57 +0000
+Message-ID: <51179.c451028083@nixpkgs.nixlore.dev>
+In-Reply-To: <51179@nixpkgs.nixlore.dev>
+References: <51179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51122
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179#issuecomment-451028083
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3dee4f2c711cc4bcf9974f37bf60bf7776d81780.
+I'd prefer it too, but we have strict rules on naming Python packages and less strict guidelines on other applications. I'm open to alternative suggestions though.
