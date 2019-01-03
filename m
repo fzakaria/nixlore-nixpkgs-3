@@ -1,16 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 2.1.1337.51-1 -> 2.2.1388.37-1; vivaldi-ffmpeg-codecs: 70.0.3538.77 -> 71.0.3578.98
-Date: Thu, 03 Jan 2019 18:44:54 +0000
-Message-ID: <53315.c451238201@nixpkgs.nixlore.dev>
-In-Reply-To: <53315@nixpkgs.nixlore.dev>
-References: <53315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] megasync: init at 3.7.1.0
+Date: Thu, 03 Jan 2019 18:45:01 +0000
+Message-ID: <53126.rc245094584@nixpkgs.nixlore.dev>
+In-Reply-To: <53126.patch.a71b66fc4c4e@nixpkgs.nixlore.dev>
+References: <53126@nixpkgs.nixlore.dev> <53126.patch.a71b66fc4c4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53315#issuecomment-451238201
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53126#discussion_r245094584
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo  Mind preparing a backport pr after this is merged? 
-Figured that this was something we should do in #51711.
+> diff --git a/pkgs/applications/misc/megasync/default.nix b/pkgs/applications/misc/megasync/default.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    qt5.qmake
+> +    qt5.qttools
+> +    swig
+> +  ];
+> +  buildInputs = [ 
+> +    autoconf
+> +    automake
+> +    bash
+
+bash is part of stdenv and can be removed from here
