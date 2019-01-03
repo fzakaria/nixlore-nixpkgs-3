@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Raspberry Pi cross compilation branch
-Date: Thu, 03 Jan 2019 21:34:32 +0000
-Message-ID: <53065.merged.1546551272@nixpkgs.nixlore.dev>
-In-Reply-To: <53065@nixpkgs.nixlore.dev>
-References: <53065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python37Packages.pyhomematic: 0.1.52 -> 0.1.53
+Date: Thu, 03 Jan 2019 21:34:54 +0000
+Message-ID: <53233.merged.1546551294@nixpkgs.nixlore.dev>
+In-Reply-To: <53233@nixpkgs.nixlore.dev>
+References: <53233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53065
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53233
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9b0e45bf8bab946085a249d59bdab75762af36bb.
+Merged into master as 0b45aa93ca3218ae2849e2910f3509fedbd43790.
