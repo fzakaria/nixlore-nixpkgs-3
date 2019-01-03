@@ -1,26 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Thu, 03 Jan 2019 17:20:44 +0000
-Message-ID: <53300.rc245071687@nixpkgs.nixlore.dev>
-In-Reply-To: <53300@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: assert whether `name` or (`pname` and `version`) are given
+Date: Thu, 03 Jan 2019 17:21:03 +0000
+Message-ID: <53327.c451213680@nixpkgs.nixlore.dev>
+In-Reply-To: <53327@nixpkgs.nixlore.dev>
+References: <53327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245071687
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53327#issuecomment-451213680
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openra/builds.nix b/pkgs/games/openra/builds.nix
-> @@ -0,0 +1,34 @@
-> +pkgs:
-> +
-> +let
-> +  f = import ./common.nix;
-> +  common = f (builtins.intersectAttrs (builtins.functionArgs f) pkgs // {
-> +    inherit (pkgs) stdenv;
-> +    lua = pkgs.lua5_1;
-> +    inherit (pkgs.gnome3) zenity;
+The assertion that you added breaks a derivation that will be pruned later (hence never evaluated): it forces the evaluation of its `name` argument.
 
-You don't need zenity to run the game?
+Can that assertion trigger only when the `mkDerivation` is forced?
