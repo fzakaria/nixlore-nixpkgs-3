@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] [cpan2nix] perlPackages.Error: 0.17026 -> 0.17027
-Date: Thu, 03 Jan 2019 01:14:45 +0000
-Message-ID: <53256.patch.4145d871e6aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] [cpan2nix] perlPackages.FileNFSLock: 1.27 -> 1.29
+Date: Thu, 03 Jan 2019 01:14:46 +0000
+Message-ID: <53256.patch.4d4ef87477be@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/4145d871e6aa794ac2aae1ea98770b3392ab84de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/4d4ef87477bec26abe259ab8f1a106595cc6632e
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 47178fc20284..4a14762d7f00 100644
+index 4a14762d7f00..a76165e4714d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5186,10 +5186,10 @@ let
+@@ -5902,10 +5902,10 @@ let
    };
  
-   Error = buildPerlModule rec {
--    name = "Error-0.17026";
-+    name = "Error-0.17027";
+   FileNFSLock = buildPerlPackage {
+-    name = "File-NFSLock-1.27";
++    name = "File-NFSLock-1.29";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
--      sha256 = "1nam651w5ffsh64nnqjpzirm5g3ck92idzz1f0sf0fnp5jb0ln9p";
-+      sha256 = "1gnkxf12dq2w1jmjpllp5f30ya4nll01jv2sfi24386zfn1arch7";
+-      url = mirror://cpan/authors/id/B/BB/BBB/File-NFSLock-1.27.tar.gz;
+-      sha256 = "0hhh3cmbby98b1xh64dvj31wqcr9hsk1zqrq3ci8fjd4xb7xch8g";
++      url = mirror://cpan/authors/id/B/BB/BBB/File-NFSLock-1.29.tar.gz;
++      sha256 = "0dzssj15faz9cn1w3xi7jwm64gyjyazapv4bkgglw5l1njcibm31";
      };
-   };
- 
+     meta = {
+       maintainers = with maintainers; [ ];
