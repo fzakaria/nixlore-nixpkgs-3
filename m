@@ -1,17 +1,17 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dconf-0.30.1.drv fails to build with linker error on macOS
-Date: Thu, 03 Jan 2019 21:50:23 +0000
-Message-ID: <53307.c451288767@nixpkgs.nixlore.dev>
-In-Reply-To: <53307@nixpkgs.nixlore.dev>
-References: <53307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: assert whether `name` or (`pname` and `version`) are given
+Date: Thu, 03 Jan 2019 21:52:12 +0000
+Message-ID: <53327.r189197679@nixpkgs.nixlore.dev>
+In-Reply-To: <53327@nixpkgs.nixlore.dev>
+References: <53327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53307#issuecomment-451288767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53327#pullrequestreview-189197679
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We probably just need to set ```doCheck = !stdenv.hostPlatform.isDarwin```:
+Approved.
 
-https://github.com/NixOS/nixpkgs/blob/3e950d584c8186239809e4d101e70e083ea9e9e0/pkgs/desktops/gnome-3/core/dconf/default.nix#L31
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
