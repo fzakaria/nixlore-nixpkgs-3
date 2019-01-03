@@ -1,15 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix sfml build on Darwin
-Date: Thu, 03 Jan 2019 18:47:21 +0000
-Message-ID: <52705.merged.1546541241@nixpkgs.nixlore.dev>
-In-Reply-To: <52705@nixpkgs.nixlore.dev>
-References: <52705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flatpak: 1.0.5 -> 1.1.2
+Date: Thu, 03 Jan 2019 19:05:13 +0000
+Message-ID: <52754.c451244161@nixpkgs.nixlore.dev>
+In-Reply-To: <52754@nixpkgs.nixlore.dev>
+References: <52754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52705
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52754#issuecomment-451244161
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f4baf45ce97dde478a330eece4f7a0295e2c5d.
+Yay!! Thanks for your work on this!
+
+On Thu, 03 Jan 2019 16:23:20 +0000 (UTC), Jan Tojnar <notifications@github.com> wrote:
+> Merged #52754 into master.
+>
+> --
+> You are receiving this because you authored the thread.
+> Reply to this email directly or view it on GitHub:
+> https://github.com/NixOS/nixpkgs/pull/52754#event-2052748408Non-text part: text/html
