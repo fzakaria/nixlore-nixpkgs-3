@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add nixos cpufreq max min options
-Date: Thu, 03 Jan 2019 09:42:48 +0000
-Message-ID: <53041.c451094911@nixpkgs.nixlore.dev>
-In-Reply-To: <53041@nixpkgs.nixlore.dev>
-References: <53041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/displayManager:_only_install_wayland_sess?= =?utf-8?q?ions_if_they_exist_in_=E2=80=A6?=
+Date: Thu, 03 Jan 2019 10:34:48 +0000
+Message-ID: <52660.rc244960383@nixpkgs.nixlore.dev>
+In-Reply-To: <52660.patch.94af8ebde202@nixpkgs.nixlore.dev>
+References: <52660@nixpkgs.nixlore.dev> <52660.patch.94af8ebde202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53041#issuecomment-451094911
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52660#discussion_r244960383
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cdepillabout Ah darn. Well I think the normal mkAliasOptionModule should propagate priorities as well, so this is like 1. But this might take a while to test properly with all existing aliases (does it break other things?), so I suggest going with 2 instead for now. We can add the alias back in later.
+> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+> @@ -194,9 +194,12 @@ let
+> [...]
+>        '') cfg.displayManager.extraSessionFilePackages}
+>  
+> -      mkdir -p "$out/share/wayland-sessions"
+> +      
+>        ${concatMapStrings (pkg: ''
+> -        ${xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
+> +        if test -d ${pkg}/share/wayland-sessions; then
+> +          mkdir -p "$out/share/wayland-sessions"
+
+Why are we creating the directory? Should not `lndir` already do that?
