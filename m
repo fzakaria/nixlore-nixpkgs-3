@@ -1,15 +1,21 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkdatabox: 0.9.3.0 -> 0.9.3.1
-Date: Thu, 03 Jan 2019 21:44:31 +0000
-Message-ID: <53317.merged.1546551871@nixpkgs.nixlore.dev>
-In-Reply-To: <53317@nixpkgs.nixlore.dev>
-References: <53317@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox image is missing nixos nix-channel
+Date: Thu, 03 Jan 2019 21:45:11 +0000
+Message-ID: <53296.c451287383@nixpkgs.nixlore.dev>
+In-Reply-To: <53296@nixpkgs.nixlore.dev>
+References: <53296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53317
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53296#issuecomment-451287383
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51076b39608bb7d39609e4cda77098d4d83d5cba.
+It should have root channels installed. You have to use sudo -i with nix-channel unfortunately:
+
+```
+sudo -i nix-channel --list
+```
+
+(That issue was fixed in https://github.com/NixOS/nix/pull/2400 & will hopefully be available for 19.03)
