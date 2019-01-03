@@ -1,15 +1,15 @@
-From: "brendan-hall" <brendan-hall@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] now-cli: 12.1.12 -> 12.1.14
-Date: Thu, 03 Jan 2019 16:23:26 +0000
-Message-ID: <53286.c451195138@nixpkgs.nixlore.dev>
-In-Reply-To: <53286@nixpkgs.nixlore.dev>
-References: <53286@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.multistate fails because of missing dependencies
+Date: Thu, 03 Jan 2019 16:25:00 +0000
+Message-ID: <53082.c451195608@nixpkgs.nixlore.dev>
+In-Reply-To: <53082@nixpkgs.nixlore.dev>
+References: <53082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53286#issuecomment-451195138
-X-GitHub-Login: brendan-hall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53082#issuecomment-451195608
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed working.
+You can work around this for now with `nix-build -E 'with import <nixpkgs> {}; pkgs.haskell.lib.dontCheck (pkgs.haskellPackages.multistate)'`
