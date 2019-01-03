@@ -1,42 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] [cpan2nix] perlPackages.CarpClan: 6.06 -> 6.07
-Date: Thu, 03 Jan 2019 01:14:38 +0000
-Message-ID: <53256.patch.ab2baca938ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] [cpan2nix] perlPackages.Clone: 0.39 -> 0.41
+Date: Thu, 03 Jan 2019 01:14:39 +0000
+Message-ID: <53256.patch.067744002d00@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/ab2baca938cae911f1e9ef6bad37d653626fcec7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/067744002d00162ca6880f7b1721aaaf5bf105b4
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 46cfa35bd459..4aad1aa649a2 100644
+index 4aad1aa649a2..8412fd03af5b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -1143,16 +1143,15 @@ let
-   };
+@@ -2285,10 +2285,10 @@ let
  
-   CarpClan = buildPerlPackage {
--    name = "Carp-Clan-6.06";
-+    name = "Carp-Clan-6.07";
+ 
+   Clone = buildPerlPackage rec {
+-    name = "Clone-0.39";
++    name = "Clone-0.41";
      src = fetchurl {
--      url = mirror://cpan/authors/id/K/KE/KENTNL/Carp-Clan-6.06.tar.gz;
--      sha256 = "1m6902n6s627nsvyn2vyrk29q7lh6808hsdk7ka5cirm27vchjpa";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/Carp-Clan-6.07.tar.gz;
-+      sha256 = "0gaa4ygd9q8lp2fn5d9s7miiwxz92a2lqs7j6smwmifq6w3mc20a";
+       url = "mirror://cpan/authors/id/G/GA/GARU/${name}.tar.gz";
+-      sha256 = "0bgsidb96gxzf3zhy6v1ksj1c200vxbwykk32fqm1mj97rl4dc5c";
++      sha256 = "060mlm31lacirpnp5fl9jqk4m9cl07vjlh89k83qk25wykf5dh78";
      };
      meta = {
-       description = "Report errors from perspective of caller of a \"clan\" of modules";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
--    buildInputs = [ TestException ];
-   };
- 
-   CatalystActionRenderView = buildPerlPackage rec {
+       description = "Recursively copy Perl datatypes";
