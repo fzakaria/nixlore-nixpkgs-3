@@ -1,41 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] harfbuzz: 2.2.0 -> 2.3.0
-Date: Thu, 03 Jan 2019 01:16:02 +0000
-Message-ID: <53256.patch.cbce67fd0a01@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] boehmgc: 8.0.0 -> 8.0.2
+Date: Thu, 03 Jan 2019 01:16:03 +0000
+Message-ID: <53256.patch.0d208d923d03@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/cbce67fd0a01b84e8d1014c4065ee665b639130f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/0d208d923d03f2b27a20d261a0f2a8b5c51e0676
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/harfbuzz/harfbuzz/releases/tag/2.3.0
+https://github.com/ivmai/bdwgc/releases/tag/v8.0.2
 ---
- pkgs/development/libraries/harfbuzz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/boehm-gc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index 2bd757786fdc..198e26b39dd6 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -8,7 +8,7 @@
- }:
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index ad7aff6b5407..5c57f21a2286 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -4,14 +4,14 @@
  
- let
--  version = "2.2.0";
-+  version = "2.3.0";
-   inherit (stdenv.lib) optional optionals optionalString;
- in
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+   name = "boehm-gc-${version}";
+-  version = "8.0.0";
++  version = "8.0.2";
  
    src = fetchurl {
-     url = "https://www.freedesktop.org/software/harfbuzz/release/harfbuzz-${version}.tar.bz2";
--    sha256 = "047q63jr513azf3g1y7f5xn60b4jdjs9zsmrx04sfw5rasyzrk5p";
-+    sha256 = "0r37z5cn04ig0q47y8c26gvadz15z9jj8c8q3r41j7d4anv4sc9v";
+     urls = [
+-      "http://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
+       "https://github.com/ivmai/bdwgc/releases/download/v${version}/gc-${version}.tar.gz"
++      "http://www.hboehm.info/gc/gc_source/gc-${version}.tar.gz"
+     ];
+-    sha256 = "014gjv3f1qycsv5yh3fyhvrvsig60yc288pipzr0ml4312igj8wg";
++    sha256 = "1jsixcpdwy5cgq5s9fi3bdlid9zh46vakymf3nbjffianyss932f";
    };
  
-   postPatch = ''
+   buildInputs = [ libatomic_ops ];
