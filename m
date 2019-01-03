@@ -1,15 +1,15 @@
-From: "peterwilli" <peterwilli@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ati_unfree: don't build with kernel 4.14
-Date: Sun, 23 Dec 2018 13:33:20 +0000
-Message-ID: <36802.c449636731@nixpkgs.nixlore.dev>
-In-Reply-To: <36802@nixpkgs.nixlore.dev>
-References: <36802@nixpkgs.nixlore.dev>
+Subject: Re: package request: flutter
+Date: Thu, 03 Jan 2019 23:44:37 +0000
+Message-ID: <36759.c451314106@nixpkgs.nixlore.dev>
+In-Reply-To: <36759@nixpkgs.nixlore.dev>
+References: <36759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36802#issuecomment-449636731
-X-GitHub-Login: peterwilli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/36759#issuecomment-451314106
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem  here with `amdgpu-pro`
+Does anyone has an update on flutter?
