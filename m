@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacsPackages.shrink-whitespace.src returns 404
-Date: Thu, 03 Jan 2019 08:00:38 +0000
-Message-ID: <53280.c451075437@nixpkgs.nixlore.dev>
-In-Reply-To: <53280@nixpkgs.nixlore.dev>
-References: <53280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20181122 -> 20181222
+Date: Thu, 03 Jan 2019 08:08:27 +0000
+Message-ID: <53258.merged.1546502907@nixpkgs.nixlore.dev>
+In-Reply-To: <53258@nixpkgs.nixlore.dev>
+References: <53258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53280#issuecomment-451075437
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53258
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this happens because the  Gitlab archive api mishandles repository names which include dots https://gitlab.com/gitlab-org/gitlab-ce/issues/38537. See also https://github.com/NixOS/nixpkgs/pull/53073
+Merged into master as 345e346dc7046d805e1b5637e338cb4f3175c3af.
