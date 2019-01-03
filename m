@@ -1,27 +1,24 @@
-From: "hedning" <hedning@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/displayManager:_only_install_wayland_sess?= =?utf-8?q?ions_if_they_exist_in_=E2=80=A6?=
-Date: Thu, 03 Jan 2019 10:49:02 +0000
-Message-ID: <52660.rc244963750@nixpkgs.nixlore.dev>
-In-Reply-To: <52660.rc244960383@nixpkgs.nixlore.dev>
-References: <52660@nixpkgs.nixlore.dev> <52660.rc244960383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sysstat: 12.1.1 -> 12.1.2
+Date: Thu, 03 Jan 2019 10:55:57 +0000
+Message-ID: <52675.c451111288@nixpkgs.nixlore.dev>
+In-Reply-To: <52675@nixpkgs.nixlore.dev>
+References: <52675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52660#discussion_r244963750
-X-GitHub-Login: hedning
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52675#issuecomment-451111288
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-> @@ -194,9 +194,12 @@ let
-> [...]
->        '') cfg.displayManager.extraSessionFilePackages}
->  
-> -      mkdir -p "$out/share/wayland-sessions"
-> +      
->        ${concatMapStrings (pkg: ''
-> -        ${xorg.lndir}/bin/lndir ${pkg}/share/wayland-sessions $out/share/wayland-sessions
-> +        if test -d ${pkg}/share/wayland-sessions; then
-> +          mkdir -p "$out/share/wayland-sessions"
+> This version adds support for discard I/O statistics to iostat and sar
+commands. Discard I/Os have been separated from writes in Linux kernel
+4.19.
+This version also fixes several important bugs.
 
-Nope, looks like `lndir fromdir todir` will fail if `todir` doesn't exist already.
+> sadf: Fix out of bound reads security issues (CVE-2018-19416 and
+CVE-2018-19517) [12.0.3].
+
+Rest of changelog is at:
+https://github.com/sysstat/sysstat/blob/master/CHANGES
