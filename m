@@ -1,32 +1,25 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] davmail: fix homepage domain name
-Date: Thu, 03 Jan 2019 13:00:13 +0000
-Message-ID: <53310.patch.7731621c81b5@nixpkgs.nixlore.dev>
-In-Reply-To: <53310@nixpkgs.nixlore.dev>
-References: <53310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] the-powder-toy: 92.5 -> 93.3
+Date: Thu, 03 Jan 2019 13:00:36 +0000
+Message-ID: <53311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53310/commits/7731621c81b5cd601a176c2109b44c5295049f20
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53311
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sourcefor**c**e.net is for sale. This project's website resides on a sourcefor**g**e.net subdomain.
----
- pkgs/applications/networking/davmail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update the-powder-toy to latest version and fix fetchFromGitHub source.
 
-diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-index b491f287e701..0f05105c596f 100644
---- a/pkgs/applications/networking/davmail/default.nix
-+++ b/pkgs/applications/networking/davmail/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with stdenv.lib; {
--    homepage = http://davmail.sourceforce.net/;
-+    homepage = http://davmail.sourceforge.net/;
-     description = "A Java application which presents a Microsoft Exchange server as local CALDAV, IMAP and SMTP servers";
-     maintainers = [ maintainers.hinton ];
-     platforms = platforms.all;
+###### Things done
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Assured whether relevant documentation is up to date
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53311
+base-commit: 9fc6345a91b21b48a8f9705c891d87b616100110
