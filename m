@@ -1,25 +1,21 @@
-From: "adisbladis" <adisbladis@gmail.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] melpa-stable-packages: 2019-01-03
-Date: Thu, 03 Jan 2019 17:27:51 +0000
-Message-ID: <53331.patch.676de9dd5f78@nixpkgs.nixlore.dev>
-In-Reply-To: <53331@nixpkgs.nixlore.dev>
-References: <53331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Thu, 03 Jan 2019 17:30:56 +0000
+Message-ID: <53300.rc245074419@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.patch.1ae7384ddb34@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.patch.1ae7384ddb34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53331/commits/676de9dd5f78a13defb17c94020dfc960f97f90c
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245074419
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../emacs-modes/melpa-stable-generated.nix    | 6267 +++++++++--------
- .../emacs-modes/melpa-stable-packages.nix     |   12 -
- 2 files changed, 3224 insertions(+), 3055 deletions(-)
+> diff --git a/pkgs/games/openra/mods.nix b/pkgs/games/openra/mods.nix
+> @@ -0,0 +1,246 @@
+> +{ buildOpenRAMod, fetchFromGitHub, extraPostFetch }:
+> +
+> +{
 
-[nixlore: this patch is 1188333 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-generated.nix
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-stable-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/676de9dd5f78a13defb17c94020dfc960f97f90c.patch
+Probably `recurseIntoAttrs` is needed here
