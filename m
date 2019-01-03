@@ -1,15 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Wordpress: 4.9.1 -> 5.0.2
-Date: Thu, 03 Jan 2019 10:14:52 +0000
-Message-ID: <53290.merged.1546510492@nixpkgs.nixlore.dev>
-In-Reply-To: <53290@nixpkgs.nixlore.dev>
-References: <53290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbus-broker: 13 -> 17
+Date: Thu, 03 Jan 2019 10:21:26 +0000
+Message-ID: <53291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53290
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53291
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-18.09 as 0043d907aea727d453680985897c189a4514a251.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @peterhoeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53291
+base-commit: f2eda0105bb96a3d7bf8c1822e643cdfa6a99d28
