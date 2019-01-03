@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.sphinx: 1.7.9 -> 1.8.2
-Date: Mon, 31 Dec 2018 17:00:07 +0000
-Message-ID: <48841.c450668788@nixpkgs.nixlore.dev>
-In-Reply-To: <48841@nixpkgs.nixlore.dev>
-References: <48841@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud doesn't create the needed groups
+Date: Thu, 03 Jan 2019 17:34:13 +0000
+Message-ID: <48881.c451218042@nixpkgs.nixlore.dev>
+In-Reply-To: <48881@nixpkgs.nixlore.dev>
+References: <48881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48841#issuecomment-450668788
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/48881#issuecomment-451218042
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased again. Ping @FRidh
+@teto you won't easily be able to disable nginx, as it'll be enabled by the nextcloud module automatically.
