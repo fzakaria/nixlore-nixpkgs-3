@@ -1,23 +1,27 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Thu, 03 Jan 2019 20:18:13 +0000
-Message-ID: <53300.rc245121014@nixpkgs.nixlore.dev>
-In-Reply-To: <53300.rc245075757@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev> <53300.rc245075757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
+Date: Thu, 03 Jan 2019 20:19:15 +0000
+Message-ID: <53123.rc245121267@nixpkgs.nixlore.dev>
+In-Reply-To: <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
+References: <53123@nixpkgs.nixlore.dev> <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245121014
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r245121267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openra/builds.nix b/pkgs/games/openra/builds.nix
-> @@ -0,0 +1,34 @@
-> +pkgs:
+> diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +    patchelf --set-interpreter $interpreter \
+> +             --set-rpath $out/lib \
+> +             $out/bin/pypy*
 > +
-> +let
-> +  f = import ./common.nix;
-> +  common = f (builtins.intersectAttrs (builtins.functionArgs f) pkgs // {
+> +    pushd $out
+> +    ls -l .
+> +    find {lib,lib_pypy*} -name "*.so" -exec patchelf --replace-needed "libbz2.so.1.0" "libbz2.so.1" {} \;
+> +    find {lib,lib_pypy*} -name "*.so" -exec patchelf --set-rpath ${stdenv.lib.makeLibraryPath deps} {} \;
 
-Nope, I tried, but `callPackage` [makes it overridable](https://github.com/NixOS/nixpkgs/blob/c6e043d57c2cc69a1068a5e6e34b385942876d0e/lib/customisation.nix#L112), adding additional attributes to the returned attribute set, causing the argument destructering of `mod.nix` and `engine.nix` to fail due to the additional attribute names.
+In future `autoPatchelfHook` could make this process easier and less error-prone.
