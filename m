@@ -1,15 +1,39 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nasm: 2.14.01 -> 2.14.02
-Date: Thu, 03 Jan 2019 12:57:26 +0000
-Message-ID: <53109.merged.1546520246@nixpkgs.nixlore.dev>
-In-Reply-To: <53109@nixpkgs.nixlore.dev>
-References: <53109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] davmail: fix homepage domain name
+Date: Thu, 03 Jan 2019 13:00:12 +0000
+Message-ID: <53310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53109
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53310
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9306ccd52e6786a073cade47ea1e3c6649166417.
+(corresponding PR for `master`: #53309)
+
+This (presumed) typo has been introduced with the original addition of davmail in f6ba040bdce2, but to enable clean merging with `master` and `release-18.09`, I'm basing this fix on the more current 20fea7f4491919e93dae9b83e861b4bab881f568.
+
+###### Motivation for this change
+
+`sourcefor**c**e.net` is for sale. This project's website resides on a `sourcefor**g**e.net` subdomain.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53310
+base-commit: 0043d907aea727d453680985897c189a4514a251
