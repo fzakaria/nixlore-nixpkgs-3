@@ -1,15 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.ldap3: 2.5.1 -> 2.5.2
-Date: Thu, 03 Jan 2019 19:06:02 +0000
-Message-ID: <53236.merged.1546542362@nixpkgs.nixlore.dev>
-In-Reply-To: <53236@nixpkgs.nixlore.dev>
-References: <53236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
+Date: Thu, 03 Jan 2019 19:06:08 +0000
+Message-ID: <53261.c451244439@nixpkgs.nixlore.dev>
+In-Reply-To: <53261@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53236
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#issuecomment-451244439
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b5b8850d81e11cb81855dbe58f4ce789d9e3893.
+> @worldofpeace
+> 
+> > Also your commit messages should be formatted like ....
+> 
+> Force push or new pr?
+
+Force push for sure, though I would do all of that after you're sure you've addressed the review.
+GitHub likes to mark things as `outdated` I think once that's done.
