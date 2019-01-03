@@ -1,33 +1,31 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] trx: use PREFIX
-Date: Thu, 03 Jan 2019 16:29:59 +0000
-Message-ID: <53324.patch.38a710583bee@nixpkgs.nixlore.dev>
-In-Reply-To: <53324@nixpkgs.nixlore.dev>
-References: <53324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-rpi: set correct hydraPlatforms
+Date: Thu, 03 Jan 2019 16:34:38 +0000
+Message-ID: <53325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53324/commits/38a710583bee68afcc9d7a000184e998a017d091
-X-GitHub-Login: hansjoergschurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53325
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is usually more sound then DESTDIR. Especially when it is
-backed into the binary.
----
- pkgs/tools/audio/trx/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Things done
 
-diff --git a/pkgs/tools/audio/trx/default.nix b/pkgs/tools/audio/trx/default.nix
-index 101d7b96e283..a4dd7197be0f 100644
---- a/pkgs/tools/audio/trx/default.nix
-+++ b/pkgs/tools/audio/trx/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [ alsaLib libopus ortp bctoolbox ];
--  makeFlags = [ "DESTDIR=$(out)" ];
-+  makeFlags = [ "PREFIX=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     description = "A simple toolset for broadcasting live audio using RTP/UDP and Opus";
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53325
+base-commit: ac91818071a04167015d2d707900abad0f6105e1
