@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] [cpan2nix] perlPackages.HTTPDAV: 0.48 -> 0.49
-Date: Thu, 03 Jan 2019 01:15:35 +0000
-Message-ID: <53256.patch.d151eba7dfa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] [cpan2nix] perlPackages.DateTimeTimeZone: 2.20 -> 2.21
+Date: Thu, 03 Jan 2019 01:15:36 +0000
+Message-ID: <53256.patch.8ce42743e44d@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/d151eba7dfa86bc3abb4baafcfe637f6728fe13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/8ce42743e44dfea9beda3920003c90a74bba7140
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9a7266cefc1a..c0cb4cd7beaf 100644
+index c0cb4cd7beaf..924a8839c653 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7247,10 +7247,10 @@ let
+@@ -3866,10 +3866,10 @@ let
    };
  
-   HTTPDAV = buildPerlPackage rec {
--    name = "HTTP-DAV-0.48";
-+    name = "HTTP-DAV-0.49";
+   DateTimeTimeZone = buildPerlPackage rec {
+-    name = "DateTime-TimeZone-2.20";
++    name = "DateTime-TimeZone-2.21";
      src = fetchurl {
--      url = mirror://cpan/authors/id/C/CO/COSIMO/HTTP-DAV-0.48.tar.gz;
--      sha256 = "1fnw3wd9zrkxq54jqgi4iw48ndysgy73glva4129s8243pn05a86";
-+      url = mirror://cpan/authors/id/C/CO/COSIMO/HTTP-DAV-0.49.tar.gz;
-+      sha256 = "0z4mgb8mc6l5nfsm3ihndjqgpk43q39x1kq9hryy6v8hxkwrscrk";
+       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
+-      sha256 = "6b69cb9406f7fd2f9ef452996de62686f0b8563469a7e7438fd2bf37735a2829";
++      sha256 = "54d685f79df1033c259502cd9c22b1a9d37b627bf815faecebaa27f8e1079e1e";
      };
-     meta = {
-       description = "WebDAV client library.";
+     buildInputs = [ TestFatal TestRequires ];
+     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
