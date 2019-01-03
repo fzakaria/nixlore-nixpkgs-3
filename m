@@ -1,40 +1,41 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gnugrep: 3.2 -> 3.3
-Date: Thu, 03 Jan 2019 01:14:34 +0000
-Message-ID: <53256.patch.0bba4051cb44@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] gdb: 8.2 -> 8.2.1
+Date: Thu, 03 Jan 2019 01:14:35 +0000
+Message-ID: <53256.patch.617ac0403c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/0bba4051cb446310bcf913744be2995c90237490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/617ac0403c0b519148cbf4265ac358fafe2a2b04
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes bug in some uses of '\b' in certain locales;
-same bug was introduced and fixed in gnused 4.6 -> 4.7.
+https://lists.gnu.org/archive/html/info-gnu/2018-12/msg00013.html
 ---
- pkgs/tools/text/gnugrep/default.nix | 4 ++--
+ pkgs/development/tools/misc/gdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
-index 2b9946305ab4..702d1b4d89fa 100644
---- a/pkgs/tools/text/gnugrep/default.nix
-+++ b/pkgs/tools/text/gnugrep/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, pcre, libiconv, perl }:
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 29942bb2fc4d..21d0b3d215f0 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -13,7 +13,7 @@
  
--let version = "3.2"; in
-+let version = "3.3"; in
+ let
+   basename = "gdb-${version}";
+-  version = "8.2";
++  version = "8.2.1";
+ in
  
- stdenv.mkDerivation {
-   name = "gnugrep-${version}";
+ assert pythonSupport -> python3 != null;
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnu/grep/grep-${version}.tar.xz";
--    sha256 = "172r64n2rzd8k4s1jg4ylszyf8n30smx0y2jc190zhvnpw2iyvlf";
-+    sha256 = "055mqp6vrd0brkygmygb2673qwz409a7kyp1mzbfy6cn94f58q5r";
+     url = "mirror://gnu/gdb/${basename}.tar.xz";
+-    sha256 = "0fbw6j4z7kmvywwgavn7w3knp860i5i9qnjffc5p52bwkji43963";
++    sha256 = "00i27xqawjv282a07i73lp1l02n0a3ywzhykma75qg500wll6sha";
    };
  
-   # Perl is needed for testing
+   patches = [
