@@ -1,27 +1,35 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "jollheef" <jollheef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Thu, 03 Jan 2019 20:13:04 +0000
-Message-ID: <53300.rc245119700@nixpkgs.nixlore.dev>
-In-Reply-To: <53300.rc245072638@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev> <53300.rc245072638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wire-desktop: 3.3.2872 -> 3.5.2881
+Date: Thu, 03 Jan 2019 20:13:42 +0000
+Message-ID: <53344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245119700
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53344
+X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/openra/mod.nix b/pkgs/games/openra/mod.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    make -C ${engine.src.name} version VERSION=${escapeShellArg engine.version}
-> +  '';
-> +
-> +  makeFlags = "PREFIX=$(out)";
-> +
-> +  checkTarget = "test";
-> +
-> +  installPhase = ''
+###### Motivation for this change
 
-Hmm, I have mixed feelings about this. It is not hard to work around not having these hooks present if you wanted to override something of the package and not all phases/hooks have to be available for a package, like when the `phases` attribute is used.
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53344
+base-commit: 4f99f8d2cbad9b72b7ce116f13788d8feb4b35d0
