@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] [cpan2nix] perlPackages.MetaBuilder: 0.003 -> 0.004
-Date: Thu, 03 Jan 2019 01:15:16 +0000
-Message-ID: <53256.patch.6df39da02dcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] [cpan2nix] perlPackages.ObjectInsideOut: 4.04 -> 4.05
+Date: Thu, 03 Jan 2019 01:15:17 +0000
+Message-ID: <53256.patch.f21d96a1b43a@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/6df39da02dcfe453624aad29d1bcc48a092c1123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/f21d96a1b43a599a3138609802b9e18b32987a06
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 07115fd61c24..61c7a2d70215 100644
+index 61c7a2d70215..feccaf266651 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9367,10 +9367,10 @@ let
+@@ -11557,10 +11557,10 @@ let
    };
  
-   MetaBuilder = buildPerlModule {
--    name = "Meta-Builder-0.003";
-+    name = "Meta-Builder-0.004";
+   ObjectInsideOut = buildPerlModule {
+-    name = "Object-InsideOut-4.04";
++    name = "Object-InsideOut-4.05";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/EX/EXODIST/Meta-Builder-0.003.tar.gz;
--      sha256 = "e7ac289b88d1662e87708d716877ac66a1a8414660996fe58c1db96d834a5375";
-+      url = mirror://cpan/authors/id/E/EX/EXODIST/Meta-Builder-0.004.tar.gz;
-+      sha256 = "acb499aa7206eb9db21eb85357a74521bfe3bdae4a6416d50a7c75b939cf56fe";
+-      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Object-InsideOut-4.04.tar.gz;
+-      sha256 = "01pncagr3k7yj0rn22xap08s17nw2p2ffcg6j00gs9fg4jv9pfmj";
++      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Object-InsideOut-4.05.tar.gz;
++      sha256 = "1i6aif37ji91nsyncp5d0d3q29clf009sxdn1rz38917hai6rzcx";
      };
-     buildInputs = [ FennecLite TestException ];
+     propagatedBuildInputs = [ ExceptionClass ];
      meta = {
