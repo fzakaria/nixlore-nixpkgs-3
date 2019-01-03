@@ -1,25 +1,31 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "siraben" <bensiraphob@hotmail.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] the-powder-toy: 92.5 -> 93.3
-Date: Thu, 03 Jan 2019 13:00:36 +0000
-Message-ID: <53311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update version of Powder Toy.
+Date: Thu, 03 Jan 2019 13:00:37 +0000
+Message-ID: <53311.patch.3f24867c0936@nixpkgs.nixlore.dev>
+In-Reply-To: <53311@nixpkgs.nixlore.dev>
+References: <53311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53311/commits/3f24867c0936843273ba4a559c39eb1bd0fbed1e
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update the-powder-toy to latest version and fix fetchFromGitHub source.
-
-###### Things done
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Assured whether relevant documentation is up to date
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/53311
-base-commit: 9fc6345a91b21b48a8f9705c891d87b616100110
+ pkgs/games/the-powder-toy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/games/the-powder-toy/default.nix b/pkgs/games/the-powder-toy/default.nix
+index 6d10b8e2072f..d49d4392c4f1 100644
+--- a/pkgs/games/the-powder-toy/default.nix
++++ b/pkgs/games/the-powder-toy/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "the-powder-toy-${version}";
+-  version = "92.5";
++  version = "93.3";
+ 
+   src = fetchFromGitHub {
+     owner = "simtr";
