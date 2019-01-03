@@ -1,41 +1,43 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] gnused: 4.5 -> 4.6
-Date: Thu, 03 Jan 2019 01:14:31 +0000
-Message-ID: <53256.patch.81b785ceae5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] gnugrep: 3.1 -> 3.2
+Date: Thu, 03 Jan 2019 01:14:32 +0000
+Message-ID: <53256.patch.e41ea1dfef5d@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/81b785ceae5e18332f9265634db28d562b4f4cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/e41ea1dfef5d8bdb4cabd50987f91d39eaddef98
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://savannah.gnu.org/forum/forum.php?forum_id=9331
+https://savannah.gnu.org/forum/forum.php?forum_id=9332
 
-Mirrors didn't seem to have it, hash obtained via
-
-$ nix-prefetch-url https://ftp.gnu.org/gnu/sed/sed-4.6.tar.xz
+Similar to gnused update, hash not obtained from mirrors
+(since they currently 404 for this) but nix-prefetch-url
+on master gnu site.
 ---
- pkgs/tools/text/gnused/default.nix | 4 ++--
+ pkgs/tools/text/gnugrep/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index 4fa1a44f4ae8..c87ed762640f 100644
---- a/pkgs/tools/text/gnused/default.nix
-+++ b/pkgs/tools/text/gnused/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 0b6f36bea724..2b9946305ab4 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, pcre, libiconv, perl }:
  
- stdenv.mkDerivation rec {
-   name = "gnused-${version}";
--  version = "4.5";
-+  version = "4.6";
+-let version = "3.1"; in
++let version = "3.2"; in
+ 
+ stdenv.mkDerivation {
+   name = "gnugrep-${version}";
  
    src = fetchurl {
-     url = "mirror://gnu/sed/sed-${version}.tar.xz";
--    sha256 = "0h3b2jfj57wmz680vkbyavlsrkak556qhvs7m7fdlawwhg477bbs";
-+    sha256 = "17mv15mmjbqmfp6x600ypp9jyvkh9sk47l8l4xrcqf3q3k7nmzxy";
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "0zm0ywmyz9g8vn1plw14mn8kj74yipx5qsljndbyfgmvndx5qqnv";
++    sha256 = "172r64n2rzd8k4s1jg4ylszyf8n30smx0y2jc190zhvnpw2iyvlf";
    };
  
-   outputs = [ "out" "info" ];
+   # Perl is needed for testing
