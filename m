@@ -1,35 +1,68 @@
-From: "jollheef" <jollheef@users.noreply.github.com>
+From: "Mikhail Klementev" <jollheef@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wire-desktop: 3.3.2872 -> 3.5.2881
-Date: Thu, 03 Jan 2019 20:13:42 +0000
-Message-ID: <53344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wire-desktop: 3.3.2872 -> 3.5.2881
+Date: Thu, 03 Jan 2019 20:13:43 +0000
+Message-ID: <53344.patch.8710f71fc6ae@nixpkgs.nixlore.dev>
+In-Reply-To: <53344@nixpkgs.nixlore.dev>
+References: <53344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53344/commits/8710f71fc6aeb67ffd830e31e8f885a67578b865
 X-GitHub-Login: jollheef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../wire-desktop/default.nix                  | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53344
-base-commit: 4f99f8d2cbad9b72b7ce116f13788d8feb4b35d0
+diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+index c685a5b91c1e..d5dc3282a1c9 100644
+--- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
+@@ -1,7 +1,8 @@
+-{ stdenv, fetchurl, dpkg, makeDesktopItem, gnome2, gtk2, atk, cairo, pango, gdk_pixbuf, glib
+-, freetype, fontconfig, dbus, libnotify, libX11, xorg, libXi, libXcursor, libXdamage
+-, libXrandr, libXcomposite, libXext, libXfixes, libXrender, libXtst, libXScrnSaver
+-, nss, nspr, alsaLib, cups, expat, udev, xdg_utils, hunspell, pulseaudio, pciutils
++{ stdenv, fetchurl, dpkg, makeDesktopItem, libuuid, gtk3, atk, cairo, pango
++, gdk_pixbuf, glib, freetype, fontconfig, dbus, libnotify, libX11, xorg, libXi
++, libXcursor, libXdamage, libXrandr, libXcomposite, libXext, libXfixes
++, libXrender, libXtst, libXScrnSaver, nss, nspr, alsaLib, cups, expat, udev
++, xdg_utils, hunspell, pulseaudio, pciutils, at-spi2-atk
+ }:
+ let
+   rpath = stdenv.lib.makeLibraryPath [
+@@ -15,9 +16,10 @@ let
+     freetype
+     gdk_pixbuf
+     glib
+-    gnome2.GConf
+-    gtk2
++    gtk3
++    at-spi2-atk
+     hunspell
++    libuuid
+     libnotify
+     libX11
+     libXcomposite
+@@ -41,7 +43,7 @@ let
+     xorg.libxcb
+   ];
+ 
+-  version = "3.3.2872";
++  version = "3.5.2881";
+ 
+   plat = {
+     "i686-linux" = "i386";
+@@ -49,8 +51,8 @@ let
+   }.${stdenv.hostPlatform.system};
+ 
+   sha256 = {
+-    "i686-linux" = "16dw4ycajxviqrf4i32rkrhg1j1mdkmk252y8vjwr18xlyn958qb";
+-    "x86_64-linux" = "04ysk91h2izyb41b243zki4j08bis9yzjq2va9bakp1lv6ywm8pw";
++    "i686-linux" = "0s5j6acsiymsikvah9f1ywandzvcdx5m8csrc7ymhv0gx2a9xm1d";
++    "x86_64-linux" = "17siis4xws27jmhf1gyb6cvip6clak27zxckyk0b312kkc4q363i";
+   }.${stdenv.hostPlatform.system};
+ 
+ in
