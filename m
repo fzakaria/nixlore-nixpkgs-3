@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Python: merge expressions of interpreters
-Date: Thu, 03 Jan 2019 20:19:15 +0000
-Message-ID: <53123.rc245121267@nixpkgs.nixlore.dev>
-In-Reply-To: <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
-References: <53123@nixpkgs.nixlore.dev> <53123.patch.d91b496eac0f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Thu, 03 Jan 2019 20:22:43 +0000
+Message-ID: <53300.rc245122086@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.rc245078055@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.rc245078055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53123#discussion_r245121267
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245122086
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/pypy/prebuilt.nix b/pkgs/development/interpreters/python/pypy/prebuilt.nix
-> @@ -0,0 +1,105 @@
+> diff --git a/pkgs/games/openra/mod.nix b/pkgs/games/openra/mod.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +    patchelf --set-interpreter $interpreter \
-> +             --set-rpath $out/lib \
-> +             $out/bin/pypy*
+> +    mod.src
+> +    engine.src
+> +  ];
 > +
-> +    pushd $out
-> +    ls -l .
-> +    find {lib,lib_pypy*} -name "*.so" -exec patchelf --replace-needed "libbz2.so.1.0" "libbz2.so.1" {} \;
-> +    find {lib,lib_pypy*} -name "*.so" -exec patchelf --set-rpath ${stdenv.lib.makeLibraryPath deps} {} \;
+> +  sourceRoot = ".";
+> +
+> +  postUnpack = ''
+> +    mv ${engine.src.name} ${mod.src.name}
 
-In future `autoPatchelfHook` could make this process easier and less error-prone.
+I asked this too, but my own attempts failed. From what I understand the mods need to have the source of the engine available, and since every mod uses a specific engine so far, there is also not much gained with separately building the engine anyway.
