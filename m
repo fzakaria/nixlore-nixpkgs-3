@@ -1,12 +1,12 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tdrop: init at 2018-11-13
-Date: Thu, 03 Jan 2019 03:21:56 +0000
-Message-ID: <53215.rc244906820@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jan 2019 03:22:10 +0000
+Message-ID: <53215.rc244906841@nixpkgs.nixlore.dev>
 In-Reply-To: <53215.patch.85827a26ed6c@nixpkgs.nixlore.dev>
 References: <53215@nixpkgs.nixlore.dev> <53215.patch.85827a26ed6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53215#discussion_r244906820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53215#discussion_r244906841
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +let
 > +  version = "2019-01-02";
+> +in
+> +stdenv.mkDerivation {
+> +  name = "tdrop-${version}";
 
-Should be formatted
-```suggestion
-  version = "unstable-2018-11-13";
-```
+Possibly use `pname`.
