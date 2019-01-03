@@ -1,16 +1,27 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 2.1.1337.51-1 -> 2.2.1388.37-1; vivaldi-ffmpeg-codecs: 70.0.3538.77 -> 71.0.3578.98
-Date: Thu, 03 Jan 2019 20:12:11 +0000
-Message-ID: <53315.c451262817@nixpkgs.nixlore.dev>
-In-Reply-To: <53315@nixpkgs.nixlore.dev>
-References: <53315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Thu, 03 Jan 2019 20:13:04 +0000
+Message-ID: <53300.rc245119700@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.rc245072638@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.rc245072638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53315#issuecomment-451262817
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245119700
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should just be https://nixos.org/nixpkgs/manual/#submitting-changes-stable-release-branches.
-Just those exact commits from master to `release-18.09`.
+> diff --git a/pkgs/games/openra/mod.nix b/pkgs/games/openra/mod.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    make -C ${engine.src.name} version VERSION=${escapeShellArg engine.version}
+> +  '';
+> +
+> +  makeFlags = "PREFIX=$(out)";
+> +
+> +  checkTarget = "test";
+> +
+> +  installPhase = ''
+
+Hmm, I have mixed feelings about this. It is not hard to work around not having these hooks present if you wanted to override something of the package and not all phases/hooks have to be available for a package, like when the `phases` attribute is used.
