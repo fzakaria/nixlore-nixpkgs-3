@@ -1,35 +1,39 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [cpan2nix] perlPackages.MathBigInt: 1.999814 -> 1.999816
-Date: Thu, 03 Jan 2019 01:14:51 +0000
-Message-ID: <53256.patch.3b220072a521@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [cpan2nix] perlPackages.ModernPerl: 1.20180928 -> 1.20181021
+Date: Thu, 03 Jan 2019 01:14:52 +0000
+Message-ID: <53256.patch.5234da97fd26@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/3b220072a52178e74646d9ab450f0a93c0dfc8c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/5234da97fd2661f398784f8c3c4ad9dbf50e9e27
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 71614d1a1d55..4273837dc6da 100644
+index 4273837dc6da..b8dd94f55f6d 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9184,10 +9184,10 @@ let
+@@ -9531,12 +9531,12 @@ let
+      };
    };
  
-   MathBigInt = buildPerlPackage rec {
--    name = "Math-BigInt-1.999814";
-+    name = "Math-BigInt-1.999816";
+-  ModernPerl = buildPerlModule {
+-    name = "Modern-Perl-1.20180928";
++  ModernPerl = buildPerlPackage {
++    name = "Modern-Perl-1.20181021";
+ 
      src = fetchurl {
-       url = "mirror://cpan/authors/id/P/PJ/PJACKLAM/${name}.tar.gz";
--      sha256 = "19fbabee89e4d3a5c4775cc07006b7488ebb4f70ea79d915f1a5f0130e0d3e22";
-+      sha256 = "95a5a1f636a23f66d400d40bffb0d24ad50df00e6e3c7359c9e645c375f40a89";
+-      url = mirror://cpan/authors/id/C/CH/CHROMATIC/Modern-Perl-1.20180928.tar.gz;
+-      sha256 = "377b4f16b27ca3b38fdb148468111e3463eff148beb7a00826353268f240f577";
++      url = mirror://cpan/authors/id/C/CH/CHROMATIC/Modern-Perl-1.20181021.tar.gz;
++      sha256 = "1d482b528f7c6c60f868d7d0bf0fcc9c3668250dc44fcb39a95b7c63e092c9c5";
      };
      meta = {
-       description = "Arbitrary size integer/float math package";
+       homepage = https://github.com/chromatic/Modern-Perl;
