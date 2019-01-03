@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elixir_1_8: init at 1.8.0-rc.1
-Date: Thu, 03 Jan 2019 22:30:33 +0000
-Message-ID: <52932.rc245154604@nixpkgs.nixlore.dev>
-In-Reply-To: <52932.patch.5cefef0d1242@nixpkgs.nixlore.dev>
-References: <52932@nixpkgs.nixlore.dev> <52932.patch.5cefef0d1242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos vdr: introduce option enableLirc
+Date: Thu, 03 Jan 2019 22:47:38 +0000
+Message-ID: <52943.c451302377@nixpkgs.nixlore.dev>
+In-Reply-To: <52943@nixpkgs.nixlore.dev>
+References: <52943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52932#discussion_r245154604
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52943#issuecomment-451302377
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7697,7 +7697,7 @@ in
->    inherit (beam.interpreters)
->      erlang erlangR18 erlangR19 erlangR20 erlangR21
->      erlang_odbc erlang_javac erlang_odbc_javac erlang_nox erlang_basho_R16B02
-> -    elixir elixir_1_7 elixir_1_6 elixir_1_5 elixir_1_4 elixir_1_3
-> +    elixir elixir_1_8 elixir_1_7 elixir_1_6 elixir_1_5 elixir_1_4 elixir_1_3
-
-Can we remove some older ones?
+@Mic92 could you please have a look.
