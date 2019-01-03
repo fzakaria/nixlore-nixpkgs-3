@@ -1,30 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [cpan2nix] perlPackages.HashDiff: cleanup
-Date: Thu, 03 Jan 2019 01:15:23 +0000
-Message-ID: <53256.patch.e561fb6a1b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [cpan2nix] perlPackages.YAML: 1.26 -> 1.27
+Date: Thu, 03 Jan 2019 01:15:24 +0000
+Message-ID: <53256.patch.9864434a83df@nixpkgs.nixlore.dev>
 In-Reply-To: <53256@nixpkgs.nixlore.dev>
 References: <53256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/e561fb6a1b12e28800491d008fffa0002c21ecd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256/commits/9864434a83df5b21f88032ac7e4660060379948d
 X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f04a91b2c75c..f5781e4c7ebb 100644
+index f5781e4c7ebb..b84d1ebaf33f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6728,6 +6728,7 @@ let
-       license = with stdenv.lib.licenses; [ artistic1 ];
-       description = "Return difference between two hashes as a hash";
-     };
-+    buildInputs = [ TestSimple13 ];
+@@ -17738,10 +17738,10 @@ let
    };
  
-   HashFlatten = buildPerlPackage rec {
+   YAML = buildPerlPackage rec {
+-    name = "YAML-1.26";
++    name = "YAML-1.27";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/T/TI/TINITA/YAML-1.26.tar.gz;
+-      sha256 = "1g3zjm145zsackgnzkkb1chd15xns84jccm6knpwbysa9karjbzs";
++      url = mirror://cpan/authors/id/T/TI/TINITA/YAML-1.27.tar.gz;
++      sha256 = "1yc2yqjyrcdlhp209f3a63f9xx6v5klisli25fv221yy43la34n9";
+     };
+ 
+     buildInputs = [ TestBase TestDeep TestYAML ];
