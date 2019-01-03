@@ -1,53 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] 1password: 0.5.4 -> 0.5.5
-Date: Thu, 03 Jan 2019 04:48:01 +0000
-Message-ID: <53267.patch.0f2cf89e4385@nixpkgs.nixlore.dev>
-In-Reply-To: <53267@nixpkgs.nixlore.dev>
-References: <53267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] offlineimap: provide "OS-DEFAULT" CA certificates
+Date: Thu, 03 Jan 2019 04:55:38 +0000
+Message-ID: <53268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53267/commits/0f2cf89e438597c91149269e09a7e912284f6ce8
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53268
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/1password/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/1password/default.nix b/pkgs/applications/misc/1password/default.nix
-index a25d40e29bd0..6de7c3daed19 100644
---- a/pkgs/applications/misc/1password/default.nix
-+++ b/pkgs/applications/misc/1password/default.nix
-@@ -1,25 +1,25 @@
- { stdenv, fetchzip }:
- 
- stdenv.mkDerivation rec {
--  name = "1password-${version}";
--  version = "0.5.4";
-+  pname = "1password";
-+  version = "0.5.5";
-   src =
-     if stdenv.hostPlatform.system == "i686-linux" then
-       fetchzip {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_386_v${version}.zip";
--        sha256 = "0wni2hk5b1qfr24vi24jiprpi08k3qgaw9lqp61k41a1sjp3izv0";
-+        sha256 = "14qx69fq1a3h93h167nhwp6gxka8r34295p82kim9grijrx5zz5f";
-         stripRoot = false;
-       }
-     else if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchzip {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_linux_amd64_v${version}.zip";
--        sha256 = "169d5fl3cfw3xrlpm9nlmwbnp0xgh0la9qybzf8ragp0020nlyih";
-+        sha256 = "1jh1sk07k3whbr0rvc4kf221wskcdbk0zpxaj49qbwq1d89cjnpg";
-         stripRoot = false;
-       }
-     else if stdenv.hostPlatform.system == "x86_64-darwin" then
-       fetchzip {
-         url = "https://cache.agilebits.com/dist/1P/op/pkg/v${version}/op_darwin_amd64_v${version}.zip";
--        sha256 = "1scikv7v33kzg9rqsrz97yklxaskvif84br13zg8annm43k5vlma";
-+        sha256 = "1s6gw2qwsbhj4z9nrwrxs776y45ingpfp9533qz0gc1pk7ia99js";
-         stripRoot = false;
-       }
-     else throw "Architecture not supported";
+Using SSL requires specifying path to certificates in .offlineimaprc like:
+```
+sslcacertfile = /home/user/.nix-profile/etc/ssl/certs/ca-bundle.crt
+```
+this allows to just use
+```
+sslcacertfile = OS-DEFAULT
+```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53268
+base-commit: b0f40b7851309ed20524f0b05bd4b1dda13d4ea4
