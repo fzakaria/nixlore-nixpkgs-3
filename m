@@ -1,15 +1,38 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 0.16.7 -> 0.16.9
-Date: Fri, 04 Jan 2019 22:45:18 +0000
-Message-ID: <53252.c451591272@nixpkgs.nixlore.dev>
-In-Reply-To: <53252@nixpkgs.nixlore.dev>
-References: <53252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fwupd: 1.2.1 -> 1.2.3
+Date: Fri, 04 Jan 2019 22:46:02 +0000
+Message-ID: <53425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53252#issuecomment-451591272
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53425
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't merge, it can't update the darwin hash https://github.com/NixOS/nixpkgs/pull/53252/files#diff-c1e7aab106ecbb981d266a48b3cb5534R13
+###### Motivation for this change
+
+The fwupd NixOS test passes :).
+
+Also this disables the test plugin by default
+for a slightly improved default experience.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53425
+base-commit: bf041c3f1d5e63e27b531faf69244fe99fcfd6c1
