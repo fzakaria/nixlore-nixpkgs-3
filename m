@@ -1,33 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cryptominisat: 5.0.1 -> 5.6.6
-Date: Fri, 04 Jan 2019 11:04:03 +0000
-Message-ID: <53398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cryptominisat: 5.0.1 -> 5.6.6
+Date: Fri, 04 Jan 2019 11:04:04 +0000
+Message-ID: <53398.patch.4a4d1d64979e@nixpkgs.nixlore.dev>
+In-Reply-To: <53398@nixpkgs.nixlore.dev>
+References: <53398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53398/commits/4a4d1d64979e3ad80aaa03a2b2a526e50cead3a9
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/logic/cryptominisat/default.nix      | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53398
-base-commit: 8dddd6d4a1a276e00501595f19d6eaaede41c1b1
+diff --git a/pkgs/applications/science/logic/cryptominisat/default.nix b/pkgs/applications/science/logic/cryptominisat/default.nix
+index 4d96339149af..25027841ab8b 100644
+--- a/pkgs/applications/science/logic/cryptominisat/default.nix
++++ b/pkgs/applications/science/logic/cryptominisat/default.nix
+@@ -1,24 +1,18 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, cmake, python, xxd }:
++{ stdenv, fetchFromGitHub, fetchpatch, cmake, python, xxd, boost }:
+ 
+ stdenv.mkDerivation rec {
+   name = "cryptominisat-${version}";
+-  version = "5.0.1";
++  version = "5.6.6";
+ 
+   src = fetchFromGitHub {
+     owner  = "msoos";
+     repo   = "cryptominisat";
+     rev    = version;
+-    sha256 = "0cpw5d9vplxvv3aaplhnga55gz1hy29p7s4pkw1306knkbhlzvkb";
++    sha256 = "1a1494gj4j73yij0hjbzsn2hglk9zy5c5wfwgig3j67cis28saf5";
+   };
+ 
+-  buildInputs = [ python xxd ];
+-  nativeBuildInputs = [ cmake ];
+-
+-  patches = [(fetchpatch rec {
+-    name = "fix-exported-library-name.patch";
+-    url = "https://github.com/msoos/cryptominisat/commit/7a47795cbe5ad5a899731102d297f234bcade077.patch";
+-    sha256 = "11hf3cfqs4cykn7rlgjglq29lzqfxvlm0f20qasi0kdrz01cr30f";
+-  })];
++  buildInputs = [ python boost ];
++  nativeBuildInputs = [ cmake xxd ];
+ 
+   meta = with stdenv.lib; {
+     description = "An advanced SAT Solver";
