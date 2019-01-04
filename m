@@ -1,15 +1,15 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Twey" <Twey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: 3.8.3 -> 3.9.0
-Date: Thu, 03 Jan 2019 19:42:29 +0000
-Message-ID: <51487.merged.1546544549@nixpkgs.nixlore.dev>
-In-Reply-To: <51487@nixpkgs.nixlore.dev>
-References: <51487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.glom: init at 18.3.1
+Date: Fri, 04 Jan 2019 10:28:05 +0000
+Message-ID: <51179.c451407617@nixpkgs.nixlore.dev>
+In-Reply-To: <51179@nixpkgs.nixlore.dev>
+References: <51179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51487
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51179#issuecomment-451407617
+X-GitHub-Login: Twey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e767e9b6786645fe324eb79c76be3e780fb46fdb.
+I'm also okay with not packaging the application (at least until this is resolved), but perhaps @worldofpeace would be unhappy with that solution?
