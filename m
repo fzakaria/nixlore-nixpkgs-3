@@ -1,31 +1,19 @@
-From: "HaoZeke" <rohit.goswami@aol.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minuet: Add myself as a maintainer
-Date: Fri, 04 Jan 2019 08:58:11 +0000
-Message-ID: <53391.patch.3f2e5f723e82@nixpkgs.nixlore.dev>
-In-Reply-To: <53391@nixpkgs.nixlore.dev>
-References: <53391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nsd: Don't override bind via nixpkgs.config
+Date: Fri, 04 Jan 2019 09:06:35 +0000
+Message-ID: <53365.c451389799@nixpkgs.nixlore.dev>
+In-Reply-To: <53365@nixpkgs.nixlore.dev>
+References: <53365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53391/commits/3f2e5f723e82b59b8f003201da7777ef3c631f0b
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53365#issuecomment-451389799
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/minuet.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@aszlig Thanks for the patch. I wasn't even aware of these DNSSEC changes :/
 
-diff --git a/pkgs/applications/kde/minuet.nix b/pkgs/applications/kde/minuet.nix
-index f711f759272c..cd98d56b86dd 100644
---- a/pkgs/applications/kde/minuet.nix
-+++ b/pkgs/applications/kde/minuet.nix
-@@ -9,7 +9,7 @@ mkDerivation {
-   name = "minuet";
-   meta = with lib; {
-     license = with licenses; [ lgpl21 gpl3 ];
--    maintainers = with maintainers; [ peterhoeg ];
-+    maintainers = with maintainers; [ peterhoeg HaoZeke ];
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules gettext kdoctools python qtdeclarative ];
+This should have never be done that way and your patch corrects it. Therefore I am happy with merging.
+
+I don't think that this change will break anything. However my hoster does not support DNSSEC so lets wait for @pngwjpgh testing it.
