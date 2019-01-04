@@ -1,33 +1,48 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recutils: 1.7 -> 1.8
-Date: Fri, 04 Jan 2019 02:51:37 +0000
-Message-ID: <53374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recutils: 1.7 -> 1.8
+Date: Fri, 04 Jan 2019 02:51:38 +0000
+Message-ID: <53374.patch.1031d9b4cae8@nixpkgs.nixlore.dev>
+In-Reply-To: <53374@nixpkgs.nixlore.dev>
+References: <53374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53374/commits/1031d9b4cae8786c5e45ce774b8f3f6ef14d7d03
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/recutils/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53374
-base-commit: ba1a181a88c8c8dd6e7038011b0a6241e2243b45
+diff --git a/pkgs/tools/misc/recutils/default.nix b/pkgs/tools/misc/recutils/default.nix
+index df53235d0efb..8d648e293c5a 100644
+--- a/pkgs/tools/misc/recutils/default.nix
++++ b/pkgs/tools/misc/recutils/default.nix
+@@ -1,11 +1,11 @@
+ { fetchurl, stdenv, emacs, curl, check, bc }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "recutils-1.7";
++  name = "recutils-1.8";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/recutils/${name}.tar.gz";
+-    sha256 = "0cdwa4094x3yx7vn98xykvnlp9rngvd58d19vs3vh5hrvggccg93";
++    sha256 = "14xiln4immfsw8isnvwvq0h23f6z0wilpgsc4qzabnrzb5lsx3nz";
+   };
+ 
+   hardeningDisable = [ "format" ];
+@@ -15,11 +15,6 @@ stdenv.mkDerivation rec {
+   checkInputs = [ check bc ];
+   doCheck = true;
+ 
+-  # one file fails to compile with emacs 26
+-  postInstall = ''
+-    ${emacs}/bin/emacs -Q -batch -f batch-byte-compile $out/share/emacs/site-lisp/*.el || true
+-  '';
+-
+   meta = {
+     description = "Tools and libraries to access human-editable, text-based databases";
+ 
