@@ -1,55 +1,92 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Pull out defaultPriority to a top-level definition.
-Date: Fri, 04 Jan 2019 10:09:51 +0000
-Message-ID: <53397.patch.f24e2d0721c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Add test that shows that the aliases are able to override options.
+Date: Fri, 04 Jan 2019 10:09:52 +0000
+Message-ID: <53397.patch.7314d885a154@nixpkgs.nixlore.dev>
 In-Reply-To: <53397@nixpkgs.nixlore.dev>
 References: <53397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53397/commits/f24e2d0721c99acf84220d8ba56c66e422687669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53397/commits/7314d885a1547d3db6b0447fbeb3bcb1ff7f13de
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ lib/tests/modules.sh                          |  3 ++
+ .../alias-with-priority-can-override.nix      | 52 +++++++++++++++++++
+ 2 files changed, 55 insertions(+)
+ create mode 100644 lib/tests/modules/alias-with-priority-can-override.nix
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 4e259cce2ba4..9f8e196ee0f7 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -450,8 +450,7 @@ rec {
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index 45f391785228..a72777cbf2a6 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -151,6 +151,9 @@ checkConfigOutput "1 2 3 4 5 6 7 8 9 10" config.result ./loaOf-with-many-list-me
  
-   filterOverrides' = defs:
-     let
--      defaultPrio = 100;
--      getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultPrio;
-+      getPrio = def: if def.value._type or "" == "override" then def.value.priority else defaultPriority;
-       highestPrio = foldl' (prio: def: min (getPrio def) prio) 9999 defs;
-       strip = def: if def.value._type or "" == "override" then def // { value = def.value.content; } else def;
-     in {
-@@ -534,6 +533,8 @@ rec {
-   mkBefore = mkOrder 500;
-   mkAfter = mkOrder 1500;
+ # Check mkAliasOptionModuleWithPriority.
+ checkConfigOutput "true" config.enable ./alias-with-priority.nix
++checkConfigOutput "true" config.enableAlias ./alias-with-priority.nix
++checkConfigOutput "false" config.enable ./alias-with-priority-can-override.nix
++checkConfigOutput "false" config.enableAlias ./alias-with-priority-can-override.nix
  
-+  # The default priority for things that don't have a priority specified.
-+  defaultPriority = 100;
- 
-   # Convenient property used to transfer all definitions and their
-   # properties from one option to another. This property is useful for
-@@ -561,11 +562,10 @@ rec {
-   # Similar to mkAliasAndWrapDefinitions but copies over the priority from the
-   # option as well.
-   #
--  # If a priority is not set, it assumes a priority of 100.
-+  # If a priority is not set, it assumes a priority of defaultPriority.
-   mkAliasAndWrapDefsWithPriority = wrap: option:
-     let
--      defaultPrio = 100;
--      prio = option.highestPrio or defaultPrio;
-+      prio = option.highestPrio or defaultPriority;
-       defsWithPrio = map (mkOverride prio) option.definitions;
-     in mkAliasIfDef option (wrap (mkMerge defsWithPrio));
- 
+ cat <<EOF
+ ====== module tests ======
+diff --git a/lib/tests/modules/alias-with-priority-can-override.nix b/lib/tests/modules/alias-with-priority-can-override.nix
+new file mode 100644
+index 000000000000..a6b26895f3a8
+--- /dev/null
++++ b/lib/tests/modules/alias-with-priority-can-override.nix
+@@ -0,0 +1,52 @@
++# This is a test to show that mkAliasOptionModule sets the priority correctly
++# for aliased options.
++
++{ config, lib, ... }:
++
++with lib;
++
++{
++  options = {
++    # A simple boolean option that can be enabled or disabled.
++    enable = lib.mkOption {
++      type = types.nullOr types.bool;
++      default = null;
++      example = true;
++      description = ''
++        Some descriptive text
++      '';
++    };
++
++    # mkAliasOptionModule sets warnings, so this has to be defined.
++    warnings = mkOption {
++      internal = true;
++      default = [];
++      type = types.listOf types.str;
++      example = [ "The `foo' service is deprecated and will go away soon!" ];
++      description = ''
++        This option allows modules to show warnings to users during
++        the evaluation of the system configuration.
++      '';
++    };
++  };
++
++  imports = [
++    # Create an alias for the "enable" option.
++    (mkAliasOptionModuleWithPriority [ "enableAlias" ] [ "enable" ])
++
++    # Disable the aliased option, but with a default (low) priority so it
++    # should be able to be overridden by the next import.
++    ( { config, lib, ... }:
++      {
++        enableAlias = lib.mkForce false;
++      }
++    )
++
++    # Enable the normal (non-aliased) option.
++    ( { config, lib, ... }:
++      {
++        enable = true;
++      }
++    )
++  ];
++}
