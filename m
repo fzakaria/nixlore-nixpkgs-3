@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mogorman" <mogorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix pysnmp derivation
-Date: Fri, 04 Jan 2019 10:40:38 +0000
-Message-ID: <53226.closed.1546598438@nixpkgs.nixlore.dev>
-In-Reply-To: <53226@nixpkgs.nixlore.dev>
-References: <53226@nixpkgs.nixlore.dev>
+Subject: Re: broken packages in stable release
+Date: Fri, 04 Jan 2019 10:47:27 +0000
+Message-ID: <53146.c451411552@nixpkgs.nixlore.dev>
+In-Reply-To: <53146@nixpkgs.nixlore.dev>
+References: <53146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53226
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53146#issuecomment-451411552
+X-GitHub-Login: mogorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+this is currently fixed in the latest stable build so closing it but still worrysome to me.
