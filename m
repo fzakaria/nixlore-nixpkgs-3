@@ -1,37 +1,70 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "Frank Lanitz" <frank@frank.uvena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Geany: Support for GTK2 and GTK3
-Date: Fri, 04 Jan 2019 16:46:37 +0000
-Message-ID: <53409@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Geany: Support Gtk2 and Gtk3
+Date: Fri, 04 Jan 2019 16:46:38 +0000
+Message-ID: <53409.patch.81e28b99aa6f@nixpkgs.nixlore.dev>
+In-Reply-To: <53409@nixpkgs.nixlore.dev>
+References: <53409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53409/commits/81e28b99aa6fd0fb8f9b7bf370517ba15dcf1818
 X-GitHub-Login: frlan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support both GTK2 as well as GTK3 for Geany.
-
-###### Things done
-
-The change keeps the current defaults for both used GTK as well as VTE.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Keep GTK2 as default allowing building of Geany with GTK3
 ---
+ pkgs/applications/editors/geany/default.nix | 15 ++++++++++++---
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53409
-base-commit: 1a7d28e31f3f66f5806b9b150b978aef9b5fbe7e
+diff --git a/pkgs/applications/editors/geany/default.nix b/pkgs/applications/editors/geany/default.nix
+index caead872eb27..834402c5707f 100644
+--- a/pkgs/applications/editors/geany/default.nix
++++ b/pkgs/applications/editors/geany/default.nix
+@@ -1,4 +1,13 @@
+-{ stdenv, fetchurl, gtk2, which, pkgconfig, intltool, file, libintl, hicolor-icon-theme }:
++{ stdenv
++, gtk
++, fetchurl
++, which
++, pkgconfig
++, intltool
++, file
++, libintl
++, hicolor-icon-theme
++}:
+ 
+ with stdenv.lib;
+ 
+@@ -15,7 +24,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig intltool libintl ];
+-  buildInputs = [ gtk2 which file hicolor-icon-theme ];
++  buildInputs = [ gtk which file hicolor-icon-theme ];
+ 
+   doCheck = true;
+ 
+@@ -29,7 +38,7 @@ stdenv.mkDerivation rec {
+       Geany is a small and lightweight Integrated Development Environment.
+       It was developed to provide a small and fast IDE, which has only a few dependencies from other packages.
+       Another goal was to be as independent as possible from a special Desktop Environment like KDE or GNOME.
+-      Geany only requires the GTK2 runtime libraries.
++      Geany only requires the GTK2/GTK3 runtime libraries.
+       Some basic features of Geany:
+       - Syntax highlighting
+       - Code folding
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c8b53ffc84f..b4d1b477f752 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17004,7 +17004,7 @@ in
+ 
+   gcal = callPackage ../applications/misc/gcal { };
+ 
+-  geany = callPackage ../applications/editors/geany { };
++  geany = callPackage ../applications/editors/geany { gtk=gtk2; };
+   geany-with-vte = callPackage ../applications/editors/geany/with-vte.nix { };
+ 
+   ghostwriter = libsForQt5.callPackage ../applications/editors/ghostwriter { };
