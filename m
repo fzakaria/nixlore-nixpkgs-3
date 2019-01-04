@@ -1,15 +1,19 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Wed, 02 Jan 2019 16:01:43 +0000
-Message-ID: <22014.c450902952@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/gdm: use provided PAM login configuration wherever possible
+Date: Fri, 04 Jan 2019 00:57:29 +0000
+Message-ID: <21860.c451326170@nixpkgs.nixlore.dev>
+In-Reply-To: <21860@nixpkgs.nixlore.dev>
+References: <21860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-450902952
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21860#issuecomment-451326170
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the link to the audio patch is broken: The branch https://github.com/bkchr/nixpkgs/commits/raspberrypi contains the commit "Raspberry Pi audio", which is currently at https://github.com/bkchr/nixpkgs/commit/53939657a8609dfafea9e7e89aae4babedee1e03 .
+I guess there's these configurations to adapt too?
+
+*  https://gitlab.gnome.org/GNOME/gdm/blob/master/data/pam-lfs/gdm-fingerprint.pam
+*  https://gitlab.gnome.org/GNOME/gdm/blob/master/data/pam-lfs/gdm-pin.pam
+*  https://gitlab.gnome.org/GNOME/gdm/blob/master/data/pam-lfs/gdm-smartcard.pam
