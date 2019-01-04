@@ -1,38 +1,53 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Re-add security features based on GCC plugins in 4.18+ hardened kernels
-Date: Fri, 04 Jan 2019 01:29:55 +0000
-Message-ID: <53369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kernel/generic.nix: provide required dependencies for GCC plugins builds
+Date: Fri, 04 Jan 2019 01:29:56 +0000
+Message-ID: <53369.patch.c789f642f02d@nixpkgs.nixlore.dev>
+In-Reply-To: <53369@nixpkgs.nixlore.dev>
+References: <53369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53369/commits/c789f642f02d8bab42bca6c1bf920e2d916389c7
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-92369900575c581ce9e9d70f23d39cf08943ad2f disabled GCC plugins in 4.18+ in NixOS hardened kernels. This is undesirable given that tons of nice PaX features are getting ported through these plugins -- for example, STACKLEAK in 4.20.
-
-This PR attempts to re-enable plugins + adds STACKLEAK to the hardened config on 4.20+.
-
-@joachifm @NeQuissimus
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/generic.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53369
-base-commit: da4c73045bf726d6a7596441a5778979f58c6326
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index e424dff596d3..3f6479c572b8 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -4,6 +4,9 @@
+ , perl
+ , bison ? null
+ , flex ? null
++, gmp ? null
++, libmpc ? null
++, mpfr ? null
+ , stdenv
+ 
+ , # The kernel source tarball.
+@@ -89,7 +92,7 @@ let
+     passAsFile = [ "kernelConfig" ];
+ 
+     depsBuildBuild = [ buildPackages.stdenv.cc ];
+-    nativeBuildInputs = [ perl ]
++    nativeBuildInputs = [ perl gmp libmpc mpfr ]
+       ++ lib.optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ];
+ 
+     platformName = stdenv.hostPlatform.platform.name;
+@@ -112,7 +115,10 @@ let
+       export buildRoot="''${buildRoot:-build}"
+ 
+       # Get a basic config file for later refinement with $generateConfig.
+-      make HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc -C . O="$buildRoot" $kernelBaseConfig ARCH=$kernelArch
++      make -C .  O="$buildRoot" $kernelBaseConfig \
++          ARCH=$kernelArch \
++          HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc \
++          HOSTCXX=${buildPackages.stdenv.cc.targetPrefix}g++
+ 
+       # Create the config file.
+       echo "generating kernel configuration..."
