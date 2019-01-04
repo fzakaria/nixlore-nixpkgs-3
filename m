@@ -1,25 +1,23 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Re-add security features based on GCC plugins in 4.18+ hardened kernels
-Date: Fri, 04 Jan 2019 21:06:30 +0000
-Message-ID: <53369.rc245420590@nixpkgs.nixlore.dev>
-In-Reply-To: <53369.rc245268169@nixpkgs.nixlore.dev>
-References: <53369@nixpkgs.nixlore.dev> <53369.rc245268169@nixpkgs.nixlore.dev>
+Subject: Re: dconf-0.30.1.drv fails to build with linker error on macOS
+Date: Fri, 04 Jan 2019 21:26:00 +0000
+Message-ID: <53307.c451573123@nixpkgs.nixlore.dev>
+In-Reply-To: <53307@nixpkgs.nixlore.dev>
+References: <53307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53369#discussion_r245420590
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53307#issuecomment-451573123
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-> @@ -90,7 +93,9 @@ let
->  
->      depsBuildBuild = [ buildPackages.stdenv.cc ];
->      nativeBuildInputs = [ perl ]
-> -      ++ lib.optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ];
-> +      ++ lib.optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ]
-> +      # For GCC plugins support.
-> +      ++ lib.optionals (stdenv.lib.versionAtLeast version "4.18") [ gmp libmpc mpfr ];
+Good idea!
 
-Alright, I guess something has changed in the way things are built, then; I haven't really kept up to date with the generic kernel builder. Not a huge deal, but a little unfortunate.
+> On Jan 4, 2019, at 11:24 AM, Jan Tojnar <notifications@github.com> wrote:
+>
+> We probably should not build dconf on Darwin and use Mac-specific GSettings backend.
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub, or mute the thread.
