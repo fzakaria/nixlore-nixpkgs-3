@@ -1,36 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] getdns: 1.4.2 -> 1.5.0, stubby: 0.2.3 -> 0.2.4
-Date: Fri, 04 Jan 2019 20:17:04 +0000
-Message-ID: <53417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] getdns: 1.4.2 -> 1.5.0
+Date: Fri, 04 Jan 2019 20:17:05 +0000
+Message-ID: <53417.patch.7ce548ef4f6b@nixpkgs.nixlore.dev>
+In-Reply-To: <53417@nixpkgs.nixlore.dev>
+References: <53417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53417/commits/7ce548ef4f6b062ec83d3344df2bd431c639f3d0
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bumping together since getdns apparently includes
-stubby 0.2.4 for whatever reason.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://getdnsapi.net/releases/getdns-1-5-0/
 ---
+ pkgs/development/libraries/getdns/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53417
-base-commit: 1a7d28e31f3f66f5806b9b150b978aef9b5fbe7e
+diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
+index 66fc0138ef9b..002c9bc0748f 100644
+--- a/pkgs/development/libraries/getdns/default.nix
++++ b/pkgs/development/libraries/getdns/default.nix
+@@ -4,11 +4,11 @@
+ stdenv.mkDerivation rec {
+   pname = "getdns";
+   name = "${pname}-${version}";
+-  version = "1.4.2";
++  version = "1.5.0";
+ 
+   src = fetchurl {
+-    url = "https://getdnsapi.net/releases/${pname}-1-4-2/${pname}-${version}.tar.gz";
+-    sha256 = "100fzjpvajvnv0kym8g5lkwyv8w8vhy7g2p0pb2gyz19zqnvi18n";
++    url = "https://getdnsapi.net/releases/${pname}-1-5-0/${pname}-${version}.tar.gz";
++    sha256 = "577182c3ace919ee70cee5629505581a10dc530bd53fe5c241603ea91c84fa84";
+   };
+ 
+   nativeBuildInputs = [ libtool m4 autoreconfHook automake file ];
