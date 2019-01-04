@@ -1,19 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clickhouse: 18.14.18 -> 18.16.1
-Date: Fri, 04 Jan 2019 10:52:07 +0000
-Message-ID: <53376.c451412501@nixpkgs.nixlore.dev>
-In-Reply-To: <53376@nixpkgs.nixlore.dev>
-References: <53376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: build each package single-threaded
+Date: Fri, 04 Jan 2019 10:53:49 +0000
+Message-ID: <53390.rc245267239@nixpkgs.nixlore.dev>
+In-Reply-To: <53390.patch.18a64efbd08d@nixpkgs.nixlore.dev>
+References: <53390@nixpkgs.nixlore.dev> <53390.patch.18a64efbd08d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53376#issuecomment-451412501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#discussion_r245267239
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej the error I get looks fishy. Please have a look!
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -130,7 +130,7 @@ let
+>          echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
+>          [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
+>          local OUT
+> -        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v $d 2>&1)"; then
+> +        if ! OUT="$(go $cmd $buildFlags "''${buildFlagsArray[@]}" -v -p 1 $d 2>&1)"; then
 
-[nix-shell:~/.cache/nix-review/pr-53376]$ clickhouse
-: CommandLine Error: Option 'x86-use-base-pointer' registered more than once!
-LLVM ERROR: inconsistency in registered CommandLine options
+mhm. Would it be better to just remove the parallel xargs?
