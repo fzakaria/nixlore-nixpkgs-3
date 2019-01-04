@@ -1,15 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: Improve the wrapper
-Date: Fri, 04 Jan 2019 10:49:08 +0000
-Message-ID: <53138.merged.1546598948@nixpkgs.nixlore.dev>
-In-Reply-To: <53138@nixpkgs.nixlore.dev>
-References: <53138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse: 18.14.18 -> 18.16.1
+Date: Fri, 04 Jan 2019 10:52:07 +0000
+Message-ID: <53376.c451412501@nixpkgs.nixlore.dev>
+In-Reply-To: <53376@nixpkgs.nixlore.dev>
+References: <53376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53138
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53376#issuecomment-451412501
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65c953976c4261865a23ae6f7c8855f878116419.
+@orivej the error I get looks fishy. Please have a look!
+
+[nix-shell:~/.cache/nix-review/pr-53376]$ clickhouse
+: CommandLine Error: Option 'x86-use-base-pointer' registered more than once!
+LLVM ERROR: inconsistency in registered CommandLine options
