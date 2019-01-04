@@ -1,39 +1,15 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.6.2 -> 1.6.3
-Date: Fri, 04 Jan 2019 21:40:24 +0000
-Message-ID: <53420.patch.06b324778402@nixpkgs.nixlore.dev>
-In-Reply-To: <53420@nixpkgs.nixlore.dev>
-References: <53420@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox image is missing nixos nix-channel
+Date: Fri, 04 Jan 2019 21:45:26 +0000
+Message-ID: <53296.closed.1546638326@nixpkgs.nixlore.dev>
+In-Reply-To: <53296@nixpkgs.nixlore.dev>
+References: <53296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53420/commits/06b324778402ffd38dd7b90f9f991770d4632bb9
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53296
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.6.3
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index eca07b81bacc..4579c9a83b58 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -7,13 +7,13 @@ with stdenv.lib;
- 
- buildGoPackage rec {
-   name = "gitea-${version}";
--  version = "1.6.2";
-+  version = "1.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "go-gitea";
-     repo = "gitea";
-     rev = "v${version}";
--    sha256 = "1ijxpihdg8k6gs1xpim0iviqakvjadjzp0a5ki2czykilnyg8y85";
-+    sha256 = "02d37mh1qxsq9lc9ylk5sgdlc1cgwh6fri077crk43mnyb5lhj3j";
-     # Required to generate the same checksum on MacOS due to unicode encoding differences
-     # More information: https://github.com/NixOS/nixpkgs/pull/48128
-     extraPostFetch = ''
+Closed.
