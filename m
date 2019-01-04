@@ -1,53 +1,48 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kernel/generic.nix: provide required dependencies for GCC plugins builds
-Date: Fri, 04 Jan 2019 01:29:56 +0000
-Message-ID: <53369.patch.c789f642f02d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kernel/hardened-config.nix: re-enable GCC plugins
+Date: Fri, 04 Jan 2019 01:29:57 +0000
+Message-ID: <53369.patch.9dc0d948965e@nixpkgs.nixlore.dev>
 In-Reply-To: <53369@nixpkgs.nixlore.dev>
 References: <53369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53369/commits/c789f642f02d8bab42bca6c1bf920e2d916389c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53369/commits/9dc0d948965ecfa8bae20de5699f7d32cc6707a6
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/generic.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../linux/kernel/hardened-config.nix           | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index e424dff596d3..3f6479c572b8 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -4,6 +4,9 @@
- , perl
- , bison ? null
- , flex ? null
-+, gmp ? null
-+, libmpc ? null
-+, mpfr ? null
- , stdenv
+diff --git a/pkgs/os-specific/linux/kernel/hardened-config.nix b/pkgs/os-specific/linux/kernel/hardened-config.nix
+index 84d1dd8a378e..2454ecd0b05c 100644
+--- a/pkgs/os-specific/linux/kernel/hardened-config.nix
++++ b/pkgs/os-specific/linux/kernel/hardened-config.nix
+@@ -103,17 +103,15 @@ PAGE_POISONING_ZERO y
+ PANIC_ON_OOPS y
+ PANIC_TIMEOUT -1
  
- , # The kernel source tarball.
-@@ -89,7 +92,7 @@ let
-     passAsFile = [ "kernelConfig" ];
+-${optionalString (versionOlder version "4.18") ''
+-  GCC_PLUGINS y # Enable gcc plugin options
+-  # Gather additional entropy at boot time for systems that may not have appropriate entropy sources.
+-  GCC_PLUGIN_LATENT_ENTROPY y
++GCC_PLUGINS y # Enable gcc plugin options
++# Gather additional entropy at boot time for systems that may not have appropriate entropy sources.
++GCC_PLUGIN_LATENT_ENTROPY y
  
-     depsBuildBuild = [ buildPackages.stdenv.cc ];
--    nativeBuildInputs = [ perl ]
-+    nativeBuildInputs = [ perl gmp libmpc mpfr ]
-       ++ lib.optionals (stdenv.lib.versionAtLeast version "4.16") [ bison flex ];
+-  ${optionalString (versionAtLeast version "4.11") ''
+-    GCC_PLUGIN_STRUCTLEAK y # A port of the PaX structleak plugin
+-  ''}
+-  ${optionalString (versionAtLeast version "4.14") ''
+-    GCC_PLUGIN_STRUCTLEAK_BYREF_ALL y # Also cover structs passed by address
+-  ''}
++${optionalString (versionAtLeast version "4.11") ''
++  GCC_PLUGIN_STRUCTLEAK y # A port of the PaX structleak plugin
++''}
++${optionalString (versionAtLeast version "4.14") ''
++  GCC_PLUGIN_STRUCTLEAK_BYREF_ALL y # Also cover structs passed by address
+ ''}
  
-     platformName = stdenv.hostPlatform.platform.name;
-@@ -112,7 +115,10 @@ let
-       export buildRoot="''${buildRoot:-build}"
- 
-       # Get a basic config file for later refinement with $generateConfig.
--      make HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc -C . O="$buildRoot" $kernelBaseConfig ARCH=$kernelArch
-+      make -C .  O="$buildRoot" $kernelBaseConfig \
-+          ARCH=$kernelArch \
-+          HOSTCC=${buildPackages.stdenv.cc.targetPrefix}gcc \
-+          HOSTCXX=${buildPackages.stdenv.cc.targetPrefix}g++
- 
-       # Create the config file.
-       echo "generating kernel configuration..."
+ # Disable various dangerous settings
