@@ -1,18 +1,19 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python{2,3}Packages.pytest-repeat: fix build
-Date: Fri, 04 Jan 2019 00:36:11 +0000
-Message-ID: <53360.c451322718@nixpkgs.nixlore.dev>
-In-Reply-To: <53360@nixpkgs.nixlore.dev>
-References: <53360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: fix musl build
+Date: Fri, 04 Jan 2019 00:38:33 +0000
+Message-ID: <53364.c451323131@nixpkgs.nixlore.dev>
+In-Reply-To: <53364@nixpkgs.nixlore.dev>
+References: <53364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53360#issuecomment-451322718
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53364#issuecomment-451323131
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I trust that this builds now :smile: 
-But just to check FTR
+Hmm.  Things work here, though? On 8.0.2, but hmm..
 
-@GrahamcOfBorg build python2Packages.pytest-repeat python3Packages.pytest-repeat
+Oh-- it applies and doesn't break, but the patch source is no longer available....
+
+And you're saying we can just drop it because it's not needed? It does appear that's the case, let's do some builds to check....
