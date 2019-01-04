@@ -1,25 +1,34 @@
-From: "Alex Branham" <alex.branham@gmail.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] R: update CRAN and BIOC package sets
-Date: Fri, 04 Jan 2019 19:14:43 +0000
-Message-ID: <53414.patch.927ac0a99fb7@nixpkgs.nixlore.dev>
-In-Reply-To: <53414@nixpkgs.nixlore.dev>
-References: <53414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ed: 1.14.2 -> 1.15
+Date: Fri, 04 Jan 2019 19:19:40 +0000
+Message-ID: <53415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53414/commits/927ac0a99fb766d5b1b57f455ee4711225f9225d
-X-GitHub-Login: jabranham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53415
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+###### Motivation for this change
+Release announcement: http://lists.gnu.org/archive/html/info-gnu/2019-01/msg00003.html
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/r-modules/bioc-packages.nix | 3274 +++++++++---------
- pkgs/development/r-modules/cran-packages.nix |  746 ++--
- 2 files changed, 2064 insertions(+), 1956 deletions(-)
 
-[nixlore: this patch is 1170327 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
-diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/927ac0a99fb766d5b1b57f455ee4711225f9225d.patch
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53415
+base-commit: aca57f1aed4068ee374d51b211844972dcb0192f
