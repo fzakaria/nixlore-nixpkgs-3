@@ -1,41 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "HaoZeke" <HaoZeke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Apply suggestions from code review
-Date: Fri, 04 Jan 2019 08:26:31 +0000
-Message-ID: <53390.patch.18a64efbd08d@nixpkgs.nixlore.dev>
-In-Reply-To: <53390@nixpkgs.nixlore.dev>
-References: <53390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
+Date: Fri, 04 Jan 2019 08:27:31 +0000
+Message-ID: <53380.rc245235614@nixpkgs.nixlore.dev>
+In-Reply-To: <53380.rc245224833@nixpkgs.nixlore.dev>
+References: <53380@nixpkgs.nixlore.dev> <53380.rc245224833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390/commits/18a64efbd08dd4b30e8cfa136164ba0fccb44616
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r245235614
+X-GitHub-Login: HaoZeke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: andrew-d <andrew@du.nham.ca>
----
- pkgs/development/go-modules/generic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
+> @@ -62,13 +54,12 @@ in newPython.pkgs.buildPythonApplication rec {
+> [...]
+> -    future pygments mccabe deprecation
+> +    future pygments mccabe deprecation tqdm
+>    ];
+>  
+>    checkPhase = ''
+>      export HOME="$TMP/conan-home"
+>      mkdir -p "$HOME"
+> -    nosetests conans.test
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index 56ccbc6f1697..eb45f446dc9d 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -166,7 +166,7 @@ let
-       if [ -z "$enableParallelBuilding" ]; then
-           export NIX_BUILD_CORES=1
-       fi
--      for pkg in getGoDirs ""; do
-+      for pkg in $(getGoDirs ""); do
-         buildGoDir install "$pkg"
-       done
-     '' + lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-@@ -188,7 +188,7 @@ let
-     checkPhase = args.checkPhase or ''
-       runHook preCheck
- 
--      for pkg in getGoDirs test; do
-+      for pkg in $(getGoDirs test); do
-         buildGoDir test "$pkg"
-       done
- 
+No the tests are passing, I am adding a commit using the new recommended testing mechanism with tox as described by the  [conan README](https://github.com/conan-io/conan#running-the-tests).
