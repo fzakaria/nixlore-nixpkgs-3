@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Elm: automate packaging with elm2nix
-Date: Fri, 04 Jan 2019 12:41:46 +0000
-Message-ID: <53326.c451433805@nixpkgs.nixlore.dev>
-In-Reply-To: <53326@nixpkgs.nixlore.dev>
-References: <53326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: 4.4.11 -> 4.4.13
+Date: Fri, 04 Jan 2019 12:42:17 +0000
+Message-ID: <53356.merged.1546605737@nixpkgs.nixlore.dev>
+In-Reply-To: <53356@nixpkgs.nixlore.dev>
+References: <53356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53326#issuecomment-451433805
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53356
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah it's due to LTS-13 bump. I'll see what I can do.
+Merged into master as ee13b6fdd077070446ef3264f8b7625a7f6f9130.
