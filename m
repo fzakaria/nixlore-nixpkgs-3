@@ -1,15 +1,23 @@
-From: "frlan" <frlan@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Geany: Support for GTK2 and GTK3
-Date: Fri, 04 Jan 2019 17:30:42 +0000
-Message-ID: <53409.c451511664@nixpkgs.nixlore.dev>
-In-Reply-To: <53409@nixpkgs.nixlore.dev>
-References: <53409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xss-lock: specify a default locker
+Date: Fri, 04 Jan 2019 17:35:03 +0000
+Message-ID: <53404.c451512860@nixpkgs.nixlore.dev>
+In-Reply-To: <53404@nixpkgs.nixlore.dev>
+References: <53404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53409#issuecomment-451511664
-X-GitHub-Login: frlan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53404#issuecomment-451512860
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar  GTK3? My thought was as long as there is Xfce 4.12 around GTK2 support should be kept and I decided against switching the default for now. I'm totally fine on defaulting to GTK3 but at least option for GTK2 should be kept for some time IMHO
+I support the idea of setting a default screen locker. But i'm not sure `i3lock-fancy` is a good default choice since it has a rather large closure size. Here's `nix path-info -S` closure size for some screen locker packages:
+
+```
+slock-1.4              29379808
+xlockmore-5.56         45961680
+i3lock-2.10            70629384
+i3lock-fancy-unstable-2017-12-14_rev3734fba   110151208
+xsecurelock-1.1       433157808
+```
