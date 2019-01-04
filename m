@@ -1,17 +1,36 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "jabranham" <jabranham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: build each package single-threaded
-Date: Fri, 04 Jan 2019 18:56:19 +0000
-Message-ID: <53390.c451535061@nixpkgs.nixlore.dev>
-In-Reply-To: <53390@nixpkgs.nixlore.dev>
-References: <53390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] R: update CRAN and BIOC package sets
+Date: Fri, 04 Jan 2019 19:14:42 +0000
+Message-ID: <53414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#issuecomment-451535061
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53414
+X-GitHub-Login: jabranham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @wkennington, who originally wrote this code (assuming my `git blame`-fu is correct)
+###### Motivation for this change
+Update CRAN and bioconductor R package sets @peti 
 
-It looks like this was written prior to Go having support for parallel builds, so I think we should be fine to remove all the `buildGoDir` / `xargs` stuff and just let the Go compiler parallelize things appropriately?
+Tested that `nix-build test-evaluation.nix --dry-run` finished successfully. 
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [X] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53414
+base-commit: 1a7d28e31f3f66f5806b9b150b978aef9b5fbe7e
