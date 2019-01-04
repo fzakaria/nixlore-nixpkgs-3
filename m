@@ -1,27 +1,15 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conan: 1.6.0 -> 1.11.2
-Date: Fri, 04 Jan 2019 08:28:12 +0000
-Message-ID: <53380.rc245235716@nixpkgs.nixlore.dev>
-In-Reply-To: <53380.rc245224833@nixpkgs.nixlore.dev>
-References: <53380@nixpkgs.nixlore.dev> <53380.rc245224833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.16.2 -> 0.16.3
+Date: Fri, 04 Jan 2019 08:44:31 +0000
+Message-ID: <53372.merged.1546591471@nixpkgs.nixlore.dev>
+In-Reply-To: <53372@nixpkgs.nixlore.dev>
+References: <53372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53380#discussion_r245235716
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53372
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/conan/default.nix b/pkgs/development/tools/build-managers/conan/default.nix
-> @@ -62,13 +54,12 @@ in newPython.pkgs.buildPythonApplication rec {
-> [...]
-> -    future pygments mccabe deprecation
-> +    future pygments mccabe deprecation tqdm
->    ];
->  
->    checkPhase = ''
->      export HOME="$TMP/conan-home"
->      mkdir -p "$HOME"
-> -    nosetests conans.test
-
-No they are passing. I am adding a new commit with the recommended testing system (tox, from the [conan README](https://github.com/conan-io/conan#running-the-tests)).
+Merged into master as d4910911e28cfea443da86c7fec823b7298468a1.
