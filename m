@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/70] [Staging] xorg: updates and cleanup
-Date: Fri, 04 Jan 2019 12:48:09 +0000
-Message-ID: <53127.c451435043@nixpkgs.nixlore.dev>
-In-Reply-To: <53127@nixpkgs.nixlore.dev>
-References: <53127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clang-tools: 5 -> 7
+Date: Fri, 04 Jan 2019 12:49:06 +0000
+Message-ID: <53351.merged.1546606146@nixpkgs.nixlore.dev>
+In-Reply-To: <53351@nixpkgs.nixlore.dev>
+References: <53351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53127#issuecomment-451435043
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebase and I'll merge it.
+Merged into master as e3bc81f5315798573b6963ea359efe74bb3fc30e.
