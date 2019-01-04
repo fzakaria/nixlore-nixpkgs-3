@@ -1,38 +1,38 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] getdns: 1.4.2 -> 1.5.0
-Date: Fri, 04 Jan 2019 20:17:05 +0000
-Message-ID: <53417.patch.7ce548ef4f6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] stubby: 0.2.3 -> 0.2.4
+Date: Fri, 04 Jan 2019 20:17:06 +0000
+Message-ID: <53417.patch.c1eb0e8ad94b@nixpkgs.nixlore.dev>
 In-Reply-To: <53417@nixpkgs.nixlore.dev>
 References: <53417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53417/commits/7ce548ef4f6b062ec83d3344df2bd431c639f3d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53417/commits/c1eb0e8ad94b8be9ac842dac195a2bc0413c8795
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://getdnsapi.net/releases/getdns-1-5-0/
 ---
- pkgs/development/libraries/getdns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/stubby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/getdns/default.nix b/pkgs/development/libraries/getdns/default.nix
-index 66fc0138ef9b..002c9bc0748f 100644
---- a/pkgs/development/libraries/getdns/default.nix
-+++ b/pkgs/development/libraries/getdns/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/tools/networking/stubby/default.nix b/pkgs/tools/networking/stubby/default.nix
+index 2882ba217398..d8088918f449 100644
+--- a/pkgs/tools/networking/stubby/default.nix
++++ b/pkgs/tools/networking/stubby/default.nix
+@@ -4,13 +4,13 @@
  stdenv.mkDerivation rec {
-   pname = "getdns";
+   pname = "stubby";
    name = "${pname}-${version}";
--  version = "1.4.2";
-+  version = "1.5.0";
+-  version = "0.2.3";
++  version = "0.2.4";
  
-   src = fetchurl {
--    url = "https://getdnsapi.net/releases/${pname}-1-4-2/${pname}-${version}.tar.gz";
--    sha256 = "100fzjpvajvnv0kym8g5lkwyv8w8vhy7g2p0pb2gyz19zqnvi18n";
-+    url = "https://getdnsapi.net/releases/${pname}-1-5-0/${pname}-${version}.tar.gz";
-+    sha256 = "577182c3ace919ee70cee5629505581a10dc530bd53fe5c241603ea91c84fa84";
+   src = fetchFromGitHub {
+     owner = "getdnsapi";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1n02dj1hvh0aml54asxj42f0j9wfgiyavbh0gr0j9lm4f2xcd60w";
++    sha256 = "1c0jqbxcrwc8kvpx7v0bmdladf20myyi2672r2r87m2q0jvsmgpr";
    };
  
-   nativeBuildInputs = [ libtool m4 autoreconfHook automake file ];
+   nativeBuildInputs = [ libtool m4 libbsd libyaml autoreconfHook ];
