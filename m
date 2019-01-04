@@ -1,15 +1,15 @@
-From: "goertzenator" <goertzenator@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: closures of cross packages include build packages
-Date: Fri, 04 Jan 2019 22:47:13 +0000
-Message-ID: <53424.c451591666@nixpkgs.nixlore.dev>
-In-Reply-To: <53424@nixpkgs.nixlore.dev>
-References: <53424@nixpkgs.nixlore.dev>
+Subject: Re: Python: fix cross-compilation of extension modules
+Date: Fri, 04 Jan 2019 22:50:00 +0000
+Message-ID: <53320.c451592229@nixpkgs.nixlore.dev>
+In-Reply-To: <53320@nixpkgs.nixlore.dev>
+References: <53320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53424#issuecomment-451591666
-X-GitHub-Login: goertzenator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53320#issuecomment-451592229
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there related issues that you could point me to so I can learn more?  Is this a package by package tidy-up or central infrastructure to do this automatically?
+`PYTHON_FOR_BUILD` should supposedly always be set when cross-compiling. First, let's see whether we can set `strictDeps = true;` in `buildPythonPackage` and fix the outfall of that.
