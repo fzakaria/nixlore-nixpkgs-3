@@ -1,15 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: fix cross-compilation of extension modules
-Date: Fri, 04 Jan 2019 22:50:00 +0000
-Message-ID: <53320.c451592229@nixpkgs.nixlore.dev>
-In-Reply-To: <53320@nixpkgs.nixlore.dev>
-References: <53320@nixpkgs.nixlore.dev>
+Subject: Re: closures of cross packages include build packages
+Date: Fri, 04 Jan 2019 22:52:40 +0000
+Message-ID: <53424.c451592828@nixpkgs.nixlore.dev>
+In-Reply-To: <53424@nixpkgs.nixlore.dev>
+References: <53424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53320#issuecomment-451592229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53424#issuecomment-451592828
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`PYTHON_FOR_BUILD` should supposedly always be set when cross-compiling. First, let's see whether we can set `strictDeps = true;` in `buildPythonPackage` and fix the outfall of that.
+Regarding Python I'll be looking at https://github.com/NixOS/nixpkgs/issues/53320. Aside from that, there have been a couple of people working on the infrastructure. That is now in place, though some improvements are needed, such as patchShebangs https://github.com/NixOS/nixpkgs/issues/33956. 
+
+But regarding the issue you've raised. It's matter of fixing expressions. They've never been written with cross-compilation in mind.
