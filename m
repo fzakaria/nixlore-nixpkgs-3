@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.node-semver: 0.5.1 -> 0.6.1
-Date: Fri, 04 Jan 2019 22:43:20 +0000
-Message-ID: <53199.merged.1546641800@nixpkgs.nixlore.dev>
-In-Reply-To: <53199@nixpkgs.nixlore.dev>
-References: <53199@nixpkgs.nixlore.dev>
+Subject: Re: `git-annex` has a wrong idea about `cp` on darwin
+Date: Fri, 04 Jan 2019 22:44:33 +0000
+Message-ID: <53423.c451591101@nixpkgs.nixlore.dev>
+In-Reply-To: <53423@nixpkgs.nixlore.dev>
+References: <53423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53199
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53423#issuecomment-451591101
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 487cbfc5634e1f89eb4a72df9ce8e425a0c999f6.
+FTR I’m not quire sure where to apply any of the fixes, probably in `haskell-modules/configuration-common.nix`. (/cc @peti)
