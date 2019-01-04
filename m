@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus-broker: 13 -> 17
-Date: Fri, 04 Jan 2019 12:57:46 +0000
-Message-ID: <53291.c451436938@nixpkgs.nixlore.dev>
-In-Reply-To: <53291@nixpkgs.nixlore.dev>
-References: <53291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbor: init at 1.0.0
+Date: Fri, 04 Jan 2019 13:00:19 +0000
+Message-ID: <53402.c451437437@nixpkgs.nixlore.dev>
+In-Reply-To: <53402@nixpkgs.nixlore.dev>
+References: <53402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53291#issuecomment-451436938
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53402#issuecomment-451437437
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not yet :-/
+The derivation has an enabled check phase, but doesn't execute any tests which happens most likely because the PyPI tarball has its tests excluded. Can you please check if you manage to get the tests running in the build (and switch to the `git` source) or disable the checkPhase using `doCheck = false;` and leave a comment why :)
