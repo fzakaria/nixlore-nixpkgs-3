@@ -1,23 +1,35 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: groff PDF driver is broken
-Date: Fri, 04 Jan 2019 23:17:28 +0000
-Message-ID: <53056.c451597646@nixpkgs.nixlore.dev>
-In-Reply-To: <53056@nixpkgs.nixlore.dev>
-References: <53056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cloud-print-connector: 1.11 -> 1.16
+Date: Fri, 04 Jan 2019 23:41:02 +0000
+Message-ID: <53428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53056#issuecomment-451597646
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53428
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-(
+###### Motivation for this change
 
-Just not moving the `.tmac` and DESC fixes the command in the description of this issue, but I'm not sure if it breaks some of the other, perl-using commands. At a glance, at least some know their own paths as well as that of the `groff` binary, but I'm not sure how each is used.
+cc @Hodapp87
 
-Symlinking the macro and font description files instead might work if both the Perl programs and the groff binary expect to be able to find those files relative to their own locations. But maybe there's a [better way](https://www.gnu.org/software/groff/manual/html_node/Font-Directories.html) to just set those locations when we build groff.
+###### Things done
 
-I'm playing with those options right now.
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Edited to add: [groff's included `test-groff` script](https://github.com/unofficial-mirror/groff/blob/master/test-groff.in) suggests that a wrapper would be simple, as well, although maybe messing with environment variables to get this to work right again is not desirable.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53428
+base-commit: 487cbfc5634e1f89eb4a72df9ce8e425a0c999f6
