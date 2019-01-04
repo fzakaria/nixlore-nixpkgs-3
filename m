@@ -1,25 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] obs-studio: apply fix for fdk-aac v2.0.0
-Date: Fri, 04 Jan 2019 12:30:38 +0000
-Message-ID: <53008.rc245285906@nixpkgs.nixlore.dev>
-In-Reply-To: <53008.rc245060626@nixpkgs.nixlore.dev>
-References: <53008@nixpkgs.nixlore.dev> <53008.rc245060626@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jan 2019 13:35:35 +0000
+Message-ID: <53008.merged.1546608935@nixpkgs.nixlore.dev>
+In-Reply-To: <53008@nixpkgs.nixlore.dev>
+References: <53008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53008#discussion_r245285906
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53008
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -39,6 +40,13 @@ in stdenv.mkDerivation rec {
->      sha256 = "0ri9qkqk3h71b1a5bwpjzqdr21bbmfqbykg48l779d20zln23n1i";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://patch-diff.githubusercontent.com/raw/obsproject/obs-studio/pull/1557.diff";
-> +      sha256 = "0xq3sh1g8j58mpa4ryi9agqqpr41prrzagxmqafkbgfv6fjv3h0c";
-
-@nyanloutre :thinking: interesting :sweat_smile:
+Merged into master as b245c0cd52822277c54132983d6e0409de56b691.
