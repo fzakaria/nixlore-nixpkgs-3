@@ -1,85 +1,581 @@
 From: "Henri Bourcereau" <henri.bourcereau@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] funkwhale: init at 0.20.0
-Date: Fri, 04 Jan 2019 20:11:09 +0000
-Message-ID: <53416.patch.c1f2d3dd872f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/funkwhale: init
+Date: Fri, 04 Jan 2019 20:11:10 +0000
+Message-ID: <53416.patch.66e784b794b9@nixpkgs.nixlore.dev>
 In-Reply-To: <53416@nixpkgs.nixlore.dev>
 References: <53416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416/commits/c1f2d3dd872f4114cc11997a273aa24028ac80b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53416/commits/66e784b794b9e87d6a79cc76a8f7f5a2302cf640
 X-GitHub-Login: mmai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/funkwhale/default.nix | 46 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/servers/web-apps/funkwhale/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ nixos/modules/services/web-apps/funkwhale.nix | 543 ++++++++++++++++++
+ 2 files changed, 544 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/funkwhale.nix
 
-diff --git a/pkgs/servers/web-apps/funkwhale/default.nix b/pkgs/servers/web-apps/funkwhale/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 13a7867b772a..c16c0d75afe0 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -805,6 +805,7 @@
+   ./services/web-apps/nexus.nix
+   ./services/web-apps/pgpkeyserver-lite.nix
+   ./services/web-apps/matomo.nix
++  ./services/web-apps/funkwhale.nix
+   ./services/web-apps/restya-board.nix
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/selfoss.nix
+diff --git a/nixos/modules/services/web-apps/funkwhale.nix b/nixos/modules/services/web-apps/funkwhale.nix
 new file mode 100644
-index 000000000000..03369968dc1c
+index 000000000000..6483e94e7632
 --- /dev/null
-+++ b/pkgs/servers/web-apps/funkwhale/default.nix
-@@ -0,0 +1,46 @@
-+{ stdenv, fetchurl, unzip }:
++++ b/nixos/modules/services/web-apps/funkwhale.nix
+@@ -0,0 +1,543 @@
++{config, lib, pkgs, ...}:
 +
-+# Look for the correct urls for build_front and build_api artifacts on the tags page of the project : https://dev.funkwhale.audio/funkwhale/funkwhale/pipelines?scope=tags
-+# Attention : do not use the url "https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/artifacts/${release}/download?job=" : it is not guaranteed to be stable
++with lib;
 +
 +let
-+  release = "0.20.0";
-+  srcs = {
-+    api = fetchurl {
-+      url = https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/31311/artifacts/download;
-+      name =  "api.zip";
-+      sha256 = "1v8v5rha21ksdqnj73qkvc35mxal82hypxa5gnf82y1cjk2lp4w7";
++  pythonEnv = (pkgs.python3.override {
++    packageOverrides = self: super: rec {
++      django = self.django_2_2;
 +    };
-+    frontend = fetchurl {
-+      url = https://dev.funkwhale.audio/funkwhale/funkwhale/-/jobs/31308/artifacts/download;
-+      name =  "frontend.zip";
-+      sha256 = "02pc6j83sn5l8wz7i2r649pff3gs5021isx9d5l9xsb5cndkq0b4";
++  }).withPackages (ps: [
++    ps.aioredis
++    ps.aiohttp
++    ps.autobahn
++    ps.av
++    ps.boto3
++    ps.celery
++    ps.channels
++    ps.channels-redis
++    ps.django
++    ps.django-allauth
++    ps.django-auth-ldap
++    ps.django-oauth-toolkit
++    ps.django-cleanup
++    ps.django-cors-headers
++    ps.django-dynamic-preferences
++    ps.django_environ
++    ps.django-filter
++    ps.django_redis
++    ps.django-rest-auth
++    ps.djangorestframework
++    ps.djangorestframework-jwt
++    ps.django-storages
++    ps.django_taggit
++    ps.django-versatileimagefield
++    ps.gunicorn
++    ps.kombu
++    ps.ldap
++    ps.mutagen
++    ps.musicbrainzngs
++    ps.pillow
++    ps.pendulum
++    ps.persisting-theory
++    ps.psycopg2
++    ps.pyacoustid
++    ps.pydub
++    ps.PyLD
++    ps.pymemoize
++    ps.pyopenssl
++    ps.python_magic
++    ps.redis
++    ps.requests
++    ps.requests-http-signature
++    ps.service-identity
++    ps.unidecode
++    ps.unicode-slugify
++    ps.uvicorn
++  ]);
++  cfg              = config.services.funkwhale;
++  databasePassword = if (cfg.database.passwordFile != null) 
++    then builtins.readFile cfg.database.passwordFile
++    else cfg.database.password;
++  databaseUrl = if (cfg.database.createLocally && cfg.database.socket != null) 
++    then "postgresql:///${cfg.database.name}?host=${cfg.database.socket}" 
++    else "postgresql://${cfg.database.user}:${databasePassword}@${cfg.database.host}:${toString cfg.database.port}/${cfg.database.name}";
++
++  funkwhaleEnvironment = [
++    "FUNKWHALE_URL=${cfg.hostname}"
++    "FUNKWHALE_HOSTNAME=${cfg.hostname}"
++    "FUNKWHALE_PROTOCOL=${cfg.protocol}"
++    "EMAIL_CONFIG=${cfg.emailConfig}"
++    "DEFAULT_FROM_EMAIL=${cfg.defaultFromEmail}"
++    "REVERSE_PROXY_TYPE=nginx"
++    "DATABASE_URL=${databaseUrl}"
++    "CACHE_URL=redis://localhost:${toString config.services.redis.port}/0"
++    "MEDIA_ROOT=${cfg.api.mediaRoot}"
++    "STATIC_ROOT=${cfg.api.staticRoot}"
++    "DJANGO_SECRET_KEY=${cfg.api.djangoSecretKey}"
++    "RAVEN_ENABLED=${boolToString cfg.enableRaven}"
++    "RAVEN_DSN=${cfg.ravenDsn}"
++    "MUSIC_DIRECTORY_PATH=${cfg.musicDirectoryPath}"
++    "MUSIC_DIRECTORY_SERVE_PATH=${cfg.musicDirectoryPath}"
++    "FUNKWHALE_FRONTEND_PATH=${cfg.dataDir}/front/dist"
++  ];
++  funkwhaleEnvFileData = builtins.concatStringsSep "\n" funkwhaleEnvironment;
++  funkwhaleEnvScriptData = builtins.concatStringsSep " " funkwhaleEnvironment;
++
++  funkwhaleEnvFile = pkgs.writeText "funkwhale.env" funkwhaleEnvFileData;
++  funkwhaleEnv = {
++    ENV_FILE = "${funkwhaleEnvFile}";
++  };
++in 
++  {
++
++    options = {
++      services.funkwhale = {
++        enable = mkEnableOption "funkwhale";
++
++        user = mkOption {
++          type = types.str;
++          default = "funkwhale";
++          description = "User under which Funkwhale is ran.";
++        };
++
++        group = mkOption {
++          type = types.str;
++          default = "funkwhale";
++          description = "Group under which Funkwhale is ran.";
++        };
++
++        database = {
++          host = mkOption {
++            type = types.str;
++            default = "localhost";
++            description = "Database host address.";
++          };
++
++          port = mkOption {
++            type = types.int;
++            default = 5432;
++            defaultText = "5432";
++            description = "Database host port.";
++          };
++
++          name = mkOption {
++            type = types.str;
++            default = "funkwhale";
++            description = "Database name.";
++          };
++
++          user = mkOption {
++            type = types.str;
++            default = "funkwhale";
++            description = "Database user.";
++          };
++
++          password = mkOption {
++            type = types.str;
++            default = "";
++            description = ''
++              The password corresponding to <option>database.user</option>.
++              Warning: this is stored in cleartext in the Nix store!
++              Use <option>database.passwordFile</option> instead.
++            '';
++          };
++
++          passwordFile = mkOption {
++            type = types.nullOr types.path;
++            default = null;
++            example = "/run/keys/funkwhale-dbpassword";
++            description = ''
++              A file containing the password corresponding to
++              <option>database.user</option>.
++            '';
++          };
++
++          socket = mkOption {
++            type = types.nullOr types.path;
++            default = "/run/postgresql";
++            defaultText = "/run/postgresql";
++            example = "/run/postgresql";
++            description = "Path to the unix socket file to use for authentication for local connections.";
++          };
++
++          createLocally = mkOption {
++            type = types.bool;
++            default = true;
++            description = "Create the database and database user locally.";
++          };
++        };
++
++        dataDir = mkOption {
++          type = types.str;
++          default = "/srv/funkwhale";
++          description = ''
++            Where to keep the funkwhale data.
++          '';
++        };
++
++        apiIp = mkOption {
++          type = types.str;
++          default = "127.0.0.1";
++          description = ''
++            Funkwhale API IP.
++          '';
++        };
++
++        webWorkers = mkOption {
++          type = types.int;
++          default = 1;
++          description = ''
++            Funkwhale number of web workers.
++          '';
++        };
++
++        apiPort = mkOption {
++          type = types.port;
++          default = 5000;
++          description = ''
++            Funkwhale API Port.
++          '';
++        };
++
++        hostname = mkOption {
++          type = types.str;
++          description = ''
++            The definitive, public domain you will use for your instance.
++          '';
++          example = "funkwhale.yourdomain.net";
++        };
++
++        protocol = mkOption {
++          type = types.enum [ "http" "https" ];
++          default = "https";
++          description = ''
++            Web server protocol.
++          '';
++        };
++
++        emailConfig = mkOption {
++          type = types.str;
++          default = "consolemail://";
++          description = ''
++            Configure email sending. By default, it outputs emails to console instead of sending them. See https://docs.funkwhale.audio/configuration.html#email-config for details.
++          '';
++          example = "smtp+ssl://user@:password@youremail.host:465";
++        };
++
++        defaultFromEmail = mkOption {
++          type = types.str;
++          description = ''
++            The email address to use to send system emails.
++          '';
++          example = "funkwhale@yourdomain.net";
++        };
++
++        api = {
++          mediaRoot = mkOption {
++            type = types.str;
++            default = "/srv/funkwhale/media";
++            description = ''
++              Where media files (such as album covers or audio tracks) should be stored on your system ? Ensure this directory actually exists.
++            '';
++          };
++
++          staticRoot = mkOption {
++            type = types.str;
++            default = "/srv/funkwhale/static";
++            description = ''
++              Where static files (such as API css or icons) should be compiled on your system ? Ensure this directory actually exists.
++            '';
++          };
++
++          djangoSecretKey = mkOption {
++            type = types.str;
++            description = ''
++              Django secret key. Generate one using `openssl rand -base64 45` for example.
++            '';
++            example = "6VhAWVKlqu/dJSdz6TVgEJn/cbbAidwsFvg9ddOwuPRssEs0OtzAhJxLcLVC";
++          };
++        };
++
++        musicDirectoryPath = mkOption {
++          type = types.str;
++          default = "/srv/funkwhale/music";
++          description = ''
++            In-place import settings.
++          '';
++        };
++
++        enableRaven = mkOption {
++          type = types.bool;
++          default = false;
++          description = ''
++            Sentry/Raven error reporting (server side).
++            Enable Raven if you want to help improve funkwhale by
++            automatically sending error reports to the funkwhale developers Sentry instance.
++            This will help them detect and correct bugs.
++          '';
++        };
++
++        ravenDsn = mkOption {
++          type = types.str;
++          default = "https://44332e9fdd3d42879c7d35bf8562c6a4:0062dc16a22b41679cd5765e5342f716@sentry.eliotberriot.com/5";
++          description = ''
++            Sentry/Raven DSN.
++            The default is the Funkwhale developers instance DSN.
++          '';
++        };
++
++      };
 +    };
-+  };
-+in stdenv.mkDerivation {
-+  name = "funkwhale";
-+  version = "${release}";
-+  src = srcs.api;
-+  nativeBuildInputs = [ unzip ];
-+  postPatch = ''
-+    substituteInPlace requirements/base.txt \
-+      --replace "django-cleanup==3.2.0" django-cleanup
-+  '';
 +
-+  installPhase = ''
-+    mkdir $out
-+    cp -R ./* $out
-+    unzip ${srcs.frontend} -d $out
-+    mv $out/front/ $out/front_tmp
-+    mv $out/front_tmp/dist $out/front
-+    rmdir $out/front_tmp
-+    '';
++    config = mkIf cfg.enable {
++      assertions = [
++        { assertion = cfg.database.passwordFile != null || cfg.database.password != "" || cfg.database.socket != null;
++          message = "one of services.funkwhale.database.socket, services.funkwhale.database.passwordFile, or services.funkwhale.database.password must be set";
++        }
++        { assertion = cfg.database.createLocally -> cfg.database.user == cfg.user;
++          message = "services.funkwhale.database.user must be set to ${cfg.user} if services.funkwhale.database.createLocally is set true";
++        }
++        { assertion = cfg.database.createLocally -> cfg.database.socket != null;
++          message = "services.funkwhale.database.socket must be set if services.funkwhale.database.createLocally is set to true";
++        }
++        { assertion = cfg.database.createLocally -> cfg.database.host == "localhost";
++          message = "services.funkwhale.database.host must be set to localhost if services.funkwhale.database.createLocally is set to true";
++        }
++      ];
 +
-+  meta = with stdenv.lib; {
-+    description = "A modern, convivial and free music server";
-+    homepage = https://funkwhale.audio/;
-+    license = licenses.agpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ mmai ];
-+  };
-+ }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b23103f5b688..a6c839196fa3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1669,6 +1669,8 @@ in
- 
-   fsmark = callPackage ../tools/misc/fsmark { };
- 
-+  funkwhale  = callPackage ../servers/web-apps/funkwhale { };
++      users.users = optionalAttrs (cfg.user == "funkwhale") (singleton
++        { name = "funkwhale";
++          group = cfg.group;
++        });
 +
-   futhark = haskell.lib.justStaticExecutables haskellPackages.futhark;
- 
-   fwup = callPackage ../tools/misc/fwup { };
++      users.groups = optionalAttrs (cfg.group == "funkwhale") (singleton { name = "funkwhale"; });
++
++      services.postgresql = mkIf cfg.database.createLocally {
++        enable = true;
++        ensureDatabases = [ cfg.database.name ];
++        ensureUsers = [
++          { name = cfg.database.user;
++            ensurePermissions = { "DATABASE ${cfg.database.name}" = "ALL PRIVILEGES"; };
++          }
++        ];
++      };
++
++      services.redis.enable =  true;
++
++      services.nginx = {
++        enable = true;
++        appendHttpConfig = ''
++          upstream funkwhale-api {
++          server ${cfg.apiIp}:${toString cfg.apiPort};
++          }
++        '';
++        virtualHosts = 
++        let proxyConfig = ''
++          # global proxy conf
++          proxy_set_header Host $host;
++          proxy_set_header X-Real-IP $remote_addr;
++          proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
++          proxy_set_header X-Forwarded-Proto $scheme;
++          proxy_set_header X-Forwarded-Host $host:$server_port;
++          proxy_set_header X-Forwarded-Port $server_port;
++          proxy_redirect off;
++
++          # websocket support
++          proxy_http_version 1.1;
++          proxy_set_header Upgrade $http_upgrade;
++          proxy_set_header Connection $connection_upgrade;
++        '';
++        withSSL = cfg.protocol == "https";
++        in {
++          "${cfg.hostname}" = {
++            enableACME = withSSL;
++            forceSSL = withSSL;
++            root = "${pkgs.funkwhale}/front";
++          # gzip config is nixos nginx recommendedGzipSettings with gzip_types from funkwhale doc (https://docs.funkwhale.audio/changelog.html#id5)
++            extraConfig = ''
++              add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; media-src 'self' data:";
++              add_header Referrer-Policy "strict-origin-when-cross-origin";
++
++              gzip on;
++              gzip_disable "msie6";
++              gzip_proxied any;
++              gzip_comp_level 5;
++              gzip_types
++              application/javascript
++              application/vnd.geo+json
++              application/vnd.ms-fontobject
++              application/x-font-ttf
++              application/x-web-app-manifest+json
++              font/opentype
++              image/bmp
++              image/svg+xml
++              image/x-icon
++              text/cache-manifest
++              text/css
++              text/plain
++              text/vcard
++              text/vnd.rim.location.xloc
++              text/vtt
++              text/x-component
++              text/x-cross-domain-policy;
++              gzip_vary on;
++            '';
++            locations = {
++              "/" = { 
++                extraConfig = proxyConfig;
++                proxyPass = "http://funkwhale-api/";
++              };
++              "/front/" = {
++                alias = "${pkgs.funkwhale}/front/";
++                extraConfig = ''
++                  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; media-src 'self' data:";
++                  add_header Referrer-Policy "strict-origin-when-cross-origin";
++                  expires 30d;
++                  add_header Pragma public;
++                  add_header Cache-Control "public, must-revalidate, proxy-revalidate";
++                '';
++              };
++              "= /front/embed.html" = {
++                alias = "${pkgs.funkwhale}/front/embed.html";
++                extraConfig = ''
++                  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; object-src 'none'; media-src 'self' data:";
++                  add_header Referrer-Policy "strict-origin-when-cross-origin";
++                  add_header X-Frame-Options "ALLOW";
++                  expires 30d;
++                  add_header Pragma public;
++                  add_header Cache-Control "public, must-revalidate, proxy-revalidate";
++                '';
++              };
++              "/federation/" = { 
++                extraConfig = proxyConfig;
++                proxyPass = "http://funkwhale-api/federation/";
++              };
++              "/rest/" = { 
++                extraConfig = proxyConfig;
++                proxyPass = "http://funkwhale-api/api/subsonic/rest/";
++              };
++              "/.well-known/" = { 
++                extraConfig = proxyConfig;
++                proxyPass = "http://funkwhale-api/.well-known/";
++              };
++              "/media/".alias = "${cfg.api.mediaRoot}/";
++              "/_protected/media/" = {
++                extraConfig = ''
++                  internal;
++                '';
++                alias = "${cfg.api.mediaRoot}/";
++              };
++              "/_protected/music/" = {
++                extraConfig = ''
++                  internal;
++                '';
++                alias = "${cfg.musicDirectoryPath}/";
++              };
++              "/staticfiles/".alias = "${cfg.api.staticRoot}/";
++            };
++          };
++        };
++      };
++
++      systemd.tmpfiles.rules = [
++        "d ${cfg.dataDir} 0755 ${cfg.user} ${cfg.group} - -"
++        "d ${cfg.api.mediaRoot} 0755 ${cfg.user} ${cfg.group} - -"
++        "d ${cfg.api.staticRoot} 0755 ${cfg.user} ${cfg.group} - -"
++        "d ${cfg.musicDirectoryPath} 0755 ${cfg.user} ${cfg.group} - -"
++      ];
++
++      systemd.targets.funkwhale = {
++        description = "Funkwhale";
++        wants = ["funkwhale-server.service" "funkwhale-worker.service" "funkwhale-beat.service"];
++      }; 
++      systemd.services = 
++      let serviceConfig = {
++        User = "${cfg.user}";
++        WorkingDirectory = "${pkgs.funkwhale}";
++        EnvironmentFile =  "${funkwhaleEnvFile}";
++      };
++      in {
++        funkwhale-psql-init = mkIf cfg.database.createLocally {
++          description = "Funkwhale database preparation";
++          after = [ "redis.service" "postgresql.service" ];
++          wantedBy = [ "funkwhale-init.service" ];
++          before   = [ "funkwhale-init.service" ];
++          serviceConfig = {
++            User = "postgres";
++            ExecStart = '' ${config.services.postgresql.package}/bin/psql -d ${cfg.database.name}  -c 'CREATE EXTENSION IF NOT EXISTS "unaccent";CREATE EXTENSION IF NOT EXISTS "citext";' '';
++          };
++        };
++        funkwhale-init = {
++          description = "Funkwhale initialization";
++          wantedBy = [ "funkwhale-server.service" "funkwhale-worker.service" "funkwhale-beat.service" ];
++          before   = [ "funkwhale-server.service" "funkwhale-worker.service" "funkwhale-beat.service" ];
++          environment = funkwhaleEnv;
++          serviceConfig = {
++            User = "${cfg.user}";
++            Group = "${cfg.group}";
++          };
++          script = ''
++            ${pythonEnv}/bin/python ${pkgs.funkwhale}/manage.py migrate
++            ${pythonEnv}/bin/python ${pkgs.funkwhale}/manage.py collectstatic --no-input
++            if ! test -e ${cfg.dataDir}/createSuperUser.sh; then
++              echo "#!/bin/sh
++
++              ${funkwhaleEnvScriptData} ${pythonEnv}/bin/python ${pkgs.funkwhale}/manage.py createsuperuser" > ${cfg.dataDir}/createSuperUser.sh
++              chmod u+x ${cfg.dataDir}/createSuperUser.sh
++              chown -R ${cfg.user}.${cfg.group} ${cfg.dataDir}
++            fi
++            if ! test -e ${cfg.dataDir}/config; then
++              mkdir -p ${cfg.dataDir}/config
++              ln -s ${funkwhaleEnvFile} ${cfg.dataDir}/config/.env
++              ln -s ${funkwhaleEnvFile} ${cfg.dataDir}/.env
++            fi
++          '';
++        };
++
++        funkwhale-server = {
++          description = "Funkwhale application server";
++          partOf = [ "funkwhale.target" ];
++
++          serviceConfig = serviceConfig // { 
++            ExecStart = "${pythonEnv}/bin/gunicorn config.asgi:application -w ${toString cfg.webWorkers} -k uvicorn.workers.UvicornWorker -b ${cfg.apiIp}:${toString cfg.apiPort}";
++          };
++          environment = funkwhaleEnv;
++
++          wantedBy = [ "multi-user.target" ];
++        };
++
++        funkwhale-worker = {
++          description = "Funkwhale celery worker";
++          partOf = [ "funkwhale.target" ];
++
++          serviceConfig = serviceConfig // { 
++            RuntimeDirectory = "funkwhaleworker"; 
++            ExecStart = "${pythonEnv}/bin/celery -A funkwhale_api.taskapp worker -l INFO";
++          };
++          environment = funkwhaleEnv;
++
++          wantedBy = [ "multi-user.target" ];
++        };
++
++        funkwhale-beat = {
++          description = "Funkwhale celery beat process";
++          partOf = [ "funkwhale.target" ];
++
++          serviceConfig = serviceConfig // { 
++            RuntimeDirectory = "funkwhalebeat"; 
++            ExecStart = '' ${pythonEnv}/bin/celery -A funkwhale_api.taskapp beat -l INFO --schedule="/run/funkwhalebeat/celerybeat-schedule.db"  --pidfile="/run/funkwhalebeat/celerybeat.pid" '';
++          };
++          environment = funkwhaleEnv;
++
++          wantedBy = [ "multi-user.target" ];
++        };
++
++      };
++
++    };
++
++    meta = {
++      maintainers = with lib.maintainers; [ mmai ];
++    };
++  }
