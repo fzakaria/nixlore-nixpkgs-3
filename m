@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakeroot: Add sed dependency.
-Date: Fri, 04 Jan 2019 21:36:14 +0000
-Message-ID: <52846.merged.1546637774@nixpkgs.nixlore.dev>
-In-Reply-To: <52846@nixpkgs.nixlore.dev>
-References: <52846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] added pythonPackages.tensorboardX
+Date: Fri, 04 Jan 2019 21:52:44 +0000
+Message-ID: <52939.c451579320@nixpkgs.nixlore.dev>
+In-Reply-To: <52939@nixpkgs.nixlore.dev>
+References: <52939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52846
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52939#issuecomment-451579320
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 125befe16c6f857436b33bb88474c336f0d61604.
+@FRidh all done
