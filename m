@@ -1,30 +1,21 @@
-From: "hansjoergschurr" <hansjoergschurr@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kakoune: Unicode characters are broken on recent version
-Date: Fri, 04 Jan 2019 17:53:07 +0000
-Message-ID: <52725.c451517929@nixpkgs.nixlore.dev>
-In-Reply-To: <52725@nixpkgs.nixlore.dev>
-References: <52725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert firmware-linux-nonfree to fix broken Ath10k/QCA9377 wlan adapters [18.09]
+Date: Fri, 04 Jan 2019 18:37:08 +0000
+Message-ID: <52645.c451529712@nixpkgs.nixlore.dev>
+In-Reply-To: <52645@nixpkgs.nixlore.dev>
+References: <52645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/52725#issuecomment-451517929
-X-GitHub-Login: hansjoergschurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52645#issuecomment-451529712
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After upgrading everything to 18.09 the problem disappeared. As discussed in the referenced issue (and issues referenced there) the problem might have been related to the glibc version. 
-`strace kak` printed:
-````
-open("/nix/store/hwwqshlmazzjzj7yhrkyjydxamvvkfd3-glibc-2.26-131/lib/locale/en_CA.UTF-8/LC_TIME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-open("/nix/store/hwwqshlmazzjzj7yhrkyjydxamvvkfd3-glibc-2.26-131/lib/locale/en_CA.utf8/LC_TIME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-open("/nix/store/hwwqshlmazzjzj7yhrkyjydxamvvkfd3-glibc-2.26-131/lib/locale/en_CA/LC_TIME", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-````
-while 
-````
-$ echo $LOCALE_ARCHIVE 
-/run/current-system/sw/lib/locale/locale-archive
-$ file -d /run/current-system/sw/lib/locale
-/run/current-system/sw/lib/locale: symbolic link to /nix/store/cah17w88csqwgaicdkjs65w8g0ss3yq1-glibc-locales-2.27/lib/locale
-````
+> Is there a way to only downgrade your firmware, but keep the other updates?
 
-While this solves the problem for me, I'm not sure if this is enough to close the issue, since the problem persists for users wanting to use the 18.03 and 18.09 channel at the same time.
+I can work around this by keeping a local copy of nixpkgs. But I don't know enough about firmware loading on linux to figure out how to fix this.
+Currently a stable version of NixOS broke hardware compatibility, so the responsible commits should be reverted.
+If that reintroduces an issue (apparently with amdgpu?) then we need to figure out another solution for that one. From what I've read on #52430 that seems to have been caused by a kernel update, which probably should be reverted, so we can get back to a version that has no software in a completely broken status.
+
+Then we can go about actually fixing the issues as the current state basically means that stable is broken.
