@@ -1,24 +1,44 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python{2,3}Packages.pytest-repeat: fix build
-Date: Fri, 04 Jan 2019 01:04:57 +0000
-Message-ID: <53360.c451327426@nixpkgs.nixlore.dev>
-In-Reply-To: <53360@nixpkgs.nixlore.dev>
-References: <53360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/nsd: Don't override bind via nixpkgs.config
+Date: Fri, 04 Jan 2019 01:06:07 +0000
+Message-ID: <53365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53360#issuecomment-451327426
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53365
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks a lot for the hint! I guess I missed that since the patch with the previous hash was already in my local store after obtaining the sha sum via `nix-prefetch-url`. I should switch back to simply altering the hash and using the hash, the broken `nix-build` provides me then smile
+When generating values for the `services.nsd.zones` attribute using values from `pkgs`, we'll run into an infinite recursion because the `nsd` module has a condition on the top-level definition of `nixpkgs.config`.
 
-I've had that happen so much that I just have a `sha256` snippet in my text editor like
+While it would work to push the definition a few levels down, it will still only work if we don't use bind tools for generating zones.
+
+As far as I could see, Python support for BIND seems to be only needed for the `dnssec-*` tools, so instead of using `nixpkgs.config`, we now directly override `pkgs.bind` instead of globally in `nixpkgs`.
+
+To illustrate the problem with a small test case, instantiating the following Nix expression from the `nixpkgs` source root will cause the mentioned infinite recursion:
+
+```nix
+(import ./nixos {
+  configuration = { lib, pkgs, ... }: {
+    services.nsd.enable = true;
+    services.nsd.zones = import (pkgs.writeText "foo.nix" ''
+      { "foo.".data = "xyz";
+        "foo.".dnssec = true;
+      }
+    '');
+  };
+}).vm
 ```
-"sha256": {
-  "prefix": "sha256",
-  "body": "sha256 = \"${0:0000000000000000000000000000000000000000000000000000}\";",
-  "description": "sha256"
-}
-```
+
+With this change, generating zones via import-from-derivation is now possible again.
+
+___
+
+@pngwjpgh: Can you please check whether DNSSEC still works after this?
+
+Cc: @hrdinka
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53365
+base-commit: e753bc125f23225b1fb26ab7f4819d273bf2ed49
