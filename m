@@ -1,40 +1,36 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nnn: remove readline, not used since 1.9
-Date: Fri, 04 Jan 2019 02:38:40 +0000
-Message-ID: <53373.patch.6a0bff977a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nnn: install shell completions
+Date: Fri, 04 Jan 2019 02:38:41 +0000
+Message-ID: <53373.patch.e07488d2a0fe@nixpkgs.nixlore.dev>
 In-Reply-To: <53373@nixpkgs.nixlore.dev>
 References: <53373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53373/commits/6a0bff977a6b2052d3ce37cb3ea3858d5f69c6c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53373/commits/e07488d2a0feb8e29e09249b9b885e56f29e5c2c
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/nnn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/nnn/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-index 1c1fd292e5d9..34a365ab67f1 100644
+index 34a365ab67f1..9eb5382cde9f 100644
 --- a/pkgs/applications/misc/nnn/default.nix
 +++ b/pkgs/applications/misc/nnn/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, pkgconfig, ncurses, readline, conf ? null }:
-+{ stdenv, fetchFromGitHub, pkgconfig, ncurses, conf ? null }:
+@@ -21,6 +21,13 @@ stdenv.mkDerivation rec {
  
- with stdenv.lib;
+   makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
  
-@@ -17,9 +17,9 @@ stdenv.mkDerivation rec {
-   preBuild = optionalString (conf!=null) "cp ${configFile} nnn.h";
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ ncurses readline ];
-+  buildInputs = [ ncurses ];
- 
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  makeFlags = [ "DESTDIR=${placeholder "out"}" "PREFIX=" ];
- 
++  # shell completions
++  postInstall = ''
++    install -Dm555 scripts/auto-completion/bash/nnn-completion.bash $out/share/bash-completion/completions/nnn.bash
++    install -Dm555 scripts/auto-completion/zsh/_nnn -t $out/share/zsh/site-functions
++    install -Dm555 scripts/auto-completion/fish/nnn.fish -t $out/share/fish/vendor_completions.d
++  '';
++
    meta = {
      description = "Small ncurses-based file browser forked from noice";
+     homepage = https://github.com/jarun/nnn;
