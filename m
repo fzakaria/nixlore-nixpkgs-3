@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkase" <bkase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.6.2 -> 1.6.3
-Date: Fri, 04 Jan 2019 23:45:06 +0000
-Message-ID: <53420.c451602390@nixpkgs.nixlore.dev>
-In-Reply-To: <53420@nixpkgs.nixlore.dev>
-References: <53420@nixpkgs.nixlore.dev>
+Subject: Re: dconf-0.30.1.drv fails to build with linker error on macOS
+Date: Fri, 04 Jan 2019 23:58:40 +0000
+Message-ID: <53307.c451604512@nixpkgs.nixlore.dev>
+In-Reply-To: <53307@nixpkgs.nixlore.dev>
+References: <53307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53420#issuecomment-451602390
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53307#issuecomment-451604512
+X-GitHub-Login: bkase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build nixosTests.gitea
+Does anyone have a good workaround for this (without needing a custom nixpkgs)?
