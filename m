@@ -1,37 +1,41 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.Kajiki: fix build
-Date: Fri, 04 Jan 2019 00:11:20 +0000
-Message-ID: <53362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.Kajiki: fix build
+Date: Fri, 04 Jan 2019 00:11:21 +0000
+Message-ID: <53362.patch.577a030f875c@nixpkgs.nixlore.dev>
+In-Reply-To: <53362@nixpkgs.nixlore.dev>
+References: <53362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53362/commits/577a030f875c7a273955f8793dd7d16fcdaedccd
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The test suite broke as `nose` wasn't supplied as check input.
 
 See also https://hydra.nixos.org/build/86294591
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/kajiki/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53362
-base-commit: e753bc125f23225b1fb26ab7f4819d273bf2ed49
+diff --git a/pkgs/development/python-modules/kajiki/default.nix b/pkgs/development/python-modules/kajiki/default.nix
+index e9164d8bcf6e..ba71e03ce991 100644
+--- a/pkgs/development/python-modules/kajiki/default.nix
++++ b/pkgs/development/python-modules/kajiki/default.nix
+@@ -4,6 +4,7 @@
+ , Babel
+ , pytz
+ , nine
++, nose
+ }:
+ 
+ buildPythonPackage rec {
+@@ -16,6 +17,7 @@ buildPythonPackage rec {
+   };
+ 
+   propagatedBuildInputs = [ Babel pytz nine ];
++  checkInputs = [ nose ];
+ 
+   meta = with stdenv.lib; {
+     description = "Kajiki provides fast well-formed XML templates";
