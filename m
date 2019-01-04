@@ -1,48 +1,35 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "tathougies" <tathougies@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: edbrowse fails to build
-Date: Fri, 04 Jan 2019 22:55:17 +0000
-Message-ID: <53426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/tcl: Allow cross-compilation
+Date: Fri, 04 Jan 2019 23:07:20 +0000
+Message-ID: <53427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53426
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53427
+X-GitHub-Login: tathougies
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`edbrowse` fails to build with the following error:
-```
-gcc -DEDBROWSE_ON_LINUX -Wall   -c -o http.o http.c
-http.c: In function ‘ebcurl_setError’:
-http.c:1558:2: error: duplicate case value
-  case CURLE_SSL_CACERT:
-  ^~~~
-http.c:1557:2: note: previously used here
-  case CURLE_PEER_FAILED_VERIFICATION:
-  ^~~~
-make: *** [<builtin>: http.o] Error 1
-```
-The two constants have the same value and are the same branch in the switch.
+TCL needs some environment variables to cross-compile successfully
 
-### Steps to reproduce
+###### Things done
 
-`nix-build -p edbrowse` fails on my current channel, or you can use `nix-build -E 'let nixpkgs = import (builtins.fetchTarball { url = "https://github.com/NixOS/nixpkgs/archive/487cbfc5634e1f89eb4a72df9ce8e425a0c999f6.tar.gz"; sha256 = "1vw710y1g5b18xjiqhlc2pi3czr1b6zm8cqbigkqz9kxpqmb5awf"; }) {}; in nixpkgs.pkgs.edbrowse'`
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 4.18.0-13-generic, Ubuntu, 18.10 (Cosmic Cuttlefish)`
- - multi-user?: `no`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(endgame): `"nixpkgs-19.03pre164964.b0f40b78513"`
- - nixpkgs: `/home/endgame/.nix-defexpr/channels/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53426
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53427
+base-commit: 487cbfc5634e1f89eb4a72df9ce8e425a0c999f6
