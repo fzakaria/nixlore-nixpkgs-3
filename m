@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed: 1.14.2 -> 1.15
-Date: Fri, 04 Jan 2019 19:19:58 +0000
-Message-ID: <53410.closed.1546629598@nixpkgs.nixlore.dev>
-In-Reply-To: <53410@nixpkgs.nixlore.dev>
-References: <53410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: update CRAN and BIOC package sets
+Date: Fri, 04 Jan 2019 19:44:17 +0000
+Message-ID: <53414.c451548296@nixpkgs.nixlore.dev>
+In-Reply-To: <53414@nixpkgs.nixlore.dev>
+References: <53414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53410
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53414#issuecomment-451548296
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged to `r-updates` in https://github.com/peti/nixpkgs/commit/2ada4665806503c29f448f7de6a66332cbe5db0a. Test builds are running at https://hydra.nixos.org/jobset/nixpkgs/r-updates.
