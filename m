@@ -1,15 +1,26 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python37Packages.django_redis: 4.9.1 -> 4.10.0
-Date: Fri, 04 Jan 2019 22:37:50 +0000
-Message-ID: <53203.c451589745@nixpkgs.nixlore.dev>
-In-Reply-To: <53203@nixpkgs.nixlore.dev>
-References: <53203@nixpkgs.nixlore.dev>
+Subject: Re: `git-annex` has a wrong idea about `cp` on darwin
+Date: Fri, 04 Jan 2019 22:37:59 +0000
+Message-ID: <53423.c451589769@nixpkgs.nixlore.dev>
+In-Reply-To: <53423@nixpkgs.nixlore.dev>
+References: <53423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53203#issuecomment-451589745
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53423#issuecomment-451589769
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python27Packages.django_redis
+For searchability, a typical error would be:
+
+```
+$ git annex unannex filename
+unannex filename cp: illegal option -- -
+usage: cp [-R [-H | -L | -P]] [-fi | -n] [-apvXc] source_file target_file
+       cp [-R [-H | -L | -P]] [-fi | -n] [-apvXc] source_file ... target_directory
+
+git-annex: filename: getFileStatus: does not exist (No such file or directory)
+failed
+git-annex: unannex: 1 failed
+```
