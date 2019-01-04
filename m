@@ -1,12 +1,12 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] libuv: 1.23.0 -> 1.23.1 (#47763)
-Date: Fri, 04 Jan 2019 03:13:51 +0000
-Message-ID: <53375.patch.1515377c2f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] libuv: 1.23.1 -> 1.23.2
+Date: Fri, 04 Jan 2019 03:13:52 +0000
+Message-ID: <53375.patch.692c5df6b2f7@nixpkgs.nixlore.dev>
 In-Reply-To: <53375@nixpkgs.nixlore.dev>
 References: <53375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53375/commits/1515377c2f48bd85e899a039a1814f8152266bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53375/commits/692c5df6b2f786a124b2dde8cef12a6f48a58199
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,29 +17,29 @@ https://github.com/ryantm/nixpkgs-update tools. This update was made
 based on information from
 https://repology.org/metapackage/libuv/versions
 
-(cherry picked from commit ef93155f60284e7cd694ded81bd15f07997575bc)
+(cherry picked from commit 1699401625819acd2864374b9e2a7c55d25947be)
 ---
  pkgs/development/libraries/libuv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 9ee934cd78bb..f26faed80d2e 100644
+index f26faed80d2e..742918a9cbbf 100644
 --- a/pkgs/development/libraries/libuv/default.nix
 +++ b/pkgs/development/libraries/libuv/default.nix
 @@ -1,14 +1,14 @@
  { stdenv, lib, fetchpatch, fetchFromGitHub, autoconf, automake, libtool, pkgconfig }:
  
  stdenv.mkDerivation rec {
--  version = "1.23.0";
-+  version = "1.23.1";
+-  version = "1.23.1";
++  version = "1.23.2";
    name = "libuv-${version}";
  
    src = fetchFromGitHub {
      owner = "libuv";
      repo = "libuv";
      rev = "v${version}";
--    sha256 = "1yfx99f7qnq3qvcgbnih27dgwfg6c51xw6n6n2c3c1wb3mh95im0";
-+    sha256 = "14h8dcyx81sbckbgmqhagncyz8s6z6qzpx0fy8p79whq5hb3f4jg";
+-    sha256 = "14h8dcyx81sbckbgmqhagncyz8s6z6qzpx0fy8p79whq5hb3f4jg";
++    sha256 = "1xfggj0mbbshj7zyccnfw7wyk42qfg4ng3l4aslw014mg8gaskv7";
    };
  
    patches = [
