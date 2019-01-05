@@ -1,27 +1,27 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Sat, 05 Jan 2019 10:47:38 +0000
-Message-ID: <53422.rc245474150@nixpkgs.nixlore.dev>
-In-Reply-To: <53422.rc245455860@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev> <53422.rc245455860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] uboot: add RockPro64 support, fix Rock64 build, misc related changes
+Date: Sat, 05 Jan 2019 10:51:29 +0000
+Message-ID: <53170.rc245474225@nixpkgs.nixlore.dev>
+In-Reply-To: <53170.patch.404773e33673@nixpkgs.nixlore.dev>
+References: <53170@nixpkgs.nixlore.dev> <53170.patch.404773e33673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245474150
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#discussion_r245474225
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/misc/uboot/rockpro64.nix b/pkgs/misc/uboot/rockpro64.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +
-> +  checkPhase = ''
-> +    export PYTHONPATH=$out/${pythonPackages.python.sitePackages}:$PYTHONPATH
-> +    HOME=$(mktemp -d) ${pythonPackages.python.interpreter} setup.py test
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Python bindings for the snappy google library";
+> +  rkbin = fetchFromGitHub {
+> +    owner = "ayufan-rock64";
+> +    repo = "rkbin";
+> +    rev = "af17d09dee19b41f4f01e1722eaf6911fb296245";
+> +    sha256 = "189f7h6wj2yrcc5ga103jnyysykf9j3j9p1vcy7791bxwxqxnggf";
+> +  };
+> +in buildUBoot rec {
+> +  name = "uboot-${defconfig}-${version}";
 
-When using the fetchFromGitHub the homepage is automatically added. Since I now switch to pypi I added it.
+pname = "uboot-${defconfig}";
