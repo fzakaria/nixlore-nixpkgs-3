@@ -1,32 +1,27 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPython*: enable strictDeps
-Date: Sat, 05 Jan 2019 12:34:04 +0000
-Message-ID: <53445.patch.0bbe59fc55e6@nixpkgs.nixlore.dev>
-In-Reply-To: <53445@nixpkgs.nixlore.dev>
-References: <53445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
+Date: Sat, 05 Jan 2019 12:49:51 +0000
+Message-ID: <53261.rc245476986@nixpkgs.nixlore.dev>
+In-Reply-To: <53261.rc244908357@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev> <53261.rc244908357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53445/commits/0bbe59fc55e6edaf7d142f189c9938915e107819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#discussion_r245476986
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/mk-python-derivation.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/office/ledger-autosync/default.nix b/pkgs/applications/office/ledger-autosync/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    sha256 = "603d768c2b56c0238ee0abc9fb54ffb7cfac7573ffc484db3d94e211e9cf5453";
+> +  };
+> +  name = "ledger-autosync";
+> +  propagatedBuildInputs = with python3Packages ;
+> +   [ asn1crypto beautifulsoup4 cffi cryptography entrypoints fuzzywuzzy idna jeepney
+> +     keyring lxml mock nose ofxclient ofxhome ofxparse pbr pycparser secretstorage six ];
+> +
+> +  doCheck = false; # Checks require ledger as a python package
 
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 4951ae4499f8..4142cb922f7f 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -87,6 +87,9 @@ let self = toPythonModule (python.stdenv.mkDerivation (builtins.removeAttrs attr
-   # Propagate python and setuptools. We should stop propagating setuptools.
-   propagatedBuildInputs = propagatedBuildInputs ++ [ python setuptools ];
- 
-+  # Enabled to detect some (native)BuildInputs mistakes
-+  strictDeps = true;
-+
-   # Python packages don't have a checkPhase, only an installCheckPhase
-   doCheck = false;
-   doInstallCheck = doCheck;
+yes. Wouldn't hurt adding we can't add `ledger` as python package because python3 bindings don't exist
