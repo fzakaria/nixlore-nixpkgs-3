@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: make checkInputs native
-Date: Sat, 05 Jan 2019 16:45:54 +0000
-Message-ID: <53440.c451670500@nixpkgs.nixlore.dev>
-In-Reply-To: <53440@nixpkgs.nixlore.dev>
-References: <53440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.vlc: 3.0.4 -> 3.0.5
+Date: Sat, 05 Jan 2019 16:47:41 +0000
+Message-ID: <53164.c451670662@nixpkgs.nixlore.dev>
+In-Reply-To: <53164@nixpkgs.nixlore.dev>
+References: <53164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53440#issuecomment-451670500
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53164#issuecomment-451670662
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mmm libraries/modules/whatever should generally be `buildInputs` so I don't think you want that stdenv change. I think this points to some other issue. Hopefully I can investigate.
+Failure of obs-studio looks unrelated, let's try again
+@GrahamcOfBorg build obs-studio obs-linuxbrowser
