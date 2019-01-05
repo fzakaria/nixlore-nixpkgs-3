@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "bkase" <bkase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [18.09] gitea: 1.6.2 -> 1.6.3
-Date: Sat, 05 Jan 2019 00:53:16 +0000
-Message-ID: <53430.c451611857@nixpkgs.nixlore.dev>
-In-Reply-To: <53430@nixpkgs.nixlore.dev>
-References: <53430@nixpkgs.nixlore.dev>
+Subject: Re: dconf-0.30.1.drv fails to build with linker error on macOS
+Date: Sat, 05 Jan 2019 01:07:58 +0000
+Message-ID: <53307.c451613593@nixpkgs.nixlore.dev>
+In-Reply-To: <53307@nixpkgs.nixlore.dev>
+References: <53307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53430#issuecomment-451611857
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53307#issuecomment-451613593
+X-GitHub-Login: bkase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test gitea
+This was a dependency of vim_configurable for me, I worked around it by turning off guiSupport as shown here: https://github.com/LnL7/nix-darwin/blob/master/modules/examples/lnl.nix#L404
