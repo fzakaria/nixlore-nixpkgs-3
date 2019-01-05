@@ -1,25 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scribus: Add an icon
-Date: Sat, 05 Jan 2019 23:21:07 +0000
-Message-ID: <53456.rc245491555@nixpkgs.nixlore.dev>
-In-Reply-To: <53456.patch.d314a705152a@nixpkgs.nixlore.dev>
-References: <53456@nixpkgs.nixlore.dev> <53456.patch.d314a705152a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbladeRF: 2.0.2 -> 2.2.0
+Date: Sat, 05 Jan 2019 23:29:02 +0000
+Message-ID: <53469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53456#discussion_r245491555
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53469
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -1,8 +1,9 @@
->  { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
->  , libart_lgpl, qt4, python2, cups, fontconfig, libjpeg
-> -, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
-> +, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake, imagemagick }:
->  
->  let
-> +  icon = ./icon.svg;
+###### Motivation for this change
+Skipped by the latest auto update
 
-Can we download this from somewhere? Ideally it would be included in the the src
+###### Things done
+Removed patch: The OSX patch is now included in latest version
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53469
+base-commit: 9211bcc7eaf9a0ba25e55eae6a5dad8bab3029ab
