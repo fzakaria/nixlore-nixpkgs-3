@@ -1,33 +1,116 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openblas: fix cross-compilation
-Date: Sat, 05 Jan 2019 13:40:33 +0000
-Message-ID: <53450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: fix cross-compilation
+Date: Sat, 05 Jan 2019 13:40:34 +0000
+Message-ID: <53450.patch.3f1b52329083@nixpkgs.nixlore.dev>
+In-Reply-To: <53450@nixpkgs.nixlore.dev>
+References: <53450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53450/commits/3f1b523290836182052e692698b6472f144232c1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../science/math/openblas/default.nix         | 29 ++++++++++---------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53450
-base-commit: a4faf59aa131b9ab76c507d0158d4314815220e3
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 120fa25090a4..e4c05896125e 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -3,6 +3,7 @@
+ # pointer width, but some expect to use 32-bit integers always
+ # (for compatibility with reference BLAS).
+ , blas64 ? null
++, buildPackages
+ }:
+ 
+ with stdenv.lib;
+@@ -16,7 +17,6 @@ let
+       BINARY = "32";
+       TARGET = "ARMV6";
+       DYNAMIC_ARCH = "0";
+-      CC = "gcc";
+       USE_OPENMP = "1";
+     };
+ 
+@@ -24,7 +24,6 @@ let
+       BINARY = "32";
+       TARGET = "ARMV7";
+       DYNAMIC_ARCH = "0";
+-      CC = "gcc";
+       USE_OPENMP = "1";
+     };
+ 
+@@ -32,7 +31,6 @@ let
+       BINARY = "64";
+       TARGET = "ARMV8";
+       DYNAMIC_ARCH = "1";
+-      CC = "gcc";
+       USE_OPENMP = "1";
+     };
+ 
+@@ -40,7 +38,6 @@ let
+       BINARY = "32";
+       TARGET = "P2";
+       DYNAMIC_ARCH = "1";
+-      CC = "gcc";
+       USE_OPENMP = "1";
+     };
+ 
+@@ -48,9 +45,6 @@ let
+       BINARY = "64";
+       TARGET = "ATHLON";
+       DYNAMIC_ARCH = "1";
+-      # Note that clang is available through the stdenv on OSX and
+-      # thus is not an explicit dependency.
+-      CC = "clang";
+       USE_OPENMP = "0";
+       MACOSX_DEPLOYMENT_TARGET = "10.7";
+     };
+@@ -59,7 +53,6 @@ let
+       BINARY = "64";
+       TARGET = "ATHLON";
+       DYNAMIC_ARCH = "1";
+-      CC = "gcc";
+       USE_OPENMP = "1";
+     };
+   };
+@@ -113,21 +106,29 @@ stdenv.mkDerivation rec {
+     "relro" "bindnow"
+   ];
+ 
+-  nativeBuildInputs =
+-    [gfortran perl which]
+-    ++ optionals stdenv.isDarwin [coreutils];
++  nativeBuildInputs = [
++    perl
++    which
++    buildPackages.gfortran
++    buildPackages.stdenv.cc
++  ] ++ optionals stdenv.isDarwin [
++    coreutils
++  ];
+ 
+   makeFlags =
+     [
+-      "FC=gfortran"
++      "FC=${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) stdenv.cc.targetPrefix}gfortran"
++      "CC=${optionalString (stdenv.hostPlatform != stdenv.buildPlatform) stdenv.cc.targetPrefix}cc"
+       ''PREFIX="''$(out)"''
+       "NUM_THREADS=64"
+       "INTERFACE64=${if blas64 then "1" else "0"}"
+       "NO_STATIC=1"
+-    ] ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "musl") "NO_AFFINITY=1"
++    ]
++    ++ stdenv.lib.optional (stdenv.hostPlatform.libc == "musl") "NO_AFFINITY=1"
++    ++ stdenv.lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [ "NO_BINARY_MODE=1" "HOSTCC=cc" "CROSS=1" ]
+     ++ mapAttrsToList (var: val: var + "=" + val) config;
+ 
+-  doCheck = true;
++  doCheck = stdenv.hostPlatform != stdenv.buildPlatform;
+   checkTarget = "tests";
+ 
+   postInstall = ''
