@@ -1,23 +1,37 @@
-From: "msteen" <msteen@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Sat, 05 Jan 2019 13:28:12 +0000
-Message-ID: <53300.rc245477972@nixpkgs.nixlore.dev>
-In-Reply-To: <53300.rc245477533@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev> <53300.rc245477533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] patchutils: various fixes
+Date: Sat, 05 Jan 2019 13:29:16 +0000
+Message-ID: <53449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245477972
-X-GitHub-Login: msteen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20805,7 +20805,9 @@ in
->  
->    openmw-tes3mp = libsForQt5.callPackage ../games/openmw/tes3mp.nix { };
->  
-> -  openra = callPackage ../games/openra { lua = lua5_1; };
-> +  inherit (import ../games/openra/builds.nix pkgs) buildOpenRAEngine buildOpenRAMod openra-engines openra-mods;
+###### Motivation for this change
 
-Please elaborate. I can only guess at what you mean. Do you mean `buildOpenRAEngine` and `buildOpenRAMod` should not go in the `pkgs` namespace? Do you mean they all should go in like an `openra` namespace? I would argue `openra` should keep pointing to the stable release of the OpenRA engine.
+Some of the patchutils scripts weren't working because the perl-shebang wasn't generated properly. When that was fixed, they still didn't work because they depended on each other.
+
+This fixes those issues by adding perl to build inputs and wrapping the scripts with `PATH`. While at it, I also update patchutils to the latest version which makes the patch unnecessary and fixed the tests.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53449
+base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
