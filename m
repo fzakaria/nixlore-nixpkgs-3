@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.6.2 -> 1.6.3
-Date: Sat, 05 Jan 2019 00:38:41 +0000
-Message-ID: <53420.merged.1546648721@nixpkgs.nixlore.dev>
-In-Reply-To: <53420@nixpkgs.nixlore.dev>
-References: <53420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fwupd: 1.2.1 -> 1.2.3
+Date: Sat, 05 Jan 2019 00:39:20 +0000
+Message-ID: <53425.c451610342@nixpkgs.nixlore.dev>
+In-Reply-To: <53425@nixpkgs.nixlore.dev>
+References: <53425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53420
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53425#issuecomment-451610342
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eeb35be95dd6cd5d35946a6191e9b9b48703dd00.
+`MetadataURI` key in `fwupd/remotes.d/fwupd-tests.conf` points to wrong path (`out` output instead of `installedTests`) but fixing it will probably cause a cycle.
