@@ -1,17 +1,33 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Huge font size in Anki 2.1
-Date: Sat, 05 Jan 2019 22:36:33 +0000
-Message-ID: <53464.c451697582@nixpkgs.nixlore.dev>
-In-Reply-To: <53464@nixpkgs.nixlore.dev>
-References: <53464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] client-ip-echo: 0.1.0.3 -> 0.1.0.4
+Date: Sat, 05 Jan 2019 22:43:53 +0000
+Message-ID: <53467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53464#issuecomment-451697582
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53467
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![About window](https://user-images.githubusercontent.com/101816/50729920-99f51400-1142-11e9-8057-668c8e5956d7.png)
+###### Motivation for this change
 
-![Browse window](https://user-images.githubusercontent.com/101816/50729926-b42ef200-1142-11e9-863c-f0607a0e3cc5.png)
+needed for GHC 8.6.3 compatibility
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53467
+base-commit: e7551acb7b70862561d7c3a6d9ad6408fc0cbfe7
