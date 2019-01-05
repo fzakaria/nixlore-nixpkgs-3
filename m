@@ -1,33 +1,33 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: friday: jailbreak
-Date: Sat, 05 Jan 2019 04:11:47 +0000
-Message-ID: <53432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.friday: jailbreak
+Date: Sat, 05 Jan 2019 04:11:48 +0000
+Message-ID: <53432.patch.8358ffc70810@nixpkgs.nixlore.dev>
+In-Reply-To: <53432@nixpkgs.nixlore.dev>
+References: <53432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53432/commits/8358ffc7081091c52a39bd468c39658f0f336c6c
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-broken by recent haskell updates
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/53432
-base-commit: 5ec91bac2f58d96528d6afbbb05a788ac40d2768
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7bd540c8578e..c55ddf833d7b 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -520,6 +520,10 @@ self: super: {
+   # generic-deriving bound is too tight
+   aeson = doJailbreak super.aeson;
+ 
++  # containers >=0.4 && <0.6 is too tight
++  # https://github.com/RaphaelJ/friday/issues/34
++  friday = doJailbreak super.friday;
++
+   # Won't compile with recent versions of QuickCheck.
+   inilist = dontCheck super.inilist;
+   MissingH = dontCheck super.MissingH;
