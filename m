@@ -1,32 +1,21 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/version: add LOGO to /etc/os-release
-Date: Sat, 05 Jan 2019 17:29:12 +0000
-Message-ID: <53435.rc245483441@nixpkgs.nixlore.dev>
-In-Reply-To: <53435.rc245479505@nixpkgs.nixlore.dev>
-References: <53435@nixpkgs.nixlore.dev> <53435.rc245479505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Sat, 05 Jan 2019 17:31:24 +0000
+Message-ID: <53300.rc245483505@nixpkgs.nixlore.dev>
+In-Reply-To: <53300.rc245074419@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev> <53300.rc245074419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53435#discussion_r245483441
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#discussion_r245483505
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -93,6 +93,7 @@ in
->          VERSION_CODENAME=${toLower cfg.codeName}
->          VERSION_ID="${cfg.version}"
->          PRETTY_NAME="NixOS ${cfg.version} (${cfg.codeName})"
-> +        LOGO="nix-snowflake"
+> diff --git a/pkgs/games/openra/mods.nix b/pkgs/games/openra/mods.nix
+> @@ -0,0 +1,246 @@
+> +{ buildOpenRAMod, fetchFromGitHub, extraPostFetch }:
+> +
+> +{
 
-Yes, you can verify the name of the icon used here:
-
-```
- $ ls /run/current-system/sw/share/icons/hicolor/*/apps/nix-snowflake.*
-```
-
-Or this way
-
-```
-$ nix-shell -p nixos-icons --run 'find $buildInputs'
-```
+`recurseIntoAttrs` is needed for `nix-env` and Hydra to find the derivations
