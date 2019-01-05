@@ -1,10 +1,12 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: make checkInputs native
-Date: Sat, 05 Jan 2019 09:58:54 +0000
-Message-ID: <53440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: make checkInputs native
+Date: Sat, 05 Jan 2019 09:58:55 +0000
+Message-ID: <53440.patch.022d2af2e61d@nixpkgs.nixlore.dev>
+In-Reply-To: <53440@nixpkgs.nixlore.dev>
+References: <53440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53440/commits/022d2af2e61d5b0547cf8174f260bf486ba48f55
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,23 +17,44 @@ the checkInputs native.
 
 This signicantly improves the situation of Python packages when enabling
 strictDeps.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/stdenv.xml                          | 2 +-
+ pkgs/stdenv/generic/make-derivation.nix | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53440
-base-commit: 60a3973a55f0574bf3f11303cb1dbc20a8bb6d70
+diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+index 564471bbbbc6..dbee08cf24c5 100644
+--- a/doc/stdenv.xml
++++ b/doc/stdenv.xml
+@@ -1798,7 +1798,7 @@ set debug-file-directory ~/.nix-profile/lib/debug
+      <listitem>
+       <para>
+        A list of dependencies used by the phase. This gets included in
+-       <varname>buildInputs</varname> when <varname>doInstallCheck</varname> is
++       <varname>nativeBuildInputs</varname> when <varname>doInstallCheck</varname> is
+        set.
+       </para>
+      </listitem>
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index f3c4afb613e6..88808a7b3f90 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -125,14 +125,14 @@ rec {
+           (map (drv: drv.__spliced.buildBuild or drv) depsBuildBuild)
+           (map (drv: drv.nativeDrv or drv) nativeBuildInputs
+              ++ lib.optional separateDebugInfo' ../../build-support/setup-hooks/separate-debug-info.sh
+-             ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh)
++             ++ lib.optional stdenv.hostPlatform.isWindows ../../build-support/setup-hooks/win-dll-link.sh
++             ++ lib.optionals doCheck checkInputs
++             ++ lib.optionals doInstallCheck' installCheckInputs)
+           (map (drv: drv.__spliced.buildTarget or drv) depsBuildTarget)
+         ]
+         [
+           (map (drv: drv.__spliced.hostHost or drv) depsHostHost)
+-          (map (drv: drv.crossDrv or drv) (buildInputs
+-             ++ lib.optionals doCheck checkInputs
+-             ++ lib.optionals doInstallCheck' installCheckInputs))
++          (map (drv: drv.crossDrv or drv) buildInputs)
+         ]
+         [
+           (map (drv: drv.__spliced.targetTarget or drv) depsTargetTarget)
