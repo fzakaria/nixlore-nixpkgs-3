@@ -1,12 +1,12 @@
 From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nginx: if root is in Nix store, use path's hash as ETag
-Date: Sat, 05 Jan 2019 10:04:11 +0000
-Message-ID: <48337.rc245473202@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jan 2019 10:10:35 +0000
+Message-ID: <48337.rc245473341@nixpkgs.nixlore.dev>
 In-Reply-To: <48337.patch.1f24685d93e9@nixpkgs.nixlore.dev>
 References: <48337@nixpkgs.nixlore.dev> <48337.patch.1f24685d93e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#discussion_r245473202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48337#discussion_r245473341
 X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/http/nginx/nix-etag-1.15.4.patch b/pkgs/servers/http/nginx/nix-etag-1.15.4.patch
 > @@ -0,0 +1,90 @@
 > [...]
-> ++        }
+> ++    #define NIX_STORE_LEN ngx_strlen(NIX_STORE_DIR)
 > ++
-> ++        etag->value.len = ngx_sprintf(etag->value.data, "\"%xT-%xO\"",
-> ++                                      r->headers_out.last_modified_time,
-> ++                                      r->headers_out.content_length_n)
-> ++                          - etag->value.data;
-> ++    }
-> +
+> ++    if (r->headers_out.last_modified_time == 1
+> ++        && !ngx_strncmp(real, NIX_STORE_DIR, NIX_STORE_LEN)
+> ++        && real[NIX_STORE_LEN] == '/'
+> ++        && real[NIX_STORE_LEN + 1] != '\0')
+> ++    {
+> ++         ptr1 = real + NIX_STORE_LEN;
 
-Probably add `ngx_free(real)` here, so we don't introduce a memleak.
+Nitpick: Indentation.
