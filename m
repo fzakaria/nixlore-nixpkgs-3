@@ -1,15 +1,35 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] ktouch: init at 18.12.0
-Date: Sat, 05 Jan 2019 19:30:54 +0000
-Message-ID: <53256.c451684132@nixpkgs.nixlore.dev>
-In-Reply-To: <53256@nixpkgs.nixlore.dev>
-References: <53256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gllvm: 1.2.2 -> 1.2.3
+Date: Sat, 05 Jan 2019 19:40:01 +0000
+Message-ID: <53459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53256#issuecomment-451684132
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53459
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just rebased this onto latest master. As long as I am not supposed to somehow fix these Qt/QML quirks of the package needing to be installed into a profile, I'd deem this **PR ready for review and merge**.
+https://github.com/SRI-CSL/gllvm/releases/tag/v1.2.3
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53459
+base-commit: d637039acfae15295e288a55a73741b4561ef300
