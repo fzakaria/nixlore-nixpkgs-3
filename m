@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix fetchFromGitLab to use repository archive downloads
-Date: Sat, 05 Jan 2019 23:48:15 +0000
-Message-ID: <53073.c451702239@nixpkgs.nixlore.dev>
-In-Reply-To: <53073@nixpkgs.nixlore.dev>
-References: <53073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-qt: wrap in separate derivation
+Date: Sat, 05 Jan 2019 23:49:23 +0000
+Message-ID: <53447.rc245492041@nixpkgs.nixlore.dev>
+In-Reply-To: <53447.rc245485900@nixpkgs.nixlore.dev>
+References: <53447@nixpkgs.nixlore.dev> <53447.rc245485900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53073#issuecomment-451702239
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53447#discussion_r245492041
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any way we could use the `mirror://` or whatever it is to try both? Git Lab is notoriously buggy, and both have been broken at times.
+> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
+> @@ -1,62 +1,74 @@
+> [...]
+> +
+> +    enableParallelBuilding = true;
+> +
+> +    preCheck = ''
+> +      # The GUI tests don't work, retry when
+> +      # https://github.com/NixOS/nixpkgs/pull/44047 is resolved.
+> +      sed -i ../test/CMakeLists.txt \
+> +        -e '/^add_xtest_gui/d'
+
+Interesting, that suggests it's unlikely to work even with #44047, since it requires not just QT plugins but a full X display.
