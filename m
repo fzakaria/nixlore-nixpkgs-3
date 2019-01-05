@@ -1,49 +1,36 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] thunderbird: 60.3.3 -> 60.4.0
-Date: Sat, 05 Jan 2019 06:17:11 +0000
-Message-ID: <53437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thunderbird: 60.3.3 -> 60.4.0
+Date: Sat, 05 Jan 2019 06:17:12 +0000
+Message-ID: <53437.patch.8fcc37556a96@nixpkgs.nixlore.dev>
+In-Reply-To: <53437@nixpkgs.nixlore.dev>
+References: <53437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53437/commits/8fcc37556a96e3e186cc7ec517fd76e743228a51
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-NOTE: `thunderbird-bin` is broken in my environment. If you cannot run it, please merge only `thunderbird` package.
-
-- bugfixes and other updates
-
-https://www.thunderbird.net/en-US/thunderbird/60.4.0/releasenotes/
-
-Running `thunderbird-bin` results in the following error:
-```
-ExceptionHandler::GenerateDump cloned child 25218
-ExceptionHandler::SendContinueSignalToChild sent continue signal to child
-ExceptionHandler::WaitForContinueSignal waiting for continue signal...
-```
-Adding `libxcb`, `ibXcursor`, and `libXi` doesn't help.  It doesn't work with a fresh profile. With `--headless` option, the error is not produced.
-
-The `thunderbird` package works fine.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53437
-base-commit: c620278b63b502492a5c6e5ae303988fd97a4da8
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index c048c2938a92..038e24de0313 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -24,11 +24,11 @@ let
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
+ in stdenv.mkDerivation rec {
+   name = "thunderbird-${version}";
+-  version = "60.3.3";
++  version = "60.4.0";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    sha512 = "04m6mgm4nfnq3nfkv0d1al5b7bw95kfcjpyd7aschqi6wnn21g8qacx42ynj89i5l9vc1jx8nz0wy266sy6x5iv9q585c6l6j9gvkrh";
++    sha512 = "0flg3j0bvgpyk4wbb8d17yl8rddww7q9m9n5brqx1jlj0vjk8lrf8awvxxhn5ssyhy2ys2sklnw75y35hnws3hijs8l9l8ahznfqjq8";
+   };
+ 
+   # from firefox, but without sound libraries
