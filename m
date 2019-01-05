@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimb: 3.1.0 -> 3.3.0
-Date: Sat, 05 Jan 2019 19:56:38 +0000
-Message-ID: <51232.c451685935@nixpkgs.nixlore.dev>
-In-Reply-To: <51232@nixpkgs.nixlore.dev>
-References: <51232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] afl-qemu: update to qemu 2.10.0, as specified by afl 2.52b
+Date: Sat, 05 Jan 2019 20:35:38 +0000
+Message-ID: <51398.c451688383@nixpkgs.nixlore.dev>
+In-Reply-To: <51398@nixpkgs.nixlore.dev>
+References: <51398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51232#issuecomment-451685935
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51398#issuecomment-451688383
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 look good?
+Works for me :+1:
