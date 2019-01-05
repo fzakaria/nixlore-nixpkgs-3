@@ -1,19 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Sat, 05 Jan 2019 17:50:12 +0000
-Message-ID: <53422.rc245483969@nixpkgs.nixlore.dev>
-In-Reply-To: <53422.rc245477569@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev> <53422.rc245477569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.9.8 -> 2.9.9
+Date: Sat, 05 Jan 2019 17:58:58 +0000
+Message-ID: <53348.merged.1546711138@nixpkgs.nixlore.dev>
+In-Reply-To: <53348@nixpkgs.nixlore.dev>
+References: <53348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245483969
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53348
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, buildPythonPackage, pythonPackages, fetchPypi, snappy }:
-
-Done
+Merged into staging as bce7888d468b374b54e2f62c8c0e72c9c5a06159.
