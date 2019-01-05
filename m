@@ -1,32 +1,30 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
-Date: Sat, 05 Jan 2019 21:46:30 +0000
-Message-ID: <53261.c451693212@nixpkgs.nixlore.dev>
-In-Reply-To: <53261@nixpkgs.nixlore.dev>
-References: <53261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
+Date: Sat, 05 Jan 2019 21:53:17 +0000
+Message-ID: <53422.rc245489712@nixpkgs.nixlore.dev>
+In-Reply-To: <53422@nixpkgs.nixlore.dev>
+References: <53422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#issuecomment-451693212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245489712
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked at the source code and they want either the `ledger` or `hledger` executables in PATH.
-So i think adding either of those to `propagatedBuildInputs` should suffice.
+> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  preCheck = ''
+> +    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Python bindings for the snappy google library";
+> +    homepage = "https://github.com/andrix/${pname}";
 
-Though I'm not sure if users would want both of them? I did notice that there's both `ledger-autosync` and `hledger-autosync` executables.
-
-Also I figured a way to get tests "working" after reading https://github.com/egh/ledger-autosync/tree/ddb24c11c26ee36b4b96eac31665eda0d34621e6#testing
-
-
-Adding
+```suggestion
+    homepage = "https://github.com/andrix/python-snappy";
 ```
-checkInputs = with python3Packages; [ ledger hledger nose mock ];
-
-checkPhase = ''
-  nosetests -a generic -a hledger
-'';
-```
-
-should work.
+I tend to not do this so people can visit the link easily when reading the code.
