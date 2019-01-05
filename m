@@ -1,35 +1,45 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "Jack Kelly" <jack@jackkelly.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edbrowse: Fix compilation against newer libcurl
-Date: Sat, 05 Jan 2019 00:12:27 +0000
-Message-ID: <53429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edbrowse: Fix compilation against newer libcurl
+Date: Sat, 05 Jan 2019 00:12:28 +0000
+Message-ID: <53429.patch.53964dce7f23@nixpkgs.nixlore.dev>
+In-Reply-To: <53429@nixpkgs.nixlore.dev>
+References: <53429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53429/commits/53964dce7f23e5ba590f16d34f84b13f61122f3f
 X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #53426.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/edbrowse/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53429
-base-commit: 535a6db25f749f32c524b341f7fbc22cf57de4e1
+diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
+index 28775e48e1a7..0b6e28434f56 100644
+--- a/pkgs/applications/editors/edbrowse/default.nix
++++ b/pkgs/applications/editors/edbrowse/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, duktape, curl, pcre, readline, openssl, perl, html-tidy }:
++{ stdenv, fetchFromGitHub, fetchpatch, duktape, curl, pcre, readline, openssl, perl, html-tidy }:
+ 
+ stdenv.mkDerivation rec {
+   name = "edbrowse-${version}";
+@@ -6,7 +6,15 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ curl pcre readline openssl duktape perl html-tidy ];
+ 
+-  patchPhase = ''
++  patches = [
++    # Fix build against recent libcurl
++    (fetchpatch {
++      url = https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963.diff;
++      sha256 = "167q8n0syj3iv6lxrbpv4kvb63j4byj4qxrxayy08bah3pss3gky";
++    })
++  ];
++
++  postPatch = ''
+     for i in ./tools/*.pl
+     do
+       substituteInPlace $i --replace "/usr/bin/perl" "${perl}/bin/perl"
