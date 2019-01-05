@@ -1,37 +1,40 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] patchutils: various fixes
-Date: Sat, 05 Jan 2019 13:29:16 +0000
-Message-ID: <53449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] patchutils: fix perl script generation
+Date: Sat, 05 Jan 2019 13:29:17 +0000
+Message-ID: <53449.patch.02a46d49977d@nixpkgs.nixlore.dev>
+In-Reply-To: <53449@nixpkgs.nixlore.dev>
+References: <53449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449/commits/02a46d49977dfacbe8d58f0b25ab6520d33eec02
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some of the patchutils scripts weren't working because the perl-shebang wasn't generated properly. When that was fixed, they still didn't work because they depended on each other.
-
-This fixes those issues by adding perl to build inputs and wrapping the scripts with `PATH`. While at it, I also update patchutils to the latest version which makes the patch unnecessary and fixed the tests.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/patchutils/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53449
-base-commit: 2d381653e280c9b4907620b7dfa5e036edd143b7
+diff --git a/pkgs/tools/text/patchutils/default.nix b/pkgs/tools/text/patchutils/default.nix
+index 238676020e8b..2a7dc6fab7af 100644
+--- a/pkgs/tools/text/patchutils/default.nix
++++ b/pkgs/tools/text/patchutils/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, perl }:
+ 
+ stdenv.mkDerivation rec {
+   name = "patchutils-0.3.3";
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./drop-comments.patch ]; # we would get into a cycle when using fetchpatch on this one
+ 
++  buildInputs = [
++    # necessary for ./configure to generate the correct shebangs
++    perl
++  ];
++
+   hardeningDisable = [ "format" ];
+ 
+   doCheck = false; # fails
