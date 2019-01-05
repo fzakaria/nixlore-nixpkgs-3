@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-udev-settle: don't restart on upgrades
-Date: Sat, 05 Jan 2019 12:58:45 +0000
-Message-ID: <53446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-udev-settle: don't restart on upgrades
+Date: Sat, 05 Jan 2019 12:58:46 +0000
+Message-ID: <53446.patch.0a2c8cc1dbda@nixpkgs.nixlore.dev>
+In-Reply-To: <53446@nixpkgs.nixlore.dev>
+References: <53446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53446/commits/0a2c8cc1dbda287bdeb9c47b53f87f881f2f9710
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,19 @@ The idea is that we only need this target during boot,
 however there is no point on restarting it on every upgrade.
 
 This hopefully fixes #21954
-
-Please let me test this for a while!
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53446
-base-commit: e36c93b3a0f05f2c939a35c245a9a62e8200aa59
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index d1029bb57982..860268ab23a6 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -898,6 +898,7 @@ in
+     systemd.services.systemd-remount-fs.restartIfChanged = false;
+     systemd.services.systemd-update-utmp.restartIfChanged = false;
+     systemd.services.systemd-user-sessions.restartIfChanged = false; # Restart kills all active sessions.
++    systemd.services.systemd-udev-settle.restartIfChanged = false; # Causes long delays in nixos-rebuild
+     # Restarting systemd-logind breaks X11
+     # - upstream commit: https://cgit.freedesktop.org/xorg/xserver/commit/?id=dc48bd653c7e101
+     # - systemd announcement: https://github.com/systemd/systemd/blob/22043e4317ecd2bc7834b48a6d364de76bb26d91/NEWS#L103-L112
