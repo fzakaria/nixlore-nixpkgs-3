@@ -1,30 +1,34 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Sat, 05 Jan 2019 21:53:17 +0000
-Message-ID: <53422.rc245489712@nixpkgs.nixlore.dev>
-In-Reply-To: <53422@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-qt: wrap in separate derivation
+Date: Sat, 05 Jan 2019 22:05:58 +0000
+Message-ID: <53447.rc245489963@nixpkgs.nixlore.dev>
+In-Reply-To: <53447.rc245485900@nixpkgs.nixlore.dev>
+References: <53447@nixpkgs.nixlore.dev> <53447.rc245485900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245489712
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53447#discussion_r245489963
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
+> @@ -1,62 +1,74 @@
 > [...]
 > +
-> +  preCheck = ''
-> +    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-> +  '';
+> +    enableParallelBuilding = true;
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "Python bindings for the snappy google library";
-> +    homepage = "https://github.com/andrix/${pname}";
+> +    preCheck = ''
+> +      # The GUI tests don't work, retry when
+> +      # https://github.com/NixOS/nixpkgs/pull/44047 is resolved.
+> +      sed -i ../test/CMakeLists.txt \
+> +        -e '/^add_xtest_gui/d'
 
-```suggestion
-    homepage = "https://github.com/andrix/python-snappy";
+I tried that, it didn't fix the issue:
+
 ```
-I tend to not do this so people can visit the link easily when reading the code.
+4/7 Test #7: tst_shell ........................***Failed    0.09 sec
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/build/runtime-nixbld'
+qt.qpa.screen: QXcbConnection: Could not connect to display 
+Could not connect to any X display.
+```
