@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systrayhelper: 0.0.4 -> 0.0.5
-Date: Fri, 04 Jan 2019 00:23:58 +0000
-Message-ID: <51652.c451320795@nixpkgs.nixlore.dev>
-In-Reply-To: <51652@nixpkgs.nixlore.dev>
-References: <51652@nixpkgs.nixlore.dev>
+Subject: Re: Add LOGO to /etc/os-release
+Date: Sat, 05 Jan 2019 05:30:22 +0000
+Message-ID: <51774.closed.1546666222@nixpkgs.nixlore.dev>
+In-Reply-To: <51774@nixpkgs.nixlore.dev>
+References: <51774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51652#issuecomment-451320795
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51774
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) @cryptix any updates? do you need any help?
+Closed.
