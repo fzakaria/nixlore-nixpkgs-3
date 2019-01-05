@@ -1,35 +1,31 @@
-From: "tadeokondrak" <tadeokondrak@users.noreply.github.com>
+From: "Tadeo Kondrak" <me@tadeo.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: add perl to buildInputs to fix winemaker
-Date: Sat, 05 Jan 2019 17:13:55 +0000
-Message-ID: <53453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: add perl to buildInputs to fix winemaker
+Date: Sat, 05 Jan 2019 17:13:56 +0000
+Message-ID: <53453.patch.354efb2c5ba7@nixpkgs.nixlore.dev>
+In-Reply-To: <53453@nixpkgs.nixlore.dev>
+References: <53453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53453/commits/354efb2c5ba78c02227e896d9f2c30a57af5b5b7
 X-GitHub-Login: tadeokondrak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #53020
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/wine/base.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53453
-base-commit: 09fb07e4aff0a3554a170f4ce9378c322048e7d4
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+index 94cf4a774569..2b9d048f77e6 100644
+--- a/pkgs/misc/emulators/wine/base.nix
++++ b/pkgs/misc/emulators/wine/base.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
+   ++ lib.optionals stdenv.isLinux  (with pkgs.xorg; [
+      libXi libXcursor libXrandr libXrender libXxf86vm libXcomposite libXext
+   ])
+-  ++ [ pkgs.xorg.libX11 ]));
++  ++ [ pkgs.xorg.libX11 pkgs.perl ]));
+ 
+   # Wine locates a lot of libraries dynamically through dlopen().  Add
+   # them to the RPATH so that the user doesn't have to set them in
