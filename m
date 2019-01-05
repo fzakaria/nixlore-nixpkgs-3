@@ -1,20 +1,15 @@
-From: "HaoZeke" <HaoZeke@users.noreply.github.com>
+From: "msteen" <msteen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ovito is broken [no Qt]
-Date: Sat, 05 Jan 2019 17:14:02 +0000
-Message-ID: <53421.c451672899@nixpkgs.nixlore.dev>
-In-Reply-To: <53421@nixpkgs.nixlore.dev>
-References: <53421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openra with extra mods
+Date: Sat, 05 Jan 2019 17:28:13 +0000
+Message-ID: <53300.c451674064@nixpkgs.nixlore.dev>
+In-Reply-To: <53300@nixpkgs.nixlore.dev>
+References: <53300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53421#issuecomment-451672899
-X-GitHub-Login: HaoZeke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#issuecomment-451674064
+X-GitHub-Login: msteen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@verprbl I can't seem to run that command.
-
-```bash
-nix-env -iA qt5.qtcore
-error: attribute 'qt5' in selection path 'qt5.qtcore' not found
-```
+@FRidh I have documented the files that could use some documentation.
