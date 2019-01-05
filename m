@@ -1,15 +1,19 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "silverhook" <silverhook@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia_x11: 410.78 -> 415.25
-Date: Fri, 04 Jan 2019 19:33:45 +0000
-Message-ID: <50861.c451545339@nixpkgs.nixlore.dev>
-In-Reply-To: <50861@nixpkgs.nixlore.dev>
-References: <50861@nixpkgs.nixlore.dev>
+Subject: Re: plasma-browser-integration does not work with Firefox
+Date: Sat, 05 Jan 2019 17:23:40 +0000
+Message-ID: <51020.c451673741@nixpkgs.nixlore.dev>
+In-Reply-To: <51020@nixpkgs.nixlore.dev>
+References: <51020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/50861#issuecomment-451545339
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51020#issuecomment-451673741
+X-GitHub-Login: silverhook
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me.
+I can confirm this issue as well.
+
+While we’re fixing this, it might make sense to also extend the Plasma browser integration by enabling in Firefox 64 (or newer) the option to use Plasma’s file dialogues for opening and saving files.
+
+I’ll open a new issue for that and link it here.
