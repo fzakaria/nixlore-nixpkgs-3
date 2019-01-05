@@ -1,17 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "costrouc" <costrouc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cryptominisat: 5.0.1 -> 5.6.6
-Date: Sat, 05 Jan 2019 15:39:57 +0000
-Message-ID: <53398.c451665546@nixpkgs.nixlore.dev>
-In-Reply-To: <53398@nixpkgs.nixlore.dev>
-References: <53398@nixpkgs.nixlore.dev>
+Subject: Re: Ovito is broken [no Qt]
+Date: Sat, 05 Jan 2019 15:40:42 +0000
+Message-ID: <53421.c451665600@nixpkgs.nixlore.dev>
+In-Reply-To: <53421@nixpkgs.nixlore.dev>
+References: <53421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53398#issuecomment-451665546
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53421#issuecomment-451665600
+X-GitHub-Login: costrouc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build cryptominisat
+@HaoZeke thank you for raising this issue. I was the one that packaged ovito for nixpkgs https://github.com/NixOS/nixpkgs/pull/46846.
 
-Without a macOS vm this is hard to debug. I could remove python from buildInputs though on macOS.
+I wish that ovito was built on hydra but it was stated that it takes too long to builld. Hopefully this changes with enough people voicing that they need the package. 
+
+I could not reproduce the issue that you had meaning that it most likely is the issue stated above with qt.
+
+```
+nix-shell -p ovito
+```
+I ran on commit `eebd1a9263716a04689a37b6537e50801d376b5e` from 1 day ago
