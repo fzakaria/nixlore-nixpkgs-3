@@ -1,27 +1,15 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-qt: wrap in separate derivation
-Date: Sat, 05 Jan 2019 23:49:23 +0000
-Message-ID: <53447.rc245492041@nixpkgs.nixlore.dev>
-In-Reply-To: <53447.rc245485900@nixpkgs.nixlore.dev>
-References: <53447@nixpkgs.nixlore.dev> <53447.rc245485900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anki: 2.1.7 -> 2.1.8
+Date: Sat, 05 Jan 2019 23:53:06 +0000
+Message-ID: <53468.c451702462@nixpkgs.nixlore.dev>
+In-Reply-To: <53468@nixpkgs.nixlore.dev>
+References: <53468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53447#discussion_r245492041
-X-GitHub-Login: bhipple
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53468#issuecomment-451702462
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
-> @@ -1,62 +1,74 @@
-> [...]
-> +
-> +    enableParallelBuilding = true;
-> +
-> +    preCheck = ''
-> +      # The GUI tests don't work, retry when
-> +      # https://github.com/NixOS/nixpkgs/pull/44047 is resolved.
-> +      sed -i ../test/CMakeLists.txt \
-> +        -e '/^add_xtest_gui/d'
-
-Interesting, that suggests it's unlikely to work even with #44047, since it requires not just QT plugins but a full X display.
+@GrahamcOfBorg build anki
