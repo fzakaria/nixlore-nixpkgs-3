@@ -1,42 +1,19 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lablgtk3:_3.0.=CE=B22_=E2=86=92_3.0.?= =?utf-8?q?=CE=B23?=
-Date: Sat, 05 Jan 2019 17:45:19 +0000
-Message-ID: <53455.patch.b71140151924@nixpkgs.nixlore.dev>
-In-Reply-To: <53455@nixpkgs.nixlore.dev>
-References: <53455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
+Date: Sat, 05 Jan 2019 17:50:12 +0000
+Message-ID: <53422.rc245483969@nixpkgs.nixlore.dev>
+In-Reply-To: <53422.rc245477569@nixpkgs.nixlore.dev>
+References: <53422@nixpkgs.nixlore.dev> <53422.rc245477569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53455/commits/b7114015192432d1da188321800a6e5ed75e0fff
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245483969
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/lablgtk3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenv, buildPythonPackage, pythonPackages, fetchPypi, snappy }:
 
-diff --git a/pkgs/development/ocaml-modules/lablgtk3/default.nix b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-index e8e890bd85ad..9f2227327e49 100644
---- a/pkgs/development/ocaml-modules/lablgtk3/default.nix
-+++ b/pkgs/development/ocaml-modules/lablgtk3/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, pkgconfig, ocaml, findlib, gtk3, gtkspell3, gtksourceview }:
- 
--if !stdenv.lib.versionAtLeast ocaml.version "4.03"
-+if !stdenv.lib.versionAtLeast ocaml.version "4.05"
- then throw "lablgtk3 is not available for OCaml ${ocaml.version}"
- else
- 
- stdenv.mkDerivation rec {
--  version = "3.0.beta2";
-+  version = "3.0.beta3";
-   name = "ocaml${ocaml.version}-lablgtk3-${version}";
-   src = fetchurl {
--    url = https://forge.ocamlcore.org/frs/download.php/1774/lablgtk-3.0.beta2.tar.gz;
--    sha256 = "1v4qj07l75hqis4j9bx8x1cfn7scqi6nmp4j5jx41x94ws7hp2ch";
-+    url = https://forge.ocamlcore.org/frs/download.php/1775/lablgtk-3.0.beta3.tar.gz;
-+    sha256 = "174mwwdz1s91a6ycbas7nc0g87c2l6zqv68zi5ab33yb76l46a6w";
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
+Done
