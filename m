@@ -1,49 +1,71 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-universal-prefetch: init at 0.2.0
-Date: Sat, 05 Jan 2019 05:50:45 +0000
-Message-ID: <53436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-universal-prefetch: init at 0.2.0
+Date: Sat, 05 Jan 2019 05:50:46 +0000
+Message-ID: <53436.patch.b371be5298d6@nixpkgs.nixlore.dev>
+In-Reply-To: <53436@nixpkgs.nixlore.dev>
+References: <53436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53436/commits/b371be5298d62bb0a995de267411b3922b18ab94
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream URL: https://github.com/samueldr/nix-universal-prefetch
-
-###### Motivation for this change
-
-Let's hopefully have users use this!
-
-This software is intended to resolve once and for all the question "but I don't want to TOFU?" (which isn't even a question!) when end-users want to get the hash to use with a specific fetcher.
-
-> For anyone confused by TOFU, one of the quick replies on IRC is:
-> > To get a sha256 hash of a new source, you can use the Trust On First Use model: use probably-wrong hash (for example: 0000000000000000000000000000000000000000000000000000) then replace it with the correct hash Nix expected.
-
-This, in addition, could be used with automated scripts to reduce hand-holding when the fetchers aren't simple underneath.
-
-###### Things done
-
-- ✔️ Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - ✔️ NixOS
-   - ⬜ macOS
-   - ⬜ other Linux distributions
-- ⬜ Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- ✔️ Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- ✔️ Tested execution of all binary files (usually in `./result/bin/`)
-- ⬜ Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- ✔️ Assured whether relevant documentation is up to date
-- ✔️ Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Additionally, I ate my own dogfood when making this PR, and did **not** TOFU the hash, but instead ran:
-
- ```
-nix-universal-prefetch fetchFromGitHub --owner samueldr --repo nix-universal-prefetch --rev v0.1.0
-```
 ---
+ .../nix-universal-prefetch/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/package-management/nix-universal-prefetch/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53436
-base-commit: 05fda1f94dd8b6506127ddc05368d5a0455b642c
+diff --git a/pkgs/tools/package-management/nix-universal-prefetch/default.nix b/pkgs/tools/package-management/nix-universal-prefetch/default.nix
+new file mode 100644
+index 000000000000..a4e43f149677
+--- /dev/null
++++ b/pkgs/tools/package-management/nix-universal-prefetch/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv
++, fetchFromGitHub
++, ruby
++}:
++
++# No gems used, so mkDerivation is fine.
++stdenv.mkDerivation rec {
++  pname = "nix-universal-prefetch";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "samueldr";
++    repo = "nix-universal-prefetch";
++    rev = "v${version}";
++    sha256 = "1id9iaibrm2d3fa9dkcxnb3sd0j1vh502181gdd199a1cfsmzh1i";
++  };
++
++  installPhase = ''
++    mkdir -pv $out/bin
++    cp nix-universal-prefetch $out/bin/nix-universal-prefetch
++    substituteInPlace "$out/bin/nix-universal-prefetch" \
++      --replace "/usr/bin/env nix-shell" "${ruby}/bin/ruby"
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Uses nixpkgs fetchers to figure out hashes";
++    homepage = https://github.com/samueldr/nix-universal-prefetch;
++    license = licenses.mit;
++    maintainers = with maintainers; [ samueldr ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d00a87c336d..5a718cbc9e08 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22614,6 +22614,8 @@ in
+ 
+   nix-top = callPackage ../tools/package-management/nix-top { };
+ 
++  nix-universal-prefetch = callPackage ../tools/package-management/nix-universal-prefetch { };
++
+   nix-repl = throw (
+     "nix-repl has been removed because it's not maintained anymore, " +
+     (lib.optionalString (! lib.versionAtLeast "2" (lib.versions.major builtins.nixVersion))
