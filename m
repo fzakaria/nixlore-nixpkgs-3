@@ -1,15 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] elixir_1_8: init at 1.8.0-rc.1
-Date: Sat, 05 Jan 2019 11:59:34 +0000
-Message-ID: <52932.merged.1546689574@nixpkgs.nixlore.dev>
-In-Reply-To: <52932@nixpkgs.nixlore.dev>
-References: <52932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos vdr: introduce option enableLirc
+Date: Sat, 05 Jan 2019 12:23:39 +0000
+Message-ID: <52943.rc245476287@nixpkgs.nixlore.dev>
+In-Reply-To: <52943.patch.9b2f0fbcdd4c@nixpkgs.nixlore.dev>
+References: <52943@nixpkgs.nixlore.dev> <52943.patch.9b2f0fbcdd4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52943#discussion_r245476287
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8832292ace9157805173be1efb5a9e0273534d5c.
+> diff --git a/nixos/modules/services/hardware/lirc.nix b/nixos/modules/services/hardware/lirc.nix
+> @@ -43,14 +42,15 @@ in {
+>      # Note: LIRC executables raises a warning, if lirc_options.conf do not exists
+>      environment.etc."lirc/lirc_options.conf".text = cfg.options;
+>  
+> +    passthru.lirc.socket = "/run/lirc/lircd";
+
+Does this work for you?
