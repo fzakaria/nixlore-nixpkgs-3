@@ -1,33 +1,61 @@
-From: "luigy" <luigy@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [18.09] backport haskell-modules: add callCabal2nixWithOptions
-Date: Sat, 05 Jan 2019 03:01:05 +0000
-Message-ID: <53431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules: add callCabal2nixWithOptions.
+Date: Sat, 05 Jan 2019 03:01:06 +0000
+Message-ID: <53431.patch.326104ee5c31@nixpkgs.nixlore.dev>
+In-Reply-To: <53431@nixpkgs.nixlore.dev>
+References: <53431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53431/commits/326104ee5c31c23b27f80a649b59d465b6a77ea1
 X-GitHub-Login: luigy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #44424
+Fixes #44377.
 
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4abb8be7abec422bb221816931148d9465e380f3)
 ---
+ .../haskell-modules/make-package-set.nix      | 29 ++++++++++---------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53431
-base-commit: cadb6ca5f663255ef41050ed0997c1a980415bc6
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 7d2422115d6b..5803e2946bff 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -176,19 +176,22 @@ in package-set { inherit pkgs stdenv callPackage; } self // {
+     callHackage = name: version: callPackageKeepDeriver (self.hackage2nix name version);
+ 
+     # Creates a Haskell package from a source package by calling cabal2nix on the source.
+-    callCabal2nix = name: src: args: let
+-      filter = path: type:
+-                 pkgs.lib.hasSuffix "${name}.cabal" path ||
+-                 baseNameOf path == "package.yaml";
+-      expr = self.haskellSrc2nix {
+-        inherit name;
+-        src = if pkgs.lib.canCleanSource src
+-                then pkgs.lib.cleanSourceWith { inherit src filter; }
+-              else src;
+-      };
+-    in overrideCabal (callPackageKeepDeriver expr args) (orig: {
+-         inherit src;
+-       });
++    callCabal2nixWithOptions = name: src: extraCabal2nixOptions: args:
++      let
++        filter = path: type:
++                   pkgs.lib.hasSuffix "${name}.cabal" path ||
++                   baseNameOf path == "package.yaml";
++        expr = self.haskellSrc2nix {
++          inherit name extraCabal2nixOptions;
++          src = if pkgs.lib.canCleanSource src
++                  then pkgs.lib.cleanSourceWith { inherit src filter; }
++                else src;
++        };
++      in overrideCabal (callPackageKeepDeriver expr args) (orig: {
++           inherit src;
++         });
++
++    callCabal2nix = name: src: args: self.callCabal2nixWithOptions name src "" args;
+ 
+     # : { root : Path
+     #   , name : Defaulted String
