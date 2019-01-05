@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Sat, 05 Jan 2019 18:11:50 +0000
-Message-ID: <53422.rc245484490@nixpkgs.nixlore.dev>
-In-Reply-To: <53422@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/modules: Add function to create option alias that respects priority
+Date: Sat, 05 Jan 2019 18:24:15 +0000
+Message-ID: <53397.rc245484718@nixpkgs.nixlore.dev>
+In-Reply-To: <53397.patch.f24e2d0721c9@nixpkgs.nixlore.dev>
+References: <53397@nixpkgs.nixlore.dev> <53397.patch.f24e2d0721c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#discussion_r245484490
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53397#discussion_r245484718
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-snappy/default.nix b/pkgs/development/python-modules/python-snappy/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -556,8 +556,21 @@ rec {
 > [...]
-> +    sha256 = "0jnp4xxaif585l76nqf3fviva4iclgdd51sksl342g880qzq0zwa";
-> +  };
-> +
-> +  propagatedBuildInputs = [ snappy cffi ];
-> +
-> +  checkPhase = ''
-> +    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-> +    HOME=$(mktemp -d) ${python.interpreter} setup.py test
+>  
+> +  # Similar to mkAliasAndWrapDefinitions but copies over the priority from the
+> +  # option as well.
+> +  #
+> +  # If a priority is not set, it assumes a priority of 100.
+> +  mkAliasAndWrapDefsWithPriority = wrap: option:
+> +    let
+> +      defaultPrio = 100;
 
-`${python.interpreter} setup.py test` is run by default, so the other contents could be put in the `preCheck` instead.
+This value is shared between `filterOverride` and this function. Move it out-side, next to `mkDefault`.
