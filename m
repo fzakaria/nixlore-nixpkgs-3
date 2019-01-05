@@ -1,13 +1,13 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] uboot: add RockPro64 support, fix Rock64 build, misc related changes
-Date: Sat, 05 Jan 2019 03:05:22 +0000
-Message-ID: <53170.rc245464472@nixpkgs.nixlore.dev>
-In-Reply-To: <53170.patch.cc35ac70c6b4@nixpkgs.nixlore.dev>
-References: <53170@nixpkgs.nixlore.dev> <53170.patch.cc35ac70c6b4@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jan 2019 03:13:30 +0000
+Message-ID: <53170.rc245464769@nixpkgs.nixlore.dev>
+In-Reply-To: <53170.rc245464472@nixpkgs.nixlore.dev>
+References: <53170@nixpkgs.nixlore.dev> <53170.rc245464472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#discussion_r245464472
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#discussion_r245464769
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.gpl2;
 > +    maintainer = maintainers.lopsided98;
 
-```suggestion
-    maintainers =  [ maintainers.lopsided98] ;
-```
-
-I think that should fix the eval.
+Thanks, I forgot to check the ofborg status for this PR, or I would have fixed this sooner.
