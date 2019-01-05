@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpointerbarrier: 17.11 -> 18.06
-Date: Sat, 05 Jan 2019 12:03:54 +0000
-Message-ID: <53392.merged.1546689834@nixpkgs.nixlore.dev>
-In-Reply-To: <53392@nixpkgs.nixlore.dev>
-References: <53392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aspell: add all missing official dictionaries
+Date: Sat, 05 Jan 2019 12:06:50 +0000
+Message-ID: <53143.rc245475950@nixpkgs.nixlore.dev>
+In-Reply-To: <53143.rc244638785@nixpkgs.nixlore.dev>
+References: <53143@nixpkgs.nixlore.dev> <53143.rc244638785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53143#discussion_r245475950
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38fa1ed0dbe57c82058de607e06fbb951cbd5fd7.
+> diff --git a/pkgs/development/libraries/aspell/default.nix b/pkgs/development/libraries/aspell/default.nix
+> @@ -2,6 +2,17 @@
+>  , searchNixProfiles ? true
+>  }:
+>  
+> +let
+> +
+> +  # Source for u-deva.cmap and u-deva.cset: use the Marathi
+> +  # dictionary like Debian does.
+> +  devaMapsSource = fetchTarball {
+
+Changed.
