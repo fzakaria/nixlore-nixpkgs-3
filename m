@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dconf-0.30.1.drv fails to build with linker error on macOS
-Date: Sat, 05 Jan 2019 01:59:23 +0000
-Message-ID: <53307.c451618494@nixpkgs.nixlore.dev>
-In-Reply-To: <53307@nixpkgs.nixlore.dev>
-References: <53307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dro2midi, dro2imf: init
+Date: Sat, 05 Jan 2019 02:07:53 +0000
+Message-ID: <53342.closed.1546654073@nixpkgs.nixlore.dev>
+In-Reply-To: <53342@nixpkgs.nixlore.dev>
+References: <53342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53307#issuecomment-451618494
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53342
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe changing gcc to clang will work better.
+Closed without merging.
