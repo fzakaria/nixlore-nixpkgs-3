@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] uboot: add RockPro64 support, fix Rock64 build, misc related changes
-Date: Sat, 05 Jan 2019 04:38:34 +0000
-Message-ID: <53170.rc245466799@nixpkgs.nixlore.dev>
-In-Reply-To: <53170.patch.7edd0389e142@nixpkgs.nixlore.dev>
-References: <53170@nixpkgs.nixlore.dev> <53170.patch.7edd0389e142@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jan 2019 05:09:16 +0000
+Message-ID: <53170.rc245467374@nixpkgs.nixlore.dev>
+In-Reply-To: <53170.rc245466799@nixpkgs.nixlore.dev>
+References: <53170@nixpkgs.nixlore.dev> <53170.rc245466799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#discussion_r245466799
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53170#discussion_r245467374
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    nativeBuildInputs = [ pkgsCross.arm-embedded.stdenv.cc ];
 > +
 
-This is probably uneeded; `depsBuildBuild` already define a proper compiler.
-
-I have verified, after removing the added `nativeBuildInput` that it builds for `ubootRockPro64` and that it builds and boots for `ubootRockPro64`.
-```
-nix-build -I nixpkgs=$PWD -E 'let plat = (import <nixpkgs> {}).pkgsCross.aarch64-multiplatform; in plat.ubootSopine'
-```
-Works fine on-device.
-
-(Don't forget the `pkgsCross` up top.)
+This is in ARM trusted firmware, not U-Boot. The RockPro64 U-Boot build does not currently depend on upstream ATF, because it does not work correctly yet. I added the RK3399 ATF build for future use, which does require an `arm-embedded` compiler for building the firmware for the Cortex M0 microcontroller included in the RK3399 (I think it does power management).
