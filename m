@@ -1,15 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchutils: various fixes
-Date: Sat, 05 Jan 2019 13:43:57 +0000
-Message-ID: <53449.c451656362@nixpkgs.nixlore.dev>
-In-Reply-To: <53449@nixpkgs.nixlore.dev>
-References: <53449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [18.09] gitea: 1.6.2 -> 1.6.3
+Date: Sat, 05 Jan 2019 13:58:15 +0000
+Message-ID: <53430.merged.1546696695@nixpkgs.nixlore.dev>
+In-Reply-To: <53430@nixpkgs.nixlore.dev>
+References: <53430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449#issuecomment-451656362
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53430
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But then again maybe the fetchpatch output changed somehow with the update :/
+Merged into release-18.09 as 0a124ba93d4e0f9e77d003402e7a6b0e56ef8aa1.
