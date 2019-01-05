@@ -1,26 +1,23 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edbrowse: Fix compilation against newer libcurl
-Date: Sat, 05 Jan 2019 21:13:12 +0000
-Message-ID: <53429.rc245488822@nixpkgs.nixlore.dev>
-In-Reply-To: <53429.rc245472436@nixpkgs.nixlore.dev>
-References: <53429@nixpkgs.nixlore.dev> <53429.rc245472436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-autosync: init at 1.0.0
+Date: Sat, 05 Jan 2019 21:14:22 +0000
+Message-ID: <53261.rc245488862@nixpkgs.nixlore.dev>
+In-Reply-To: <53261@nixpkgs.nixlore.dev>
+References: <53261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53429#discussion_r245488822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53261#discussion_r245488862
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
-> @@ -2,7 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    name = "edbrowse-${version}";
-> -  version = "3.7.4";
-> +  # Until edbrowse has a release containing
-> +  # https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963
+> diff --git a/pkgs/development/python-modules/fuzzywuzzy/default.nix b/pkgs/development/python-modules/fuzzywuzzy/default.nix
+> @@ -0,0 +1,23 @@
+> +{ stdenv, buildPythonPackage, python, fetchFromGitHub, python-Levenshtein, pycodestyle, hypothesis, pytest }:
 
-> Would it then be `version = "3.7.4"` again?
+```suggestion
+{ stdenv, buildPythonPackage, fetchFromGitHub, python-Levenshtein, pycodestyle, hypothesis, pytest }:
+```
 
-Yes.
+Don't see `python` used anywhere in here.
