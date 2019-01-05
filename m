@@ -1,17 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openra with extra mods
-Date: Sat, 05 Jan 2019 17:33:56 +0000
-Message-ID: <53300.r189603134@nixpkgs.nixlore.dev>
-In-Reply-To: <53300@nixpkgs.nixlore.dev>
-References: <53300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/version: add LOGO to /etc/os-release
+Date: Sat, 05 Jan 2019 17:34:31 +0000
+Message-ID: <53435.rc245483572@nixpkgs.nixlore.dev>
+In-Reply-To: <53435.rc245479505@nixpkgs.nixlore.dev>
+References: <53435@nixpkgs.nixlore.dev> <53435.rc245479505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53300#pullrequestreview-189603134
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53435#discussion_r245483572
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me.
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -93,6 +93,7 @@ in
+>          VERSION_CODENAME=${toLower cfg.codeName}
+>          VERSION_ID="${cfg.version}"
+>          PRETTY_NAME="NixOS ${cfg.version} (${cfg.codeName})"
+> +        LOGO="nix-snowflake"
 
-One more small suggestion. In the top of `packages.nix`, state that this file contains all `openra` packages, and that e.g. Sole Survivor is the attribute `openraPackages.mods.ss`.
+:heart_eyes_cat: :snowflake:
