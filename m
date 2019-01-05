@@ -1,34 +1,34 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-qt: wrap in separate derivation
-Date: Sat, 05 Jan 2019 22:05:58 +0000
-Message-ID: <53447.rc245489963@nixpkgs.nixlore.dev>
-In-Reply-To: <53447.rc245485900@nixpkgs.nixlore.dev>
-References: <53447@nixpkgs.nixlore.dev> <53447.rc245485900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.pre-commit: 1.11.1 -> 1.14.2
+Date: Sat, 05 Jan 2019 22:07:46 +0000
+Message-ID: <53465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53447#discussion_r245489963
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53465
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
-> @@ -1,62 +1,74 @@
-> [...]
-> +
-> +    enableParallelBuilding = true;
-> +
-> +    preCheck = ''
-> +      # The GUI tests don't work, retry when
-> +      # https://github.com/NixOS/nixpkgs/pull/44047 is resolved.
-> +      sed -i ../test/CMakeLists.txt \
-> +        -e '/^add_xtest_gui/d'
+###### Motivation for this change
+Update pre-commit to latest version
 
-I tried that, it didn't fix the issue:
+###### Things done
 
-```
-4/7 Test #7: tst_shell ........................***Failed    0.09 sec
-QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/build/runtime-nixbld'
-qt.qpa.screen: QXcbConnection: Could not connect to display 
-Could not connect to any X display.
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53465
+base-commit: 8626808c72623d0394153c93b760c24a20425558
