@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update nodejs-10_x to 10.13.0
-Date: Fri, 04 Jan 2019 09:47:52 +0000
-Message-ID: <49453.closed.1546595272@nixpkgs.nixlore.dev>
-In-Reply-To: <49453@nixpkgs.nixlore.dev>
-References: <49453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.hypothesis: 3.79.3 -> 3.81.0
+Date: Sat, 05 Jan 2019 19:55:59 +0000
+Message-ID: <49393.c451685884@nixpkgs.nixlore.dev>
+In-Reply-To: <49393@nixpkgs.nixlore.dev>
+References: <49393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49453
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/49393#issuecomment-451685884
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Never versions are out, FWIW...
