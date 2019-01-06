@@ -1,25 +1,15 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scribus: Add an icon
-Date: Sun, 06 Jan 2019 13:54:31 +0000
-Message-ID: <53456.rc245509617@nixpkgs.nixlore.dev>
-In-Reply-To: <53456.rc245491555@nixpkgs.nixlore.dev>
-References: <53456@nixpkgs.nixlore.dev> <53456.rc245491555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: include prove for tests
+Date: Sun, 06 Jan 2019 13:57:36 +0000
+Message-ID: <53499.merged.1546783056@nixpkgs.nixlore.dev>
+In-Reply-To: <53499@nixpkgs.nixlore.dev>
+References: <53499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53456#discussion_r245509617
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53499
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -1,8 +1,9 @@
->  { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
->  , libart_lgpl, qt4, python2, cups, fontconfig, libjpeg
-> -, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
-> +, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake, imagemagick }:
->  
->  let
-> +  icon = ./icon.svg;
-
-Done. I can rebase and squash the commit if needed.
+Merged into master as ca531efae8d44921c423998c73787f5473bd1078.
