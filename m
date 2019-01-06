@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] [cpan2nix] perlPackages.ListAllUtils: 0.14 -> 0.15
-Date: Sun, 06 Jan 2019 08:55:43 +0000
-Message-ID: <53483.patch.36393c09940b@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] [cpan2nix] perlPackages.Specio: 0.42 -> 0.43
+Date: Sun, 06 Jan 2019 08:55:44 +0000
+Message-ID: <53483.patch.fa69e0449eea@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/36393c09940bcc38b7e6437db08c83c5d01a5cd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/fa69e0449eeafa3f23f260664bf05f4d47a83bef
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 03a85e1b5f91..13929281a8f1 100644
+index 13929281a8f1..de6cd3a7f34b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8416,10 +8416,10 @@ let
+@@ -13593,10 +13593,10 @@ let
    };
  
-   ListAllUtils = buildPerlPackage {
--    name = "List-AllUtils-0.14";
-+    name = "List-AllUtils-0.15";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/D/DR/DROLSKY/List-AllUtils-0.14.tar.gz;
--      sha256 = "e45aa65927ae1975a000cc2fed14274627fa5e2bd09bab826a5f2c41d17ef6cd";
-+      url = mirror://cpan/authors/id/D/DR/DROLSKY/List-AllUtils-0.15.tar.gz;
-+      sha256 = "3711fac729321d3aad8356a756fd9272094f227aa048866a3751f9d8ea6cc95d";
-     };
-     propagatedBuildInputs = [ ListSomeUtils ListUtilsBy ];
-     meta = {
+   Specio = buildPerlPackage rec {
+-     name = "Specio-0.42";
++     name = "Specio-0.43";
+      src = fetchurl {
+-       url = mirror://cpan/authors/id/D/DR/DROLSKY/Specio-0.42.tar.gz;
+-       sha256 = "1xjfa9g4vc6x3f0bzzbac8dwgpc4in4za1l1sp0y6ykdla9qna93";
++       url = mirror://cpan/authors/id/D/DR/DROLSKY/Specio-0.43.tar.gz;
++       sha256 = "07gsm4fssn9v27bnlgcxa7igb7ggrxwgpdqbbryi4134gfzxxl1w";
+      };
+      propagatedBuildInputs = [ DevelStackTrace EvalClosure MROCompat ModuleRuntime RoleTiny SubQuote TryTiny ];
+      buildInputs = [ TestFatal TestNeeds ];
