@@ -1,12 +1,12 @@
 From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
-Date: Sun, 06 Jan 2019 13:04:50 +0000
-Message-ID: <53051.rc245507972@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jan 2019 13:18:58 +0000
+Message-ID: <53051.rc245508423@nixpkgs.nixlore.dev>
 In-Reply-To: <53051.rc245503949@nixpkgs.nixlore.dev>
 References: <53051@nixpkgs.nixlore.dev> <53051.rc245503949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#discussion_r245507972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#discussion_r245508423
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for package in ${toString extraPackages}; do
 > +      ${lndir}/bin/lndir -silent $package/${modulesPath} $out/${modulesPath}
 
-@markuskowa i was kindof annoyed by the collisions caused by symlinking all the packages into this one.
+wouldnt it be better to wrap the binaries in the individual packages ?
