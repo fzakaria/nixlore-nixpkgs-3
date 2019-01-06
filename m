@@ -1,41 +1,36 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] gdb: 8.2 -> 8.2.1
-Date: Sun, 06 Jan 2019 08:54:50 +0000
-Message-ID: <53483.patch.617ac0403c0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] [cpan2nix] perlPackages.JSON: 2.97001 -> 4.00
+Date: Sun, 06 Jan 2019 08:54:51 +0000
+Message-ID: <53483.patch.2adf6833c7a7@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/617ac0403c0b519148cbf4265ac358fafe2a2b04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/2adf6833c7a7fbce84458da6a44a70a877033d0b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/info-gnu/2018-12/msg00013.html
 ---
- pkgs/development/tools/misc/gdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index 29942bb2fc4d..21d0b3d215f0 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -13,7 +13,7 @@
- 
- let
-   basename = "gdb-${version}";
--  version = "8.2";
-+  version = "8.2.1";
- in
- 
- assert pythonSupport -> python3 != null;
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
--    sha256 = "0fbw6j4z7kmvywwgavn7w3knp860i5i9qnjffc5p52bwkji43963";
-+    sha256 = "00i27xqawjv282a07i73lp1l02n0a3ywzhykma75qg500wll6sha";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 3c80eac6a3b1..bc594df26322 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -8006,10 +8006,10 @@ let
    };
  
-   patches = [
+   JSON = buildPerlPackage {
+-    name = "JSON-2.97001";
++    name = "JSON-4.00";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-2.97001.tar.gz;
+-      sha256 = "0nlgdzy40q26z8qhwngsd461glyai8dpwaccyhiljmrkaqwdjxz2";
++      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.00.tar.gz;
++      sha256 = "0s0h3a1y74851fgvrhq3qv8kw1z1ccwzz1ghn6vh91l7fl81znn4";
+     };
+     # Do not abort cross-compilation on failure to load native JSON module into host perl
+     preConfigure = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
