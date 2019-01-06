@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] [cpan2nix] perlPackages.DBI: 1.641 -> 1.642
-Date: Sun, 06 Jan 2019 08:54:57 +0000
-Message-ID: <53483.patch.553dc0742933@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] [cpan2nix] perlPackages.DataDumper: 2.172 -> 2.173
+Date: Sun, 06 Jan 2019 08:54:58 +0000
+Message-ID: <53483.patch.01154bd706d1@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/553dc0742933c816691037c1414144b66ce73b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/01154bd706d1a8605503a844e93a7bf558166e86
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 767b1886c457..8fff03793a1d 100644
+index 8fff03793a1d..4fb7a72f4a72 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -4025,10 +4025,10 @@ let
+@@ -3220,10 +3220,10 @@ let
+   };
  
-   DBI = buildPerlPackage rec {
-     name = "DBI-${version}";
--    version = "1.641";
-+    version = "1.642";
+   DataDumper = buildPerlPackage rec {
+-    name = "Data-Dumper-2.172";
++    name = "Data-Dumper-2.173";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TI/TIMB/${name}.tar.gz";
--      sha256 = "5509e532cdd0e3d91eda550578deaac29e2f008a12b64576e8c261bb92e8c2c1";
-+      sha256 = "3f2025023a56286cebd15cb495e36ccd9b456c3cc229bf2ce1f69e9ebfc27f5d";
+-      url = mirror://cpan/authors/id/X/XS/XSAWYERX/Data-Dumper-2.172.tar.gz;
+-      sha256 = "a95a3037163817221021ac145500968be44dc155c261f4097136392c0a9fecd9";
++      url = mirror://cpan/authors/id/X/XS/XSAWYERX/Data-Dumper-2.173.tar.gz;
++      sha256 = "697608b39330988e519131be667ff47168aaaaf99f06bd2095d5b46ad05d76fa";
      };
-     postInstall = stdenv.lib.optionalString (perl ? crossVersion) ''
-       mkdir -p $out/${perl.libPrefix}/cross_perl/${perl.version}/DBI
+     outputs = [ "out" ];
+     meta = {
