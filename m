@@ -1,16 +1,19 @@
-From: "FeepingCreature" <FeepingCreature@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cura needs LC_NUMERIC=C
-Date: Sun, 06 Jan 2019 22:47:55 +0000
-Message-ID: <53524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edbrowse: Fix compilation against newer libcurl
+Date: Sun, 06 Jan 2019 22:49:34 +0000
+Message-ID: <53429.c451782623@nixpkgs.nixlore.dev>
+In-Reply-To: <53429@nixpkgs.nixlore.dev>
+References: <53429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53524
-X-GitHub-Login: FeepingCreature
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53429#issuecomment-451782623
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When running on a locale such as de_DE that has different number formats, Cura will fail to load STL files that use fractional coordinates, since they will fail to parse. To work around this, LC_NUMERIC=C should be set in the Cura wrapper script.
+> Weird. the sha256 that came from nix-prefetch-url is not the same as the one I see if I or ofborg actually do the build.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53524
+`fetchpatch` normalizes the patch so that hash isn't the same as what is outputted by `nix-prefetch-url`.
+
+@GrahamcOfBorg build edbrowse
