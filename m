@@ -1,40 +1,23 @@
-From: "borisbabic" <borisbabic@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] virtscreen: init at 0.3.1
-Date: Sun, 06 Jan 2019 03:58:06 +0000
-Message-ID: <53472.rc245495354@nixpkgs.nixlore.dev>
-In-Reply-To: <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
-References: <53472@nixpkgs.nixlore.dev> <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: build each package single-threaded
+Date: Sun, 06 Jan 2019 04:15:23 +0000
+Message-ID: <53390.c451713983@nixpkgs.nixlore.dev>
+In-Reply-To: <53390@nixpkgs.nixlore.dev>
+References: <53390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#discussion_r245495354
-X-GitHub-Login: borisbabic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53390#issuecomment-451713983
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quamash/default.nix b/pkgs/development/python-modules/quamash/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [ pyqt ];
-> +
-> +  disabled = !isPy3k;
-> +
-> +  checkInputs = [ pytest ];
-> +  checkPhase = ''
-> +     pytest -k 'test_qthreadexec.py' # the others cause the test execution to be aborted, I think because of asyncio
-
-This is the best I could get. Just pytest results in something like
+@Mic92 - It looks like the build failed due to running out of space on the builder (EDIT: on `x86_64-linux`, looks like the `aarch64-linux` build succeeded, and the Darwin build timed out):
 ```
-running install tests
-============================= test session starts ==============================
-platform linux -- Python 3.7.2, pytest-3.9.3, py-1.7.0, pluggy-0.8.0
-rootdir: /build/source, inifile: tox.ini
-collected 45 items
-
-quamash/__init__.py ./nix/store/phl3z5qk8s4xnf74824navw5d0lsfka5-stdenv-linux/setup: line 1306:  8584 Aborted                 pytest
-builder for '/nix/store/sbp7l7sm901hc7i26hxg6fcxj63x96hh-python3.7-quamash-0.6.1.drv' failed with exit code 134
-error: build of '/nix/store/sbp7l7sm901hc7i26hxg6fcxj63x96hh-python3.7-quamash-0.6.1.drv' failed
+cannot link '/nix/store/.links/1zb3j2wvqcwgq3k6bhx63isr9qd4fm9ayf5c18qyxxcds643l468' to '/nix/store/292y1nd3595hcc444v4hn12z0k2mpqhl-go-1.11.4/share/go/src/cmd/compile/internal/types/type.go': No space left on device
+cannot link '/nix/store/.links/15npiazz09z6wmsr57g7cmrf2vihjfa9dsry1ga413gvl1nriwh8' to '/nix/store/292y1nd3595hcc444v4hn12z0k2mpqhl-go-1.11.4/share/go/src/net/lookup_unix.go': No space left on device
+cannot link '/nix/store/.links/1bq9gv5i4276pxsyn3nwqqzys47dmcp6vgp3is8pdny0anwdlzn8' to '/nix/store/292y1nd3595hcc444v4hn12z0k2mpqhl-go-1.11.4/share/go/pkg/linux_amd64_race/hash.a': No space left on device
+cannot link '/nix/store/.links/1yxziwxr9w38y39l2xna0h73hj2wm5janva5n2752hf3l2p3lgav' to '/nix/store/292y1nd3595hcc444v4hn12z0k2mpqhl-go-1.11.4/share/go/pkg/linux_amd64/regexp.a': No space left on device
 ```
 
-I think it's because of `asyncio`. I'll leave the few tests that are left, it's better than nothing ¯\_(ツ)_/¯
+Any suggestions?
