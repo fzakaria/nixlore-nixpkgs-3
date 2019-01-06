@@ -1,35 +1,42 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] [cpan2nix] perlPackages.CPANPerlReleases: 3.76 -> 3.86
-Date: Sun, 06 Jan 2019 08:54:52 +0000
-Message-ID: <53483.patch.f28d33d539d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] [cpan2nix] perlPackages.CarpClan: 6.06 -> 6.07
+Date: Sun, 06 Jan 2019 08:54:53 +0000
+Message-ID: <53483.patch.ab2baca938ca@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/f28d33d539d3efa8c743adcb7753ec08efe68701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/ab2baca938cae911f1e9ef6bad37d653626fcec7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index bc594df26322..46cfa35bd459 100644
+index 46cfa35bd459..4aad1aa649a2 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2795,10 +2795,10 @@ let
+@@ -1143,16 +1143,15 @@ let
    };
  
-   CPANPerlReleases = buildPerlPackage rec {
--    name = "CPAN-Perl-Releases-3.76";
-+    name = "CPAN-Perl-Releases-3.86";
+   CarpClan = buildPerlPackage {
+-    name = "Carp-Clan-6.06";
++    name = "Carp-Clan-6.07";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/B/BI/BINGOS/${name}.tar.gz";
--      sha256 = "0p9anb92sfi6cfr3ia8yvd3scn0bzwh2r6z8f6jrawjr8lilgahj";
-+      sha256 = "0g90xm43pydfjq794ay4dvgvhjdr4xrjgmravj8wb2kqc65pm2za";
+-      url = mirror://cpan/authors/id/K/KE/KENTNL/Carp-Clan-6.06.tar.gz;
+-      sha256 = "1m6902n6s627nsvyn2vyrk29q7lh6808hsdk7ka5cirm27vchjpa";
++      url = mirror://cpan/authors/id/E/ET/ETHER/Carp-Clan-6.07.tar.gz;
++      sha256 = "0gaa4ygd9q8lp2fn5d9s7miiwxz92a2lqs7j6smwmifq6w3mc20a";
      };
      meta = {
-       homepage = https://github.com/bingos/cpan-perl-releases;
+       description = "Report errors from perspective of caller of a \"clan\" of modules";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
+-    buildInputs = [ TestException ];
+   };
+ 
+   CatalystActionRenderView = buildPerlPackage rec {
