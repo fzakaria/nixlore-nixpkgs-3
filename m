@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] [cpan2nix] perlPackages.TestSimple13: 1.302140 -> 1.302141
-Date: Sun, 06 Jan 2019 08:55:11 +0000
-Message-ID: <53483.patch.de66c2262d65@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] [cpan2nix] perlPackages.YAMLLibYAML: 0.74 -> 0.75
+Date: Sun, 06 Jan 2019 08:55:12 +0000
+Message-ID: <53483.patch.b5e3fa5383c4@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/de66c2262d65f22d83a013589197107c01d734c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/b5e3fa5383c48be119be1b9a4e3ccdf5ff00df65
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d6993cab74a8..7c64691b7027 100644
+index 7c64691b7027..a04cc7bf73b9 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -15774,10 +15774,10 @@ let
+@@ -17774,10 +17774,10 @@ let
    };
  
-   TestSimple13 = buildPerlPackage rec {
--    name = "Test-Simple-1.302140";
-+    name = "Test-Simple-1.302141";
+   YAMLLibYAML = buildPerlPackage rec {
+-    name = "YAML-LibYAML-0.74";
++    name = "YAML-LibYAML-0.75";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/EX/EXODIST/Test-Simple-1.302140.tar.gz;
--      sha256 = "73f5440c7ae55e13706e9ebeaa7247df973226470f028344ea3cd21e1642bd1d";
-+      url = mirror://cpan/authors/id/E/EX/EXODIST/Test-Simple-1.302141.tar.gz;
-+      sha256 = "d7045bc814cba0426684a32c44d90ced5b83075659f0fcefed88c32f8fd395b7";
+-      url = mirror://cpan/authors/id/I/IN/INGY/YAML-LibYAML-0.74.tar.gz;
+-      sha256 = "021l0gf6z93xd6vd604vpvb9d4b714zph17g6hg47fpawdq0xpd0";
++      url = mirror://cpan/authors/id/T/TI/TINITA/YAML-LibYAML-0.75.tar.gz;
++      sha256 = "1jlj6yrh3kv6f6q2x253lds664916fgps0praih5gwxagnld9k32";
      };
-     meta = {
-       description = "Basic utilities for writing tests";
+   };
+ 
