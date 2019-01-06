@@ -1,40 +1,33 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kitty: 0.13.1 -> 0.13.2
-Date: Sun, 06 Jan 2019 20:38:58 +0000
-Message-ID: <53520.patch.cb9dd2b227f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kitty: Adapt fix-paths.patch to source changes
+Date: Sun, 06 Jan 2019 20:38:59 +0000
+Message-ID: <53520.patch.81c5dd753f3e@nixpkgs.nixlore.dev>
 In-Reply-To: <53520@nixpkgs.nixlore.dev>
 References: <53520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53520/commits/cb9dd2b227f18e0ef01f671db11b5c278ea0e8aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53520/commits/81c5dd753f3ee5e5b0c32f92c3fd404bfab96a62
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/kitty/default.nix | 4 ++--
+ pkgs/applications/misc/kitty/fix-paths.patch | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
-index d3f20f0282f7..dfc2595475ad 100644
---- a/pkgs/applications/misc/kitty/default.nix
-+++ b/pkgs/applications/misc/kitty/default.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/applications/misc/kitty/fix-paths.patch b/pkgs/applications/misc/kitty/fix-paths.patch
+index e22f4570a4b7..d6e52adc4452 100644
+--- a/pkgs/applications/misc/kitty/fix-paths.patch
++++ b/pkgs/applications/misc/kitty/fix-paths.patch
+@@ -6,8 +6,8 @@
+      static bool done = false;
+ -    static const char* libname = "libstartup-notification-1.so";
+ +    static const char* libname = "@libstartup_notification@";
+-     if (!done) {
+-         done = true;
++     // some installs are missing the .so symlink, so try the full name
++     static const char* libname2 = "libstartup-notification-1.so.0";
  
- with python3Packages;
- buildPythonApplication rec {
--  version = "0.13.1";
-+  version = "0.13.2";
-   name = "kitty-${version}";
-   format = "other";
- 
-@@ -15,7 +15,7 @@ buildPythonApplication rec {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     rev = "v${version}";
--    sha256 = "1j24zjasdh48z7majfpqr71n1wn5a9688wsmmqn26v8kfb68pqs4";
-+    sha256 = "1w93fq4rks6va0aapz6f6l1cn6zhchrfq8fv39xb6x0llx78dimx";
-   };
- 
-   buildInputs = [
+ --- a/docs/Makefile
+ +++ b/docs/Makefile
