@@ -1,38 +1,30 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] [cpan2nix] perlPackages.GDSecurityImage: 1.73 -> 1.75
-Date: Sun, 06 Jan 2019 08:55:28 +0000
-Message-ID: <53483.patch.4678ebf297a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] [cpan2nix] perlPackages.InlineJava: cleanup
+Date: Sun, 06 Jan 2019 08:55:29 +0000
+Message-ID: <53483.patch.2d32e6eb415e@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/4678ebf297a5d344da70e1c5db3014e7747ce747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/2d32e6eb415eff1cf9bc709c144f0563d2dd915b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a59b00911837..d338b0f85771 100644
+index d338b0f85771..07f2fd0f854c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -6303,11 +6303,11 @@ let
+@@ -7968,7 +7968,6 @@ let
+ 
+       maintainers = [ ];
      };
+-    buildInputs = [ ExtUtilsMakeMaker ];
    };
  
--  GDSecurityImage = buildPerlModule {
--    name = "GD-SecurityImage-1.73";
-+  GDSecurityImage = buildPerlPackage {
-+    name = "GD-SecurityImage-1.75";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/B/BU/BURAK/GD-SecurityImage-1.73.tar.gz;
--      sha256 = "1kaxs67rfd4w46lxgcg3pa05a596l0h1k8n4zk2gwrrar4022wpx";
-+      url = mirror://cpan/authors/id/B/BU/BURAK/GD-SecurityImage-1.75.tar.gz;
-+      sha256 = "19lf1kzdavrkkx3f900jnpynr55d5kjd2sdmwpfir5dsmkcj9pix";
-     };
-     propagatedBuildInputs = [ GD ];
-     meta = {
+   IPCSignal = buildPerlPackage rec {
