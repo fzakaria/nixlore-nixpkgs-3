@@ -1,64 +1,25 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngspice: 29 -> 30
-Date: Sun, 06 Jan 2019 04:44:31 +0000
-Message-ID: <53478.patch.537b0ac9be81@nixpkgs.nixlore.dev>
-In-Reply-To: <53478@nixpkgs.nixlore.dev>
-References: <53478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: make checkInputs native
+Date: Sun, 06 Jan 2019 05:02:29 +0000
+Message-ID: <53440.c451715690@nixpkgs.nixlore.dev>
+In-Reply-To: <53440@nixpkgs.nixlore.dev>
+References: <53440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53478/commits/537b0ac9be8109cb9c586d636f89359c46ed5b4f
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53440#issuecomment-451715690
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a simple bump.
----
- .../applications/science/electronics/ngspice/default.nix | 9 +++++----
- pkgs/development/libraries/libngspice/default.nix        | 9 +++++----
- 2 files changed, 10 insertions(+), 8 deletions(-)
+Hmm? That doesn't seem wrong on the face of it. I did a little thought experiment earlier today to try to tease out how things should work:
 
-diff --git a/pkgs/applications/science/electronics/ngspice/default.nix b/pkgs/applications/science/electronics/ngspice/default.nix
-index 4777c89e876b..194804a21a67 100644
---- a/pkgs/applications/science/electronics/ngspice/default.nix
-+++ b/pkgs/applications/science/electronics/ngspice/default.nix
-@@ -1,12 +1,13 @@
- {stdenv, fetchurl, bison, flex
- , readline, libX11, libICE, libXaw, libXmu, libXext, libXt, fftw }:
- 
--stdenv.mkDerivation {
--  name = "ngspice-29";
-+stdenv.mkDerivation rec {
-+  name = "ngspice-${version}";
-+  version = "30";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/ngspice/ngspice-29.tar.gz";
--    sha256 = "0jjwz73naq7l9yhwdqbpnrfckywp2ffkppivxjv8w92zq7xhyvcd";
-+    url = "mirror://sourceforge/ngspice/ngspice-${version}.tar.gz";
-+    sha256 = "15v0jdfy2a2zxp8dmy04fdp7w7a4vwvffcwa688r81b86wphxzh8";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
-diff --git a/pkgs/development/libraries/libngspice/default.nix b/pkgs/development/libraries/libngspice/default.nix
-index 87382bd1ae21..c6348b7b2e67 100644
---- a/pkgs/development/libraries/libngspice/default.nix
-+++ b/pkgs/development/libraries/libngspice/default.nix
-@@ -2,12 +2,13 @@
- 
- # Note that this does not provide the ngspice command-line utility. For that see
- # the ngspice derivation.
--stdenv.mkDerivation {
--  name = "libngspice-29";
-+stdenv.mkDerivation rec {
-+  name = "libngspice-${version}";
-+  version = "30";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/ngspice/ngspice-29.tar.gz";
--    sha256 = "0jjwz73naq7l9yhwdqbpnrfckywp2ffkppivxjv8w92zq7xhyvcd";
-+    url = "mirror://sourceforge/ngspice/ngspice-${version}.tar.gz";
-+    sha256 = "15v0jdfy2a2zxp8dmy04fdp7w7a4vwvffcwa688r81b86wphxzh8";
-   };
- 
-   nativeBuildInputs = [ flex bison ];
+Suppose we are running tests in a cross build with wine. We already run `pythonForBuild` with the setup stuff. We would then run a windows python binary with the built library/exectuables, it's tests, both of their dependencies, etc.
+
+Wine runs on the build platform (it's host is our build). It doesn't produce machine code but it it accepts it; so we can say it's target platform is windows, our host. So it's build -> host, i.e. in would-be-called-`depsBuildHost`, i.e. in `depsHostTarget`.
+
+Python in all cases accepts machine code on the same platform as it runs. We could think either it's host = target or say it doesn't have a target (unconstrained target, build hashes not target sensitive). Under the former interpretation (host = target), `pythonForBuild` is a `depsBuildBuild` and regular python is a `depsHostHost`. Under the later interpretation, we are free to assign the target platform to get less "exotic" dependencies. We can put `pythonForBuild` in `nativeBuildInputs` and regular python in `buildInputs`.
+
+The python library "builds" are machine independent in principle, but of course could link windows-specific stuff, so their host=our host. (And then there's cython pipi or whatever). Most of this is again target agnostic, but if it was (say if somebody wrote an Android-targetting forth compiler in Python haha) we have their target = our target. This means `buildInputs` (`depsBuildHost` given fully formulaic names).
+
+So based on the above, `checkInputs` would indeed be `buildInputs`. but also python should be a `buildInput` too, and you said it's a `nativeBuildInput`. So yes something is off. I suppose making it all `nativeBuildInputs` would restore that optional host=target for python interpreters I mentioned, and also make sure it's on the PATH with `strictDeps`. But normal run-time dependencies are `buildInputs`, and given that to the test "executable" normal dependencies and `checkInputs` are all immediate or transitive dependencies of the same sort (wrt platforms), I rather instead keep `checkInputs` as is, but put regular python (for host) in `buildinputs`, and do `PATH=$HOST_PATH:$PATH` to make sure the  binaries can be run.
