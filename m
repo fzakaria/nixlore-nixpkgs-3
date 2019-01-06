@@ -1,30 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] [cpan2nix] perlPackages.InlineJava: cleanup
-Date: Sun, 06 Jan 2019 08:55:29 +0000
-Message-ID: <53483.patch.2d32e6eb415e@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] [cpan2nix] perlPackages.JSONXS: 3.04 -> 4.0
+Date: Sun, 06 Jan 2019 08:55:30 +0000
+Message-ID: <53483.patch.e4ab09528885@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/2d32e6eb415eff1cf9bc709c144f0563d2dd915b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/e4ab09528885394c3f1152511fd9e610102befae
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d338b0f85771..07f2fd0f854c 100644
+index 07f2fd0f854c..07115fd61c24 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7968,7 +7968,6 @@ let
- 
-       maintainers = [ ];
-     };
--    buildInputs = [ ExtUtilsMakeMaker ];
+@@ -8085,10 +8085,10 @@ let
    };
  
-   IPCSignal = buildPerlPackage rec {
+   JSONXS = buildPerlPackage {
+-    name = "JSON-XS-3.04";
++    name = "JSON-XS-4.0";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-3.04.tar.gz;
+-      sha256 = "0b3w14zqjxnm93jjfzjqz8pkxp3a2l9242y7zxxhnvzav1mq7n35";
++      url = mirror://cpan/authors/id/M/ML/MLEHMANN/JSON-XS-4.0.tar.gz;
++      sha256 = "0118yrzagwlcfj5yldn3h23zzqs2rx282jlm068nf7fjlvy4m7s7";
+     };
+     propagatedBuildInputs = [ TypesSerialiser ];
+     meta = {
