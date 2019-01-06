@@ -1,15 +1,15 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "xeji" <xeji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
-Date: Sun, 06 Jan 2019 05:16:17 +0000
-Message-ID: <52523.c451716218@nixpkgs.nixlore.dev>
-In-Reply-To: <52523@nixpkgs.nixlore.dev>
-References: <52523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iasl: 20180313 -> 20181213; patch xen to work with new acpica-tools
+Date: Sun, 06 Jan 2019 10:55:20 +0000
+Message-ID: <52541.c451732369@nixpkgs.nixlore.dev>
+In-Reply-To: <52541@nixpkgs.nixlore.dev>
+References: <52541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#issuecomment-451716218
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52541#issuecomment-451732369
+X-GitHub-Login: xeji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda I was able to get this patch to apply by using the github repo.
+@GrahamcOfBorg  build xen_4_10
