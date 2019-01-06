@@ -1,37 +1,40 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gnused: 4.6 -> 4.7
-Date: Sun, 06 Jan 2019 08:54:48 +0000
-Message-ID: <53483.patch.96524cd90348@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gnugrep: 3.2 -> 3.3
+Date: Sun, 06 Jan 2019 08:54:49 +0000
+Message-ID: <53483.patch.0bba4051cb44@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/96524cd90348d6a54f843b2eda0a2c147a613fda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/0bba4051cb446310bcf913744be2995c90237490
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.gnu.org/archive/html/sed-devel/2018-12/msg00028.html
+Fixes bug in some uses of '\b' in certain locales;
+same bug was introduced and fixed in gnused 4.6 -> 4.7.
 ---
- pkgs/tools/text/gnused/default.nix | 4 ++--
+ pkgs/tools/text/gnugrep/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index c87ed762640f..8a44e434d4c1 100644
---- a/pkgs/tools/text/gnused/default.nix
-+++ b/pkgs/tools/text/gnused/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/text/gnugrep/default.nix b/pkgs/tools/text/gnugrep/default.nix
+index 2b9946305ab4..702d1b4d89fa 100644
+--- a/pkgs/tools/text/gnugrep/default.nix
++++ b/pkgs/tools/text/gnugrep/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, pcre, libiconv, perl }:
  
- stdenv.mkDerivation rec {
-   name = "gnused-${version}";
--  version = "4.6";
-+  version = "4.7";
+-let version = "3.2"; in
++let version = "3.3"; in
+ 
+ stdenv.mkDerivation {
+   name = "gnugrep-${version}";
  
    src = fetchurl {
-     url = "mirror://gnu/sed/sed-${version}.tar.xz";
--    sha256 = "17mv15mmjbqmfp6x600ypp9jyvkh9sk47l8l4xrcqf3q3k7nmzxy";
-+    sha256 = "0smxcx66vx29djzb542nxcynl7qnzxqa5032ibazi7x2s267d198";
+     url = "mirror://gnu/grep/grep-${version}.tar.xz";
+-    sha256 = "172r64n2rzd8k4s1jg4ylszyf8n30smx0y2jc190zhvnpw2iyvlf";
++    sha256 = "055mqp6vrd0brkygmygb2673qwz409a7kyp1mzbfy6cn94f58q5r";
    };
  
-   outputs = [ "out" "info" ];
+   # Perl is needed for testing
