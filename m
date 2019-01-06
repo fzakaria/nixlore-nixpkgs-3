@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] [cpan2nix] perlPackages.YAMLSyck: 1.30 -> 1.31
-Date: Sun, 06 Jan 2019 08:55:13 +0000
-Message-ID: <53483.patch.d9c26ce7aeab@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] [cpan2nix] perlPackages.libintl_perl: 1.29 -> 1.31
+Date: Sun, 06 Jan 2019 08:55:14 +0000
+Message-ID: <53483.patch.53a643b6b581@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/d9c26ce7aeab7859db1c958eaea4ac9bba5f775e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/53a643b6b581d64c43ffe4a13aac32fcd303465a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a04cc7bf73b9..d55b1ee1cb60 100644
+index d55b1ee1cb60..29be1841f3ee 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17754,10 +17754,10 @@ let
+@@ -8150,10 +8150,10 @@ let
    };
  
-   YAMLSyck = buildPerlPackage rec {
--    name = "YAML-Syck-1.30";
-+    name = "YAML-Syck-1.31";
+   libintl_perl = buildPerlPackage rec {
+-    name = "libintl-perl-1.29";
++    name = "libintl-perl-1.31";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TO/TODDR/${name}.tar.gz";
--      sha256 = "1iwd4pbwg7m1vwc74s3f3hk9yyqmhn1ssrbh9466lmbnc4hl9cv2";
-+      sha256 = "14420hp7vxhrs0hgsmrfc9s9dassw1bns4jbmdq55b735xrwbbfp";
+-      url = mirror://cpan/authors/id/G/GU/GUIDO/libintl-perl-1.29.tar.gz;
+-      sha256 = "1cgvrgh4axd8jlr6497ndgphgvgnqc1axd306460hskdvc85z4vq";
++      url = mirror://cpan/authors/id/G/GU/GUIDO/libintl-perl-1.31.tar.gz;
++      sha256 = "1afandrl44mq9c32r57xr489gkfswdgc97h8x86k98dz1byv3l6a";
      };
      meta = {
-       description = "Fast, lightweight YAML loader and dumper";
+       maintainers = with maintainers; [ ];
