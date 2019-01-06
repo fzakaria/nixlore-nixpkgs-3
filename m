@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] [cpan2nix] perlPackages.YAMLLibYAML: 0.74 -> 0.75
-Date: Sun, 06 Jan 2019 08:55:12 +0000
-Message-ID: <53483.patch.b5e3fa5383c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] [cpan2nix] perlPackages.YAMLSyck: 1.30 -> 1.31
+Date: Sun, 06 Jan 2019 08:55:13 +0000
+Message-ID: <53483.patch.d9c26ce7aeab@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/b5e3fa5383c48be119be1b9a4e3ccdf5ff00df65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/d9c26ce7aeab7859db1c958eaea4ac9bba5f775e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7c64691b7027..a04cc7bf73b9 100644
+index a04cc7bf73b9..d55b1ee1cb60 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17774,10 +17774,10 @@ let
+@@ -17754,10 +17754,10 @@ let
    };
  
-   YAMLLibYAML = buildPerlPackage rec {
--    name = "YAML-LibYAML-0.74";
-+    name = "YAML-LibYAML-0.75";
+   YAMLSyck = buildPerlPackage rec {
+-    name = "YAML-Syck-1.30";
++    name = "YAML-Syck-1.31";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IN/INGY/YAML-LibYAML-0.74.tar.gz;
--      sha256 = "021l0gf6z93xd6vd604vpvb9d4b714zph17g6hg47fpawdq0xpd0";
-+      url = mirror://cpan/authors/id/T/TI/TINITA/YAML-LibYAML-0.75.tar.gz;
-+      sha256 = "1jlj6yrh3kv6f6q2x253lds664916fgps0praih5gwxagnld9k32";
+       url = "mirror://cpan/authors/id/T/TO/TODDR/${name}.tar.gz";
+-      sha256 = "1iwd4pbwg7m1vwc74s3f3hk9yyqmhn1ssrbh9466lmbnc4hl9cv2";
++      sha256 = "14420hp7vxhrs0hgsmrfc9s9dassw1bns4jbmdq55b735xrwbbfp";
      };
-   };
- 
+     meta = {
+       description = "Fast, lightweight YAML loader and dumper";
