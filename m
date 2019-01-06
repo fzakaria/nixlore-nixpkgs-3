@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] [cpan2nix] perlPackages.CryptPKCS10: 1.9 -> 2.001
-Date: Sun, 06 Jan 2019 08:55:41 +0000
-Message-ID: <53483.patch.b3e531977c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] [cpan2nix] perlPackages.FFICheckLib: 0.20 -> 0.23
+Date: Sun, 06 Jan 2019 08:55:42 +0000
+Message-ID: <53483.patch.a63a76103c1a@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/b3e531977c96d353ef74ee2722adb3ccdbcb7322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/a63a76103c1a4ebd997c617558dbbfaf15dc6de7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f752cda4cb65..38873696ca76 100644
+index 38873696ca76..03a85e1b5f91 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2929,10 +2929,10 @@ let
+@@ -5571,10 +5571,10 @@ let
    };
  
-   CryptPKCS10 = buildPerlModule {
--    name = "Crypt-PKCS10-1.9";
-+    name = "Crypt-PKCS10-2.001";
+   FFICheckLib = buildPerlPackage {
+-    name = "FFI-CheckLib-0.20";
++    name = "FFI-CheckLib-0.23";
      src = fetchurl {
--      url = mirror://cpan/authors/id/M/MR/MRSCOTTY/Crypt-PKCS10-1.9.tar.gz;
--      sha256 = "ee0ce58cc17e9a8d7a6f33f3f26aca5be7edfc054204f7946370b3a8d291f0fd";
-+      url = mirror://cpan/authors/id/M/MR/MRSCOTTY/Crypt-PKCS10-2.001.tar.gz;
-+      sha256 = "f7945b76a2d8f4d8ecf627b2eb8ea4f41d001e6a915efe82e71d6b97fea3ffa9";
+-      url = mirror://cpan/authors/id/P/PL/PLICEASE/FFI-CheckLib-0.20.tar.gz;
+-      sha256 = "1pggqj5cs77myp4g62jzkld95a286vwkygi7i0hbqjgwf3w3f5gl";
++      url = mirror://cpan/authors/id/P/PL/PLICEASE/FFI-CheckLib-0.23.tar.gz;
++      sha256 = "0rjivas0rsp7d5599cjcxss80zfj7a5b8did771dlw7h2p5apisf";
      };
-     buildInputs = [ pkgs.unzip ModuleBuildTiny ];
-     propagatedBuildInputs = [ ConvertASN1 ];
+     buildInputs = [ Test2Suite ];
+     meta = {
