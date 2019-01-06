@@ -1,37 +1,38 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "Andrew Dunham" <andrew@du.nham.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uriparser: 0.9.0 -> 0.9.1 [18.09]
-Date: Sun, 06 Jan 2019 20:33:15 +0000
-Message-ID: <53517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uriparser: 0.9.0 -> 0.9.1
+Date: Sun, 06 Jan 2019 20:33:16 +0000
+Message-ID: <53517.patch.f6dd29231a08@nixpkgs.nixlore.dev>
+In-Reply-To: <53517@nixpkgs.nixlore.dev>
+References: <53517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53517/commits/f6dd29231a08855ff2bf0842c00b9a3f133fa267
 X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backporting #53477 to 18.09 since it's a security fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [x] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 83ba7beb1a13545c42da18a1cbaa286c623b293e)
 ---
+ pkgs/development/libraries/uriparser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-r? @joachifm
-cc @hartwork
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53517
-base-commit: 591da7cb8480907101f4003d01337b21917cae35
+diff --git a/pkgs/development/libraries/uriparser/default.nix b/pkgs/development/libraries/uriparser/default.nix
+index 03f8e20b38d0..c9436ee42caf 100644
+--- a/pkgs/development/libraries/uriparser/default.nix
++++ b/pkgs/development/libraries/uriparser/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "uriparser-${version}";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   # Release tarball differs from source tarball
+   src = fetchurl {
+     url = "https://github.com/uriparser/uriparser/releases/download/${name}/${name}.tar.bz2";
+-    sha256 = "0b2yagxzhq9ghpszci6a9xlqg0yl7vq9j5r8dwbar3nszqsfnrzc";
++    sha256 = "1gisi7h8hd6mswbiaaa3s25bnb77xf37pzrmjy63rcdpwcyqy93m";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig gtest doxygen graphviz ];
