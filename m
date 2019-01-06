@@ -1,15 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
-Date: Sun, 06 Jan 2019 01:04:02 +0000
-Message-ID: <53051.c451706191@nixpkgs.nixlore.dev>
-In-Reply-To: <53051@nixpkgs.nixlore.dev>
-References: <53051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
+Date: Sun, 06 Jan 2019 04:17:18 +0000
+Message-ID: <53000.c451714059@nixpkgs.nixlore.dev>
+In-Reply-To: <53000@nixpkgs.nixlore.dev>
+References: <53000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#issuecomment-451706191
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-451714059
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa i made some more changes include your suggestion. how about it?
+@jtojnar - Any suggestions on how to move this forward? It's been rebased on `staging`.
