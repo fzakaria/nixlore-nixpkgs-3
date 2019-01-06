@@ -1,17 +1,25 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchutils: various fixes
-Date: Sun, 06 Jan 2019 12:04:55 +0000
-Message-ID: <53449.c451736478@nixpkgs.nixlore.dev>
-In-Reply-To: <53449@nixpkgs.nixlore.dev>
-References: <53449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scribus: Add an icon
+Date: Sun, 06 Jan 2019 12:07:24 +0000
+Message-ID: <53456.rc245506072@nixpkgs.nixlore.dev>
+In-Reply-To: <53456.rc245491555@nixpkgs.nixlore.dev>
+References: <53456@nixpkgs.nixlore.dev> <53456.rc245491555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53449#issuecomment-451736478
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53456#discussion_r245506072
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, thanks for the link. I personally don't care very much for the update, so I'd be fine with leaving that out. But then I'll at least add a comment to avoid duplicate work in the future.
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -1,8 +1,9 @@
+>  { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
+>  , libart_lgpl, qt4, python2, cups, fontconfig, libjpeg
+> -, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
+> +, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake, imagemagick }:
+>  
+>  let
+> +  icon = ./icon.svg;
 
-What is your preference? Keep it at 0.3.3, have both 0.3.3 and 0.3.4 or update to 0.3.4 while reverting that one commit?
+How about supplying icon.svg as a gist? This way it would not pollute the Nixpkgs source.
