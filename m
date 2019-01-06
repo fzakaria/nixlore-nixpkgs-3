@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] [cpan2nix] perlPackages.Mojolicious: 8.03 -> 8.10
-Date: Sun, 06 Jan 2019 08:55:09 +0000
-Message-ID: <53483.patch.299244e5abcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] [cpan2nix] perlPackages.TAPParserSourceHandlerpgTAP: 3.33 -> 3.34
+Date: Sun, 06 Jan 2019 08:55:10 +0000
+Message-ID: <53483.patch.3c911eb99aaf@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/299244e5abcbeabd41a0ac364b5bfe8f91bd7799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/3c911eb99aafeb361572190d4b5677b04b97dc2b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 083de76dceaf..f9e52abf35a0 100644
+index f9e52abf35a0..d6993cab74a8 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9950,10 +9950,10 @@ let
+@@ -14380,10 +14380,10 @@ let
    };
  
-   Mojolicious = buildPerlPackage rec {
--    name = "Mojolicious-8.03";
-+    name = "Mojolicious-8.10";
+   TAPParserSourceHandlerpgTAP = buildPerlModule rec {
+-    name = "TAP-Parser-SourceHandler-pgTAP-3.33";
++    name = "TAP-Parser-SourceHandler-pgTAP-3.34";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SR/SRI/${name}.tar.gz";
--      sha256 = "0jx1zra1c8qlljbihqv9snlr0jz77w7my1hg9qk13kns8by21cpy";
-+      sha256 = "0rfzfc2iy42qnxlzv6rndc3vwfm2nlqdipqfmbpjr42wrf4x3g4v";
+       url = "mirror://cpan/authors/id/D/DW/DWHEELER/${name}.tar.gz";
+-      sha256 = "15q46y2hbp2ij5n9ir76lmspqj3n8gb0z9l5ipb5g7q90l160m4k";
++      sha256 = "1q9h5h3m31vfch17djjacnjqvfkyw0b8ndwv1kk8a09bp8sbsh8v";
      };
      meta = {
-       homepage = https://mojolicious.org;
+       description = "Stream TAP from pgTAP test scripts";
