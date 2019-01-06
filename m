@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anki: 2.1.7 -> 2.1.8
-Date: Sat, 05 Jan 2019 23:53:06 +0000
-Message-ID: <53468.c451702462@nixpkgs.nixlore.dev>
-In-Reply-To: <53468@nixpkgs.nixlore.dev>
-References: <53468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.binary-orphans: dontCheck
+Date: Sun, 06 Jan 2019 00:03:35 +0000
+Message-ID: <53158.merged.1546733015@nixpkgs.nixlore.dev>
+In-Reply-To: <53158@nixpkgs.nixlore.dev>
+References: <53158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53468#issuecomment-451702462
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53158
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build anki
+Merged into master as d62e0133597f71efb38100f8e9d9c498e702bc9d.
