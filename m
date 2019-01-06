@@ -1,31 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] [cpan2nix] perlPackages.AlienGMP: cleanup
-Date: Sun, 06 Jan 2019 08:55:49 +0000
-Message-ID: <53483.patch.29ced0261701@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] [cpan2nix] perlPackages.HTTPDAV: 0.48 -> 0.49
+Date: Sun, 06 Jan 2019 08:55:50 +0000
+Message-ID: <53483.patch.d151eba7dfa8@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/29ced0261701fec599b43a20d7e00da0fbd3b1bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/d151eba7dfa86bc3abb4baafcfe637f6728fe13d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f3f4ea95c53a..9a7266cefc1a 100644
+index 9a7266cefc1a..c0cb4cd7beaf 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -134,7 +134,7 @@ let
-       sha256 = "116vvh1b0d1ykkklqgfxfn89g3bw90a4cj3qrvsnkw1kk5cmn60a";
+@@ -7247,10 +7247,10 @@ let
+   };
+ 
+   HTTPDAV = buildPerlPackage rec {
+-    name = "HTTP-DAV-0.48";
++    name = "HTTP-DAV-0.49";
+     src = fetchurl {
+-      url = mirror://cpan/authors/id/C/CO/COSIMO/HTTP-DAV-0.48.tar.gz;
+-      sha256 = "1fnw3wd9zrkxq54jqgi4iw48ndysgy73glva4129s8243pn05a86";
++      url = mirror://cpan/authors/id/C/CO/COSIMO/HTTP-DAV-0.49.tar.gz;
++      sha256 = "0z4mgb8mc6l5nfsm3ihndjqgpk43q39x1kq9hryy6v8hxkwrscrk";
      };
-     propagatedBuildInputs = [ AlienBuild ];
--    buildInputs = [ pkgs.gmp DevelChecklib ];
-+    buildInputs = [ pkgs.gmp DevelChecklib Test2Suite ];
      meta = {
-       description = "Alien package for the GNU Multiple Precision library.";
-       license = with stdenv.lib.licenses; [ lgpl3Plus ];
+       description = "WebDAV client library.";
