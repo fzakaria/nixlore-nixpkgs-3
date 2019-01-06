@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] [cpan2nix] perlPackages.Specio: 0.42 -> 0.43
-Date: Sun, 06 Jan 2019 08:55:44 +0000
-Message-ID: <53483.patch.fa69e0449eea@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] [cpan2nix] perlPackages.SoftwareLicense: 0.103013 -> 0.103014
+Date: Sun, 06 Jan 2019 08:55:45 +0000
+Message-ID: <53483.patch.1363c6cb2f00@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/fa69e0449eeafa3f23f260664bf05f4d47a83bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/1363c6cb2f00852a6f15c8aee10fa53d679d020e
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 13929281a8f1..de6cd3a7f34b 100644
+index de6cd3a7f34b..7da221f7a66f 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13593,10 +13593,10 @@ let
+@@ -13543,10 +13543,10 @@ let
    };
  
-   Specio = buildPerlPackage rec {
--     name = "Specio-0.42";
-+     name = "Specio-0.43";
-      src = fetchurl {
--       url = mirror://cpan/authors/id/D/DR/DROLSKY/Specio-0.42.tar.gz;
--       sha256 = "1xjfa9g4vc6x3f0bzzbac8dwgpc4in4za1l1sp0y6ykdla9qna93";
-+       url = mirror://cpan/authors/id/D/DR/DROLSKY/Specio-0.43.tar.gz;
-+       sha256 = "07gsm4fssn9v27bnlgcxa7igb7ggrxwgpdqbbryi4134gfzxxl1w";
-      };
-      propagatedBuildInputs = [ DevelStackTrace EvalClosure MROCompat ModuleRuntime RoleTiny SubQuote TryTiny ];
-      buildInputs = [ TestFatal TestNeeds ];
+   SoftwareLicense = buildPerlPackage rec {
+-    name = "Software-License-0.103013";
++    name = "Software-License-0.103014";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/L/LE/LEONT/${name}.tar.gz";
+-      sha256 = "2641d937390f43b08fa31c419713cd96a2f0bf160be04cab322631daf6810ff3";
++      sha256 = "eb45ea602d75006683789fbba57a01c0a1f7037371de95ea54b91577535d1789";
+     };
+     buildInputs = [ TryTiny ];
+     propagatedBuildInputs = [ DataSection TextTemplate ];
