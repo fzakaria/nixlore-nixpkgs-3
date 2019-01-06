@@ -1,17 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "jacereda" <jacereda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zfs: not working with hardened kernel 4.20
-Date: Sun, 06 Jan 2019 21:16:49 +0000
-Message-ID: <53522.c451775639@nixpkgs.nixlore.dev>
-In-Reply-To: <53522@nixpkgs.nixlore.dev>
-References: <53522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix futhark build on Darwin
+Date: Sun, 06 Jan 2019 22:01:07 +0000
+Message-ID: <53523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53522#issuecomment-451775639
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53523
+X-GitHub-Login: jacereda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In what circumstance does this occur exactly? RANDSTRUCT does mess up loading modules into a running kernel that was built against a different random seed, which I believe is what you're seeing.
+###### Motivation for this change
 
-See also https://github.com/NixOS/nixpkgs/commit/c68e8b05f005381ac1caf51bb28282b70242b77b#commitcomment-31850284
+Futhark won't build on Darwin and there's duplication (obsolete non-hackage package).
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53523
+base-commit: 535a6db25f749f32c524b341f7fbc22cf57de4e1
