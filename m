@@ -1,40 +1,33 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powertop: 2.9 -> 2.10
-Date: Sun, 06 Jan 2019 09:00:44 +0000
-Message-ID: <53485.patch.7200eff86890@nixpkgs.nixlore.dev>
-In-Reply-To: <53485@nixpkgs.nixlore.dev>
-References: <53485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium: 0.27.2-beta -> 0.27.3
+Date: Sun, 06 Jan 2019 09:02:07 +0000
+Message-ID: <53486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53485/commits/7200eff86890d9ffc9ffa42dcbab7be918be7c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53486
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-musl patch still needed :)
----
- pkgs/os-specific/linux/powertop/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/powertop/default.nix b/pkgs/os-specific/linux/powertop/default.nix
-index 5ec708dd69fd..f24f5a5d06fd 100644
---- a/pkgs/os-specific/linux/powertop/default.nix
-+++ b/pkgs/os-specific/linux/powertop/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, fetchpatch, gettext, libnl, ncurses, pciutils, pkgconfig, zlib }:
- 
- stdenv.mkDerivation rec {
--  name = "powertop-${version}";
--  version = "2.9";
-+  pname = "powertop";
-+  version = "2.10";
- 
-   src = fetchurl {
--    url = "https://01.org/sites/default/files/downloads/powertop/powertop-v${version}.tar.gz";
--    sha256 = "0l4jjlf05li2mc6g8nrss3h435wjhmnqd8m7v3kha3x0x7cbfzxa";
-+    url = "https://01.org/sites/default/files/downloads/${pname}-v${version}.tar.gz";
-+    sha256 = "0xaazqccyd42v2q532dxx40nqhb9sfsa6cyx8641rl57mfg4bdyk";
-   };
- 
-   outputs = [ "out" "man" ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53486
+base-commit: be1c03ddaf867e9a58499cd790d5cd72cffc6fca
