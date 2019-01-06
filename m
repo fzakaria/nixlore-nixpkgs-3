@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] afl-qemu: update to qemu 2.10.0, as specified by afl 2.52b
-Date: Sun, 06 Jan 2019 00:50:56 +0000
-Message-ID: <51398.merged.1546735856@nixpkgs.nixlore.dev>
-In-Reply-To: <51398@nixpkgs.nixlore.dev>
-References: <51398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmp: don't use uname to detect system features
+Date: Sun, 06 Jan 2019 03:07:15 +0000
+Message-ID: <51515.c451711273@nixpkgs.nixlore.dev>
+In-Reply-To: <51515@nixpkgs.nixlore.dev>
+References: <51515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51398
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51515#issuecomment-451711273
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d8ccfe00f1c3b6122fa53529abbe2be381fccea.
+It timed out again on x86_64-linux, but x86_64-darwin succeeded this time, as well as aarch64-linux.
