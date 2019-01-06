@@ -1,31 +1,30 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] [cpan2nix] perlPackages.TestAbortable: cleanup
-Date: Sun, 06 Jan 2019 08:55:37 +0000
-Message-ID: <53483.patch.cb10d1a327f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] [cpan2nix] perlPackages.HashDiff: cleanup
+Date: Sun, 06 Jan 2019 08:55:38 +0000
+Message-ID: <53483.patch.e561fb6a1b12@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/cb10d1a327f1e352519af275259d6124daa4bceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/e561fb6a1b12e28800491d008fffa0002c21ecd3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b213e3d73a11..f04a91b2c75c 100644
+index f04a91b2c75c..f5781e4c7ebb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14806,7 +14806,7 @@ let
-        url = mirror://cpan/authors/id/R/RJ/RJBS/Test-Abortable-0.002.tar.gz;
-        sha256 = "0v97y31j56f4mxw0vxyjbdprq4951h4wcdh4acnfm63np7wvg44p";
-      };
--     propagatedBuildInputs = [ SubExporter TestSimple13 ];
-+     propagatedBuildInputs = [ SubExporter ];
-      buildInputs = [ TestNeeds ];
-      meta = {
-        description = "subtests that you can die your way out of ... but survive";
+@@ -6728,6 +6728,7 @@ let
+       license = with stdenv.lib.licenses; [ artistic1 ];
+       description = "Return difference between two hashes as a hash";
+     };
++    buildInputs = [ TestSimple13 ];
+   };
+ 
+   HashFlatten = buildPerlPackage rec {
