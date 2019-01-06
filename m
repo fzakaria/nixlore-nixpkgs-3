@@ -1,36 +1,31 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] [cpan2nix] perlPackages.StatisticsDescriptive: 3.0701 -> 3.0702
-Date: Sun, 06 Jan 2019 08:55:36 +0000
-Message-ID: <53483.patch.be853d8365ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] [cpan2nix] perlPackages.TestAbortable: cleanup
+Date: Sun, 06 Jan 2019 08:55:37 +0000
+Message-ID: <53483.patch.cb10d1a327f1@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/be853d8365ea2c77e9d65ed708ddc0f6b22a6a23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/cb10d1a327f1e352519af275259d6124daa4bceb
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 9436e9373ec4..b213e3d73a11 100644
+index b213e3d73a11..f04a91b2c75c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13793,10 +13793,10 @@ let
-   };
- 
-   StatisticsDescriptive = buildPerlModule {
--    name = "Statistics-Descriptive-3.0701";
-+    name = "Statistics-Descriptive-3.0702";
-     src = fetchurl {
--      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0701.tar.gz;
--      sha256 = "35b09ed91b8660a6095c272a36ed2c61b3c660aa535fc23a20beadf7769e1919";
-+      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0702.tar.gz;
-+      sha256 = "f98a10c625640170cdda408cccc72bdd7f66f8ebe5f59dec1b96185171ef11d0";
-     };
-     meta = {
-       #homepage = http://web-cpan.berlios.de/modules/Statistics-Descriptive/; # berlios shut down; I found no replacement
+@@ -14806,7 +14806,7 @@ let
+        url = mirror://cpan/authors/id/R/RJ/RJBS/Test-Abortable-0.002.tar.gz;
+        sha256 = "0v97y31j56f4mxw0vxyjbdprq4951h4wcdh4acnfm63np7wvg44p";
+      };
+-     propagatedBuildInputs = [ SubExporter TestSimple13 ];
++     propagatedBuildInputs = [ SubExporter ];
+      buildInputs = [ TestNeeds ];
+      meta = {
+        description = "subtests that you can die your way out of ... but survive";
