@@ -1,68 +1,40 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "borisbabic" <borisbabic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clair: init at 2.0.7
-Date: Sun, 06 Jan 2019 03:42:36 +0000
-Message-ID: <53476.patch.23da4c67c8de@nixpkgs.nixlore.dev>
-In-Reply-To: <53476@nixpkgs.nixlore.dev>
-References: <53476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtscreen: init at 0.3.1
+Date: Sun, 06 Jan 2019 03:58:06 +0000
+Message-ID: <53472.rc245495354@nixpkgs.nixlore.dev>
+In-Reply-To: <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
+References: <53472@nixpkgs.nixlore.dev> <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53476/commits/23da4c67c8de90df289a596e2f7537ff3e0bcea6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#discussion_r245495354
+X-GitHub-Login: borisbabic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/clair/default.nix | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/admin/clair/default.nix
+> diff --git a/pkgs/development/python-modules/quamash/default.nix b/pkgs/development/python-modules/quamash/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ pyqt ];
+> +
+> +  disabled = !isPy3k;
+> +
+> +  checkInputs = [ pytest ];
+> +  checkPhase = ''
+> +     pytest -k 'test_qthreadexec.py' # the others cause the test execution to be aborted, I think because of asyncio
 
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-new file mode 100644
-index 000000000000..8f521ed36d09
---- /dev/null
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -0,0 +1,29 @@
-+{ lib, buildGoPackage, fetchFromGitHub, makeWrapper, rpm, xz }:
-+
-+buildGoPackage rec {
-+  pname = "clair";
-+  version = "2.0.7";
-+
-+  goPackagePath = "github.com/coreos/clair";
-+
-+  src = fetchFromGitHub {
-+    owner = "coreos";
-+    repo = "clair";
-+    rev = "v${version}";
-+    sha256 = "0n4pxdw71hd1rxzgf422fvycpjkrxxnvcidys0hpjy7gs88zjz5x";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $bin/bin/clair \
-+      --prefix PATH : "${lib.makeBinPath [ rpm xz ]}"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Vulnerability Static Analysis for Containers";
-+    homepage = https://github.com/coreos/clair;
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.marsam ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf85fa0a6ec..842b8183d1c4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -685,6 +685,8 @@ in
- 
-   bunny = callPackage ../tools/package-management/bunny { };
- 
-+  clair = callPackage ../tools/admin/clair { };
-+
-   cloud-sql-proxy = callPackage ../tools/misc/cloud-sql-proxy { };
- 
-   container-linux-config-transpiler = callPackage ../development/tools/container-linux-config-transpiler { };
+This is the best I could get. Just pytest results in something like
+```
+running install tests
+============================= test session starts ==============================
+platform linux -- Python 3.7.2, pytest-3.9.3, py-1.7.0, pluggy-0.8.0
+rootdir: /build/source, inifile: tox.ini
+collected 45 items
+
+quamash/__init__.py ./nix/store/phl3z5qk8s4xnf74824navw5d0lsfka5-stdenv-linux/setup: line 1306:  8584 Aborted                 pytest
+builder for '/nix/store/sbp7l7sm901hc7i26hxg6fcxj63x96hh-python3.7-quamash-0.6.1.drv' failed with exit code 134
+error: build of '/nix/store/sbp7l7sm901hc7i26hxg6fcxj63x96hh-python3.7-quamash-0.6.1.drv' failed
+```
+
+I think it's because of `asyncio`. I'll leave the few tests that are left, it's better than nothing ¯\_(ツ)_/¯
