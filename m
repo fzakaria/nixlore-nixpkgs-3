@@ -1,35 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] [cpan2nix] perlPackages.DateManip: 6.73 -> 6.75
-Date: Sun, 06 Jan 2019 08:55:17 +0000
-Message-ID: <53483.patch.fcdec22dbabf@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] [cpan2nix] perlPackages.LinuxInotify2: 1.22 -> 2.1
+Date: Sun, 06 Jan 2019 08:55:18 +0000
+Message-ID: <53483.patch.327b67beecee@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/fcdec22dbabf5b8734680003c32bf3d43b6b0a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/327b67beecee4b6af7d6aebcc7a6e47e7d33ea7d
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c312add277d2..ef184d17dddd 100644
+index ef184d17dddd..d5f0416b4f33 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3585,10 +3585,10 @@ let
+@@ -8407,10 +8407,10 @@ let
    };
  
-   DateManip = buildPerlPackage rec {
--    name = "Date-Manip-6.73";
-+    name = "Date-Manip-6.75";
+   LinuxInotify2 = buildPerlPackage rec {
+-    name = "Linux-Inotify2-1.22";
++    name = "Linux-Inotify2-2.1";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/S/SB/SBECK/${name}.tar.gz";
--      sha256 = "0md25ik7pwbwgidiprcq20db8jdniknxs0qj1m3l76ziqg3rb4nk";
-+      sha256 = "0zdnrdm7bj4qwnmd2r3gj80dm1brr63px04iy5blxa5i5azczyy1";
+-      url = mirror://cpan/authors/id/M/ML/MLEHMANN/Linux-Inotify2-1.22.tar.gz;
+-      sha256 = "1l916p8xak6c51x4x1vrzd8wpi55bld74wf0p5w5m4vr80zjb7dw";
++      url = mirror://cpan/authors/id/M/ML/MLEHMANN/Linux-Inotify2-2.1.tar.gz;
++      sha256 = "0w7jyq5pjy28s0ck34gy1vfbr069lhcn579bz0fh29h071sbcrbj";
      };
-     # for some reason, parsing /etc/localtime does not work anymore - make sure that the fallback "/bin/date +%Z" will work
-     patchPhase = ''
+     propagatedBuildInputs = [ commonsense ];
+   };
