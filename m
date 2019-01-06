@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] [cpan2nix] perlPackages.threadsshared: 1.58 -> 1.59
-Date: Sun, 06 Jan 2019 08:55:16 +0000
-Message-ID: <53483.patch.5fdf30e5f8c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] [cpan2nix] perlPackages.DateManip: 6.73 -> 6.75
+Date: Sun, 06 Jan 2019 08:55:17 +0000
+Message-ID: <53483.patch.fcdec22dbabf@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/5fdf30e5f8c7bb932be12f734307b5c638f1c371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/fcdec22dbabf5b8734680003c32bf3d43b6b0a28
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c6cc78b53d8f..c312add277d2 100644
+index c312add277d2..ef184d17dddd 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -16577,10 +16577,10 @@ let
+@@ -3585,10 +3585,10 @@ let
    };
  
-   threadsshared = buildPerlPackage rec {
--    name = "threads-shared-1.58";
-+    name = "threads-shared-1.59";
+   DateManip = buildPerlPackage rec {
+-    name = "Date-Manip-6.73";
++    name = "Date-Manip-6.75";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/J/JD/JDHEDDEN/${name}.tar.gz";
--      sha256 = "04qbypzgp49sq1wq5kip0m95lffv0pc8xj2wplrdpyqz87y105xd";
-+      sha256 = "1krz69ks3siz0fhc9waf817nnlmxsgq7rc5rq99xvqg1f1g9iz6i";
+       url = "mirror://cpan/authors/id/S/SB/SBECK/${name}.tar.gz";
+-      sha256 = "0md25ik7pwbwgidiprcq20db8jdniknxs0qj1m3l76ziqg3rb4nk";
++      sha256 = "0zdnrdm7bj4qwnmd2r3gj80dm1brr63px04iy5blxa5i5azczyy1";
      };
-     meta = {
-       description = "Perl extension for sharing data structures between threads";
+     # for some reason, parsing /etc/localtime does not work anymore - make sure that the fallback "/bin/date +%Z" will work
+     patchPhase = ''
