@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] [cpan2nix] perlPackages.RTClientREST: 0.52 -> 0.56
-Date: Sun, 06 Jan 2019 08:56:03 +0000
-Message-ID: <53483.patch.ed8629820b14@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] [cpan2nix] perlPackages.CatalystRuntime: 5.90120 -> 5.90123
+Date: Sun, 06 Jan 2019 08:56:04 +0000
+Message-ID: <53483.patch.394d60ab6335@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/ed8629820b14c266c3a8cddc73444c78aed7abc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/394d60ab6335ebede2be65d7a959b5b41e457ccc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index cce0dc4673f1..5e1aeaa5b8a0 100644
+index 5e1aeaa5b8a0..1e6474e94341 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13289,11 +13289,11 @@ let
-     doCheck = false; /* creates files in HOME */
+@@ -1322,13 +1322,13 @@ let
    };
  
--  RTClientREST = buildPerlPackage {
--    name = "RT-Client-REST-0.52";
-+  RTClientREST = buildPerlModule {
-+    name = "RT-Client-REST-0.56";
+   CatalystRuntime = buildPerlPackage rec {
+-    name = "Catalyst-Runtime-5.90120";
++    name = "Catalyst-Runtime-5.90123";
      src = fetchurl {
--      url = mirror://cpan/authors/id/D/DJ/DJZORT/RT-Client-REST-0.52.tar.gz;
--      sha256 = "d058b8aa0db21aa1734ac50ae557297f603c2be60fa95a1d85278dbd11e19500";
-+      url = mirror://cpan/authors/id/D/DJ/DJZORT/RT-Client-REST-0.56.tar.gz;
-+      sha256 = "798baccf11eaecbb7d2d27be0b5e4fa9cb80b34cc51cab12eb7b88facf39fd4b";
+-      url = mirror://cpan/authors/id/E/ET/ETHER/Catalyst-Runtime-5.90120.tar.gz;
+-      sha256 = "e3f791b75dfec668cb52fbe1c1596c051cc44de6c16eb333c79982d5e4822584";
++      url = mirror://cpan/authors/id/H/HA/HAARG/Catalyst-Runtime-5.90123.tar.gz;
++      sha256 = "f4484409ee2f7e9dddf148e7509e7a3eaf4df0c22b97a94dddc2171909485f3b";
      };
-     buildInputs = [ CGI HTTPServerSimple TestException ];
+     buildInputs = [ TestFatal TypeTiny ];
+-    propagatedBuildInputs = [ CGISimple CGIStruct ClassC3AdoptNEXT DataDump HTTPBody ModulePluggable MooseXEmulateClassAccessorFast MooseXGetopt MooseXMethodAttributes MooseXRoleWithOverloading PathClass PlackMiddlewareFixMissingBodyInRedirect PlackMiddlewareMethodOverride PlackMiddlewareRemoveRedundantBody PlackMiddlewareReverseProxy PlackTestExternalServer SafeIsa StringRewritePrefix TaskWeaken TextSimpleTable TreeSimpleVisitorFactory URIws ];
++    propagatedBuildInputs = [ CGISimple CGIStruct ClassC3AdoptNEXT DataDump HTTPBody ModulePluggable MooseXEmulateClassAccessorFast MooseXGetopt MooseXMethodAttributes MooseXRoleWithOverloading PathClass PerlIOutf8_strict PlackMiddlewareFixMissingBodyInRedirect PlackMiddlewareMethodOverride PlackMiddlewareRemoveRedundantBody PlackMiddlewareReverseProxy PlackTestExternalServer SafeIsa StringRewritePrefix TaskWeaken TextSimpleTable TreeSimpleVisitorFactory URIws ];
      meta = {
+       homepage = http://dev.catalyst.perl.org/;
+       description = "The Catalyst Framework Runtime";
