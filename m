@@ -1,33 +1,32 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/53] airstrike: link with libm explicitly
-Date: Sun, 06 Jan 2019 10:25:04 +0000
-Message-ID: <53490.patch.517f2d392ee6@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/53] dbus_cplusplus: disable tests
+Date: Sun, 06 Jan 2019 10:25:05 +0000
+Message-ID: <53490.patch.d17273394bcb@nixpkgs.nixlore.dev>
 In-Reply-To: <53490@nixpkgs.nixlore.dev>
 References: <53490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/517f2d392ee66f9237c553ef795aff8cf650d32c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/d17273394bcbd8dc9e496877001aacd234c16181
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+They fail to build.
 ---
- pkgs/games/airstrike/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/libraries/dbus-cplusplus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/airstrike/default.nix b/pkgs/games/airstrike/default.nix
-index a0bbd3b1c671..02ea6f688069 100644
---- a/pkgs/games/airstrike/default.nix
-+++ b/pkgs/games/airstrike/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/dbus-cplusplus/default.nix b/pkgs/development/libraries/dbus-cplusplus/default.nix
+index 6190f6ddc52a..163b0f4be883 100644
+--- a/pkgs/development/libraries/dbus-cplusplus/default.nix
++++ b/pkgs/development/libraries/dbus-cplusplus/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
+   buildInputs = [ dbus glib expat ];
  
-   buildInputs = [ makeWrapper SDL SDL_image ];
+-  configureFlags = [ "--disable-ecore" ];
++  configureFlags = [ "--disable-ecore" "--disable-tests" ];
  
-+  NIX_LDFLAGS = [
-+    "-lm"
-+  ];
-+
-   installPhase = ''
-     ls -l
-     mkdir -p $out/bin
+   meta = with stdenv.lib; {
+     homepage = http://dbus-cplusplus.sourceforge.net;
