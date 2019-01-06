@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/53] Fix linking errors
-Date: Sun, 06 Jan 2019 11:20:43 +0000
-Message-ID: <53490.merged.1546773643@nixpkgs.nixlore.dev>
-In-Reply-To: <53490@nixpkgs.nixlore.dev>
-References: <53490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wsjtx: 1.9.1 -> 2.0.0
+Date: Sun, 06 Jan 2019 11:40:48 +0000
+Message-ID: <53466.c451735009@nixpkgs.nixlore.dev>
+In-Reply-To: <53466@nixpkgs.nixlore.dev>
+References: <53466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53466#issuecomment-451735009
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac1122f264ea99f091ab413586cd739690a7ca1f.
+@GrahamcOfBorg build wsjtx
