@@ -1,34 +1,59 @@
-From: "buffet" <buffet@users.noreply.github.com>
+From: "buffet" <niclas@countingsort.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainer-list: countingsort -> buffet
-Date: Sun, 06 Jan 2019 23:13:12 +0000
-Message-ID: <53527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer-list: countingsort -> buffet
+Date: Sun, 06 Jan 2019 23:13:13 +0000
+Message-ID: <53527.patch.445c73afeda0@nixpkgs.nixlore.dev>
+In-Reply-To: <53527@nixpkgs.nixlore.dev>
+References: <53527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53527/commits/445c73afeda0bbbe4ba067b1013e03a881c883f7
 X-GitHub-Login: buffet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I changed my GitHub name a while ago, don't think it actually matters, since the email is still correct, but who knows.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix                 | 10 +++++-----
+ pkgs/tools/package-management/bunny/default.nix |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53527
-base-commit: 535a6db25f749f32c524b341f7fbc22cf57de4e1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f72d02bcbfde..62e18e48c155 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -669,6 +669,11 @@
+     github = "bstrik";
+     name = "Berno Strik";
+   };
++  buffet = {
++    email = "niclas@countingsort.com";
++    github = "buffet";
++    name = "Niclas Meyer";
++  };
+   bugworm = {
+     email = "bugworm@zoho.com";
+     github = "bugworm";
+@@ -927,11 +932,6 @@
+     github = "couchemar";
+     name = "Andrey Pavlov";
+   };
+-  countingsort = {
+-    email = "niclas@countingsort.com";
+-    github = "countingsort";
+-    name = "Niclas Meyer";
+-  };
+   cpages = {
+     email = "page@ruiec.cat";
+     github = "cpages";
+diff --git a/pkgs/tools/package-management/bunny/default.nix b/pkgs/tools/package-management/bunny/default.nix
+index cb99e5af055b..0f45084f3c05 100644
+--- a/pkgs/tools/package-management/bunny/default.nix
++++ b/pkgs/tools/package-management/bunny/default.nix
+@@ -20,6 +20,6 @@ stdenv.mkDerivation rec {
+     homepage = https://gitlab.com/tim241/bunny;
+     license = licenses.gpl3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ countingsort ];
++    maintainers = with maintainers; [ buffet ];
+   };
+ }
