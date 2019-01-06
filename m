@@ -1,32 +1,21 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [18.09] python3.pkgs.txaio fails to build
-Date: Sun, 06 Jan 2019 02:37:57 +0000
-Message-ID: <53474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtscreen: init at 0.3.1
+Date: Sun, 06 Jan 2019 02:39:52 +0000
+Message-ID: <53472.c451710135@nixpkgs.nixlore.dev>
+In-Reply-To: <53472@nixpkgs.nixlore.dev>
+References: <53472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53474
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#issuecomment-451710135
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> https://github.com/NixOS/nixpkgs/pull/53472#discussion_r245494018
+>  but I couldn't get it to work, no tests would be run and it didn't seem like there were any tests there at that point.
 
-magic-wormhole fails to build. Related hydra job: https://hydra.nixos.org/build/86452269
+This is totally correct, because after inspecting the archive nix fetched, they're no tests :smile: 
+Though they should be there, so we should switch from using `fetchPypi` to `fetchFromGitHub` since they're distributed there.
 
-### Steps to reproduce
-
-`nix-env -i magic-wormhole` (on latest stable, possibly affecting unstable as well)
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.14.91, NixOS, 18.09.1834.9d608a6f592 (Jellyfish)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-18.09.1834.9d608a6f592"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53474
+Also add a comment above it with "No tests in PyPI tarball".
