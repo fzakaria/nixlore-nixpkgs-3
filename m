@@ -1,15 +1,15 @@
-From: "shazow" <shazow@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/display-managers/startx: init
-Date: Tue, 01 Jan 2019 19:52:17 +0000
-Message-ID: <47773.c450752937@nixpkgs.nixlore.dev>
-In-Reply-To: <47773@nixpkgs.nixlore.dev>
-References: <47773@nixpkgs.nixlore.dev>
+Subject: Re: lldb broken on macOS
+Date: Sun, 06 Jan 2019 08:56:08 +0000
+Message-ID: <47886.closed.1546764968@nixpkgs.nixlore.dev>
+In-Reply-To: <47886@nixpkgs.nixlore.dev>
+References: <47886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/47773#issuecomment-450752937
-X-GitHub-Login: shazow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/47886
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xeji Got it, thanks.
+Closed.
