@@ -1,15 +1,24 @@
-From: "worldofpeace" <worldofpeace@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitAndTools.pre-commit: 1.11.1 -> 1.14.2
-Date: Sun, 06 Jan 2019 03:05:04 +0000
-Message-ID: <53465.c451711194@nixpkgs.nixlore.dev>
-In-Reply-To: <53465@nixpkgs.nixlore.dev>
-References: <53465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edbrowse: Fix compilation against newer libcurl
+Date: Sun, 06 Jan 2019 03:25:40 +0000
+Message-ID: <53429.rc245494859@nixpkgs.nixlore.dev>
+In-Reply-To: <53429.rc245472436@nixpkgs.nixlore.dev>
+References: <53429@nixpkgs.nixlore.dev> <53429.rc245472436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53465#issuecomment-451711194
-X-GitHub-Login: worldofpeace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53429#discussion_r245494859
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build gitAndTools.pre-commit
+> diff --git a/pkgs/applications/editors/edbrowse/default.nix b/pkgs/applications/editors/edbrowse/default.nix
+> @@ -2,7 +2,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    name = "edbrowse-${version}";
+> -  version = "3.7.4";
+> +  # Until edbrowse has a release containing
+> +  # https://github.com/CMB/edbrowse/commit/5d2b9e21fdf019f461ebe62738d615428d5db963
+
+Fixed.
