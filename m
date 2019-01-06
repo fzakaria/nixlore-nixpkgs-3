@@ -1,58 +1,39 @@
-From: "pukkamustard" <pukkamustard@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages: Use lib.makeScope
-Date: Sun, 06 Jan 2019 09:23:18 +0000
-Message-ID: <53357.c451727433@nixpkgs.nixlore.dev>
-In-Reply-To: <53357@nixpkgs.nixlore.dev>
-References: <53357@nixpkgs.nixlore.dev>
+Subject: makeOverridable forces its original attrset rendering assert+override unusable
+Date: Sun, 06 Jan 2019 09:36:07 +0000
+Message-ID: <53487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53357#issuecomment-451727433
-X-GitHub-Login: pukkamustard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53487
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please explain how to override the OCaml compiler in the new setting (e.g., what to achieve what is described there: https://discourse.nixos.org/t/install-ocaml-flambda-compiler/1618/2). Thanks.
-```
-oP = ocamlPackages.overrideScope' (self: super: {
-    ocaml = super.ocaml.override { flambdaSupport = true; };
-});
-```
-Things in `ocamlPackages` will be rebuilt with the overridden `ocaml` (if required).
+```nix
+# test.nix
+with import <nixpkgs> {};
 
-A more complete example that uses [nixpkgs overlays](https://nixos.org/nixpkgs/manual/#chap-overlays), overrides `lwt4` and adds a custom OCaml package to `ocamlPackages`:
-```
 let
-overlay = self: super: {
-  ocamlPackages = super.ocamlPackages.overrideScope' (self: super: {
-
-    ocaml = super.ocaml.override { flambdaSupport = true; };
-
-    lwt4 = callPackage ./my_custom_lwt {};
-
-    my_ocaml_package = callPackage ./my_ocaml_package {};
-
-  });
-};
-
+  f = { dep ? null, feature ? true }:
+    assert feature1-> dep != null;
+    hello;
 in
-
-with <nixpkgs> {
-  overlays = [ overlay ];
-};
-
-ocamlPackages.buildDunePackage rec {
-  pname = "an-ocaml-project";
-  version = "1.0";
-
-  minimumOCamlVersion = "4.03";
-
-  src = ./.;
-
-  buildInputs = with ocamlPackages; [ utop ];
-  propagatedBuildInputs = with ocamlPackages;
-    [ cohttp-lwt my_ocaml_package ];
-
-}
+  lib.makeOverridable f { }
 ```
-This will give a build environment with overridden OCaml compiler, a custom lwt version and a custom package. Any packages that require lwt (`cohttp-lwt`) will use the custom version.
+```
+› nix eval '(import ./test.nix).override { feature = false; }'
+error: assertion failed at /private/tmp/test.nix:6:5
+```
+`makeOverridable` is not being lazy enough and [forces](https://github.com/NixOS/nixpkgs/blob/be1c03ddaf867e9a58499cd790d5cd72cffc6fca/lib/customisation.nix#L72) a call to the function with the original set of arguments before adding the `.override` attr. This behaviour renders `assert feature -> dep != null` (which is a common pattern in `nixpkgs`) somewhat useless: it is impossible to disable a feature whose dependency is missing with an `.override` as the original assert will trigger in any case.
+
+I discovered this trying to install `lighttpd` (which does `assert enableWebDAV -> libuuid != null`) on darwin, but it won’t let me unset `enableWebDAV` or even override `libuuid` with some implementation.
+
+AFAICT, @edolstra’s original `makeOverridable` made `.override` available before forcing anything, which is what I would expect, but this was changed in 9e4202d273e05c4585466385bc383581ac74d142 (@urkud) so that it can work on functions.
+
+_P.S. To be honest, I am not sure that my analysis is correct, as this change is 8.5 (😮) years old and, apparently, no one noticed, which seems unlikely, but 🤷‍♂️. I’m not sure if there is any policy in place that says that all dep+feature asserts should evaluate to `true` by default, but if there is one, then it is probably what helps here, but then the `lighttpd` expression violates it (#40623, @rkoe, @xeji)._
+
+(FYI @shlevy @ElvishJerricco as I saw you work on `makeOverridable`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53487
