@@ -1,19 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 3.2.1
-Date: Sun, 06 Jan 2019 12:40:24 +0000
-Message-ID: <48726.rc245507176@nixpkgs.nixlore.dev>
-In-Reply-To: <48726.patch.8574da69b2eb@nixpkgs.nixlore.dev>
-References: <48726@nixpkgs.nixlore.dev> <48726.patch.8574da69b2eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.9.2 -> 0.9.3
+Date: Sun, 06 Jan 2019 21:30:41 +0000
+Message-ID: <48627.c451776676@nixpkgs.nixlore.dev>
+In-Reply-To: <48627@nixpkgs.nixlore.dev>
+References: <48627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48726#discussion_r245507176
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/48627#issuecomment-451776676
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
-> @@ -0,0 +1,35 @@
-> +{ lib, fetchFromGitHub, buildPythonPackage, pkgconfig, lxml, pkgs }:
-
-We avoid passing in `pkgs`. Instead, use `inherit (pkgs) foo;` in `python-packages.nix`.
+FYI: restic-0.9.4 was just released:
+- https://github.com/restic/restic/releases/v0.9.4
+- https://restic.net/blog/2019-01-06/restic-0.9.4-released
