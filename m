@@ -1,17 +1,15 @@
-From: "robinp" <robinp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: value is null while a set was expected, at pkgs/top-level/default.nix:63:5 (when nixops deploy)
-Date: Sun, 06 Jan 2019 12:33:36 +0000
-Message-ID: <51858.c451738168@nixpkgs.nixlore.dev>
-In-Reply-To: <51858@nixpkgs.nixlore.dev>
-References: <51858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] or-tools: Add Python bindings
+Date: Sun, 06 Jan 2019 12:43:38 +0000
+Message-ID: <51900.c451738787@nixpkgs.nixlore.dev>
+In-Reply-To: <51900@nixpkgs.nixlore.dev>
+References: <51900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51858#issuecomment-451738168
-X-GitHub-Login: robinp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51900#issuecomment-451738787
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, my quickfix applies the bandage at the surface, but I'm not sure if there's a more fundamental issue (maybe `config` shouldn't be null to begin with?).
-
-It would be nice if someone could spare a little time to [git bisect](https://git-scm.com/docs/git-bisect) to see which commit introduced the bug?
+@GrahamcOfBorg build python.pkgs.or-tools python3.pkgs.or-tools
