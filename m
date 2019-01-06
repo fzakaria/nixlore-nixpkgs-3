@@ -1,27 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-qt: wrap in separate derivation
-Date: Sun, 06 Jan 2019 09:56:57 +0000
-Message-ID: <53447.rc245502651@nixpkgs.nixlore.dev>
-In-Reply-To: <53447.rc245485900@nixpkgs.nixlore.dev>
-References: <53447@nixpkgs.nixlore.dev> <53447.rc245485900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lighttpd: Unbreak on darwin, enable tests
+Date: Sun, 06 Jan 2019 10:17:17 +0000
+Message-ID: <53488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53447#discussion_r245502651
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53488
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/qt.nix b/pkgs/applications/editors/neovim/qt.nix
-> @@ -1,62 +1,74 @@
-> [...]
-> +
-> +    enableParallelBuilding = true;
-> +
-> +    preCheck = ''
-> +      # The GUI tests don't work, retry when
-> +      # https://github.com/NixOS/nixpkgs/pull/44047 is resolved.
-> +      sed -i ../test/CMakeLists.txt \
-> +        -e '/^add_xtest_gui/d'
+###### Motivation for this change
 
-You're right. I've amended that comment.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53488
+base-commit: be1c03ddaf867e9a58499cd790d5cd72cffc6fca
