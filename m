@@ -1,15 +1,15 @@
-From: "liamdawson" <liamdawson@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Declaratively running a docker image
-Date: Wed, 26 Dec 2018 10:31:13 +0000
-Message-ID: <37553.c449946456@nixpkgs.nixlore.dev>
-In-Reply-To: <37553@nixpkgs.nixlore.dev>
-References: <37553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Experimenting with submodules in nixpkgs
+Date: Sun, 06 Jan 2019 12:36:02 +0000
+Message-ID: <37527.c451738327@nixpkgs.nixlore.dev>
+In-Reply-To: <37527@nixpkgs.nixlore.dev>
+References: <37527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/37553#issuecomment-449946456
-X-GitHub-Login: liamdawson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/37527#issuecomment-451738327
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any plans for a `docker-containers` alternative, or are we expected to roll our own management methodology? I can do that, but if NixOS can handle the logistics for me, what's the point? 😄
+While it was an interesting experiment, it won't go in so I am closing this.
