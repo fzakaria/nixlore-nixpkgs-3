@@ -1,30 +1,31 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/53] xautoclick: use c++ compiler for linkage
-Date: Sun, 06 Jan 2019 10:25:50 +0000
-Message-ID: <53490.patch.bf61e100d7c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/53] qshowdiff: build with a c++ compiler
+Date: Sun, 06 Jan 2019 10:25:51 +0000
+Message-ID: <53490.patch.eb411132703a@nixpkgs.nixlore.dev>
 In-Reply-To: <53490@nixpkgs.nixlore.dev>
 References: <53490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/bf61e100d7c9f10d02370a68dcbda71e8606958f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/eb411132703a7e92097df0ae98a74adbed0397f1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/xautoclick/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/text/qshowdiff/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/xautoclick/default.nix b/pkgs/applications/misc/xautoclick/default.nix
-index 045354da3d60..bf3d9b737a9e 100644
---- a/pkgs/applications/misc/xautoclick/default.nix
-+++ b/pkgs/applications/misc/xautoclick/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     mkdir .bin
-     ln -s ${qt4}/bin/moc .bin/moc-qt4
-     addToSearchPath PATH .bin
-+    sed -i -e "s@LD=\$_cc@LD=\$_cxx@" configure
+diff --git a/pkgs/tools/text/qshowdiff/default.nix b/pkgs/tools/text/qshowdiff/default.nix
+index 761a498bcfb6..e3970c059027 100644
+--- a/pkgs/tools/text/qshowdiff/default.nix
++++ b/pkgs/tools/text/qshowdiff/default.nix
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   configurePhase = ''
+     mkdir -p $out/{bin,man/man1}
+-    makeFlags="PREFIX=$out"
++    makeFlags="PREFIX=$out CC=$CXX"
    '';
  
-   meta = with stdenv.lib; {
+   meta = {
