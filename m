@@ -1,25 +1,15 @@
-From: "ejpcmac" <ejpcmac@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scribus: Add an icon
-Date: Sun, 06 Jan 2019 12:41:46 +0000
-Message-ID: <53456.rc245507224@nixpkgs.nixlore.dev>
-In-Reply-To: <53456.rc245491555@nixpkgs.nixlore.dev>
-References: <53456@nixpkgs.nixlore.dev> <53456.rc245491555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] client-ip-echo: 0.1.0.3 -> 0.1.0.4
+Date: Sun, 06 Jan 2019 12:44:57 +0000
+Message-ID: <53467.merged.1546778697@nixpkgs.nixlore.dev>
+In-Reply-To: <53467@nixpkgs.nixlore.dev>
+References: <53467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53456#discussion_r245507224
-X-GitHub-Login: ejpcmac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53467
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -1,8 +1,9 @@
->  { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
->  , libart_lgpl, qt4, python2, cups, fontconfig, libjpeg
-> -, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
-> +, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake, imagemagick }:
->  
->  let
-> +  icon = ./icon.svg;
-
-@erictapen Nice idea, I’ll do this.
+Merged into master as cf58744a166d7edc4db2b4b7a590350db3245d10.
