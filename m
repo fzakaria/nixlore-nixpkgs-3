@@ -1,36 +1,43 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] [cpan2nix] perlPackages.TestCleanNamespaces: 0.23 -> 0.24
-Date: Sun, 06 Jan 2019 08:55:54 +0000
-Message-ID: <53483.patch.464b63c6b6bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] [cpan2nix] perlPackages.DateTimeCalendarJulian: 0.04 -> 0.100
+Date: Sun, 06 Jan 2019 08:55:55 +0000
+Message-ID: <53483.patch.01320bbba762@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/464b63c6b6bc16aa6bc9f393cb5417325aca929d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/01320bbba762852c240af5e088628323ca4ca08c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d154730f5916..57607a122484 100644
+index 57607a122484..30237d4911a1 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -14905,10 +14905,10 @@ let
+@@ -3627,16 +3627,16 @@ let
    };
  
-   TestCleanNamespaces = buildPerlPackage {
--    name = "Test-CleanNamespaces-0.23";
-+    name = "Test-CleanNamespaces-0.24";
+   DateTimeCalendarJulian = buildPerlPackage rec {
+-    name = "DateTime-Calendar-Julian-0.04";
++    name = "DateTime-Calendar-Julian-0.100";
      src = fetchurl {
--      url = mirror://cpan/authors/id/E/ET/ETHER/Test-CleanNamespaces-0.23.tar.gz;
--      sha256 = "c7bf97f3c786b75f84341135904b492a1a36646aa65db3e0fd15a3cbe0864872";
-+      url = mirror://cpan/authors/id/E/ET/ETHER/Test-CleanNamespaces-0.24.tar.gz;
-+      sha256 = "338d5569e8e89a654935f843ec0bc84aaa486fe8dd1898fb9cab3eccecd5327a";
+-      url = "mirror://cpan/authors/id/P/PI/PIJLL/${name}.tar.gz";
+-      sha256 = "03h0llkwsiw2d2ci1ah5x9sp8xrvnbgd471i5hnpgl5w32nnhndv";
++      url = mirror://cpan/authors/id/W/WY/WYANT/DateTime-Calendar-Julian-0.100.tar.gz;
++      sha256 = "0gbw7rh706qk5jlmmz3yzsm0ilzp39kyar28g4j6d57my8cwaipx";
      };
-     buildInputs = [ Filepushd Moo Mouse RoleTiny SubExporter TestDeep TestNeeds TestWarnings namespaceclean ];
-     propagatedBuildInputs = [ PackageStash SubIdentify ];
+     meta = {
+       description = "Dates in the Julian calendar";
+       license = stdenv.lib.licenses.artistic2;
+     };
+-    buildInputs = [ DateTime ];
++    propagatedBuildInputs = [ DateTime ];
+   };
+ 
+   DateTimeEventICal = buildPerlPackage rec {
