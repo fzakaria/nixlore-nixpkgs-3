@@ -1,33 +1,31 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Staging next
-Date: Sun, 06 Jan 2019 08:54:44 +0000
-Message-ID: <53483@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pcap: Add missing include, fix w/musl
+Date: Sun, 06 Jan 2019 08:54:45 +0000
+Message-ID: <53483.patch.7bf70fe520bc@nixpkgs.nixlore.dev>
+In-Reply-To: <53483@nixpkgs.nixlore.dev>
+References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/7bf70fe520bc203e1590c75a23ec2baeeceb719b
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpcap/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53483
-base-commit: 6359e9baf01a7bdc37f18a6eda7b6953e95318f0
+diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+index 62b8126dbc79..a12fae7082a8 100644
+--- a/pkgs/development/libraries/libpcap/default.nix
++++ b/pkgs/development/libraries/libpcap/default.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+ 
+   prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
+     substituteInPlace configure --replace " -arch i386" ""
++  '' + ''
++    sed -i '1i#include <limits.h>' pcap-usb-linux.c
+   '';
+ 
+   preInstall = ''mkdir -p $out/bin'';
