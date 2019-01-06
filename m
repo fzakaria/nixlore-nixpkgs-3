@@ -1,23 +1,25 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "ejpcmac" <ejpcmac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git, gitweb: Fix git-instaweb
-Date: Sun, 06 Jan 2019 12:21:14 +0000
-Message-ID: <53494.c451737419@nixpkgs.nixlore.dev>
-In-Reply-To: <53494@nixpkgs.nixlore.dev>
-References: <53494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scribus: Add an icon
+Date: Sun, 06 Jan 2019 12:41:46 +0000
+Message-ID: <53456.rc245507224@nixpkgs.nixlore.dev>
+In-Reply-To: <53456.rc245491555@nixpkgs.nixlore.dev>
+References: <53456@nixpkgs.nixlore.dev> <53456.rc245491555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53494#issuecomment-451737419
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53456#discussion_r245507224
+X-GitHub-Login: ejpcmac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, ok, never mind. Skipped tests and it doesn’t work:
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -1,8 +1,9 @@
+>  { stdenv, fetchurl, pkgconfig, freetype, lcms, libtiff, libxml2
+>  , libart_lgpl, qt4, python2, cups, fontconfig, libjpeg
+> -, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake }:
+> +, zlib, libpng, xorg, cairo, podofo, aspell, boost, cmake, imagemagick }:
+>  
+>  let
+> +  icon = ./icon.svg;
 
-```
-patching script interpreter paths in /nix/store/...-git-2.19.2-gitweb
-cycle detected in the references of '/nix/store/...-git-2.19.2-gitweb' from '/nix/store/...-git-2.19.2'
-error: build of '/nix/store/...-git-2.19.2.drv' failed
-```
-
-Not sure what to do now. Probably unsplit `git` and `git.gitweb`? 🤔  @gnidorah
+@erictapen Nice idea, I’ll do this.
