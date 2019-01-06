@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] [cpan2nix] perlPackages.MathRandomMTAuto: 6.22 -> 6.23
-Date: Sun, 06 Jan 2019 08:55:35 +0000
-Message-ID: <53483.patch.bd265141024d@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] [cpan2nix] perlPackages.StatisticsDescriptive: 3.0701 -> 3.0702
+Date: Sun, 06 Jan 2019 08:55:36 +0000
+Message-ID: <53483.patch.be853d8365ea@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/bd265141024d5c421d8b5b607aa106726b108607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/be853d8365ea2c77e9d65ed708ddc0f6b22a6a23
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 08e181cc95c8..9436e9373ec4 100644
+index 9436e9373ec4..b213e3d73a11 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9299,10 +9299,10 @@ let
+@@ -13793,10 +13793,10 @@ let
    };
  
-   MathRandomMTAuto = buildPerlPackage {
--    name = "Math-Random-MT-Auto-6.22";
-+    name = "Math-Random-MT-Auto-6.23";
+   StatisticsDescriptive = buildPerlModule {
+-    name = "Statistics-Descriptive-3.0701";
++    name = "Statistics-Descriptive-3.0702";
      src = fetchurl {
--      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Math-Random-MT-Auto-6.22.tar.gz;
--      sha256 = "07zha5zjxyvqwnycb1vzk4hk2m46n9yc5lrbvhkc22595dsyjahz";
-+      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Math-Random-MT-Auto-6.23.tar.gz;
-+      sha256 = "04v3fxbqg6bs7dpljw64v62jqb10l2xdrln4l3slz5k266nvbg2q";
+-      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0701.tar.gz;
+-      sha256 = "35b09ed91b8660a6095c272a36ed2c61b3c660aa535fc23a20beadf7769e1919";
++      url = mirror://cpan/authors/id/S/SH/SHLOMIF/Statistics-Descriptive-3.0702.tar.gz;
++      sha256 = "f98a10c625640170cdda408cccc72bdd7f66f8ebe5f59dec1b96185171ef11d0";
      };
-     propagatedBuildInputs = [ ObjectInsideOut ];
      meta = {
+       #homepage = http://web-cpan.berlios.de/modules/Statistics-Descriptive/; # berlios shut down; I found no replacement
