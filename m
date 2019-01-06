@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sphaugh" <sphaugh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cython 0.28.5, hypothesis 3.69.2
-Date: Sun, 06 Jan 2019 12:42:16 +0000
-Message-ID: <46875.closed.1546778536@nixpkgs.nixlore.dev>
-In-Reply-To: <46875@nixpkgs.nixlore.dev>
-References: <46875@nixpkgs.nixlore.dev>
+Subject: Re: geoclue2 keeps restarting
+Date: Sun, 06 Jan 2019 17:19:01 +0000
+Message-ID: <46746.closed.1546795141@nixpkgs.nixlore.dev>
+In-Reply-To: <46746@nixpkgs.nixlore.dev>
+References: <46746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/46875
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/46746
+X-GitHub-Login: sphaugh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
