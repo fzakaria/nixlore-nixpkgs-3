@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] [cpan2nix] perlPackages.Clone: 0.39 -> 0.41
-Date: Sun, 06 Jan 2019 08:54:54 +0000
-Message-ID: <53483.patch.067744002d00@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] [cpan2nix] perlPackages.CpanelJSONXS: 4.06 -> 4.08
+Date: Sun, 06 Jan 2019 08:54:55 +0000
+Message-ID: <53483.patch.3d73969087dc@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/067744002d00162ca6880f7b1721aaaf5bf105b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/3d73969087dc13454143b89c6a2d53f9569acad1
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4aad1aa649a2..8412fd03af5b 100644
+index 8412fd03af5b..e0080d3d9ca7 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2285,10 +2285,10 @@ let
+@@ -2745,10 +2745,10 @@ let
+   };
  
- 
-   Clone = buildPerlPackage rec {
--    name = "Clone-0.39";
-+    name = "Clone-0.41";
+   CpanelJSONXS = buildPerlPackage rec {
+-    name = "Cpanel-JSON-XS-4.06";
++    name = "Cpanel-JSON-XS-4.08";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/G/GA/GARU/${name}.tar.gz";
--      sha256 = "0bgsidb96gxzf3zhy6v1ksj1c200vxbwykk32fqm1mj97rl4dc5c";
-+      sha256 = "060mlm31lacirpnp5fl9jqk4m9cl07vjlh89k83qk25wykf5dh78";
+       url = "mirror://cpan/authors/id/R/RU/RURBAN/${name}.tar.gz";
+-      sha256 = "63481d9d2d6251cf520bb6a62147faf6e8f35b9fe6b3ddd81c5bfd71e31ec9ba";
++      sha256 = "2bc1475b698b5a419bb55127b07732794b495e2a6e0f4ed39bdcbd39a64e7c2d";
      };
      meta = {
-       description = "Recursively copy Perl datatypes";
+       description = "CPanel fork of JSON::XS, fast and correct serializing";
