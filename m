@@ -1,12 +1,12 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] [cpan2nix] perlPackages.HTMLSelectorXPath: 0.23 -> 0.25
-Date: Sun, 06 Jan 2019 08:55:34 +0000
-Message-ID: <53483.patch.a7d6f8dbc0a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] [cpan2nix] perlPackages.MathRandomMTAuto: 6.22 -> 6.23
+Date: Sun, 06 Jan 2019 08:55:35 +0000
+Message-ID: <53483.patch.bd265141024d@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/a7d6f8dbc0a21960f99e15b0fb02d467ff70e351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/bd265141024d5c421d8b5b607aa106726b108607
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c260a0bcacf2..08e181cc95c8 100644
+index 08e181cc95c8..9436e9373ec4 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7054,10 +7054,10 @@ let
+@@ -9299,10 +9299,10 @@ let
    };
  
-   HTMLSelectorXPath = buildPerlPackage {
--    name = "HTML-Selector-XPath-0.23";
-+    name = "HTML-Selector-XPath-0.25";
+   MathRandomMTAuto = buildPerlPackage {
+-    name = "Math-Random-MT-Auto-6.22";
++    name = "Math-Random-MT-Auto-6.23";
      src = fetchurl {
--      url = mirror://cpan/authors/id/C/CO/CORION/HTML-Selector-XPath-0.23.tar.gz;
--      sha256 = "0vvvdrccypwv3qpf9hq5h2b6k0p5qrmz60p2swjh009dvr601h7j";
-+      url = mirror://cpan/authors/id/C/CO/CORION/HTML-Selector-XPath-0.25.tar.gz;
-+      sha256 = "1qbad8ayffpx7wj76ip05p6rh9p1lkir6qknpl76zy679ghlsp8s";
+-      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Math-Random-MT-Auto-6.22.tar.gz;
+-      sha256 = "07zha5zjxyvqwnycb1vzk4hk2m46n9yc5lrbvhkc22595dsyjahz";
++      url = mirror://cpan/authors/id/J/JD/JDHEDDEN/Math-Random-MT-Auto-6.23.tar.gz;
++      sha256 = "04v3fxbqg6bs7dpljw64v62jqb10l2xdrln4l3slz5k266nvbg2q";
      };
-     buildInputs = [ TestBase ];
+     propagatedBuildInputs = [ ObjectInsideOut ];
      meta = {
