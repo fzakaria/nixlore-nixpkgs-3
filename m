@@ -1,19 +1,37 @@
-From: "MarcFontaine" <MarcFontaine@users.noreply.github.com>
+From: "andrew-d" <andrew-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 1.9.1 -> 2.0.0
-Date: Sun, 06 Jan 2019 20:30:23 +0000
-Message-ID: <53466.c451772184@nixpkgs.nixlore.dev>
-In-Reply-To: <53466@nixpkgs.nixlore.dev>
-References: <53466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uriparser: 0.9.0 -> 0.9.1 [18.09]
+Date: Sun, 06 Jan 2019 20:33:15 +0000
+Message-ID: <53517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53466#issuecomment-451772184
-X-GitHub-Login: MarcFontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53517
+X-GitHub-Login: andrew-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx for the proper patch that removes the git dependency..
-BTW has anybody tried to connect to Transmitter via a CAT interface ?
-~~It looks like the nix version of WSJTX can read the frequency from the transmitter but cannot set the frequency.~~  This feature works with the Ubuntu version.
-(I had tested with my patch with is almost identical and with a Yaesu FT-840. ~~I don't have access to a transmitter at the moment though~~)
-WSJTX with CAT and the FT-840 works also.
+###### Motivation for this change
+Backporting #53477 to 18.09 since it's a security fix.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+r? @joachifm
+cc @hartwork
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53517
+base-commit: 591da7cb8480907101f4003d01337b21917cae35
