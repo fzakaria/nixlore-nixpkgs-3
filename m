@@ -1,34 +1,40 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kitty: 0.13.1 -> 0.13.2
-Date: Sun, 06 Jan 2019 20:38:57 +0000
-Message-ID: <53520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kitty: 0.13.1 -> 0.13.2
+Date: Sun, 06 Jan 2019 20:38:58 +0000
+Message-ID: <53520.patch.cb9dd2b227f1@nixpkgs.nixlore.dev>
+In-Reply-To: <53520@nixpkgs.nixlore.dev>
+References: <53520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53520/commits/cb9dd2b227f18e0ef01f671db11b5c278ea0e8aa
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/kitty/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53520
-base-commit: 6d5cc1beb411066af96d6795823b07036baa093c
+diff --git a/pkgs/applications/misc/kitty/default.nix b/pkgs/applications/misc/kitty/default.nix
+index d3f20f0282f7..dfc2595475ad 100644
+--- a/pkgs/applications/misc/kitty/default.nix
++++ b/pkgs/applications/misc/kitty/default.nix
+@@ -7,7 +7,7 @@
+ 
+ with python3Packages;
+ buildPythonApplication rec {
+-  version = "0.13.1";
++  version = "0.13.2";
+   name = "kitty-${version}";
+   format = "other";
+ 
+@@ -15,7 +15,7 @@ buildPythonApplication rec {
+     owner = "kovidgoyal";
+     repo = "kitty";
+     rev = "v${version}";
+-    sha256 = "1j24zjasdh48z7majfpqr71n1wn5a9688wsmmqn26v8kfb68pqs4";
++    sha256 = "1w93fq4rks6va0aapz6f6l1cn6zhchrfq8fv39xb6x0llx78dimx";
+   };
+ 
+   buildInputs = [
