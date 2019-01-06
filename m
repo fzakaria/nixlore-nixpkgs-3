@@ -1,15 +1,15 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
-Date: Sun, 06 Jan 2019 04:17:18 +0000
-Message-ID: <53000.c451714059@nixpkgs.nixlore.dev>
-In-Reply-To: <53000@nixpkgs.nixlore.dev>
-References: <53000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Sun, 06 Jan 2019 08:52:38 +0000
+Message-ID: <52983.merged.1546764758@nixpkgs.nixlore.dev>
+In-Reply-To: <52983@nixpkgs.nixlore.dev>
+References: <52983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-451714059
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar - Any suggestions on how to move this forward? It's been rebased on `staging`.
+Merged into master as be1c03ddaf867e9a58499cd790d5cd72cffc6fca.
