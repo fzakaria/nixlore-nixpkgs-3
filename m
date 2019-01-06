@@ -1,41 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] [cpan2nix] perlPackages.AlienBuild: 1.48 -> 1.49
-Date: Sun, 06 Jan 2019 08:55:46 +0000
-Message-ID: <53483.patch.341b70265870@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] [cpan2nix] perlPackages.PPIxRegexp: 0.062 -> 0.063
+Date: Sun, 06 Jan 2019 08:55:47 +0000
+Message-ID: <53483.patch.f13dac715aec@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/341b7026587056e909419497c35862283291ff0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/f13dac715aec016084d83497e79f5d99687deff2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 7da221f7a66f..0563e5b6e2f7 100644
+index 0563e5b6e2f7..54adda4a3233 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -114,13 +114,13 @@ let
+@@ -12536,10 +12536,10 @@ let
    };
  
-   AlienBuild = buildPerlPackage {
--    name = "Alien-Build-1.48";
-+    name = "Alien-Build-1.49";
+   PPIxRegexp = buildPerlModule rec {
+-    name = "PPIx-Regexp-0.062";
++    name = "PPIx-Regexp-0.063";
      src = fetchurl {
--      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-1.48.tar.gz;
--      sha256 = "1sv4544g2qhwigpj1x2qycafab04p2b0vdr2x07wzriq5fqgsspp";
-+      url = mirror://cpan/authors/id/P/PL/PLICEASE/Alien-Build-1.49.tar.gz;
-+      sha256 = "1wsg794pbqgywyfqdrwrsjcj5qgas3h72j4w2iph9ir6b93rb11p";
+       url = "mirror://cpan/authors/id/W/WY/WYANT/${name}.tar.gz";
+-      sha256 = "1218fe4c94b3cb9d894c6cd8a69bb4172eac54ce083b70f7a8bf13868a5a0733";
++      sha256 = "23950e68df05bce869766e81dd6b01471e27fb70980737ea1c2286a7ecf948bc";
      };
--    propagatedBuildInputs = [ CaptureTiny FFICheckLib FileWhich Filechdir PathTiny Test2Suite ];
--    buildInputs = [ DevelHide PkgConfig ];
-+    propagatedBuildInputs = [ CaptureTiny FFICheckLib FileWhich Filechdir PathTiny ];
-+    buildInputs = [ DevelHide PkgConfig Test2Suite ];
+     propagatedBuildInputs = [ PPI ];
      meta = {
-       description = "Build external dependencies for use in CPAN";
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
