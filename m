@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please update uriparser to 0.9.1, includes security fixes
-Date: Sun, 06 Jan 2019 19:45:45 +0000
-Message-ID: <53475.closed.1546803945@nixpkgs.nixlore.dev>
-In-Reply-To: <53475@nixpkgs.nixlore.dev>
-References: <53475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uriparser: 0.9.0 -> 0.9.1
+Date: Sun, 06 Jan 2019 19:46:00 +0000
+Message-ID: <53514.c451768941@nixpkgs.nixlore.dev>
+In-Reply-To: <53514@nixpkgs.nixlore.dev>
+References: <53514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53514#issuecomment-451768941
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Preceded by https://github.com/NixOS/nixpkgs/pull/53477
