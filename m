@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcap: Add missing include, fix w/musl
-Date: Sat, 05 Jan 2019 19:49:26 +0000
-Message-ID: <52533.merged.1546717766@nixpkgs.nixlore.dev>
-In-Reply-To: <52533@nixpkgs.nixlore.dev>
-References: <52533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python.pkgs.graphviz: hardcode path to graphviz's bin/
+Date: Sun, 06 Jan 2019 05:16:17 +0000
+Message-ID: <52523.c451716218@nixpkgs.nixlore.dev>
+In-Reply-To: <52523@nixpkgs.nixlore.dev>
+References: <52523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52533
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52523#issuecomment-451716218
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8cc2db0d8f051e1c71fb020c9064a1a77020a641.
+@dotlambda I was able to get this patch to apply by using the github repo.
