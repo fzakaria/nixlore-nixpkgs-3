@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sun, 06 Jan 2019 08:52:38 +0000
-Message-ID: <52983.merged.1546764758@nixpkgs.nixlore.dev>
-In-Reply-To: <52983@nixpkgs.nixlore.dev>
-References: <52983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
+Date: Sun, 06 Jan 2019 09:56:17 +0000
+Message-ID: <53051.c451729171@nixpkgs.nixlore.dev>
+In-Reply-To: <53051@nixpkgs.nixlore.dev>
+References: <53051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52983
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#issuecomment-451729171
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be1c03ddaf867e9a58499cd790d5cd72cffc6fca.
+@GrahamcOfBorg build soapysdr-with-plugins
