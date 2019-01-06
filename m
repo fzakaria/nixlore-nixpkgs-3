@@ -1,36 +1,35 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] [cpan2nix] perlPackages.JSON: 2.97001 -> 4.00
-Date: Sun, 06 Jan 2019 08:54:51 +0000
-Message-ID: <53483.patch.2adf6833c7a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] [cpan2nix] perlPackages.CPANPerlReleases: 3.76 -> 3.86
+Date: Sun, 06 Jan 2019 08:54:52 +0000
+Message-ID: <53483.patch.f28d33d539d3@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/2adf6833c7a7fbce84458da6a44a70a877033d0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/f28d33d539d3efa8c743adcb7753ec08efe68701
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3c80eac6a3b1..bc594df26322 100644
+index bc594df26322..46cfa35bd459 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -8006,10 +8006,10 @@ let
+@@ -2795,10 +2795,10 @@ let
    };
  
-   JSON = buildPerlPackage {
--    name = "JSON-2.97001";
-+    name = "JSON-4.00";
+   CPANPerlReleases = buildPerlPackage rec {
+-    name = "CPAN-Perl-Releases-3.76";
++    name = "CPAN-Perl-Releases-3.86";
      src = fetchurl {
--      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-2.97001.tar.gz;
--      sha256 = "0nlgdzy40q26z8qhwngsd461glyai8dpwaccyhiljmrkaqwdjxz2";
-+      url = mirror://cpan/authors/id/I/IS/ISHIGAKI/JSON-4.00.tar.gz;
-+      sha256 = "0s0h3a1y74851fgvrhq3qv8kw1z1ccwzz1ghn6vh91l7fl81znn4";
+       url = "mirror://cpan/authors/id/B/BI/BINGOS/${name}.tar.gz";
+-      sha256 = "0p9anb92sfi6cfr3ia8yvd3scn0bzwh2r6z8f6jrawjr8lilgahj";
++      sha256 = "0g90xm43pydfjq794ay4dvgvhjdr4xrjgmravj8wb2kqc65pm2za";
      };
-     # Do not abort cross-compilation on failure to load native JSON module into host perl
-     preConfigure = stdenv.lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+     meta = {
+       homepage = https://github.com/bingos/cpan-perl-releases;
