@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wsjtx: 1.9.1 -> 2.0.0
-Date: Sun, 06 Jan 2019 11:58:34 +0000
-Message-ID: <53466.merged.1546775914@nixpkgs.nixlore.dev>
-In-Reply-To: <53466@nixpkgs.nixlore.dev>
-References: <53466@nixpkgs.nixlore.dev>
+Subject: Re: gnome3 loses contents of "default" profile again
+Date: Sun, 06 Jan 2019 12:01:09 +0000
+Message-ID: <53448.c451736244@nixpkgs.nixlore.dev>
+In-Reply-To: <53448@nixpkgs.nixlore.dev>
+References: <53448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53466
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53448#issuecomment-451736244
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4dcb6f03e8215eaf845a7acba77b5197feae4f4.
+I'm unable to reproduce in a VM (at 201d739b0ffbebceb444864d1856babcd1a666a8). In particular logging out and in works, also while being attached through ssh, so I'd say the fix still works, but there's some other bug which results in the same kind of failure.
+
+I've seen it pop up randomly a few times (mostly after gnome-shell have crashed), but then logging out and in again would fix the issue IIRC. Tried to reproduce this too without luck.
+
+If you're able to reproduce reliably running `systemctl --user show-env` could be useful.
