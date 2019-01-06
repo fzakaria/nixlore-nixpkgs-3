@@ -1,36 +1,36 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] [cpan2nix] perlPackages.MailIMAPClient: 3.39 -> 3.40
-Date: Sun, 06 Jan 2019 08:55:19 +0000
-Message-ID: <53483.patch.2aa5644951c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] [cpan2nix] perlPackages.ModuleScanDeps: 1.25 -> 1.26
+Date: Sun, 06 Jan 2019 08:55:20 +0000
+Message-ID: <53483.patch.754f1f7db93c@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/2aa5644951c7d9377c3ed3626d2a2f72e81b2c30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/754f1f7db93c732fe0ba296d34507da578aa9211
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d5f0416b4f33..a2854ac179aa 100644
+index a2854ac179aa..59860965c968 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9054,10 +9054,10 @@ let
+@@ -9870,11 +9870,11 @@ let
+     };
    };
  
-   MailIMAPClient = buildPerlPackage {
--    name = "Mail-IMAPClient-3.39";
-+    name = "Mail-IMAPClient-3.40";
+-  ModuleScanDeps = let version = "1.25"; in buildPerlPackage {
++  ModuleScanDeps = let version = "1.26"; in buildPerlPackage {
+     name = "Module-ScanDeps-${version}";
      src = fetchurl {
--      url = mirror://cpan/authors/id/P/PL/PLOBBES/Mail-IMAPClient-3.39.tar.gz;
--      sha256 = "18sf8fd093qxvflscysm6pv6mj9cmm19zrnfic297jjvgnsgshdm";
-+      url = mirror://cpan/authors/id/P/PL/PLOBBES/Mail-IMAPClient-3.40.tar.gz;
-+      sha256 = "1n8fq6j8nxs85v5qwmrr3ain900rvj9i8n7in4r5bw7kiihdv3xz";
+       url = "mirror://cpan/authors/id/R/RS/RSCHUPP/Module-ScanDeps-${version}.tar.gz";
+-      sha256 = "13280nq0d6zc58mcz3kvs2m85a741czq0fabk69ks1nr4j1w2nl4";
++      sha256 = "1awin0lfliskrw86mhks6qszxrwbwhr66fc79cv00598mrjzn223";
      };
-     propagatedBuildInputs = [ ParseRecDescent ];
-   };
+     buildInputs = [ TestRequires ];
+     meta = {
