@@ -1,27 +1,36 @@
-From: "kaven96" <kaven96@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding ksh
-Date: Sun, 06 Jan 2019 14:42:41 +0000
-Message-ID: <53500.rc245511072@nixpkgs.nixlore.dev>
-In-Reply-To: <53500.rc245510418@nixpkgs.nixlore.dev>
-References: <53500@nixpkgs.nixlore.dev> <53500.rc245510418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: don't overwrite makeFlagsArray in the example
+Date: Sun, 06 Jan 2019 14:43:17 +0000
+Message-ID: <53501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53500#discussion_r245511072
-X-GitHub-Login: kaven96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53501
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/ksh/default.nix b/pkgs/shells/ksh/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    maintainers = with maintainers; [ ];
-> +    platforms = platforms.all;
-> +  };
-> +
-> +  passthru = {
-> +    shellPath = "/bin/ksh";
-> +  };
-> +}
+###### Motivation for this change
 
-All corrections are done!
+Arrays like these should be appended to instead of overwritten in almost
+every case to avoid loosing the existing flags.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53501
+base-commit: 9ee8cf517713135cfe395a56fd59d107fda0103b
