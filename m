@@ -1,33 +1,25 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
-Date: Sun, 06 Jan 2019 22:01:04 +0000
-Message-ID: <53051.rc245524368@nixpkgs.nixlore.dev>
-In-Reply-To: <53051.rc245503949@nixpkgs.nixlore.dev>
-References: <53051@nixpkgs.nixlore.dev> <53051.rc245503949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add generic x86_32 support
+Date: Sun, 06 Jan 2019 22:13:43 +0000
+Message-ID: <52634.rc245524753@nixpkgs.nixlore.dev>
+In-Reply-To: <52634.rc243742440@nixpkgs.nixlore.dev>
+References: <52634@nixpkgs.nixlore.dev> <52634.rc243742440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#discussion_r245524368
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#discussion_r245524753
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/soapysdr/default.nix b/pkgs/applications/misc/soapysdr/default.nix
-> @@ -18,24 +22,21 @@ in stdenv.mkDerivation {
-> [...]
->  
->    postFixup = lib.optionalString (lib.length extraPackages != 0) ''
-> -    # Join all plugins via symlinking
-> -    for i in ${toString extraPackages}; do
-> -      ${lndir}/bin/lndir -silent $i $out
-> +    mkdir -p $out/${modulesPath}
-> +    for package in ${toString extraPackages}; do
-> +      ${lndir}/bin/lndir -silent $package/${modulesPath} $out/${modulesPath}
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -122,7 +122,9 @@ let
+>        # Utility flags to test the type of platform.
+>        inherit (hostPlatform)
+>          isDarwin isLinux isSunOS isCygwin isFreeBSD isOpenBSD
+> -        isi686 isx86_64 is64bit isAarch32 isAarch64 isMips isBigEndian;
+> +        isi386 isi486 isi586 isi686 isx86_32 isx86_64
+> +        is32bit is64bit
+> +        isAarch32 isAarch64 isMips isBigEndian;
 
-what i find weird:
-- without wrapping `SoapySDRServer` running it wont find my limesdr.
-- when i export `SOAPY_SDR_ROOT` first it can find it, even without it being wrapped.
-which kind of contradicts `SOAPY_SDR_ROOT` being set at compile-time. but it obviously gets set at compile-time, either defaulting to `CMAKE_INSTALL_PREFIX` or by being set explicitly with `cmakeFlags` (which i tried, but doesn't make any difference).
-
-so yeah... even tho i would prefer a `cleaner`(tm) solution we should stick to full symlinking as it as been before.
-i will clean up this PR tomorrow.
+Feel free to remove them. At some point we should probably just start removing any stdenv.is* that is unused.
