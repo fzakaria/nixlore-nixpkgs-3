@@ -1,23 +1,22 @@
 From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] virtscreen: init at 0.3.1
-Date: Sun, 06 Jan 2019 01:52:31 +0000
-Message-ID: <53472.rc245493714@nixpkgs.nixlore.dev>
-In-Reply-To: <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
-References: <53472@nixpkgs.nixlore.dev> <53472.patch.dd8b87d7b601@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jan 2019 01:52:41 +0000
+Message-ID: <53472.rc245493718@nixpkgs.nixlore.dev>
+In-Reply-To: <53472.patch.712f5f9dafe1@nixpkgs.nixlore.dev>
+References: <53472@nixpkgs.nixlore.dev> <53472.patch.712f5f9dafe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#discussion_r245493714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53472#discussion_r245493718
 X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/quamash/default.nix b/pkgs/development/python-modules/quamash/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildPythonPackage, fetchPypi, isPy3k, pytest, pyqt5, pyqt ? pyqt5 }:
-> +buildPythonPackage rec {
+> diff --git a/pkgs/tools/admin/virtscreen/default.nix b/pkgs/tools/admin/virtscreen/default.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, python3Packages, fetchFromGitHub, x11vnc , libGL }:
 
 ```suggestion
+{ stdenv, python3Packages, fetchFromGitHub, x11vnc , libGL }:
 
-buildPythonPackage rec {
 ```
