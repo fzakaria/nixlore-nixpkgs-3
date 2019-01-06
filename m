@@ -1,35 +1,45 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] [cpan2nix] perlPackages.ArrayFIFO: 0.10 -> 0.12
-Date: Sun, 06 Jan 2019 08:56:00 +0000
-Message-ID: <53483.patch.1139a335ec70@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] [cpan2nix] perlPackages.WWWMechanize: 1.89 -> 1.90
+Date: Sun, 06 Jan 2019 08:56:01 +0000
+Message-ID: <53483.patch.a5aa538926ed@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/1139a335ec705453d129bcd79bf28217fbec4281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/a5aa538926ed613da428de3118da3c9d5c0bf316
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 15a670ef453f..1b95a7b59166 100644
+index 1b95a7b59166..c6c7790207f0 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -495,10 +495,10 @@ let
+@@ -17229,10 +17229,10 @@ let
    };
  
-   ArrayFIFO = buildPerlPackage rec {
--    name = "Array-FIFO-0.10";
-+    name = "Array-FIFO-0.12";
+   WWWMechanize = buildPerlPackage {
+-    name = "WWW-Mechanize-1.89";
++    name = "WWW-Mechanize-1.90";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DB/DBURKE/${name}.tar.gz";
--      sha256 = "8082b7ca456d02c7c862ba409cbd62a9cafdb8c5832f5d7fb1d37ba8698ee5b1";
-+      sha256 = "806a931d5a953255a0416978c39987a75e5cbe592a88d44a7b909f4f86888d5d";
+-      url = mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-1.89.tar.gz;
+-      sha256 = "1mxx362vqiniw8vi6k3j7v9b1s7012irhfcblcz1p6jz9cjqi7mh";
++      url = mirror://cpan/authors/id/O/OA/OALDERS/WWW-Mechanize-1.90.tar.gz;
++      sha256 = "038i9nh643cmi4y4r8fsp0xvzz4zfh5srh8sw3w5kzxjq126pr44";
      };
-     buildInputs = [ TestDeep TestSpec TestTrap ];
-     propagatedBuildInputs = [ Moose namespaceautoclean ];
+     propagatedBuildInputs = [ HTMLForm HTMLTree LWP ];
+     doCheck = false;
+@@ -17241,7 +17241,7 @@ let
+       description = "Handy web browsing in a Perl object";
+       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
+     };
+-    buildInputs = [ CGI HTTPServerSimple TestDeep TestFatal TestOutput TestWarnings ];
++    buildInputs = [ CGI HTTPServerSimple PerlCritic PerlTidy TestDeep TestFatal TestOutput TestWarnings ];
+   };
+ 
+   WWWMechanizeCGI = buildPerlPackage {
