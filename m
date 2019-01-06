@@ -1,15 +1,38 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dockerfile-parse: init at 0.0.13
-Date: Sun, 06 Jan 2019 10:30:13 +0000
-Message-ID: <53422.c451731053@nixpkgs.nixlore.dev>
-In-Reply-To: <53422@nixpkgs.nixlore.dev>
-References: <53422@nixpkgs.nixlore.dev>
+Subject: tmuxp build fails due to broken dependencies kaptan and click
+Date: Sun, 06 Jan 2019 10:31:50 +0000
+Message-ID: <53492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53422#issuecomment-451731053
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53492
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: is there a difference how the propagatedBuildInputs between Python2 and Python3 are handled? Because this build just fine with Python 2.7, and with the previous incarnations I had (that included pythonPackages, which you recommended not to use) in Python3.7 everything also worked just as well? So behaviour seems inconsistent ...
+## Issue description
+tmuxp doesn't build because kaptan has failing tests and the package click is too new for tmuxp.
+
+I did a bit of digging and kaptan requires pytest 3.6.3 (exactly that) and that we don't have packaged anymore. So it may be worth skipping the tests there.
+
+And the click package is version 7.0 and tmuxp requires <7.0.
+
+Not really critical for me, but some people may use this package.
+
+### Steps to reproduce
+```
+nix-build -A tmuxp
+```
+## Technical details
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.13, NixOS, 19.03.git.eebd1a92637 (Koi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.1.3`
+ - channels(root): `"nixos-19.03pre165037.eebd1a92637, home-manager"`
+ - nixpkgs: `/etc/nixos/nixpkgs`
+
+cc @jgeerds
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53492
