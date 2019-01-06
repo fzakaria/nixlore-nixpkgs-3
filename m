@@ -1,33 +1,32 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] otter-browser: 0.9.99.3 -> 1.0.01
-Date: Sun, 06 Jan 2019 08:58:00 +0000
-Message-ID: <53484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] otter-browser: 0.9.99.3 -> 1.0.01
+Date: Sun, 06 Jan 2019 08:58:01 +0000
+Message-ID: <53484.patch.13d08f656b89@nixpkgs.nixlore.dev>
+In-Reply-To: <53484@nixpkgs.nixlore.dev>
+References: <53484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53484/commits/13d08f656b89e0eaee801174f53af25f6be5a90f
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/browsers/otter/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53484
-base-commit: be1c03ddaf867e9a58499cd790d5cd72cffc6fca
+diff --git a/pkgs/applications/networking/browsers/otter/default.nix b/pkgs/applications/networking/browsers/otter/default.nix
+index 321980757b9b..5b9ddfc8e714 100644
+--- a/pkgs/applications/networking/browsers/otter/default.nix
++++ b/pkgs/applications/networking/browsers/otter/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, cmake, fetchFromGitHub
+ , qtbase, qtmultimedia, qtwebengine
+-, version ? "0.9.99.3"
+-, sourceSha ? "0dkismjs3daz5afx6s5arwvynsw5qpvv2rqbzvmpihn6khnhap55"
++, version ? "1.0.01"
++, sourceSha ? "1jw8bj3lcqngr0mqwvz1gf47qjxbwiyda7x4sm96a6ckga7pcwyb"
+ }:
+ stdenv.mkDerivation {
+   name = "otter-browser-${version}";
