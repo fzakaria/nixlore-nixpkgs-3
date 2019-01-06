@@ -1,38 +1,35 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tmuxp build fails due to broken dependencies kaptan and click
-Date: Sun, 06 Jan 2019 10:31:50 +0000
-Message-ID: <53492@nixpkgs.nixlore.dev>
+Subject: Nginx shouldn't use full.pem for ssl_trusted_certificate
+Date: Sun, 06 Jan 2019 10:34:11 +0000
+Message-ID: <53493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53492
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53493
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-tmuxp doesn't build because kaptan has failing tests and the package click is too new for tmuxp.
+https://github.com/NixOS/nixpkgs/blob/be1c03ddaf867e9a58499cd790d5cd72cffc6fca/nixos/modules/services/web-servers/nginx/default.nix#L14-L24
+full.pem = fullchain.pem + key.pem, but quoting the [documentation](http://nginx.org/en/docs/http/ngx_http_ssl_module.html#ssl_stapling_verify):
+>For verification to work, the certificate of the server certificate issuer, the root certificate, and all intermediate certificates should be configured as trusted using the ssl_trusted_certificate directive.
 
-I did a bit of digging and kaptan requires pytest 3.6.3 (exactly that) and that we don't have packaged anymore. So it may be worth skipping the tests there.
-
-And the click package is version 7.0 and tmuxp requires <7.0.
-
-Not really critical for me, but some people may use this package.
+This corresponds to just fullchain.pem, so the current value is not correct.
 
 ### Steps to reproduce
-```
-nix-build -A tmuxp
-```
+N/A
+
 ## Technical details
  - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03.git.eebd1a92637 (Koi)`
+ - host os: `Linux 4.14.76, NixOS, 18.09.932.09195057114 (Jellyfish)`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre165037.eebd1a92637, home-manager"`
- - nixpkgs: `/etc/nixos/nixpkgs`
+ - version: `nix-env (Nix) 2.1.1`
+ - channels(root): `"nixos-18.09.932.09195057114"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-cc @jgeerds
+(I don't think this is relevant here)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53492
+GitHub: https://github.com/NixOS/nixpkgs/issues/53493
