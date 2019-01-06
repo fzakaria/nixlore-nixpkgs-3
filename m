@@ -1,25 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add generic x86_32 support
-Date: Sun, 06 Jan 2019 22:13:43 +0000
-Message-ID: <52634.rc245524753@nixpkgs.nixlore.dev>
-In-Reply-To: <52634.rc243742440@nixpkgs.nixlore.dev>
-References: <52634@nixpkgs.nixlore.dev> <52634.rc243742440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: Add options to specify trusted root certificate and enable image trust management
+Date: Sun, 06 Jan 2019 22:17:02 +0000
+Message-ID: <52593.rc245524909@nixpkgs.nixlore.dev>
+In-Reply-To: <52593.rc243776903@nixpkgs.nixlore.dev>
+References: <52593@nixpkgs.nixlore.dev> <52593.rc243776903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52634#discussion_r245524753
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52593#discussion_r245524909
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -122,7 +122,9 @@ let
->        # Utility flags to test the type of platform.
->        inherit (hostPlatform)
->          isDarwin isLinux isSunOS isCygwin isFreeBSD isOpenBSD
-> -        isi686 isx86_64 is64bit isAarch32 isAarch64 isMips isBigEndian;
-> +        isi386 isi486 isi586 isi686 isx86_32 isx86_64
-> +        is32bit is64bit
-> +        isAarch32 isAarch64 isMips isBigEndian;
+> diff --git a/pkgs/tools/misc/ipxe/default.nix b/pkgs/tools/misc/ipxe/default.nix
+> @@ -27,10 +30,12 @@ stdenv.mkDerivation {
+> [...]
+>        "LDLINUX_C32=${syslinux}/share/syslinux/ldlinux.c32"
+> -    ] ++ lib.optional (embedScript != null) "EMBED=${embedScript}";
+> +    ] ++ lib.optional (trustedRootCert != null) "TRUST=${trustedRootCert}"
+> +      ++ lib.optional (embedScript != null) "EMBED=${embedScript}";
+>  
+>  
+> -  enabledOptions = [ "DOWNLOAD_PROTO_HTTPS" ];
+> +  enabledOptions = lib.optional optionDownloadProtoHttps "DOWNLOAD_PROTO_HTTPS"
 
-Feel free to remove them. At some point we should probably just start removing any stdenv.is* that is unused.
+I thought rather than arbitrarily hard-coding certain options while exposing others, it might be better to allow each supported option to be set by the user. I defaulted this option to its previous value (enabled), so there should be no difference from the perspective of current users of this module.
