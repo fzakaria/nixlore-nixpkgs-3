@@ -1,34 +1,33 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/53] jack_rack: link with pthreads, lib{dl,m} explicitly
-Date: Sun, 06 Jan 2019 10:25:30 +0000
-Message-ID: <53490.patch.0d8bec14f040@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/53] k2pdfopt: link with pthreads explicitly
+Date: Sun, 06 Jan 2019 10:25:31 +0000
+Message-ID: <53490.patch.472c14af6023@nixpkgs.nixlore.dev>
 In-Reply-To: <53490@nixpkgs.nixlore.dev>
 References: <53490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/0d8bec14f040ddc2bf1db43ec57bca2ad7fb9856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53490/commits/472c14af6023a2f9b18f8980e2ec60f940526712
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/jack-rack/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/applications/misc/k2pdfopt/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/audio/jack-rack/default.nix b/pkgs/applications/audio/jack-rack/default.nix
-index d68e67d19dd4..26a717dbd6e4 100644
---- a/pkgs/applications/audio/jack-rack/default.nix
-+++ b/pkgs/applications/audio/jack-rack/default.nix
-@@ -7,6 +7,11 @@ stdenv.mkDerivation rec {
-   };
-   nativeBuildInputs = [ pkgconfig ];
-   buildInputs = [ libjack2 ladspaH gtk2 alsaLib libxml2 librdf ];
+diff --git a/pkgs/applications/misc/k2pdfopt/default.nix b/pkgs/applications/misc/k2pdfopt/default.nix
+index 8f69abd3a987..2a3b2e61fc23 100644
+--- a/pkgs/applications/misc/k2pdfopt/default.nix
++++ b/pkgs/applications/misc/k2pdfopt/default.nix
+@@ -104,6 +104,10 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DCMAKE_C_FLAGS=-I${src}/include_mod" ];
+ 
 +  NIX_LDFLAGS = [
-+    "-ldl"
-+    "-lm"
 +    "-lpthread"
 +  ];
- 
-   meta = {
-     description = ''An effects "rack" for the JACK low latency audio API'';
++
+   installPhase = ''
+     install -D -m 755 k2pdfopt $out/bin/k2pdfopt
+   '';
