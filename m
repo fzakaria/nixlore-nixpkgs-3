@@ -1,35 +1,38 @@
 From: "volth" <volth@volth.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] [cpan2nix] perlPackages.DateTimeTimeZone: 2.20 -> 2.21
-Date: Sun, 06 Jan 2019 08:55:51 +0000
-Message-ID: <53483.patch.8ce42743e44d@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] [cpan2nix] perlPackages.Appperlbrew: 0.84 -> 0.85
+Date: Sun, 06 Jan 2019 08:55:52 +0000
+Message-ID: <53483.patch.8f75d40f4902@nixpkgs.nixlore.dev>
 In-Reply-To: <53483@nixpkgs.nixlore.dev>
 References: <53483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/8ce42743e44dfea9beda3920003c90a74bba7140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53483/commits/8f75d40f4902f2a9ede60380c0e86ff4ce210e20
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index c0cb4cd7beaf..924a8839c653 100644
+index 924a8839c653..55b43c84483a 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -3866,10 +3866,10 @@ let
+@@ -386,12 +386,12 @@ let
    };
  
-   DateTimeTimeZone = buildPerlPackage rec {
--    name = "DateTime-TimeZone-2.20";
-+    name = "DateTime-TimeZone-2.21";
+   Appperlbrew = buildPerlModule rec {
+-    name = "App-perlbrew-0.84";
++    name = "App-perlbrew-0.85";
      src = fetchurl {
-       url = "mirror://cpan/authors/id/D/DR/DROLSKY/${name}.tar.gz";
--      sha256 = "6b69cb9406f7fd2f9ef452996de62686f0b8563469a7e7438fd2bf37735a2829";
-+      sha256 = "54d685f79df1033c259502cd9c22b1a9d37b627bf815faecebaa27f8e1079e1e";
+       url = "mirror://cpan/authors/id/G/GU/GUGOD/${name}.tar.gz";
+-      sha256 = "0j21pcd82q9raz2hnh1qmsk7hsfzz9pzadvql6skdmhwshs9a5la";
++      sha256 = "0i3d2csihn5x27lfykwgjpq60ij21s19fzbjsacqq93x46qyim9y";
      };
-     buildInputs = [ TestFatal TestRequires ];
-     propagatedBuildInputs = [ ClassSingleton ParamsValidationCompiler Specio namespaceautoclean ];
+-    buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass PodMarkdown TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
++    buildInputs = [ pkgs.curl FileWhich IOAll ModuleBuildTiny PathClass TestException TestNoWarnings TestOutput TestSpec TestTempDirTiny ];
+     propagatedBuildInputs = [ CPANPerlReleases CaptureTiny DevelPatchPerl locallib ];
+ 
+     preConfigure = ''
