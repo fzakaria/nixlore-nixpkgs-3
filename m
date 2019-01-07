@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute: 4.19.0 -> 4.20.0
-Date: Mon, 07 Jan 2019 21:46:49 +0000
-Message-ID: <53603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute: 4.19.0 -> 4.20.0
+Date: Mon, 07 Jan 2019 21:46:50 +0000
+Message-ID: <53603.patch.ca91a80084b6@nixpkgs.nixlore.dev>
+In-Reply-To: <53603@nixpkgs.nixlore.dev>
+References: <53603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53603/commits/ca91a80084b6e02c7e3eb751072b1002c7302308
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,25 +24,25 @@ nix path-info -S:
 4.20.0 42714224
 
 [0]: https://www.spinics.net/lists/netdev/msg543288.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/iproute/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53603
-base-commit: 1c10efc912c240901b186974b8ea4f48814c7b8b
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 4fd2b2a9124b..506057085e0a 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "iproute2-${version}";
+-  version = "4.19.0";
++  version = "4.20.0";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/iproute2/${name}.tar.xz";
+-    sha256 = "114rlb3bvrf7q6yr03mn1rj6gl7mrg0psvm2dx0qb2kxyjhmrv6r";
++    sha256 = "1a7xyvqjxfnm7rk21amm0xgxa38clg7q7cmc4dmlg27q81mambf8";
+   };
+ 
+   preConfigure = ''
