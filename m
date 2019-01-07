@@ -1,17 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zoneminder: init at 1.32.3 and add NixOS module
-Date: Mon, 07 Jan 2019 04:04:48 +0000
-Message-ID: <53495.c451816095@nixpkgs.nixlore.dev>
-In-Reply-To: <53495@nixpkgs.nixlore.dev>
-References: <53495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tilix: 1.8.5 -> 1.8.9
+Date: Mon, 07 Jan 2019 04:18:27 +0000
+Message-ID: <53532.rc245546590@nixpkgs.nixlore.dev>
+In-Reply-To: <53532.rc245543234@nixpkgs.nixlore.dev>
+References: <53532@nixpkgs.nixlore.dev> <53532.rc245543234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53495#issuecomment-451816095
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53532#discussion_r245546590
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   Maybe remove -T and
+> diff --git a/pkgs/applications/misc/tilix/no-dub.patch b/pkgs/applications/misc/tilix/no-dub.patch
+> @@ -0,0 +1,26 @@
+> [...]
+> +index feff315..cb92631 100644
+> +--- a/meson.build
+> ++++ b/meson.build
+> +@@ -93,12 +93,8 @@ source_root = meson.source_root()
+> + sources_dir = include_directories('source/')
+> + 
+> + # Dependencies
+> +-# Note relying on dub to fetch and build dependencies before running meson build is temporary due to a bug in Meson 0.48
 
-I thought taint mode was highly recommended for perl programs and since that's what upstream uses, I'm hesitant to go that route.
+Didn't particularly look around to see if there was an issue with this, but I did see improvements for dlang hit in 0.49.0.
