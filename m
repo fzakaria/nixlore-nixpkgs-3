@@ -1,33 +1,52 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alacritty: 0.2.4 -> 0.2.5
-Date: Mon, 07 Jan 2019 23:19:23 +0000
-Message-ID: <53608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alacritty: 0.2.4 -> 0.2.5
+Date: Mon, 07 Jan 2019 23:19:24 +0000
+Message-ID: <53608.patch.75e12828b657@nixpkgs.nixlore.dev>
+In-Reply-To: <53608@nixpkgs.nixlore.dev>
+References: <53608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53608/commits/75e12828b657605144955856809e178755015631
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[changelog](https://github.com/jwilm/alacritty/blob/master/CHANGELOG.md#version-025)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/alacritty/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53608
-base-commit: f0fbc76d3ee02c0e5241b3b189d69d2d87e3e017
+diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
+index 5d1e43769b7e..fd4180a8dcbf 100644
+--- a/pkgs/applications/misc/alacritty/default.nix
++++ b/pkgs/applications/misc/alacritty/default.nix
+@@ -43,16 +43,16 @@ let
+   ];
+ in buildRustPackage rec {
+   name = "alacritty-${version}";
+-  version = "0.2.4";
++  version = "0.2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "jwilm";
+     repo = "alacritty";
+     rev = "v${version}";
+-    sha256 = "1mf0x8dc196qf08lqpm0n4a5954cx9qfb09dq8ab7mp3xnyrnqzx";
++    sha256 = "17802fgfkp80872wr6qkjhs3gdjjw2cibigcifqnzcfzwabp07iv";
+   };
+ 
+-  cargoSha256 = "0p3bygvmpmy09h7972nhmma51lxp8q91cdlaw3s6p35i79hq3bmp";
++  cargoSha256 = "0adw5zwxy1x9laa1fx11j2bhhs2w7c9n0xnjwxw8vchqi4xwqvy5";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -71,9 +71,6 @@ in buildRustPackage rec {
+ 
+   outputs = [ "out" "terminfo" ];
+ 
+-  # https://github.com/NixOS/nixpkgs/issues/49693
+-  doCheck = !stdenv.isDarwin;
+-
+   postPatch = ''
+     substituteInPlace copypasta/src/x11.rs \
+       --replace Command::new\(\"xclip\"\) Command::new\(\"${xclip}/bin/xclip\"\)
