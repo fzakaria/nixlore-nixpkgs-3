@@ -1,32 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cups.x86_64-darwin fails on master
-Date: Mon, 07 Jan 2019 23:27:48 +0000
-Message-ID: <53609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Mon, 07 Jan 2019 23:29:39 +0000
+Message-ID: <53599.rc245833600@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.patch.53b996a62a4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53609
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245833600
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/python-modules/poetry/jsonschema.nix b/pkgs/development/python-modules/poetry/jsonschema.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +, attrs
+> +, pyrsistent
+> +, six
+> +, functools32
+> +, lockfile
+> +}:
+> +
+> +let betterpath = callPackage ./betterpath.nix { };
 
-cups is failing on master:
-
-https://hydra.nixos.org/build/86794974
-```
-In file included from adminutil.c:20:
-In file included from ./cups-private.h:24:
-In file included from ./debug-private.h:24:
-../cups/versioning.h:46:14: fatal error: 'os/availability.h' file not found
-#    include <os/availability.h>
-             ^~~~~~~~~~~~~~~~~~~
-1 error generated.
-```
-I can't figure out why this is happening. Maybe someone can do a bisect?
-
-https://hydra.nixos.org/job/nixpkgs/trunk/cups.x86_64-darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/53609
+Don't see this file in the repo, and from reading the comment below you probably mean't to remove this.
