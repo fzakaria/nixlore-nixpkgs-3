@@ -1,49 +1,45 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] pythonPackages.cachy: init at 0.2.0
-Date: Mon, 07 Jan 2019 21:09:49 +0000
-Message-ID: <53599.patch.a9ced39e8833@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] pythonPackages.tomlkit: init at 0.5.3
+Date: Mon, 07 Jan 2019 21:09:50 +0000
+Message-ID: <53599.patch.33f486f456ab@nixpkgs.nixlore.dev>
 In-Reply-To: <53599@nixpkgs.nixlore.dev>
 References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/a9ced39e88335b7318b2297cacf61e88508365e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/33f486f456ab6675cbe0436f71309d4d5ce67f64
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cachy/default.nix          | 33 +++++++++++++++++++
+ .../python-modules/tomlkit/default.nix        | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/cachy/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tomlkit/default.nix
 
-diff --git a/pkgs/development/python-modules/cachy/default.nix b/pkgs/development/python-modules/cachy/default.nix
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
 new file mode 100644
-index 000000000000..029a18644846
+index 000000000000..47cf737f1889
 --- /dev/null
-+++ b/pkgs/development/python-modules/cachy/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, buildPythonPackage, fetchPypi
-+, redis
-+, memcached
-+, msgpack-python
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildPythonPackage, fetchPypi, isPy27, isPy34
++, enum34, functools32, typing
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "cachy";
-+  version = "0.2.0";
++  pname = "tomlkit";
++  version = "0.5.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0v6mjyhgx6j7ya20bk69cr3gdzdkdf6psay0h090rscclgji65dp";
++    sha256 = "1hjfzlb6y694pkadygcaq1n63di97pxgq2zpc74in1axc5166l6n";
 +  };
 +
-+  propagatedBuildInputs = [
-+    redis
-+    memcached
-+    msgpack-python
-+  ];
++  propagatedBuildInputs =
++    lib.optionals isPy27 [ enum34 functools32 ]
++    ++ lib.optional (isPy27 || isPy34) typing;
 +
 +  # The Pypi tarball doesn't include tests, and the GitHub source isn't
 +  # buildable until we bootstrap poetry, see
@@ -51,22 +47,22 @@ index 000000000000..029a18644846
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = https://github.com/sdispater/cachy;
-+    description = "Cachy provides a simple yet effective caching library";
++    homepage = https://github.com/sdispater/tomlkit;
++    description = "Style-preserving TOML library for Python";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d8703b35ca20..78997b6536b9 100644
+index 78997b6536b9..5bab0ace12b8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -286,6 +286,8 @@ in {
+@@ -774,6 +774,8 @@ in {
  
-   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
+   toml = callPackage ../development/python-modules/toml { };
  
-+  cachy = callPackage ../development/python-modules/cachy { };
++  tomlkit = callPackage ../development/python-modules/tomlkit { };
 +
-   cdecimal = callPackage ../development/python-modules/cdecimal { };
+   unifi = callPackage ../development/python-modules/unifi { };
  
-   chalice = callPackage ../development/python-modules/chalice { };
+   vidstab = callPackage ../development/python-modules/vidstab { };
