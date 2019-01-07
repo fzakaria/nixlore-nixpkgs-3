@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-overlayfs: init at 0.2
-Date: Mon, 07 Jan 2019 13:47:15 +0000
-Message-ID: <53072.c451939567@nixpkgs.nixlore.dev>
-In-Reply-To: <53072@nixpkgs.nixlore.dev>
-References: <53072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuse: allow user configuration of fuse.conf
+Date: Mon, 07 Jan 2019 13:47:16 +0000
+Message-ID: <53074.c451939569@nixpkgs.nixlore.dev>
+In-Reply-To: <53074@nixpkgs.nixlore.dev>
+References: <53074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53072#issuecomment-451939567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53074#issuecomment-451939569
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
