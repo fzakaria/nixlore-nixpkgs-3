@@ -1,42 +1,46 @@
-From: "Ivan Kozik" <ivan@ludios.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wine{Unstable,Staging}: 4.0-rc2 -> 4.0-rc5
-Date: Mon, 07 Jan 2019 21:45:40 +0000
-Message-ID: <53602.patch.2f80d662a8ff@nixpkgs.nixlore.dev>
-In-Reply-To: <53602@nixpkgs.nixlore.dev>
-References: <53602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iproute: 4.19.0 -> 4.20.0
+Date: Mon, 07 Jan 2019 21:46:49 +0000
+Message-ID: <53603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53602/commits/2f80d662a8ff649f8bf9c6b3f42b2251c948a5e7
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53603
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/wine/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+"Update to iproute2 utility to support new features in Linux 4.20.
+This release is mostly small fixes but there are several changes
+related to ip neigh support for offloaded entries." [0]
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index 8b80dd838aea..2fcb38c0a1eb 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -39,16 +39,16 @@ in rec {
- 
-   unstable = fetchurl rec {
-     # NOTE: Don't forget to change the SHA256 for staging as well.
--    version = "4.0-rc2";
-+    version = "4.0-rc5";
-     url = "https://dl.winehq.org/wine/source/4.0/wine-${version}.tar.xz";
--    sha256 = "0apqavsk1y56b6c4zkjpi014xwgn6gjg6pzjx94qy4nfr1gz63n4";
-+    sha256 = "0nx5ahahfnmimd2b7zh2wx36b877vad10i2kr2zib9m9b2w8wyfd";
-     inherit (stable) mono gecko32 gecko64;
-   };
- 
-   staging = fetchFromGitHub rec {
-     # https://github.com/wine-staging/wine-staging/releases
-     inherit (unstable) version;
--    sha256 = "1vqvy44h9rwfx32pad831kdyhazn68s8r14w8765ly42rixc6dgj";
-+    sha256 = "0smp6ngs77vk1yg0saavhhn7kmi9ri8y8gc3vcgg837ycwg5i5qb";
-     owner = "wine-staging";
-     repo = "wine-staging";
-     rev = "v${version}";
+File changes:
++share/man/man8/tc-taprio.8.gz
+
+nix path-info -S:
+4.19.0 42681224
+4.20.0 42714224
+
+[0]: https://www.spinics.net/lists/netdev/msg543288.html
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53603
+base-commit: 1c10efc912c240901b186974b8ea4f48814c7b8b
