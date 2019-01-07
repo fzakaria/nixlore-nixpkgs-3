@@ -1,15 +1,15 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
-Date: Mon, 07 Jan 2019 11:11:55 +0000
-Message-ID: <53051.c451901833@nixpkgs.nixlore.dev>
-In-Reply-To: <53051@nixpkgs.nixlore.dev>
-References: <53051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-agent: 6.4.2 -> 6.8.3
+Date: Mon, 07 Jan 2019 11:15:05 +0000
+Message-ID: <52765.c451902623@nixpkgs.nixlore.dev>
+In-Reply-To: <52765@nixpkgs.nixlore.dev>
+References: <52765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#issuecomment-451901833
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52765#issuecomment-451902623
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markuskowa i think I'm done here
+Update to 6.8.3
