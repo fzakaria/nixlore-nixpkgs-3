@@ -1,57 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] yquake2: fix on darwin
-Date: Mon, 07 Jan 2019 04:25:15 +0000
-Message-ID: <53540.patch.89adc6b083b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] libcdio: disable test on darwin
+Date: Mon, 07 Jan 2019 04:25:16 +0000
+Message-ID: <53540.patch.5955d9aeb318@nixpkgs.nixlore.dev>
 In-Reply-To: <53540@nixpkgs.nixlore.dev>
 References: <53540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53540/commits/89adc6b083b789f41ba8d6097829fc1e974461b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53540/commits/5955d9aeb318b50f9382b12a258ec7f2fbbe41f4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/quake2/yquake2/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix       | 4 +++-
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libcdio/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/quake2/yquake2/default.nix b/pkgs/games/quake2/yquake2/default.nix
-index 1e7032eb05ce..34d6be80f79d 100644
---- a/pkgs/games/quake2/yquake2/default.nix
-+++ b/pkgs/games/quake2/yquake2/default.nix
-@@ -3,7 +3,7 @@
- , oggSupport ? true, libogg, libvorbis
- , openalSupport ? true, openal
- , zipSupport ? true, zlib
--}:
-+, Cocoa, OpenAL }:
+diff --git a/pkgs/development/libraries/libcdio/default.nix b/pkgs/development/libraries/libcdio/default.nix
+index 5c50d093243c..531ca4102afe 100644
+--- a/pkgs/development/libraries/libcdio/default.nix
++++ b/pkgs/development/libraries/libcdio/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ libcddb ncurses help2man ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ libiconv Carbon IOKit ];
  
- let
-   mkFlag = b: if b then "ON" else "OFF";
-@@ -30,7 +30,8 @@ let
-     buildInputs = [ SDL2 libGL ]
-       ++ lib.optionals oggSupport [ libogg libvorbis ]
-       ++ lib.optional openalSupport openal
--      ++ lib.optional zipSupport zlib;
-+      ++ lib.optional zipSupport zlib
-+      ++ lib.optionals stdenv.isDarwin [Cocoa OpenAL];
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
  
-     cmakeFlags = [
-       "-DCMAKE_BUILD_TYPE=Release"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index adf85fa0a6ec..1f616b84c8e6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21161,7 +21161,9 @@ in
- 
-   xsokoban = callPackage ../games/xsokoban { };
- 
--  inherit (callPackage ../games/quake2/yquake2 { })
-+  inherit (callPackage ../games/quake2/yquake2 {
-+    inherit (darwin.apple_sdk.frameworks) Cocoa OpenAL;
-+  })
-     yquake2
-     yquake2-ctf
-     yquake2-ground-zero
+   meta = with stdenv.lib; {
+     description = "A library for OS-independent CD-ROM and CD image access";
