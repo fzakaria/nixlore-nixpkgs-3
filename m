@@ -1,15 +1,27 @@
-From: "andrew-d" <andrew-d@users.noreply.github.com>
+From: "f--t" <f--t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpython: Un-remove some test data
-Date: Mon, 07 Jan 2019 03:38:39 +0000
-Message-ID: <53479.c451812931@nixpkgs.nixlore.dev>
-In-Reply-To: <53479@nixpkgs.nixlore.dev>
-References: <53479@nixpkgs.nixlore.dev>
+Subject: syncthing: systemd service files are not installed
+Date: Mon, 07 Jan 2019 03:41:58 +0000
+Message-ID: <53538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53479#issuecomment-451812931
-X-GitHub-Login: andrew-d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53538
+X-GitHub-Login: f--t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh - Sorry, do you mind clarifying your proposed solution here? My understanding is that the standard library has a module called `asyncio.test_utils`, which relies on the `.pem` file existing. Code that uses the Python standard library will thus break if we don't include these files. This feels like we're doing the wrong thing here, not a problem with Python.
+## Issue description
+$out/lib/* paths are not being installed when the service is enabled or the package is added to the environment.
+
+
+### Steps to reproduce
+
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
+results.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/53538
