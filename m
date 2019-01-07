@@ -1,47 +1,45 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] llvm3.{8,9}: use old CMAKE_INSTALL_NAME_DIR value
-Date: Mon, 07 Jan 2019 04:18:57 +0000
-Message-ID: <53539.patch.09ff7707ae0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] darwin.diskdev_cmds: fix build with dsymutil
+Date: Mon, 07 Jan 2019 04:18:58 +0000
+Message-ID: <53539.patch.2bbec30c2e8a@nixpkgs.nixlore.dev>
 In-Reply-To: <53539@nixpkgs.nixlore.dev>
 References: <53539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/09ff7707ae0b275f18e151cc8bd70448bafa6f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/2bbec30c2e8a639da4a93038e002dff5d3a421c7
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adcf4aa5241f8dc37195d9bcbce27a80b913a512 broke these two. The old way
-seems to work and might still avoid the original lldb issues.
+xcbuild doesn’t handle dsymutil correctly. fuser.pl does not contain
+debug symbols, but xcbuild doesn’t handle this like xcodebuild does.
+So, just disable the debug information. We probably should do this in
+more places using xcbuild, but it requires some arbitrary patching.
 ---
- pkgs/development/compilers/llvm/3.8/llvm.nix | 2 +-
- pkgs/development/compilers/llvm/3.9/llvm.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../darwin/apple-source-releases/diskdev_cmds/default.nix   | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/3.8/llvm.nix b/pkgs/development/compilers/llvm/3.8/llvm.nix
-index fcb4214a1de8..ca6723172d7a 100644
---- a/pkgs/development/compilers/llvm/3.8/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.8/llvm.nix
-@@ -49,7 +49,7 @@ in stdenv.mkDerivation rec {
-     sed -i 's/os_trace(\(.*\)");$/printf(\1\\n");/g' ./projects/compiler-rt/lib/sanitizer_common/sanitizer_mac.cc
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
+index 0f46e50de3a0..08c7a883502d 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
+@@ -18,14 +18,16 @@ appleDerivation {
+     cp xnu-*/bsd/i386/disklabel.h i386
+     cp -r xnu-*/bsd/sys System
+     cp -r Libc-*/uuid System
++    substituteInPlace diskdev_cmds.xcodeproj/project.pbxproj \
++      --replace 'DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";' ""
+   '';
+   installPhase = ''
+     install -D Products/Release/libdisk.a $out/lib/libdisk.a
+     rm Products/Release/libdisk.a
+     for f in Products/Release/*; do
+       if [ -f $f ]; then
+-        install -D $file $out/bin/$(basename $f)
+-      done
++        install -D $f $out/bin/$(basename $f)
++      fi
+     done
+   '';
  
-     substituteInPlace CMakeLists.txt \
--      --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)" \
-+      --replace 'set(CMAKE_INSTALL_NAME_DIR "@rpath")' "set(CMAKE_INSTALL_NAME_DIR "$out/lib")" \
-       --replace 'set(CMAKE_INSTALL_RPATH "@executable_path/../lib")' ""
-   ''
-   + ''
-diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-index 00c56e49e374..678ec759425d 100644
---- a/pkgs/development/compilers/llvm/3.9/llvm.nix
-+++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
-@@ -82,7 +82,7 @@ in stdenv.mkDerivation rec {
-       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
- 
-     substituteInPlace CMakeLists.txt \
--      --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)" \
-+      --replace 'set(CMAKE_INSTALL_NAME_DIR "@rpath")' "set(CMAKE_INSTALL_NAME_DIR "$lib/lib")" \
-       --replace 'set(CMAKE_INSTALL_RPATH "@executable_path/../lib")' ""
-   ''
-   # Patch llvm-config to return correct library path based on --link-{shared,static}.
