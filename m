@@ -1,18 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch produces warnings about systemd-udev-settle service
-Date: Sat, 05 Jan 2019 12:59:57 +0000
-Message-ID: <21954.c451653541@nixpkgs.nixlore.dev>
-In-Reply-To: <21954@nixpkgs.nixlore.dev>
-References: <21954@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3 Support
+Date: Mon, 07 Jan 2019 11:28:21 +0000
+Message-ID: <22014.c451905941@nixpkgs.nixlore.dev>
+In-Reply-To: <22014@nixpkgs.nixlore.dev>
+References: <22014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21954#issuecomment-451653541
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-451905941
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A potential fix is also here:
-https://github.com/NixOS/nixpkgs/pull/53446
-
-I want to test this option a bit for myself first.
+Same WiFi issue here, there is no mention now in dmesg of `brcmfmac`  getting loaded (or even recognized).
