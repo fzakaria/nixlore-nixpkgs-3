@@ -1,45 +1,32 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] darwin.diskdev_cmds: fix build with dsymutil
-Date: Mon, 07 Jan 2019 04:18:58 +0000
-Message-ID: <53539.patch.2bbec30c2e8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] darwin.make-bootstrap-tools: remove dsymutil
+Date: Mon, 07 Jan 2019 04:18:59 +0000
+Message-ID: <53539.patch.d02bb3c1978f@nixpkgs.nixlore.dev>
 In-Reply-To: <53539@nixpkgs.nixlore.dev>
 References: <53539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/2bbec30c2e8a639da4a93038e002dff5d3a421c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53539/commits/d02bb3c1978f96259a98efcb0f280b973c756cd0
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xcbuild doesn’t handle dsymutil correctly. fuser.pl does not contain
-debug symbols, but xcbuild doesn’t handle this like xcodebuild does.
-So, just disable the debug information. We probably should do this in
-more places using xcbuild, but it requires some arbitrary patching.
+This hopefully is not needed for the bootstrap tools. Needs more testing.
 ---
- .../darwin/apple-source-releases/diskdev_cmds/default.nix   | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
-index 0f46e50de3a0..08c7a883502d 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/diskdev_cmds/default.nix
-@@ -18,14 +18,16 @@ appleDerivation {
-     cp xnu-*/bsd/i386/disklabel.h i386
-     cp -r xnu-*/bsd/sys System
-     cp -r Libc-*/uuid System
-+    substituteInPlace diskdev_cmds.xcodeproj/project.pbxproj \
-+      --replace 'DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";' ""
-   '';
-   installPhase = ''
-     install -D Products/Release/libdisk.a $out/lib/libdisk.a
-     rm Products/Release/libdisk.a
-     for f in Products/Release/*; do
-       if [ -f $f ]; then
--        install -D $file $out/bin/$(basename $f)
--      done
-+        install -D $f $out/bin/$(basename $f)
-+      fi
-     done
-   '';
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index eee3b1ce0759..670215a735d7 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -98,7 +98,7 @@ in rec {
+       cp -d ${xz.out}/lib/liblzma*.*     $out/lib
+ 
+       # Copy binutils.
+-      for i in as ld ar ranlib nm strip otool install_name_tool dsymutil lipo; do
++      for i in as ld ar ranlib nm strip otool install_name_tool lipo; do
+         cp ${cctools_}/bin/$i $out/bin
+       done
  
