@@ -1,34 +1,33 @@
-From: "kaven96" <kaven96@users.noreply.github.com>
+From: "KireevArtur" <kireev.artur@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Adding Russian dictionary for hunspell
-Date: Mon, 07 Jan 2019 14:22:14 +0000
-Message-ID: <53564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ksh added
+Date: Mon, 07 Jan 2019 14:22:15 +0000
+Message-ID: <53564.patch.8139fa2b08c9@nixpkgs.nixlore.dev>
+In-Reply-To: <53564@nixpkgs.nixlore.dev>
+References: <53564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53564/commits/8139fa2b08c99a48c4f7b5f2110a4cf61c097b30
 X-GitHub-Login: kaven96
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There was no Russian dictionary for hunspell. This commit adds it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Assured whether relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/53564
-base-commit: e1d98548167f52425c089b81f594dfa9c58a5e02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6815da9c3fe5..2de6dcf688bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6521,7 +6521,9 @@ in
+   fish-foreign-env = callPackage ../shells/fish/fish-foreign-env { };
+ 
+   ion = callPackage ../shells/ion { };
+-
++  
++  ksh = callPackage ../shells/ksh { };
++  
+   mksh = callPackage ../shells/mksh { };
+ 
+   oh = callPackage ../shells/oh { };
