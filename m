@@ -1,71 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] searx: 0.14.0 -> 0.15.0
-Date: Mon, 07 Jan 2019 10:20:55 +0000
-Message-ID: <53554.patch.985bc6ca5a59@nixpkgs.nixlore.dev>
-In-Reply-To: <53554@nixpkgs.nixlore.dev>
-References: <53554@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-iris: 3.31.7 -> 3.31.8
+Date: Mon, 07 Jan 2019 10:23:52 +0000
+Message-ID: <53555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53554/commits/985bc6ca5a598471c311ec09c2c86e1e99a0c606
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53555
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/searx/default.nix | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
-index cde8f9fecbc8..59d3a387b606 100644
---- a/pkgs/servers/web-apps/searx/default.nix
-+++ b/pkgs/servers/web-apps/searx/default.nix
-@@ -4,26 +4,31 @@ with python3Packages;
- 
- buildPythonApplication rec {
-   pname = "searx";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   # Can not use PyPI because certain test files are missing.
-   src = fetchFromGitHub {
-     owner = "asciimoo";
-     repo = "searx";
-     rev = "v${version}";
--    sha256 = "046xg6xcs1mxgahz7kwf3fsmwd99q3hhms6pdjlvyczidlfhpmxl";
-+    sha256 = "05si0fn57z1g80l6003cs0ypag2m6zyi3dgsi06pvjp066xbrjvd";
-   };
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
-       --replace 'certifi==2017.11.5' 'certifi' \
--      --replace 'flask==0.12.2' 'flask==0.12.*' \
-+      --replace 'flask==1.0.2' 'flask==1.0.*' \
-       --replace 'flask-babel==0.11.2' 'flask-babel==0.11.*' \
--      --replace 'lxml==4.1.1' 'lxml==4.1.*' \
--      --replace 'idna==2.5' 'idna' \
-+      --replace 'lxml==4.2.3' 'lxml==4.2.*' \
-+      --replace 'idna==2.7' 'idna' \
-       --replace 'pygments==2.1.3' 'pygments>=2.1,<3.0' \
--      --replace 'pyopenssl==17.4.0' 'pyopenssl' \
--      --replace 'python-dateutil==2.6.1' 'python-dateutil==2.6.*'
-+      --replace 'pyopenssl==18.0.0' 'pyopenssl' \
-+      --replace 'python-dateutil==2.7.3' 'python-dateutil==2.7.*'
-+    substituteInPlace requirements-dev.txt \
-+      --replace 'plone.testing==5.0.0' 'plone.testing' \
-+      --replace 'pep8==1.7.1' 'pep8==1.7.*' \
-+      --replace 'splinter==0.7.5' 'splinter' \
-+      --replace 'selenium==3.5.0' 'selenium'
-   '';
- 
-   propagatedBuildInputs = [
-@@ -33,7 +38,8 @@ buildPythonApplication rec {
-   ];
- 
-   checkInputs = [
--    splinter mock plone-testing robotsuite unittest2 selenium
-+    Babel mock nose2 covCore pep8 plone-testing splinter
-+    unittest2 zope_testrunner selenium
-   ];
- 
-   preCheck = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53555
+base-commit: 6c54f9ea5a4370160483820040fec301389c005a
