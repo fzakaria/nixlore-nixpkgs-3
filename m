@@ -1,20 +1,36 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [linux-hardened] RANDSTRUCT can't be enabled, issues with out of tree modules
-Date: Mon, 07 Jan 2019 19:07:50 +0000
-Message-ID: <53592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.entrypoints: 0.2.3 -> 0.3
+Date: Mon, 07 Jan 2019 19:13:44 +0000
+Message-ID: <53593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53592
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53593
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've had to disable the RANDSTRUCT kernel GCC plugin due to issues with out-of-tree modules. It seems like the RANDSTRUCT seed that gets picked is different for kernel builds vs. module builds, causing module loading to fail:
+###### Motivation for this change
 
-    Jan 06 05:31:02 yew.delroth.net kernel: wireguard: version magic '4.20.0 SMP mod_unload modversions RANDSTRUCT_PLUGIN_844e5ec4998ce0aa52b0d78fee70e491e939d7be14b88eb3af6184ed5d811399' should be '4.20.0 SMP mod_unload modversions RANDSTRUCT_PLUGIN_76391e9f4a29959bd84176fb339a135e386d12fa3bcfe5032139107ca71ba9a3'
+The upstream issue requiring one test to be disabled was fixed:
+https://github.com/takluyver/entrypoints/issues/23
 
-Filing this to track a fix so we can later on re-enable RANDSTRUCT.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53592
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53593
+base-commit: 3705b32dc0d877f8b0c091fcd25ed63d4a7c4e3a
