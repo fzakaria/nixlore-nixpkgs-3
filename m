@@ -1,52 +1,29 @@
-From: "Vladyslav Mykhailichenko" <dywedir@pm.me>
+From: "worldofpeace" <worldofpeace@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alacritty: 0.2.4 -> 0.2.5
-Date: Mon, 07 Jan 2019 23:19:24 +0000
-Message-ID: <53608.patch.75e12828b657@nixpkgs.nixlore.dev>
-In-Reply-To: <53608@nixpkgs.nixlore.dev>
-References: <53608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pythonPackages.poetry: init at 0.12.10
+Date: Mon, 07 Jan 2019 23:21:27 +0000
+Message-ID: <53599.rc245831965@nixpkgs.nixlore.dev>
+In-Reply-To: <53599.patch.a9ced39e8833@nixpkgs.nixlore.dev>
+References: <53599@nixpkgs.nixlore.dev> <53599.patch.a9ced39e8833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53608/commits/75e12828b657605144955856809e178755015631
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599#discussion_r245831965
+X-GitHub-Login: worldofpeace
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/alacritty/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/development/python-modules/cachy/default.nix b/pkgs/development/python-modules/cachy/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +, memcached
+> +, msgpack-python
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "cachy";
+> +  version = "0.2.0";
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/applications/misc/alacritty/default.nix b/pkgs/applications/misc/alacritty/default.nix
-index 5d1e43769b7e..fd4180a8dcbf 100644
---- a/pkgs/applications/misc/alacritty/default.nix
-+++ b/pkgs/applications/misc/alacritty/default.nix
-@@ -43,16 +43,16 @@ let
-   ];
- in buildRustPackage rec {
-   name = "alacritty-${version}";
--  version = "0.2.4";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "jwilm";
-     repo = "alacritty";
-     rev = "v${version}";
--    sha256 = "1mf0x8dc196qf08lqpm0n4a5954cx9qfb09dq8ab7mp3xnyrnqzx";
-+    sha256 = "17802fgfkp80872wr6qkjhs3gdjjw2cibigcifqnzcfzwabp07iv";
-   };
- 
--  cargoSha256 = "0p3bygvmpmy09h7972nhmma51lxp8q91cdlaw3s6p35i79hq3bmp";
-+  cargoSha256 = "0adw5zwxy1x9laa1fx11j2bhhs2w7c9n0xnjwxw8vchqi4xwqvy5";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -71,9 +71,6 @@ in buildRustPackage rec {
- 
-   outputs = [ "out" "terminfo" ];
- 
--  # https://github.com/NixOS/nixpkgs/issues/49693
--  doCheck = !stdenv.isDarwin;
--
-   postPatch = ''
-     substituteInPlace copypasta/src/x11.rs \
-       --replace Command::new\(\"xclip\"\) Command::new\(\"${xclip}/bin/xclip\"\)
+:rofl: No tests in here either, don't get why people aren't distributing these things.
+
+I'm flipping the switch and saying that we should probably use `fetchFromGitHub` to get a source archive for all packages that don't have tests on pypi. Only exception would be when the tests look problematic.
