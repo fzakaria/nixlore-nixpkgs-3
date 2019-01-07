@@ -1,15 +1,15 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdb does not work on macOS Mojave
-Date: Mon, 07 Jan 2019 22:19:01 +0000
-Message-ID: <51293.c452102241@nixpkgs.nixlore.dev>
-In-Reply-To: <51293@nixpkgs.nixlore.dev>
-References: <51293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix breaking changes to make-derivation
+Date: Mon, 07 Jan 2019 23:21:00 +0000
+Message-ID: <51183.c452117795@nixpkgs.nixlore.dev>
+In-Reply-To: <51183@nixpkgs.nixlore.dev>
+References: <51183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/51293#issuecomment-452102241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/51183#issuecomment-452117795
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed once #52730 hits master.
+Yes tracking that in #53587.
