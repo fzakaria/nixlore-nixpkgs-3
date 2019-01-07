@@ -1,75 +1,29 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "spacekookie" <spacekookie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Infinite recursion when cross compiling to windows
-Date: Mon, 07 Jan 2019 18:07:23 +0000
-Message-ID: <53587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] void: init at 1.1.5
+Date: Mon, 07 Jan 2019 18:20:50 +0000
+Message-ID: <53588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53587
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53588
+X-GitHub-Login: spacekookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Cross compiling any package with `pkgsCross.mingw32` or `pkgsCross.mingwW64` results in an infinite recursion error.
+###### Things done
 
-
-### Steps to reproduce
-
-```
-$ nix build nixpkgs.pkgsCross.mingw32.hello
-error: infinite recursion encountered, at /nix/store/1qv5h4b5wws1xxc54zv79kyjx4g9fldn-nixos-19.03pre165037.eebd1a92637/nixos/pkgs/stdenv/generic/default.nix:148:14
-(use '--show-trace' to show detailed location information)
-```
-
-The same error when just evaluating `stdenv.cc.name`
-```
-$ nix eval nixpkgs.pkgsCross.mingw32.stdenv.cc.name
-error: infinite recursion encountered, at /nix/store/1qv5h4b5wws1xxc54zv79kyjx4g9fldn-nixos-19.03pre165037.eebd1a92637/nixos/pkgs/stdenv/generic/default.nix:148:14
-(use '--show-trace' to show detailed location information)
-```
-
-I get the same results with `pkgsCross.mingwW64`
-
-## Possible solution
-A `git bisect` resulted into this commit:  a56fe056ece1d7c0b384a08467408ded507573c7
-By removing the  `stdenv.cc == null` part from that commit already fixes this issue.
-
-```diff
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index f3c4afb613e..9280da2f52e 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -96,7 +96,7 @@ rec {
-                                       ++ depsHostHost ++ depsHostHostPropagated
-                                       ++ buildInputs ++ propagatedBuildInputs
-                                       ++ depsTargetTarget ++ depsTargetTargetPropagated) == 0;
--      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps || stdenv.cc == null;
-+      dontAddHostSuffix = attrs ? outputHash && !noNonNativeDeps;
-       supportedHardeningFlags = [ "fortify" "stackprotector" "pie" "pic" "strictoverflow" "format" "relro" "bindnow" ];
-       defaultHardeningFlags = if stdenv.hostPlatform.isMusl
-                               then supportedHardeningFlags
-```
-
-```bash
-$ nix eval -f ./. pkgsCross.mingw32.stdenv.cc.name
-"i686-pc-mingw32-stage-final-gcc-debug-wrapper-7.3.0"
-$ nix eval -f ./. pkgsCross.mingwW64.stdenv.cc.name
-"x86_64-pc-mingw32-stage-final-gcc-debug-wrapper-7.3.0"
-```
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the
-results.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03.git.e33d636 (Koi)`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.1.3`
- - channels(root): `"nixos-19.03pre165037.eebd1a92637"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53587
+GitHub: https://github.com/NixOS/nixpkgs/pull/53588
+base-commit: 75b4b5fc99f0a9cc8274bb449c780a4232538f71
