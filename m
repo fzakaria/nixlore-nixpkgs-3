@@ -1,35 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "MarcWeber" <MarcWeber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.zfs.autoScrub.enable renders system unbootable
-Date: Mon, 07 Jan 2019 17:48:47 +0000
-Message-ID: <53583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update wavesurfer
+Date: Mon, 07 Jan 2019 17:55:43 +0000
+Message-ID: <53584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/53583
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53584
+X-GitHub-Login: MarcWeber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-System hangs during boot when the timer configured via `services.zfs.autoScrub.enable` fires during the boot sequence.
+###### Things done
 
-### Steps to reproduce
-
-1. Enable `services.zfs.autoScrub.enable` option.
-2. Configure `services.zfs.autoScrub.interval` option such that the timer will be due to run immediately upon the next reboot of the system.
-3. `nixos-rebuild boot`
-4. Shutdown; allow sufficient amount of time to pass. Boot the system, observe the system to hang during the boot sequence.
-
-## Technical details
-
- - system: `"x86_64-linux"`
- - host os: `Linux 4.19.13, NixOS, 19.03.git.d1fff1e (Koi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.1.3`
- - channels(pbogdan): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Assured whether relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/53583
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/53584
+base-commit: 75b4b5fc99f0a9cc8274bb449c780a4232538f71
