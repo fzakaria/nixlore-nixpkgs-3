@@ -1,45 +1,48 @@
 From: "Jake Waksbaum" <jake.waksbaum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] pythonPackages.cleo: init at 0.7.2
-Date: Mon, 07 Jan 2019 21:09:48 +0000
-Message-ID: <53599.patch.9f6a76b95bbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pythonPackages.cachy: init at 0.2.0
+Date: Mon, 07 Jan 2019 21:09:49 +0000
+Message-ID: <53599.patch.a9ced39e8833@nixpkgs.nixlore.dev>
 In-Reply-To: <53599@nixpkgs.nixlore.dev>
 References: <53599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/9f6a76b95bbcfecf0e162a0ea9bac9663d10e44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53599/commits/a9ced39e88335b7318b2297cacf61e88508365e5
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cleo/default.nix           | 30 +++++++++++++++++++
+ .../python-modules/cachy/default.nix          | 33 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/cleo/default.nix
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cachy/default.nix
 
-diff --git a/pkgs/development/python-modules/cleo/default.nix b/pkgs/development/python-modules/cleo/default.nix
+diff --git a/pkgs/development/python-modules/cachy/default.nix b/pkgs/development/python-modules/cachy/default.nix
 new file mode 100644
-index 000000000000..31a33b73c2bc
+index 000000000000..029a18644846
 --- /dev/null
-+++ b/pkgs/development/python-modules/cleo/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/cachy/default.nix
+@@ -0,0 +1,33 @@
 +{ lib, buildPythonPackage, fetchPypi
-+, pylev, pastel, clikit }:
++, redis
++, memcached
++, msgpack-python
++}:
 +
 +buildPythonPackage rec {
-+  pname = "cleo";
-+  version = "0.7.2";
++  pname = "cachy";
++  version = "0.2.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "091nzpfp5incd2fzqych78rvyx4i3djr50cnizbjzr3dc7g00l3s";
++    sha256 = "0v6mjyhgx6j7ya20bk69cr3gdzdkdf6psay0h090rscclgji65dp";
 +  };
 +
 +  propagatedBuildInputs = [
-+    pylev
-+    pastel
-+    clikit
++    redis
++    memcached
++    msgpack-python
 +  ];
 +
 +  # The Pypi tarball doesn't include tests, and the GitHub source isn't
@@ -48,22 +51,22 @@ index 000000000000..31a33b73c2bc
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = https://github.com/sdispater/cleo;
-+    description = "Allows you to create beautiful and testable command-line interfaces";
++    homepage = https://github.com/sdispater/cachy;
++    description = "Cachy provides a simple yet effective caching library";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ jakewaksbaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 86603b5ebc7a..d8703b35ca20 100644
+index d8703b35ca20..78997b6536b9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -290,6 +290,8 @@ in {
+@@ -286,6 +286,8 @@ in {
+ 
+   cachecontrol = callPackage ../development/python-modules/cachecontrol { };
+ 
++  cachy = callPackage ../development/python-modules/cachy { };
++
+   cdecimal = callPackage ../development/python-modules/cdecimal { };
  
    chalice = callPackage ../development/python-modules/chalice { };
- 
-+  cleo = callPackage ../development/python-modules/cleo { };
-+
-   clikit = callPackage ../development/python-modules/clikit { };
- 
-   clustershell = callPackage ../development/python-modules/clustershell { };
