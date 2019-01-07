@@ -1,21 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: use filterSource instead of cleanSource
-Date: Mon, 07 Jan 2019 23:20:21 +0000
-Message-ID: <52594.c452117651@nixpkgs.nixlore.dev>
-In-Reply-To: <52594@nixpkgs.nixlore.dev>
-References: <52594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala_0_38, vala_0_40, vala_0_42: add configuration to disable graphviz (to reduce closure size)
+Date: Mon, 07 Jan 2019 23:28:35 +0000
+Message-ID: <53000.c452119478@nixpkgs.nixlore.dev>
+In-Reply-To: <53000@nixpkgs.nixlore.dev>
+References: <53000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52594#issuecomment-452117651
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53000#issuecomment-452119478
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops the commit message was outdated.
-
-It does use the API from cleanSourceWith:
-
-https://github.com/NixOS/nixpkgs/blob/master/lib/sources.nix#L35-L51
-
-which was changed in #33312. Using ```nixpkgs.outPath``` restores to how things worked before that behavior.
+@GrahamcOfBorg build vala_0_38 vala_0_40 vala_0_42
