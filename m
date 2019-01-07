@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-agent: 6.4.2 -> 6.8.3
-Date: Mon, 07 Jan 2019 11:15:05 +0000
-Message-ID: <52765.c451902623@nixpkgs.nixlore.dev>
-In-Reply-To: <52765@nixpkgs.nixlore.dev>
-References: <52765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapysdr: fix modules-directory for extraPackages
+Date: Mon, 07 Jan 2019 11:58:24 +0000
+Message-ID: <53051.c451912703@nixpkgs.nixlore.dev>
+In-Reply-To: <53051@nixpkgs.nixlore.dev>
+References: <53051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/52765#issuecomment-451902623
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/53051#issuecomment-451912703
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 6.8.3
+@GrahamcOfBorg build soapysdr-with-plugins
